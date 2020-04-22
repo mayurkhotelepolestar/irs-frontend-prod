@@ -1,0 +1,55 @@
+<span class="custom-error-text"  [ngClass]="{'matMargin':mat}" *ngIf="formName.controls[controlName].hasError('required') && (formName.controls[controlName].touched || isFormInvalid)">
+  {{(customControlName ? customControlName : controlName) | titlecase }} is required
+</span>
+
+<span class="custom-error-text"  [ngClass]="{'matMargin':mat}" *ngIf="(formName.controls[controlName].hasError('checkspace') && !formName.controls[controlName].hasError('required')  ) && (formName.controls[controlName].touched || isFormInvalid)">
+  Fill the field
+ </span>
+
+<span class="custom-error-text"  [ngClass]="{'matMargin':mat}" *ngIf="(formName.controls[controlName].hasError('minlength') && !formName.controls[controlName].hasError('checkspace') && !formName.controls[controlName].hasError('required') && !formName.controls[controlName].hasError('pattern')) && (formName.controls[controlName].touched || isFormInvalid)">
+  Min length is {{formName.controls[controlName].errors.minlength.requiredLength}}
+</span>
+
+<span class="custom-error-text"  [ngClass]="{'matMargin':mat}" *ngIf="(formName.controls[controlName].hasError('maxlength') && !formName.controls[controlName].hasError('checkspace') && !formName.controls[controlName].hasError('required') && !formName.controls[controlName].hasError('pattern')) && (formName.controls[controlName].touched || isFormInvalid)">
+  Max length is {{formName.controls[controlName].errors.maxlength.requiredLength}}
+</span>
+
+<span class="custom-error-text"  [ngClass]="{'matMargin':mat}" *ngIf="(formName.controls[controlName].hasError('min') && !formName.controls[controlName].hasError('checkspace') && !formName.controls[controlName].hasError('required') && !formName.controls[controlName].hasError('pattern')) && (formName.controls[controlName].touched || isFormInvalid)">
+  Min {{(customControlName ? customControlName : controlName)}} is {{formName.controls[controlName].errors.min.min}}
+</span>
+
+<span class="custom-error-text"  [ngClass]="{'matMargin':mat}" *ngIf="(formName.controls[controlName].hasError('max') && !formName.controls[controlName].hasError('checkspace') && !formName.controls[controlName].hasError('required') && !formName.controls[controlName].hasError('pattern')) && (formName.controls[controlName].touched || isFormInvalid)">
+  Max {{(customControlName ? customControlName : controlName)}} is {{formName.controls[controlName].errors.max.max}}
+</span>
+
+<span class="custom-error-text"  [ngClass]="{'matMargin':mat}" *ngIf="(formName.controls[controlName].hasError('email') && !formName.controls[controlName].hasError('checkspace') && !formName.controls[controlName].hasError('required')) && (formName.controls[controlName].touched || isFormInvalid)">
+  Invalid email
+</span>
+
+<span class="custom-error-text"  [ngClass]="{'matMargin':mat}" *ngIf="(formName.controls[controlName].hasError('pattern') && !formName.controls[controlName].hasError('checkspace') && !formName.controls[controlName].hasError('required')) && (formName.controls[controlName].touched || isFormInvalid)">Invalid 
+{{customMessage?'('+customMessage+')':(customControlName ? customControlName : controlName)}}
+</span> 
+
+<!-- <span class="custom-error-text"  [ngClass]="{'matMargin':mat}" *ngIf="validateEqual ? ( (formName.value[controlName] != formName.value[validateEqual])  && !formName.controls[controlName].hasError('required') && !formName.controls[controlName].hasError('minlength') && !formName.controls[controlName].hasError('maxlength')) && (formName.controls[controlName].touched || isFormInvalid) : ''">
+Password do not match
+</span> -->
+
+<span class="custom-error-text"  [ngClass]="{'matMargin':mat}" *ngIf="(formName.controls[controlName].hasError('Mask error') && !formName.controls[controlName].hasError('checkspace') && !formName.controls[controlName].hasError('required')) && (formName.controls[controlName].touched || isFormInvalid)">
+ Invalid Format{{customMessage?customMessage:''}}
+  </span>
+
+  <span class="custom-error-text"  [ngClass]="{'matMargin':mat}" *ngIf="(formName.controls[controlName].hasError('customMin') && !formName.controls[controlName].hasError('checkspace') && !formName.controls[controlName].hasError('required') && !formName.controls[controlName].hasError('pattern') && !formName.controls[controlName].hasError('min')) && (formName.controls[controlName].touched || isFormInvalid)">
+   {{formName.controls[controlName].errors.customMin}}
+  </span>
+
+  <span class="custom-error-text"  [ngClass]="{'matMargin':mat}" *ngIf="(formName.controls[controlName].hasError('customMatch') && !formName.controls[controlName].hasError('checkspace') && !formName.controls[controlName].hasError('required') && !formName.controls[controlName].hasError('pattern') && !formName.controls[controlName].hasError('min')) && (formName.controls[controlName].touched || isFormInvalid)">
+    {{formName.controls[controlName].errors.customMatch}}
+   </span>
+
+   <span class="custom-error-text"  [ngClass]="{'matMargin':mat}" *ngIf="(formName.controls[controlName].hasError('matDatepickerMax') && !formName.controls[controlName].hasError('checkspace') && !formName.controls[controlName].hasError('required') && !formName.controls[controlName].hasError('pattern') && !formName.controls[controlName].hasError('min')) && (formName.controls[controlName].touched || isFormInvalid)">
+    Max date is {{formName.controls[controlName].errors.matDatepickerMax.max | date:'dd/MM/yyyy'}}
+   </span>
+
+   <span class="custom-error-text"  [ngClass]="{'matMargin':mat}" *ngIf="(formName.controls[controlName].hasError('matDatepickerMin') && !formName.controls[controlName].hasError('checkspace') && !formName.controls[controlName].hasError('required') && !formName.controls[controlName].hasError('pattern') && !formName.controls[controlName].hasError('min')) && (formName.controls[controlName].touched || isFormInvalid)">
+    Min date is {{formName.controls[controlName].errors.matDatepickerMin.min | date:'dd/MM/yyyy'}}
+   </span>

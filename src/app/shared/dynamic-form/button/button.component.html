@@ -1,0 +1,15 @@
+<!-- <button type="button" class="btn waves-effect" [ngClass]="{' btn-danger':additionClass,'btn-primary':!additionClass}" [disabled] = "isdisable" (click)="apihitting?'':submit()" style="float:right; margin-right: 5px !important;" >{{apihitting?'':btnLabel}}
+<div *ngIf="apihitting" class="preloader pl-size-xs"  style="width:14px;height:14px">
+  <div class="spinner-layer pl-red-grey" style="border-color:#fff">
+    <div class="circle-clipper left">
+      <div class="circle"></div>
+
+    </div>
+    <div class="circle-clipper right">
+      <div class="circle"></div>
+    </div>
+  </div>  
+</div>
+</button>  -->
+
+<button  class="btn btn-outline-primary" (click)="apihitting?'':submit()" type="button" style="margin-right: 10px !important;">{{apihitting?'':btnLabel}}</button>

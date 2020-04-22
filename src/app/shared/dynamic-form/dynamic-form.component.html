@@ -1,0 +1,144 @@
+<div class="custom-fm">
+  <form [formGroup]="newForm" autocomplete="off" novalidate>
+    <div class="row dynamic-form">
+      <div *ngFor="let field of formField;let i = index"
+        class="{{field?.field_width && !field.hideField? field?.field_width :(!field.hideField ? 'col-md-3' : '')}}">
+        <div class="dynamic-common-form">
+        <div
+          *ngIf="(field.inputType == 'input' || field.inputType == 'password' || field.inputType == 'number') && !field.hideField">
+          <label class="dynamic-label"
+            [ngClass]="{'required': hasValidator(field.control_name, !field.hideField ? field.validations : [])}">{{field.label}}</label>
+
+          <input type="number" *ngIf="field.inputType == 'number'" formControlName="{{field.control_name}}">
+          <input type="{{field.inputType == 'input' ? 'text' : field.inputType}}"
+            formControlName="{{field.control_name}}" mask="{{field?.mask}}" [dropSpecialCharacters]="field?.dropSpecialChar"
+            [patterns]="field?.patterns"  *ngIf="field?.patterns" 
+            onfocus="this.removeAttribute('readonly');" readonly 
+            (keydown.space)="field.inputType == 'password' ? $event.preventDefault() : ''">
+
+          <input type="{{field.inputType == 'input' ? 'text' : field.inputType}}"
+            formControlName="{{field.control_name}}" 
+            onfocus="this.removeAttribute('readonly');" readonly
+            (keydown.space)="field.inputType == 'password' ? $event.preventDefault() : ''" mask="{{field?.mask}}"
+            [dropSpecialCharacters]="field?.dropSpecialChar"
+            *ngIf="!field?.patterns && (field.inputType == 'password' || field.inputType == 'input')" >
+        </div>
+
+        <label
+          *ngIf="(field.inputType == 'single-select' || field.inputType == 'multi-select' || field.inputType == 'editor' || field.inputType == 'slider' || field.inputType == 'textarea') && !field.hideField"
+          [ngClass]="{'required': hasValidator(field.control_name, !field.hideField ? field.validations : [])}" class="dynamic-label">{{field?.label}}</label>
+        <p-dropdown appendTo="body" filter="true" *ngIf="field.inputType == 'single-select' && !field.hideField"
+          [optionLabel]="label" placeholder="Choose" [options]="field?.options" [virtualScroll]="field.virtual" 
+          [formControl]="newForm.controls[field.control_name]" (onFocus)="onelementfocus($event,field)" [showClear]="field.showClear"></p-dropdown>
+
+        <p-multiSelect  appendTo="body" (onPanelHide)="field?.showcustomEvent ? customEventTriggered($event) : ''" *ngIf="field.inputType == 'multi-select' && !field.hideField" [options]="field?.options" filter="true"
+          [style]="{'width':'100%'}" formControlName="{{field.control_name}}" [virtualScroll]="field.virtual" maxSelectedLabels	="100"	>
+        </p-multiSelect>
+
+        <p-inputSwitch *ngIf="field.inputType == 'slider' && !field.hideField" formControlName="{{field.control_name}}"></p-inputSwitch>
+
+
+        <div *ngIf="field.inputType == 'radio' && !field.hideField">
+          <label [ngClass]="{'required': hasValidator(field.control_name, !field.hideField ? field.validations : [])}"
+            id="example-radio-group-label">{{field.placeholder}}</label>
+          <p-radioButton class="example-radio-group" name="{{field.control_name}}" *ngFor="let item of field.options"
+            [value]="item" formControlName="{{field.control_name}}"> {{item.label}}</p-radioButton>
+        </div>
+
+        <div *ngIf="field.inputType == 'multi-checkbox' && !field.hideField">
+          <label
+            [ngClass]="{'required': hasValidator(field.control_name, !field.hideField ? field.validations : [])}">{{field.label}}</label>
+          <p-checkbox name="{{field.control_name}}" *ngFor="let item of field.options" [value]="item"
+            formControlName="{{field.control_name}}">{{item.label}}</p-checkbox>
+        </div>
+
+        <div *ngIf="field.inputType == 'single-checkbox' && !field.hideField">
+          <p-checkbox binary="true" label="{{field.label}}" formControlName="{{field.control_name}}"></p-checkbox>
+        </div>
+
+        <div *ngIf="field.inputType == 'datepicker' && !field.hideField">
+          <label
+            [ngClass]="{'required': hasValidator(field.control_name, !field.hideField ? field.validations : [])}">{{field.label}}</label>
+          <p-calendar placeholder="Select" [readonlyInput]="true" showButtonBar="true" class="custom-cal-icon"
+            formControlName="{{field.control_name}}" appendTo="body" dateFormat="dd/mm/yy" [minDate]="field.min"
+            [maxDate]="field.max" [showIcon]="true"></p-calendar>
+        </div>
+        <div *ngIf="field.inputType == 'yearpicker' && !field.hideField">
+          <label
+            [ngClass]="{'required': hasValidator(field.control_name, !field.hideField ? field.validations : [])}">{{field.label}}</label>
+          <input  formControlName="{{field.control_name}}"  matInput readonly [matDatepicker]="picker" [min]="field.min"
+            [max]="field.max">
+          <mat-datepicker-toggle matSuffix [for]="picker" class="yearpicker">
+            <i class="fa fa-calendar" aria-hidden="true" matDatepickerToggleIcon style="color:black !important"></i>
+          </mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </div>
+        <div *ngIf="field.inputType == 'datetime' && !field.hideField">
+          <label
+            [ngClass]="{'required': hasValidator(field.control_name, !field.hideField ? field.validations : [])}">{{field.label}}</label>
+          <p-calendar placeholder="Select" [readonlyInput]="true" appendTo="body" class="custom-cal-icon"
+            formControlName="{{field.control_name}}" dateFormat="dd/mm/yy" [showTime]="true" [minDate]="field.min"
+            [maxDate]="field.max" [showIcon]="true" #datetime>
+            <p-footer>
+              <button type="button" class="btn btn-secondary waves-effect pull-right"
+                (click)="clearDate(field.control_name)">Clear</button>
+              <button type="button" class="btn btn-primary waves-effect pull-left"
+                (click)="submitDate()">Submit</button>
+            </p-footer>
+          </p-calendar>
+        </div>
+
+        <div *ngIf="field.inputType == 'clock' && !field.hideField">
+          <label
+            [ngClass]="{'required': hasValidator(field.control_name, !field.hideField ? field.validations : [])}">{{field.label}}</label>
+          <input atp-time-picker class="time-picker1" formControlName="{{field.control_name}}">
+        </div>
+
+        <div
+          *ngIf="(field.inputType == 'fixedDomain') && !field.hideField">
+          <label
+            [ngClass]="{'required': hasValidator(field.control_name, !field.hideField ? field.validations : [])}">{{field.label}}</label>
+            <div class="ui-g-12 ui-md-12" class="text-overflow-container " >
+              <div  class="ui-inputgroup">
+              <input class="col-sm-6" type="{{field.inputType == 'fixedDomain' ? 'text' : field.inputType}}"
+              formControlName="{{field.control_name}}" mask="{{field?.mask}}" [dropSpecialCharacters]="field?.dropSpecialChar" 
+              onfocus="this.removeAttribute('readonly');" readonly
+              (keydown.space)="field.inputType == 'password' ? $event.preventDefault() : ''">
+              <div class="col-sm-6 text-overflow-container " style="overflow: hidden;width: inherit;"  class="fixed-domain">
+              <span [title]="field.domainName" class="domain" style="font-weight: 700">@{{field.domainName}}</span>
+              </div>
+            </div>
+        </div>
+        </div>
+
+        <div *ngIf="field.inputType == 'editor' && !field.hideField">
+          <editor formControlName="{{field.control_name}}" [init]="tinyInitObj" [disabled]="field.disable"></editor>
+        </div>
+
+        <div *ngIf="field.inputType == 'textarea' && !field.hideField">
+            <textarea pInputTextarea  formControlName="{{field.control_name}}" rows="{{field.rows}}" [ngClass]="!field.rows?'textareaHeight':'textareaHeightUnset'" style="border:none; border-bottom:1px solid #a6a6a6 !important;" ></textarea>
+        </div>
+
+        <div *ngIf="field.inputType == 'daterangeformat' && !field.hideField">
+            <label
+            [ngClass]="{'required': hasValidator(field.control_name, !field.hideField ? field.validations : [])}">{{field.label}}</label>
+          <p-calendar #dateRangeFormat dateFormat="dd-mm-yy" class="custom-cal-icon" appendTo="body" formControlName="{{field?.control_name}}" [showIcon]="true" selectionMode="range" hideOnDateTimeSelect="true" [readonlyInput]="true" >
+                      
+            <p-footer>
+              <button type="button" class="btn btn-secondary waves-effect pull-right"
+             (click)="clearDateData(field?.control_name)">Clear</button>
+             <button type="button" class="btn btn-primary waves-effect pull-left"
+             (click)="createDateFilter()">Submit</button>
+          </p-footer>
+  
+          </p-calendar>
+        </div>
+        <app-error-message [formName]="newForm" [controlName]="field.control_name" [customControlName]="field.label"
+          [validateEqual]="field.validate_equal" [isFormInvalid]="isFormInvalid" *ngIf="!field.hideField"
+          [customMessage]="field.custom_msg"></app-error-message>
+          </div>
+      </div>
+    </div>
+
+  </form>
+</div>

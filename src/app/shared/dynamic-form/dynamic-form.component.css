@@ -1,0 +1,27 @@
+.required::after{
+    content: "*";
+    color: red;
+    font-size: 15px;
+    position: absolute;
+    top: -9px;
+}
+
+/* #time-picker-wrapper{
+    z-index: 1500 !important;
+} */
+
+.textareaHeight{
+    height: 2rem;
+}
+
+.textareaHeightUnset{
+    height: unset;
+}
+.fixed-domain{
+    overflow: hidden;
+    width: inherit;
+    padding-right: 5px;
+    background: #d8dbdc;
+    border: 1px solid #e2dede!important;
+    border-radius: 3px;
+}

@@ -1,0 +1,98 @@
+<aside class="left-navbar-section">
+  <div class="top-nav">
+  <span><img src="assets/img/logo.jpg"></span> 
+  <div class="nav-bar-icon"><i class="fas fa-bars" ></i></div> 
+  <div class="nav-bar-icon2"><i class="fas fa-times"></i></div> 
+  </div> 
+ 
+ <div class="nav-section">
+ 
+ <div id="cssmenu">
+ <ul *ngFor="let item of menuItems" >
+   <li routerLinkActive="active open" *ngIf="hasAccess(item)" [pTooltip]="showTooltip?item.module_name:''"><a [routerLink]="item?.routerLink"><i [class]="item?.icon" style="margin-right: 10px;"></i><b>{{item?.module_name}} </b><span></span></a> </li>
+ 
+   </ul>
+ </div>
+ 
+ </div>
+ </aside>
+ <div class="right-content-section">
+  <div class="right-nav">
+   <div class="r-content-nav">
+   <div class="row">  
+    <div class="col-7 col-sm-6 col-md-10">
+       <div class="mobile-menu" >
+    <i class="fas fa-bars"  style="color: black"></i> 
+    </div>
+    <div class="h2-heading" data-toggle="modal" data-target="#myModal"><h2>{{modulename}}</h2></div>
+  
+    </div>
+    <div class="col-5 col-sm-6 col-md-2 opd-l">
+    
+      <!-- <div class="user-cont-r" id="admin-login">
+      <div class = "media">
+        
+    
+      <div class = "media-body">
+      <h4 class = "media-heading">{{username}}<span>
+          <i class="fa fa-caret-down" style="font-size:15px"></i>
+      </span></h4>
+      </div>
+      </div>
+      <div class="country-tab logoutToggle" style="display: none;">
+        <ul>
+        
+           <li (click)="logout()">
+           <a style="color: white"><i class="fas fa-sign-out-alt"></i> Log out</a>
+          </li>
+       
+        </ul>
+      </div>
+  
+      </div> -->
+
+      <div class="dropdown head-dropdown">
+        <button class="dropdown-toggle" data-toggle="dropdown" style="cursor: pointer;width: 100%;display: flex;align-items: center" >
+          <div class="text-overflow-container usernameCls" style="overflow: hidden;width: 90%"> {{name}}</div>
+        <span class="caret"></span></button>
+        <ul class="dropdown-menu custom-d-logout">
+          <li (click)="logout($event)" style="cursor: pointer;"><a ><i class="fas fa-sign-out-alt" style="margin-right: 5px;"></i>Logout</a></li>
+          <li (click)="showChange()" style="cursor: pointer;"><a ><i class="fas fa-edit" style="margin-right: 5px;"></i>Change Password</a></li>
+        </ul>
+      </div>
+      
+      </div>
+    </div>
+  
+   </div>
+  </div> 
+
+  <div class="right-panel-main-db">
+      <!-- <div class="row"> -->
+        <div class="custom-y-md" style="min-height:calc(100vh - 75px);">
+          <!-- <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 pd-l-r">
+            <div class="backBtn" (click)="goBack();" pTooltip="Back" id="draggable" *ngIf="isDesktop"> <i style="font-size: 20px;" class="fa fa-reply" ></i></div> -->
+            <router-outlet></router-outlet>
+          <!-- </div>
+          </div> -->
+        <!-- </div> -->
+    <!-- <router-outlet></router-outlet> -->
+  
+  </div>
+  
+  </div>
+
+
+ <div class="copy-right">
+  © Copyright 2018 All Rights Reserved  
+  </div>
+
+  <p-dialog [blockScroll]=true *ngIf="display" [(visible)]="display" header="Change Password" [modal]="true" [responsive]="true" [style]="{width: '500px', minWidth: '200px'}" (onHide)="onCancelClick($event)">
+  <app-dynamic-form #form [compareValidators]="compareValidators" [formField]="formFields" class="form-dynamic" #form >
+  </app-dynamic-form>
+  <div class="custom-btn">
+    <app-button class="form-btn" [btnLabel]="'Save'" [apihitting]="apihitting" (submitEvent)="changePassword($event)">
+    </app-button>
+    <button class="btn btn-outline-default" type="button" (click)="onCancelClick($event)">Cancel</button>
+  </div>
+</p-dialog>

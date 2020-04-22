@@ -1,0 +1,227 @@
+import { Component, OnInit, Compiler, AfterViewInit, ViewChild } from '@angular/core';
+import { AuthService } from '../services/auth/auth.service';
+import { GlobalService } from '../services/global/global.service';
+import * as _ from 'underscore'
+import { Router } from '@angular/router';
+import { CookieService } from 'ngx-cookie';
+import { Validators } from '@angular/forms';
+import { compareValidators } from 'src/app/shared/dynamic-form/interface/form-field.interface';
+import { ToasterService } from '../services/toaster/toaster.service';
+declare var $:any;
+
+@Component({
+  selector: 'app-layout',
+  templateUrl: './layout.component.html',
+  styleUrls: ['./layout.component.css']
+})
+export class LayoutComponent implements OnInit, AfterViewInit{
+  modulename: any;
+  showTooltip: boolean;
+  isDesktop: boolean;
+  name: any;
+  display= false;
+  @ViewChild('form') form:any;
+  formFields:any=[];
+  apihitting: boolean;
+  compareValidators : compareValidators = {
+    equalFields: [
+      {
+        targetKey: 'confirm_password',
+        compareKey: 'newPassword',
+        compareKeyLabel:'Confirm Password'
+      },
+    ]
+  }
+  constructor(public authService: AuthService, public globalService: GlobalService,private router:Router,
+    private cookieService:CookieService,private toaster:ToasterService) {
+  }
+
+  ngOnInit() {
+    this.initializeForm();
+    this.name= this.authService.userInfo.value && this.authService.userInfo.value['name']
+    let ua = navigator.userAgent;
+    if (/Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|mobile|CriOS/i.test(ua))
+    this.isDesktop = false;
+    
+    else
+    this.isDesktop = true;
+    this.settoggle();
+  }
+
+  ngAfterViewInit(){
+    this.authService.completeUrl.subscribe(val => {
+      console.log(val, "compleeUrL");
+      _.each(this.menuItems, item => {
+        if (item['routerLink'] == val ||val.includes( item['routerLink'])) {
+          this.modulename = item.module_name;
+        }
+      })
+
+    })
+  }
+  
+
+  menuItems = [
+    {
+      module_name: 'Procurement Request',
+      icon: 'fas fa-cogs',
+      access_roles: ['ADMIN'],
+      routerLink: '/procurement'
+    },
+    {
+      module_name: 'Users',
+      icon: 'fa fa-users',
+      access_roles: ['ADMIN'],
+      routerLink: '/users'
+    },
+    {
+      module_name: 'Masters',
+      icon: 'fas fa-cogs',
+      access_roles: ['ADMIN'],
+      routerLink: '/master'
+    },
+  
+  ]
+
+  hasAccess(row) {
+    // console.log(row,this.authService.userInfo.value);
+    // return row && row.access_roles.indexOf(this.authService.userInfo.value && this.authService.userInfo.value.role) > -1 ? true : false;
+    return true
+  }
+
+  settoggle() {
+    var that = this;
+    $(".nav-bar-icon").click(function () {
+      that.showTooltip = !that.showTooltip;
+      $('.left-navbar-section').toggleClass('ad-lef-m');
+    })
+
+    $(".nav-bar-icon").click(function () {
+      $('.right-content-section').toggleClass('add-right-m');
+    })
+
+
+    $(".mobile-menu").click(function () {
+      $('.left-navbar-section').addClass('mobile-menu');
+    })
+
+    $(".nav-bar-icon2").click(function () {
+      $('.left-navbar-section').removeClass('mobile-menu');
+    })
+
+    
+    $("#cssmenu ul li").click(function () {
+      $('.left-navbar-section').removeClass('mobile-menu');
+    })
+
+    $("#admin-login").click(function () {
+      $(".country-tab").slideToggle();
+
+    });
+
+    $(".country-tab ul li").click(function () {
+      $(".country-tab").fadeOut("slow");
+
+    });
+
+    $("li#alert").click(function () {
+      $(".custom-alert-y").slideToggle();
+
+    });
+
+    $(document).ready(function () {
+      $('[data-toggle="tooltip"]').tooltip();
+    });
+
+  } 
+  logout(event){
+    this.globalService.deleteRequest('user/logout',{}).subscribe(
+      (res:any)=>{
+        if(res && res.sc==1){
+          if (this.cookieService.get('authToken')) {
+          this.cookieService.remove('authToken');
+          this.router.navigate(['/login'])
+
+         }
+      }
+    }
+    )
+  }
+
+  initializeForm(){
+    this.formFields  = [
+   
+    {
+      label: 'Old Password',
+      placeholder: 'Old Password',
+       control_name: 'oldPassword',
+       inputType: 'password',
+       initial_value: null,
+       validations: [Validators.required, Validators.minLength(6),Validators.maxLength(20)],
+       field_width: 'col-md-12',
+ 
+      },
+      {
+        label: 'New Password',
+        placeholder: 'New Password',
+         control_name: 'newPassword',
+         inputType: 'password',
+         initial_value: null,
+         validations: [Validators.required, Validators.minLength(6),Validators.maxLength(20)],
+         field_width: 'col-md-12',
+   
+        },
+        {
+          label: 'Confirm Password',
+           placeholder: 'Confirm Password',
+           control_name: 'confirm_password',
+           inputType: 'password',
+           initial_value: null,
+           validations: [Validators.required, Validators.minLength(6),Validators.maxLength(20)],
+           field_width: 'col-md-12',
+           validate_equal:'newPassword'
+     
+          },
+    ]
+  }
+
+  onCancelClick(event){
+    this.display = false;
+    this.form.isFormInvalid = false;
+    this.form.newForm.reset()
+  }
+
+
+  showChange(){
+    this.display = true;
+    console.log("hghghhghg",this.display);
+    
+  }
+
+  changePassword(event){
+    if(this.form.newForm.valid){
+      this.apihitting = true;
+      this.form.isFormInvalid = false
+      let obj={
+        oldPassword :this.form.newForm && this.form.newForm.value.oldPassword,
+        newPassword:this.form.newForm && this.form.newForm.value.newPassword,
+      }
+    this.globalService.postRequest('user/change-password',obj).subscribe(
+      (res:any)=>{
+        this.apihitting = false;
+        if(res && res.sc==1){
+        this.toaster.showToaster('success','Password Updated Successfully');
+        this.display = false;
+        }
+      },
+      (err:any)=>{
+        this.apihitting = false;
+      }
+    )
+  }
+  else{
+    this.form.isFormInvalid = true;
+  }
+}
+  
+}

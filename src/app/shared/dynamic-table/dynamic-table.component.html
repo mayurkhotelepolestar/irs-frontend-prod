@@ -1,0 +1,688 @@
+<form [formGroup]="filterForm" id="exportPdf" *ngIf="!isEditable">
+  
+  <div class="custom-table-section" [ngStyle]="{'height' : customHeight ? 'auto' : 'calc(100vh - 137px)'}">
+    <p-table #dt [columns]="columns" [value]="data" [lazy]="isLazyLoadData" (onLazyLoad)="loadDataLazy($event)"
+       [paginator]="isPaginator" [rowsPerPageOptions]="rowsPerPageOptions"
+      [totalRecords]="totalRecords" [rows]="rows" [(selection)]="selection" [resizableColumns]="true"
+      [reorderableColumns]="true" [scrollable]="true" [frozenWidth]="frozenWidth"
+      [globalFilterFields]="selectedColumnVisibility" [scrollHeight]="scrollHeight || 'calc(100vh - 290px)'"
+      columnResizeMode="expand" stateStorage="local" [stateKey]="stateKey" (onRowSelect)="onRowSelect($event)" (onRowUnselect)="onRowUnselect($event)"
+      [ngClass]="{'makeScroll': !(actionOptions && actionOptions.length) && !isRowWiseActionOptions && !isMultipleSelect}"
+      (onColResize)="onColumnResize($event)">
+
+      <div *ngIf="!isVariableHeight">
+        <ng-template pTemplate="colgroup" let-columns>
+          <colgroup>
+            <col *ngFor="let col of columns" style="width:150px">
+          </colgroup>
+        </ng-template>
+      </div>
+      <ng-template pTemplate="caption">
+
+        <div class="row" style="margin: 0; width: 100%;
+        display: table;">
+
+          <!-- <div class="col-md-9 col-12 mr_b" [ngClass]="{'custom-col-pd_0': !isDesktop}">
+            
+            <div class="row"> -->
+            <!-- <div class="btn-group custom-btn float-left">
+              <div class="dt-buttons ct-md">
+                <button class="dt-button buttons-copy buttons-html5 btn-info" *ngIf="isColVisibile"
+                  (click)="op1.toggle($event)" aria-controls="tableExport" [style]="{'width':'100%'}"
+                  pTooltip="Column Visibility" tooltipPosition="top" type="button">
+                  <span><i class="material-icons setting-btn" style="cursor:pointer">settings</i></span>
+                </button>
+
+                <p-overlayPanel #op1 appendTo="body">
+                  <p-multiSelect [options]="columnVisibility" [style]="{'width':'100%'}" filter="true"
+                    [(ngModel)]="selectedColumnVisibility" [ngModelOptions]="{standalone: true}"
+                    class="columnVisibility" (onChange)="selectedColumns($event)">
+                  </p-multiSelect>
+                </p-overlayPanel>
+
+                <div class='copied'></div>
+                <button *ngIf='isExport && !(!data || data?.length == 0) && isDesktop'
+                  class="dt-button buttons-copy buttons-html5" tabindex="0" aria-controls="tableExport"
+                  (click)="Copyapihitting?'':operationClicked('Export',$event, 'Copy')" type="button">
+                  <span>{{Copyapihitting?'':'Copy'}}</span>
+                  <div *ngIf="Copyapihitting" class="preloader pl-size-xs" style="width:14px;height:14px">
+                    <div class="spinner-layer pl-red-grey" style="border-color:#fff">
+                      <div class="circle-clipper left">
+                        <div class="circle"></div>
+
+                      </div>
+                      <div class="circle-clipper right">
+                        <div class="circle"></div>
+                      </div>
+                    </div>
+                  </div>
+                </button>
+                <button *ngIf='isExport && !(!data || data?.length == 0) && isDesktop'
+                  class="dt-button buttons-excel buttons-html5" tabindex="0" aria-controls="tableExport"
+                  (click)="Excelapihitting?'':operationClicked('Export',$event, 'Excel')"  type="button">
+                  <span>{{Excelapihitting?'':'Excel'}}</span>
+                  <div *ngIf="Excelapihitting" class="preloader pl-size-xs" style="width:14px;height:14px">
+                    <div class="spinner-layer pl-red-grey" style="border-color:#fff">
+                      <div class="circle-clipper left">
+                        <div class="circle"></div>
+
+                      </div>
+                      <div class="circle-clipper right">
+                        <div class="circle"></div>
+                      </div>
+                    </div>
+                  </div>
+                </button>
+                <button *ngIf='isExport && !(!data || data?.length == 0) && isDesktop'
+                  class="dt-button buttons-csv buttons-html5" tabindex="0" aria-controls="tableExport"
+                  (click)="CSVapihitting?'':operationClicked('Export' ,$event, 'CSV')"  type="button">
+                  <span>{{CSVapihitting?'':'CSV'}}</span>
+                  <div *ngIf="CSVapihitting" class="preloader pl-size-xs" style="width:14px;height:14px">
+                    <div class="spinner-layer pl-red-grey" style="border-color:#fff">
+                      <div class="circle-clipper left">
+                        <div class="circle"></div>
+
+                      </div>
+                      <div class="circle-clipper right">
+                        <div class="circle"></div>
+                      </div>
+                    </div>
+                  </div>
+                </button>
+                <button *ngIf='isExport && !(!data || data?.length == 0) && isDesktop'
+                  class="dt-button buttons-pdf buttons-html5" tabindex="0" aria-controls="tableExport"
+                  (click)="PDFapihitting?'':operationClicked('Export', $event , 'PDF')"  type="button">
+                  <span>{{PDFapihitting?'':'PDF'}}</span>
+                  <div *ngIf="PDFapihitting" class="preloader pl-size-xs" style="width:14px;height:14px">
+                    <div class="spinner-layer pl-red-grey" style="border-color:#fff">
+                      <div class="circle-clipper left">
+                        <div class="circle"></div>
+
+                      </div>
+                      <div class="circle-clipper right">
+                        <div class="circle"></div>
+                      </div>
+                    </div>
+                  </div>
+                </button>
+              </div>
+             
+            </div> -->
+
+
+            <div class="btn-group custom-btn"
+              *ngIf="!isDesktop && tableOperations && tableOperations.length && showMobileAction" style="float:left">
+              <div class="dt-buttons">
+                <button type="button"
+                  class="btn btn-border-radius btn-primary waves-effect dynamic-button dropdown-toggle"
+                  data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                  <span class="caret" style="vertical-align: -webkit-baseline-middle;"></span> Action
+                </button>
+                <ul class="dropdown-menu">
+                  <li *ngFor="let action of tableOperations" style="font-weight: 500;">
+                    <p *ngIf="isColVisibile && action?.icon && !(action?.showSelection)" style="margin: 2px;"
+                      class="overlayRow" (click)="operationClicked(action?.label)">
+                      <i *ngIf="!action.fa" class="material-icons">{{action?.icon}}</i>
+                      <i *ngIf="action.fa" class="{{action.icon}}" aria-hidden="true"></i>
+                      <span>{{action?.label}}</span>
+                    </p>
+                    <p *ngIf="isColVisibile && action?.icon && (action?.showSelection) && selection && selection.length"
+                      style="margin: 2px;" class="overlayRow" (click)="operationClicked(action?.label)">
+                      <i *ngIf="!action.fa" class="material-icons">{{action?.icon}}</i>
+                      <i *ngIf="action.fa" class="{{action.icon}}" aria-hidden="true"></i>
+                      <span>{{action?.label}}</span>
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+
+            <div class="float-left" *ngIf="isDesktop && tableOperations && tableOperations.length">
+              <span *ngFor="let action of tableOperations">
+
+                <div class="btn-group custom-btn" *ngIf="action?.icon" style="float:left">
+                  <div class="dt-buttons">
+                    <button *ngIf="!(action?.showSelection)" (click)="operationClicked(action?.label)" type="button"
+                      class="btn btn-border-radius btn-primary waves-effect dynamic-button" style="margin: 0;">
+                      <!-- <i *ngIf="!action.fa" class="material-icons">{{action?.icon}}</i> -->
+                      <i class="{{action.icon}}" aria-hidden="true"></i>
+                      <span>{{action?.label}}</span>
+                    </button>
+                    <button (click)="operationClicked(action?.label)"
+                      *ngIf="(action?.showSelection) && selection && selection.length" type="button"
+                      class="btn btn-border-radius bg-blue waves-effect dynamic-button" style="margin: 0;">
+                      <!-- <i *ngIf="!action.fa" class="material-icons">{{action?.icon}}</i> -->
+                      <i class="{{action.icon}}" aria-hidden="true"></i>
+                      <span>{{action?.label}}</span>
+                    </button>
+
+
+                  </div>
+                </div>
+
+              </span>
+            </div>
+
+            <div class="float-left custom-t-input caption-multiselect-calendar" style="display: flex;" *ngIf="tableOperations && tableOperations.length">
+              <span *ngFor="let action of tableOperations" style="margin: 0px;" [ngClass]="{'caption-multiselect-span': action == 'financialyr' || action.daterange && action.daterange.length}" [ngStyle]="{'text-align': action == 'financialyr' ? 'left' : 'inherit'}">
+                  <p-multiSelect class="caption-multiselect" *ngIf="action == 'financialyr'" [options]="financialYearList" filter="true"  [style]="{'width':'100%', 'padding' : '0 5px', 'background' : '#fbf9f9'}"
+                    (onChange)="operationClicked(action)" [(ngModel)]="financialyear" [ngModelOptions]="{standalone: true}" defaultLabel="Choose Financial Year">
+                  </p-multiSelect>
+        
+                <div *ngIf="action.daterange && action.daterange.length">
+                  <div *ngFor="let date of action.daterange;let i = index;" >
+                 <p-calendar #datetime class="custom-cal-icon rangefilter"  appendTo="body"  [showIcon]="true" selectionMode="range" [(ngModel)]="date.range"  [ngModelOptions]="{standalone: true}" dateFormat="dd-mm-yy" [readonlyInput]="true" [placeholder]="date.label" (onSelect)="dateSelected($event,date.range)" (onFocus)="closeCalendarOp($event)" (onClose)="closeCalendarOp($event)">
+                              
+                                  <p-footer>
+                                    <button type="button" class="btn btn-secondary waves-effect pull-right"
+                                   (click)="operationClicked(action,null);date.range=null;">Clear</button>
+                                   
+                                   <button type="button" class="btn btn-primary waves-effect pull-left"
+                                   (click)="createDateFilter();operationClicked(action,date.range)"  [disabled]="isDisableOp">{{firstDateSelectedOp?'Select Start Date':(secondDateSelectedOp?'Select End Date':'Submit')}}</button>
+                                </p-footer>
+                        
+                    </p-calendar>
+                  </div>
+                </div>
+        
+              </span>
+            </div>
+            
+          <!-- </div>
+          </div> -->
+          <div class="custom-search-table">
+            <!-- <i class="fa fa-search"></i> -->
+            <input type="text" pInputText size="50" placeholder="Search..."
+              (input)="dt.filterGlobal($event.target.value, 'contains')">
+          </div>
+        </div>
+      </ng-template>
+      <!-- <div>
+        <table> -->
+
+          <ng-template pTemplate="frozenheader">
+            <tr>
+              <th *ngIf="((actionOptions && actionOptions.length) || isRowWiseActionOptions) && !isVariableHeight"
+                style="height: 32px;width: 5em;">Action</th>
+              <th style="width: 3em; height: 34px;" *ngIf="isMultipleSelect">
+                <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+              </th>
+            </tr>
+            <tr *ngIf="isFilterRow">
+              <th *ngIf="((actionOptions && actionOptions.length) || isRowWiseActionOptions) && !isVariableHeight"
+                style="background: #fff !important;height: 34px;width: 5em;"></th>
+              <th *ngIf="isMultipleSelect" style="background: #fff !important;height: 34px;width: 3em;"></th>
+            </tr>
+            <tr *ngIf="loader?.progress$|async">
+              <td style="height:4px!important ;padding :0px !important"></td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="frozenbody" let-ri="rowIndex" let-rowData>
+            <tr>
+              <td *ngIf="((actionOptions && actionOptions.length) || isRowWiseActionOptions) && !isVariableHeight"
+                style="height: 32px;width: 5em;">
+                <div class="custome-action-btn">
+                  <span *ngIf="actionOptions && actionOptions?.length">
+                    <span *ngFor="let action of actionOptions" class="actionbtn1" (click)="onActionClicked($event, rowData,action)" [ngStyle]="{'background': action.color }">
+                      <i [class]="action?.icon"
+                      style="cursor: pointer" aria-hidden="true" 
+                      [pTooltip]="action?.label"></i>
+                      
+                    </span>
+                  </span>
+                  <span *ngIf="isRowWiseActionOptions">
+                    <span *ngFor="let action of rowData.actionOptions" class="actionbtn1" (click)="onActionClicked($event, rowData,action)" [ngStyle]="{'background': action.color }">
+                      <i [class]="action?.icon"
+                      style="cursor: pointer" aria-hidden="true" 
+                      [pTooltip]="action?.label"></i>
+                      
+                    </span>
+                  </span>
+                    <!-- <i pTooltip="More"  *ngIf="(rowData?.actionOptions && rowData?.actionOptions?.length) || (actionOptions && actionOptions.length)" (click)="op.toggle($event); onActionClicked($event, rowData)"
+                      class="fa fa-ellipsis-v" style="cursor:pointer;"></i> -->
+                
+                </div>
+              </td>
+              <td *ngIf="isMultipleSelect" style="width: 3em;">
+                <p-tableCheckbox [value]="rowData"></p-tableCheckbox>
+              </td>
+            </tr>
+          </ng-template>
+
+
+          <ng-template pTemplate="header" let-columns>
+            <tr class="main-header">
+
+              <!--  If variable height required on action  -->
+              <th *ngIf="((actionOptions && actionOptions.length) || isRowWiseActionOptions) && isVariableHeight"
+                style="width: 65px;">Action</th>
+
+              <th *ngFor="let col of columns" [pSortableColumn]="col?.columnKeyLabel" pResizableColumn pReorderableColumn
+                [ngStyle]=" {'width': col && col.smallWidth ? '150px' : 'inherit'}">
+                {{col?.label}}
+                <p-sortIcon [field]="col?.columnKeyLabel" ariaLabel="Activate to sort"
+                  ariaLabelDesc="Activate to sort in descending order"
+                  ariaLabelAsc="Activate to sort in ascending order">
+                </p-sortIcon>
+              </th>
+              <!-- <th style="width:7em" *ngIf="(actionOptions && actionOptions.length) || isRowWiseActionOptions">Action
+              </th> -->
+            </tr>
+
+            <tr *ngIf="isFilterRow" class="custom-t-input">
+              <th *ngIf="((actionOptions && actionOptions.length) || isRowWiseActionOptions) && isVariableHeight"
+                style="width: 65px; background: #fff !important;"></th>
+              <!-- <th *ngIf="isMultipleSelect" style="background: #fff !important;"></th> -->
+              <!-- <th *ngIf="showSerial" style="background: #fff !important;"></th> -->
+              <th *ngFor="let col of columns" style="background: #fff !important;">
+                <input formControlName="{{col?.filterKey}}" *ngIf="col?.filterType == 'input'" pInputText type="text"
+                  (input)="isLazyLoadData ? '' :dt.filter($event.target.value, col?.columnKeyLabel, 'contains')"
+                  style="width:100%">
+                <p-dropdown appendTo="body" formControlName="{{col?.filterKey}}" class="custom-select-section"
+                  *ngIf="col?.filterType == 'single-select'" [optionLabel]="label" filter="true"
+                  [options]="col?.dropdownArr" [style]="{'min-width':'100%'}"
+                  (onChange)="isLazyLoadData ? '' : dt.filter($event.value, col?.columnKeyId, 'equals')">
+                </p-dropdown>
+                <p-multiSelect appendTo="body" formControlName="{{col?.filterKey}}"
+                  *ngIf="col?.filterType == 'multi-select'" [options]="col?.dropdownArr" [filter]="true"
+                  [style]="{'width':'100%'}"
+                  (onChange)="isLazyLoadData ? '' : dt.filter($event.value, col?.columnKeyId, 'in')">
+                </p-multiSelect>
+                <p-calendar appendTo="body" *ngIf="col?.filterType == 'datepicker'"
+                  (onSelect)="isLazyLoadData ? '' :dateFilter($event,col?.columnKeyId,dt)"
+                  (onClearClick)="isLazyLoadData ? '' :dateFilter(null,col?.columnKeyId,dt)"
+                  class="custom-cal-icon"  [style]="{'width':'100%'}" formControlName="{{col?.filterKey}}" dateFormat="dd-mm-yy" [minDate]="col?.min"
+                  [maxDate]="col?.max" [showIcon]="true" showButtonBar="true"></p-calendar>
+                <div  *ngIf="col?.filterType == 'range'">
+                  <div style="display: flex; align-items: center;justify-content: space-evenly; height: 6px">
+                    <span style="color:black" *ngIf="filterForm.controls[col?.filterKey].value">Value > {{filterForm.controls[col?.filterKey].value}}</span>
+                    <!-- <i class="material-icons sliderIcon" *ngIf="filterForm.controls[col.filterKey].value" (click)="filterForm.controls[col.filterKey].value=null;dt.filter(null, col.columnKeyLabel, 'gt')" style="color:gray !important;">clear</i> -->
+                  </div>
+                    <p-slider [style]="{'width':'100%','margin-top':'8px'}" formControlName="{{col?.filterKey}}" [min]="0" [max]="100" (onChange)="dt.filter($event.value, col?.columnKeyLabel, 'gt');" ></p-slider>
+                </div>
+
+                    <p-calendar #datetime class="custom-cal-icon" *ngIf="col?.filterType == 'daterangepicker'" dateFormat="dd-mm-yy" appendTo="body" formControlName="{{col?.filterKey}}"  [style]="{'width':'100%'}" [showIcon]="true" [minDate]="col?.min" [maxDate]="col?.max" selectionMode="range"  [readonlyInput]="true" (onClose)="closeCalendar($event)" (onFocus)= closeCalendar($event)>
+                      
+                      <p-footer>
+                        <button type="button" class="btn btn-secondary waves-effect pull-right"
+                       (click)="clearDateData(col?.filterKey)">Clear</button>
+                       
+                       <button type="button" class="btn btn-primary waves-effect pull-left"
+                       (click)="createDateFilter();isLazyLoadData ? '' : dt.filter($event.value, col?.columnKeyId, 'equals') " [disabled]="isDisable">{{firstDateSelected?'Select Start Date':(secondDateSelected?'Select End Date':'Submit')}}</button>
+                    </p-footer>
+            
+                    </p-calendar>
+
+              </th>
+            </tr>
+            
+            <tr *ngIf="loader?.progress$|async">
+              <td [attr.colspan]="columns?.length" style="padding: 0px !important">
+                <p-progressBar [value]="loader?.progress$|async" [showValue]="false"></p-progressBar>
+              </td>
+            </tr>
+
+          </ng-template>
+          <ng-template pTemplate="body" let-rowData let-columns="columns" let-ri="rowIndex">
+
+
+
+            <tr [pSelectableRow]="rowData" [ngClass]="{'blockedClass':rowData?.isColorBlocked == 1,'successClass':rowData?.isColorSuccess == 1}">
+              <!-- <td *ngIf="isM/ultipleSelect">
+                <p-tableCheckbox [value]="rowData"></p-tableCheckbox>
+              </td> -->
+              <!-- <td *ngIf="showSerial">
+            {{ri + 1}}
+          </td> -->
+              <td *ngIf="((actionOptions && actionOptions.length) || isRowWiseActionOptions) && isVariableHeight"
+                style="width: 65px">
+                <div class="custome-action-btn">
+                  <span *ngIf="actionOptions && actionOptions?.length">
+                    <span  style="cursor: pointer" *ngFor="let action of actionOptions" class="actionbtn1" (click)="onActionClicked($event, rowData,action)" [ngStyle]="{'background': action.color }">
+                      <i [class]="action?.icon"
+                      aria-hidden="true" 
+                      [pTooltip]="action?.label"></i>
+                      
+                    </span>
+                  </span>
+                  <span *ngIf="isRowWiseActionOptions">
+                    <span style="cursor: pointer" *ngFor="let action of rowData.actionOptions" class="actionbtn1" (click)="onActionClicked($event, rowData,action)" [ngStyle]="{'background': action.color }">
+                      <i [class]="action?.icon"
+                       aria-hidden="true" 
+                      [pTooltip]="action?.label"></i>
+                      
+                    </span>
+                  </span>
+                    <!-- <i pTooltip="More"  *ngIf="(rowData?.actionOptions && rowData?.actionOptions?.length) || (actionOptions && actionOptions.length)" (click)="op.toggle($event); onActionClicked($event, rowData)"
+                      class="fa fa-ellipsis-v" style="cursor:pointer;"></i> -->
+                
+                </div>
+              </td>
+              <td #td *ngFor="let col of columns" [ngClass]="{'blockedClass':rowData?.isColorRed == 1 && col?.columnKeyLabel == rowData.coloredColumn ,'yellowClass':rowData.isColorYellow == 1 && col?.columnKeyLabel == rowData.coloredColumn,
+              'successClass':rowData.isColorGreen == 1 && col?.columnKeyLabel == rowData.coloredColumn}" class="text-overflow-container" style="overflow: hidden !important;"
+                [ngStyle]=" {'width': col && col.smallWidth ? '150px' : 'inherit'}">
+                <!-- [pTooltip]="rowData[col.columnKeyLabel]" -->
+                <span *ngIf="!col?.isClickable && !col?.ranking && !col?.isShare"
+                  [innerHTML]="(rowData[col?.columnKeyLabel]==null ? '' : rowData[col?.columnKeyLabel])"></span>
+                <span *ngIf="col?.ranking" (click)="col?.rankingClickAble ? rankingClicked(rowData,col) : ''">
+                  <ng-template #t let-fill="fill">
+                    <span class="table-star" [class.table-star-full]="fill === 100">
+                      <span class="table-star-half" [style.width.%]="fill">&#9733;</span>&#9733;
+                    </span>
+                  </ng-template>
+
+                  <ngb-rating [(rate)]="rowData[col?.columnKeyLabel]" [starTemplate]="t" [readonly]="true" max="5" [title]="rowData[col?.columnKeyLabel] || '0'">
+                  </ngb-rating>
+                </span>
+                <span *ngIf="col?.isClickable" [ngClass]="{'clickableLabel' : (isCustomClickable && col?.isClickable && rowData[col?.columnKeyLabel + 'isClickable']) || (!isCustomClickable && col?.isClickable)}" (click)="clickableItemClicked(rowData, col)"
+                  [innerHTML]="(rowData[col?.columnKeyLabel]==null ? '' : rowData[col?.columnKeyLabel])"></span>
+                <!-- <div *ngIf="col.isShare">
+                  <div>
+                  <fb-like url="https://michaelafoundation.com/wp-content/uploads/2017/07/we-are-hiring.png">
+                  </fb-like>
+                 
+                </div>
+                  <linkedin-share url="https://michaelafoundation.com/wp-content/uploads/2017/07/we-are-hiring.png&text={{rowData.jobdescription}} &linktype=socialnetworksharemodule:share+intent&url=https://polestarllp.com/network=facebook">
+                  </linkedin-share>
+                </div> -->
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage" let-columns>
+            <tr>
+              <td [attr.colspan]="columns?.length" style="text-align: center;">
+                <span *ngIf="columns && columns?.length">No records found</span>
+              </td>
+            </tr>
+          </ng-template>
+        <!-- </table>
+      </div> -->
+      <ng-template pTemplate="paginatorleft" let-state>
+        Total Records : {{state.totalRecords}}
+      </ng-template>
+    </p-table>
+  </div>
+</form>
+
+
+<!-- <div ngxCopyPaste #cp="copy" style="opacity: 0;">abc</div> -->
+
+<!-- <p-table #dt1 [colu32mns]="columns" [value]="CopyData" 
+   [rows]="rows" ngxCopyPaste #cp="copy">
+   
+    <ng-template pTemplate="header" let-columns >
+    <tr>
+    <th *ngFor="let col of columns" [pSortableColumn]="col.columnKeyLabel">
+    {{col.label}}
+    </th>
+    </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-rowData let-columns="columns">
+    <tr>
+    <td *ngFor="let col of columns">
+    <span>{{rowData[col.columnKeyLabel]}}</span>
+    </td>
+    </tr>
+    </ng-template>
+   </p-table> -->
+
+<form [formGroup]="editForm" autocomplete="off" novalidate *ngIf="isEditable && editForm">
+  <div class="custom-table-section" [ngStyle]="{'height' : customHeight ? 'auto' : 'calc(100vh - 137px)'}">
+    <p-table #et [columns]="columns" [value]="data" dataKey="id" editMode="row" class="user-table" [paginator]="true"
+      [scrollable]="true" [scrollHeight]="scrollHeight || 'calc(100vh - 290px)'"
+      [rowsPerPageOptions]="rowsPerPageOptions" [resizableColumns]="true" [reorderableColumns]="true"
+      [totalRecords]="totalRecords" [rows]="rows" class="custom-editable-table" stateStorage="local" [stateKey]="stateKey"
+      (onColResize)="onColumnResizeEditable($event)" [globalFilterFields]="colFlatArray">
+      <ng-template pTemplate="caption" let-rowData *ngIf="showAdd" style="border:none">
+        <!-- <div class="row"> -->
+        <div class="row" style="text-align:left">
+          <div class="col-md-8 col-6" style="margin-bottom: 0px;">
+          <button (click)="addRow()" type="button" class="btn btn-border-radius btn-primary waves-effect dynamic-button"
+            style="margin: 0;">
+            <i class="material-icons">add</i>
+            <span>Add</span>
+          </button>
+        </div>
+          <div class="col-md-4 col-6 custom-search-table" style="text-align: right;float:right">
+            <input type="text" pInputText size="50" placeholder="Search..."
+            (input)="et.filterGlobal($event.target.value, 'contains')">
+          </div>
+        </div>
+        
+       
+        <!-- <div style="text-align:left" *ngIf="showAddRow">
+            <button (click)="addRow1()" type="button" class="btn btn-border-radius btn-primary waves-effect dynamic-button" 
+              style="margin: 0;">
+              <i class="material-icons">add</i>
+              <span>Add Row</span>
+            </button>
+          </div> -->
+          
+      <!-- </div> -->
+      </ng-template>
+      <ng-template pTemplate="colgroup" let-columns>
+        <colgroup>
+          <col *ngFor="let col of columns" style="width:150px">
+          <col *ngIf="!hideActions" style="width:150px">
+        </colgroup>
+      </ng-template>
+      <ng-template pTemplate="header" let-columns>
+        <tr>
+          <th *ngIf="!hideActions" pResizableColumn>Action</th>
+
+          <th *ngFor="let col of columns" [pSortableColumn]="col?.control_name" pResizableColumn pReorderableColumn>
+            {{col?.label}}
+            <p-sortIcon [field]="col?.control_name" ariaLabel="Activate to sort"
+              ariaLabelDesc="Activate to sort in descending order" ariaLabelAsc="Activate to sort in ascending order">
+            </p-sortIcon>
+          </th>
+
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-rowData let-editing="editing" let-ri="rowIndex" let-columns="columns">
+        <tr [pEditableRow]="rowData" [ngClass]="{'blockedClass':rowData.isactive == 0}">
+          <td style="text-align:center" *ngIf="!hideActions" >
+            <div class="icon-button-demo">
+              <button title="Block" type="button" *ngIf="!editing && hasProp(rowData, 'isactive',1)&& showBlockUnblock"
+                pCancelEditableRow class="btn bg-red waves-effect" (click)="changeStatus(rowData, ri,0)">
+                <i class="material-icons">block</i>
+              </button>
+              <button title="Unblock" type="button"
+                *ngIf="!editing && hasProp(rowData, 'isactive',0) && showBlockUnblock" pCancelEditableRow
+                class="btn bg-red waves-effect" (click)="changeStatus(rowData, ri,1)">
+                <i class="material-icons">done</i>
+              </button>
+              <button title="Edit" type="button" *ngIf="!editing && hasProp(rowData, 'isactive',1)" pInitEditableRow
+                class="btn btn-primary waves-effect" #editButton (click)="onRowEditInit(rowData,ri)">
+                <i class="material-icons">edit</i>
+              </button>
+              <button title="Save" type="button" *ngIf="(editing && hasProp(rowData, 'isactive',1))" pSaveEditableRow [disabled]="!editForm.valid"
+                class="btn bg-green waves-effect" (click)="rowEditSave(rowData,ri)">
+                <i class="material-icons">done</i>
+              </button>
+              <button title="Cancel" type="button" *ngIf="(editing && hasProp(rowData, 'isactive',1))" pCancelEditableRow
+                class="btn bg-red waves-effect" #cancelbutton (click)="onRowEditCancel(rowData, ri)">
+                <i class="material-icons">cancel</i>
+              </button>
+              <button title="Delete" type="button" *ngIf="!editing && hasProp(rowData, 'isactive',1) && showDelete" pCancelEditableRow
+              class="btn bg-red waves-effect" #deletebutton (click)="deleteRow(rowData, ri)">
+              <i class="material-icons">delete</i>
+            </button>
+            </div>
+          </td>
+          <td *ngFor="let col of columns" #tablecell class="text-overflow-container"
+            style="overflow: hidden !important;">
+            <p-cellEditor>
+              <ng-template pTemplate="input">
+                <div *ngIf="(col?.inputType == 'input' || col?.inputType == 'password' || col?.inputType == 'number') && !col?.hideField">
+                  <input type="number" *ngIf="col?.inputType == 'number'" style="font-size:12px;height:2rem;"
+                    formControlName="{{col?.control_name}}">
+                  <input type="{{col?.inputType == 'input' ? 'text' : col?.inputType}}"
+                    formControlName="{{col?.control_name}}" style="font-size:12px;height:2rem;" mask="{{col?.mask}}"
+                    [patterns]="col?.patterns" *ngIf="col?.patterns" [dropSpecialCharacters]="col?.dropSpecialChar" onfocus="this.removeAttribute('readonly');" readonly
+                    (keydown.space)="col?.inputType == 'password' ? $event.preventDefault() : ''">
+                  <input type="{{col?.inputType == 'input' ? 'text' : col?.inputType}}" onfocus="this.removeAttribute('readonly');" readonly
+                    formControlName="{{col?.control_name}}" style="font-size:12px;height:2rem;" mask="{{col?.mask}}"
+                    *ngIf="!col?.patterns && (col?.inputType == 'password' || col?.inputType == 'input')"
+                    [dropSpecialCharacters]="col?.dropSpecialChar"
+                    (keydown.space)="col?.inputType == 'password' ? $event.preventDefault() : ''">
+                </div>
+                <div *ngIf="col?.inputType == 'editor' && !col?.hideField">
+                  <editor formControlName="{{col?.control_name}}" [init]="tinyInitObj" [disabled]="col?.disable"></editor>
+                </div>
+                <p-dropdown placeholder="Choose" appendTo="body" filter="true" *ngIf="col?.inputType == 'single-select' && !col?.hideField" [virtualScroll]="col?.virtual" 
+                  [optionLabel]="label" [style]="{'min-width':'100%'}" [options]="col?.options"
+                  [formControl]="editForm.controls[col?.control_name]">
+                </p-dropdown>
+
+                <p-multiSelect placeholder="Choose" appendTo="body" *ngIf="col?.inputType == 'multi-select' && !col?.hideField" [virtualScroll]="col?.virtual" 
+                  [options]="col?.options" filter="true" [style]="{'width':'100%'}"
+                  formControlName="{{col?.control_name}}">
+                </p-multiSelect>
+
+                <div *ngIf="col?.inputType == 'datepicker' && !col?.hideField">
+                  <p-calendar class="custom-cal-icon" formControlName="{{col?.control_name}}" dateFormat="dd/mm/yy"
+                    [minDate]="col?.min" [maxDate]="col?.max" [showIcon]="true" showButtonBar="true"></p-calendar>
+                </div>
+
+
+                <div *ngIf="col?.inputType == 'textarea' && !col?.hideField">
+                  <textarea pInputTextarea formControlName="{{col?.control_name}}"
+                    style="border:none; border-bottom:1px solid #ddd !important"></textarea>
+                </div>
+
+                <div *ngIf="col?.inputType == 'clock' && !col?.hideField">
+                  <input atp-time-picker formControlName="{{col?.control_name}}" style="font-size:12px;height:2rem;">
+                </div>
+                <app-error-message [formName]="editForm" [controlName]="col?.control_name"
+                  [customControlName]="col?.label" [validateEqual]="col?.validate_equal" [isFormInvalid]="!editForm.valid"
+                  class="master-error">
+                </app-error-message>
+
+
+              </ng-template>
+              <ng-template pTemplate="output">
+                <span *ngIf="col?.showInputType && col?.showInputType == 'password'">*********</span>
+
+                <span [innerHTML]="(rowData[col?.control_name]==null ? '' : rowData[col?.control_name])"
+                  *ngIf="!col?.showInputType || col?.showInputType == 'input'"></span>
+
+                <p-multiSelect placeholder="Choose" appendTo="body"
+                  *ngIf="col?.showInputType && col?.showInputType=='multi-select'" [options]="col?.options" filter="true" [virtualScroll]="true" itemSize="30"
+                  [style]="{'width':'100%'}" [(ngModel)]="rowData[col?.control_name]"
+                  [ngModelOptions]="{standalone: true}" disabled="true">
+                </p-multiSelect>
+
+                <p-dropdown placeholder="Choose" appendTo="body" filter="true"
+                  *ngIf="col?.showInputType &&col?.showInputType=='single-select'" [optionLabel]="label"
+                  [options]="col?.options" [(ngModel)]="rowData[col?.control_name]" [style]="{'min-width':'100%'}" [virtualScroll]="true" itemSize="30"
+                  [ngModelOptions]="{standalone: true}" disabled="true"></p-dropdown>
+
+                <span *ngIf="col?.showInputType &&col?.showInputType=='ranking'">
+                  <ng-template #t let-fill="fill">
+                    <span class="table-star" [class.table-star-full]="fill === 100">
+                      <span class="table-star-half" [style.width.%]="fill">&#9733;</span>&#9733;
+                    </span>
+                  </ng-template>
+
+                  <ngb-rating [(rate)]="rowData[col?.control_name]" [starTemplate]="t" [readonly]="true" max="5" [title]="rowData[col?.control_name] || '0'">
+                  </ngb-rating>
+                </span>
+              </ng-template>
+            </p-cellEditor>
+          </td>
+
+
+        </tr>
+      </ng-template>
+      <!-- <ng-template pTemplate="summary" let-rowData *ngIf="showAdd" style="border:none">
+        <div style="text-align:left">
+          <button (click)="addRow()" type="button" class="btn btn-border-radius btn-primary waves-effect dynamic-button"
+            style="margin: 0;">
+            <i class="material-icons">add</i>
+            <span>Add</span>
+          </button>
+        </div>
+      </ng-template> -->
+      <ng-template pTemplate="emptymessage" let-columns>
+        <tr>
+          <td [attr.colspan]="!hideActions? columns?.length +1 : columns?.length" style="text-align: center;">
+            <span *ngIf="columns && columns?.length">No records found</span>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="paginatorleft" let-state>
+        Total Records : {{state.totalRecords}}
+      </ng-template>
+    </p-table>
+  </div>
+</form>
+
+
+<!-- <p-overlayPanel #op appendTo="body">
+  <div class="overlay-div">
+    <span *ngIf="actionOptions && actionOptions?.length">
+      <span *ngFor="let action of actionOptions">
+        <p *ngIf="!action?.shareButton" class="overlayRow" (click)="actionClicked(action, op)">
+          <i *ngIf="!action.fa" class="material-icons">{{action.icon}}</i>
+          <i *ngIf="action.fa" class="{{action.icon}}" aria-hidden="true"></i>
+          <span style="margin-left: 3px;">{{action.label}}</span>
+        </p>
+        <p *ngIf="action?.shareButton" class="overlayRow" (click)="actionClicked(action, op)">
+          <i *ngIf="!action.fa" class="material-icons">{{action.icon}}</i>
+          <i *ngIf="action.fa" class="{{action.icon}}" aria-hidden="true"></i>
+          <span style="margin-left: 3px;" P>{{action.label}}</span>
+        </p>
+      </span>
+    </span>
+    <span *ngIf="isRowWiseActionOptions">
+      <span *ngFor="let action of rowActionOptions">
+        <p *ngIf="!action?.shareButton" class="overlayRow" (click)="actionClicked(action, op)">
+          <i *ngIf="!action.fa" class="material-icons" >{{action.icon}}</i>
+          <i *ngIf="action.fa" class="{{action.icon}}" aria-hidden="true" ></i>
+          <span style="margin-left: 3px;">{{action.label}}</span>
+        </p>
+        <p *ngIf="action?.shareButton" class="overlayRow" (click)="actionClicked(action, op)">
+          <i *ngIf="!action.fa" class="material-icons">{{action.icon}}</i>
+          <i *ngIf="action.fa" class="{{action.icon}}" aria-hidden="true"></i>
+          <span style="margin-left: 3px;">{{action.label}}</span>
+        </p>
+      </span>
+    </span>
+    <span *ngIf="!(actionOptions && actionOptions?.length) && !(rowActionOptions && rowActionOptions?.length)">
+      No actions available
+    </span>
+  </div>
+</p-overlayPanel> -->
+
+
+<!-- <p-overlayPanel #op1 appendTo="body">
+  <p-multiSelect [options]="columnVisibility" filter="true" [style]="{'width':'100%'}"
+    [(ngModel)]="selectedColumnVisibility" [ngModelOptions]="{standalone: true}" class="columnVisibility"
+    (onChange)="selectedColumns($event); changeColspan();">
+  </p-multiSelect>
+</p-overlayPanel> -->
+
+<p-dialog header="Add" [(visible)]="displayDialog" [responsive]="true" showEffect="fade" [modal]="true"
+  [style]="{ minWidth: '400px',maxWidth:'700px'}" class="masterDialog" [maximizable]="true" *ngIf="displayDialog"
+  [blockScroll]="true" [baseZIndex]="101" (onHide)="delete()">
+  <div class="custom-scroll-p">
+    <div class="row">
+      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <div class="card" style="box-shadow: none !important; padding-bottom:10px;">
+          <div class="body">
+            <div class="custom-btn-u" style="float:right">
+              <app-dynamic-form #addForm [compareValidators]="compareValidators" [formField]="columnsOnAdd?columnsOnAdd:columns">
+              </app-dynamic-form>
+              <app-button btnLabel="Submit" [apihitting]="isCurrentFormInvalid" (submitEvent)="save('add',$event)">
+              </app-button>
+              <button type="button" style="float: right; margin-right: 5px !important;
+    " class="btn btn-default waves-effect" (click)="delete()">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</p-dialog>

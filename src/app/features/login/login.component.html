@@ -1,0 +1,66 @@
+<div class="login-bg">
+  <div class="custom-lg-auto">
+
+    <!-- <form method="post"> -->
+    <div class="row">
+      <div class="col-md-6" style="padding: 0px;">
+        <div class="login-left-panel">
+          <div class="logo"> <img src="assets/img/logo.png"> </div>
+          <img src="assets/img/login-img.png" style="max-width: 100%;">
+
+        </div>
+      </div>
+
+      <div class="col-md-6" style="padding: 0px;" *ngIf="!isresetpasswordForm">
+        <div class="login-right-panel">
+          <h2> Login </h2>
+          <div class="row" style="margin:0px">
+            <app-dynamic-form [formField]="formFields" (keyup.enter)="submitLoginForm($event)"  #loginForm>
+            </app-dynamic-form>
+
+            <div class="col-md-12 l-btn p-l-0 p-r-0">
+              <button type="submit" (click)="submitLoginForm($event)" stye="cursor:pointer">Login</button>
+              <!-- <app-submit-button style="cursor: pointer;" btnLabel="Log In" [apihitting]="apihitting" (submitEvent)="save($event)" [animatedButton]="true" [errorFlag]="errorFlag"></app-submit-button> -->
+              
+            </div>
+
+            <div class="col-xs-6 col-md-6 p-l-0 p-r-0">
+              <div class="checkbox">
+                <label> <p-checkbox class="example-checkbox-group" value="Yes" [(ngModel)]="ifRemember"></p-checkbox> <span>Remember me</span></label>
+              </div>
+            </div>
+
+            <div class="col-xs-6 col-md-6 p-l-0 p-r-0">
+              <div class="checkbox f-p" id="forgot-click"><a style="cursor: pointer;" (click)="isresetpasswordForm = true">Forgot Password</a></div>
+            </div>
+
+            <!-- <div class="col-sm-12 p-l-0 p-r-0">
+              <div class="rty">Not having an account ? <a routerLink="/signup">Register As Agency</a></div>
+            </div> -->
+
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6" style="padding: 0px;" *ngIf="isresetpasswordForm">
+        <div class="login-right-panel">
+          <h2> Reset Password </h2>
+          <div class="row" style="margin:0px">
+            <div class="col-md-12 l-btn p-l-0 p-r-0">
+              <app-dynamic-form [formField]="resetpasswordformFields" (keyup.enter)="submitResetPassword($event)" #resetpasswordForm>
+              </app-dynamic-form>
+            </div>            
+            <div class="col-md-12 l-btn p-l-0 p-r-0">   
+              <button type="submit" (click)="submitResetPassword($event)" stye="cursor:pointer">Submit</button>                   
+            </div>
+            <div class="col-xs-6 col-md-6 p-l-0 p-r-0"></div>
+            <div class="col-xs-6 col-md-6 p-l-0 p-r-0">
+              <div class="checkbox f-p" id="forgot-click"><a (click)="showLoginForm()" style="cursor: pointer;">Back to Login</a></div>
+            </div>   
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

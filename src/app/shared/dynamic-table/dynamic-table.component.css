@@ -1,0 +1,22 @@
+/* ::ng-deep .ui-multiselect-label-container {
+    display: none;
+  }
+  
+  ::ng-deep .columnVisibility.ui-multiselect {
+    display: inline;
+  }
+
+  ::ng-deep .ui-multiselect-trigger{
+    display: none;
+  } */
+
+
+
+  ::ng-deep .ui-datatable-scrollable-view .ui-datatable-scrollable-body {
+    min-height: 400px;
+    border: 1px solid #D5D5D5;
+}
+
+.custom-cal i{
+  z-index: 1;  position: absolute; top: 5px !important;
+ }
