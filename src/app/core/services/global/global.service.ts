@@ -42,6 +42,10 @@ export class GlobalService {
     return this.httpClient.delete(environment.apiUrl + url, body);
   }
 
+  putRequest(url, body) {
+    return this.httpClient.put(environment.apiUrl + url, body)
+  }
+
   postRequestBlob(url, body, type?) {
     return this.httpClient.post(environment.apiUrl + url, body, { responseType: 'blob' })
   }
