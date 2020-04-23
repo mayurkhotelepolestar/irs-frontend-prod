@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { FormField } from 'src/app/shared/dynamic-form/interface/form-field.interface';
+import { FormField, compareValidators } from 'src/app/shared/dynamic-form/interface/form-field.interface';
 import { Validators } from '@angular/forms';
 import { GlobalService } from 'src/app/core/services/global/global.service';
 import { Router } from '@angular/router';
@@ -15,7 +15,19 @@ export class LoginComponent implements OnInit, AfterViewInit {
   apihitting = false
   @ViewChild('loginForm') loginForm;
   @ViewChild('resetpasswordForm') resetpasswordForm;
+  @ViewChild('otpform') otpform;
   isresetpasswordForm = false;
+  isotpform = false;
+  isloginform = true;
+  compareValidators : compareValidators = {
+    equalFields: [
+      {
+        targetKey: 'confirm_password',
+        compareKey: 'newPassword',
+        compareKeyLabel:'Confirm Password'
+      },
+    ]
+  }
   formFields : FormField[] = [
     {
       label: 'Email ID',
@@ -49,8 +61,44 @@ export class LoginComponent implements OnInit, AfterViewInit {
         field_width: 'col-md-12',
    
       },
+  
     ]
+    otpfields:FormField[]=[
+      {
+        label: 'OTP',
+        placeholder: 'OTP',
+         control_name: 'otp',
+         inputType: 'password',
+         initial_value: null,
+         validations: [Validators.required, Validators.minLength(6),Validators.maxLength(6)],
+         field_width: 'col-md-12',
+   
+        },
+        {
+          label: 'New Password',
+          placeholder: 'New password',
+           control_name: 'newPassword',
+           inputType: 'password',
+           initial_value: null,
+           validations: [Validators.required, Validators.minLength(6),Validators.maxLength(20)],
+           field_width: 'col-md-12',
+     
+          },
+          {
+            label: 'Confirm Password',
+            placeholder: 'Confirm password',
+             control_name: 'confirm_password',
+             inputType: 'password',
+             initial_value: null,
+             validations: [Validators.required, Validators.minLength(6),Validators.maxLength(20)],
+             field_width: 'col-md-12',
+             validate_equal: 'newPassword'
+       
+            },
+    ]
+  
   ifRemember: any;
+  email: any;
     constructor(private globalService :GlobalService,private route:Router,private toaster:ToasterService,private cookieService:CookieService) { }
     ngOnInit() {
   }
@@ -81,19 +129,29 @@ export class LoginComponent implements OnInit, AfterViewInit {
   }
 
   submitResetPassword(){
-    if(this.resetpasswordForm && this.resetpasswordForm.newForm.valid){
-      this.globalService.postRequest('',this.resetpasswordForm && this.resetpasswordForm.newForm.value).subscribe(
+    if((this.resetpasswordForm && this.resetpasswordForm.newForm.valid) || this.email){
+     this.resetpasswordForm? this.resetpasswordForm.isFormInvalid = false:'';
+      this.email = (this.resetpasswordForm && this.resetpasswordForm.newForm && this.resetpasswordForm.newForm.value['email']) || this.email
+      this.globalService.postRequest('user/forgot-password',(this.resetpasswordForm && this.resetpasswordForm.newForm.value) || {email:this.email}).subscribe(
         (res:any)=>{
           if(res && res.sc==1){
-
+            this.isotpform = true;
+            this.isresetpasswordForm = false;
+            this.isloginform = false
+            this.toaster.showToaster('success',res.result && res.result.message)
           }
         }
       )
+    }
+    else{
+     this.resetpasswordForm? this.resetpasswordForm.isFormInvalid = true:'';
     }
   }
 
   showLoginForm(){
     this.isresetpasswordForm = false;
+    this.isloginform = true;
+    this.isotpform = false;
    
   }
   storeCookieData() {
@@ -122,5 +180,29 @@ export class LoginComponent implements OnInit, AfterViewInit {
       this.ifRemember = this.cookieService.get("remember");
     }
   }
+
+  submitotpform(event){
+    if(this.otpform && this.otpform.newForm.valid){
+      this.otpform.isFormInvalid = false;
+      let obj = this.otpform.newForm && this.otpform.newForm.value;
+      console.log(this.resetpasswordForm,'compareValidators');
+      obj['email'] = this.email
+      this.globalService.putRequest('user/reset-password',obj).subscribe(
+        (res:any)=>{
+          if(res && res.sc==1){
+            this.isotpform = false;
+            this.isresetpasswordForm = false;
+            this.isloginform = true;
+            this.toaster.showToaster('success',res.result && res.result.message)
+          }
+        }
+      )
+    }
+    else{
+      this.otpform.isFormInvalid = true;
+    }
+  }
+
+
 
 }
