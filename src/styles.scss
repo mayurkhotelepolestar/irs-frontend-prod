@@ -1757,4 +1757,12 @@ p-dialog .ui-dialog .ui-dialog-titlebar{
   body .ui-progressbar{
     height: 5px !important;
   }
+
+  .user .ui-table .ui-table-scrollable-wrapper{
+    height: calc(100vh - 211px) !important
+  }
   
+  body .ui-chkbox .ui-chkbox-box .ui-chkbox-icon{
+    font-size: 18px !important;
+  }
+ 

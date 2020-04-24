@@ -1,4 +1,4 @@
-<app-dynamic-table [columns]="userColumn"  [data]=""
+<app-dynamic-table  class ="user" [columns]="userColumn"  [data]="userList"
 [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)"
 (onActionClick)="onActionClick($event)" [isRowWiseActionOptions]="true"  [isFilterRow]="true"></app-dynamic-table>
 
@@ -8,7 +8,7 @@
     </app-dynamic-form>
     <div class="custom-btn">
         <app-button class="form-btn" [btnLabel]="'Save'" [apihitting]="apihitting"
-            (submitEvent)="submitUser($event)">
+            (submitEvent)="edit?editUser($event):addUser($event)">
         </app-button>
         <button class="btn btn-outline-default" type="button" (click)="onCancelClick($event)">Cancel</button>
     </div>

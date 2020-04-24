@@ -64,6 +64,28 @@ export class MasterComponent implements OnInit {
         filterType: 'input',
         filterKey: 'name'
       },
+      {
+        label: 'Category Name',
+        columnKeyLabel: 'name',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name'
+      },
+      {
+        label: 'Type',
+        columnKeyLabel: 'typeText',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name'
+      },
+      {
+        label: 'Status',
+        columnKeyLabel: 'statusTxt',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name'
+      },
+      
     ]
 
     this.subcategoryColumn = [
@@ -289,7 +311,7 @@ export class MasterComponent implements OnInit {
         label: 'Vendor Code',
         placeholder: 'Vendor Code',
         control_name: 'code',
-        inputType: 'input',
+        inputType: 'input', 
         initial_value: null,
         validations: [Validators.required, Validators.maxLength(100)],
         field_width: 'col-md-6'
@@ -340,7 +362,7 @@ export class MasterComponent implements OnInit {
           control_name: 'code',
           inputType: 'input',
           initial_value: null,
-          validations: [Validators.required, Validators.maxLength(100)],
+          validations: [Validators.maxLength(100)],
           field_width: 'col-md-6'
         },
     ]
@@ -486,12 +508,12 @@ export class MasterComponent implements OnInit {
     }
 
     else if(event && event.action && (event.action.label=='Activate' ||  event.action.label=='Deactivate') ){
-      this.changeConsultantStatus(event.rowData,event.action.label)
+      this.changeStatus(event.rowData,event.action.label)
     }
 
   }
 
-  changeConsultantStatus(row, type) {
+  changeStatus(row, type) {
     let obj = {
       masterType: this.master,
       id: row && row.id && row.id.toString(),

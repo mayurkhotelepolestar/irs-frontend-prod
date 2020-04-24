@@ -2,6 +2,8 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { Validators } from '@angular/forms';
 import { GlobalService } from 'src/app/core/services/global/global.service';
 import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
+import * as _ from 'underscore'
+import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
 
 @Component({
   selector: 'app-users',
@@ -16,11 +18,22 @@ export class UsersComponent implements OnInit {
   display: boolean;
   apihitting = false
   @ViewChild('form') form:any;
-  constructor(private globalService:GlobalService,private toaster:ToasterService) { }
+  userList: any;
+  rowData: any;
+  constructor(private globalService:GlobalService,private toaster:ToasterService,private sweetAlert:SweetAlertService) { 
+    this.getColumns();
+    this.getUserList().then(
+      val=>{
+        this.initializeForm();
+      }
+    )
+    .catch(err=>err);
+ 
+  }
 
   ngOnInit(): void {
-    this.getColumns();
-    this.initializeForm();
+    
+     
   }
 
   getColumns(){
@@ -31,7 +44,7 @@ export class UsersComponent implements OnInit {
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
-        smallWidth:true,
+        
       },
       {
         label: 'Email',
@@ -39,15 +52,7 @@ export class UsersComponent implements OnInit {
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
-        smallWidth:true,
-      },
-      {
-        label: 'Contact No',
-        columnKeyLabel: 'contact_no',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'name',
-        smallWidth:true,
+        
       },
       {
         label: 'Levels',
@@ -55,15 +60,15 @@ export class UsersComponent implements OnInit {
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
-        smallWidth:true,
+        
       },
       {
         label: 'Role',
-        columnKeyLabel: 'role',
+        columnKeyLabel: 'rolename',
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
-        smallWidth:true,
+        
       },
       {
         label: 'HOD',
@@ -71,7 +76,7 @@ export class UsersComponent implements OnInit {
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name', 
-        smallWidth:true,
+        
       },
       {
         label: 'BU Name',
@@ -79,7 +84,7 @@ export class UsersComponent implements OnInit {
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
-        smallWidth:true,
+        
       },
       {
         label: 'CFO',
@@ -87,7 +92,7 @@ export class UsersComponent implements OnInit {
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
-        smallWidth:true,
+        
       },
       {
         label: 'GCFO',
@@ -95,47 +100,47 @@ export class UsersComponent implements OnInit {
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
-        smallWidth:true,
+        
       },
       {
         label: 'Cost Admin 1',
-        columnKeyLabel: 'name',
+        columnKeyLabel: 'cost_admin1_name',
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
-        smallWidth:true,
+        
       },
       {
         label: 'Cost Admin 2',
-        columnKeyLabel: 'name',
+        columnKeyLabel: 'cost_admin2_name',
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
-        smallWidth:true,
+        
       },
       {
         label: 'IT-1',
-        columnKeyLabel: 'name',
+        columnKeyLabel: 'it_l1_name',
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
-        smallWidth:true,
+        
       },
       {
         label: 'IT-2',
-        columnKeyLabel: 'name',
+        columnKeyLabel: 'it_l2_name',
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
-        smallWidth:true,
+        
       },
       {
         label: 'IT-3',
-        columnKeyLabel: 'name',
+        columnKeyLabel: 'it_l3_name',
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
-        smallWidth:true,
+        
       },
     ]
   }
@@ -149,7 +154,7 @@ export class UsersComponent implements OnInit {
         inputType: 'input',
         initial_value: null,
         validations: [Validators.required, Validators.maxLength(100)],
-        field_width: 'col-md-6'
+        field_width: 'col-md-12'
       },
       {
         label: 'Email',
@@ -158,16 +163,16 @@ export class UsersComponent implements OnInit {
         inputType: 'input',
         initial_value:null,
         validations: [Validators.required, Validators.pattern(this.globalService.emailPattern)],
-        field_width: 'col-md-6'
+        field_width: 'col-md-3'
       },
       {
-        label: 'Contact Number',
-        placeholder: 'Contact Number',
-        control_name: 'contact_no',
+        label: 'Level',
+        placeholder: 'Level',
+        control_name: 'level',
         inputType: 'number',
-        initial_value: null,
-        validations: [Validators.required, Validators.pattern(this.globalService.phonePattern)],
-        field_width: 'col-md-6'
+        initial_value:null,
+        validations: [Validators.required,Validators.min(1),Validators.max(10)],
+        field_width: 'col-md-3'
       },
       {
         label: 'Role',
@@ -177,89 +182,89 @@ export class UsersComponent implements OnInit {
         initial_value: '1',
         options:[{label:'User',value:'1'},{label:'Admin',value:'2'}],
         validations: [Validators.required],
-        field_width: 'col-md-6'
+        field_width: 'col-md-3'
       },
       {
         label: 'BU',
         placeholder: 'BU',
-        control_name: 'bu',
+        control_name: 'bu_id',
         inputType: 'single-select',
-        options:[],
-        validations: [Validators.required],
-        field_width: 'col-md-6'
+        options:_.filter(this.userList,item=>item.status==1),
+        validations: [],
+        field_width: 'col-md-3'
       },
       {
         label: 'HOD',
         placeholder: 'HOD',
-        control_name: 'hod',
+        control_name: 'hod_id',
         inputType: 'single-select',
-        options:[],
-        validations: [Validators.required],
-        field_width: 'col-md-6'
+        options:_.filter(this.userList,item=>item.status==1),
+        validations: [],
+        field_width: 'col-md-3'
       },
       {
         label: 'CFO',
         placeholder: 'CFO',
-        control_name: 'cfo',
+        control_name: 'cfo_id',
         inputType: 'single-select',
-        options:[],
-        validations: [Validators.required],
-        field_width: 'col-md-6'
+        options:_.filter(this.userList,item=>item.status==1),
+        validations: [],
+        field_width: 'col-md-3'
       },
       {
-        label: 'CGFO',
-        placeholder: 'CGFO',
-        control_name: 'cgfo',
+        label: 'GCFO',
+        placeholder: 'GCFO',
+        control_name: 'gcfo_id',
         inputType: 'single-select',
-        options:[],
-        validations: [Validators.required],
-        field_width: 'col-md-6'
+        options:_.filter(this.userList,item=>item.status==1),
+        validations: [],
+        field_width: 'col-md-3'
       },
       {
         label: 'Cost Admin 1',
         placeholder: 'Cost Admin 1',
-        control_name: 'costadmin1',
+        control_name: 'cost_admin1_id',
         inputType: 'single-select',
-        options:[],
-        validations: [Validators.required],
-        field_width: 'col-md-6'
+        options:_.filter(this.userList,item=>item.status==1),
+        validations: [],
+        field_width: 'col-md-3'
       },
       {
         label: 'Cost Admin 2',
         placeholder: 'Cost Admin 2',
-        control_name: 'costadmin2',
+        control_name: 'cost_admin2_id',
         inputType: 'single-select',
-        options:[],
-        validations: [Validators.required],
-        field_width: 'col-md-6'
+        options:_.filter(this.userList,item=>item.status==1),
+        validations: [],
+        field_width: 'col-md-3'
       },
       {
         label: 'IT-1',
         placeholder: 'IT-1',
-        control_name: 'it1',
+        control_name: 'it_l1_id',
         inputType: 'single-select',
-        options:[],
-        validations: [Validators.required],
-        field_width: 'col-md-6'
+        options:_.filter(this.userList,item=>item.status==1),
+        validations: [],
+        field_width: 'col-md-3'
       },
 
       {
         label: 'IT-2',
         placeholder: 'IT-2',
-        control_name: 'it2',
+        control_name: 'it_l2_id',
         inputType: 'single-select',
-        options:[],
-        validations: [Validators.required],
-        field_width: 'col-md-6'
+        options:_.filter(this.userList,item=>item.status==1),
+        validations: [],
+        field_width: 'col-md-3'
       },
       {
         label: 'IT-3',
         placeholder: 'IT-3',
-        control_name: 'it3',
+        control_name: 'it_l3_id',
         inputType: 'single-select',
-        options:[],
-        validations: [Validators.required],
-        field_width: 'col-md-6'
+        options:_.filter(this.userList,item=>item.status==1),
+        validations: [],
+        field_width: 'col-md-3'
       }
     ]
   }
@@ -272,8 +277,50 @@ export class UsersComponent implements OnInit {
   }
 
   onActionClick(event){
-   this.edit = true;
+    if (event && event.action && event.action.label == 'Edit') {
+      this.edit = true;
+      this.display = true;
+      this.rowData = event.rowData
+     event.rowData =  _.omit(event.rowData,'createdAt','updatedAt','password')
+      for(var key in event.rowData){
+        event.rowData[key] = event.rowData[key] && event.rowData[key].toString();
+      }
+      console.log(event.rowData,this.form,"hhhhh");
+      
+      setTimeout(() => {
+        this.form.newForm.patchValue(event.rowData)
+      }, 100);
+
+    }
+
+    else if(event && event.action && (event.action.label=='Activate' ||  event.action.label=='Deactivate') ){
+      this.changeStatus(event.rowData,event.action.label)
+    }
   }
+
+  changeStatus(row, type) {
+    let obj = {
+      masterType: 'user',
+      id: row && row.id && row.id.toString(),
+      status: type=='Activate'?'1':'2'
+    }
+      this.sweetAlert.confirm('Are you sure you want to '+ type + ' this user?').then(
+        val=>{
+          this.globalService.patchRequest('master/update-status', obj).subscribe(
+            (res: any) => {
+              if (res && res.sc == 1) {
+                this.toaster.showToaster("success",'User ' + type + "d " + " Successfully");
+                this.getUserList().then(
+                  val=>{
+                    this.initializeForm();
+                  }
+                )
+                .catch(err=>err)
+        }
+      }
+      )
+  })
+}
 
   onCancelClick(event){
     this.display = false;
@@ -281,15 +328,20 @@ export class UsersComponent implements OnInit {
     this.form && this.form.newForm && this.form.newForm.reset();
   }
 
-  submitUser(event){
+  addUser(event){
     if(this.form && this.form.newForm && this.form.newForm.valid){
       this.apihitting = true;
       this.form.isFormInvalid = false;
-      this.globalService.postRequest('',this.form.newForm && this.form.newForm.value).subscribe(
+      this.globalService.postRequest('master/create-user',this.form.newForm && this.form.newForm.value).subscribe(
         (res:any)=>{
           this.apihitting = false;
           if(res && res.sc==1){
-            this.toaster.showToaster('success',"User added successfully")
+            this.toaster.showToaster('success',"User added successfully");
+            this.display = false;
+            this.getUserList().then(val=>{
+              this.initializeForm();
+            })
+            .catch(err=>err);
           }
         },
         err=>this.apihitting = false
@@ -298,6 +350,57 @@ export class UsersComponent implements OnInit {
     else{
       this.form.isFormInvalid = true;
     }
+  }
+
+  editUser(event){
+    if(this.form && this.form.newForm && this.form.newForm.valid){
+      this.apihitting = true;
+      this.form.isFormInvalid = false;
+      let obj = this.form.newForm && this.form.newForm.value;
+      obj['id'] = this.rowData && this.rowData.id;
+      obj['masterType'] = 'user'
+      this.globalService.putRequest('master/update',obj).subscribe(
+        (res:any)=>{
+          this.apihitting = false;
+          if(res && res.sc==1){
+            this.toaster.showToaster('success',"User edited successfully");
+            this.display = false;
+            this.getUserList().then(val=>{
+              this.initializeForm();
+            })
+            .catch(err=>err);
+          }
+        },
+        err=>this.apihitting = false
+      )
+    }
+    else{
+      this.form.isFormInvalid = true;
+    }
+  }
+
+
+  getUserList(){
+   return new Promise((resolve,reject)=>{
+    this.globalService.getRequest('master/get-users').subscribe(
+      (res:any)=>{
+        if(res.sc==1){
+         this.userList = res.result;
+        _.each(this.userList,item=>{
+          item.label = item.name;
+          item.value = item.id && item.id.toString()
+          item.rolename = item.role==2?'Admin':'User';
+          item.status==1?item.isColorBlocked = 0:item.isColorBlocked=1;
+          item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Deactivate',color:'#e89da2'}, { icon: 'fas fa-edit', label: 'Edit' ,color:'#72b5b7'}] : [{ icon: 'fa fa-check-circle', label: 'Activate',color:'#94d3ac' }];
+          resolve();
+        })
+      }
+    },
+    err=>{
+      reject()
+    }
+    )
+   })
   }
 
 }
