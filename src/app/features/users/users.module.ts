@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { UsersComponent } from './users.component';
+import { SharedModule } from 'src/app/shared/shared.module';
 
 
 @NgModule({
@@ -13,6 +14,7 @@ import { UsersComponent } from './users.component';
         RouterModule.forChild([
         {path: '', component: UsersComponent}
         ]),
+        SharedModule
     ],
     providers: [],
     bootstrap: []

@@ -1563,7 +1563,17 @@ body .ui-paginator .ui-paginator-first, body .ui-paginator .ui-paginator-prev, b
 
 
 .actionbtn1{
-  padding: 2px !important;
+  padding: 3px 5px 2px 2px !important;
+  
+
+}
+.blockedClass {
+  background-color: #ec8e96 !important;
+  color: #000000 !important;
+}
+.text-overflow-container {
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
 }
 
 // .actionbtn1 i {
@@ -1737,5 +1747,14 @@ p-dialog .ui-dialog .ui-dialog-titlebar{
   body .ui-toast .ui-toast-message.ui-toast-message-success .ui-toast-close-icon{
     color: #155724 !important;
     font-size: 1em !important;
+  }
+
+  .custom_loader {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+  }
+  body .ui-progressbar{
+    height: 5px !important;
   }
   

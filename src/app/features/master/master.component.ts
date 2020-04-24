@@ -4,6 +4,7 @@ import { GlobalService } from 'src/app/core/services/global/global.service';
 import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
 import { MasterService } from 'src/app/core/services/master/master.service';
 import * as _ from 'underscore'
+import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
 
 @Component({
   selector: 'app-master',
@@ -12,7 +13,6 @@ import * as _ from 'underscore'
 })
 export class MasterComponent implements OnInit {
   columns: any = [];
-  actionOptions = [{ icon: 'fas fa-edit', label: 'Edit', color: '#f8b195' }];
   tableOptions = [{ icon: 'fas fa-plus-circle', label: 'Add', showSelection: false }]
   data: any;
   tabIndex: number = 0;
@@ -29,7 +29,10 @@ export class MasterComponent implements OnInit {
   vendorColumn: { label: string; columnKeyLabel: string; columnKeyId: string; filterType: string; filterKey: string; }[];
   vendorFormArr: any;
   rowData: any;
-  constructor(private globalservice: GlobalService, private toaster: ToasterService, private masterService: MasterService) {
+  projectColumn: any[];
+  projectFromArr: any[];
+  locationFromArr: any[];
+  constructor(private globalservice: GlobalService, private toaster: ToasterService, private masterService: MasterService,private sweetAlert :SweetAlertService) {
     this.getColumn();
     this.assignFormArray('category')
   }
@@ -158,6 +161,33 @@ export class MasterComponent implements OnInit {
           filterKey: 'name'
         },
       ]
+
+      this.projectColumn=[
+        {
+          label: 'Name',
+          columnKeyLabel: 'name',
+          columnKeyId: 'value',
+          filterType: 'input',
+          filterKey: 'name'
+        },
+        {
+          label: 'Project Code',
+          columnKeyLabel: 'code',
+          columnKeyId: 'value',
+          filterType: 'input',
+          filterKey: 'name'
+        },
+      ]
+     this.locationColumn=[
+      {
+        label: 'Name',
+        columnKeyLabel: 'name',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name'
+      }, 
+     ]
+
 
   }
 
@@ -294,6 +324,39 @@ export class MasterComponent implements OnInit {
 
     ]
 
+    this.projectFromArr=[
+        {
+          label: 'Project Name',
+          placeholder: 'Project Name',
+          control_name: 'name',
+          inputType: 'input',
+          initial_value: null,
+          validations: [Validators.required, Validators.maxLength(100)],
+          field_width: 'col-md-6'
+        },
+        {
+          label: 'Project Code',
+          placeholder: 'Project Code',
+          control_name: 'code',
+          inputType: 'input',
+          initial_value: null,
+          validations: [Validators.required, Validators.maxLength(100)],
+          field_width: 'col-md-6'
+        },
+    ]
+
+    this.locationFromArr=[
+      {
+        label: 'Name',
+        placeholder: 'Name',
+        control_name: 'name',
+        inputType: 'input',
+        initial_value: null,
+        validations: [Validators.required, Validators.maxLength(100)],
+        field_width: 'col-md-12'
+      },
+    ]
+
     switch (this.tabIndex) {
       case 0: {
         this.formArray = this.categoryFormArr;
@@ -308,6 +371,16 @@ export class MasterComponent implements OnInit {
       }
       case 2: {
         this.formArray = this.vendorFormArr
+        this.getMasterData(type);
+        break;
+      }
+      case 3:{
+        this.formArray = this.projectFromArr;
+        this.getMasterData(type);
+        break;
+      }
+      case 4:{
+        this.formArray = this.locationFromArr;
         this.getMasterData(type);
         break;
       }
@@ -412,7 +485,31 @@ export class MasterComponent implements OnInit {
 
     }
 
+    else if(event && event.action && (event.action.label=='Activate' ||  event.action.label=='Deactivate') ){
+      this.changeConsultantStatus(event.rowData,event.action.label)
+    }
+
   }
+
+  changeConsultantStatus(row, type) {
+    let obj = {
+      masterType: this.master,
+      id: row && row.id && row.id.toString(),
+      status: type=='Activate'?'1':'2'
+    }
+      this.sweetAlert.confirm('Are you sure you want to '+ type + ' this master?').then(
+        val=>{
+          this.globalservice.patchRequest('master/update-status', obj).subscribe(
+            (res: any) => {
+              if (res && res.sc == 1) {
+                this.toaster.showToaster("success",this.master+" master " + type + "d " + " Successfully");
+                this.getMasterData(this.master)
+        }
+      }
+      )
+  })
+}
+
 
   getMasterData(master) {
     this.masterService.getMaster(master).then(
@@ -420,7 +517,9 @@ export class MasterComponent implements OnInit {
         this.data = JSON.parse(JSON.stringify(res));
         _.each(this.data, item => {
           if (item.type)
-            item.typeText = item.type == 1 ? 'Standard' : 'Non-Standard'
+          item.typeText = item.type == 1 ? 'Standard' : 'Non-Standard'
+           item.status==1?item.isColorBlocked = 0:item.isColorBlocked=1;
+          item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Deactivate',color:'#e89da2'}, { icon: 'fas fa-edit', label: 'Edit' ,color:'#72b5b7'}] : [{ icon: 'fa fa-check-circle', label: 'Activate',color:'#94d3ac' }]
         })
       }
     )

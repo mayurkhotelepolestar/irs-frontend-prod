@@ -65,7 +65,7 @@ export class LayoutComponent implements OnInit, AfterViewInit{
     {
       module_name: 'Procurement Request',
       icon: 'fas fa-cogs',
-      access_roles: ['ADMIN'],
+      access_roles: ['ADMIN','USER'],
       routerLink: '/procurement'
     },
     {
@@ -85,7 +85,7 @@ export class LayoutComponent implements OnInit, AfterViewInit{
 
   hasAccess(row) {
     // console.log(row,this.authService.userInfo.value);
-    // return row && row.access_roles.indexOf(this.authService.userInfo.value && this.authService.userInfo.value.role) > -1 ? true : false;
+    return row && row.access_roles.indexOf(this.authService.userInfo.value && this.authService.userInfo.value.role_name) > -1 ? true : false;
     return true
   }
 

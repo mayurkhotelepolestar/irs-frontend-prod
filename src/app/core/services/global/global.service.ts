@@ -50,6 +50,9 @@ export class GlobalService {
     return this.httpClient.post(environment.apiUrl + url, body, { responseType: 'blob' })
   }
 
+  patchRequest(url, body) {
+    return this.httpClient.patch(environment.apiUrl + url, body)
+  }
   downloadFile(filename, filepath) {
     this.postRequestBlob('downloadFile', {
       url: filepath

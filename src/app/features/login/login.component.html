@@ -15,11 +15,11 @@
         <div class="login-right-panel">
           <h2> Login </h2>
           <div class="row" style="margin:0px">
-            <app-dynamic-form [formField]="formFields" (keyup.enter)="submitLoginForm($event)"  #loginForm>
+            <app-dynamic-form [formField]="formFields" (keyup.enter)="apihiting?'':submitLoginForm($event)"  #loginForm>
             </app-dynamic-form>
 
             <div class="col-md-12 l-btn p-l-0 p-r-0">
-              <button type="submit" (click)="submitLoginForm($event)" stye="cursor:pointer">Login</button>
+              <button type="submit" (click)="apihiting?'':submitLoginForm($event)" stye="cursor:pointer">Login</button>
               <!-- <app-submit-button style="cursor: pointer;" btnLabel="Log In" [apihitting]="apihitting" (submitEvent)="save($event)" [animatedButton]="true" [errorFlag]="errorFlag"></app-submit-button> -->
               
             </div>
@@ -47,11 +47,11 @@
           <h2> Reset Password </h2>
           <div class="row" style="margin:0px">
             <div class="col-md-12 l-btn p-l-0 p-r-0">
-              <app-dynamic-form [formField]="resetpasswordformFields" (keyup.enter)="submitResetPassword($event)" #resetpasswordForm>
+              <app-dynamic-form [formField]="resetpasswordformFields" (keyup.enter)="apihiting?'':submitResetPassword($event)" #resetpasswordForm>
               </app-dynamic-form>
             </div>            
             <div class="col-md-12 l-btn p-l-0 p-r-0">   
-              <button type="submit" (click)="submitResetPassword($event)" stye="cursor:pointer">Submit</button>                   
+              <button type="submit" (click)="apihiting?'':submitResetPassword($event)" stye="cursor:pointer">Submit</button>                   
             </div>
             <div class="col-xs-6 col-md-6 p-l-0 p-r-0"></div>
             <div class="col-xs-6 col-md-6 p-l-0 p-r-0">
@@ -66,15 +66,15 @@
           <h2> OTP </h2>
           <div class="row" style="margin:0px">
             <div class="col-md-12 l-btn p-l-0 p-r-0">
-              <app-dynamic-form [compareValidators]="compareValidators" [formField]="otpfields" (keyup.enter)="submitotpform($event)" #otpform>
+              <app-dynamic-form [compareValidators]="compareValidators" [formField]="otpfields" (keyup.enter)="apihiting?'':submitotpform($event)" #otpform>
               </app-dynamic-form>
             </div>   
             <div class="col-xs-6 col-md-6 p-l-0 p-r-0"></div>
             <div class="col-xs-6 col-md-6 p-l-0 p-r-0">
-              <div class="checkbox f-p" id="forgot-click"><a (click)="submitResetPassword($event)" style="cursor: pointer;">Resend OTP</a></div>
+              <div class="checkbox f-p" id="forgot-click"><a (click)="apihiting?'':submitResetPassword($event)" style="cursor: pointer;">Resend OTP</a></div>
             </div>           
             <div class="col-md-12 l-btn p-l-0 p-r-0">   
-              <button type="submit" (click)="submitotpform($event)" stye="cursor:pointer">Submit</button>                   
+              <button type="submit" (click)="apihiting?'':submitotpform($event)" stye="cursor:pointer">Submit</button>                   
             </div>
             
           </div>

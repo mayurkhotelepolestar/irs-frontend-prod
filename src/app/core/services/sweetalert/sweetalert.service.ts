@@ -7,6 +7,7 @@ import Swal from 'sweetalert2'
 })
 
 export class SweetAlertService {
+  value: any;
 
   constructor() { }
 
@@ -89,7 +90,7 @@ export class SweetAlertService {
     return Swal.fire({
       // title: 'Are you sure?',
       text: title,
-      type: 'question',
+      icon: 'question',
       showCancelButton: true,
       showCloseButton: true,
       confirmButtonColor: '#3085d6',
@@ -136,8 +137,7 @@ export class SweetAlertService {
     })
   }
 
-  selectSweetAlert(title: string, confirmButtonText?: string, inputOptions?: {}, inputPlaceholder?: string, istextarea?: Boolean, isrequired?: Boolean): Promise<any> {
-    console.log("ggggggggggggggggggggggg", inputOptions)
+  selectSweetAlert(title: string, confirmButtonText?: string,cancelButtonText?:string,inputOptions?: {}, inputPlaceholder?: string, istextarea?: Boolean, isrequired?: Boolean): Promise<any> {
     return Swal.fire({
       title: title,
       input: istextarea ? 'textarea' : 'select',
@@ -146,26 +146,31 @@ export class SweetAlertService {
       showCancelButton: true,
       showCloseButton: true,
       inputValidator: (value) => {
-        if (!value && isrequired) {
+        console.log(this.value,"dddddddddddddddd");
+        
+        if ((!value && isrequired)) {
           return 'Please fill the field!';
-        } else if (value.length > 500) {
+        }
+         else if (value.length > 500) {
           return 'Maxlength is 500';
+       
         }
       },
       confirmButtonColor: '#3085d6',
       allowOutsideClick: false,
       cancelButtonColor: '#d33',
-      cancelButtonText: 'Cancel',
+      cancelButtonText: cancelButtonText || 'Cancel',
       confirmButtonText: confirmButtonText || 'Yes',
     }).then((result) => {
       console.log("result slect", result)
       if (result.value) {
-        return Promise.resolve(result.value);
+        return Promise.resolve(result);
       }
       else {
         return Promise.reject(result);
       }
     })
+    .catch(err=>err)
   }
   showAlertDocs(alertData) {
     // alertData.showCancelbtn  = alertData.showCancelbtn  ? true : false;
@@ -240,4 +245,46 @@ export class SweetAlertService {
       }
     })
   }
+
+  uploadFile(){
+   return Swal.fire({
+      title: 'Please add comment for tenant',
+      html:'<input id="swal-input1" class="swal2-input">',
+      input: 'file',
+      inputAttributes: {
+        accept: 'image/*',
+        'aria-label': 'Upload your profile picture'
+      },
+      focusConfirm: true,
+      preConfirm: (value) => {
+       return  document.getElementById('swal-input1').innerText;
+        // if ((!value)) {
+        //   return 'Please fill the field!';
+        // }
+        //  else if (value.length > 500) {
+        //   return 'Maxlength is 500';
+        // }
+      }
+      
+    }).then(
+      (result=>{
+  
+           console.log(result,"resultttttttt");
+           
+      })
+    )
+    
+    // if (file) {
+    //   const reader = new FileReader()
+    //   reader.onload = (e) => {
+    //     Swal.fire({
+    //       title: 'Your uploaded picture',
+    //       imageUrl: e.target.result,
+    //       imageAlt: 'The uploaded picture'
+    //     })
+    //   }
+    //   reader.readAsDataURL(file)
+    // }
+  }
+  
 }

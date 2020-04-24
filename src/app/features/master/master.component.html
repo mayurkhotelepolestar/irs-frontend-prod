@@ -1,43 +1,74 @@
-
 <div class="popup-master-project-tyu">
     <ul class="nav nav-pills" id="myTab" role="tablist">
         <li class="nav-item">
-            <a class="nav-link " (click)="data=null;tabIndex=0;assignFormArray('category')" id="home-tab" data-toggle="tab" href="#category" role="tab"
-                aria-controls="home" aria-selected="true" [ngClass]="{'active show': tabIndex==0}">Category</a>
+            <a class="nav-link " (click)="tabIndex=0;data=null;assignFormArray('category')" id="home-tab"
+                data-toggle="tab" href="#category" role="tab" aria-controls="home" aria-selected="true"
+                [ngClass]="{'active show': tabIndex==0}">Category</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" (click)="data=null;tabIndex=1;assignFormArray('sub_category')" id="profile-tab" data-toggle="tab" href="#subcategory" role="tab"
-                aria-controls="profile" aria-selected="false" [ngClass]="{'active show': tabIndex==1}">Sub-Category</a>
+            <a class="nav-link" (click)="tabIndex=1;data=null;assignFormArray('sub_category')" id="profile-tab"
+                data-toggle="tab" href="#subcategory" role="tab" aria-controls="profile" aria-selected="false"
+                [ngClass]="{'active show': tabIndex==1}">Sub-Category</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" (click)="data=null;tabIndex=2;assignFormArray('vendor')" id="profile-tab" data-toggle="tab" href="#vendor" role="tab"
-                aria-controls="profile" aria-selected="false" [ngClass]="{'active show': tabIndex==2}">Vendor</a>
+            <a class="nav-link" (click)="tabIndex=2;data=null;assignFormArray('vendor')" id="profile-tab"
+                data-toggle="tab" href="#vendor" role="tab" aria-controls="profile" aria-selected="false"
+                [ngClass]="{'active show': tabIndex==2}">Vendor</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" (click)="tabIndex=3;data=null;assignFormArray('project')" id="profile-tab"
+                data-toggle="tab" href="#project" role="tab" aria-controls="profile" aria-selected="false"
+                [ngClass]="{'active show': tabIndex==3}">Project</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" (click)="tabIndex=4;data=null;assignFormArray('location')" id="profile-tab"
+                data-toggle="tab" href="#location" role="tab" aria-controls="profile" aria-selected="false"
+                [ngClass]="{'active show': tabIndex==4}">Location</a>
         </li>
     </ul>
     <div class="tab-content" id="myTabContent" style="margin-top: 8px;">
-        <div class="tab-pane fade" id="category" role="tabpanel" aria-labelledby="home-tab"
+        <div class="tab-pane fade" id="category" *ngIf="tabIndex==0" role="tabpanel" aria-labelledby="home-tab"
             [ngClass]="{' in active show': tabIndex==0}">
-            <app-dynamic-table [columns]="columns" [data]="data" [actionOptions]="actionOptions" [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)" (onActionClick)="onActionClick($event)"></app-dynamic-table>
+            <app-dynamic-table [columns]="columns" [data]="data" [tableOptions]="tableOptions"
+                (onOperationClick)="onOperationClick($event)" (onActionClick)="onActionClick($event)"  [isFilterRow]="true"
+                [isRowWiseActionOptions]="true"></app-dynamic-table>
         </div>
         <div class="tab-pane fade" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
             [ngClass]="{' in active show': tabIndex==1}">
-            <app-dynamic-table [columns]="subcategoryColumn" [data]="data" [actionOptions]="actionOptions" [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)" (onActionClick)="onActionClick($event)"></app-dynamic-table>
+            <app-dynamic-table [columns]="subcategoryColumn" *ngIf="tabIndex==1" [data]="data"
+                [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)"
+                (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
         </div>
         <div class="tab-pane fade" id="vendor" role="tabpanel" aria-labelledby="home-tab"
-        [ngClass]="{' in active show': tabIndex==2}">
-        <app-dynamic-table [columns]="vendorColumn" [data]="data" [actionOptions]="actionOptions" [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)" (onActionClick)="onActionClick($event)"></app-dynamic-table>
-    </div>
+            [ngClass]="{' in active show': tabIndex==2}">
+            <app-dynamic-table [columns]="vendorColumn" [data]="data" *ngIf="tabIndex==2" [tableOptions]="tableOptions"
+                (onOperationClick)="onOperationClick($event)" (onActionClick)="onActionClick($event)"  [isFilterRow]="true"
+                [isRowWiseActionOptions]="true"></app-dynamic-table>
+        </div>
+        <div class="tab-pane fade" id="project" role="tabpanel" aria-labelledby="home-tab"
+            [ngClass]="{' in active show': tabIndex==3}">
+            <app-dynamic-table [columns]="projectColumn" [data]="data" *ngIf="tabIndex==3" [tableOptions]="tableOptions"
+                (onOperationClick)="onOperationClick($event)" (onActionClick)="onActionClick($event)"  [isFilterRow]="true"
+                [isRowWiseActionOptions]="true"></app-dynamic-table>
+        </div>
+        <div class="tab-pane fade" id="location" role="tabpanel" aria-labelledby="home-tab"
+            [ngClass]="{' in active show': tabIndex==4}">
+            <app-dynamic-table [columns]="locationColumn" [data]="data" *ngIf="tabIndex==4" [tableOptions]="tableOptions"
+                (onOperationClick)="onOperationClick($event)" (onActionClick)="onActionClick($event)"  [isFilterRow]="true"
+                [isRowWiseActionOptions]="true"></app-dynamic-table>
+        </div>
     </div>
 </div>
 
 
-<p-dialog [blockScroll]=true [(visible)]="display" [header]="edit?'Edit':'Add'" [modal]="true"
-  [responsive]="true" [style]="{width: '700px', minWidth: '200px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
-  <app-dynamic-form #form [formField]="formArray" class="form-dynamic" #form >
-  </app-dynamic-form>
-  <div class="custom-btn">
-    <app-button class="form-btn" [btnLabel]="'Save'" [apihitting]="apihitting" (submitEvent)="edit?editMaster($event):addMaster($event)">
-    </app-button>
-    <button class="btn btn-outline-default" type="button" (click)="onCancelClick($event)">Cancel</button>
-  </div>
+<p-dialog [blockScroll]=true [(visible)]="display" [header]="edit?'Edit':'Add'" [modal]="true" [responsive]="true"
+    [style]="{width: '700px', minWidth: '200px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
+    <app-dynamic-form #form [formField]="formArray" class="form-dynamic" #form>
+    </app-dynamic-form>
+    <div class="custom-btn">
+        <app-button class="form-btn" [btnLabel]="'Save'" [apihitting]="apihitting"
+            (submitEvent)="edit?editMaster($event):addMaster($event)">
+        </app-button>
+        <button class="btn btn-outline-default" type="button" (click)="onCancelClick($event)">Cancel</button>
+    </div>
 </p-dialog>

@@ -13,6 +13,7 @@ import * as moment from 'moment'
 import { AuthService } from 'src/app/core/services/auth/auth.service';
 import { checkSapceValidator } from '../dynamic-form/validators/checkspace-validator';
 import { compareValueValidator } from '../dynamic-form/validators/compare-value-validator';
+import { LoadingBarService } from '@ngx-loading-bar/core';
 
 declare var $: any;
 
@@ -118,7 +119,9 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
   };
   @Input('data') set setdata(data) {
     // this.loader.complete();
-    if (data) {
+    if (data && data.length) {
+      this.loader.complete();
+      this.loader.stop();
       // console.log("data..........*****", data, this.loader);
       this.data = data;
       this.originalData = JSON.parse(JSON.stringify(data));
@@ -250,11 +253,11 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
     public ExcelService: ExcelService,
     public fb: FormBuilder,
     private globalService: GlobalService,
-    // private loader: LoadingBarService,
+    private loader: LoadingBarService,
     public ref: ChangeDetectorRef,
     public authService: AuthService
   ) {
-    // this.loader.start();
+    this.loader.start();
     // if (!this.uniqueKey)
       // this.stateKey = `statedemo-session${this.authService.currentUrl.value}`
   }

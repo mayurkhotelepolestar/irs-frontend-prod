@@ -20,6 +20,12 @@ export class AuthService {
       this.httpClient.get(environment.apiUrl + 'user/get-user-details').subscribe(
         (res:any) => {
            if(res && res.sc==1){
+            let roles = [
+             'USER',
+            'ADMIN'
+            ]
+            let role = roles[(+(res['result'] && res['result'].role))-1];
+            res['result'].role_name= role;
              this.userInfo.next(res.result)
           let ua = navigator.userAgent;
           if (/Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|mobile|CriOS/i.test(ua))

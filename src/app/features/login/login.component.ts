@@ -12,13 +12,13 @@ import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
   styleUrls: ['./login.component.scss']
 })
 export class LoginComponent implements OnInit, AfterViewInit {
-  apihitting = false
   @ViewChild('loginForm') loginForm;
   @ViewChild('resetpasswordForm') resetpasswordForm;
   @ViewChild('otpform') otpform;
   isresetpasswordForm = false;
   isotpform = false;
   isloginform = true;
+  apihiting = false;
   compareValidators : compareValidators = {
     equalFields: [
       {
@@ -110,17 +110,29 @@ export class LoginComponent implements OnInit, AfterViewInit {
 
   submitLoginForm(event){
     if(this.loginForm && this.loginForm.newForm.valid){
+      this.apihiting = true;
       console.log(this.loginForm,"ghghghg");
       this.loginForm.isFormInvalid = false
       this.globalService.postRequest('user/login',this.loginForm && this.loginForm.newForm.value).subscribe(
         (res:any)=>{
+          this.apihiting = false;
           if(res && res.sc==1){
             this.storeCookieData();
             this.cookieService.put("authToken", res.result && res.result.token);
             this.toaster.showToaster('success',"Logged in successfully")
-            this.route.navigate(['/master'])
+            switch(res.result && res.result['role']){
+              case 1:{
+                this.route.navigate(['/procurement']);
+                break;
+              }
+              case 2:{
+                this.route.navigate(['/master']);
+                break;
+              }
+            }
           }
-        }
+        },
+        err=>this.apihiting = false
       )
     }
     else{
@@ -130,17 +142,20 @@ export class LoginComponent implements OnInit, AfterViewInit {
 
   submitResetPassword(){
     if((this.resetpasswordForm && this.resetpasswordForm.newForm.valid) || this.email){
+      this.apihiting = true;
      this.resetpasswordForm? this.resetpasswordForm.isFormInvalid = false:'';
       this.email = (this.resetpasswordForm && this.resetpasswordForm.newForm && this.resetpasswordForm.newForm.value['email']) || this.email
       this.globalService.postRequest('user/forgot-password',(this.resetpasswordForm && this.resetpasswordForm.newForm.value) || {email:this.email}).subscribe(
         (res:any)=>{
+          this.apihiting = false;
           if(res && res.sc==1){
             this.isotpform = true;
             this.isresetpasswordForm = false;
             this.isloginform = false
             this.toaster.showToaster('success',res.result && res.result.message)
           }
-        }
+        },
+        err=>this.apihiting = false
       )
     }
     else{
@@ -183,19 +198,22 @@ export class LoginComponent implements OnInit, AfterViewInit {
 
   submitotpform(event){
     if(this.otpform && this.otpform.newForm.valid){
+      this.apihiting = true;
       this.otpform.isFormInvalid = false;
       let obj = this.otpform.newForm && this.otpform.newForm.value;
       console.log(this.resetpasswordForm,'compareValidators');
       obj['email'] = this.email
       this.globalService.putRequest('user/reset-password',obj).subscribe(
         (res:any)=>{
+          this.apihiting = false;
           if(res && res.sc==1){
             this.isotpform = false;
             this.isresetpasswordForm = false;
             this.isloginform = true;
             this.toaster.showToaster('success',res.result && res.result.message)
           }
-        }
+        },
+        err=>this.apihiting = false
       )
     }
     else{

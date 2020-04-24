@@ -32,6 +32,10 @@ export class AuthGuard implements CanActivate {
   }
 
   canActivateChild(snapshot: ActivatedRouteSnapshot): boolean | Observable<boolean> | Promise<boolean> {
-    return true
+    let tempSnap = snapshot;
+
+    console.log(tempSnap ,this.authService.userInfo.value.role_name,tempSnap.data && tempSnap.data.access_roles && tempSnap.data.access_roles.indexOf(this.authService.userInfo.value.role_name && this.authService.userInfo.value.role_name),"ffffffffffff" );
+     
+      return tempSnap.data && tempSnap.data.access_roles && tempSnap.data.access_roles.indexOf(this.authService.userInfo.value.role_name && this.authService.userInfo.value.role_name) > -1 ? true : false;
   }
 }

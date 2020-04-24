@@ -12,15 +12,24 @@ const routes: Routes = [
   children:[
         {
           path:'',
-          loadChildren:()=>import('./features/master/master.module').then(m=>m.MasterModule)
+          loadChildren:()=>import('./features/master/master.module').then(m=>m.MasterModule),
+          data: {
+            access_roles: ['ADMIN'],
+          }
         },
         {
           path:'users',
-          loadChildren:()=>import('./features/users/users.module').then(m=>m.UsersModule)
+          loadChildren:()=>import('./features/users/users.module').then(m=>m.UsersModule),
+          data: {
+            access_roles: ['ADMIN'],
+          }
         },
         {
           path:'procurement',
-          loadChildren:()=>import('./features/procurement/procurement.module').then(m=>m.ProcurementModule)
+          loadChildren:()=>import('./features/procurement/procurement.module').then(m=>m.ProcurementModule),
+          data: {
+            access_roles: ['ADMIN','USER'],
+          }
         }
   ]
 },

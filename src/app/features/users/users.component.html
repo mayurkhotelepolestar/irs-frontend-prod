@@ -1,1 +1,15 @@
-<p>users works!</p>
+<app-dynamic-table [columns]="userColumn"  [data]=""
+[tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)"
+(onActionClick)="onActionClick($event)" [isRowWiseActionOptions]="true"  [isFilterRow]="true"></app-dynamic-table>
+
+<p-dialog [blockScroll]=true [(visible)]="display" [header]="edit?'Edit User':'Add User'" [modal]="true" [responsive]="true"
+    [style]="{width: '1000px', minWidth: '200px'}" (onHide)="onCancelClick($event)">
+    <app-dynamic-form #form [formField]="formArr" class="form-dynamic" #form>
+    </app-dynamic-form>
+    <div class="custom-btn">
+        <app-button class="form-btn" [btnLabel]="'Save'" [apihitting]="apihitting"
+            (submitEvent)="submitUser($event)">
+        </app-button>
+        <button class="btn btn-outline-default" type="button" (click)="onCancelClick($event)">Cancel</button>
+    </div>
+</p-dialog>
