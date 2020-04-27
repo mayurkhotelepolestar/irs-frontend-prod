@@ -206,7 +206,7 @@ export class LayoutComponent implements OnInit, AfterViewInit{
         oldPassword :this.form.newForm && this.form.newForm.value.oldPassword,
         newPassword:this.form.newForm && this.form.newForm.value.newPassword,
       }
-    this.globalService.postRequest('user/change-password',obj).subscribe(
+    this.globalService.putRequest('user/change-password',obj).subscribe(
       (res:any)=>{
         this.apihitting = false;
         if(res && res.sc==1){
