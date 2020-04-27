@@ -1,1 +1,2 @@
-<p>procurement works!</p>
+<app-dynamic-table  class ="user" [columns]="procurementTypeArr"  [data]="tabledata"
+[tableOptions]="tableOptions" (onOperationClick)="raiseProcurementRequest()" [isFilterRow]="true"></app-dynamic-table>

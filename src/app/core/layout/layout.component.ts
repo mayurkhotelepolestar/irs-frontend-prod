@@ -63,12 +63,6 @@ export class LayoutComponent implements OnInit, AfterViewInit{
 
   menuItems = [
     {
-      module_name: 'Procurement Request',
-      icon: 'fas fa-cogs',
-      access_roles: ['ADMIN','USER'],
-      routerLink: '/procurement'
-    },
-    {
       module_name: 'Users',
       icon: 'fa fa-users',
       access_roles: ['ADMIN'],
@@ -80,7 +74,12 @@ export class LayoutComponent implements OnInit, AfterViewInit{
       access_roles: ['ADMIN'],
       routerLink: '/master'
     },
-  
+    {
+      module_name: 'Procurement Request',
+      icon: 'fas fa-cogs',
+      access_roles: ['ADMIN','USER'],
+      routerLink: '/procurement'
+    },  
   ]
 
   hasAccess(row) {
