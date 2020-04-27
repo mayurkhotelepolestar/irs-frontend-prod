@@ -122,11 +122,11 @@ export class LoginComponent implements OnInit, AfterViewInit {
             this.toaster.showToaster('success',"Logged in successfully")
             switch(res.result && res.result['role']){
               case 1:{
-                this.route.navigate(['/procurement']);
+                this.route.navigate(['/master']);
                 break;
               }
               case 2:{
-                this.route.navigate(['/master']);
+                this.route.navigate(['/procurement']);
                 break;
               }
             }

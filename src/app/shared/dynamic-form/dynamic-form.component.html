@@ -115,7 +115,7 @@
           <editor formControlName="{{field.control_name}}" [init]="tinyInitObj" [disabled]="field.disable"></editor>
         </div>
 
-        <div *ngIf="field.inputType == 'textarea' && !field.hideField">
+        <div *ngIf="field.inputType == 'textarea' && !field.hideField" class="dynamic-label">
             <textarea pInputTextarea  formControlName="{{field.control_name}}" rows="{{field.rows}}" [ngClass]="!field.rows?'textareaHeight':'textareaHeightUnset'" style="border:none; border-bottom:1px solid #a6a6a6 !important;" ></textarea>
         </div>
 

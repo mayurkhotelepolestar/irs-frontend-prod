@@ -20,8 +20,14 @@ export class UsersComponent implements OnInit {
   @ViewChild('form') form:any;
   userList: any;
   rowData: any;
+  levelList: any=[];
   constructor(private globalService:GlobalService,private toaster:ToasterService,private sweetAlert:SweetAlertService) { 
     this.getColumns();
+    _.each(_.range(10),(item,index)=>{
+      if(item)
+      this.levelList.push({label:item ,value:item && item.toString()})
+    })
+    this.levelList
     this.getUserList().then(
       val=>{
         this.initializeForm();
@@ -169,8 +175,8 @@ export class UsersComponent implements OnInit {
         label: 'Level',
         placeholder: 'Level',
         control_name: 'level',
-        inputType: 'number',
-        initial_value:null,
+        inputType: 'single-select',
+        options:this.levelList,
         validations: [Validators.required,Validators.min(1),Validators.max(10)],
         field_width: 'col-md-3'
       },
@@ -180,7 +186,7 @@ export class UsersComponent implements OnInit {
         control_name: 'role',
         inputType: 'single-select',
         initial_value: '1',
-        options:[{label:'User',value:'1'},{label:'Admin',value:'2'}],
+        options:[{label:'User',value:'2'},{label:'Admin',value:'1'}],
         validations: [Validators.required],
         field_width: 'col-md-3'
       },
@@ -332,6 +338,7 @@ export class UsersComponent implements OnInit {
     if(this.form && this.form.newForm && this.form.newForm.valid){
       this.apihitting = true;
       this.form.isFormInvalid = false;
+      this.form.newForm ? this.form.newForm.value['level'] = +this.form.newForm.value['level']:'';
       this.globalService.postRequest('master/create-user',this.form.newForm && this.form.newForm.value).subscribe(
         (res:any)=>{
           this.apihitting = false;
@@ -387,13 +394,13 @@ export class UsersComponent implements OnInit {
         if(res.sc==1){
          this.userList = res.result;
         _.each(this.userList,item=>{
-          item.label = item.name;
+          item.label = item.name + " " + '('+ item.email+')';
           item.value = item.id && item.id.toString()
-          item.rolename = item.role==2?'Admin':'User';
+          item.rolename = item.role==1?'Admin':'User';
           item.status==1?item.isColorBlocked = 0:item.isColorBlocked=1;
           item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Deactivate',color:'#e89da2'}, { icon: 'fas fa-edit', label: 'Edit' ,color:'#72b5b7'}] : [{ icon: 'fa fa-check-circle', label: 'Activate',color:'#94d3ac' }];
           resolve();
-        })
+        }) 
       }
     },
     err=>{

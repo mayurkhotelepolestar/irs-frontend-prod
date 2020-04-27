@@ -21,8 +21,8 @@ export class AuthService {
         (res:any) => {
            if(res && res.sc==1){
             let roles = [
-             'USER',
-            'ADMIN'
+             'ADMIN',
+            'USER'
             ]
             let role = roles[(+(res['result'] && res['result'].role))-1];
             res['result'].role_name= role;
