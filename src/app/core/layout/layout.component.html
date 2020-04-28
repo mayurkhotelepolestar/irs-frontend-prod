@@ -23,7 +23,7 @@
     </ul> -->
 
     <ul *ngFor="let item of menuItems" >
-      <li routerLinkActive="active open" *ngIf="hasAccess(item)"><a [routerLink]="item?.routerLink"><i [class]="item?.icon" style="margin-right: 10px;"></i><span>{{item?.module_name}} </span></a> </li>
+      <li routerLinkActive="active open" *ngIf="hasAccess(item)"><a [ngClass]="item?.module_name==modulename?'active-menu':''" [routerLink]="item?.routerLink"><i [class]="item?.icon" style="margin-right: 10px;"></i><span>{{item?.module_name}} </span></a> </li>
     
       </ul>
 
@@ -114,10 +114,18 @@
     </div>
 
   <div class="middle-section">
-    <router-outlet></router-outlet>
+    <div class="custom-y-md" style="min-height:calc(100vh - 75px);">
+          
+      <router-outlet></router-outlet>
+      
+</div>
   </div>
 </div>
 </div>
+</div>
+
+<div class="copy-right">
+  © Copyright 2018 All Rights Reserved
 </div>
 
 <!-- 
