@@ -1,6 +1,37 @@
-<aside class="left-navbar-section">
-  <div class="top-nav">
-  <span><img src="assets/img/logo.jpg"></span> 
+<div class="main-bg">
+<div class="overlay"></div>
+<div id="sidebar-wrapper">
+<div id="sidebar-content">
+<ul *ngFor="let item of menuItems">
+  <li routerLinkActive="active open" *ngIf="hasAccess(item)"><a [routerLink]="item?.routerLink"><i [class]="item?.icon"></i><span>{{item?.module_name}} </span></a> </li>
+  
+</ul>
+
+</div>
+</div>
+
+<div class="flex">
+  
+  <aside class="left-navbar-section">
+    <a href="#" class="logo"><img src="assets/img/logo.png"></a>
+    <div class="logo-nav-border"></div>
+    <nav class="custom-nav">
+    <!-- <ul>
+      <li><a href="#" class="active-menu"> <i class="far fa-user"></i> <span>User</span></a></li>
+      <li><a href="#"><i class="fab fa-bandcamp"></i> <span>Master</span></a></li>
+      <li><a href="#"><i class="far fa-address-book"></i> <span>Procurement List</span></a></li>
+    </ul> -->
+
+    <ul *ngFor="let item of menuItems" >
+      <li routerLinkActive="active open" *ngIf="hasAccess(item)"><a [routerLink]="item?.routerLink"><i [class]="item?.icon" style="margin-right: 10px;"></i><span>{{item?.module_name}} </span></a> </li>
+    
+      </ul>
+
+    </nav>
+    
+    </aside>
+
+<!--
   <div class="nav-bar-icon"><i class="fas fa-bars" ></i></div> 
   <div class="nav-bar-icon2"><i class="fas fa-times"></i></div> 
   </div> 
@@ -15,9 +46,38 @@
  </div>
  
  </div>
- </aside>
+ </aside> -->
+
+
  <div class="right-content-section">
-  <div class="right-nav">
+
+  <div class="custom-header-section">
+    <div class="row">
+    <div class="col-5 col-md-8">
+    <div class="mobile-menu-icon">
+      <i class="fas fa-bars d-bar"></i> 
+      <i class="fas fa-bars m-bar" id="menu-toggle"></i> 
+    </div>
+      </div>
+    
+      <div class="col-7 col-md-4">
+        <div class="user-cont-r">
+        <div class="dropdown">
+        <span class="user-icon"><i class="fas fa-user"></i></span> <button class="dropdown-toggle" type="button" data-toggle="dropdown">{{name}}
+        <span class="caret"></span></button>
+        <ul class="dropdown-menu">
+           <li (click)="logout($event)" style="cursor: pointer;"><a><i class="fas fa-sign-out-alt"></i> Logout</a></li>           
+          <li (click)="showChange()" style="cursor: pointer;"><a><i class="fas fa-edit"></i>Change Password</a></li>
+        </ul>
+      </div>
+        </div>
+        </div>
+        </div>
+      </div>
+    
+
+
+  <!-- <div class="right-nav">
    <div class="r-content-nav">
    <div class="row">  
     <div class="col-7 col-sm-6 col-md-10">
@@ -29,27 +89,8 @@
     </div>
     <div class="col-5 col-sm-6 col-md-2 opd-l">
     
-      <!-- <div class="user-cont-r" id="admin-login">
-      <div class = "media">
-        
-    
-      <div class = "media-body">
-      <h4 class = "media-heading">{{username}}<span>
-          <i class="fa fa-caret-down" style="font-size:15px"></i>
-      </span></h4>
-      </div>
-      </div>
-      <div class="country-tab logoutToggle" style="display: none;">
-        <ul>
-        
-           <li (click)="logout()">
-           <a style="color: white"><i class="fas fa-sign-out-alt"></i> Log out</a>
-          </li>
-       
-        </ul>
-      </div>
-  
-      </div> -->
+      
+      
 
       <div class="dropdown head-dropdown">
         <button class="dropdown-toggle" data-toggle="dropdown" style="cursor: pointer;width: 100%;display: flex;align-items: center" >
@@ -65,27 +106,32 @@
     </div>
   
    </div>
-  </div> 
+  </div>  -->
 
+
+  <div class="breadcrumbs">
+    <h1>{{modulename}}</h1>
+    </div>
+
+  <div class="middle-section">
+    <router-outlet></router-outlet>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- 
   <div class="right-panel-main-db">
-      <!-- <div class="row"> -->
+    
         <div class="custom-y-md" style="min-height:calc(100vh - 75px);">
-          <!-- <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 pd-l-r">
-            <div class="backBtn" (click)="goBack();" pTooltip="Back" id="draggable" *ngIf="isDesktop"> <i style="font-size: 20px;" class="fa fa-reply" ></i></div> -->
+          
             <router-outlet></router-outlet>
-          <!-- </div>
-          </div> -->
-        <!-- </div> -->
-    <!-- <router-outlet></router-outlet> -->
-  
+            
   </div>
   
-  </div>
+  </div> -->
 
-
- <div class="copy-right">
-  © Copyright 2018 All Rights Reserved  
-  </div>
+  
 
   <p-dialog [blockScroll]=true *ngIf="display" [(visible)]="display" header="Change Password" [modal]="true" [responsive]="true" [style]="{width: '500px', minWidth: '200px'}" (onHide)="onCancelClick($event)">
   <app-dynamic-form #form [compareValidators]="compareValidators" [formField]="formFields" class="form-dynamic" #form >

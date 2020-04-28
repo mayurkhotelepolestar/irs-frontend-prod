@@ -70,13 +70,13 @@ export class LayoutComponent implements OnInit, AfterViewInit{
     },
     {
       module_name: 'Masters',
-      icon: 'fas fa-cogs',
+      icon: 'fab fa-bandcamp',
       access_roles: ['ADMIN'],
       routerLink: '/master'
     },
     {
       module_name: 'Procurement Request',
-      icon: 'fas fa-cogs',
+      icon: 'far fa-address-book',
       access_roles: ['ADMIN','USER'],
       routerLink: '/procurement'
     },  
