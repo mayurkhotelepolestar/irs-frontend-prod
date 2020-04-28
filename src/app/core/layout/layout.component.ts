@@ -88,50 +88,43 @@ export class LayoutComponent implements OnInit, AfterViewInit{
     return true
   }
 
-  settoggle() {
-    var that = this;
-    $(".nav-bar-icon").click(function () {
-      that.showTooltip = !that.showTooltip;
-      $('.left-navbar-section').toggleClass('ad-lef-m');
-    })
+  settoggle() {   
 
-    $(".nav-bar-icon").click(function () {
-      $('.right-content-section').toggleClass('add-right-m');
-    })
+/*=========header============*/
+
+$(".mobile-menu-icon").click(function(){
+  $('.left-navbar-section').toggleClass('ad-lef-m');
+})
 
 
-    $(".mobile-menu").click(function () {
-      $('.left-navbar-section').addClass('mobile-menu');
-    })
+$(".mobile-menu").click(function(){
+  $('.left-navbar-section').addClass('mobile-menu');
+})
 
-    $(".nav-bar-icon2").click(function () {
-      $('.left-navbar-section').removeClass('mobile-menu');
-    })
+$(".nav-bar-icon2").click(function(){
+  $('.left-navbar-section').removeClass('mobile-menu');
+})
 
-    
-    $("#cssmenu ul li").click(function () {
-      $('.left-navbar-section').removeClass('mobile-menu');
-    })
 
-    $("#admin-login").click(function () {
-      $(".country-tab").slideToggle();
+/*=========side-menu============*/
 
-    });
+$("#menu-close").click(function(e) {
+     e.stopPropagation();
+     $("#sidebar-wrapper").toggleClass("active");
+     $('.overlay').toggleClass('overlay-show')
+});
+ $("#menu-toggle").click(function(e) {
+     e.stopPropagation();
+     $("#sidebar-wrapper").toggleClass("active");
+     $('.overlay').toggleClass('overlay-show')
+ });
 
-    $(".country-tab ul li").click(function () {
-      $(".country-tab").fadeOut("slow");
-
-    });
-
-    $("li#alert").click(function () {
-      $(".custom-alert-y").slideToggle();
-
-    });
-
-    $(document).ready(function () {
-      $('[data-toggle="tooltip"]').tooltip();
-    });
-
+$(document).click(function(){
+  if($("#sidebar-wrapper").hasClass('active')){
+      $("#sidebar-wrapper").removeClass("active");
+      $('.overlay').removeClass('overlay-show')
+  }
+});
   } 
   logout(event){
     this.globalService.deleteRequest('user/logout',{}).subscribe(
