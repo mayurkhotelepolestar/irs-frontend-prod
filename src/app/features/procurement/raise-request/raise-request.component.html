@@ -1,0 +1,83 @@
+<app-dynamic-form #dropdownForm [formField]="formFieldDropdownArray" class="form-dynamic">
+</app-dynamic-form>
+<button (click)="raiseProcurement()" type="button" class="btn btn-border-radius btn-primary waves-effect dynamic-button">
+          <i class="fas fa-plus-circle"></i>
+          <span>Add</span>
+        </button>
+
+
+<div class="custome-table" style="margin-top: 15px;" *ngIf="tableData.length;">
+    <table>
+        <thead>
+            <tr>
+                <th *ngFor="let item of tableHeader;">
+                    {{item}}
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of tableData;let i=index;">
+                <td *ngFor="let itemdata of item | keyvalue;">
+                    <!-- {{itemdata.value}} -->
+
+                    <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (input)="onInputChange($event,$event.target.value,i,itemdata.key)" [disabled]='itemdata.key!="5Unit"' (keydown.space)="$event.preventDefault()" value="{{itemdata.value}}">
+
+                </td>
+            </tr>
+            <tr>
+                <td style="border: none;"></td>
+                <td style="border: none;"></td>
+                <td style="border: none;"></td>
+                <td style="border: none;"></td>
+                <td style="background-color: yellow;">
+                        Total Cost
+                </td>
+                <td style="background-color: yellow;">
+                        {{totalValue}}
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="row" style="margin-top: 25px;">
+        <div class="col-md-6">
+            <label style="display: block;color: #6f6d6d;font-size: 11px;font-weight: bold;letter-spacing: 1px;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';" for="remarks">Remarks </label>
+            <textarea style="display: block;border: 1px solid #bdb7b7;" id="remarks" rows="4" cols="50">
+                
+                 </textarea>
+        </div>
+        <div class="col-md-6">
+    
+
+            <div class="form1" style="background: rgb(229, 236, 243)">
+                      <input type="file" multiple (change)="onSelectFile($event)" onclick="this.value=null;">
+                <p style="margin-top: -25px;display: block;color: #6f6d6d;font-size: 11px;font-weight: bold;letter-spacing: 1px;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';">{{fileDetails}}</p>
+                <mat-chip-list #chipList aria-label="Fruit selection" *ngIf="propertyAttachments && propertyAttachments.length">
+                  <mat-chip *ngFor="let file of propertyAttachments; let i=index;" [removable]="true" (removed)="remove(i)">
+                    {{file.name}}
+                    <mat-icon matChipRemove>cancel</mat-icon>
+                  </mat-chip>
+                </mat-chip-list>
+                <!-- <button type="submit" style="margin-top: 8px;">Upload</button> -->
+                
+                  </div>
+            
+
+        </div>
+    </div>
+
+    <button type="button" style="margin-top: 8px; float: right;cursor: pointer;" (click)="apihitting?'':onFormSubmit();">Submit
+        <div *ngIf="apihitting" class="preloader pl-size-xs" style="width:14px;height:14px">
+          <div class="spinner-layer pl-red-grey" style="border-color:#fff">
+            <div class="circle-clipper left">
+              <div class="circle"></div>  
+            </div>
+            <div class="circle-clipper right">
+              <div class="circle"></div>
+            </div>
+          </div>
+        </div>
+      </button> 
+    
+</div>
+

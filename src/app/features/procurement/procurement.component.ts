@@ -3,6 +3,7 @@ import { GlobalService } from 'src/app/core/services/global/global.service';
 import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
 import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
 import * as _ from 'underscore';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-procurement',
@@ -16,6 +17,7 @@ export class ProcurementComponent implements OnInit {
   tableOptions = [{icon: 'fas fa-plus-circle', label: 'Raise Procurement Request', showSelection: false}];
 
   constructor(private globalService: GlobalService,
+    private router: Router,
     private toasterService: ToasterService,
     private sweetAlert:SweetAlertService) {
       this.getTable();
@@ -50,7 +52,7 @@ export class ProcurementComponent implements OnInit {
   }
 
   raiseProcurementRequest(){
-    
+    this.router.navigate([`/procurement/raise-request`]);
   }  
   
   getTable() {

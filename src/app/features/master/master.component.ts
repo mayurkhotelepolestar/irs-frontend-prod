@@ -558,7 +558,7 @@ export class MasterComponent implements OnInit {
         if (val == '1') {
           if (indexPrice > -1) {
             this.subcategoryFormArr[indexPrice]['hideField'] = false;
-            this.form.newForm.controls['price'].setValidators([Validators.required]);
+            // this.form.newForm.controls['price'].setValidators([Validators.required]);
             this.form.newForm.controls['price'].updateValueAndValidity();
           }
           // if (indexLevel > -1) {

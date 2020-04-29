@@ -31,4 +31,26 @@ export class MasterService {
       )
     })
   }
+
+  getProcurementData(master){
+    let params=new HttpParams();
+    params = params.append('masterType',master)
+    return new Promise((resolve,reject)=>{
+      this.httpclient.get(environment.apiUrl+'procurement/getDropdownData', {params}).subscribe(
+          (res:any)=>{
+            if(res && res.sc==1){
+             let arr = res.result;
+             _.each(arr,item=>{
+               item.value = item.id && item.id.toString();
+               item.label = item.name;
+              //  item.statusTxt = item.status==1?'Active':'Inactive'
+             })
+              resolve(arr)
+            }
+            
+          },
+          (err=> reject())  
+      )
+    })
+  }
 }

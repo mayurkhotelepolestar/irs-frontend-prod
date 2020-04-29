@@ -34,8 +34,14 @@ export class GlobalService {
     return this.httpClient.post(environment.apiUrl + url, body)
   }
 
-  getRequest(url, params?: HttpParams,type?) {
-    return this.httpClient.get(environment.apiUrl + url, { params, responseType:type?type:'json'})
+  getRequest(url, data?) {
+    let params;
+    if (data) {
+      let encryptedobj = (JSON.stringify(data));
+      params = new HttpParams();
+      params = params.append('id', encryptedobj);
+    }
+    return this.httpClient.get(environment.apiUrl + url, { params })
   }
 
   deleteRequest(url, body) {
