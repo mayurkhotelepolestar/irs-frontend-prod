@@ -1,7 +1,7 @@
 
 .custome-table {
     width: 100%;
-    overflow: auto;
+    // overflow: auto;
     height: calc(100vh - 250px);
   }
   
@@ -47,16 +47,29 @@
     height: 108px;
     border: 4px dashed #fff;
     }
-    .matchip{
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    margin-top: -120px;
-    margin-left: -250px;
-    /* width: 500px;
-    height: 200px;
-    border: 4px dashed #fff; */
+    
+    ::ng-deep .custom-upload-attech .mat-standard-chip.mat-chip-with-trailing-icon{
+      margin: auto !IMPORTANT;
+      font-size: 11px;
     }
+    
+    ::ng-deep .custom-upload-attech .mat-chip.mat-standard-chip {
+      background-color: #d9e2ea;
+      color: rgba(0,0,0,.87);
+    }
+    
+    
+    .matchip{
+      position: absolute;
+      // top: 50%;
+      // left: 50%;
+      margin-top: 35px;
+      margin-left: 45px;
+      /* width: 500px;
+      height: 200px;
+      border: 4px dashed #fff; */
+    }
+
     .form1 p{
     width: 100%;
     height: 100%;

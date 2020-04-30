@@ -6,6 +6,7 @@ import { CommonModule } from '@angular/common';
 import {DialogModule} from 'primeng/dialog';
 import { DynamicFormModule } from './dynamic-form/dynamic-form.module';
 import { DynamicTableModule } from './dynamic-table/dynamic-table.module';
+import { MaterialModule } from './material.module';
 
 @NgModule({
   declarations: [],
@@ -15,10 +16,11 @@ import { DynamicTableModule } from './dynamic-table/dynamic-table.module';
     MatTabsModule,
     CommonModule,
     DialogModule,
+    MaterialModule
   ],
   providers: [
   ],
-  exports: [DynamicFormModule,DynamicTableModule,MatTabsModule,DialogModule],
+  exports: [DynamicFormModule,DynamicTableModule,MatTabsModule,DialogModule,MaterialModule],
   entryComponents: []
 })
 export class SharedModule { }

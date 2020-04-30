@@ -3,6 +3,8 @@ import { FormField } from 'src/app/shared/dynamic-form/interface/form-field.inte
 import { Validators } from '@angular/forms';
 import { GlobalService } from 'src/app/core/services/global/global.service';
 import * as _ from 'underscore';
+import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
+import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
 
 @Component({
   selector: 'app-raise-request',
@@ -14,9 +16,14 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   sub_categoryOptions:any=[];
   tableHeader:any=[];
   tableData:any=[];
+  apiData:any=[];
   propertyAttachments:any=[];
+  allowedFormats: any[] = ['pdf','jpeg','png','jpg','xls','xlsx'];
   fileDetails:string="Drag your files here or click in this area.";
   totalValue:string="";
+  showTotalCostRow:boolean=false;
+  reasonOfRequest:string="";
+  apihitting:boolean=false;
 
   @ViewChild('dropdownForm') dropdownForm;
 
@@ -62,7 +69,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
     },
   ];
 
-  constructor(private globalService:GlobalService) { }
+  constructor(private globalService:GlobalService,private toasterService:ToasterService,private sweetAlert:SweetAlertService) { }
 
   ngOnInit(): void {
   }
@@ -157,6 +164,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
 
     
     if(this.dropdownForm.newForm.controls['type'].value==1){
+      this.showTotalCostRow=true;
       this.dropdownForm.newForm.controls['type'].disable();
       this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost"];
       let obj={};
@@ -168,17 +176,73 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       obj["4Value"]=sub_categorySel.price;
       obj["5Unit"]="";
       obj["6Total Cost"]=sub_categorySel.price; 
+      // obj["location"]=this.dropdownForm.newForm.controls['location'].value;
       this.tableData.push(obj);
       this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
+
+      let obj2={location: this.dropdownForm.newForm.controls['location'].value, subcategory:this.dropdownForm.newForm.controls['sub_category'].value, category: this.dropdownForm.newForm.controls['category'].value, value: sub_categorySel.price, unit: ""};
+
+      this.apiData.push(obj2);
       console.log("tableData iss",this.tableData);
-      console.log("tableHeader iss",this.tableHeader);
+      console.log("apiData iss",this.apiData);
 
     }
 
+    else if(this.dropdownForm.newForm.controls['type'].value==2){
+      let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
+      this.dropdownForm.newForm.controls['type'].disable();
+      if(categorySel=="New Recruit"){
+        this.dropdownForm.newForm.controls['category'].disable();
+        this.showTotalCostRow=true;
+        this.tableHeader=["S.No.","Category","Sub Category","Candidate Name","Value","Unit","Total Cost"];
+      let obj={};      
+      let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
+      obj["1S.No."]=this.tableData.length+1;
+      obj["2Category"]=categorySel;
+      obj["3Sub Category"]=sub_categorySel.label;
+      obj["4Candidate Name"]="";
+      obj["5Value"]=sub_categorySel.price;
+      obj["6Unit"]="";
+      obj["7Total Cost"]=sub_categorySel.price; 
+      this.tableData.push(obj);
+      this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
+      }
+      else if(categorySel=="Infra"){
+        this.dropdownForm.newForm.controls['category'].disable();
+        this.showTotalCostRow=true;
+        
+        this.tableHeader=["S.No.","Category","Sub Category","Project","Value","Unit","Total Cost"];
+      let obj={};      
+      let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
+      obj["1S.No."]=this.tableData.length+1;
+      obj["2Category"]=categorySel;
+      obj["3Sub Category"]=sub_categorySel.label;
+      obj["4Project"]="";
+      obj["5Value"]=sub_categorySel.price;
+      obj["6Unit"]="";
+      obj["7Total Cost"]=sub_categorySel.price; 
+      this.tableData.push(obj);
+      this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
 
+      }
+      else{
+        this.showTotalCostRow=false;
+        this.tableHeader=["S.No.","Category","Sub Category"];
+        let obj={};
+        let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
+        obj["1S.No."]=this.tableData.length+1;
+        obj["2Category"]=categorySel;
+        obj["3Sub Category"]=sub_categorySel.label;
+        this.tableData.push(obj);
+      }
+
+    }
+    
   }
 
   onInputChange(event,value,index,key){
+    if(key!="4Candidate Name"){
+      this.apiData[index].unit=value;
     console.log("iss",value,index,key);
     if(event && event.inputType && event.inputType=="insertFromPaste"){
       event.target.value = ""; 
@@ -190,21 +254,99 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       event.target.value = event.target.value.slice(0, -1); 
       return false;
     }
-    this.tableData[index][key]=value;
+    if(key=="5Unit"){
+
     let price=this.tableData[index]["4Value"];
     console.log("price",price);
     this.tableData[index]["6Total Cost"]=parseFloat(price)*parseFloat(value);
     
     this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
-    console.log("this.tableData",this.tableData);
+
+    }
+    else{
+      let price=this.tableData[index]["5Value"];
+    console.log("price",price);
+    this.tableData[index]["7Total Cost"]=parseFloat(price)*parseFloat(value);
+    
+    this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
+    }
+  }
+  this.tableData[index][key]=value;
+  console.log("this.tableData",this.tableData);
+  console.log("apiData",this.apiData);
 
   }
 
   onSelectFile(event){
+    console.log('EEEEEEEEEEEE', event.target.files);
+    if (event.target.files && event.target.files[0]) {
+      _.each(event.target.files, eventList => {
+        if (this.allowedFormats.indexOf(eventList.name.split('.')[eventList.name.split('.').length - 1].toLowerCase()) > -1) {
+          if (eventList.size > 10485760) {
+            return this.toasterService.showToaster('file size is too large, allowed maximum size is 10 MB.', 'error');
+          }
+          else {
+            console.log("eventList iss", eventList);
+            this.propertyAttachments.push(eventList);
+            console.log("propertyAttachments iss", this.propertyAttachments);
+            this.fileDetails=this.propertyAttachments.length.toString()+" file(s) selected";
+          }
+        }
+        else {
+          this.toasterService.showToaster('Invalid file format.The allowed file format is xlsx or xls', 'error');
+          eventList.target.files[0] = null;
+        }
+      });
 
+    }
+
+  }
+
+  remove(i){   
+    if(this.propertyAttachments && this.propertyAttachments.length){
+      this.propertyAttachments.splice(i,1); 
+      this.propertyAttachments.length?this.fileDetails=this.propertyAttachments.length.toString()+" file(s) selected":this.fileDetails="Drag your files here or click in this area.";   
+    }
   }
   
   onFormSubmit(){
+    // if (this.propertyAttachments.length == 0) {
+    //   this.toasterService.showToaster('Please select a file!', 'error');
+    //   return;
+    // }
+    // else {     
+      console.log("apidata",this.apiData);
+      console.log("reasonOfRequest",this.reasonOfRequest);
+      console.log("propertyAttachments",this.propertyAttachments);
+
+       
+      let formData = new FormData();
+      formData.append('data',this.apiData);
+      formData.append('reason',this.reasonOfRequest);
+      _.each(this.propertyAttachments, item => {
+        formData.append('file', item);
+      });
+      // formData.append('fileCount',this.propertyAttachments.length);
+      console.log("formData iss", formData);
+      this.sweetAlert.confirm(`Are you sure you want to raise this request?`).then((value) => {
+        this.apihitting = true;
+        this.globalService.fileSelected(formData, 'raiseRequestStandard').then(() => {
+          this.propertyAttachments=[];
+          this.apiData=[];
+          this.tableData=[];
+          this.tableHeader=[];
+          this.fileDetails="Drag your files here or click in this area.";
+          this.toasterService.showToaster(`Request raised successfully.`);
+          this.apihitting = false;
+        }).catch((err) => {
+          this.apihitting = false;
+          console.log('err123', err);
+        });
+
+      }).catch((value) => {
+        this.apihitting = false;
+      });
+    // }
 
   }
 

@@ -5,6 +5,7 @@ import { ProcurementComponent } from './procurement.component';
 import { SharedModule } from '../../shared/shared.module';
 import { RaiseRequestComponent } from './raise-request/raise-request.component';
 import { ProcurementResolver } from './procurement.resolver';
+import {MatChipsModule} from '@angular/material/chips';
 
 @NgModule({
     declarations: [
@@ -17,7 +18,8 @@ import { ProcurementResolver } from './procurement.resolver';
         {path: '', component: ProcurementComponent},
         {path: 'raise-request', component: RaiseRequestComponent},
         ]),
-        SharedModule
+        SharedModule,
+        MatChipsModule
     ],
     providers: [],
     bootstrap: []
