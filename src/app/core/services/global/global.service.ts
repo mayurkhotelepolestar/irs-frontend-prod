@@ -127,7 +127,7 @@ export class GlobalService {
 
       xhttp.open("POST", environment.apiUrl + url, true);
       // xhttp.setRequestHeader('x-access-token', (this.authService.isVendor.value || this.authService.isBgv.value )?localStorage.getItem('authTokenVendor'):localStorage.getItem('authToken'));
-      xhttp.setRequestHeader('x-access-token', this.cookieService.get('authToken'));
+      xhttp.setRequestHeader('Authorization', this.cookieService.get('authToken'));
       xhttp.send(formData);
     })
   }

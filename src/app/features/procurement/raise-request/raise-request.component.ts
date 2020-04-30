@@ -14,6 +14,7 @@ import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.s
 export class RaiseRequestComponent implements OnInit, AfterViewInit {
   categoryOptions:any=[];
   sub_categoryOptions:any=[];
+  projectOptions:any=[];
   tableHeader:any=[];
   tableData:any=[];
   apiData:any=[];
@@ -69,7 +70,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
     },
   ];
 
-  constructor(private globalService:GlobalService,private toasterService:ToasterService,private sweetAlert:SweetAlertService) { }
+  constructor(private globalService:GlobalService,private toasterService:ToasterService,private sweetAlert:SweetAlertService) {
+    this.getDropdownData('project','');
+    // masterType : project
+   }
 
   ngOnInit(): void {
   }
@@ -118,6 +122,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
     else if(masterType=="masterdata"){
       obj= {'masterType':masterType,'mastercode':type};
     }
+    else if(masterType=="project"){
+      obj= {'masterType':masterType};
+    }
     return new Promise((resolve, reject) => {
       this.globalService.getRequest('procurement/getDropdownData',obj).subscribe(
         (response: any) => {
@@ -129,6 +136,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
               item.label = masterType=="masterdata"?item.master_value:item.name;
             });
             let options = JSON.parse(JSON.stringify(response.result));
+
+            if(masterType=="project"){
+              this.projectOptions=[...options];
+              return;
+            }
 
             if(masterType=="category"){
               console.log("options",options);
@@ -145,6 +157,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
               this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'location' })].options = options;
             }
             else{
+              console.log("i was not in ",options);
+              
               this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: masterType })].options = options;
             }
           }
@@ -161,6 +175,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
     // console.log("this.dropdownForm.newForm iss",this.dropdownForm.newForm);
     console.log("sub_categoryOptions",this.sub_categoryOptions);
     console.log("categoryOptions",this.categoryOptions);
+
+    if(this.dropdownForm && this.dropdownForm.newForm.valid){
+      
+      this.dropdownForm.isFormInvalid = false
 
     
     if(this.dropdownForm.newForm.controls['type'].value==1){
@@ -191,8 +209,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
     else if(this.dropdownForm.newForm.controls['type'].value==2){
       let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
       this.dropdownForm.newForm.controls['type'].disable();
+      this.dropdownForm.newForm.controls['category'].disable();
       if(categorySel=="New Recruit"){
-        this.dropdownForm.newForm.controls['category'].disable();
         this.showTotalCostRow=true;
         this.tableHeader=["S.No.","Category","Sub Category","Candidate Name","Value","Unit","Total Cost"];
       let obj={};      
@@ -208,9 +226,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
       }
       else if(categorySel=="Infra"){
-        this.dropdownForm.newForm.controls['category'].disable();
-        this.showTotalCostRow=true;
-        
+        this.showTotalCostRow=true;        
         this.tableHeader=["S.No.","Category","Sub Category","Project","Value","Unit","Total Cost"];
       let obj={};      
       let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
@@ -237,18 +253,30 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       }
 
     }
+  }
+  else{
+    this.dropdownForm.isFormInvalid=true;
+  }
     
   }
-
+  worklocchanged(value,index,key){
+    console.log("prooptions",this.projectOptions);    
+    console.log("value",value,index,key);    
+    this.tableData[index][key]=value;
+    console.log("tabledata",this.tableData);
+    
+  }
+  onInputChangeName(event,value,index,key){
+    this.tableData[index][key]=value;
+  }
   onInputChange(event,value,index,key){
-    if(key!="4Candidate Name"){
-      this.apiData[index].unit=value;
+    this.apiData[index].unit=value;
     console.log("iss",value,index,key);
     if(event && event.inputType && event.inputType=="insertFromPaste"){
       event.target.value = ""; 
       return false;
     }
-    // var regex = new RegExp(/^\d{0,2}(\.\d{1,1})?$/);
+    
     var regex = new RegExp(/^[0-9]*$/);
     if(!(regex.test(value))) {
       event.target.value = event.target.value.slice(0, -1); 
@@ -270,11 +298,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
     
     this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
     }
-  }
+  
   this.tableData[index][key]=value;
-  console.log("this.tableData",this.tableData);
-  console.log("apiData",this.apiData);
-
+  
   }
 
   onSelectFile(event){
@@ -309,25 +335,14 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
     }
   }
   
-  onFormSubmit(){
-    // if (this.propertyAttachments.length == 0) {
-    //   this.toasterService.showToaster('Please select a file!', 'error');
-    //   return;
-    // }
-    // else {     
-      console.log("apidata",this.apiData);
-      console.log("reasonOfRequest",this.reasonOfRequest);
-      console.log("propertyAttachments",this.propertyAttachments);
-
-       
+  onFormSubmit(){    
       let formData = new FormData();
-      formData.append('data',this.apiData);
+      formData.append('data',JSON.stringify(this.apiData));
       formData.append('reason',this.reasonOfRequest);
       _.each(this.propertyAttachments, item => {
         formData.append('file', item);
       });
-      // formData.append('fileCount',this.propertyAttachments.length);
-      console.log("formData iss", formData);
+      
       this.sweetAlert.confirm(`Are you sure you want to raise this request?`).then((value) => {
         this.apihitting = true;
         this.globalService.fileSelected(formData, 'procurement/raiseRequestStandard').then(() => {
@@ -335,6 +350,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
           this.apiData=[];
           this.tableData=[];
           this.tableHeader=[];
+          this.dropdownForm.newForm.controls['category'].disable();
+          this.dropdownForm.newForm.controls['sub_category'].disable();
+          this.dropdownForm.newForm.controls['location'].disable();
+          this.dropdownForm.newForm.controls['type'].enable();
+
           this.fileDetails="Drag your files here or click in this area.";
           this.toasterService.showToaster(`Request raised successfully.`);
           this.apihitting = false;
@@ -346,8 +366,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       }).catch((value) => {
         this.apihitting = false;
       });
-    // }
-
+      
   }
 
 }

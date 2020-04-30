@@ -104,3 +104,17 @@
    button:active{
     border:0;
   }
+
+::ng-deep .fill-timesheet .ui-dropdown{
+  min-width: 2.5em;
+  padding-right: 0em;
+  width:100%;
+  border-bottom: 1px solid #fffbfb !important;
+  height: 26px;
+  font-size: 10px;
+}
+
+::ng-deep .fill-timesheet .ui-dropdown label{
+  font-size: 11px !important;
+  // left: 35%;
+}
