@@ -330,7 +330,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       console.log("formData iss", formData);
       this.sweetAlert.confirm(`Are you sure you want to raise this request?`).then((value) => {
         this.apihitting = true;
-        this.globalService.fileSelected(formData, 'raiseRequestStandard').then(() => {
+        this.globalService.fileSelected(formData, 'procurement/raiseRequestStandard').then(() => {
           this.propertyAttachments=[];
           this.apiData=[];
           this.tableData=[];
