@@ -1,10 +1,16 @@
-<app-dynamic-form #dropdownForm [formField]="formFieldDropdownArray" class="form-dynamic">
-</app-dynamic-form>
-<button (click)="raiseProcurement()" type="button" class="btn btn-border-radius btn-primary waves-effect dynamic-button">
-          <i class="fas fa-plus-circle"></i>
-          <span>Add</span>
-        </button>
 
+<div class="row">
+  <div class="col-md-11">
+    <app-dynamic-form #dropdownForm [formField]="formFieldDropdownArray" class="form-dynamic">
+    </app-dynamic-form>
+  </div>
+  <div class="col-md-1">
+    <button (click)="raiseProcurement()" style="margin-top: 15px;right: 15px;" type="button" class="btn btn-border-radius btn-primary waves-effect dynamic-button">
+      <i class="fas fa-plus-circle"></i>
+      <span>Add</span>
+    </button>
+  </div>
+</div>
 
 <div class="custome-table" style="margin-top: 15px;" *ngIf="tableData.length;">
     <table>
@@ -75,7 +81,7 @@
         </div>
     </div>
 
-    <button type="button" style="margin-top: 60px; float: right;cursor: pointer;" (click)="apihitting?'':onFormSubmit();">Submit
+    <button type="button" style="margin-top: 60px; float: right;cursor: pointer;padding: 5px 15px;background-color: #5eb55e !important;border-color: #4a7d4a !important;" (click)="apihitting?'':onFormSubmit();" class="btn btn-border-radius btn-primary waves-effect dynamic-button">Submit
         <div *ngIf="apihitting" class="preloader pl-size-xs" style="width:14px;height:14px">
           <div class="spinner-layer pl-red-grey" style="border-color:#fff">
             <div class="circle-clipper left">

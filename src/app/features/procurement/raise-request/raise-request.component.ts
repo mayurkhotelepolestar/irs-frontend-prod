@@ -15,6 +15,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   categoryOptions:any=[];
   sub_categoryOptions:any=[];
   projectOptions:any=[];
+  locationOptions:any=[];
   tableHeader:any=[];
   tableData:any=[];
   apiData:any=[];
@@ -66,7 +67,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       options: [],
       disable:true,
       validations: [Validators.required, Validators.maxLength(100)],
-      field_width: 'col-md-3'
+      field_width: 'col-md-2'
     },
   ];
 
@@ -119,7 +120,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
     else if(masterType=="sub_category"){
       obj= {'masterType':masterType,'category':type};
     }
-    else if(masterType=="masterdata"){
+    else if(masterType=="masterdata" && type=="location"){
+      if(this.locationOptions.length)
+      {
+        return;
+      }
       obj= {'masterType':masterType,'mastercode':type};
     }
     else if(masterType=="project"){
@@ -153,8 +158,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
               this.sub_categoryOptions=[...options];
             }
              
-            if(masterType=="masterdata"){
+            if(masterType=="masterdata" && type=="location"){
               this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'location' })].options = options;
+              this.locationOptions=[...options];
             }
             else{
               console.log("i was not in ",options);
@@ -309,7 +315,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       _.each(event.target.files, eventList => {
         if (this.allowedFormats.indexOf(eventList.name.split('.')[eventList.name.split('.').length - 1].toLowerCase()) > -1) {
           if (eventList.size > 10485760) {
-            return this.toasterService.showToaster('file size is too large, allowed maximum size is 10 MB.', 'error');
+            return this.toasterService.showToaster('error','file size is too large, allowed maximum size is 10 MB.');
           }
           else {
             console.log("eventList iss", eventList);
@@ -319,7 +325,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
           }
         }
         else {
-          this.toasterService.showToaster('Invalid file format.The allowed file format is xlsx or xls', 'error');
+          this.toasterService.showToaster('error',`Invalid file format.The allowed file formats are ${this.allowedFormats.toString()}`);
           eventList.target.files[0] = null;
         }
       });
@@ -356,7 +362,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
           this.dropdownForm.newForm.controls['type'].enable();
 
           this.fileDetails="Drag your files here or click in this area.";
-          this.toasterService.showToaster(`Request raised successfully.`);
+          this.toasterService.showToaster('success',`Request raised successfully.`);
           this.apihitting = false;
         }).catch((err) => {
           this.apihitting = false;
