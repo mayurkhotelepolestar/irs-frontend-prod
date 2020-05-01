@@ -25,13 +25,13 @@
         <tbody>
             <tr *ngFor="let item of tableData;let i=index;">
                 <td *ngFor="let itemdata of item | keyvalue;">    
-                             
+                         <span style="display: flex;">    
                     <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (input)="onInputChange($event,$event.target.value,i,itemdata.key)" [disabled]='itemdata.key!="5Unit" && itemdata.key!="6Unit"' (keydown.space)="$event.preventDefault()" *ngIf='itemdata.key!="4Description"' value="{{itemdata.value}}">
                   
                     <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onInputChangeName($event,$event.target.value,i,itemdata.key)" *ngIf='itemdata.key=="4Description"' value="{{itemdata.value}}">    
                     
-                    <i *ngIf="itemdata.key=='1S.No.'" (click)="deleteItem(i)" class="fas fa-trash-alt"></i>
-                  
+                    <i title="delete this item" *ngIf="itemdata.key=='1S.No.'" style="padding: 6px 10px;background: #ebebe4;" (click)="deleteItem(i)" class="fas fa-trash-alt"></i>
+                  </span>
                     
                     <!-- <p-dropdown placeholder="Select Project" class="fill-timesheet" filter="true" [options]="projectOptions" *ngIf="itemdata.key=='4Project'" (onChange)="worklocchanged($event.value,i,itemdata.key)" [(ngModel)]="itemdata.value" [autoWidth]="true" appendTo="body"></p-dropdown> -->
 
