@@ -212,51 +212,57 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
 
     }
 
-    else if(this.dropdownForm.newForm.controls['type'].value==2){
+    else{
       let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
       this.dropdownForm.newForm.controls['type'].disable();
       this.dropdownForm.newForm.controls['category'].disable();
-      if(categorySel=="New Recruit"){
-        this.showTotalCostRow=true;
-        this.tableHeader=["S.No.","Category","Sub Category","Candidate Name","Value","Unit","Total Cost"];
-      let obj={};      
-      let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
-      obj["1S.No."]=this.tableData.length+1;
-      obj["2Category"]=categorySel;
-      obj["3Sub Category"]=sub_categorySel.label;
-      obj["4Candidate Name"]="";
-      obj["5Value"]=sub_categorySel.price;
-      obj["6Unit"]="";
-      obj["7Total Cost"]=sub_categorySel.price; 
-      this.tableData.push(obj);
-      this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
-      }
-      else if(categorySel=="Infra"){
-        this.showTotalCostRow=true;        
-        this.tableHeader=["S.No.","Category","Sub Category","Project","Value","Unit","Total Cost"];
-      let obj={};      
-      let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
-      obj["1S.No."]=this.tableData.length+1;
-      obj["2Category"]=categorySel;
-      obj["3Sub Category"]=sub_categorySel.label;
-      obj["4Project"]="";
-      obj["5Value"]=sub_categorySel.price;
-      obj["6Unit"]="";
-      obj["7Total Cost"]=sub_categorySel.price; 
-      this.tableData.push(obj);
-      this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
+      // if(categorySel=="New Recruit"){
+      //   this.showTotalCostRow=true;
+      //   this.tableHeader=["S.No.","Category","Sub Category","Candidate Name","Value","Unit","Total Cost"];
+      // let obj={};      
+      // let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
+      // obj["1S.No."]=this.tableData.length+1;
+      // obj["2Category"]=categorySel;
+      // obj["3Sub Category"]=sub_categorySel.label;
+      // obj["4Candidate Name"]="";
+      // obj["5Value"]=sub_categorySel.price;
+      // obj["6Unit"]="";
+      // obj["7Total Cost"]=sub_categorySel.price; 
+      // this.tableData.push(obj);
+      // this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
+      // }
+      // else if(categorySel=="Infra"){
+      //   this.showTotalCostRow=true;        
+      //   this.tableHeader=["S.No.","Category","Sub Category","Project","Value","Unit","Total Cost"];
+      // let obj={};      
+      // let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
+      // obj["1S.No."]=this.tableData.length+1;
+      // obj["2Category"]=categorySel;
+      // obj["3Sub Category"]=sub_categorySel.label;
+      // obj["4Project"]="";
+      // obj["5Value"]=sub_categorySel.price;
+      // obj["6Unit"]="";
+      // obj["7Total Cost"]=sub_categorySel.price; 
+      // this.tableData.push(obj);
+      // this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
 
-      }
-      else{
+      // }
+      // else{
         this.showTotalCostRow=false;
-        this.tableHeader=["S.No.","Category","Sub Category"];
+        this.tableHeader=["S.No.","Category","Sub Category","Description"];
         let obj={};
         let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
         obj["1S.No."]=this.tableData.length+1;
         obj["2Category"]=categorySel;
         obj["3Sub Category"]=sub_categorySel.label;
+        obj["4Description"]="";
         this.tableData.push(obj);
-      }
+
+
+      let obj2={location: this.dropdownForm.newForm.controls['location'].value, subcategory:this.dropdownForm.newForm.controls['sub_category'].value, category: this.dropdownForm.newForm.controls['category'].value, description: ""};
+
+      this.apiData.push(obj2);
+      // }
 
     }
   }
@@ -265,15 +271,21 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   }
     
   }
-  worklocchanged(value,index,key){
-    console.log("prooptions",this.projectOptions);    
-    console.log("value",value,index,key);    
-    this.tableData[index][key]=value;
-    console.log("tabledata",this.tableData);
+
+  // worklocchanged(value,index,key){
+  //   console.log("prooptions",this.projectOptions);    
+  //   console.log("value",value,index,key);    
+  //   this.tableData[index][key]=value;
+  //   console.log("tabledata",this.tableData);
     
-  }
+  // }
+
   onInputChangeName(event,value,index,key){
     this.tableData[index][key]=value;
+    this.apiData[index].description=value;
+    console.log("tableData desc",this.tableData);
+    console.log("apidata desc",this.apiData);
+    
   }
   onInputChange(event,value,index,key){
     this.apiData[index].unit=value;
@@ -288,22 +300,21 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       event.target.value = event.target.value.slice(0, -1); 
       return false;
     }
-    if(key=="5Unit"){
 
+    // if(key=="5Unit"){
     let price=this.tableData[index]["4Value"];
     console.log("price",price);
-    this.tableData[index]["6Total Cost"]=parseFloat(price)*parseFloat(value);
-    
+    this.tableData[index]["6Total Cost"]=parseFloat(price)*parseFloat(value);    
     this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
-
-    }
-    else{
-      let price=this.tableData[index]["5Value"];
-    console.log("price",price);
-    this.tableData[index]["7Total Cost"]=parseFloat(price)*parseFloat(value);
+    // }
     
-    this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
-    }
+    // else{
+    //   let price=this.tableData[index]["5Value"];
+    // console.log("price",price);
+    // this.tableData[index]["7Total Cost"]=parseFloat(price)*parseFloat(value);
+    
+    // this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
+    // }
   
   this.tableData[index][key]=value;
   
@@ -334,6 +345,14 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
 
   }
 
+  deleteItem(i){
+    this.tableData.splice(i,1);
+    this.apiData.splice(i,1);
+
+    console.log("tableData desc",this.tableData);
+    console.log("apidata desc",this.apiData);
+  }
+
   remove(i){   
     if(this.propertyAttachments && this.propertyAttachments.length){
       this.propertyAttachments.splice(i,1); 
@@ -344,6 +363,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   onFormSubmit(){    
       let formData = new FormData();
       formData.append('data',JSON.stringify(this.apiData));
+      formData.append('type',this.dropdownForm.newForm.controls['type'].value);
       formData.append('reason',this.reasonOfRequest);
       _.each(this.propertyAttachments, item => {
         formData.append('file', item);
