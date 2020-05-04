@@ -204,7 +204,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       this.tableData.push(obj);
       this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
 
-      let obj2={location: this.dropdownForm.newForm.controls['location'].value, subcategory:this.dropdownForm.newForm.controls['sub_category'].value, category: this.dropdownForm.newForm.controls['category'].value, value: sub_categorySel.price, unit: ""};
+      let obj2={location: this.dropdownForm.newForm.controls['location'].value, subcategory:this.dropdownForm.newForm.controls['sub_category'].value, category: this.dropdownForm.newForm.controls['category'].value, value: sub_categorySel.price, unit: "",level:sub_categorySel.level};
 
       this.apiData.push(obj2);
       console.log("tableData iss",this.tableData);
@@ -289,7 +289,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   }
   onInputChange(event,value,index,key){
     this.apiData[index].unit=value;
-    console.log("iss",value,index,key);
+    // console.log("iss",value,index,key);
     if(event && event.inputType && event.inputType=="insertFromPaste"){
       event.target.value = ""; 
       return false;
@@ -303,7 +303,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
 
     // if(key=="5Unit"){
     let price=this.tableData[index]["4Value"];
-    console.log("price",price);
+    // console.log("price",price);
     this.tableData[index]["6Total Cost"]=parseFloat(price)*parseFloat(value);    
     this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
     // }

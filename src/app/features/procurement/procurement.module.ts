@@ -4,19 +4,21 @@ import { RouterModule } from '@angular/router';
 import { ProcurementComponent } from './procurement.component';
 import { SharedModule } from '../../shared/shared.module';
 import { RaiseRequestComponent } from './raise-request/raise-request.component';
-import { ProcurementResolver } from './procurement.resolver';
 import {MatChipsModule} from '@angular/material/chips';
+import { ApproveRequestComponent } from './approve-request/approve-request.component';
 
 @NgModule({
     declarations: [
         ProcurementComponent,
-        RaiseRequestComponent
+        RaiseRequestComponent,
+        ApproveRequestComponent
     ],
     imports: [
         CommonModule,
         RouterModule.forChild([
         {path: '', component: ProcurementComponent},
         {path: 'raise-request', component: RaiseRequestComponent},
+        {path: 'approve-request', component: ApproveRequestComponent},
         ]),
         SharedModule,
         MatChipsModule

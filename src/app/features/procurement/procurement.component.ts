@@ -2,8 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { GlobalService } from 'src/app/core/services/global/global.service';
 import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
 import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
-import * as _ from 'underscore';
 import { Router } from '@angular/router';
+import * as _ from 'underscore';
 
 @Component({
   selector: 'app-procurement',
@@ -29,7 +29,7 @@ export class ProcurementComponent implements OnInit {
   }
 
   getdata(){
-    this.tabledata=[{"sno":1,"name":"New Device1","type":"P2","status":"Pending","raisedby":"Yashneet","totalamount":1000,"createdAt":"2020-04-24 21:04:48","updatedAt":"2020-04-24 21:04:48"},{"sno":2,"name":"New Consumables","type":"P2","status":"Pending","raisedby":"Yashneet","totalamount":2000,"createdAt":"2020-04-24 20:54:41","updatedAt":"2020-04-24 20:54:41"},{"sno":3,"name":"New Cartrsnoge1","type":"P1","status":"Pending","raisedby":"Yashneet","totalamount":2000,"createdAt":"2020-04-24 20:54:29","updatedAt":"2020-04-24 20:54:29"},{"sno":4,"name":"New Recruit","type":"P2","status":"Pending","raisedby":"Yashneet","totalamount":2000,"createdAt":"2020-04-24 20:51:00","updatedAt":"2020-04-24 20:51:00"},{"sno":5,"name":"New Infra","type":"P2","status":"Pending","raisedby":"Yashneet","totalamount":2000,"createdAt":"2020-04-24 20:50:42","updatedAt":"2020-04-24 20:50:42"}];
+    this.tabledata=[{"sno":1,"name":"New Device1","type":"Standard","status":"Pending","raisedby":"Yashneet","totalamount":1000,"raiseddate":"2020-04-24 21:04:48","updatedAt":"2020-04-24 21:04:48"},{"sno":2,"name":"New Consumables","type":"Standard","status":"Pending","raisedby":"Yashneet","totalamount":2000,"raiseddate":"2020-04-24 20:54:41","updatedAt":"2020-04-24 20:54:41"},{"sno":3,"name":"New Cartrsnoge1","type":"P1","status":"Pending","raisedby":"Yashneet","totalamount":2000,"raiseddate":"2020-04-24 20:54:29","updatedAt":"2020-04-24 20:54:29"},{"sno":4,"name":"New Recruit","type":"Non Standard","status":"Pending","raisedby":"Yashneet","totalamount":2000,"raiseddate":"2020-04-24 20:51:00","updatedAt":"2020-04-24 20:51:00"},{"sno":5,"name":"New Infra","type":"Non Standard","status":"Pending","raisedby":"Yashneet","totalamount":2000,"raiseddate":"2020-04-24 20:50:42","updatedAt":"2020-04-24 20:50:42"}];
   }
 
   getTableData(){
@@ -57,10 +57,12 @@ export class ProcurementComponent implements OnInit {
   
   getTable() {
     this.procurementTypeArr =
-      [
+      [        
         {
-          label: 'S.No.',
-          columnKeyLabel: 'sno',
+          label: 'Raised by',
+          columnKeyLabel: 'raisedby',
+          filterType: 'input',
+          filterKey: 'searchraisedby'  
         },
         {
           label: 'Type',
@@ -69,10 +71,8 @@ export class ProcurementComponent implements OnInit {
           filterKey: 'searchtype'        
         },   
         {
-          label: 'Raised By',
-          columnKeyLabel: 'raisedby', 
-          filterType: 'input',
-          filterKey: 'searchraisedby'        
+          label: 'Raised date',
+          columnKeyLabel: 'raiseddate',      
         },         
         {
           label: 'Total Amount',

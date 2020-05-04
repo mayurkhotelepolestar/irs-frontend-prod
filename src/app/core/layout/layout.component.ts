@@ -80,6 +80,12 @@ export class LayoutComponent implements OnInit, AfterViewInit{
       access_roles: ['ADMIN','USER'],
       routerLink: '/procurement'
     },  
+    {
+      module_name: 'Approve Request',
+      icon: 'far fa-thumbs-up',
+      access_roles: ['ADMIN','USER'],
+      routerLink: '/procurement/approve-request'
+    },
   ]
 
   hasAccess(row) {
