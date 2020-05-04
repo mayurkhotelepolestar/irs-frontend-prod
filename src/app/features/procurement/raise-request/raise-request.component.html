@@ -38,8 +38,8 @@
   </div>
 </div>
 
-<div class="custome-table" style="margin-top: 15px;" *ngIf="tableData.length;">
-    <table>
+<div class="custome-table" style="margin-top: 15px;" *ngIf="requestRaised">
+    <table *ngIf="tableData.length;">
         <thead>
             <tr>
                 <th *ngFor="let item of tableHeader;">

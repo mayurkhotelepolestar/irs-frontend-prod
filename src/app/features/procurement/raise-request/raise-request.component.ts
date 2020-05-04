@@ -27,9 +27,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   allowedFormats: any[] = ['pdf','jpeg','png','jpg','xls','xlsx'];
   fileDetails:string="Drag your files here or click in this area.";
   totalValue:string="";
+  reasonOfRequest:string="";
+  requestRaised:boolean=false;
+  isInfraSelected:boolean=false;
   showTotalCostRow:boolean=false;
   showArrowData:boolean=false;
-  reasonOfRequest:string="";
   apihitting:boolean=false;
 
   @ViewChild('dropdownForm') dropdownForm;
@@ -61,8 +63,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       inputType: 'single-select',
       options: [],
       disable:true,
-      validations: [Validators.required, Validators.maxLength(100)],
-      field_width: 'col-md-3'
+      validations: [],
+      field_width: 'col-md-3',
+      hideField: false
     },
     {
       label: 'Location',
@@ -71,8 +74,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       inputType: 'single-select',
       options: [],
       disable:true,
-      validations: [Validators.required, Validators.maxLength(100)],
-      field_width: 'col-md-2'
+      validations: [],
+      field_width: 'col-md-2',
+      hideField: false
     },
   ];
 
@@ -131,8 +135,30 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
     });
     this.dropdownForm.newForm.controls['category'].valueChanges.subscribe((val) => {
       if(val){
-        this.getDropdownData('sub_category',val);
-        this.dropdownForm.newForm.controls['sub_category'].enable();
+        let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
+        
+        if((categorySel=='Infra' || categorySel=='New Recruit') && this.dropdownForm.newForm.controls['type'].value==2){
+          this.dropdownForm.newForm.controls['sub_category'].clearValidators();
+          this.dropdownForm.newForm.controls['sub_category'].updateValueAndValidity();
+
+          this.dropdownForm.newForm.controls['location'].clearValidators();
+          this.dropdownForm.newForm.controls['location'].updateValueAndValidity();
+
+          this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'sub_category' })].hideField = true;
+          this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'location' })].hideField = true;
+        }
+        else{
+          this.dropdownForm.newForm.controls['sub_category'].setValidators([Validators.required]);
+          this.dropdownForm.newForm.controls['sub_category'].updateValueAndValidity();
+
+          this.dropdownForm.newForm.controls['location'].setValidators([Validators.required]);
+          this.dropdownForm.newForm.controls['location'].updateValueAndValidity();
+
+          this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'sub_category' })].hideField = false;
+          this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'location' })].hideField = false;
+          this.getDropdownData('sub_category',val);
+          this.dropdownForm.newForm.controls['sub_category'].enable();
+        }
       }
       else{
         this.dropdownForm.newForm.controls['sub_category'].disable();
@@ -221,16 +247,16 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
     console.log("categoryOptions",this.categoryOptions);
 
     if(this.dropdownForm && this.dropdownForm.newForm.valid){
-      
-      this.dropdownForm.isFormInvalid = false
-
+      this.isInfraSelected=false;
+      this.requestRaised=true;
+      this.dropdownForm.isFormInvalid = false;
     
     if(this.dropdownForm.newForm.controls['type'].value==1){
       this.showTotalCostRow=true;
       this.dropdownForm.newForm.controls['type'].disable();
       this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost"];
       let obj={};
-      let locationSel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['location'].value)}).label;
+      let locationSel=_.findWhere(this.locationOptions, {value:(this.dropdownForm.newForm.controls['location'].value)}).label;
       let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
       let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
       obj["1S.No."]=this.tableData.length+1;
@@ -253,8 +279,15 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
 
     else{
       let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
+      this.showTotalCostRow=false;
       this.dropdownForm.newForm.controls['type'].disable();
       this.dropdownForm.newForm.controls['category'].disable();
+      if(categorySel=='Infra' || categorySel=='New Recruit'){
+        this.isInfraSelected=true;
+        this.tableHeader=[];
+        this.tableData=[];
+        this.apiData=[];
+      }
       // if(categorySel=="New Recruit"){
       //   this.showTotalCostRow=true;
       //   this.tableHeader=["S.No.","Category","Sub Category","Candidate Name","Value","Unit","Total Cost"];
@@ -286,12 +319,13 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       // this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
 
       // }
-      // else{
-        this.showTotalCostRow=false;
+
+      else{
+        
         this.tableHeader=["S.No.","Category","Sub Category","Description"];
         let obj={};
         let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
-        let locationSel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['location'].value)}).label;
+        let locationSel=_.findWhere(this.locationOptions, {value:(this.dropdownForm.newForm.controls['location'].value)}).label;
         obj["1S.No."]=this.tableData.length+1;
         obj["2Category"]=categorySel;
         obj["3Sub Category"]=sub_categorySel.label;
@@ -302,7 +336,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       let obj2={location: this.dropdownForm.newForm.controls['location'].value, locationname:locationSel, subcategory:this.dropdownForm.newForm.controls['sub_category'].value,subcategoryname:sub_categorySel.label, category: this.dropdownForm.newForm.controls['category'].value,categoryname:categorySel, description: ""};
 
       this.apiData.push(obj2);
-      // }
+      }
 
     }
   }
@@ -402,7 +436,13 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   
   onFormSubmit(){    
       let formData = new FormData();
-      formData.append('data',JSON.stringify(this.apiData));
+      if(this.isInfraSelected){
+        formData.append('category',this.dropdownForm.newForm.controls['category'].value)
+      }
+      else{
+        formData.append('data',JSON.stringify(this.apiData));
+      }
+      
       formData.append('type',this.dropdownForm.newForm.controls['type'].value);
       formData.append('reason',this.reasonOfRequest);
       _.each(this.propertyAttachments, item => {
@@ -412,6 +452,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       this.sweetAlert.confirm(`Are you sure you want to raise this request?`).then((value) => {
         this.apihitting = true;
         this.globalService.fileSelected(formData, 'procurement/raiseRequest').then(() => {
+          this.requestRaised=false;
+          this.reasonOfRequest="";
           this.propertyAttachments=[];
           this.apiData=[];
           this.tableData=[];
@@ -420,7 +462,6 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
           this.dropdownForm.newForm.controls['sub_category'].disable();
           this.dropdownForm.newForm.controls['location'].disable();
           this.dropdownForm.newForm.controls['type'].enable();
-
           this.fileDetails="Drag your files here or click in this area.";
           this.toasterService.showToaster('success',`Request raised successfully.`);
           this.apihitting = false;
