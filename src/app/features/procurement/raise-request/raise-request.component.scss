@@ -122,3 +122,45 @@
   font-size: 11px !important;
   // left: 35%;
 }
+
+.stepper {
+  display: flex;
+  margin: 15px;
+  padding: 0;
+  // width: 45rem;
+  list-style: none;
+  position: relative;
+  
+  &::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    content: "";
+    width: calc(100% - 20px);
+    background: #c8e1f3;
+  }
+}
+
+.stepper__item {
+  flex: 100%;
+  // padding: 20px 20px 20px 40px;
+  padding: 5px 10px 15px 35px;
+  background: #c8e1f3;
+  margin: 0 0 0 -19px;
+  -webkit-clip-path: polygon(20px 50%, 0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%);  
+
+  &.current {
+  background: #017ed5;
+  font-weight: bold;
+  color: #fff;
+}
+}
+
+// .stepper__item:first-child {
+//   -webkit-clip-path: polygon(0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%);
+// }
+
+.stepper__item:last-child {
+  -webkit-clip-path: polygon(20px 50%, 0% 0%, 100% 0%, 100% 100%, 0% 100%);
+}

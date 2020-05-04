@@ -5,6 +5,7 @@ import { GlobalService } from 'src/app/core/services/global/global.service';
 import * as _ from 'underscore';
 import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
 import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-raise-request',
@@ -19,11 +20,15 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   tableHeader:any=[];
   tableData:any=[];
   apiData:any=[];
+  arrowData:any=[];
+  currentArrow:number=0;
+  approver:string="";
   propertyAttachments:any=[];
   allowedFormats: any[] = ['pdf','jpeg','png','jpg','xls','xlsx'];
   fileDetails:string="Drag your files here or click in this area.";
   totalValue:string="";
   showTotalCostRow:boolean=false;
+  showArrowData:boolean=false;
   reasonOfRequest:string="";
   apihitting:boolean=false;
 
@@ -71,12 +76,45 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
     },
   ];
 
-  constructor(private globalService:GlobalService,private toasterService:ToasterService,private sweetAlert:SweetAlertService) {
+  constructor(private globalService:GlobalService,private toasterService:ToasterService,private sweetAlert:SweetAlertService, private route:ActivatedRoute) {
+
+    // this.route.params.subscribe(
+    //   (params:any)=>{
+    //     if(params && params['id'])
+    //        this.id = +window.atob(params['id']);
+    //   })
+
+      this.route.url.subscribe((url: any)=>{
+        
+        if(url && url[0].path == "raise-request")
+        {          
+          console.log("url raise iss",url);
+          this.showArrowData=false;
+        }          
+        else if(url && url[0].path == "view-request")
+        {
+          console.log("url view iss",url);
+          this.showArrowData=true;
+        }       
+            
+      });
     this.getDropdownData('project','');
+    this.getArrowData();
     // masterType : project
+
    }
 
   ngOnInit(): void {
+  }
+
+  getArrowData(){
+    this.arrowData=[{level:"Level 1",approver:"Vibhor(Approved)"},{level:"Level 2",approver:"Yashneet(Pending)"},{level:"Level 3",approver:"Avinash(Pending)"}];
+    this.approver=this.arrowData[0].approver;
+  }
+
+  onLevelClick(i){
+    this.approver=this.arrowData[i].approver;
+    this.currentArrow=i;
   }
 
   ngAfterViewInit(){
@@ -192,6 +230,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       this.dropdownForm.newForm.controls['type'].disable();
       this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost"];
       let obj={};
+      let locationSel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['location'].value)}).label;
       let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
       let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
       obj["1S.No."]=this.tableData.length+1;
@@ -204,7 +243,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       this.tableData.push(obj);
       this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
 
-      let obj2={location: this.dropdownForm.newForm.controls['location'].value, subcategory:this.dropdownForm.newForm.controls['sub_category'].value, category: this.dropdownForm.newForm.controls['category'].value, value: sub_categorySel.price, unit: "",level:sub_categorySel.level};
+      let obj2={location: this.dropdownForm.newForm.controls['location'].value,locationname:locationSel, subcategory:this.dropdownForm.newForm.controls['sub_category'].value,subcategoryname:sub_categorySel.label, category: this.dropdownForm.newForm.controls['category'].value,categoryname:categorySel, value: sub_categorySel.price, unit: "",level:sub_categorySel.level};
 
       this.apiData.push(obj2);
       console.log("tableData iss",this.tableData);
@@ -252,6 +291,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
         this.tableHeader=["S.No.","Category","Sub Category","Description"];
         let obj={};
         let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
+        let locationSel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['location'].value)}).label;
         obj["1S.No."]=this.tableData.length+1;
         obj["2Category"]=categorySel;
         obj["3Sub Category"]=sub_categorySel.label;
@@ -259,7 +299,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
         this.tableData.push(obj);
 
 
-      let obj2={location: this.dropdownForm.newForm.controls['location'].value, subcategory:this.dropdownForm.newForm.controls['sub_category'].value, category: this.dropdownForm.newForm.controls['category'].value, description: ""};
+      let obj2={location: this.dropdownForm.newForm.controls['location'].value, locationname:locationSel, subcategory:this.dropdownForm.newForm.controls['sub_category'].value,subcategoryname:sub_categorySel.label, category: this.dropdownForm.newForm.controls['category'].value,categoryname:categorySel, description: ""};
 
       this.apiData.push(obj2);
       // }
@@ -371,7 +411,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       
       this.sweetAlert.confirm(`Are you sure you want to raise this request?`).then((value) => {
         this.apihitting = true;
-        this.globalService.fileSelected(formData, 'procurement/raiseRequestStandard').then(() => {
+        this.globalService.fileSelected(formData, 'procurement/raiseRequest').then(() => {
           this.propertyAttachments=[];
           this.apiData=[];
           this.tableData=[];

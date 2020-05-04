@@ -1,5 +1,31 @@
+<div class="row" *ngIf="showArrowData">
+  <div class="col-md-12">    
+    <ul class="stepper" style="height: 32px;">
+      <!-- <li class="stepper__item">Step 1</li>
+      <li class="stepper__item current">Step 2</li>
+      <li class="stepper__item">Step 3</li>
+      <li class="stepper__item">Step 4</li> -->
+      <span *ngFor="let item of arrowData;let i=index;">
+        <li class="stepper__item" [ngStyle]="{'-webkit-clip-path': i==0 ? 'polygon(0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%)' : '' }" style="height: 32px;width: 125px; cursor: pointer;" [ngClass]="currentArrow==i?'current':''" (click)="onLevelClick(i);">
+          {{item.level}}
+        </li>
+      </span>
+    </ul>
+  </div>
+</div>
 
-<div class="row">
+<div *ngIf="showArrowData" class="row" style="margin-bottom: 10px;">
+  <div class="col-md-12">
+    <span style="color: #037dd5;font-size: 14px;font-weight: 600;">
+      Approver:
+    </span>
+    <span style="font-size: 14px;font-weight: 600;">
+      {{approver}}
+    </span>
+  </div>
+</div>
+
+<div class="row"  *ngIf="!showArrowData">
   <div class="col-md-11">
     <app-dynamic-form #dropdownForm [formField]="formFieldDropdownArray" class="form-dynamic">
     </app-dynamic-form>

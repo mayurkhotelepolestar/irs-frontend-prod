@@ -13,8 +13,10 @@ import * as _ from 'underscore';
 export class ProcurementComponent implements OnInit {
   procurementTypeArr:any=[];
   id: number=0; 
+  tabIndex:number=0;
   tabledata: any;
   tableOptions = [{icon: 'fas fa-plus-circle', label: 'Raise Procurement Request', showSelection: false}];
+  actionOptions=[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
 
   constructor(private globalService: GlobalService,
     private router: Router,
@@ -54,6 +56,12 @@ export class ProcurementComponent implements OnInit {
   raiseProcurementRequest(){
     this.router.navigate([`/procurement/raise-request`]);
   }  
+
+  onActionClick(event){
+    if (event && event.action && event.action.label == 'View Request') {
+    this.router.navigate([`/procurement/view-request`]);      
+    }
+  }
   
   getTable() {
     this.procurementTypeArr =

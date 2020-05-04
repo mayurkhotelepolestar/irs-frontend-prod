@@ -14,6 +14,7 @@ export class ApproveRequestComponent implements OnInit {
   
   tableColumnArr:any=[];
   id: number=0; 
+  tabIndex:number=0;
   tabledata: any;
   
   constructor(private globalService: GlobalService,

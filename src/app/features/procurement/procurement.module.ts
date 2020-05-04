@@ -18,6 +18,7 @@ import { ApproveRequestComponent } from './approve-request/approve-request.compo
         RouterModule.forChild([
         {path: '', component: ProcurementComponent},
         {path: 'raise-request', component: RaiseRequestComponent},
+        {path: 'view-request', component: RaiseRequestComponent},
         {path: 'approve-request', component: ApproveRequestComponent},
         ]),
         SharedModule,
