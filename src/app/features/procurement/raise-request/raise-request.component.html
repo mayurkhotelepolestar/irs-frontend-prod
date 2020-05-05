@@ -1,20 +1,18 @@
-<div class="row" *ngIf="showArrowData">
-  <div class="col-md-12">    
-    <ul class="stepper" style="height: 32px;">
-      <!-- <li class="stepper__item">Step 1</li>
-      <li class="stepper__item current">Step 2</li>
-      <li class="stepper__item">Step 3</li>
-      <li class="stepper__item">Step 4</li> -->
-      <span *ngFor="let item of arrowData;let i=index;">
-        <li class="stepper__item" [ngStyle]="{'-webkit-clip-path': i==0 ? 'polygon(0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%)' : '' }" style="height: 32px;width: 125px; cursor: pointer;" [ngClass]="currentArrow==i?'current':''" (click)="onLevelClick(i);">
-          {{item.level}}
-        </li>
-      </span>
-    </ul>
+<!-- -----------------------------------User View---------------------------- -->
+<div *ngIf="showUserView">
+  <div class="row" *ngIf="showArrowData">
+    <div class="col-md-12">    
+      <ul class="stepper" style="height: 32px;">
+        <span *ngFor="let item of arrowData;let i=index;">
+          <li class="stepper__item" [ngStyle]="{'-webkit-clip-path': i==0 ? 'polygon(0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%)' : '' }" style="height: 32px;width: 125px; cursor: pointer;" [ngClass]="currentArrow==i?'current':''" (click)="onLevelClick(i,item.level);">
+            {{item.levelname}}
+          </li>
+        </span>
+      </ul>
+    </div>
   </div>
-</div>
 
-<div *ngIf="showArrowData" class="row" style="margin-bottom: 10px;">
+<div *ngIf="showArrowData && approver" class="row" style="margin-bottom: 10px;">
   <div class="col-md-12">
     <span style="color: #037dd5;font-size: 14px;font-weight: 600;">
       Approver:
@@ -24,6 +22,79 @@
     </span>
   </div>
 </div>
+
+
+<div class="custome-table" style="margin-top: 15px;">
+  <table *ngIf="tableData.length;">
+      <thead>
+          <tr>
+              <th *ngFor="let item of tableHeader;">
+                  {{item}}
+              </th>
+              
+          </tr>
+      </thead>
+      <tbody>
+          <tr *ngFor="let item of tableData;let i=index;">
+              <td *ngFor="let itemdata of item | keyvalue;">    
+                      
+                  <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" disabled value="{{itemdata.value}}">
+        
+              </td>
+          </tr>
+          <tr *ngIf="showTotalCostRow">
+              <td style="border: none;"></td>
+              <td style="border: none;"></td>
+              <td style="border: none;"></td>
+              <td style="border: none;"></td>
+      <td style="border: none;"></td>
+              <td *ngIf="tableHeader.length==8" style="border: none;"></td>
+              <td style="background-color: yellow;">
+                      Total Cost
+              </td>
+              <td style="background-color: yellow;">
+                      {{totalValue}}
+              </td>
+          </tr>
+      </tbody>
+  </table>
+
+
+  <div class="row" style="margin-top: 25px;">
+      <div class="col-md-6">
+          <label style="display: block;color: #6f6d6d;font-size: 11px;font-weight: bold;letter-spacing: 1px;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';" for="remarks">Reason<span class="star">*</span> </label>
+          <textarea style="display: block;border: 1px solid #bdb7b7;font-size: 12px;" id="remarks" rows="4" cols="50" disabled [(ngModel)]="reasonOfRequest"></textarea>
+        
+      </div>
+      <div class="col-md-6">
+  
+
+          <div class="form1" style="background: rgb(229, 236, 243)">
+                    <input type="file" multiple (change)="onSelectFile($event)" onclick="this.value=null;">
+              <p style="margin-top: -28px;display: block;color: #6f6d6d;font-size: 11px;font-weight: bold;letter-spacing: 1px;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';">{{fileDetails}}</p>
+              <mat-chip-list #chipList aria-label="Fruit selection" *ngIf="propertyAttachments && propertyAttachments.length">
+                <mat-chip style="margin-top: 20px;" *ngFor="let file of propertyAttachments; let i=index;" [removable]="true" (removed)="remove(i)">
+                  {{file.name}}
+                  <mat-icon matChipRemove style="margin-bottom: 10px;"> <i class="fas fa-times-circle"></i> </mat-icon>
+                </mat-chip>
+              </mat-chip-list>
+              
+                </div>
+          
+
+      </div>
+  </div>
+
+  
+</div>
+
+</div>
+
+
+
+<!-- -------------------------------Raise Request---------------------------- -->
+
+<div *ngIf="showRaiseRequest">
 
 <div class="row"  *ngIf="!showArrowData">
   <div class="col-md-11">
@@ -89,8 +160,9 @@
 
     <div class="row" style="margin-top: 25px;">
         <div class="col-md-6">
-            <label style="display: block;color: #6f6d6d;font-size: 11px;font-weight: bold;letter-spacing: 1px;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';" for="remarks">Remarks </label>
+            <label style="display: block;color: #6f6d6d;font-size: 11px;font-weight: bold;letter-spacing: 1px;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';" for="remarks">Reason<span class="star">*</span> </label>
             <textarea style="display: block;border: 1px solid #bdb7b7;font-size: 12px;" id="remarks" rows="4" cols="50" [(ngModel)]="reasonOfRequest"></textarea>
+            <span *ngIf="reasonRequired && !reasonOfRequest" style="color: #c02f24;font-size: 11px;">Reason is required</span>
         </div>
         <div class="col-md-6">
     
@@ -125,4 +197,4 @@
       </button> 
     
 </div>
-
+</div>

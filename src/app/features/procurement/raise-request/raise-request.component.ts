@@ -21,21 +21,25 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   tableData:any=[];
   apiData:any=[];
   arrowData:any=[];
+  raisedTableData:any=[];
   currentArrow:number=0;
+  id:number=0;
+  viewType:number=0;
   approver:string="";
   propertyAttachments:any=[];
   allowedFormats: any[] = ['pdf','jpeg','png','jpg','xls','xlsx'];
   fileDetails:string="Drag your files here or click in this area.";
   totalValue:string="";
   reasonOfRequest:string="";
+  reasonRequired:boolean=false;
   requestRaised:boolean=false;
   isInfraSelected:boolean=false;
   showTotalCostRow:boolean=false;
   showArrowData:boolean=false;
+  showRaiseRequest:boolean=false;
+  showUserView:boolean=false;
   apihitting:boolean=false;
-
   @ViewChild('dropdownForm') dropdownForm;
-
   formFieldDropdownArray: FormField[] = [
     {
       label: 'Type',
@@ -82,28 +86,36 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
 
   constructor(private globalService:GlobalService,private toasterService:ToasterService,private sweetAlert:SweetAlertService, private route:ActivatedRoute) {
 
-    // this.route.params.subscribe(
-    //   (params:any)=>{
-    //     if(params && params['id'])
-    //        this.id = +window.atob(params['id']);
-    //   })
+    this.route.params.subscribe(
+      (params:any)=>{
+        if(params && params['id'])
+           this.id = +window.atob(params['id']);    
+
+           if(params && params['type'])
+           this.viewType = +window.atob(params['type']); 
+           
+      });
 
       this.route.url.subscribe((url: any)=>{
-        
         if(url && url[0].path == "raise-request")
         {          
           console.log("url raise iss",url);
+          this.showRaiseRequest=true;
           this.showArrowData=false;
+          this.getDropdownData('project','');
         }          
         else if(url && url[0].path == "view-request")
         {
+          this.showUserView=true;
           console.log("url view iss",url);
           this.showArrowData=true;
+          this.getRaisedDataById();
+
         }       
             
       });
-    this.getDropdownData('project','');
-    this.getArrowData();
+    
+    
     // masterType : project
 
    }
@@ -116,9 +128,143 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
     this.approver=this.arrowData[0].approver;
   }
 
-  onLevelClick(i){
+  getRaisedDataById(){
+
+    return new Promise((resolve,reject)=>{
+      this.globalService.putRequest('procurement/getRaiseDataId',{id:this.id,user:1}).subscribe(
+      (response:any)=>{    
+        if(response && response.sc==1){ 
+          this.apiData=response.result[0];
+          this.reasonOfRequest=response.result[2][0].raise_reason;
+
+          let initObj={levelname:"Raised",approver:""};
+          this.arrowData.push(initObj);
+      
+          _.each(response.result[1],item=>{
+            let obj={};
+            obj["level"]=item.approvar_level_id;
+            obj["levelname"]=item.approvar_level;
+            let str1=item.approvar_name;
+            let str2=item.approval_status_name?item.approval_status_name:"Pending";
+            obj["approver"]=str1.concat('(',str2,')');
+            this.arrowData.push(obj);
+          });
+
+          console.log("arrow data",this.arrowData);
+          
+
+          this.approver=this.arrowData[0].approver;
+
+        if(this.viewType==1){
+          this.showTotalCostRow=true;
+          this.tableHeader=["S.No.","Category","Sub Category","Location","Value","Unit","Total Cost"];
+          _.each(this.apiData,item =>{
+            let obj={};
+            obj["1S.No."]=this.tableData.length+1;
+            obj["2Category"]=item.category_name;
+            obj["3Sub Category"]=item.subcategory_name;
+            obj["4Location"]=item.location_name;
+            obj["5Value"]=item.value;
+            obj["6Unit"]=item.unit;
+            obj["7Total Cost"]=item.price; 
+            this.tableData.push(obj);
+          });         
+          this.raisedTableData=this.tableData;          
+          this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
+    
+        }
+    
+        else{
+          this.showTotalCostRow=false;
+          if(response.result[0][0].category_name=='Infra' || response.result[0][0].category_name=='New Recruit'){
+            this.isInfraSelected=true;
+            this.tableHeader=[];
+            this.tableData=[];
+            this.apiData=[];
+          }
+       
+         
+    
+          else{            
+            this.tableHeader=["S.No.","Category","Sub Category","Location","Description"];
+            
+            _.each(this.apiData,item =>{
+              let obj={};
+              obj["1S.No."]=this.tableData.length+1;
+              obj["2Category"]=item.category_name;
+              obj["3Sub Category"]=item.subcategory_name;
+              obj["4Location"]=item.location_name;
+              obj["5Description"]=item.description;
+              this.tableData.push(obj);
+            });         
+            this.raisedTableData=this.tableData;    
+          }
+    
+        }
+        
+        }
+        resolve();
+      },
+      (error:any)=>{
+        reject();
+      }
+    )
+   });
+
+  }
+
+  onLevelClick(i,level){
+    this.tableData=[];
     this.approver=this.arrowData[i].approver;
     this.currentArrow=i;
+    if(i==0){
+      this.tableData=this.raisedTableData;
+    }
+    else{
+      if(this.viewType==1){
+        this.showTotalCostRow=true;
+        _.each(this.apiData,item =>{
+          if(level==item.level){
+            let obj={};
+            obj["1S.No."]=this.tableData.length+1;
+            obj["2Category"]=item.category_name;
+            obj["3Sub Category"]=item.subcategory_name;
+            obj["4Location"]=item.location_name;
+            obj["5Value"]=item.value;
+            obj["6Unit"]=item.unit;
+            obj["7Total Cost"]=item.price; 
+            this.tableData.push(obj);
+          }          
+        });                 
+        this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
+  
+      }
+      else{
+
+        this.showTotalCostRow=false;
+        if(this.apiData[0].category_name=='Infra' || this.apiData[0].category_name=='New Recruit'){
+          this.isInfraSelected=true;
+          this.tableHeader=[];
+          this.tableData=[];
+          this.apiData=[];
+        }
+        else{            
+          this.tableHeader=["S.No.","Category","Sub Category","Location","Description"];
+          
+          _.each(this.apiData,item =>{
+            let obj={};
+            obj["1S.No."]=this.tableData.length+1;
+            obj["2Category"]=item.category_name;
+            obj["3Sub Category"]=item.subcategory_name;
+            obj["4Location"]=item.location_name;
+            obj["5Description"]=item.description;
+            this.tableData.push(obj);
+          });         
+          this.raisedTableData=this.tableData;    
+        }
+  
+      }
+    }
   }
 
   ngAfterViewInit(){
@@ -434,7 +580,13 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
     }
   }
   
-  onFormSubmit(){    
+  onFormSubmit(){  
+    this.reasonRequired=false;
+    if(this.reasonOfRequest.trim()==""){
+      this.reasonOfRequest=this.reasonOfRequest.trim();
+      this.reasonRequired=true;
+      return;
+    }  
       let formData = new FormData();
       if(this.isInfraSelected){
         formData.append('category',this.dropdownForm.newForm.controls['category'].value)
@@ -452,16 +604,17 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       this.sweetAlert.confirm(`Are you sure you want to raise this request?`).then((value) => {
         this.apihitting = true;
         this.globalService.fileSelected(formData, 'procurement/raiseRequest').then(() => {
+          this.dropdownForm.newForm.reset();
           this.requestRaised=false;
           this.reasonOfRequest="";
           this.propertyAttachments=[];
           this.apiData=[];
           this.tableData=[];
           this.tableHeader=[];
+          this.dropdownForm.newForm.controls['type'].enable();
           this.dropdownForm.newForm.controls['category'].disable();
           this.dropdownForm.newForm.controls['sub_category'].disable();
           this.dropdownForm.newForm.controls['location'].disable();
-          this.dropdownForm.newForm.controls['type'].enable();
           this.fileDetails="Drag your files here or click in this area.";
           this.toasterService.showToaster('success',`Request raised successfully.`);
           this.apihitting = false;
