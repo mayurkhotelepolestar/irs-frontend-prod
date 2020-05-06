@@ -10,6 +10,7 @@
 @import '~@angular/material/prebuilt-themes/deeppurple-amber.css';
 
 //////Layout//////////////////////////////////////////
+
 // body {
 //     margin: 0px;
 //     padding: 0px;
@@ -63,7 +64,7 @@
 //   /*====left-section-start=====*/
   
 //   .left-navbar-section {
-//     background: #1a4da9;
+//     background: #1966b8;
 //     padding: 0px;
 //     width: 210px;
 //     position: fixed;
@@ -560,7 +561,7 @@
 //     position: absolute;
 //     right: 15px;
 //     top: 53px;
-//     background: #1a4da9;
+//     background: #1966b8;
 //     z-index: 100;
 //     display: none;
 //   }
@@ -1078,7 +1079,7 @@
 //   }
   
 //   ul.dropdown-menu.custom-d-logout li a:hover {
-//     background: #1a4da9;
+//     background: #1966b8;
 //     color: #fff;
 //   }
   
@@ -1202,8 +1203,8 @@
   }
 
   /////tables css////
-  .custom-table-section {
-  height: calc(100vh - 154px) !important;
+  .user .custom-table-section {
+  height: calc(100vh - 175px) !important;
 }
 .custom-table-section tr>td {
   font-size: 11px;
@@ -1258,7 +1259,7 @@
   font-size: 12px;
   width: 150px;
   /* padding: 8px 10px !important; */
-  background: #1a4da9 !important;
+  background: #1966b8 !important;
   color: #fff !important;
   border: 1px solid #92cef9;
 }
@@ -1522,7 +1523,7 @@ body .ui-paginator {
 }
 
 body .ui-paginator .ui-paginator-pages .ui-paginator-page.ui-state-active {
-  background-color: #1a4da9;
+  background-color: #1966b8;
   border-radius: 50%;
 }
 
@@ -1596,7 +1597,7 @@ body .ui-paginator .ui-paginator-first, body .ui-paginator .ui-paginator-prev, b
 }
 
 .popup-master-project-tyu ul li a.active {
-  border-bottom: 2px solid #1a4da9;
+  border-bottom: 2px solid #1966b8;
   background-color: transparent !important;
   color: #333 !important;
   height: auto !important;
@@ -1621,7 +1622,7 @@ body .ui-paginator .ui-paginator-first, body .ui-paginator .ui-paginator-prev, b
 }
 
 .custom-btn .btn-primary{
-  background-color: #1a4da9 !important;
+  background-color: #1966b8 !important;
     color: #fff !important;
     margin: 2px;
     border-color: #9ba7a8 !important
@@ -1682,7 +1683,7 @@ span.custome-action-btn label {
   border: 1px solid #888 !important;
 }
  .btn-outline-primary:hover {
-  background: #1a4da9 !important;
+  background: #1966b8 !important;
   color: #fff !important;
   border: 1px solid #fff !important;
 }
@@ -1727,10 +1728,18 @@ p-dialog .ui-dialog .ui-dialog-titlebar{
       color: #721c24 !important ;
       border-color: #f5c6cb !important;
   }
+
+  body .ui-toast-top-right{
+  margin-top: 48px !important;
+  }
   
   .ui-toast .ui-toast-icon {
     font-size: 1.5em !important;
-    top: 0.69em !important;
+    top: 1.0em !important;
+  }
+  .ui-toast .ui-toast-message-text-content{
+    margin-left: 2.0em !important;
+    padding: 0 0 1em 0 !important;
   }
   
   body .ui-toast .ui-toast-message .ui-toast-message-error .ui-toast-close-icon{
@@ -1759,10 +1768,21 @@ p-dialog .ui-dialog .ui-dialog-titlebar{
   }
 
   .user .ui-table .ui-table-scrollable-wrapper{
-    height: calc(100vh - 211px) !important
+    height: calc(100vh - 265px) !important
   }
   
   body .ui-chkbox .ui-chkbox-box .ui-chkbox-icon{
     font-size: 18px !important;
+  }
+
+  .master .custom-table-section{
+    height: calc(100vh - 229px) !important;
+  }
+  .master .ui-table .ui-table-scrollable-wrapper{
+    height: calc(100vh - 325px) !important;
+  }
+
+  .master .ui-table-scrollable-body{
+    max-height: calc(100vh - 390px) !important
   }
  

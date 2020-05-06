@@ -44,19 +44,19 @@
     <div class="tab-content" id="myTabContent" style="margin-top: 8px;">
         <div class="tab-pane fade" id="category" *ngIf="tabIndex==0" role="tabpanel" aria-labelledby="home-tab"
             [ngClass]="{' in active show': tabIndex==0}">
-            <app-dynamic-table [columns]="columns" [data]="data" [tableOptions]="tableOptions"
+            <app-dynamic-table [columns]="columns" [data]="data" class="master" [tableOptions]="tableOptions"
                 (onOperationClick)="onOperationClick($event)" (onActionClick)="onActionClick($event)"  [isFilterRow]="true"
                 [isRowWiseActionOptions]="true"></app-dynamic-table>
         </div>
         <div class="tab-pane fade" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
             [ngClass]="{' in active show': tabIndex==1}">
-            <app-dynamic-table [columns]="subcategoryColumn" *ngIf="tabIndex==1" [data]="data"
+            <app-dynamic-table [columns]="subcategoryColumn" class="master" *ngIf="tabIndex==1" [data]="data"
                 [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)"
                 (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
         </div>
         <div class="tab-pane fade" id="vendor" role="tabpanel" aria-labelledby="home-tab"
             [ngClass]="{' in active show': tabIndex==2}">
-            <app-dynamic-table [columns]="vendorColumn" [data]="data" *ngIf="tabIndex==2" [tableOptions]="tableOptions"
+            <app-dynamic-table [columns]="vendorColumn"  class="master" [data]="data" *ngIf="tabIndex==2" [tableOptions]="tableOptions"
                 (onOperationClick)="onOperationClick($event)" (onActionClick)="onActionClick($event)"  [isFilterRow]="true"
                 [isRowWiseActionOptions]="true"></app-dynamic-table>
         </div>
@@ -64,13 +64,13 @@
             [ngClass]="{' in active show': tabIndex==3}">
             <app-dynamic-table [columns]="projectColumn" [data]="data" *ngIf="tabIndex==3" [tableOptions]="tableOptions"
                 (onOperationClick)="onOperationClick($event)" (onActionClick)="onActionClick($event)"  [isFilterRow]="true"
-                [isRowWiseActionOptions]="true"></app-dynamic-table>
+                [isRowWiseActionOptions]="true" class="master"></app-dynamic-table>
         </div>
         <div class="tab-pane fade" id="location" role="tabpanel" aria-labelledby="home-tab"
             [ngClass]="{' in active show': tabIndex==4}">
             <app-dynamic-table [columns]="locationColumn" [data]="data" *ngIf="tabIndex==4" [tableOptions]="tableOptions"
                 (onOperationClick)="onOperationClick($event)" (onActionClick)="onActionClick($event)"  [isFilterRow]="true"
-                [isRowWiseActionOptions]="true"></app-dynamic-table>
+                [isRowWiseActionOptions]="true" class="master"></app-dynamic-table>
         </div>
 
         <div class="tab-pane fade" id="stationary" role="tabpanel" aria-labelledby="home-tab"
