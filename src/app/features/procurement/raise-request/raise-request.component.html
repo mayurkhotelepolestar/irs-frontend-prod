@@ -80,7 +80,8 @@
   </div>
 
   <button type="button" style="margin-top: 60px; float: right;cursor: pointer;padding: 5px 15px;background-color: #5eb55e !important;border-color: #4a7d4a !important;" (click)="apihitting?'':onApproveRejectClick(1);" class="btn btn-outline-default">Approve
-    <div *ngIf="apihitting" class="preloader pl-size-xs" style="width:14px;height:14px">
+    <i *ngIf="apihiting" class="fas fa-circle-notch fa-spin"></i>
+    <!-- <div *ngIf="apihitting" class="preloader pl-size-xs" style="width:14px;height:14px">
       <div class="spinner-layer pl-red-grey" style="border-color:#fff">
         <div class="circle-clipper left">
           <div class="circle"></div>  
@@ -89,7 +90,7 @@
           <div class="circle"></div>
         </div>
       </div>
-    </div>
+    </div> -->
   </button> 
 
 <button type="button" style="margin-top: 60px; margin-right: 20px;float: right;cursor: pointer;padding: 5px 15px;background-color: #e29598 !important;border-color: #e05985 !important;" (click)="onApproveRejectClick(2);" class="btn btn-outline-default">Reject 
@@ -309,17 +310,8 @@
         </div>
     </div>
 
-    <button type="button" style="margin-top: 60px; float: right;cursor: pointer;padding: 5px 15px;background-color: #5eb55e !important;border-color: #4a7d4a !important;" (click)="apihitting?'':onFormSubmit();" class="btn btn-outline-default">Submit
-        <div *ngIf="apihitting" class="preloader pl-size-xs" style="width:14px;height:14px">
-          <div class="spinner-layer pl-red-grey" style="border-color:#fff">
-            <div class="circle-clipper left">
-              <div class="circle"></div>  
-            </div>
-            <div class="circle-clipper right">
-              <div class="circle"></div>
-            </div>
-          </div>
-        </div>
+    <button type="button" style="margin-top: 60px; float: right;cursor: pointer;padding: 5px 15px;background-color: #5eb55e !important;border-color: #4a7d4a !important;" (click)="apihitting?'':onFormSubmit();" class="btn btn-outline-default">Submit        
+      <i *ngIf="apihiting" class="fas fa-circle-notch fa-spin"></i>
       </button> 
 
 
