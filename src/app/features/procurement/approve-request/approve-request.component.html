@@ -2,12 +2,12 @@
 <div class="popup-master-project-tyu">
     <ul class="nav nav-pills" id="myTab" role="tablist">
         <li class="nav-item">
-            <a class="nav-link " (click)="tabIndex=0;getdata()" id="home-tab"
+            <a class="nav-link " (click)="tabIndex=0;getTableData()" id="home-tab"
                 data-toggle="tab" href="#pending" role="tab" aria-controls="home" aria-selected="true"
                 [ngClass]="{'active show': tabIndex==0}">Pending for approval</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" (click)="tabIndex=1;getdata()" id="profile-tab"
+            <a class="nav-link" (click)="tabIndex=1;getTableData()" id="profile-tab"
                 data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
                 [ngClass]="{'active show': tabIndex==1}">All Requests</a>
         </li>
@@ -16,14 +16,14 @@
         <div class="tab-pane fade" id="pending" *ngIf="tabIndex==0" role="tabpanel" aria-labelledby="home-tab"
             [ngClass]="{' in active show': tabIndex==0}">
             
-            <app-dynamic-table  class ="user" [columns]="tableColumnArr"  [data]="tabledata"
+            <app-dynamic-table  class ="user" [columns]="tableColumnArr" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="tabledata"
 [isFilterRow]="true"></app-dynamic-table>
 
         </div>
         <div class="tab-pane fade" id="all" role="tabpanel" aria-labelledby="home-tab"
             [ngClass]="{' in active show': tabIndex==1}">
             
-            <app-dynamic-table  class ="user" [columns]="tableColumnArr"  [data]="tabledata"
+            <app-dynamic-table class ="user" [columns]="tableColumnArr" [data]="tabledata"
 [isFilterRow]="true"></app-dynamic-table>
 
         </div>

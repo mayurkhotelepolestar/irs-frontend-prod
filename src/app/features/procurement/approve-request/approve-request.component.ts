@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
 import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
 import * as _ from 'underscore';
+import * as moment from 'moment';
 
 @Component({
   selector: 'app-approve-request',
@@ -16,14 +17,15 @@ export class ApproveRequestComponent implements OnInit {
   id: number=0; 
   tabIndex:number=0;
   tabledata: any;
-  
+  actionOptions=[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
+
   constructor(private globalService: GlobalService,
     private router: Router,
     private toasterService: ToasterService,
     private sweetAlert:SweetAlertService) {
       this.getTable();
-      // this.getTableData();
-      this.getdata();
+      this.getTableData();
+      // this.getdata();
      }
 
   ngOnInit() {
@@ -34,16 +36,25 @@ export class ApproveRequestComponent implements OnInit {
   }
 
   getTableData(){
+    let obj={};
+    if(this.tabIndex){
+      obj["status"]=1;
+    }
+    else{
+      obj["status"]=0;
+    }
     return new Promise((resolve,reject)=>{
-      this.globalService.getRequest('').subscribe(
+      this.globalService.getRequest('procurement/getApproverData',obj).subscribe(
       (response:any)=>{    
-        if(response && response.state==1){   
-          _.each(response.data,item =>{
+        if(response && response.sc==1){ 
+          _.each(response.result,item =>{
+            item["typename"]=item.type==1?"Standard":"Non-Standard";
+            item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
             
         });                          
-          this.tabledata=response.data;
+          this.tabledata=response.result;
         }
-        resolve(this.tabledata);
+        resolve();
       },
       (error:any)=>{
         reject();
@@ -51,41 +62,52 @@ export class ApproveRequestComponent implements OnInit {
     )
    });
   }
-
-  raiseProcurementRequest(){
-    this.router.navigate([`/procurement/raise-request`]);
-  }  
   
+  onActionClick(event){    
+    if (event && event.action && event.action.label == 'View Request') {
+      let id = window.btoa(event.rowData.header_id);
+      let type=window.btoa(event.rowData.type);
+      this.router.navigate([`/procurement/approve-request/${id}/${type}`]);      
+    }
+  }
+
   getTable() {
     this.tableColumnArr =
       [
+               
         {
           label: 'Raised by',
-          columnKeyLabel: 'raisedby',
+          columnKeyLabel: 'name',
           filterType: 'input',
-          filterKey: 'searchraisedby'  
+          filterKey: 'searchname'  
         },
         {
           label: 'Type',
-          columnKeyLabel: 'type', 
+          columnKeyLabel: 'typename', 
           filterType: 'input',
-          filterKey: 'searchtype'        
+          filterKey: 'searchtypename'        
         },   
         {
           label: 'Raised date',
-          columnKeyLabel: 'raiseddate',      
+          columnKeyLabel: 'raised_date',      
         },         
         {
           label: 'Total Amount',
-          columnKeyLabel: 'totalamount', 
+          columnKeyLabel: 'total_amount', 
           filterType: 'input',
-          filterKey: 'searchtotalamount'        
-        },            
+          filterKey: 'searchtotal_amount'        
+        },           
+        {
+          label: 'Reason',
+          columnKeyLabel: 'raise_reason', 
+          filterType: 'input',
+          filterKey: 'searchraise_reason'        
+        },
         {
           label: 'Status',
-          columnKeyLabel: 'status', 
+          columnKeyLabel: 'approval_status_name', 
           filterType: 'input',
-          filterKey: 'searchstatus'        
+          filterKey: 'searchapproval_status_name'        
         },  
       ];
     }

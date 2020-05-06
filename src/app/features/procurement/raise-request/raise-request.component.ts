@@ -5,7 +5,8 @@ import { GlobalService } from 'src/app/core/services/global/global.service';
 import * as _ from 'underscore';
 import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
 import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { AuthService } from 'src/app/core/services/auth/auth.service';
 
 @Component({
   selector: 'app-raise-request',
@@ -21,9 +22,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   tableData:any=[];
   apiData:any=[];
   arrowData:any=[];
+  approversDataArray:any=[];
   raisedTableData:any=[];
   currentArrow:number=0;
   id:number=0;
+  userid:number=0;
   viewType:number=0;
   approver:string="";
   propertyAttachments:any=[];
@@ -38,6 +41,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   showArrowData:boolean=false;
   showRaiseRequest:boolean=false;
   showUserView:boolean=false;
+  showApproveRequest:boolean=false;
   apihitting:boolean=false;
   @ViewChild('dropdownForm') dropdownForm;
   formFieldDropdownArray: FormField[] = [
@@ -84,7 +88,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
     },
   ];
 
-  constructor(private globalService:GlobalService,private toasterService:ToasterService,private sweetAlert:SweetAlertService, private route:ActivatedRoute) {
+  constructor(private globalService:GlobalService,private toasterService:ToasterService,private sweetAlert:SweetAlertService, 
+    private router: Router,private route:ActivatedRoute,private authInfo: AuthService) {
 
     this.route.params.subscribe(
       (params:any)=>{
@@ -111,7 +116,15 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
           this.showArrowData=true;
           this.getRaisedDataById();
 
-        }       
+        }   
+        else if(url && url[0].path == "approve-request")
+        {
+          this.userid= this.authInfo.userInfo.value && this.authInfo.userInfo.value.id;
+          this.showApproveRequest=true;
+          console.log("userid approve iss",this.userid);
+          this.showArrowData=true;
+          this.getApproveforRaisedDataById();
+        }   
             
       });
     
@@ -126,6 +139,124 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   getArrowData(){
     this.arrowData=[{level:"Level 1",approver:"Vibhor(Approved)"},{level:"Level 2",approver:"Yashneet(Pending)"},{level:"Level 3",approver:"Avinash(Pending)"}];
     this.approver=this.arrowData[0].approver;
+  }
+
+  getApproveforRaisedDataById(){
+
+    return new Promise((resolve,reject)=>{
+      this.globalService.putRequest('procurement/getRaiseDataId',{id:this.id}).subscribe(
+      (response:any)=>{    
+        if(response && response.sc==1){ 
+          this.apiData=response.result[0];
+          this.approversDataArray=response.result[1];
+          this.reasonOfRequest=response.result[2][0].raise_reason;
+
+          let initObj={levelname:"Raised",approver:""};
+          this.arrowData.push(initObj);
+      
+          _.each(response.result[1],item=>{
+            let obj={};
+            obj["level"]=item.approvar_level_id;
+            obj["levelname"]=item.approvar_level;
+            let str1=item.approvar_name;
+            let str2=item.approval_status_name?item.approval_status_name:"Pending";
+            obj["approver"]=str1.concat('(',str2,')');
+            this.arrowData.push(obj);
+          });
+
+          console.log("arrow data",this.arrowData);
+          
+
+          this.approver=this.arrowData[0].approver;
+
+        if(this.viewType==1){
+          this.showTotalCostRow=true;
+          this.tableHeader=["S.No.","Category","Sub Category","Location","Value","Unit","Total Cost"];
+          _.each(this.apiData,item =>{
+            let obj={};
+            obj["1S.No."]=this.tableData.length+1;
+            obj["2Category"]=item.category_name;
+            obj["3Sub Category"]=item.subcategory_name;
+            obj["4Location"]=item.location_name;
+            obj["5Value"]=item.value;
+            obj["6Unit"]=item.unit;
+            obj["7Total Cost"]=item.price; 
+            this.tableData.push(obj);
+          });         
+          this.raisedTableData=this.tableData;          
+          this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
+    
+        }
+    
+        else{
+          this.showTotalCostRow=false;
+          if(response.result[0][0].category_name=='Infra' || response.result[0][0].category_name=='New Recruit'){
+            this.isInfraSelected=true;
+            this.tableHeader=[];
+            this.tableData=[];
+            this.apiData=[];
+          }
+       
+         
+    
+          else{            
+            this.tableHeader=["S.No.","Category","Sub Category","Location","Description"];
+            
+            _.each(this.apiData,item =>{
+              let obj={};
+              obj["1S.No."]=this.tableData.length+1;
+              obj["2Category"]=item.category_name;
+              obj["3Sub Category"]=item.subcategory_name;
+              obj["4Location"]=item.location_name;
+              obj["5Description"]=item.description;
+              this.tableData.push(obj);
+            });         
+            this.raisedTableData=this.tableData;    
+          }
+    
+        }
+        
+        }
+        resolve();
+      },
+      (error:any)=>{
+        reject();
+      }
+    )
+   });
+
+
+  }
+
+  onApproveRejectClick(status){
+
+    let approvar_level_id=_.findWhere(this.approversDataArray, {approver_id:this.userid}).approvar_level_id;
+
+    this.approversDataArray
+    
+      this.sweetAlert.confirm(`Are you sure you want to ${status==1?" approve ":" reject "} this request?`).then((value) => {
+        this.apihitting = true;
+        return new Promise((resolve, reject) => {
+          this.globalService.postRequest('procurement/approveRequest',{approval_status:status,header_id:this.id,level:approvar_level_id,approver_id:this.userid}).subscribe(
+            (response: any) => {
+    
+              if (response && response.sc == 1) {    
+                this.toasterService.showToaster('success',`Request ${status==1?" approved ":" rejected "} successfully.`);
+                this.router.navigate([`/procurement/approve-request`]);
+                
+              }
+              resolve();
+            },
+            (error: any) => {
+              reject();
+            }
+          )
+        });
+
+      }).catch((value) => {
+        this.apihitting = false;
+      });
+
   }
 
   getRaisedDataById(){
@@ -213,12 +344,16 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
 
   }
 
+  downloadFile(){}
+
   onLevelClick(i,level){
     this.tableData=[];
     this.approver=this.arrowData[i].approver;
     this.currentArrow=i;
     if(i==0){
       this.tableData=this.raisedTableData;
+      this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
+    
     }
     else{
       if(this.viewType==1){
@@ -578,6 +713,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       this.propertyAttachments.splice(i,1); 
       this.propertyAttachments.length?this.fileDetails=this.propertyAttachments.length.toString()+" file(s) selected":this.fileDetails="Drag your files here or click in this area.";   
     }
+  }
+
+  onCancelClick(){
+    this.router.navigate([`/procurement`]);
   }
   
   onFormSubmit(){  

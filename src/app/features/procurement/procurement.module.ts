@@ -19,6 +19,7 @@ import { ApproveRequestComponent } from './approve-request/approve-request.compo
         {path: '', component: ProcurementComponent},
         {path: 'raise-request', component: RaiseRequestComponent},
         {path: 'view-request/:id/:type', component: RaiseRequestComponent},
+        {path: 'approve-request/:id/:type', component: RaiseRequestComponent},
         {path: 'approve-request', component: ApproveRequestComponent},
         ]),
         SharedModule,
