@@ -94,7 +94,7 @@ export class ProcurementComponent implements OnInit {
           columnKeyLabel: 'created_at',      
         },         
         {
-          label: 'Total Amount',
+          label: 'Total Amount(Rs.)',
           columnKeyLabel: 'total_amount', 
           filterType: 'input',
           filterKey: 'searchtotal_amount'        

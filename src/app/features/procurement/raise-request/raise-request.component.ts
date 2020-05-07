@@ -7,6 +7,7 @@ import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
 import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/core/services/auth/auth.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-raise-request',
@@ -31,6 +32,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   viewType:number=0;
   approver:string="";
   description:any;
+  candidateAttachments: any=[];
+  url: any;
   propertyAttachments:any=[];
   allowedFormats: any[] = ['pdf','jpeg','png','jpg','xls','xlsx'];
   fileDetails:string="Click to upload or Drag your files here for attachments.";
@@ -282,6 +285,29 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
 
   }
 
+  getExtension(name,filepath?){
+    var ext
+    if(name){
+      ext = (name.split('.')[name.split('.').length-1]).toLowerCase()
+      return (name.split('.')[name.split('.').length-1]).toLowerCase();
+    }
+
+  } 
+  
+  
+getImagePath(path){
+  return new Promise((resolve,reject)=>{
+    path = path.indexOf('getfile?url=/uploads') >= 0 ? path.replace('getfile?url=/uploads', '') : path;
+    this.globalService.viewfile(path).then((fileUrl) => {
+       this.url = this.globalService.sanitizeResourceUrl(fileUrl);
+         resolve(this.url);
+}).catch((err)=>reject()
+);
+  })
+ 
+
+}
+
   getRaisedDataById(){
 
     return new Promise((resolve,reject)=>{
@@ -289,7 +315,46 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       (response:any)=>{    
         if(response && response.sc==1){ 
           this.apiData=response.result[0];
-          this.reasonOfRequest=response.result[2][0].raise_reason;
+          this.reasonOfRequest=response.result[2][0].remark;
+
+          this.candidateAttachments=[];
+
+          // let filesData = response.result[2][0].filepath && response.result[2][0].filepath.split(',');
+          // this.candidateAttachments = [];
+          
+          // if (filesData && filesData.length) {
+          //   _.each(filesData, item => {
+          //     let imgPath=environment.apiUrl+item;
+          //     this.candidateAttachments.push({path : item, blob: imgPath});
+          //   });
+          // }
+
+
+          let attachments=response.result[2][0].filepath.split(',');
+
+          _.each(attachments,item=>{
+            let obj={};
+            obj["name"]=item;
+            this.candidateAttachments.push(obj);
+
+          })
+
+          // this.candidateAttachments=
+          _.each(this.candidateAttachments,item=>{
+            let image =  this.getExtension(item.name);
+            item["filename"]=image;
+            if(image == 'png' || image=='jpg' || image=='jpeg'){
+              // this.getImagePath(item).then((val)=> {
+              //   item.filepathimage = val || '';
+              //   })
+              // let imgPath=environment.apiUrl+item;
+              // this.propertyDetails.push({path : item, blob: imgPath});
+              item["filepathimage"]=environment.apiUrl+item.name;
+            }
+            });
+
+            console.log("candidateAttachments iss",this.candidateAttachments);
+            
 
           let initObj={levelname:"Raised",approver:""};
           this.arrowData.push(initObj);
@@ -297,8 +362,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
           _.each(response.result[1],item=>{
             let obj={};
             obj["level"]=item.approvar_level_id;
-            obj["levelname"]=item.approvar_level;
-            let str1=item.approvar_name;
+            obj["levelname"]=item.approvar_level_name;
+            let str1=item.approver_name;
             let str2=item.approval_status_name?item.approval_status_name:"Pending";
             obj["approver"]=str1.concat('(',str2,')');
             this.arrowData.push(obj);
@@ -311,13 +376,13 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
 
         if(this.viewType==1){
           this.showTotalCostRow=true;
-          this.tableHeader=["S.No.","Category","Sub Category","Location","Value","Unit","Total Cost"];
+          this.tableHeader=["S.No.","Sub Category","Value","Unit","Total Cost"];
           _.each(this.apiData,item =>{
             let obj={};
             obj["1S.No."]=this.tableData.length+1;
-            obj["2Category"]=item.category_name;
+            // obj["2Category"]=item.category_name;
             obj["3Sub Category"]=item.subcategory_name;
-            obj["4Location"]=item.location_name;
+            // obj["4Location"]=item.location_name;
             obj["5Value"]=item.value;
             obj["6Unit"]=item.unit;
             obj["7Total Cost"]=item.price; 

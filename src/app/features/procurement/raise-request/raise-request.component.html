@@ -138,10 +138,10 @@
           <tr *ngIf="showTotalCostRow">
               <td style="border: none;"></td>
               <td style="border: none;"></td>
-              <td style="border: none;"></td>
-              <td style="border: none;"></td>
-      <td style="border: none;"></td>
-              <td *ngIf="tableHeader.length==8" style="border: none;"></td>
+              <!-- <td style="border: none;"></td>
+              <td style="border: none;"></td> -->
+             <td style="border: none;"></td>
+              <td *ngIf="tableHeader.length==6" style="border: none;"></td>
               <td style="background-color: yellow;">
                       Total Cost
               </td>
@@ -159,46 +159,99 @@
           <textarea style="display: block;border: 1px solid #bdb7b7;font-size: 12px;" id="remarks" rows="4" cols="50" disabled [(ngModel)]="reasonOfRequest"></textarea>
         
       </div>
-      <div class="col-md-6" *ngIf="propertyAttachments.length">
+      <div class="col-md-6" *ngIf="candidateAttachments.length">
   
-        <div class="container">
-          <img src="assets/img/file_downloads.png" alt="" class="image" style="width:100%">
-          <div class="middle">
-            <!-- <div class="text"> <i class="far fa-arrow-alt-circle-down"></i> </div> -->
-            <i class="far fa-arrow-alt-circle-down" style="padding: 10px 20px;" title="download"></i>
-          </div>
-        </div>
 
-        <!-- <div>          
-                  <img src="assets/img/file_download_icon.png" alt="">
-          
-                          <div class="custom-box-hover">
-                            <i class="material-icons" style="cursor:pointer;" (click)="downloadFile()">file_download</i>
-                            <p class="text-overflow-container">File iss</p>
-                          </div>
-        </div> -->
 
-          <!-- <div class="form1" style="background: rgb(229, 236, 243)">
-                    <input type="file" multiple (change)="onSelectFile($event)" onclick="this.value=null;">
-              <p style="margin-top: -28px;display: block;color: #6f6d6d;font-size: 11px;font-weight: bold;letter-spacing: 1px;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';">{{fileDetails}}</p>
-              <mat-chip-list #chipList aria-label="Fruit selection" *ngIf="propertyAttachments && propertyAttachments.length">
-                <mat-chip style="margin-top: 20px;" *ngFor="let file of propertyAttachments; let i=index;" [removable]="true" (removed)="remove(i)">
-                  {{file.name}}
-                  <mat-icon matChipRemove style="margin-bottom: 10px;"> <i class="fas fa-times-circle"></i> </mat-icon>
-                </mat-chip>
-              </mat-chip-list>
+        <div  class="container-one" style="display: flex;overflow: auto">
+          <div *ngFor="let file of candidateAttachments" class="custom-box-section">
+              <div class="custom-box-section-inn">
+                  <span *ngIf="getExtension(file?.filename) == 'docx'">
+                      <i class="material-icons filethumbnail" style="color:rgb(64, 144, 36)">
+                            insert_drive_file
+                        </i><b class="fileName">docx</b>
+                      </span>
+                     <span *ngIf="getExtension(file?.filename) == 'pdf'" >
+                          <i class="material-icons filethumbnail" style="color:rgb(242, 60, 15)">
+                                insert_drive_file
+                            </i><b class="fileName">pdf</b>
+                     </span>
+                     <span *ngIf="getExtension(file?.filename) == 'doc'">
+                              <i class="material-icons filethumbnail" style="color:rgb(56, 78, 83)">
+                                    insert_drive_file
+                                </i><b class="fileName">doc</b>
+                     </span>
+                     <span *ngIf="getExtension(file?.filename) == 'rtf'" >
+                        <i class="material-icons filethumbnail" style="color:rgb(89, 22, 5)">
+                              insert_drive_file
+                          </i><b class="fileName">rtf</b>
+                    </span>
+                    <span *ngIf="getExtension(file?.filename) == 'txt'" >
+                        <i class="material-icons filethumbnail" style="color:rgb(112, 156, 39)">
+                              insert_drive_file
+                          </i><b class="fileName">txt</b>
+                    </span>
+                    <span *ngIf="getExtension(file?.filename) == 'ppt'" >
+                        <i class="material-icons filethumbnail" style="color: rgb(116, 157, 39);">
+                              insert_drive_file
+                          </i><b class="fileName">ppt</b>
+                    </span>
+                    <span *ngIf="getExtension(file?.filename) == 'pptx'" >
+                        <i class="material-icons filethumbnail" style="color:rgb(112, 156, 39)">
+                              insert_drive_file
+                          </i><b class="fileName">pptx</b>
+                    </span>
+                    <span *ngIf="getExtension(file?.filename) == 'xls'" >
+                        <i class="material-icons filethumbnail" style="color:rgb(89, 22, 5)">
+                              insert_drive_file
+                          </i><b class="fileName">xls</b>
+                    </span>
+                    <span *ngIf="getExtension(file?.filename) == 'xlsx'" >
+                        <i class="material-icons filethumbnail" style="color:rgb(112, 156, 39)">
+                              insert_drive_file
+                          </i><b class="fileName">xlsx</b>
+                    </span>     
+                    <span *ngIf="getExtension(file.filename) == 'png' ">
+                      <i class="material-icons filethumbnail" style="color:rgb(112, 156, 39)">
+                            insert_drive_file
+                        </i><b class="fileName">png</b>
+                        
+                  </span>
+                  <span *ngIf="getExtension(file.filename) == 'jpg'" >
+                    <i class="material-icons filethumbnail" style="color:rgb(112, 156, 39)">
+                          insert_drive_file
+                      </i><b class="fileName">jpg</b>
+                      
+                </span>
+                <span *ngIf="getExtension(file.filename) == 'jpeg'" >
+                  <i class="material-icons filethumbnail" style="color:rgb(112, 156, 39)">
+                        insert_drive_file
+                    </i><b class="fileName">jpeg</b>
+                    
+              </span>
+              <img  [src]="file.filepathimage" style="height: 84px;
+                  width: 114px">
+                                
+             <div class="custom-box-hover">
+              <i class="material-icons" (click)="viewFile(file)" style="cursor:pointer;">remove_red_eye</i>
+              <p class="text-overflow-container">{{file?.filename}}</p>
+              </div> 
+          </div> 
+              <div class="custom-box-icon">
+                <ul>
+                  <li><i class="material-icons" style="cursor: pointer;" (click)="downloadFile(file)">file_download</i></li>
+                </ul>
+         </div> 
               
-                </div> -->
+    </div>
+    </div>
 
-                
-          
+
 
       </div>
   </div>
 
-  <!-- <button class="btn btn-outline-default" type="button" (click)="onCancelClick()">Cancel</button> -->
-
-
+  
   <button type="button" style="margin-top: 60px; float: right;cursor: pointer;padding: 5px 15px;background-color: #a5afa5 !important;border-color: #767f76 !important;" (click)="onCancelClick();" class="btn btn-outline-default">Cancel </button> 
 
 
@@ -297,7 +350,10 @@
                 <mat-chip-list #chipList aria-label="Fruit selection" *ngIf="propertyAttachments && propertyAttachments.length">
                   <mat-chip style="margin-top: 20px;" *ngFor="let file of propertyAttachments; let i=index;" [removable]="true" (removed)="remove(i)">
                     {{file.name}}
-                    <mat-icon matChipRemove style="margin-bottom: 10px;"> <i class="fas fa-times-circle"></i> </mat-icon>
+                    <mat-icon matChipRemove>
+                      cancel
+                       <!-- <i class="fas fa-times-circle"></i> -->
+                       </mat-icon>
                   </mat-chip>
                 </mat-chip-list>
                 

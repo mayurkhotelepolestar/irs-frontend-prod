@@ -91,7 +91,7 @@ export class ApproveRequestComponent implements OnInit {
           columnKeyLabel: 'raised_date',      
         },         
         {
-          label: 'Total Amount',
+          label: 'Total Amount(Rs.)',
           columnKeyLabel: 'total_amount', 
           filterType: 'input',
           filterKey: 'searchtotal_amount'        
