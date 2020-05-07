@@ -62,7 +62,7 @@
 
   <div class="row" style="margin-top: 25px;">
       <div class="col-md-6">
-          <label style="display: block;color: #6f6d6d;font-size: 11px;font-weight: bold;letter-spacing: 1px;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';" for="remarks">Reason<span class="star">*</span> </label>
+          <label style="display: block;color: #6f6d6d;font-size: 11px;font-weight: bold;letter-spacing: 1px;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';" for="remarks">Remarks<span class="star">*</span> </label>
           <textarea style="display: block;border: 1px solid #bdb7b7;font-size: 12px;" id="remarks" rows="4" cols="50" disabled [(ngModel)]="reasonOfRequest"></textarea>
         
       </div>
@@ -155,7 +155,7 @@
 
   <div class="row" style="margin-top: 25px;">
       <div class="col-md-6">
-          <label style="display: block;color: #6f6d6d;font-size: 11px;font-weight: bold;letter-spacing: 1px;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';" for="remarks">Reason<span class="star">*</span> </label>
+          <label style="display: block;color: #6f6d6d;font-size: 11px;font-weight: bold;letter-spacing: 1px;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';" for="remarks">Remarks<span class="star">*</span> </label>
           <textarea style="display: block;border: 1px solid #bdb7b7;font-size: 12px;" id="remarks" rows="4" cols="50" disabled [(ngModel)]="reasonOfRequest"></textarea>
         
       </div>
@@ -267,19 +267,26 @@
         </tbody>
     </table>
 
+    <div class="row" style="margin-top: 25px;" *ngIf="!showTotalCostRow">
+      <div class="col-md-12">
+        <label style="display: block;color: #6f6d6d;font-size: 11px;font-weight: bold;letter-spacing: 1px;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';" for="description">Description </label>
+                  <textarea  style="display: block;border: 1px solid #bdb7b7;font-size: 12px;" [(ngModel)]="description" id="description" rows="4" cols="130"></textarea>
+      </div>
+
+    </div>
+
     <!-- <div class="row" style="margin-top: 25px;" *ngIf="!showTotalCostRow">
       <div class="col-md-12">
         <label style="display: block;color: #6f6d6d;font-size: 11px;font-weight: bold;letter-spacing: 1px;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';" for="description">Description </label>
-                  <textarea  style="display: block;border: 1px solid #bdb7b7;font-size: 12px;" id="description" rows="4" cols="130"></textarea>
+        <editor [(ngModel)]="description" [init]="tinyInitObj"></editor>
       </div>
-
     </div> -->
 
     <div class="row" style="margin-top: 25px;">
         <div class="col-md-6">
-            <label style="display: block;color: #6f6d6d;font-size: 11px;font-weight: bold;letter-spacing: 1px;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';" for="remarks">Reason<span class="star">*</span> </label>
+            <label style="display: block;color: #6f6d6d;font-size: 11px;font-weight: bold;letter-spacing: 1px;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';" for="remarks">Remarks<span class="star">*</span> </label>
             <textarea style="display: block;border: 1px solid #bdb7b7;font-size: 12px;" id="remarks" rows="4" cols="50" [(ngModel)]="reasonOfRequest"></textarea>
-            <span *ngIf="reasonRequired && !reasonOfRequest" style="color: #c02f24;font-size: 11px;">Reason is required</span>
+            <span *ngIf="reasonRequired && !reasonOfRequest" style="color: #c02f24;font-size: 11px;">Remark is required</span>
         </div>
         <div class="col-md-6">
     
