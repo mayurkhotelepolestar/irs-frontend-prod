@@ -5,7 +5,9 @@ import { ProcurementComponent } from './procurement.component';
 import { SharedModule } from '../../shared/shared.module';
 import { RaiseRequestComponent } from './raise-request/raise-request.component';
 import {MatChipsModule} from '@angular/material/chips';
+import { MatIconModule } from '@angular/material/icon';
 import { ApproveRequestComponent } from './approve-request/approve-request.component';
+import { MatButtonModule } from '@angular/material';
 
 @NgModule({
     declarations: [
@@ -23,7 +25,9 @@ import { ApproveRequestComponent } from './approve-request/approve-request.compo
         {path: 'approve-request', component: ApproveRequestComponent},
         ]),
         SharedModule,
-        MatChipsModule
+        MatChipsModule,
+        MatIconModule,
+        MatButtonModule
     ],
     providers: [],
     bootstrap: []

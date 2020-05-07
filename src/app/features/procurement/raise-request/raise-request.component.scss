@@ -209,3 +209,93 @@
 .stepper__item:last-child {
   -webkit-clip-path: polygon(20px 50%, 0% 0%, 100% 0%, 100% 100%, 0% 100%);
 }
+
+
+
+
+.container-one {
+  max-width: 1170px;
+  margin: auto;
+}
+
+
+
+.custom-box-section {
+  width: 150px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  float: left;
+}
+
+.custom-box-section-inn {
+  /* border: 1px solid #ddd; */
+  height: 100px;
+  text-align: center;
+  font-size: 65px;
+  color: #565555;
+  position: relative;
+  transition: 1s;
+}
+
+.custom-box-icon {
+  width: 100%;
+  text-align: center;
+  margin-top: 0px !important;
+  background: #e8e8e8;
+  display: table;
+}
+
+
+.custom-box-icon ul {
+  margin: 0px;
+  padding: 0px;
+  float: none;
+}
+
+.custom-box-icon ul li i {
+  font-size: 18px !important;
+}
+
+.custom-box-icon ul li {
+  list-style: none;
+  display: inline-block;
+  /* padding: 5px 10px; */
+  color: #6f6f6f;
+}
+
+.custom-box-hover {
+  opacity: 0;
+  top: 0px;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.custom-box-section-inn:hover .custom-box-hover {
+  background: rgba(0, 0, 0, 0.7);
+  opacity: 1;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.custom-box-hover p {
+  color: #fff;
+  padding: 0px;
+  margin: 0px;
+  font-size: 11px;
+  margin-top: -20px;
+}
+
+.fileName {
+  position: absolute;
+  font-size: 13px;
+  left: 0px;
+  right: 0px;
+  top: 38px;
+  color: #fff;
+}
+

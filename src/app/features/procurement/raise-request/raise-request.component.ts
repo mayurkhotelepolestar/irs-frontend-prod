@@ -7,6 +7,7 @@ import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
 import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/core/services/auth/auth.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-raise-request',
@@ -24,14 +25,18 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   arrowData:any=[];
   approversDataArray:any=[];
   raisedTableData:any=[];
+  tinyInitObj: {} = {};
   currentArrow:number=0;
   id:number=0;
   userid:number=0;
   viewType:number=0;
   approver:string="";
+  description:any;
+  candidateAttachments: any=[];
+  url: any;
   propertyAttachments:any=[];
   allowedFormats: any[] = ['pdf','jpeg','png','jpg','xls','xlsx'];
-  fileDetails:string="Drag your files here or click in this area.";
+  fileDetails:string="Click to upload or Drag your files here for attachments.";
   totalValue:string="";
   reasonOfRequest:string="";
   reasonRequired:boolean=false;
@@ -43,6 +48,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   showUserView:boolean=false;
   showApproveRequest:boolean=false;
   apihitting:boolean=false;
+  apihitting2:boolean=false;
   @ViewChild('dropdownForm') dropdownForm;
   formFieldDropdownArray: FormField[] = [
     {
@@ -127,7 +133,17 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
         }   
             
       });
-    
+    		
+				this.tinyInitObj = {
+          theme: "modern",
+          height: 150,
+          plugins: [
+            'advlist autolink lists link image charmap print preview hr anchor pagebreak',
+            'searchreplace wordcount visualblocks visualchars fullscreen',
+            'insertdatetime media nonbreaking save table contextmenu directionality',
+            'emoticons template paste textcolor colorpicker textpattern imagetools'
+          ],
+        }
     
     // masterType : project
 
@@ -235,11 +251,17 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
     this.approversDataArray
     
       this.sweetAlert.confirm(`Are you sure you want to ${status==1?" approve ":" reject "} this request?`).then((value) => {
-        this.apihitting = true;
+        if(status==1){
+          this.apihitting = true;
+        }
+        else{
+          this.apihitting2 = true;
+        }
         return new Promise((resolve, reject) => {
           this.globalService.postRequest('procurement/approveRequest',{approval_status:status,header_id:this.id,level:approvar_level_id,approver_id:this.userid}).subscribe(
             (response: any) => {
-    
+              this.apihitting = false;
+              this.apihitting2 = false;
               if (response && response.sc == 1) {    
                 this.toasterService.showToaster('success',`Request ${status==1?" approved ":" rejected "} successfully.`);
                 this.router.navigate([`/procurement/approve-request`]);
@@ -248,6 +270,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
               resolve();
             },
             (error: any) => {
+              this.apihitting = false;
+              this.apihitting2 = false;
               reject();
             }
           )
@@ -255,9 +279,34 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
 
       }).catch((value) => {
         this.apihitting = false;
+        this.apihitting2 = false;
+
       });
 
   }
+
+  getExtension(name,filepath?){
+    var ext
+    if(name){
+      ext = (name.split('.')[name.split('.').length-1]).toLowerCase()
+      return (name.split('.')[name.split('.').length-1]).toLowerCase();
+    }
+
+  } 
+  
+  
+getImagePath(path){
+  return new Promise((resolve,reject)=>{
+    path = path.indexOf('getfile?url=/uploads') >= 0 ? path.replace('getfile?url=/uploads', '') : path;
+    this.globalService.viewfile(path).then((fileUrl) => {
+       this.url = this.globalService.sanitizeResourceUrl(fileUrl);
+         resolve(this.url);
+}).catch((err)=>reject()
+);
+  })
+ 
+
+}
 
   getRaisedDataById(){
 
@@ -266,7 +315,46 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       (response:any)=>{    
         if(response && response.sc==1){ 
           this.apiData=response.result[0];
-          this.reasonOfRequest=response.result[2][0].raise_reason;
+          this.reasonOfRequest=response.result[2][0].remark;
+
+          this.candidateAttachments=[];
+
+          // let filesData = response.result[2][0].filepath && response.result[2][0].filepath.split(',');
+          // this.candidateAttachments = [];
+          
+          // if (filesData && filesData.length) {
+          //   _.each(filesData, item => {
+          //     let imgPath=environment.apiUrl+item;
+          //     this.candidateAttachments.push({path : item, blob: imgPath});
+          //   });
+          // }
+
+
+          let attachments=response.result[2][0].filepath.split(',');
+
+          _.each(attachments,item=>{
+            let obj={};
+            obj["name"]=item;
+            this.candidateAttachments.push(obj);
+
+          })
+
+          // this.candidateAttachments=
+          _.each(this.candidateAttachments,item=>{
+            let image =  this.getExtension(item.name);
+            item["filename"]=image;
+            if(image == 'png' || image=='jpg' || image=='jpeg'){
+              // this.getImagePath(item).then((val)=> {
+              //   item.filepathimage = val || '';
+              //   })
+              // let imgPath=environment.apiUrl+item;
+              // this.propertyDetails.push({path : item, blob: imgPath});
+              item["filepathimage"]=environment.apiUrl+item.name;
+            }
+            });
+
+            console.log("candidateAttachments iss",this.candidateAttachments);
+            
 
           let initObj={levelname:"Raised",approver:""};
           this.arrowData.push(initObj);
@@ -274,8 +362,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
           _.each(response.result[1],item=>{
             let obj={};
             obj["level"]=item.approvar_level_id;
-            obj["levelname"]=item.approvar_level;
-            let str1=item.approvar_name;
+            obj["levelname"]=item.approvar_level_name;
+            let str1=item.approver_name;
             let str2=item.approval_status_name?item.approval_status_name:"Pending";
             obj["approver"]=str1.concat('(',str2,')');
             this.arrowData.push(obj);
@@ -288,13 +376,13 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
 
         if(this.viewType==1){
           this.showTotalCostRow=true;
-          this.tableHeader=["S.No.","Category","Sub Category","Location","Value","Unit","Total Cost"];
+          this.tableHeader=["S.No.","Sub Category","Value","Unit","Total Cost"];
           _.each(this.apiData,item =>{
             let obj={};
             obj["1S.No."]=this.tableData.length+1;
-            obj["2Category"]=item.category_name;
+            // obj["2Category"]=item.category_name;
             obj["3Sub Category"]=item.subcategory_name;
-            obj["4Location"]=item.location_name;
+            // obj["4Location"]=item.location_name;
             obj["5Value"]=item.value;
             obj["6Unit"]=item.unit;
             obj["7Total Cost"]=item.price; 
@@ -421,22 +509,24 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
         if((categorySel=='Infra' || categorySel=='New Recruit') && this.dropdownForm.newForm.controls['type'].value==2){
           this.dropdownForm.newForm.controls['sub_category'].clearValidators();
           this.dropdownForm.newForm.controls['sub_category'].updateValueAndValidity();
+          this.getDropdownData('masterdata','location');
+          this.dropdownForm.newForm.controls['location'].enable();
 
-          this.dropdownForm.newForm.controls['location'].clearValidators();
-          this.dropdownForm.newForm.controls['location'].updateValueAndValidity();
+          // this.dropdownForm.newForm.controls['location'].clearValidators();
+          // this.dropdownForm.newForm.controls['location'].updateValueAndValidity();
 
           this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'sub_category' })].hideField = true;
-          this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'location' })].hideField = true;
+          // this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'location' })].hideField = true;
         }
         else{
           this.dropdownForm.newForm.controls['sub_category'].setValidators([Validators.required]);
           this.dropdownForm.newForm.controls['sub_category'].updateValueAndValidity();
 
-          this.dropdownForm.newForm.controls['location'].setValidators([Validators.required]);
-          this.dropdownForm.newForm.controls['location'].updateValueAndValidity();
+          // this.dropdownForm.newForm.controls['location'].setValidators([Validators.required]);
+          // this.dropdownForm.newForm.controls['location'].updateValueAndValidity();
 
           this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'sub_category' })].hideField = false;
-          this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'location' })].hideField = false;
+          // this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'location' })].hideField = false;
           this.getDropdownData('sub_category',val);
           this.dropdownForm.newForm.controls['sub_category'].enable();
         }
@@ -523,21 +613,19 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   }
 
   raiseProcurement(){
-    // console.log("this.dropdownForm.newForm iss",this.dropdownForm.newForm);
-    console.log("sub_categoryOptions",this.sub_categoryOptions);
-    console.log("categoryOptions",this.categoryOptions);
-
+    
     if(this.dropdownForm && this.dropdownForm.newForm.valid){
       this.isInfraSelected=false;
       this.requestRaised=true;
       this.dropdownForm.isFormInvalid = false;
+      this.dropdownForm.newForm.controls['type'].disable();
+      this.dropdownForm.newForm.controls['category'].disable();
     
     if(this.dropdownForm.newForm.controls['type'].value==1){
+      this.dropdownForm.newForm.controls['location'].disable();
       this.showTotalCostRow=true;
-      this.dropdownForm.newForm.controls['type'].disable();
       this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost"];
       let obj={};
-      let locationSel=_.findWhere(this.locationOptions, {value:(this.dropdownForm.newForm.controls['location'].value)}).label;
       let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
       let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
       obj["1S.No."]=this.tableData.length+1;
@@ -546,75 +634,42 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       obj["4Value"]=sub_categorySel.price;
       obj["5Unit"]="";
       obj["6Total Cost"]=sub_categorySel.price; 
-      // obj["location"]=this.dropdownForm.newForm.controls['location'].value;
       this.tableData.push(obj);
       this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
 
-      let obj2={location: this.dropdownForm.newForm.controls['location'].value,locationname:locationSel, subcategory:this.dropdownForm.newForm.controls['sub_category'].value,subcategoryname:sub_categorySel.label, category: this.dropdownForm.newForm.controls['category'].value,categoryname:categorySel, value: sub_categorySel.price, unit: "",level:sub_categorySel.level};
-
+      let obj2={subcategory:this.dropdownForm.newForm.controls['sub_category'].value,category: this.dropdownForm.newForm.controls['category'].value, value: sub_categorySel.price, unit: "",level:sub_categorySel.level};
       this.apiData.push(obj2);
-      console.log("tableData iss",this.tableData);
-      console.log("apiData iss",this.apiData);
 
     }
 
     else{
       let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
       this.showTotalCostRow=false;
-      this.dropdownForm.newForm.controls['type'].disable();
-      this.dropdownForm.newForm.controls['category'].disable();
-      if(categorySel=='Infra' || categorySel=='New Recruit'){
+      
+      if(categorySel=='Infra' || categorySel=='New Recruit' || categorySel=='Consummables'){
+        if(categorySel=='Consummables'){
+        this.dropdownForm.newForm.controls['sub_category'].disable();          
+        }
+        this.dropdownForm.newForm.controls['location'].disable();
         this.isInfraSelected=true;
         this.tableHeader=[];
         this.tableData=[];
         this.apiData=[];
-      }
-      // if(categorySel=="New Recruit"){
-      //   this.showTotalCostRow=true;
-      //   this.tableHeader=["S.No.","Category","Sub Category","Candidate Name","Value","Unit","Total Cost"];
-      // let obj={};      
-      // let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
-      // obj["1S.No."]=this.tableData.length+1;
-      // obj["2Category"]=categorySel;
-      // obj["3Sub Category"]=sub_categorySel.label;
-      // obj["4Candidate Name"]="";
-      // obj["5Value"]=sub_categorySel.price;
-      // obj["6Unit"]="";
-      // obj["7Total Cost"]=sub_categorySel.price; 
-      // this.tableData.push(obj);
-      // this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
-      // }
-      // else if(categorySel=="Infra"){
-      //   this.showTotalCostRow=true;        
-      //   this.tableHeader=["S.No.","Category","Sub Category","Project","Value","Unit","Total Cost"];
-      // let obj={};      
-      // let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
-      // obj["1S.No."]=this.tableData.length+1;
-      // obj["2Category"]=categorySel;
-      // obj["3Sub Category"]=sub_categorySel.label;
-      // obj["4Project"]="";
-      // obj["5Value"]=sub_categorySel.price;
-      // obj["6Unit"]="";
-      // obj["7Total Cost"]=sub_categorySel.price; 
-      // this.tableData.push(obj);
-      // this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
-
-      // }
+      }      
 
       else{
-        
-        this.tableHeader=["S.No.","Category","Sub Category","Description"];
+        this.dropdownForm.newForm.controls['location'].disable();
+        this.tableHeader=["S.No.","Category","Sub Category"];
         let obj={};
         let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
-        let locationSel=_.findWhere(this.locationOptions, {value:(this.dropdownForm.newForm.controls['location'].value)}).label;
         obj["1S.No."]=this.tableData.length+1;
         obj["2Category"]=categorySel;
         obj["3Sub Category"]=sub_categorySel.label;
-        obj["4Description"]="";
+        // obj["4Description"]="";
         this.tableData.push(obj);
 
 
-      let obj2={location: this.dropdownForm.newForm.controls['location'].value, locationname:locationSel, subcategory:this.dropdownForm.newForm.controls['sub_category'].value,subcategoryname:sub_categorySel.label, category: this.dropdownForm.newForm.controls['category'].value,categoryname:categorySel, description: ""};
+      let obj2={subcategory:this.dropdownForm.newForm.controls['sub_category'].value};
 
       this.apiData.push(obj2);
       }
@@ -637,7 +692,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
 
   onInputChangeName(event,value,index,key){
     this.tableData[index][key]=value;
-    this.apiData[index].description=value;
+    // this.apiData[index].description=value;
     console.log("tableData desc",this.tableData);
     console.log("apidata desc",this.apiData);
     
@@ -711,7 +766,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   remove(i){   
     if(this.propertyAttachments && this.propertyAttachments.length){
       this.propertyAttachments.splice(i,1); 
-      this.propertyAttachments.length?this.fileDetails=this.propertyAttachments.length.toString()+" file(s) selected":this.fileDetails="Drag your files here or click in this area.";   
+      this.propertyAttachments.length?this.fileDetails=this.propertyAttachments.length.toString()+" file(s) selected":this.fileDetails="Click to upload or Drag your files here for attachments.";   
     }
   }
 
@@ -727,13 +782,16 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       return;
     }  
       let formData = new FormData();
+      formData.append('category',this.dropdownForm.newForm.controls['category'].value);
+      formData.append('location',this.dropdownForm.newForm.controls['location'].value)
       if(this.isInfraSelected){
-        formData.append('category',this.dropdownForm.newForm.controls['category'].value)
+        
       }
       else{
         formData.append('data',JSON.stringify(this.apiData));
       }
       
+      formData.append('description',this.description);      
       formData.append('type',this.dropdownForm.newForm.controls['type'].value);
       formData.append('reason',this.reasonOfRequest);
       _.each(this.propertyAttachments, item => {
@@ -742,7 +800,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       
       this.sweetAlert.confirm(`Are you sure you want to raise this request?`).then((value) => {
         this.apihitting = true;
-        this.globalService.fileSelected(formData, 'procurement/raiseRequest').then(() => {
+        this.globalService.fileSelected(formData, 'procurement/raiseRequest').then(() => {          
           this.dropdownForm.newForm.reset();
           this.requestRaised=false;
           this.reasonOfRequest="";
@@ -754,7 +812,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
           this.dropdownForm.newForm.controls['category'].disable();
           this.dropdownForm.newForm.controls['sub_category'].disable();
           this.dropdownForm.newForm.controls['location'].disable();
-          this.fileDetails="Drag your files here or click in this area.";
+          this.fileDetails="Click to upload or Drag your files here for attachments.";
           this.toasterService.showToaster('success',`Request raised successfully.`);
           this.apihitting = false;
         }).catch((err) => {

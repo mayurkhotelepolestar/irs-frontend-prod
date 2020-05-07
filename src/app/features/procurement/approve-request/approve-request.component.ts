@@ -16,7 +16,8 @@ export class ApproveRequestComponent implements OnInit {
   tableColumnArr:any=[];
   id: number=0; 
   tabIndex:number=0;
-  tabledata: any;
+  tabledata: any=[];
+  tabledataAll:any=[];
   actionOptions=[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
 
   constructor(private globalService: GlobalService,
@@ -24,7 +25,7 @@ export class ApproveRequestComponent implements OnInit {
     private toasterService: ToasterService,
     private sweetAlert:SweetAlertService) {
       this.getTable();
-      this.getTableData();
+      this.getTableData(0);
       // this.getdata();
      }
 
@@ -35,25 +36,22 @@ export class ApproveRequestComponent implements OnInit {
     this.tabledata=[{"sno":1,"name":"New Device1","type":"Standard","status":"Pending","raisedby":"Yashneet","totalamount":1000,"raiseddate":"2020-04-24 21:04:48","updatedAt":"2020-04-24 21:04:48"},{"sno":2,"name":"New Consumables","type":"Standard","status":"Pending","raisedby":"Yashneet","totalamount":2000,"raiseddate":"2020-04-24 20:54:41","updatedAt":"2020-04-24 20:54:41"},{"sno":3,"name":"New Cartrsnoge1","type":"P1","status":"Pending","raisedby":"Yashneet","totalamount":2000,"raiseddate":"2020-04-24 20:54:29","updatedAt":"2020-04-24 20:54:29"},{"sno":4,"name":"New Recruit","type":"Non Standard","status":"Pending","raisedby":"Yashneet","totalamount":2000,"raiseddate":"2020-04-24 20:51:00","updatedAt":"2020-04-24 20:51:00"},{"sno":5,"name":"New Infra","type":"Non Standard","status":"Pending","raisedby":"Yashneet","totalamount":2000,"raiseddate":"2020-04-24 20:50:42","updatedAt":"2020-04-24 20:50:42"}];
   }
 
-  getTableData(){
-    this.tabledata  = null;
-    let obj={};
-    if(this.tabIndex){
-      obj["status"]=1;
-    }
-    else{
-      obj["status"]=0;
-    }
+  getTableData(status){
+    let obj={status:status};
     return new Promise((resolve,reject)=>{
       this.globalService.getRequest('procurement/getApproverData',obj).subscribe(
       (response:any)=>{    
-        if(response && response.sc==1){ 
+        if(response && response.sc==1 && response.result && response.result.length){ 
           _.each(response.result,item =>{
             item["typename"]=item.type==1?"Standard":"Non-Standard";
             item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
             
-        });                          
+        });  
+        if(status)     
+          this.tabledataAll=response.result;
+        else
           this.tabledata=response.result;
+
         }
         resolve();
       },
@@ -93,7 +91,7 @@ export class ApproveRequestComponent implements OnInit {
           columnKeyLabel: 'raised_date',      
         },         
         {
-          label: 'Total Amount',
+          label: 'Total Amount(Rs.)',
           columnKeyLabel: 'total_amount', 
           filterType: 'input',
           filterKey: 'searchtotal_amount'        
