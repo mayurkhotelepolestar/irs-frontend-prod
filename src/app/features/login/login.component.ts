@@ -145,7 +145,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
       this.apihiting = true;
      this.resetpasswordForm? this.resetpasswordForm.isFormInvalid = false:'';
       this.email = (this.resetpasswordForm && this.resetpasswordForm.newForm && this.resetpasswordForm.newForm.value['email']) || this.email
-      this.globalService.postRequest('user/forgot-password',(this.resetpasswordForm && this.resetpasswordForm.newForm.value) || {email:this.email}).subscribe(
+      this.globalService.putRequest('user/forgot-password',(this.resetpasswordForm && this.resetpasswordForm.newForm.value) || {email:this.email}).subscribe(
         (res:any)=>{
           this.apihiting = false;
           if(res && res.sc==1){

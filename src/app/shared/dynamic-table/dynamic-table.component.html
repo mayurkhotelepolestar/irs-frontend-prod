@@ -10,7 +10,7 @@
       [ngClass]="{'makeScroll': !(actionOptions && actionOptions.length) && !isRowWiseActionOptions && !isMultipleSelect}"
       (onColResize)="onColumnResize($event)">
 
-      <!-- <div> -->
+      <!-- <div *ngIf="!isVariableHeight"> -->
         <ng-template pTemplate="colgroup" let-columns>
           <colgroup>
             <col *ngFor="let col of columns" style="width:150px">
@@ -232,7 +232,7 @@
                     </span>
                   </span>
                   <span *ngIf="isRowWiseActionOptions">
-                    <span *ngFor="let action of rowData.actionOptions" class="actionbtn1" (click)="onActionClicked($event, rowData,action)" style="margin-right: 2px;" [ngStyle]="{'background': action.color }">
+                    <span *ngFor="let action of rowData.actionOptions" class="actionbtn1" (click)="onActionClicked($event, rowData,action)" [ngStyle]="{'background': action.color }">
                       <i [class]="action?.icon"
                       style="cursor: pointer" aria-hidden="true" 
                       [pTooltip]="action?.label"></i>

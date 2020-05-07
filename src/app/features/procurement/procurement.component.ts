@@ -36,7 +36,7 @@ export class ProcurementComponent implements OnInit {
   // }
 
   getTableData(){
-    this.tabledata=[];
+    this.tabledata=null;
     let obj={};
     if(this.tabIndex){
       obj["status"]=1;

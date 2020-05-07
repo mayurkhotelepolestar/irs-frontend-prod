@@ -49,6 +49,13 @@ export class LayoutComponent implements OnInit, AfterViewInit{
   }
 
   ngAfterViewInit(){
+    $('.usernameCls').each(function () {
+      var $this = $(this);
+      let tdWidth = $(this).width();
+      if (this.offsetWidth < this.scrollWidth && !$this.attr('title')) {
+        $this.attr('title', $this.text());
+      }
+    });
     this.authService.completeUrl.subscribe(val => {
       console.log(val, "compleeUrL");
       _.each(this.menuItems, item => {
@@ -204,7 +211,7 @@ $(document).click(function(){
         oldPassword :this.form.newForm && this.form.newForm.value.oldPassword,
         newPassword:this.form.newForm && this.form.newForm.value.newPassword,
       }
-    this.globalService.postRequest('user/change-password',obj).subscribe(
+    this.globalService.putRequest('user/change-password',obj).subscribe(
       (res:any)=>{
         this.apihitting = false;
         if(res && res.sc==1){

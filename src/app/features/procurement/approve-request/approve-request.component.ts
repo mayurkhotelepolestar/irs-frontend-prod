@@ -36,6 +36,7 @@ export class ApproveRequestComponent implements OnInit {
   }
 
   getTableData(){
+    this.tabledata  = null;
     let obj={};
     if(this.tabIndex){
       obj["status"]=1;
