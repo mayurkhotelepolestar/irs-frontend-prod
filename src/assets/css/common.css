@@ -120,7 +120,7 @@ a.side-menu.side-menu--active {
 .right-content-section{
     background-color: #f1f5f8;
     flex: 1 1 0%;
-    padding: 0 22px 30px;
+    padding: 0 22px 5px;
     min-height: 611px;
     -webkit-border-top-left-radius: 30px;
     -webkit-border-top-right-radius: 30px;
@@ -215,6 +215,10 @@ nav.custom-nav ul li a i {
     color: #000;
 }
 
+.user-cont-r button:focus{
+    outline: none;
+}
+
 .mobile-menu-icon i {
     color: #21268a;
 }
@@ -244,7 +248,7 @@ nav.custom-nav ul li a i {
 
 .user-cont-r ul li a:hover {
     background: #1966b8;
-    color: #fff;
+    color: #fff !important;
 }
 
 .user-cont-r ul li a i {
@@ -255,7 +259,7 @@ nav.custom-nav ul li a i {
 }
 
 .breadcrumbs h1 {
-    font-size: 14px;
+    font-size: 13px;
     margin: 0px;
 }
 
@@ -307,7 +311,26 @@ nav.custom-nav ul li a i {
 }
 
 .breadcrumbs {
-    padding: 15px 0px;
+    padding: 8px 0px;
+}
+
+.breadcrumbs ul {
+    float: right;
+    margin: 0px;
+    padding: 0px;
+    margin-top: -5px;
+}
+
+.breadcrumbs ul li {
+    display: inline-block;
+    font-weight: 500;
+    margin-left: 30px;
+    font-size: 13px;
+}
+
+.breadcrumbs ul li span {
+    color: #1a74d4;
+    margin-left: 2px;
 }
 
 .table-section table tbody tr td button:first-child {
@@ -337,7 +360,7 @@ nav.custom-nav ul li a i {
     border: none;
 
     padding: 7px 15px;
-    font-size: 14px;
+    font-size: 13px;
     border-radius: 3px;
     cursor: pointer;
     transition: 0.5s;
@@ -506,13 +529,14 @@ p.type-text {
 .fileUpload {
     position: relative;
     /*overflow: hidden;*/
-    margin: 10px;
+    margin: 15px 0px;
 }
 .fileUpload input.upload {
     position: absolute;
     width: 27%;
     top: 2px;
-    right: 74px;
+    right: 0px;
+    left: 0px;
     margin: auto;
     padding: 0;
     font-size: 20px;
@@ -648,3 +672,5 @@ div#sidebar-content ul li a {
 div#sidebar-content ul li a i {
     margin-right: 6px;
 }
+
+

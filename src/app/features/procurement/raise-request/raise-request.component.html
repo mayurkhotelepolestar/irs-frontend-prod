@@ -4,7 +4,7 @@
     <div class="col-md-12">    
       <ul class="stepper" style="height: 32px;">
         <span *ngFor="let item of arrowData;let i=index;">
-          <li class="stepper__item" [ngStyle]="{'-webkit-clip-path': i==0 ? 'polygon(0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%)' : '' }" style="height: 32px;width: 125px; cursor: pointer;" [ngClass]="currentArrow==i?'current':''" (click)="onLevelClick(i,item.level);">
+          <li class="stepper__item" [ngStyle]="{'-webkit-clip-path': i==0 ? 'polygon(0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%)' : '' }" style="height: 32px;width: 135px; cursor: pointer;font-size: 12px;" [ngClass]="currentArrow==i?'current':''" (click)="onLevelClick(i,item.level);">
             {{item.levelname}}
           </li>
         </span>
@@ -167,11 +167,11 @@
       </div>
   </div>
 
-  <button type="button" style="margin-top: 60px; float: right;cursor: pointer;padding: 5px 15px;background-color: #5eb55e !important;border-color: #4a7d4a !important;" (click)="apihitting?'':onApproveRejectClick(1);" class="btn btn-outline-default">
+  <button type="button" (click)="apihitting?'':onApproveRejectClick(1);" class="main-btn">
     <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}
   </button> 
 
-<button type="button" style="margin-top: 60px; margin-right: 20px;float: right;cursor: pointer;padding: 5px 15px;background-color: #e29598 !important;border-color: #e05985 !important;" (click)="apihitting2?'':onApproveRejectClick(2);" class="btn btn-outline-default"> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Reject'}}
+<button type="button" class="cancel-btn" (click)="apihitting2?'':onApproveRejectClick(2);" class="cancel-btn"> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Reject'}}
 </button> 
   
 </div>
@@ -348,8 +348,10 @@
       </div>
   </div>
 
-  
-  <button type="button" style="margin-top: 60px; float: right;cursor: pointer;padding: 5px 15px;background-color: #a5afa5 !important;border-color: #767f76 !important;" (click)="onCancelClick();" class="btn btn-outline-default">Cancel </button> 
+  <!-- <button class="btn btn-outline-default" type="button" (click)="onCancelClick()">Cancel</button> -->
+
+
+  <button type="button" style="margin-top: 60px; float: right;cursor: pointer;padding: 5px 15px;background-color: #a5afa5 !important;border-color: #767f76 !important;" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
 
 
   
@@ -368,8 +370,8 @@
     <app-dynamic-form #dropdownForm [formField]="formFieldDropdownArray" class="form-dynamic">
     </app-dynamic-form>
   </div>
-  <div class="col-md-1" *ngIf="!hideAddBtn">
-    <button (click)="raiseProcurement()" style="margin-top: 15px;right: 15px;" type="button" class="btn btn-border-radius btn-primary waves-effect dynamic-button">
+  <div class="col-md-1" *ngIf="!hideAddBtn" style="padding:0px; margin-top: 16px;">
+    <button (click)="raiseProcurement()"  type="button" class="main-btn dynamic-button" style="padding: 8px 15px;">
       <i class="fas fa-plus-circle"></i>
       <span>Add</span>
     </button>
@@ -432,21 +434,23 @@
       </div>
     </div> -->
 
-    <div class="row" style="margin-top: 25px;">
-        <div class="col-md-6">
-            <label style="display: block;color: #6f6d6d;font-size: 11px;font-weight: bold;letter-spacing: 1px;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';" for="remarks">Remarks<span class="star">*</span> </label>
-            <textarea style="display: block;border: 1px solid #bdb7b7;font-size: 12px;" id="remarks" rows="4" cols="50" [(ngModel)]="reasonOfRequest"></textarea>
-            <span *ngIf="reasonRequired && !reasonOfRequest" style="color: #c02f24;font-size: 11px;">Remark is required</span>
+    <div class="remarks-upload-section">
+    <div class="row">
+        <div class="col-md-8">
+          <div class="dynamic-common-form">
+            <label for="remarks" class="dynamic-label">Reason<span class="star">*</span> </label>
+            <textarea id="remarks" rows="6" [(ngModel)]="reasonOfRequest" style="height: auto;"></textarea>
+            <span *ngIf="reasonRequired && !reasonOfRequest" style="color: #c02f24;font-size: 11px;">Reason is required</span>
         </div>
-
-        <div class="col-md-6">
-    
-
-            <div class="form1" style="background: rgb(229, 236, 243)">
-                      <input type="file" multiple (change)="onSelectFile($event)" onclick="this.value=null;">
-                <p style="margin-top: -28px;display: block;color: #6f6d6d;font-size: 11px;font-weight: bold;letter-spacing: 1px;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';">{{fileDetails}}</p>
+      </div>
+        <div class="col-md-4">
+            <div class="upload-inn-section" >
+              <div class="fileUpload">
+                <span><i class="fas fa-plus"></i></span>
+                <input type="file" class="upload" multiple (change)="onSelectFile($event)" onclick="this.value=null;">
+                 <p><!--{{fileDetails}}--> Drag files here or <b>browse</b>  </p> 
                 <mat-chip-list #chipList aria-label="Fruit selection" *ngIf="propertyAttachments && propertyAttachments.length">
-                  <mat-chip style="margin-top: 20px;" *ngFor="let file of propertyAttachments; let i=index;" [removable]="true" (removed)="remove(i)">
+                  <mat-chip *ngFor="let file of propertyAttachments; let i=index;" [removable]="true" (removed)="remove(i)">
                     {{file.name}}
                     <mat-icon matChipRemove>
                       cancel
@@ -454,17 +458,16 @@
                        </mat-icon>
                   </mat-chip>
                 </mat-chip-list>
-                
+              </div>
                   </div>
-            
-
         </div>
     </div>
+</div>
 
-    <button type="button" style="margin-top: 60px; float: right;cursor: pointer;padding: 5px 15px;background-color: #5eb55e !important;border-color: #4a7d4a !important;" (click)="apihitting?'':onFormSubmit();" class="btn btn-outline-default"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Submit'}} </button> 
+    <button type="button" (click)="apihitting?'':onFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Submit'}} </button> 
 
 
-  <button type="button" style="margin-top: 60px; margin-right: 20px;float: right;cursor: pointer;padding: 5px 15px;background-color: #a5afa5 !important;border-color: #767f76 !important;" (click)="onCancelClick();" class="btn btn-outline-default">Cancel </button> 
+  <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
     
 </div>
 </div>

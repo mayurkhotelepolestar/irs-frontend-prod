@@ -71,7 +71,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       inputType: 'single-select',
       options: [{ label: 'Standard', value: '1' }, { label: 'Non-Standard', value: '2' }],
       validations: [Validators.required, Validators.maxLength(100)],
-      field_width: 'col-md-3'
+      field_width: 'col-md-3 col-from'
     },
     {
       label: 'Category',
@@ -81,7 +81,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       options: [],
       disable:true,
       validations: [Validators.required, Validators.maxLength(100)],
-      field_width: 'col-md-3'
+      field_width: 'col-md-3 col-from'
     },
     {
       label: 'Sub Category',
@@ -91,7 +91,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       options: [],
       disable:true,
       validations: [],
-      field_width: 'col-md-3',
+      field_width: 'col-md-3 col-from',
       hideField: false
     },
     {
@@ -102,7 +102,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       options: [],
       disable:true,
       validations: [],
-      field_width: 'col-md-2',
+      field_width: 'col-md-3 col-from',
       hideField: false
     },
   ];
