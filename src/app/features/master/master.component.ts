@@ -138,10 +138,10 @@ export class MasterComponent implements OnInit {
       },
       {
         label: 'Initial Approver',
-        columnKeyLabel: 'initial_approver',
-        columnKeyId: 'initial_approver',
+        columnKeyLabel: 'initial_approvername',
+        columnKeyId: 'initial_approvername',
         filterType: 'input',
-        filterKey: 'initial_approver'
+        filterKey: 'initial_approvername'
       },
       {
         label: 'Status',
