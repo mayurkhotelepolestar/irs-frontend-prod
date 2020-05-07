@@ -628,9 +628,27 @@ getImagePath(path){
 
   }
 
-  downloadFile(){}
+  downloadFile(file){
 
+    var link = document.createElement("a");
+    link.download = file.name;
+    link.target = "_blank";
 
+    // Construct the URI
+    link.href = file.filepathimage;
+    document.body.appendChild(link);
+    link.click();
+
+    // Cleanup the DOM
+    document.body.removeChild(link);
+    // delete link;
+    // console.log("file iss",file);
+    
+    // if(file && file.name)
+    // {
+    //   this.globalService.downloadFile(file.name,file.filepathimage);
+    // }  
+   }
 
 getMasterData(master) {
   this.masterService.getMaster(master).then(
@@ -667,59 +685,59 @@ getMasterData(master) {
       this.getMasterData('stationary');
 
     }
-    this.tableData=[];
+    // this.tableData=[];
     this.approver=this.arrowData[i].approver;
     this.currentArrow=i;
-    if(i==0){
-      this.tableData=this.raisedTableData;
-      this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
+    // if(i==0){
+    //   this.tableData=this.raisedTableData;
+    //   this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
     
-    }
-    else{
-      if(this.viewType==1){
-        this.showTotalCostRow=true;
-        _.each(this.apiData,item =>{
-          if(level==item.level){
-            let obj={};
-            obj["1S.No."]=this.tableData.length+1;
-            obj["2Category"]=item.category_name;
-            obj["3Sub Category"]=item.subcategory_name;
-            obj["4Location"]=item.location_name;
-            obj["5Value"]=item.value;
-            obj["6Unit"]=item.unit;
-            obj["7Total Cost"]=item.price; 
-            this.tableData.push(obj);
-          }          
-        });                 
-        this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
+    // }
+    // else{
+    //   if(this.viewType==1){
+    //     this.showTotalCostRow=true;
+    //     _.each(this.apiData,item =>{
+    //       if(level==item.level){
+    //         let obj={};
+    //         obj["1S.No."]=this.tableData.length+1;
+    //         obj["2Category"]=item.category_name;
+    //         obj["3Sub Category"]=item.subcategory_name;
+    //         obj["4Location"]=item.location_name;
+    //         obj["5Value"]=item.value;
+    //         obj["6Unit"]=item.unit;
+    //         obj["7Total Cost"]=item.price; 
+    //         this.tableData.push(obj);
+    //       }          
+    //     });                 
+    //     this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
   
-      }
-      else{
+    //   }
+    //   else{
 
-        this.showTotalCostRow=false;
-        if(this.apiData[0].category_name=='Infra' || this.apiData[0].category_name=='New Recruit'){
-          this.isInfraSelected=true;
-          this.tableHeader=[];
-          this.tableData=[];
-          this.apiData=[];
-        }
-        else{            
-          this.tableHeader=["S.No.","Category","Sub Category","Location","Description"];
+    //     this.showTotalCostRow=false;
+    //     if(this.apiData[0].category_name=='Infra' || this.apiData[0].category_name=='New Recruit'){
+    //       this.isInfraSelected=true;
+    //       this.tableHeader=[];
+    //       this.tableData=[];
+    //       this.apiData=[];
+    //     }
+    //     else{            
+    //       this.tableHeader=["S.No.","Category","Sub Category","Location","Description"];
           
-          _.each(this.apiData,item =>{
-            let obj={};
-            obj["1S.No."]=this.tableData.length+1;
-            obj["2Category"]=item.category_name;
-            obj["3Sub Category"]=item.subcategory_name;
-            obj["4Location"]=item.location_name;
-            obj["5Description"]=item.description;
-            this.tableData.push(obj);
-          });         
-          this.raisedTableData=this.tableData;    
-        }
+    //       _.each(this.apiData,item =>{
+    //         let obj={};
+    //         obj["1S.No."]=this.tableData.length+1;
+    //         obj["2Category"]=item.category_name;
+    //         obj["3Sub Category"]=item.subcategory_name;
+    //         obj["4Location"]=item.location_name;
+    //         obj["5Description"]=item.description;
+    //         this.tableData.push(obj);
+    //       });         
+    //       this.raisedTableData=this.tableData;    
+    //     }
   
-      }
-    }
+    //   }
+    // }
   }
 
   ngAfterViewInit(){
@@ -924,6 +942,8 @@ getMasterData(master) {
     
   // }
 
+  
+
   onInputChangeName(event,value,index,key){
     this.tableData[index][key]=value;
     // this.apiData[index].description=value;
@@ -1098,6 +1118,13 @@ getMasterData(master) {
 
     console.log("tableData desc",this.tableData);
     console.log("apidata desc",this.apiData);
+  }
+
+  stationaryRemove(i){ 
+    if(this.stationaryPropertyAttachments && this.stationaryPropertyAttachments.length){
+      this.stationaryPropertyAttachments.splice(i,1); 
+      this.stationaryPropertyAttachments.length?this.fileDetails=this.stationaryPropertyAttachments.length.toString()+" file(s) selected":this.fileDetails="Click to upload or Drag your files here for attachments.";   
+    }
   }
 
   remove(i){   
