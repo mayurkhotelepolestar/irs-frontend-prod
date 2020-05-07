@@ -83,14 +83,12 @@
 }
 
   .form1{
-    position: absolute;
-    /* top: 50%; */
-    /* left: 50%; */
-    margin-top: 18px;
-    margin-left: 45px;
-    width: 375px;
-    height: 88px;
-    border: 4px dashed #fff;
+    background: #f3f8fb;
+    height: 130px;
+    padding: 10px;
+    border: 2px #ddd dashed;
+    border-radius: 5px;
+    text-align: center;
     }
     
     ::ng-deep .custom-upload-attech .mat-standard-chip.mat-chip-with-trailing-icon{
@@ -141,18 +139,19 @@
  button{
     // padding: 7px 20px !important;
     // margin-bottom: 20px !important;
-    box-shadow: none !important;
-    background-color: #007ed6 !important;
-    color: #fff !important;
+    // box-shadow: none !important;
+    // background-color: #007ed6 !important;
+    // color: #fff !important;
   }
   
-   button:hover{
-    background: #149174;
-      color: #fff;
-  }
+  //  button:hover{
+  //   background: #149174;
+  //     color: #fff;
+  // }
    button:active{
     border:0;
   }
+
 
 ::ng-deep .fill-timesheet .ui-dropdown{
   min-width: 2.5em;
@@ -209,3 +208,4 @@
 .stepper__item:last-child {
   -webkit-clip-path: polygon(20px 50%, 0% 0%, 100% 0%, 100% 100%, 0% 100%);
 }
+
