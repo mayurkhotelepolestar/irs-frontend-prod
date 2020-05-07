@@ -43,6 +43,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   showUserView:boolean=false;
   showApproveRequest:boolean=false;
   apihitting:boolean=false;
+  apihitting2:boolean=false;
   @ViewChild('dropdownForm') dropdownForm;
   formFieldDropdownArray: FormField[] = [
     {
@@ -235,11 +236,17 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
     this.approversDataArray
     
       this.sweetAlert.confirm(`Are you sure you want to ${status==1?" approve ":" reject "} this request?`).then((value) => {
-        this.apihitting = true;
+        if(status==1){
+          this.apihitting = true;
+        }
+        else{
+          this.apihitting2 = true;
+        }
         return new Promise((resolve, reject) => {
           this.globalService.postRequest('procurement/approveRequest',{approval_status:status,header_id:this.id,level:approvar_level_id,approver_id:this.userid}).subscribe(
             (response: any) => {
-    
+              this.apihitting = false;
+              this.apihitting2 = false;
               if (response && response.sc == 1) {    
                 this.toasterService.showToaster('success',`Request ${status==1?" approved ":" rejected "} successfully.`);
                 this.router.navigate([`/procurement/approve-request`]);
@@ -248,6 +255,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
               resolve();
             },
             (error: any) => {
+              this.apihitting = false;
+              this.apihitting2 = false;
               reject();
             }
           )
@@ -255,6 +264,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
 
       }).catch((value) => {
         this.apihitting = false;
+        this.apihitting2 = false;
+
       });
 
   }
