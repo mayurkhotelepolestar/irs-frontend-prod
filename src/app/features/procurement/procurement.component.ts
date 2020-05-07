@@ -15,8 +15,8 @@ export class ProcurementComponent implements OnInit {
   procurementTypeArr:any=[];
   id: number=0; 
   tabIndex:number=0;
-  tabledata: any=[];
-  tabledataAll:any=[];
+  tabledata: any;
+  tabledataAll:any;
   tableOptions = [{icon: 'fas fa-plus-circle', label: 'Raise Procurement Request', showSelection: false}];
   actionOptions=[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
 
@@ -52,6 +52,10 @@ export class ProcurementComponent implements OnInit {
         else
           this.tabledata=response.result;
 
+        }
+        else{
+          this.tabledata = [];
+          this.tabledataAll = []
         }
         resolve();
       },

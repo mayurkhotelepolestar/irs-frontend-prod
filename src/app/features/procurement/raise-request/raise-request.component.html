@@ -163,7 +163,7 @@
   
 
 
-        <div  class="container-one" style="display: flex;overflow: auto">
+        <div  class="container-one" style="overflow: auto">
           <div *ngFor="let file of candidateAttachments" class="custom-box-section">
               <div class="custom-box-section-inn">
                   <span *ngIf="getExtension(file?.filename) == 'docx'">
@@ -229,8 +229,8 @@
                     </i><b class="fileName">jpeg</b>
                     
               </span>
-              <img  [src]="file.filepathimage" style="height: 84px;
-                  width: 114px">
+              <!-- <img  [src]="file.filepathimage" style="height: 84px;
+                  width: 114px" > -->
                                 
              <div class="custom-box-hover">
               <i class="material-icons" (click)="viewFile(file)" style="cursor:pointer;">remove_red_eye</i>

@@ -225,6 +225,7 @@
   padding: 10px;
   border: 1px solid #ddd;
   float: left;
+  margin-right: 5px;
 }
 
 .custom-box-section-inn {
@@ -235,6 +236,7 @@
   color: #565555;
   position: relative;
   transition: 1s;
+  border: 1px solid #d8d4d4;
 }
 
 .custom-box-icon {
@@ -297,5 +299,8 @@
   right: 0px;
   top: 38px;
   color: #fff;
+}
+.filethumbnail{
+  font-size: 56px;
 }
 

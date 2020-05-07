@@ -53,6 +53,11 @@ export class ApproveRequestComponent implements OnInit {
           this.tabledata=response.result;
 
         }
+        else 
+        {
+          this.tabledataAll = [];
+          this.tabledata = []
+        }
         resolve();
       },
       (error:any)=>{
