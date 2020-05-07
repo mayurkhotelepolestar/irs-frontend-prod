@@ -29,11 +29,8 @@
             ],
             "styles": [
               "src/styles.scss"
-
             ],
-            "scripts": [
-           
-            ],
+            "scripts": [],
             "es5BrowserSupport": true
           },
           "configurations": {
@@ -144,5 +141,8 @@
       }
     }
   },
-  "defaultProject": "dlf-frontend"
+  "defaultProject": "dlf-frontend",
+  "cli": {
+    "analytics": "a29fcc01-bb50-42fe-a6f2-50640f73fa2c"
+  }
 }
