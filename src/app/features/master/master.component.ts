@@ -69,28 +69,6 @@ export class MasterComponent implements OnInit {
         filterType: 'input',
         filterKey: 'name'
       },
-      {
-        label: 'Category Name',
-        columnKeyLabel: 'name',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'name'
-      },
-      {
-        label: 'Type',
-        columnKeyLabel: 'typeText',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'name'
-      },
-      {
-        label: 'Status',
-        columnKeyLabel: 'statusTxt',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'name'
-      },
-      
     ]
 
     this.subcategoryColumn = [
