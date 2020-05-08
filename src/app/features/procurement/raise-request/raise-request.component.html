@@ -24,7 +24,12 @@
 </div> -->
 
 <div class="row">
-  <div class="col-md-8">
+  <div class="col-md-12" *ngIf="approverTableData && approverTableData.length">
+    <button type="button" (click)="viewHistory();" class="main-btn" style="float:right">
+       View History
+    </button>
+  </div>
+  <div class="col-md-12">
 
 <div id="accordion">
   <div class="card">
@@ -398,7 +403,7 @@
 </div>
 
   </div>
-  <div class="col-md-4">
+  <!-- <div class="col-md-4">
     <div class="custome-table">
     <table>
       <thead>
@@ -444,7 +449,7 @@
     
   </table>
 </div>
-  </div>
+  </div> -->
 
   <div class="custom-btn-btm" *ngIf="pendingStationary && !stationaryApproved">
     <button type="button" (click)="apihitting?'':stationaryOnApproveRejectClick(1);" class="main-btn">
@@ -1000,6 +1005,12 @@
 
 
       </div>
+      <div class="col-md-12" *ngIf="showEmployeesField">
+        <div class="dynamic-common-form">
+          <label for="name" class="dynamic-label">Employee Name<span class="star">*</span> </label>
+          <textarea id="name" rows="2" disabled [(ngModel)]="employeeNames" style="height: auto;"></textarea>
+      </div>
+      </div>
   </div>
 
   <!-- <button class="btn btn-outline-default" type="button" (click)="onCancelClick()">Cancel</button> -->
@@ -1126,3 +1137,51 @@
 </div>
 </div>
 </div>
+
+<p-dialog [blockScroll]=true [(visible)]="historyDisplay" header="Approval History" [modal]="true" [responsive]="true" [style]="{width: '700px', minWidth: '200px'}">
+  <div class="custome-table">
+    <table>
+      <thead>
+          <tr>
+              <th>
+                 Approver Name
+              </th>
+              <th>
+                Approval Date
+             </th>
+             <th>
+              Approver Level
+           </th>
+           <th>
+            Remark
+         </th>
+         <th>
+          Status
+       </th>
+          </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of approverTableData;">
+            <td>                       
+              {{item.name}}
+            </td>
+            <td>                       
+              {{item.date}}
+            </td>
+            <td>                       
+              {{item.level}}
+            </td>
+            <td>
+              {{item.remark}}
+            </td>
+            <td>
+              {{item.status}}
+            </td>
+        </tr>
+       
+    </tbody>
+     
+    
+  </table>
+</div>
+</p-dialog>
