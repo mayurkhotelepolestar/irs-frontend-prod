@@ -561,10 +561,9 @@
     </div>
 </div>
 
-    <button type="button" (click)="apihitting?'':onFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Submit'}} </button> 
-
-
+<div class="custom-btn-btm">
+  <button type="button" (click)="apihitting?'':onFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Submit'}} </button> 
   <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
-    
+</div>
 </div>
 </div>

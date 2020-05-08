@@ -528,8 +528,8 @@ p.type-text {
 
 .fileUpload {
     position: relative;
-    /*overflow: hidden;*/
-    margin: 15px 0px;
+    /* overflow: hidden; */
+    margin: 5px 0px 0px;
 }
 .fileUpload input.upload {
     position: absolute;
@@ -569,7 +569,7 @@ p.type-text {
 }
 
 .upload-inn-section p {
-    padding: 25px 0px;
+    padding: 10px 0px 0px;
     font-size: 14px;
     margin: 0px;
     color: #8f9caa;
