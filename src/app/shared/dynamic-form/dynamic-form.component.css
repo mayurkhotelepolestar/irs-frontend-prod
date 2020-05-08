@@ -10,9 +10,9 @@
     z-index: 1500 !important;
 } */
 
-.textareaHeight{
+/* .textareaHeight{
     height: 2rem;
-}
+} */
 
 .textareaHeightUnset{
     height: unset;

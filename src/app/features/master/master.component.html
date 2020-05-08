@@ -77,13 +77,13 @@
             [ngClass]="{' in active show': tabIndex==5}">
             <app-dynamic-table [columns]="stationaryColumn" [data]="data" *ngIf="tabIndex==5" [tableOptions]="tableOptions"
                 (onOperationClick)="onOperationClick($event)" (onActionClick)="onActionClick($event)"  [isFilterRow]="true"
-                [isRowWiseActionOptions]="true"></app-dynamic-table>
+                [isRowWiseActionOptions]="true" class="master"></app-dynamic-table>
         </div>
         <div class="tab-pane fade" id="infra" role="tabpanel" aria-labelledby="home-tab"
             [ngClass]="{' in active show': tabIndex==6}">
             <app-dynamic-table [columns]="infraColumn" [data]="data" *ngIf="tabIndex==6" [tableOptions]="tableOptions"
                 (onOperationClick)="onOperationClick($event)" (onActionClick)="onActionClick($event)"  [isFilterRow]="true"
-                [isRowWiseActionOptions]="true"></app-dynamic-table>
+                [isRowWiseActionOptions]="true" class="master"></app-dynamic-table>
         </div>
     </div>
 </div>

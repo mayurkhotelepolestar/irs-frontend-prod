@@ -203,14 +203,14 @@
           <ng-template pTemplate="frozenheader">
             <tr>
               <th *ngIf="((actionOptions && actionOptions.length) || isRowWiseActionOptions) && !isVariableHeight"
-                style="height: 32px;width: 5em;">Action</th>
+                style="height: 32px;width: 6em;">Action</th>
               <th style="width: 3em; height: 34px;" *ngIf="isMultipleSelect">
                 <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
               </th>
             </tr>
             <tr *ngIf="isFilterRow">
               <th *ngIf="((actionOptions && actionOptions.length) || isRowWiseActionOptions) && !isVariableHeight"
-                style="background: #fff !important;height: 34px;width: 5em;"></th>
+                style="background: #fff !important;height: 34px;width: 6em;"></th>
               <th *ngIf="isMultipleSelect" style="background: #fff !important;height: 34px;width: 3em;"></th>
             </tr>
             <tr *ngIf="loader?.progress$|async">
@@ -220,7 +220,7 @@
           <ng-template pTemplate="frozenbody" let-ri="rowIndex" let-rowData>
             <tr>
               <td *ngIf="((actionOptions && actionOptions.length) || isRowWiseActionOptions) && !isVariableHeight"
-                style="height: 32px;width: 5em;">
+                style="height: 32px;width: 6em;">
                 <div class="custome-action-btn">
                   <span *ngIf="actionOptions && actionOptions?.length">
                     <span *ngFor="let action of actionOptions" class="actionbtn1" (click)="onActionClicked($event, rowData,action)" [ngStyle]="{'background': action.color }">
