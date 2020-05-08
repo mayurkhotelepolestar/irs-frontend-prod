@@ -1906,7 +1906,7 @@ div#swal2-content{
 }
 
 .mat-standard-chip{
-  min-height: 28px;
+  min-height: 25px !important;
 }
 
 .mat-chip-list-wrapper{
@@ -1917,7 +1917,15 @@ div#swal2-content{
 
 .file-scroll {
   overflow-y: hidden;
-  overflow-x: scroll;
+  overflow-x: auto;
+}
+
+.card-header {
+  padding: 0px;
+}
+
+.card-header button {
+  color: #333;
 }
 
  

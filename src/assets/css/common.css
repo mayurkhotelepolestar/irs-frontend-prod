@@ -417,6 +417,7 @@ button.cancel-btn:hover{
 
 .custom-btn-btm {
     text-align: right;
+    width: 100%;
 }
 
 .form-section {
@@ -672,5 +673,6 @@ div#sidebar-content ul li a {
 div#sidebar-content ul li a i {
     margin-right: 6px;
 }
+
 
 
