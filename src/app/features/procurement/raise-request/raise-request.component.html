@@ -546,6 +546,7 @@
                 <span><i class="fas fa-plus"></i></span>
                 <input type="file" class="upload" multiple (change)="onSelectFile($event)" onclick="this.value=null;">
                  <p><!--{{fileDetails}}--> Drag files here or <b>browse</b>  </p> 
+                 <div class="file-scroll">
                 <mat-chip-list #chipList aria-label="Fruit selection" *ngIf="propertyAttachments && propertyAttachments.length">
                   <mat-chip *ngFor="let file of propertyAttachments; let i=index;" [removable]="true" (removed)="remove(i)">
                     {{file.name}}
@@ -555,6 +556,7 @@
                        </mat-icon>
                   </mat-chip>
                 </mat-chip-list>
+              </div>
               </div>
                   </div>
         </div>
