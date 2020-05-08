@@ -42,6 +42,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   stationaryTotalValue:any;
   approver:string="";
   description:string="";
+  employeeNames:string = '';
   candidateAttachments: any=[];
   stationaryApprovedAttachments:any=[];
   url: any;
@@ -52,6 +53,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   reasonOfRequest:string="";
   approverTableData:any=[];
   reasonRequired:boolean=false;
+  employeeNamesRequired:boolean;
   requestRaised:boolean=false;
   isInfraSelected:boolean=false;
   showTotalCostRow:boolean=false;
@@ -67,6 +69,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   createStationaryData:boolean=false;
   stationaryApproved:boolean=false;
   @ViewChild('dropdownForm') dropdownForm;
+  showEmployeesField : boolean;
   formFieldDropdownArray: FormField[] = [
     {
       label: 'Type',
@@ -837,6 +840,17 @@ getMasterData(master) {
     this.dropdownForm.newForm.controls['category'].valueChanges.subscribe((val) => {
       if(val){
         let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
+
+
+        /***shuchi code starts ****/
+        switch (categorySel){
+          case 'New Recruit' :{
+            this.showEmployeesField = true;
+          }
+        }
+
+
+        /****shuchi code ends  *****/
         
         if((categorySel=='Infra' || categorySel=='New Recruit') && this.dropdownForm.newForm.controls['type'].value==2){
           this.dropdownForm.newForm.controls['sub_category'].clearValidators();
@@ -1222,11 +1236,18 @@ getMasterData(master) {
   
   onFormSubmit(){  
     this.reasonRequired=false;
+    this.employeeNamesRequired=false;
     if(this.reasonOfRequest.trim()==""){
       this.reasonOfRequest=this.reasonOfRequest.trim();
       this.reasonRequired=true;
+      
+      if(this.employeeNames.trim()=="" && this.showEmployeesField){
+        this.employeeNames=this.employeeNames.trim();
+        this.employeeNamesRequired=true;
+      }
       return;
-    }  
+    } 
+     
       let formData = new FormData();
       formData.append('category',this.dropdownForm.newForm.controls['category'].value);
       formData.append('location',this.dropdownForm.newForm.controls['location'].value)
@@ -1241,7 +1262,7 @@ getMasterData(master) {
         formData.append('subcategory_id',this.dropdownForm.newForm.controls['sub_category'].value)
       }
       
-      formData.append('description',this.description);      
+      formData.append('description',this.employeeNames);      
       formData.append('type',this.dropdownForm.newForm.controls['type'].value);
       formData.append('reason',this.reasonOfRequest);
       _.each(this.propertyAttachments, item => {
