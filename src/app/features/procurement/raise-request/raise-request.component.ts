@@ -397,7 +397,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
               }
             }
 
-            if(response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Infra'){
+            if(response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Infra' || response.result[2][0].category_name == 'Device'){
               // this.stationarySubCategory=true;
               this.showLevel = true;
               this.showFinanceLevel = true;
@@ -408,7 +408,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
                   this.stationaryApiData=[];
                   this.stationaryTableData=[];
                   switch (response.result[2][0].category_name){
-                    case 'New Recruit' : {
+                    case 'New Recruit' : case 'Device':{
                       this.getMasterData('sub_category','New Recruit');
                       break;
                   }
@@ -491,84 +491,84 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
               }
             }
 
-            if(response.result[2][0].category_name=='Device'){
-              if(response.result[1].length==1){
-                if(response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending"){
-                  this.pendingStationary=true;
-                  this.stationaryApiData=[];
-                  this.stationaryTableData=[];
+          //   if(response.result[2][0].category_name=='Device'){
+          //     if(response.result[1].length==1){
+          //       if(response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending"){
+          //         this.pendingStationary=true;
+          //         this.stationaryApiData=[];
+          //         this.stationaryTableData=[];
                   
-                }
+          //       }
 
-                if(response.result[0].length){
+          //       if(response.result[0].length){
 
-                  response.result[1][0].approvar_level_name!="COST ADMIN 1" ? this.stationaryApproved=true : null;
-                  response.result[1][0].approvar_level_name!="COST ADMIN 1" ? this.createStationaryData=true : null;
+          //         response.result[1][0].approvar_level_name!="COST ADMIN 1" ? this.stationaryApproved=true : null;
+          //         response.result[1][0].approvar_level_name!="COST ADMIN 1" ? this.createStationaryData=true : null;
 
-                  this.stationaryTableHeader=["S.No.","Name","Value","Remarks","Unit","Cost per unit","Total Cost"];
-                  _.each(response.result[0], (item,index) => {
-                    item.value = item.value || 1;
-                    item.price = item.price || 1;
-                  let obj={};
-                  obj["1S.No."]=index+1;
-                  obj["2Name"]=item.subcategory_name;
-                  obj["3Value"]=item.value;
-                  obj["4Remarks"]=item.remark;
-                  obj["5Unit"]=1;
-                  obj["6Cost Per Unit"]=item.value;
-                  obj["7Total Cost"]=item.price ; 
-                  // obj['id'] = item.id;
+          //         this.stationaryTableHeader=["S.No.","Name","Value","Remarks","Unit","Cost per unit","Total Cost"];
+          //         _.each(response.result[0], (item,index) => {
+          //           item.value = item.value || 1;
+          //           item.price = item.price || 1;
+          //         let obj={};
+          //         obj["1S.No."]=index+1;
+          //         obj["2Name"]=item.subcategory_name;
+          //         obj["3Value"]=item.value;
+          //         obj["4Remarks"]=item.remark;
+          //         obj["5Unit"]=1;
+          //         obj["6Cost Per Unit"]=item.value;
+          //         obj["7Total Cost"]=item.price ; 
+          //         // obj['id'] = item.id;
             
-                  this.stationaryTableData.push(obj);
+          //         this.stationaryTableData.push(obj);
                  
-                })
-                this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
+          //       })
+          //       this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
             
-                }
+          //       }
 
-                if(response.result[1].length){
+          //       if(response.result[1].length){
 
 
-                  this.stationaryApprovedAttachments=[];
+          //         this.stationaryApprovedAttachments=[];
 
-          let attachments=response.result[1][0].filepath && response.result[1][0].filepath.split(',');
+          // let attachments=response.result[1][0].filepath && response.result[1][0].filepath.split(',');
 
-          if(attachments && attachments.length){
+          // if(attachments && attachments.length){
 
           
-          _.each(attachments,item=>{
-            let obj={};
-            obj["name"]=item;
-            this.stationaryApprovedAttachments.push(obj);
+          // _.each(attachments,item=>{
+          //   let obj={};
+          //   obj["name"]=item;
+          //   this.stationaryApprovedAttachments.push(obj);
 
-          })
+          // })
 
-          // this.stationaryApprovedAttachments=
-          _.each(this.stationaryApprovedAttachments,item=>{
-            let image =  this.getExtension(item.name);
-            item["filename"]=image;
-            if(image == 'png' || image=='jpg' || image=='jpeg'){
-              // this.getImagePath(item).then((val)=> {
-              //   item.filepathimage = val || '';
-              //   })
-              // let imgPath=environment.apiUrl+item;
-              // this.propertyDetails.push({path : item, blob: imgPath});
-              item["filepathimage"]=environment.apiUrl+item.name;
-            }
-            });
+          // // this.stationaryApprovedAttachments=
+          // _.each(this.stationaryApprovedAttachments,item=>{
+          //   let image =  this.getExtension(item.name);
+          //   item["filename"]=image;
+          //   if(image == 'png' || image=='jpg' || image=='jpeg'){
+          //     // this.getImagePath(item).then((val)=> {
+          //     //   item.filepathimage = val || '';
+          //     //   })
+          //     // let imgPath=environment.apiUrl+item;
+          //     // this.propertyDetails.push({path : item, blob: imgPath});
+          //     item["filepathimage"]=environment.apiUrl+item.name;
+          //   }
+          //   });
 
-            console.log("stationaryApprovedAttachments iss",this.stationaryApprovedAttachments);
-          }
+          //   console.log("stationaryApprovedAttachments iss",this.stationaryApprovedAttachments);
+          // }
 
 
 
-                }
+          //       }
 
-                // let obj2={subcategory:item.id, value: item.price, unit: "1",remarks:""};
-                // this.stationaryApiData.push(obj2);
+          //       // let obj2={subcategory:item.id, value: item.price, unit: "1",remarks:""};
+          //       // this.stationaryApiData.push(obj2);
 
-              }
-            }
+          //     }
+          //   }
             this.isInfraSelected=true;
             this.tableHeader=[];
             this.tableData=[];
