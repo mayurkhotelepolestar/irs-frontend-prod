@@ -101,7 +101,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       inputType: 'single-select',
       options: [],
       disable:true,
-      validations: [],
+      validations: [Validators.required],
       field_width: 'col-md-3 col-from',
       hideField: false
     },
@@ -398,6 +398,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
 
       formData.append('data',JSON.stringify(this.stationaryApiData));
       formData.append('status',status);
+      formData.append('type',this.viewType.toString());      
       formData.append('level',"1");
       formData.append('header_id',this.id.toString());
       // if(this.stationarySubCategory){
@@ -1169,20 +1170,21 @@ getMasterData(master) {
       this.sweetAlert.confirm(`Are you sure you want to raise this request?`).then((value) => {
         this.apihitting = true;
         this.globalService.fileSelected(formData, 'procurement/raiseRequest').then(() => {          
-          this.dropdownForm.newForm.reset();
-          this.requestRaised=false;
-          this.stationarySubCategory=false;
-          this.hideAddBtn=false;
-          this.reasonOfRequest="";
-          this.propertyAttachments=[];
-          this.apiData=[];
-          this.tableData=[];
-          this.tableHeader=[];
-          this.dropdownForm.newForm.controls['type'].enable();
-          this.dropdownForm.newForm.controls['category'].disable();
-          this.dropdownForm.newForm.controls['sub_category'].disable();
-          this.dropdownForm.newForm.controls['location'].disable();
-          this.fileDetails="Click to upload or Drag your files here for attachments.";
+          // this.dropdownForm.newForm.reset();
+          // this.requestRaised=false;
+          // this.stationarySubCategory=false;
+          // this.hideAddBtn=false;
+          // this.reasonOfRequest="";
+          // this.propertyAttachments=[];
+          // this.apiData=[];
+          // this.tableData=[];
+          // this.tableHeader=[];
+          // this.dropdownForm.newForm.controls['type'].enable();
+          // this.dropdownForm.newForm.controls['category'].disable();
+          // this.dropdownForm.newForm.controls['sub_category'].disable();
+          // this.dropdownForm.newForm.controls['location'].disable();
+          // this.fileDetails="Click to upload or Drag your files here for attachments.";
+          this.router.navigate([`/procurement`]);
           this.toasterService.showToaster('success',`Request raised successfully.`);
           this.apihitting = false;
         }).catch((err) => {
