@@ -101,7 +101,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       inputType: 'single-select',
       options: [],
       disable:true,
-      validations: [],
+      validations: [Validators.required],
       field_width: 'col-md-3 col-from',
       hideField: false
     },
@@ -273,6 +273,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
               if(response.result[1].length==1){
                 if(response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending"){
                   this.pendingStationary=true;
+                  this.stationaryApiData=[];
+                  this.stationaryTableData=[];
+                  this.getMasterData('stationary');
+
                 }
               }
             }
@@ -398,6 +402,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
 
       formData.append('data',JSON.stringify(this.stationaryApiData));
       formData.append('status',status);
+      formData.append('type',this.viewType.toString());      
       formData.append('level',"1");
       formData.append('header_id',this.id.toString());
       // if(this.stationarySubCategory){
@@ -882,7 +887,7 @@ getMasterData(master) {
       obj["2Category"]=categorySel;
       obj["3Sub Category"]=sub_categorySel.label;
       obj["4Value"]=sub_categorySel.price;
-      obj["5Unit"]="";
+      obj["5Unit"]="1";
       obj["6Total Cost"]=sub_categorySel.price; 
       this.tableData.push(obj);
       this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
@@ -1169,20 +1174,21 @@ getMasterData(master) {
       this.sweetAlert.confirm(`Are you sure you want to raise this request?`).then((value) => {
         this.apihitting = true;
         this.globalService.fileSelected(formData, 'procurement/raiseRequest').then(() => {          
-          this.dropdownForm.newForm.reset();
-          this.requestRaised=false;
-          this.stationarySubCategory=false;
-          this.hideAddBtn=false;
-          this.reasonOfRequest="";
-          this.propertyAttachments=[];
-          this.apiData=[];
-          this.tableData=[];
-          this.tableHeader=[];
-          this.dropdownForm.newForm.controls['type'].enable();
-          this.dropdownForm.newForm.controls['category'].disable();
-          this.dropdownForm.newForm.controls['sub_category'].disable();
-          this.dropdownForm.newForm.controls['location'].disable();
-          this.fileDetails="Click to upload or Drag your files here for attachments.";
+          // this.dropdownForm.newForm.reset();
+          // this.requestRaised=false;
+          // this.stationarySubCategory=false;
+          // this.hideAddBtn=false;
+          // this.reasonOfRequest="";
+          // this.propertyAttachments=[];
+          // this.apiData=[];
+          // this.tableData=[];
+          // this.tableHeader=[];
+          // this.dropdownForm.newForm.controls['type'].enable();
+          // this.dropdownForm.newForm.controls['category'].disable();
+          // this.dropdownForm.newForm.controls['sub_category'].disable();
+          // this.dropdownForm.newForm.controls['location'].disable();
+          // this.fileDetails="Click to upload or Drag your files here for attachments.";
+          this.router.navigate([`/procurement`]);
           this.toasterService.showToaster('success',`Request raised successfully.`);
           this.apihitting = false;
         }).catch((err) => {

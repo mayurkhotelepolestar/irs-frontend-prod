@@ -1105,12 +1105,20 @@
 
 .dynamic-common-form .ui-dropdown {
     width: 100% ;
-    border-bottom: 1px solid #bdb7b7;
+    border-bottom: 1px solid #cacaca;
     // border-radius: 5px !important;
+  }
+
+  body .ui-dropdown:not(.ui-state-disabled):hover{
+    border-color: #cacaca !important;
+  }
+
+  body .ui-dropdown{
+    border: 1px solid #cacaca;
   }
   
   .dynamic-common-form .ui-multiselect {
-    border-bottom: 1px solid #bdb7b7;
+    border-bottom: 1px solid #cacaca;
     // border-radius: 5px !important;
   }
   
@@ -1152,9 +1160,10 @@
     font-size: 11px;
     outline: none;
     width: 100%;
-    border: 1px solid #bdb7b7;
+    border: 1px solid #cacaca;
     padding: 10px;
     border-radius: 5px;
+    height: 38px;
   }
   
   .dynamic-common-form label {
@@ -1841,16 +1850,74 @@ body .ui-widget{
     margin-top: 5px;
 }
 
-::ng-deep .mat-standard-chip.mat-chip-with-trailing-icon{
+
+.mat-chip{
   font-size: 11px !important;
-  padding-top: 7px;
-  padding-bottom: 7px;
-  padding-right: 8px;
-  padding-left: 12px;
 }
 
-::ng-deep mat-chip{
+body .ui-table .ui-table-tbody > tr:focus + tr > td{
+  box-shadow: none !important;
+}
+
+body .ui-table .ui-table-tbody > tr:focus > td:first-child{
+  box-shadow: none !important; 
+}
+
+body .ui-table .ui-table-tbody > tr:focus > td{
+  box-shadow: none !important;
+}
+
+
+.swal2-icon{
+  width: 3em !important;
+  height: 3em !important;
+  margin: 0.25em auto 0.875em !important;
+  border: .25em solid transparent;
+}
+
+.swal2-icon .swal2-icon-content {
+  display: flex !important;
+  align-items: center !important;
+  font-size: 1.75em !important;
+}
+
+div#swal2-content{
+  font-size: 16px !important;
+}
+
+.swal2-styled.swal2-confirm{
   font-size: 11px !important;
+}
+
+.swal2-styled.swal2-cancel{
+  font-size: 11px !important;
+}
+
+.swal2-popup{
+  width: 25em !important;
+}
+
+.remarks-upload-section .dynamic-common-form {
+  margin: 0px;
+}
+
+.mat-chip-list-wrapper .mat-standard-chip, .mat-chip-list-wrapper input.mat-input-element{
+  margin: 8px !important;
+}
+
+.mat-standard-chip{
+  min-height: 28px;
+}
+
+.mat-chip-list-wrapper{
+  width: -webkit-max-content;
+  width: -moz-max-content;
+  width: max-content;
+}
+
+.file-scroll {
+  overflow-y: hidden;
+  overflow-x: scroll;
 }
 
  
