@@ -273,6 +273,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
               if(response.result[1].length==1){
                 if(response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending"){
                   this.pendingStationary=true;
+                  this.stationaryApiData=[];
+                  this.stationaryTableData=[];
+                  this.getMasterData('stationary');
+
                 }
               }
             }
@@ -883,7 +887,7 @@ getMasterData(master) {
       obj["2Category"]=categorySel;
       obj["3Sub Category"]=sub_categorySel.label;
       obj["4Value"]=sub_categorySel.price;
-      obj["5Unit"]="";
+      obj["5Unit"]="1";
       obj["6Total Cost"]=sub_categorySel.price; 
       this.tableData.push(obj);
       this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
