@@ -476,7 +476,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       // }
       
       formData.append('data',JSON.stringify(this.stationaryApiData));
-      formData.append('status',status);
+      formData.append('approval_status',status);
       formData.append('remark',this.stationaryReasonOfRequest);
 
       formData.append('type',this.viewType.toString());      
