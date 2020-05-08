@@ -524,18 +524,12 @@ export class MasterComponent implements OnInit {
     switch(this.tabIndex){
       case 1:{
     let indexPrice = _.findIndex(this.subcategoryFormArr, { control_name: 'price' });
-    // let indexLevel = _.findIndex(this.subcategoryFormArr, { control_name: 'level' });
     let indexCategory = _.findIndex(this.subcategoryFormArr, { control_name: 'category_id' });
     if (indexPrice > -1) {
       this.subcategoryFormArr[indexPrice]['hideField'] = true;
-      this.form.newForm.controls['price'].clearValidators();
       this.form.newForm.controls['price'].updateValueAndValidity();
     }
-    // if (indexLevel > -1) {
-    //   this.subcategoryFormArr[indexLevel]['hideField'] = true
-    //   this.form.newForm.controls['level'].clearValidators();
-    //   this.form.newForm.controls['level'].updateValueAndValidity();
-    // }
+   
     this.subcategoryFormArr[indexCategory]['options'] = [];
     break;
   }
@@ -657,32 +651,23 @@ export class MasterComponent implements OnInit {
       (val: any) => {
         if(val){
         let indexPrice = _.findIndex(this.subcategoryFormArr, { control_name: 'price' });
-        // let indexLevel = _.findIndex(this.subcategoryFormArr, { control_name: 'level' });
         let indexCategory = _.findIndex(this.subcategoryFormArr, { control_name: 'category_id' });
+        console.log(val,"vallllllllllll");
+        
         if (val == '1') {
           if (indexPrice > -1) {
             this.subcategoryFormArr[indexPrice]['hideField'] = false;
-            // this.form.newForm.controls['price'].setValidators([Validators.required]);
             this.form.newForm.controls['price'].updateValueAndValidity();
           }
-          // if (indexLevel > -1) {
-          //   this.subcategoryFormArr[indexLevel]['hideField'] = false
-          //   this.form.newForm.controls['level'].setValidators([Validators.required, Validators.min(1), Validators.max(10)]);
-          //   this.form.newForm.controls['level'].updateValueAndValidity();
-          // }
+      
         }
 
         else {
           if (indexPrice > -1) {
             this.subcategoryFormArr[indexPrice]['hideField'] = true;
-            this.form.newForm.controls['price'].clearValidators();
             this.form.newForm.controls['price'].updateValueAndValidity();
           }
-          // if (indexLevel > -1) {
-          //   this.subcategoryFormArr[indexLevel]['hideField'] = true
-          //   this.form.newForm.controls['level'].clearValidators();
-          //   this.form.newForm.controls['level'].updateValueAndValidity();
-          // }
+
         }
         this.getMasterDropdown('category').then(data=>{
           this.subcategoryFormArr[indexCategory]['options'] = _.filter(data,item=>item.type == +val)
