@@ -641,9 +641,9 @@
         </div>
         <div class="col-md-12" *ngIf="showEmployeesField" style="margin-top:10px">
           <div class="dynamic-common-form">
-            <label for="name" class="dynamic-label">Employee Names<span class="star">*</span> </label>
+            <label for="name" class="dynamic-label">Employee Name<span class="star">*</span> </label>
             <textarea id="name" rows="2" [(ngModel)]="employeeNames" style="height: auto;"></textarea>
-            <span *ngIf="employeeNamesRequired && !employeeNames" style="color: #c02f24;font-size: 11px;">Employee Names are required</span>
+            <span *ngIf="employeeNamesRequired && !employeeNames" style="color: #c02f24;font-size: 11px;">Employee Name is required</span>
         </div>
         </div>
     </div>
