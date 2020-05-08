@@ -16,6 +16,8 @@ declare var $:any;
 })
 export class LayoutComponent implements OnInit, AfterViewInit{
   modulename: any;
+  totalAmount:string="0";
+  totalAmountBU:string="0";
   showTooltip: boolean;
   isDesktop: boolean;
   name: any;
@@ -32,8 +34,10 @@ export class LayoutComponent implements OnInit, AfterViewInit{
       },
     ]
   }
+  showAmount: boolean;
   constructor(public authService: AuthService, public globalService: GlobalService,private router:Router,
     private cookieService:CookieService,private toaster:ToasterService) {
+      this.getheaderdata();
   }
 
   ngOnInit() {
@@ -58,6 +62,7 @@ export class LayoutComponent implements OnInit, AfterViewInit{
     });
     this.authService.completeUrl.subscribe(val => {
       console.log(val, "compleeUrL");
+      this.showAmount = val && (val.toString().includes('/raise-request') || val.toString().includes('/approve-request/'))
       _.each(this.menuItems, item => {
         if (item['routerLink'] == val ||val.includes( item['routerLink'])) {
           this.modulename = item.module_name;
@@ -227,6 +232,26 @@ $(document).click(function(){
   else{
     this.form.isFormInvalid = true;
   }
+}
+
+getheaderdata(){
+  return new Promise((resolve,reject)=>{
+    this.globalService.getRequest('procurement/getheaderdata').subscribe(
+    (response:any)=>{    
+      console.log("res iss",response.result[1].Total_Amount_Approved_IN_BU);
+      
+      if(response && response.sc==1 && response.result && response.result.length){ 
+        this.authService.headerData.next(response.result);
+        this.totalAmount=response.result[0] && response.result[0].Total_Amount_Approved;
+        this.totalAmountBU= response.result[1] && response.result[1].Total_Amount_Approved_IN_BU;
+    }    
+      resolve();
+    },
+    (error:any)=>{
+      reject();
+    }
+  )
+ });
 }
   
 }

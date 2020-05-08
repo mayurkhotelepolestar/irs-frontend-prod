@@ -20,7 +20,7 @@ export class AppComponent {
   this.router.events.subscribe((routerEvent:Event)=>{
     if(routerEvent instanceof NavigationStart){
       this.currentUrl = routerEvent.url.substring(routerEvent.url.lastIndexOf('/')+1);
-      console.log(this.currentUrl,"roterrrrrrrrrrrrrrrrr");
+      console.log(this.currentUrl,"roterrrrrrrrrrrrrrrrr", routerEvent.url);
           this.authService.completeUrl.next(routerEvent.url);
          }
   })

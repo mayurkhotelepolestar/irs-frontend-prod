@@ -82,10 +82,10 @@
         <div class="col-md-3">        
             <h1>{{modulename}}</h1>
       </div>
-      <div class="col-md-9">
+      <div class="col-md-9" *ngIf="showAmount">
       <ul>
-        <li>Total Amount Approved: <span>38000</span></li>
-        <li>Total Amount Approved in BU: <span>32000</span></li>
+        <li>Total Amount Approved (FY): <span> {{totalAmount}} </span><i class="fas fa-rupee-sign"></i></li>
+        <li>Total Amount Approved in BU (FY): <span>{{totalAmountBU}} </span><i class="fas fa-rupee-sign"></i></li>
       </ul>
     </div>
         </div>
@@ -137,7 +137,7 @@
   </div>
 
   <div class="copy-right">
-    © Copyright 2018 All Rights Reserved
+    © Copyright 2020 All Rights Reserved
   </div>
 </div>
 </div>

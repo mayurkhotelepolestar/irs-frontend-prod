@@ -12,6 +12,7 @@ export class AuthService {
   userRole = new BehaviorSubject(null);
   isDesktop = new BehaviorSubject(true);
   completeUrl = new BehaviorSubject(null);
+  headerData = new BehaviorSubject(null);
   constructor(private httpClient: HttpClient) {
   }
 

@@ -223,15 +223,15 @@
                 style="height: 32px;width: 6em;">
                 <div class="custome-action-btn">
                   <span *ngIf="actionOptions && actionOptions?.length">
-                    <span *ngFor="let action of actionOptions" class="actionbtn1" (click)="onActionClicked($event, rowData,action)" [ngStyle]="{'background': action.color }">
+                    <span *ngFor="let action of actionOptions" class="actionbtn1" (click)="onActionClicked($event, rowData,action)" [ngStyle]="{'background': action.color }" style="margin-right: 3px;">
                       <i [class]="action?.icon"
                       style="cursor: pointer" aria-hidden="true" 
-                      [pTooltip]="action?.label"></i>
+                      [pTooltip]="action?.label" ></i>
                       
                     </span>
                   </span>
                   <span *ngIf="isRowWiseActionOptions">
-                    <span *ngFor="let action of rowData.actionOptions" class="actionbtn1" (click)="onActionClicked($event, rowData,action)" [ngStyle]="{'background': action.color }">
+                    <span *ngFor="let action of rowData.actionOptions" class="actionbtn1" (click)="onActionClicked($event, rowData,action)" [ngStyle]="{'background': action.color }" style="margin-right: 3px;">
                       <i [class]="action?.icon"
                       style="cursor: pointer" aria-hidden="true" 
                       [pTooltip]="action?.label"></i>
