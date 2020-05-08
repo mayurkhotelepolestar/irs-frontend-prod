@@ -116,7 +116,7 @@
         </div>
 
         <div *ngIf="field.inputType == 'textarea' && !field.hideField" class="dynamic-label">
-            <textarea pInputTextarea  formControlName="{{field.control_name}}" rows="{{field.rows}}" [ngClass]="!field.rows?'textareaHeight':'textareaHeightUnset'" style="border:none; border-bottom:1px solid #a6a6a6 !important;" ></textarea>
+            <textarea pInputTextarea  formControlName="{{field.control_name}}" rows="{{field.rows}}" [ngClass]="!field.rows?'textareaHeight':'textareaHeightUnset'"></textarea>
         </div>
 
         <div *ngIf="field.inputType == 'daterangeformat' && !field.hideField">
