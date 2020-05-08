@@ -16,19 +16,18 @@
     /* background: #2c303b; */
     background: #007ed6;
     color: #fff;
-    border: 1px solid #ddd;
+    border: 1px solid #54a3da;
     text-align: center;
     font-size: 11px;
-    padding: 5px 8px;
+    padding: 7px 8px;
   }
   
   .custome-table table tbody tr td {
-    border: 1px solid #928c8c;
-    padding: 0px 0px;
+    border: 1px solid #d8d3d3;
     font-size: 11px;
     color: #333 !important;
     text-align: center;
-    max-width: 50px;
+    padding: 5px 6px;
   }
   
   .custome-table table tbody tr td input {
@@ -36,7 +35,8 @@
     text-align: center;
     margin-bottom: 0px;
     height: 25px;
-    border-bottom: none !important;
+    background: transparent;
+    border: 1px solid #ddd;
   }
 
   .container {

@@ -69,28 +69,6 @@ export class MasterComponent implements OnInit {
         filterType: 'input',
         filterKey: 'name'
       },
-      {
-        label: 'Category Name',
-        columnKeyLabel: 'name',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'name'
-      },
-      {
-        label: 'Type',
-        columnKeyLabel: 'typeText',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'name'
-      },
-      {
-        label: 'Status',
-        columnKeyLabel: 'statusTxt',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'name'
-      },
-      
     ]
 
     this.subcategoryColumn = [
@@ -600,6 +578,7 @@ export class MasterComponent implements OnInit {
       this.display = true;
       this.rowData = event.rowData
       event.rowData.type = event.rowData.type && event.rowData.type.toString();
+      event.rowData.initial_approver  = event.rowData && event.rowData.initial_approver && event.rowData.initial_approver.toString();
       event.rowData.category_id = event.rowData.category_id && event.rowData.category_id.toString();
       setTimeout(() => {
         

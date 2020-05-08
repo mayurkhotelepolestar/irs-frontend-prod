@@ -897,16 +897,82 @@ getImagePath(path){
           this.showTotalCostRow=false;
           this.description=response.result[2][0].description;
 
-          if(response.result[2][0].category_name=='New Recruit'){
-            this.showEmployeesField = true;
-            this.employeeNames = response && response.result && response.result[2] && response.result[2][0] && response.result[2][0].description;
-          }
+          if(response.result[2][0].category_name=='Infra' || response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Consummables'){
+            let finalApproval=_.findWhere(response.result[1], {iscurrent:1}).approval_status_name;
 
-          if(response.result[0][0].category_name=='Infra' || response.result[0][0].category_name=='New Recruit' || response.result[0][0].category_name=='Consummables'){
-            this.isInfraSelected=true;
-            this.tableHeader=[];
-            this.tableData=[];
-            this.apiData=[];
+
+
+            if(response.result[2][0].category_name=='Consummables' && finalApproval=="Approved"){
+
+              this.stationaryReasonOfRequest=response.result[1][0].remark;
+
+              this.stationarySubCategory=true;
+
+              this.pendingStationary=true;
+
+                if(response.result[0].length){
+
+                  this.stationaryApproved=true;
+  
+                  this.stationaryTableHeader=["S.No.","Name","Remarks","Unit","Cost per unit","Total Cost"];
+                  _.each(response.result[0], (item,index) => {
+                  let obj={};
+                  obj["1S.No."]=index+1;
+                  obj["2Name"]=item.subcategory_name;
+                  // obj["3Value"]=item.value;
+                  obj["4Remarks"]=item.remark;
+                  obj["5Unit"]=item.unit;
+                  obj["6Cost Per Unit"]=item.value;
+                  obj["7Total Cost"]=item.price; 
+            
+                  this.stationaryTableData.push(obj);
+                 
+                })
+                this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
+            
+                }
+
+                if(response.result[1].length){
+
+
+                  this.stationaryApprovedAttachments=[];
+
+          let attachments=response.result[1][0].filepath && response.result[1][0].filepath.split(',');
+
+          if(attachments && attachments.length){
+
+          
+          _.each(attachments,item=>{
+            let obj={};
+            obj["name"]=item;
+            this.stationaryApprovedAttachments.push(obj);
+
+          })
+          _.each(this.stationaryApprovedAttachments,item=>{
+            let image =  this.getExtension(item.name);
+            item["filename"]=image;
+            if(image == 'png' || image=='jpg' || image=='jpeg'){
+              item["filepathimage"]=environment.apiUrl+item.name;
+            }
+            });
+          }
+                }
+
+              
+            }
+
+            if(response.result[2][0].category_name=='New Recruit'){
+              this.showEmployeesField = true;
+              this.employeeNames = response && response.result && response.result[2] && response.result[2][0] && response.result[2][0].description;
+            }         
+
+
+            else{
+              this.isInfraSelected=true;
+              this.tableHeader=[];
+              this.tableData=[];
+              this.apiData=[];
+            }
           }
           
           else{            
