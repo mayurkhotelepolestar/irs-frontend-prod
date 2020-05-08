@@ -25,26 +25,35 @@
 
 <div class="row">
   <div class="col-md-12" *ngIf="approverTableData && approverTableData.length">
+    <div class="view-history">
     <button type="button" (click)="viewHistory();" class="main-btn" style="float:right">
-       View History
+      Approval History
     </button>
   </div>
-  <div class="col-md-12">
+  </div>
 
+  <div class="col-md-12">
+  <div class="accrodian-s-scroll">
 <div id="accordion">
-  <div class="card">
+  <div class="card" style="border: 1px solid rgb(191, 211, 232);">
     <div class="card-header" id="headingOne">
       <h5 class="mb-0">
-        <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+        <div class="btn btn-link full-wr" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
           Raised
-        </button>
+        </div>
       </h5>
     </div>
 
     <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
       <div class="card-body">
 
-        
+      <div class="raised-add-row">
+        <ul>
+          <li><b>Raised by :</b><span>Avinash</span></li>
+          <li><b>Raised on :</b><span>xyz</span></li>
+          <li><b>Location :</b><span>Noida</span></li>
+        </ul>
+      </div>  
 <div class="custome-table" style="height: auto;">
   <table *ngIf="tableData.length;">
       <thead>
@@ -94,7 +103,7 @@
       <div class="col-md-12">
         <div class="dynamic-common-form">
           <label class="dynamic-label" for="remarks">Remarks<span class="star">*</span> </label>
-          <textarea style="height: 80px;" id="remarks" rows="4" cols="30" disabled [(ngModel)]="reasonOfRequest"></textarea>
+          <textarea style="height: auto;" id="remarks" rows="4" cols="30" disabled [(ngModel)]="reasonOfRequest"></textarea>
         </div>
       </div>
       <div class="col-md-12" *ngIf="candidateAttachments.length">
@@ -202,9 +211,9 @@
   <div class="card">
     <div class="card-header" id="headingTwo">
       <h5 class="mb-0">
-        <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+        <div class="btn btn-link full-wr" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
           Approver
-        </button>
+        </div>
       </h5>
     </div>
     <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
@@ -252,13 +261,13 @@
 
 
   <div class="row" style="margin-top: 25px;">
-      <div class="col-md-6">
-          <label style="display: block;color: #6f6d6d;font-size: 11px;font-weight: bold;letter-spacing: 1px;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';" for="remarks">Remark
-           
-          </label>
-          <textarea style="display: block;border: 1px solid #bdb7b7;font-size: 12px;" id="remarks" rows="4" cols="30" [(ngModel)]="stationaryReasonOfRequest"></textarea>
-        
+      <div class="col-md-8">
+        <div class="dynamic-common-form">
+          <label class="dynamic-label" for="remarks">Remark </label>
+          <textarea  id="remarks" rows="6" [(ngModel)]="stationaryReasonOfRequest" style="height: auto;"></textarea>
       </div>
+    </div>
+
       <div class="col-md-4" *ngIf="!stationaryApproved">
         <div class="upload-inn-section" >
           <div class="fileUpload">
@@ -403,6 +412,7 @@
 </div>
 
   </div>
+</div>
   <!-- <div class="col-md-4">
     <div class="custome-table">
     <table>
@@ -451,6 +461,7 @@
 </div>
   </div> -->
 
+  <div class="col-md-12" style="margin-top: 15px;">
   <div class="custom-btn-btm" *ngIf="pendingStationary && !stationaryApproved">
     <button type="button" (click)="apihitting?'':stationaryOnApproveRejectClick(1);" class="main-btn">
       <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}
@@ -459,7 +470,7 @@
     <button type="button" class="cancel-btn" (click)="apihitting2?'':stationaryOnApproveRejectClick(2);" class="cancel-btn"> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Reject'}}
     </button> 
     </div>
-
+  </div>
 </div>
 
 
@@ -555,7 +566,7 @@
       <div class="col-md-12">
         <div class="dynamic-common-form">
           <label class="dynamic-label" for="remarks">Remarks<span class="star">*</span> </label>
-          <textarea id="remarks" rows="6" disabled [(ngModel)]="reasonOfRequest" style="height: 80px;"></textarea>
+          <textarea id="remarks" rows="6" disabled [(ngModel)]="reasonOfRequest" style="height: auto;"></textarea>
         </div>
       </div>
       <div class="col-md-12" *ngIf="candidateAttachments.length">
@@ -740,7 +751,7 @@
         <div class="col-md-8">
           <div class="dynamic-common-form">
             <label class="dynamic-label" for="remarks" class="dynamic-label">Reason<span class="star">*</span> </label>
-            <textarea id="remarks" rows="6" [(ngModel)]="reasonOfRequest" style="height: 80px;"></textarea>
+            <textarea id="remarks" rows="6" [(ngModel)]="reasonOfRequest" style="height: auto;"></textarea>
             <span *ngIf="reasonRequired && !reasonOfRequest" style="color: #c02f24;font-size: 11px;">Reason is required</span>
         </div>
       </div>
@@ -782,7 +793,7 @@
 </div>
 
 <p-dialog [blockScroll]=true [(visible)]="historyDisplay" header="Approval History" [modal]="true" [responsive]="true" [style]="{width: '700px', minWidth: '200px'}">
-  <div class="custome-table">
+  <div class="custome-table" style="height: auto;">
     <table>
       <thead>
           <tr>
