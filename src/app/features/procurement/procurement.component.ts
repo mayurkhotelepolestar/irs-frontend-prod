@@ -17,7 +17,7 @@ export class ProcurementComponent implements OnInit {
   tabIndex:number=0;
   tabledata: any;
   tabledataAll:any;
-  tableOptions = [{icon: 'fas fa-plus-circle', label: 'Raise a new request', showSelection: false}];
+  tableOptions = [{icon: 'fas fa-plus-circle', label: 'Raise A New Request', showSelection: false}];
   actionOptions=[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
 
   constructor(private globalService: GlobalService,
@@ -94,11 +94,11 @@ export class ProcurementComponent implements OnInit {
           filterKey: 'searchtypename'        
         },   
         {
-          label: 'Raised date',
+          label: 'Raised on',
           columnKeyLabel: 'created_at',      
         },         
         {
-          label: 'Total Amount(Rs.)',
+          label: 'Total Amount (Rs.)',
           columnKeyLabel: 'total_amount', 
           filterType: 'input',
           filterKey: 'searchtotal_amount'        
@@ -110,7 +110,7 @@ export class ProcurementComponent implements OnInit {
           filterKey: 'searchraise_reason'        
         },
         {
-          label: 'Status',
+          label: 'Current Status',
           columnKeyLabel: 'approval_status', 
           filterType: 'input',
           filterKey: 'searchapproval_status'        

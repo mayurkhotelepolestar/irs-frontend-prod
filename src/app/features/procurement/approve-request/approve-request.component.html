@@ -3,12 +3,12 @@
         <li class="nav-item">
             <a class="nav-link " (click)="tabIndex=0;tabledata=null;getTableData(0)" id="home-tab"
                 data-toggle="tab" href="#pending" role="tab" aria-controls="home" aria-selected="true"
-                [ngClass]="{'active show': tabIndex==0}">Pending for approval</a>
+                [ngClass]="{'active show': tabIndex==0}">Pending For Approval</a>
         </li>
         <li class="nav-item">
             <a class="nav-link" (click)="tabIndex=1;tabledataAll=null;getTableData(1)" id="profile-tab"
                 data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
-                [ngClass]="{'active show': tabIndex==1}">All Requests</a>
+                [ngClass]="{'active show': tabIndex==1}">Old Approvals</a>
         </li>
     </ul>
     <div class="tab-content" id="myTabContent" style="margin-top: 8px;">

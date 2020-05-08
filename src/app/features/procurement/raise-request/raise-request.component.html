@@ -1111,12 +1111,12 @@
     <ul class="stepper" style="height: 32px;">
       <span *ngFor="let item of headerData;let i=index;">
         <li class="stepper__item" [ngStyle]="{'-webkit-clip-path': i==0 ? 'polygon(0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%)' : '' }" style="height: 32px;width: 270px;" [ngClass]="currentArrow==i?'current':''">
-          {{i+1}}. {{item}} {{i == 0 ? '(HOD)' : '(BU)'}}
+          Level {{i+1}}. {{item}} {{i == 0 ? '(HOD)' : '(BU)'}}
         </li>
       </span>
-      <li class="stepper__item" [ngStyle]="{'-webkit-clip-path': i==0 ? 'polygon(0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%)' : '', 'background': currentArrow == 2 ? '#1ABB9C': '' }" style="height: 32px;width: 270px;">
+      <!-- <li class="stepper__item" [ngStyle]="{'-webkit-clip-path': i==0 ? 'polygon(0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%)' : '', 'background': currentArrow == 2 ? '#1ABB9C': '' }" style="height: 32px;width: 270px;">
         3. Approved
-      </li>
+      </li> -->
     </ul>
   </div>
 </div>
