@@ -115,6 +115,34 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
     },
   ];
 
+  levelOptions : any[] = [
+    {
+      label : 'HOD',
+      value : '1'
+    },
+    {
+      label: 'BU',
+      value : '2'
+    }
+  ];
+
+  financeLevelOptions : any[] = [
+    {
+      label : 'CFO',
+      value : '3'
+    },
+    {
+      label: 'GCFO',
+      value : '4'
+    }
+  ];
+  showLevel:boolean;
+  showFinanceLevel : boolean;
+  level: any;
+  finance_level: any;
+  showProjectField: boolean;
+  project: any;
+
   constructor(private globalService:GlobalService,private masterService: MasterService,private toasterService:ToasterService,private sweetAlert:SweetAlertService, 
     private router: Router,private route:ActivatedRoute,private authInfo: AuthService) {
 
@@ -151,6 +179,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
           console.log("userid approve iss",this.userid);
           this.showArrowData=true;
           this.getApproveforRaisedDataById();
+          this.getDropdownData('project','');
         }   
             
       });
@@ -199,6 +228,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
             });
           }
 
+          if(response && response.result && response.result[2] && response.result[2][0] &&response.result[2][0].category_name && response.result[2][0].category_name == 'New Recruit'){
+            this.showEmployeesField = true;
+            this.employeeNames = response.result[2][0].description;
+          }
 
           this.apiData=response.result[0];
           this.reasonOfRequest=response.result[2][0].remark;
@@ -287,6 +320,100 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
                   this.stationaryApiData=[];
                   this.stationaryTableData=[];
                   this.getMasterData('stationary');
+
+                }
+              }
+              else{
+                // approverTableData
+                this.pendingStationary=true;
+
+                if(response.result[0].length){
+
+                  this.stationaryApproved=true;
+  
+                  this.stationaryTableHeader=["S.No.","Name","Remarks","Unit","Cost per unit","Total Cost"];
+                  _.each(response.result[0], (item,index) => {
+                  let obj={};
+                  obj["1S.No."]=index+1;
+                  obj["2Name"]=item.subcategory_name;
+                  // obj["3Value"]=item.value;
+                  obj["4Remarks"]=item.remark;
+                  obj["5Unit"]=item.unit;
+                  obj["6Cost Per Unit"]=item.value;
+                  obj["7Total Cost"]=item.price; 
+            
+                  this.stationaryTableData.push(obj);
+                 
+                })
+                this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
+            
+                }
+
+                if(response.result[1].length){
+
+
+                  this.stationaryApprovedAttachments=[];
+
+          let attachments=response.result[1][0].filepath && response.result[1][0].filepath.split(',');
+
+          if(attachments && attachments.length){
+
+          
+          _.each(attachments,item=>{
+            let obj={};
+            obj["name"]=item;
+            this.stationaryApprovedAttachments.push(obj);
+
+          })
+
+          // this.stationaryApprovedAttachments=
+          _.each(this.stationaryApprovedAttachments,item=>{
+            let image =  this.getExtension(item.name);
+            item["filename"]=image;
+            if(image == 'png' || image=='jpg' || image=='jpeg'){
+              // this.getImagePath(item).then((val)=> {
+              //   item.filepathimage = val || '';
+              //   })
+              // let imgPath=environment.apiUrl+item;
+              // this.propertyDetails.push({path : item, blob: imgPath});
+              item["filepathimage"]=environment.apiUrl+item.name;
+            }
+            });
+
+            console.log("stationaryApprovedAttachments iss",this.stationaryApprovedAttachments);
+          }
+
+
+
+                }
+
+                // let obj2={subcategory:item.id, value: item.price, unit: "1",remarks:""};
+                // this.stationaryApiData.push(obj2);
+
+              }
+            }
+
+            if(response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Infra'){
+              // this.stationarySubCategory=true;
+              this.showLevel = true;
+              this.showFinanceLevel = true;
+              if(response.result[1].length==1){
+                if(response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending"){
+                  this.pendingStationary=true;
+                  this.stationaryApiData=[];
+                  this.stationaryTableData=[];
+                  switch (response.result[2][0].category_name){
+                    case 'New Recruit' : {
+                      this.getMasterData('sub_category','New Recruit');
+                      break;
+                  }
+                    case 'Infra' : {
+                      this.getMasterData('infra');
+                      this.showProjectField = true;
+                      break;
+                    }
+                    
+                  }
 
                 }
               }
@@ -479,12 +606,20 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       // else{
       // }
       
+      let levelFlag = (this.showLevel && !this.level);
+      let financeFlag = (this.showFinanceLevel && !this.finance_level);
+      let projectFlag = (this.showProjectField && !this.project);
+      if(levelFlag || financeFlag || projectFlag){
+        return this.toasterService.showToaster('error','Please fill all the required fields!')
+      }
+      
       formData.append('data',JSON.stringify(this.stationaryApiData));
       formData.append('approval_status',status);
       formData.append('remark',this.stationaryReasonOfRequest);
-
+      formData.append('level',(this.level || "1"));
+      formData.append('finance_level',this.finance_level)
       formData.append('type',this.viewType.toString());      
-      formData.append('level',"1");
+      formData.append('project',this.project);
       formData.append('header_id',this.id.toString());
       // if(this.stationarySubCategory){
       //   formData.append('subcategory_id',this.dropdownForm.newForm.controls['sub_category'].value)
@@ -742,11 +877,14 @@ getImagePath(path){
     // }  
    }
 
-getMasterData(master) {
+getMasterData(master,categoryName?) {
   this.masterService.getMaster(master).then(
     (res: any) => {
       this.createStationaryData=true;
       this.data = JSON.parse(JSON.stringify(res));
+      if(categoryName && categoryName == 'New Recruit'){
+        this.data = _.filter(this.data,item=> (item.category_name != 'Consummables' && item.category_name != 'Infra'))
+      }
       _.each(this.data, (item,index) => {
         this.stationaryTableHeader=["S.No.","Name","Value","Remarks","Unit","Cost per unit","Total Cost"];
       let obj={};

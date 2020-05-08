@@ -186,6 +186,12 @@
 
 
       </div>
+      <div class="col-md-12" *ngIf="showEmployeesField">
+        <div class="dynamic-common-form">
+          <label for="name" class="dynamic-label">Employee Name<span class="star">*</span> </label>
+          <textarea id="name" rows="2" disabled [(ngModel)]="employeeNames" style="height: auto;"></textarea>
+      </div>
+      </div>
   </div>
 
   <!-- <button type="button" (click)="apihitting?'':onApproveRejectClick(1);" class="main-btn">
@@ -371,8 +377,18 @@
 
 
     </div>
-
-
+    <div class="col-md-4" *ngIf="showLevel">
+      
+      <p-dropdown placeholder="Select Level" class="fill-timesheet" filter="true" [options]="levelOptions" [(ngModel)]="level" [autoWidth]="true" appendTo="body"></p-dropdown>
+    </div>
+    <div class="col-md-4" *ngIf="showFinanceLevel">
+      
+      <p-dropdown placeholder="Select Finance Level" class="fill-timesheet" filter="true" [options]="financeLevelOptions" [(ngModel)]="finance_level" [autoWidth]="true" appendTo="body"></p-dropdown>
+    </div>
+    <div class="col-md-4" *ngIf="showProjectField">
+      
+      <p-dropdown placeholder="Select Project" class="fill-timesheet" filter="true" [options]="projectOptions" [(ngModel)]="project" [autoWidth]="true" appendTo="body"></p-dropdown>
+    </div>
 
       <!-- <div class="col-md-6">
     
