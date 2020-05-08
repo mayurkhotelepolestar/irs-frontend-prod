@@ -17,7 +17,7 @@ export class ToasterService {
   //   })
   // } 
 showToaster(type?:string,message?:string){
-  this.messageService.add({severity: type?type:'success', summary:type?type:'success', detail:message});
+  this.messageService.add({severity: type?type:'success', summary:null, detail:message});
 }
 
 

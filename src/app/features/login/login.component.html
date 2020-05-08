@@ -26,7 +26,9 @@
             </app-dynamic-form>
 
             <div class="col-md-12 l-btn p-l-0 p-r-0">
-              <button type="submit" (click)="apihiting?'':submitLoginForm($event)" style="cursor:pointer">Login</button>
+              <button type="submit" (click)="apihiting?'':submitLoginForm($event)" style="cursor:pointer">
+                <i *ngIf="apihiting" class="fas fa-circle-notch fa-spin"></i>
+                {{apihiting?'':'Login'}}</button>
               <!-- <app-submit-button style="cursor: pointer;" btnLabel="Log In" [apihitting]="apihitting" (submitEvent)="save($event)" [animatedButton]="true" [errorFlag]="errorFlag"></app-submit-button> -->
               
             </div>
@@ -61,7 +63,10 @@
               </app-dynamic-form>
             </div>            
             <div class="col-md-12 l-btn p-l-0 p-r-0">   
-              <button type="submit" (click)="apihiting?'':submitResetPassword($event)" stye="cursor:pointer">Submit</button>                   
+              <button type="submit" (click)="apihiting?'':submitResetPassword($event)" style="cursor:pointer">
+                <i *ngIf="apihiting" class="fas fa-circle-notch fa-spin"></i>
+                {{apihiting?'':'Submit'}}
+                </button>                   
             </div>
             <div class="col-xs-6 col-md-6 p-l-0 p-r-0"></div>
             <div class="col-xs-6 col-md-6 p-l-0 p-r-0">
@@ -84,7 +89,10 @@
               <div class="checkbox f-p" id="forgot-click"><a (click)="apihiting?'':submitResetPassword($event)" style="cursor: pointer;">Resend OTP</a></div>
             </div>           
             <div class="col-md-12 l-btn p-l-0 p-r-0">   
-              <button type="submit" (click)="apihiting?'':submitotpform($event)" stye="cursor:pointer">Submit</button>                   
+              <button type="submit" (click)="apihiting?'':submitotpform($event)" style="cursor:pointer">
+                <i *ngIf="apihiting" class="fas fa-circle-notch fa-spin"></i>
+                {{apihiting?'':'Submit'}}
+              </button>                   
             </div>
             
           </div>

@@ -7,6 +7,8 @@ import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
 import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/core/services/auth/auth.service';
+import { environment } from 'src/environments/environment';
+import { MasterService } from 'src/app/core/services/master/master.service';
 
 @Component({
   selector: 'app-raise-request',
@@ -21,17 +23,29 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   tableHeader:any=[];
   tableData:any=[];
   apiData:any=[];
+  stationaryTableHeader:any=[];
+  stationaryTableData:any=[];
+  stationaryApiData:any=[];
+  stationaryDescription:string="";
+  stationaryReasonOfRequest:string="";
+  stationaryPropertyAttachments:any=[];
+  data: any;
   arrowData:any=[];
   approversDataArray:any=[];
   raisedTableData:any=[];
+  tinyInitObj: {} = {};
   currentArrow:number=0;
   id:number=0;
   userid:number=0;
   viewType:number=0;
+  stationaryTotalValue:any;
   approver:string="";
+  description:string="";
+  candidateAttachments: any=[];
+  url: any;
   propertyAttachments:any=[];
   allowedFormats: any[] = ['pdf','jpeg','png','jpg','xls','xlsx'];
-  fileDetails:string="Drag your files here or click in this area.";
+  fileDetails:string="Click to upload or Drag your files here for attachments.";
   totalValue:string="";
   reasonOfRequest:string="";
   reasonRequired:boolean=false;
@@ -43,6 +57,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   showUserView:boolean=false;
   showApproveRequest:boolean=false;
   apihitting:boolean=false;
+  apihitting2:boolean=false;
+  stationarySubCategory:boolean=false;
+  hideAddBtn:boolean=false;
+  pendingStationary:boolean=false;
+  createStationaryData:boolean=false;
   @ViewChild('dropdownForm') dropdownForm;
   formFieldDropdownArray: FormField[] = [
     {
@@ -52,7 +71,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       inputType: 'single-select',
       options: [{ label: 'Standard', value: '1' }, { label: 'Non-Standard', value: '2' }],
       validations: [Validators.required, Validators.maxLength(100)],
-      field_width: 'col-md-3'
+      field_width: 'col-md-3 col-from'
     },
     {
       label: 'Category',
@@ -62,7 +81,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       options: [],
       disable:true,
       validations: [Validators.required, Validators.maxLength(100)],
-      field_width: 'col-md-3'
+      field_width: 'col-md-3 col-from'
     },
     {
       label: 'Sub Category',
@@ -72,7 +91,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       options: [],
       disable:true,
       validations: [],
-      field_width: 'col-md-3',
+      field_width: 'col-md-3 col-from',
       hideField: false
     },
     {
@@ -83,12 +102,12 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       options: [],
       disable:true,
       validations: [],
-      field_width: 'col-md-2',
+      field_width: 'col-md-3 col-from',
       hideField: false
     },
   ];
 
-  constructor(private globalService:GlobalService,private toasterService:ToasterService,private sweetAlert:SweetAlertService, 
+  constructor(private globalService:GlobalService,private masterService: MasterService,private toasterService:ToasterService,private sweetAlert:SweetAlertService, 
     private router: Router,private route:ActivatedRoute,private authInfo: AuthService) {
 
     this.route.params.subscribe(
@@ -127,7 +146,17 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
         }   
             
       });
-    
+    		
+				this.tinyInitObj = {
+          theme: "modern",
+          height: 150,
+          plugins: [
+            'advlist autolink lists link image charmap print preview hr anchor pagebreak',
+            'searchreplace wordcount visualblocks visualchars fullscreen',
+            'insertdatetime media nonbreaking save table contextmenu directionality',
+            'emoticons template paste textcolor colorpicker textpattern imagetools'
+          ],
+        }
     
     // masterType : project
 
@@ -136,10 +165,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   ngOnInit(): void {
   }
 
-  getArrowData(){
-    this.arrowData=[{level:"Level 1",approver:"Vibhor(Approved)"},{level:"Level 2",approver:"Yashneet(Pending)"},{level:"Level 3",approver:"Avinash(Pending)"}];
-    this.approver=this.arrowData[0].approver;
-  }
+  // getArrowData(){
+  //   this.arrowData=[{level:"Level 1",approver:"Vibhor(Approved)"},{level:"Level 2",approver:"Yashneet(Pending)"},{level:"Level 3",approver:"Avinash(Pending)"}];
+  //   this.approver=this.arrowData[0].approver;
+  // }
 
   getApproveforRaisedDataById(){
 
@@ -147,22 +176,68 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       this.globalService.putRequest('procurement/getRaiseDataId',{id:this.id}).subscribe(
       (response:any)=>{    
         if(response && response.sc==1){ 
-          this.apiData=response.result[0];
-          this.approversDataArray=response.result[1];
-          this.reasonOfRequest=response.result[2][0].raise_reason;
 
+
+          this.apiData=response.result[0];
+          this.reasonOfRequest=response.result[2][0].remark;
+
+          this.candidateAttachments=[];
+
+          // let filesData = response.result[2][0].filepath && response.result[2][0].filepath.split(',');
+          // this.candidateAttachments = [];
+          
+          // if (filesData && filesData.length) {
+          //   _.each(filesData, item => {
+          //     let imgPath=environment.apiUrl+item;
+          //     this.candidateAttachments.push({path : item, blob: imgPath});
+          //   });
+          // }
+
+
+          let attachments=response.result[2][0].filepath && response.result[2][0].filepath.split(',');
+
+          if(attachments && attachments.length){
+
+          
+
+          _.each(attachments,item=>{
+            let obj={};
+            obj["name"]=item;
+            this.candidateAttachments.push(obj);
+
+          })
+
+          // this.candidateAttachments=
+          _.each(this.candidateAttachments,item=>{
+            let image =  this.getExtension(item.name);
+            item["filename"]=image;
+            if(image == 'png' || image=='jpg' || image=='jpeg'){
+              // this.getImagePath(item).then((val)=> {
+              //   item.filepathimage = val || '';
+              //   })
+              // let imgPath=environment.apiUrl+item;
+              // this.propertyDetails.push({path : item, blob: imgPath});
+              item["filepathimage"]=environment.apiUrl+item.name;
+            }
+            });
+
+            console.log("candidateAttachments iss",this.candidateAttachments);
+          }
+          this.arrowData=[];
           let initObj={levelname:"Raised",approver:""};
           this.arrowData.push(initObj);
       
           _.each(response.result[1],item=>{
             let obj={};
             obj["level"]=item.approvar_level_id;
-            obj["levelname"]=item.approvar_level;
-            let str1=item.approvar_name;
+            obj["levelname"]=item.approvar_level_name;
+            let str1=item.approver_name;
             let str2=item.approval_status_name?item.approval_status_name:"Pending";
             obj["approver"]=str1.concat('(',str2,')');
             this.arrowData.push(obj);
           });
+
+        
 
           console.log("arrow data",this.arrowData);
           
@@ -171,13 +246,13 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
 
         if(this.viewType==1){
           this.showTotalCostRow=true;
-          this.tableHeader=["S.No.","Category","Sub Category","Location","Value","Unit","Total Cost"];
+          this.tableHeader=["S.No.","Sub Category","Value","Unit","Total Cost"];
           _.each(this.apiData,item =>{
             let obj={};
             obj["1S.No."]=this.tableData.length+1;
-            obj["2Category"]=item.category_name;
+            // obj["2Category"]=item.category_name;
             obj["3Sub Category"]=item.subcategory_name;
-            obj["4Location"]=item.location_name;
+            // obj["4Location"]=item.location_name;
             obj["5Value"]=item.value;
             obj["6Unit"]=item.unit;
             obj["7Total Cost"]=item.price; 
@@ -190,31 +265,113 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
     
         else{
           this.showTotalCostRow=false;
-          if(response.result[0][0].category_name=='Infra' || response.result[0][0].category_name=='New Recruit'){
+          this.description=response.result[2][0].description;
+
+          if(response.result[2][0].category_name=='Infra' || response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Consummables'){
+            if(response.result[2][0].category_name=='Consummables'){
+              this.stationarySubCategory=true;
+              if(response.result[1].length==1){
+                if(response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending"){
+                  this.pendingStationary=true;
+                }
+              }
+            }
             this.isInfraSelected=true;
             this.tableHeader=[];
             this.tableData=[];
             this.apiData=[];
           }
-       
-         
-    
+          
           else{            
-            this.tableHeader=["S.No.","Category","Sub Category","Location","Description"];
+            this.tableHeader=["S.No.","Sub Category"];
             
             _.each(this.apiData,item =>{
               let obj={};
               obj["1S.No."]=this.tableData.length+1;
-              obj["2Category"]=item.category_name;
+              // obj["2Category"]=item.category_name;
               obj["3Sub Category"]=item.subcategory_name;
-              obj["4Location"]=item.location_name;
-              obj["5Description"]=item.description;
+              // obj["4Location"]=item.location_name;
+              // obj["5Description"]=item.description;
               this.tableData.push(obj);
             });         
             this.raisedTableData=this.tableData;    
           }
     
         }
+        
+
+
+
+
+
+        //   this.apiData=response.result[0];
+        //   this.approversDataArray=response.result[1];
+        //   this.reasonOfRequest=response.result[2][0].raise_reason;
+
+        //   let initObj={levelname:"Raised",approver:""};
+        //   this.arrowData.push(initObj);
+      
+        //   _.each(response.result[1],item=>{
+        //     let obj={};
+        //     obj["level"]=item.approvar_level_id;
+        //     obj["levelname"]=item.approvar_level;
+        //     let str1=item.approvar_name;
+        //     let str2=item.approval_status_name?item.approval_status_name:"Pending";
+        //     obj["approver"]=str1.concat('(',str2,')');
+        //     this.arrowData.push(obj);
+        //   });
+
+        //   console.log("arrow data",this.arrowData);
+          
+
+        //   this.approver=this.arrowData[0].approver;
+
+        // if(this.viewType==1){
+        //   this.showTotalCostRow=true;
+        //   this.tableHeader=["S.No.","Category","Sub Category","Location","Value","Unit","Total Cost"];
+        //   _.each(this.apiData,item =>{
+        //     let obj={};
+        //     obj["1S.No."]=this.tableData.length+1;
+        //     obj["2Category"]=item.category_name;
+        //     obj["3Sub Category"]=item.subcategory_name;
+        //     obj["4Location"]=item.location_name;
+        //     obj["5Value"]=item.value;
+        //     obj["6Unit"]=item.unit;
+        //     obj["7Total Cost"]=item.price; 
+        //     this.tableData.push(obj);
+        //   });         
+        //   this.raisedTableData=this.tableData;          
+        //   this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
+    
+        // }
+    
+        // else{
+        //   this.showTotalCostRow=false;
+        //   if(response.result[0][0].category_name=='Infra' || response.result[0][0].category_name=='New Recruit'){
+        //     this.isInfraSelected=true;
+        //     this.tableHeader=[];
+        //     this.tableData=[];
+        //     this.apiData=[];
+        //   }
+       
+         
+    
+        //   else{            
+        //     this.tableHeader=["S.No.","Category","Sub Category","Location","Description"];
+            
+        //     _.each(this.apiData,item =>{
+        //       let obj={};
+        //       obj["1S.No."]=this.tableData.length+1;
+        //       obj["2Category"]=item.category_name;
+        //       obj["3Sub Category"]=item.subcategory_name;
+        //       obj["4Location"]=item.location_name;
+        //       obj["5Description"]=item.description;
+        //       this.tableData.push(obj);
+        //     });         
+        //     this.raisedTableData=this.tableData;    
+        //   }
+    
+        // }
         
         }
         resolve();
@@ -228,18 +385,75 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
 
   }
 
+  stationaryOnApproveRejectClick(status){
+      
+      let formData = new FormData();
+      // formData.append('category',this.dropdownForm.newForm.controls['category'].value);
+      // formData.append('location',this.dropdownForm.newForm.controls['location'].value)
+      // if(this.isInfraSelected){
+        
+      // }
+      // else{
+      // }
+
+      formData.append('data',JSON.stringify(this.stationaryApiData));
+      formData.append('status',status);
+      formData.append('level',"1");
+      formData.append('header_id',this.id.toString());
+      // if(this.stationarySubCategory){
+      //   formData.append('subcategory_id',this.dropdownForm.newForm.controls['sub_category'].value)
+      // }
+      
+      // formData.append('description',this.description);      
+      // formData.append('type',this.dropdownForm.newForm.controls['type'].value);
+      // formData.append('reason',this.stationaryReasonOfRequest);
+      _.each(this.stationaryPropertyAttachments, item => {
+        formData.append('file', item);
+      });
+      
+      this.sweetAlert.confirm(`Are you sure you want to ${status==1?" approve ":" reject "} this request?`).then((value) => {
+        if(status==1){
+          this.apihitting = true;
+        }
+        else{
+          this.apihitting2 = true;
+        }
+        this.globalService.fileSelected(formData, 'procurement/approveRequest').then(() => { 
+          this.apihitting = false;
+              this.apihitting2 = false;  
+                this.toasterService.showToaster('success',`Request ${status==1?" approved ":" rejected "} successfully.`);
+                this.router.navigate([`/procurement/approve-request`]);
+        }).catch((err) => {
+          this.apihitting = false;
+          console.log('err123', err);
+        });
+
+      }).catch((value) => {
+        this.apihitting = false;
+      });
+      
+ 
+
+  }
+
   onApproveRejectClick(status){
 
     let approvar_level_id=_.findWhere(this.approversDataArray, {approver_id:this.userid}).approvar_level_id;
 
-    this.approversDataArray
+    // this.approversDataArray
     
       this.sweetAlert.confirm(`Are you sure you want to ${status==1?" approve ":" reject "} this request?`).then((value) => {
-        this.apihitting = true;
+        if(status==1){
+          this.apihitting = true;
+        }
+        else{
+          this.apihitting2 = true;
+        }
         return new Promise((resolve, reject) => {
           this.globalService.postRequest('procurement/approveRequest',{approval_status:status,header_id:this.id,level:approvar_level_id,approver_id:this.userid}).subscribe(
             (response: any) => {
-    
+              this.apihitting = false;
+              this.apihitting2 = false;
               if (response && response.sc == 1) {    
                 this.toasterService.showToaster('success',`Request ${status==1?" approved ":" rejected "} successfully.`);
                 this.router.navigate([`/procurement/approve-request`]);
@@ -248,6 +462,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
               resolve();
             },
             (error: any) => {
+              this.apihitting = false;
+              this.apihitting2 = false;
               reject();
             }
           )
@@ -255,9 +471,34 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
 
       }).catch((value) => {
         this.apihitting = false;
+        this.apihitting2 = false;
+
       });
 
   }
+
+  getExtension(name,filepath?){
+    var ext
+    if(name){
+      ext = (name.split('.')[name.split('.').length-1]).toLowerCase()
+      return (name.split('.')[name.split('.').length-1]).toLowerCase();
+    }
+
+  } 
+  
+  
+getImagePath(path){
+  return new Promise((resolve,reject)=>{
+    path = path.indexOf('getfile?url=/uploads') >= 0 ? path.replace('getfile?url=/uploads', '') : path;
+    this.globalService.viewfile(path).then((fileUrl) => {
+       this.url = this.globalService.sanitizeResourceUrl(fileUrl);
+         resolve(this.url);
+}).catch((err)=>reject()
+);
+  })
+ 
+
+}
 
   getRaisedDataById(){
 
@@ -266,35 +507,78 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       (response:any)=>{    
         if(response && response.sc==1){ 
           this.apiData=response.result[0];
-          this.reasonOfRequest=response.result[2][0].raise_reason;
+          this.reasonOfRequest=response.result[2][0].remark;
 
-          let initObj={levelname:"Raised",approver:""};
-          this.arrowData.push(initObj);
-      
-          _.each(response.result[1],item=>{
-            let obj={};
-            obj["level"]=item.approvar_level_id;
-            obj["levelname"]=item.approvar_level;
-            let str1=item.approvar_name;
-            let str2=item.approval_status_name?item.approval_status_name:"Pending";
-            obj["approver"]=str1.concat('(',str2,')');
-            this.arrowData.push(obj);
-          });
+          this.candidateAttachments=[];
 
-          console.log("arrow data",this.arrowData);
+          // let filesData = response.result[2][0].filepath && response.result[2][0].filepath.split(',');
+          // this.candidateAttachments = [];
+          
+          // if (filesData && filesData.length) {
+          //   _.each(filesData, item => {
+          //     let imgPath=environment.apiUrl+item;
+          //     this.candidateAttachments.push({path : item, blob: imgPath});
+          //   });
+          // }
+
+
+          let attachments=response.result[2][0].filepath && response.result[2][0].filepath.split(',');
+
+          if(attachments && attachments.length){
+
           
 
-          this.approver=this.arrowData[0].approver;
+          _.each(attachments,item=>{
+            let obj={};
+            obj["name"]=item;
+            this.candidateAttachments.push(obj);
+
+          })
+
+          // this.candidateAttachments=
+          _.each(this.candidateAttachments,item=>{
+            let image =  this.getExtension(item.name);
+            item["filename"]=image;
+            if(image == 'png' || image=='jpg' || image=='jpeg'){
+              // this.getImagePath(item).then((val)=> {
+              //   item.filepathimage = val || '';
+              //   })
+              // let imgPath=environment.apiUrl+item;
+              // this.propertyDetails.push({path : item, blob: imgPath});
+              item["filepathimage"]=environment.apiUrl+item.name;
+            }
+            });
+
+            console.log("candidateAttachments iss",this.candidateAttachments);
+          }
+
+          // let initObj={levelname:"Raised",approver:""};
+          // this.arrowData.push(initObj);
+      
+          // _.each(response.result[1],item=>{
+          //   let obj={};
+          //   obj["level"]=item.approvar_level_id;
+          //   obj["levelname"]=item.approvar_level_name;
+          //   let str1=item.approver_name;
+          //   let str2=item.approval_status_name?item.approval_status_name:"Pending";
+          //   obj["approver"]=str1.concat('(',str2,')');
+          //   this.arrowData.push(obj);
+          // });
+
+          // console.log("arrow data",this.arrowData);
+          
+
+          // this.approver=this.arrowData[0].approver;
 
         if(this.viewType==1){
           this.showTotalCostRow=true;
-          this.tableHeader=["S.No.","Category","Sub Category","Location","Value","Unit","Total Cost"];
+          this.tableHeader=["S.No.","Sub Category","Value","Unit","Total Cost"];
           _.each(this.apiData,item =>{
             let obj={};
             obj["1S.No."]=this.tableData.length+1;
-            obj["2Category"]=item.category_name;
+            // obj["2Category"]=item.category_name;
             obj["3Sub Category"]=item.subcategory_name;
-            obj["4Location"]=item.location_name;
+            // obj["4Location"]=item.location_name;
             obj["5Value"]=item.value;
             obj["6Unit"]=item.unit;
             obj["7Total Cost"]=item.price; 
@@ -307,25 +591,25 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
     
         else{
           this.showTotalCostRow=false;
-          if(response.result[0][0].category_name=='Infra' || response.result[0][0].category_name=='New Recruit'){
+          this.description=response.result[2][0].description;
+
+          if(response.result[0][0].category_name=='Infra' || response.result[0][0].category_name=='New Recruit' || response.result[0][0].category_name=='Consummables'){
             this.isInfraSelected=true;
             this.tableHeader=[];
             this.tableData=[];
             this.apiData=[];
           }
-       
-         
-    
+          
           else{            
-            this.tableHeader=["S.No.","Category","Sub Category","Location","Description"];
+            this.tableHeader=["S.No.","Sub Category"];
             
             _.each(this.apiData,item =>{
               let obj={};
               obj["1S.No."]=this.tableData.length+1;
-              obj["2Category"]=item.category_name;
+              // obj["2Category"]=item.category_name;
               obj["3Sub Category"]=item.subcategory_name;
-              obj["4Location"]=item.location_name;
-              obj["5Description"]=item.description;
+              // obj["4Location"]=item.location_name;
+              // obj["5Description"]=item.description;
               this.tableData.push(obj);
             });         
             this.raisedTableData=this.tableData;    
@@ -344,62 +628,116 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
 
   }
 
-  downloadFile(){}
+  downloadFile(file){
+
+    var link = document.createElement("a");
+    link.download = file.name;
+    link.target = "_blank";
+
+    // Construct the URI
+    link.href = file.filepathimage;
+    document.body.appendChild(link);
+    link.click();
+
+    // Cleanup the DOM
+    document.body.removeChild(link);
+    // delete link;
+    // console.log("file iss",file);
+    
+    // if(file && file.name)
+    // {
+    //   this.globalService.downloadFile(file.name,file.filepathimage);
+    // }  
+   }
+
+getMasterData(master) {
+  this.masterService.getMaster(master).then(
+    (res: any) => {
+      this.createStationaryData=true;
+      this.data = JSON.parse(JSON.stringify(res));
+      _.each(this.data, (item,index) => {
+        this.stationaryTableHeader=["S.No.","Name","Value","Remarks","Unit","Cost per unit","Total Cost"];
+      let obj={};
+      obj["1S.No."]=index+1;
+      obj["2Name"]=item.name;
+      obj["3Value"]=item.price;
+      obj["4Remarks"]="";
+      obj["5Unit"]="1";
+      obj["6Cost Per Unit"]=item.price;
+      obj["7Total Cost"]=item.price; 
+
+      this.stationaryTableData.push(obj);
+      this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
+
+      let obj2={subcategory:item.id, value: item.price, unit: "1",remarks:""};
+      this.stationaryApiData.push(obj2);
+      })
+    }
+  )
+    .catch(err => err)
+}
 
   onLevelClick(i,level){
-    this.tableData=[];
+    this.createStationaryData=false;
+    if(this.pendingStationary && i==1){
+      this.stationaryApiData=[];
+      this.stationaryTableData=[];
+      this.getMasterData('stationary');
+
+    }
+    // this.tableData=[];
     this.approver=this.arrowData[i].approver;
     this.currentArrow=i;
-    if(i==0){
-      this.tableData=this.raisedTableData;
-      this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
+    // if(i==0){
+    //   this.tableData=this.raisedTableData;
+    //   this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
     
-    }
-    else{
-      if(this.viewType==1){
-        this.showTotalCostRow=true;
-        _.each(this.apiData,item =>{
-          if(level==item.level){
-            let obj={};
-            obj["1S.No."]=this.tableData.length+1;
-            obj["2Category"]=item.category_name;
-            obj["3Sub Category"]=item.subcategory_name;
-            obj["4Location"]=item.location_name;
-            obj["5Value"]=item.value;
-            obj["6Unit"]=item.unit;
-            obj["7Total Cost"]=item.price; 
-            this.tableData.push(obj);
-          }          
-        });                 
-        this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
+    // }
+    // else{
+    //   if(this.viewType==1){
+    //     this.showTotalCostRow=true;
+    //     _.each(this.apiData,item =>{
+    //       if(level==item.level){
+    //         let obj={};
+    //         obj["1S.No."]=this.tableData.length+1;
+    //         obj["2Category"]=item.category_name;
+    //         obj["3Sub Category"]=item.subcategory_name;
+    //         obj["4Location"]=item.location_name;
+    //         obj["5Value"]=item.value;
+    //         obj["6Unit"]=item.unit;
+    //         obj["7Total Cost"]=item.price; 
+    //         this.tableData.push(obj);
+    //       }          
+    //     });                 
+    //     this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
   
-      }
-      else{
+    //   }
+    //   else{
 
-        this.showTotalCostRow=false;
-        if(this.apiData[0].category_name=='Infra' || this.apiData[0].category_name=='New Recruit'){
-          this.isInfraSelected=true;
-          this.tableHeader=[];
-          this.tableData=[];
-          this.apiData=[];
-        }
-        else{            
-          this.tableHeader=["S.No.","Category","Sub Category","Location","Description"];
+    //     this.showTotalCostRow=false;
+    //     if(this.apiData[0].category_name=='Infra' || this.apiData[0].category_name=='New Recruit'){
+    //       this.isInfraSelected=true;
+    //       this.tableHeader=[];
+    //       this.tableData=[];
+    //       this.apiData=[];
+    //     }
+    //     else{            
+    //       this.tableHeader=["S.No.","Category","Sub Category","Location","Description"];
           
-          _.each(this.apiData,item =>{
-            let obj={};
-            obj["1S.No."]=this.tableData.length+1;
-            obj["2Category"]=item.category_name;
-            obj["3Sub Category"]=item.subcategory_name;
-            obj["4Location"]=item.location_name;
-            obj["5Description"]=item.description;
-            this.tableData.push(obj);
-          });         
-          this.raisedTableData=this.tableData;    
-        }
+    //       _.each(this.apiData,item =>{
+    //         let obj={};
+    //         obj["1S.No."]=this.tableData.length+1;
+    //         obj["2Category"]=item.category_name;
+    //         obj["3Sub Category"]=item.subcategory_name;
+    //         obj["4Location"]=item.location_name;
+    //         obj["5Description"]=item.description;
+    //         this.tableData.push(obj);
+    //       });         
+    //       this.raisedTableData=this.tableData;    
+    //     }
   
-      }
-    }
+    //   }
+    // }
   }
 
   ngAfterViewInit(){
@@ -421,22 +759,24 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
         if((categorySel=='Infra' || categorySel=='New Recruit') && this.dropdownForm.newForm.controls['type'].value==2){
           this.dropdownForm.newForm.controls['sub_category'].clearValidators();
           this.dropdownForm.newForm.controls['sub_category'].updateValueAndValidity();
+          this.getDropdownData('masterdata','location');
+          this.dropdownForm.newForm.controls['location'].enable();
 
-          this.dropdownForm.newForm.controls['location'].clearValidators();
-          this.dropdownForm.newForm.controls['location'].updateValueAndValidity();
+          // this.dropdownForm.newForm.controls['location'].clearValidators();
+          // this.dropdownForm.newForm.controls['location'].updateValueAndValidity();
 
           this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'sub_category' })].hideField = true;
-          this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'location' })].hideField = true;
+          // this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'location' })].hideField = true;
         }
         else{
           this.dropdownForm.newForm.controls['sub_category'].setValidators([Validators.required]);
           this.dropdownForm.newForm.controls['sub_category'].updateValueAndValidity();
 
-          this.dropdownForm.newForm.controls['location'].setValidators([Validators.required]);
-          this.dropdownForm.newForm.controls['location'].updateValueAndValidity();
+          // this.dropdownForm.newForm.controls['location'].setValidators([Validators.required]);
+          // this.dropdownForm.newForm.controls['location'].updateValueAndValidity();
 
           this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'sub_category' })].hideField = false;
-          this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'location' })].hideField = false;
+          // this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'location' })].hideField = false;
           this.getDropdownData('sub_category',val);
           this.dropdownForm.newForm.controls['sub_category'].enable();
         }
@@ -523,21 +863,19 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   }
 
   raiseProcurement(){
-    // console.log("this.dropdownForm.newForm iss",this.dropdownForm.newForm);
-    console.log("sub_categoryOptions",this.sub_categoryOptions);
-    console.log("categoryOptions",this.categoryOptions);
-
+    
     if(this.dropdownForm && this.dropdownForm.newForm.valid){
       this.isInfraSelected=false;
       this.requestRaised=true;
       this.dropdownForm.isFormInvalid = false;
+      this.dropdownForm.newForm.controls['type'].disable();
+      this.dropdownForm.newForm.controls['category'].disable();
     
     if(this.dropdownForm.newForm.controls['type'].value==1){
+      this.dropdownForm.newForm.controls['location'].disable();
       this.showTotalCostRow=true;
-      this.dropdownForm.newForm.controls['type'].disable();
       this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost"];
       let obj={};
-      let locationSel=_.findWhere(this.locationOptions, {value:(this.dropdownForm.newForm.controls['location'].value)}).label;
       let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
       let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
       obj["1S.No."]=this.tableData.length+1;
@@ -546,75 +884,44 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       obj["4Value"]=sub_categorySel.price;
       obj["5Unit"]="";
       obj["6Total Cost"]=sub_categorySel.price; 
-      // obj["location"]=this.dropdownForm.newForm.controls['location'].value;
       this.tableData.push(obj);
       this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
 
-      let obj2={location: this.dropdownForm.newForm.controls['location'].value,locationname:locationSel, subcategory:this.dropdownForm.newForm.controls['sub_category'].value,subcategoryname:sub_categorySel.label, category: this.dropdownForm.newForm.controls['category'].value,categoryname:categorySel, value: sub_categorySel.price, unit: "",level:sub_categorySel.level};
-
+      let obj2={subcategory:this.dropdownForm.newForm.controls['sub_category'].value,category: this.dropdownForm.newForm.controls['category'].value, value: sub_categorySel.price, unit: "",level:sub_categorySel.level};
       this.apiData.push(obj2);
-      console.log("tableData iss",this.tableData);
-      console.log("apiData iss",this.apiData);
 
     }
 
     else{
       let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
       this.showTotalCostRow=false;
-      this.dropdownForm.newForm.controls['type'].disable();
-      this.dropdownForm.newForm.controls['category'].disable();
-      if(categorySel=='Infra' || categorySel=='New Recruit'){
+      
+      if(categorySel=='Infra' || categorySel=='New Recruit' || categorySel=='Consummables'){
+        this.hideAddBtn=true;
+        if(categorySel=='Consummables'){
+          this.stationarySubCategory=true;
+          this.dropdownForm.newForm.controls['sub_category'].disable();          
+        }
+        this.dropdownForm.newForm.controls['location'].disable();
         this.isInfraSelected=true;
         this.tableHeader=[];
         this.tableData=[];
         this.apiData=[];
-      }
-      // if(categorySel=="New Recruit"){
-      //   this.showTotalCostRow=true;
-      //   this.tableHeader=["S.No.","Category","Sub Category","Candidate Name","Value","Unit","Total Cost"];
-      // let obj={};      
-      // let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
-      // obj["1S.No."]=this.tableData.length+1;
-      // obj["2Category"]=categorySel;
-      // obj["3Sub Category"]=sub_categorySel.label;
-      // obj["4Candidate Name"]="";
-      // obj["5Value"]=sub_categorySel.price;
-      // obj["6Unit"]="";
-      // obj["7Total Cost"]=sub_categorySel.price; 
-      // this.tableData.push(obj);
-      // this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
-      // }
-      // else if(categorySel=="Infra"){
-      //   this.showTotalCostRow=true;        
-      //   this.tableHeader=["S.No.","Category","Sub Category","Project","Value","Unit","Total Cost"];
-      // let obj={};      
-      // let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
-      // obj["1S.No."]=this.tableData.length+1;
-      // obj["2Category"]=categorySel;
-      // obj["3Sub Category"]=sub_categorySel.label;
-      // obj["4Project"]="";
-      // obj["5Value"]=sub_categorySel.price;
-      // obj["6Unit"]="";
-      // obj["7Total Cost"]=sub_categorySel.price; 
-      // this.tableData.push(obj);
-      // this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
-
-      // }
+      }      
 
       else{
-        
-        this.tableHeader=["S.No.","Category","Sub Category","Description"];
+        this.dropdownForm.newForm.controls['location'].disable();
+        this.tableHeader=["S.No.","Category","Sub Category"];
         let obj={};
         let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
-        let locationSel=_.findWhere(this.locationOptions, {value:(this.dropdownForm.newForm.controls['location'].value)}).label;
         obj["1S.No."]=this.tableData.length+1;
         obj["2Category"]=categorySel;
         obj["3Sub Category"]=sub_categorySel.label;
-        obj["4Description"]="";
+        // obj["4Description"]="";
         this.tableData.push(obj);
 
 
-      let obj2={location: this.dropdownForm.newForm.controls['location'].value, locationname:locationSel, subcategory:this.dropdownForm.newForm.controls['sub_category'].value,subcategoryname:sub_categorySel.label, category: this.dropdownForm.newForm.controls['category'].value,categoryname:categorySel, description: ""};
+      let obj2={subcategory:this.dropdownForm.newForm.controls['sub_category'].value};
 
       this.apiData.push(obj2);
       }
@@ -635,13 +942,90 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
     
   // }
 
+  
+
   onInputChangeName(event,value,index,key){
     this.tableData[index][key]=value;
-    this.apiData[index].description=value;
+    // this.apiData[index].description=value;
     console.log("tableData desc",this.tableData);
     console.log("apidata desc",this.apiData);
     
   }
+
+  onStationaryInputChangeName(event,value,index,key){
+
+    if(key=="5Unit"){
+      this.stationaryApiData[index].unit=value;
+      // console.log("iss",value,index,key);
+      if(event && event.inputType && event.inputType=="insertFromPaste"){
+        event.target.value = ""; 
+        return false;
+      }
+  
+      var regex = new RegExp(/^[0-9]*$/);
+      if(!(regex.test(value))) {
+        event.target.value = event.target.value.slice(0, -1); 
+        return false;
+      }
+  
+      let price=this.stationaryTableData[index]["6Cost Per Unit"];
+      this.stationaryTableData[index]["7Total Cost"]=parseFloat(price)*parseFloat(value);    
+      this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
+    this.stationaryTableData[index][key]=value;
+    }
+    else if(key=="6Cost Per Unit"){
+      this.stationaryApiData[index].value=value;
+      // console.log("iss",value,index,key);
+      if(event && event.inputType && event.inputType=="insertFromPaste"){
+        event.target.value = ""; 
+        return false;
+      }
+  
+      var regex = new RegExp(/^[0-9]*$/);
+      if(!(regex.test(value))) {
+        event.target.value = event.target.value.slice(0, -1); 
+        return false;
+      }
+  
+      let price=this.stationaryTableData[index]["5Unit"];
+      this.stationaryTableData[index]["7Total Cost"]=parseFloat(price)*parseFloat(value);    
+      this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
+    this.stationaryTableData[index][key]=value;   
+
+    }
+    else if(key=="4Remarks"){
+      this.stationaryApiData[index].remarks=value;
+      this.stationaryTableData[index][key]=value;
+    }
+
+  }
+
+  onStationaryInputChange(event,value,index,key){
+    // itemdata.key!="4Unit" && itemdata.key!="5Cost Per Unit" && itemdata.key!="7Remarks"
+    // if(key=="4Unit"){
+    //   this.stationaryApiData[index].unit=value;
+    //   // console.log("iss",value,index,key);
+    //   if(event && event.inputType && event.inputType=="insertFromPaste"){
+    //     event.target.value = ""; 
+    //     return false;
+    //   }
+  
+    //   var regex = new RegExp(/^[0-9]*$/);
+    //   if(!(regex.test(value))) {
+    //     event.target.value = event.target.value.slice(0, -1); 
+    //     return false;
+    //   }
+  
+    //   let price=this.stationaryTableData[index]["5Cost Per Unit"];
+    //   this.stationaryTableData[index]["6Total Cost"]=parseFloat(price)*parseFloat(value);    
+    //   this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["6Total Cost"]), 0);
+    // this.stationaryTableData[index][key]=value;
+    // }
+
+  
+  }
+
+
   onInputChange(event,value,index,key){
     this.apiData[index].unit=value;
     // console.log("iss",value,index,key);
@@ -649,7 +1033,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       event.target.value = ""; 
       return false;
     }
-    
+
     var regex = new RegExp(/^[0-9]*$/);
     if(!(regex.test(value))) {
       event.target.value = event.target.value.slice(0, -1); 
@@ -675,8 +1059,31 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   
   }
 
+  onStationarySelectFile(event){
+    if (event.target.files && event.target.files[0]) {
+      _.each(event.target.files, eventList => {
+        if (this.allowedFormats.indexOf(eventList.name.split('.')[eventList.name.split('.').length - 1].toLowerCase()) > -1) {
+          if (eventList.size > 10485760) {
+            return this.toasterService.showToaster('error','file size is too large, allowed maximum size is 10 MB.');
+          }
+          else {
+            console.log("eventList iss", eventList);
+            this.stationaryPropertyAttachments.push(eventList);
+            console.log("stationaryPropertyAttachments iss", this.stationaryPropertyAttachments);
+            this.fileDetails=this.stationaryPropertyAttachments.length.toString()+" file(s) selected";
+          }
+        }
+        else {
+          this.toasterService.showToaster('error',`Invalid file format.The allowed file formats are ${this.allowedFormats.toString()}`);
+          eventList.target.files[0] = null;
+        }
+      });
+
+    }
+
+  }
+
   onSelectFile(event){
-    console.log('EEEEEEEEEEEE', event.target.files);
     if (event.target.files && event.target.files[0]) {
       _.each(event.target.files, eventList => {
         if (this.allowedFormats.indexOf(eventList.name.split('.')[eventList.name.split('.').length - 1].toLowerCase()) > -1) {
@@ -700,6 +1107,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
 
   }
 
+  stationaryDeleteItem(i){
+    this.stationaryTableData.splice(i,1);
+    this.stationaryApiData.splice(i,1);    
+  }
+
   deleteItem(i){
     this.tableData.splice(i,1);
     this.apiData.splice(i,1);
@@ -708,10 +1120,17 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
     console.log("apidata desc",this.apiData);
   }
 
+  stationaryRemove(i){ 
+    if(this.stationaryPropertyAttachments && this.stationaryPropertyAttachments.length){
+      this.stationaryPropertyAttachments.splice(i,1); 
+      this.stationaryPropertyAttachments.length?this.fileDetails=this.stationaryPropertyAttachments.length.toString()+" file(s) selected":this.fileDetails="Click to upload or Drag your files here for attachments.";   
+    }
+  }
+
   remove(i){   
     if(this.propertyAttachments && this.propertyAttachments.length){
       this.propertyAttachments.splice(i,1); 
-      this.propertyAttachments.length?this.fileDetails=this.propertyAttachments.length.toString()+" file(s) selected":this.fileDetails="Drag your files here or click in this area.";   
+      this.propertyAttachments.length?this.fileDetails=this.propertyAttachments.length.toString()+" file(s) selected":this.fileDetails="Click to upload or Drag your files here for attachments.";   
     }
   }
 
@@ -727,13 +1146,20 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       return;
     }  
       let formData = new FormData();
+      formData.append('category',this.dropdownForm.newForm.controls['category'].value);
+      formData.append('location',this.dropdownForm.newForm.controls['location'].value)
       if(this.isInfraSelected){
-        formData.append('category',this.dropdownForm.newForm.controls['category'].value)
+        
       }
       else{
         formData.append('data',JSON.stringify(this.apiData));
       }
+
+      if(this.stationarySubCategory){
+        formData.append('subcategory_id',this.dropdownForm.newForm.controls['sub_category'].value)
+      }
       
+      formData.append('description',this.description);      
       formData.append('type',this.dropdownForm.newForm.controls['type'].value);
       formData.append('reason',this.reasonOfRequest);
       _.each(this.propertyAttachments, item => {
@@ -742,9 +1168,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       
       this.sweetAlert.confirm(`Are you sure you want to raise this request?`).then((value) => {
         this.apihitting = true;
-        this.globalService.fileSelected(formData, 'procurement/raiseRequest').then(() => {
+        this.globalService.fileSelected(formData, 'procurement/raiseRequest').then(() => {          
           this.dropdownForm.newForm.reset();
           this.requestRaised=false;
+          this.stationarySubCategory=false;
+          this.hideAddBtn=false;
           this.reasonOfRequest="";
           this.propertyAttachments=[];
           this.apiData=[];
@@ -754,7 +1182,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
           this.dropdownForm.newForm.controls['category'].disable();
           this.dropdownForm.newForm.controls['sub_category'].disable();
           this.dropdownForm.newForm.controls['location'].disable();
-          this.fileDetails="Drag your files here or click in this area.";
+          this.fileDetails="Click to upload or Drag your files here for attachments.";
           this.toasterService.showToaster('success',`Request raised successfully.`);
           this.apihitting = false;
         }).catch((err) => {

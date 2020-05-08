@@ -10,7 +10,7 @@
       [ngClass]="{'makeScroll': !(actionOptions && actionOptions.length) && !isRowWiseActionOptions && !isMultipleSelect}"
       (onColResize)="onColumnResize($event)">
 
-      <!-- <div> -->
+      <!-- <div *ngIf="!isVariableHeight"> -->
         <ng-template pTemplate="colgroup" let-columns>
           <colgroup>
             <col *ngFor="let col of columns" style="width:150px">
@@ -19,8 +19,7 @@
       <!-- </div> -->
       <ng-template pTemplate="caption">
 
-        <div class="row" style="margin: 0; width: 100%;
-        display: table;">
+        <div class="row" style=" width: 100%; display: table; margin: 0px; padding-right: 0px; ">
 
           <!-- <div class="col-md-9 col-12 mr_b" [ngClass]="{'custom-col-pd_0': !isDesktop}">
             
@@ -144,7 +143,7 @@
                 <div class="btn-group custom-btn" *ngIf="action?.icon" style="float:left">
                   <div class="dt-buttons">
                     <button *ngIf="!(action?.showSelection)" (click)="operationClicked(action?.label)" type="button"
-                      class="btn btn-border-radius btn-primary waves-effect dynamic-button" style="margin: 0;">
+                      class="main-btn dynamic-button" style="margin: 0;">
                       <!-- <i *ngIf="!action.fa" class="material-icons">{{action?.icon}}</i> -->
                       <i class="{{action.icon}}" aria-hidden="true"></i>
                       <span>{{action?.label}}</span>
@@ -178,7 +177,7 @@
                                     <button type="button" class="btn btn-secondary waves-effect pull-right"
                                    (click)="operationClicked(action,null);date.range=null;">Clear</button>
                                    
-                                   <button type="button" class="btn btn-primary waves-effect pull-left"
+                                   <button type="button" class="main-btn pull-left"
                                    (click)="createDateFilter();operationClicked(action,date.range)"  [disabled]="isDisableOp">{{firstDateSelectedOp?'Select Start Date':(secondDateSelectedOp?'Select End Date':'Submit')}}</button>
                                 </p-footer>
                         
@@ -232,7 +231,7 @@
                     </span>
                   </span>
                   <span *ngIf="isRowWiseActionOptions">
-                    <span *ngFor="let action of rowData.actionOptions" class="actionbtn1" (click)="onActionClicked($event, rowData,action)" style="margin-right: 2px;" [ngStyle]="{'background': action.color }">
+                    <span *ngFor="let action of rowData.actionOptions" class="actionbtn1" (click)="onActionClicked($event, rowData,action)" [ngStyle]="{'background': action.color }">
                       <i [class]="action?.icon"
                       style="cursor: pointer" aria-hidden="true" 
                       [pTooltip]="action?.label"></i>
@@ -308,7 +307,7 @@
                         <button type="button" class="btn btn-secondary waves-effect pull-right"
                        (click)="clearDateData(col?.filterKey)">Clear</button>
                        
-                       <button type="button" class="btn btn-primary waves-effect pull-left"
+                       <button type="button" class="main-btn pull-left"
                        (click)="createDateFilter();isLazyLoadData ? '' : dt.filter($event.value, col?.columnKeyId, 'equals') " [disabled]="isDisable">{{firstDateSelected?'Select Start Date':(secondDateSelected?'Select End Date':'Submit')}}</button>
                     </p-footer>
             
@@ -438,7 +437,7 @@
         <!-- <div class="row"> -->
         <div class="row" style="text-align:left">
           <div class="col-md-8 col-6" style="margin-bottom: 0px;">
-          <button (click)="addRow()" type="button" class="btn btn-border-radius btn-primary waves-effect dynamic-button"
+          <button (click)="addRow()" type="button" class="main-btn dynamic-button"
             style="margin: 0;">
             <i class="material-icons">add</i>
             <span>Add</span>
@@ -494,7 +493,7 @@
                 <i class="material-icons">done</i>
               </button>
               <button title="Edit" type="button" *ngIf="!editing && hasProp(rowData, 'isactive',1)" pInitEditableRow
-                class="btn btn-primary waves-effect" #editButton (click)="onRowEditInit(rowData,ri)">
+                class="main-btn" #editButton (click)="onRowEditInit(rowData,ri)">
                 <i class="material-icons">edit</i>
               </button>
               <button title="Save" type="button" *ngIf="(editing && hasProp(rowData, 'isactive',1))" pSaveEditableRow [disabled]="!editForm.valid"

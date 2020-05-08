@@ -191,6 +191,11 @@ label.dynamic-label {
     border-radius: 20px;
     margin-bottom: 20px;
     font-weight: 600;
+    outline: none;
+}
+
+.login-right-panel button:focus{
+    outline: none;
 }
 
 
@@ -235,17 +240,17 @@ label.dynamic-label {
 }
 
 .col-from {
-    -webkit-box-flex: 0;
-    -ms-flex: 0 0 25%;
-    flex: 0 0 22.5%;
-    max-width: 22.5%;
+    -webkit-box-flex: 0 !important;
+    -ms-flex: 0 0 25% !important;
+    flex: 0 0 24.5% !important;
+    max-width: 24.5% !important;
 }
 
 .col-from1 {
-    -webkit-box-flex: 0;
-    -ms-flex: 0 0 25%;
-    flex: 0 0 10%;
-    max-width: 10%;
+    -webkit-box-flex: 0 !important;
+    -ms-flex: 0 0 25% !important;
+    flex: 0 0 10% !important;
+    max-width: 10% !important;
 }
 
 i.fas.fa-bars.d-bar {

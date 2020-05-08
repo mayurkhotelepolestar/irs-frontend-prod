@@ -119,7 +119,7 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
   };
   @Input('data') set setdata(data) {
     // this.loader.complete();
-    if (data && data.length) {
+    if (data ) {
       this.loader.complete();
       this.loader.stop();
       // console.log("data..........*****", data, this.loader);

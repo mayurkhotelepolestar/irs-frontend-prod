@@ -26,12 +26,17 @@ export class MasterComponent implements OnInit {
   subcategoryColumn: any[];
   subcategoryFormArr: any;
   locationColumn: any[];
+  stationaryColumn: any[];
+  infraColumn: any[];
   vendorColumn: { label: string; columnKeyLabel: string; columnKeyId: string; filterType: string; filterKey: string; }[];
   vendorFormArr: any;
   rowData: any;
   projectColumn: any[];
   projectFromArr: any[];
   locationFromArr: any[];
+  stationaryFromArr:any[];
+  infraFromArr:any[];
+  userOptions:any=[];
   constructor(private globalservice: GlobalService, private toaster: ToasterService, private masterService: MasterService,private sweetAlert :SweetAlertService) {
     this.getColumn();
     this.assignFormArray('category')
@@ -132,6 +137,13 @@ export class MasterComponent implements OnInit {
         filterKey: 'name'
       },
       {
+        label: 'Initial Approver',
+        columnKeyLabel: 'initial_approvername',
+        columnKeyId: 'initial_approvername',
+        filterType: 'input',
+        filterKey: 'initial_approvername'
+      },
+      {
         label: 'Status',
         columnKeyLabel: 'statusTxt',
         columnKeyId: 'value',
@@ -210,10 +222,40 @@ export class MasterComponent implements OnInit {
       }, 
      ]
 
+     this.stationaryColumn=[
+      {
+        label: 'Name',
+        columnKeyLabel: 'name',
+        columnKeyId: 'name',
+        filterType: 'input',
+        filterKey: 'name'
+      }, 
+      {
+        label: 'Price',
+        columnKeyLabel: 'price',        
+      },
+     ]
+     this.infraColumn=[
+      {
+        label: 'Name',
+        columnKeyLabel: 'name',
+        columnKeyId: 'name',
+        filterType: 'input',
+        filterKey: 'name'
+      }, 
+      {
+        label: 'Price',
+        columnKeyLabel: 'price',        
+      },
+     ]
+
 
   }
 
   assignFormArray(type) {
+    if(type=="sub_category" && !this.userOptions.length){
+      this.getDropdownData();
+    }
     this.master = type
     this.categoryFormArr = [
       {
@@ -292,7 +334,16 @@ export class MasterComponent implements OnInit {
         validations: [Validators.required, Validators.maxLength(200)],
         field_width: 'col-md-6'
       },
-
+      {
+        label: 'Initial Approver',
+        placeholder: 'Initial Approver',
+        control_name: 'initial_approver',
+        inputType: 'single-select',
+        options: this.userOptions,
+        validations: [],
+        field_width: 'col-md-6'
+      },
+      
     ]
 
     this.vendorFormArr = [
@@ -377,6 +428,48 @@ export class MasterComponent implements OnInit {
       },
     ]
 
+    this.stationaryFromArr=[
+      {
+        label: 'Name',
+        placeholder: 'Name',
+        control_name: 'name',
+        inputType: 'input',
+        initial_value: null,
+        validations: [Validators.required, Validators.maxLength(100)],
+        field_width: 'col-md-6'
+      },
+      {
+        label: 'Value',
+        placeholder: 'Price',
+        control_name: 'price',
+        inputType: 'number',
+        initial_value: null,
+        validations: [],
+        field_width: 'col-md-6',
+      },
+    ]
+
+    this.infraFromArr=[
+      {
+        label: 'Name',
+        placeholder: 'Name',
+        control_name: 'name',
+        inputType: 'input',
+        initial_value: null,
+        validations: [Validators.required, Validators.maxLength(100)],
+        field_width: 'col-md-6'
+      },
+      {
+        label: 'Value',
+        placeholder: 'Price',
+        control_name: 'price',
+        inputType: 'number',
+        initial_value: null,
+        validations: [],
+        field_width: 'col-md-6',
+      },
+    ]
+
     switch (this.tabIndex) {
       case 0: {
         this.formArray = this.categoryFormArr;
@@ -401,6 +494,16 @@ export class MasterComponent implements OnInit {
       }
       case 4:{
         this.formArray = this.locationFromArr;
+        this.getMasterData(type);
+        break;
+      }
+      case 5:{
+        this.formArray = this.stationaryFromArr;
+        this.getMasterData(type);
+        break;
+      }
+      case 6:{
+        this.formArray = this.infraFromArr;
         this.getMasterData(type);
         break;
       }
@@ -604,6 +707,40 @@ export class MasterComponent implements OnInit {
         }
       )
     })
+  }
+
+  getDropdownData(){    
+    return new Promise((resolve, reject) => {
+      this.globalservice.getRequest('procurement/getDropdownData', {"masterType":"userlist"}).subscribe(
+        (response: any) => {
+
+          if (response && response.sc == 1) {
+
+            _.each(response.result, item => {
+              item.value = item.id && item.id.toString();
+              item.label = item.name;
+            });
+            let options = JSON.parse(JSON.stringify(response.result));
+            this.subcategoryFormArr[_.findIndex(this.subcategoryFormArr, { control_name: 'initial_approver' })].options = options;
+            this.userOptions=[...options]
+             
+            // if(masterType=="masterdata" && type=="location"){
+            //   
+            //   this.locationOptions=[...options];
+            // }
+            // else{
+            //   console.log("i was not in ",options);
+              
+            //   this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: masterType })].options = options;
+            // }
+          }
+          resolve();
+        },
+        (error: any) => {
+          reject();
+        }
+      )
+    });
   }
 
 }
