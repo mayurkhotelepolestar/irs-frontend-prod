@@ -1929,4 +1929,84 @@ div#swal2-content{
   color: #333;
 }
 
+.view-history {
+  margin-bottom: 15px;
+}
+
+.dynamic-common-form textarea:disabled{
+  background: #f7f7f7;
+  cursor: not-allowed;
+}
+
+.card-header{
+  margin-bottom: 0;
+  background-color: #d0e2f5;
+  border-bottom: 1px solid #e1f0ff;
+  background: #dce9f5;
+  font-size: 14px;
+}
+
+.card-header button {
+  font-size: 14px;
+  font-weight: 600;
+  display: block;
+  letter-spacing: 0.4px;
+  width: 100%;
+  text-align: left;
+}
+
+.full-wr {
+  width: 100%;
+  display: block;
+  text-align: left;
+  color: #333;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  font-size: 14px;
+}
+
+.full-wr:hover {
+  text-decoration: none;
+}
+
+.card-body{
+  padding: 1rem;
+}
+
+.accrodian-s-scroll {
+  height: calc(100vh - 280px);
+  overflow: auto;
+}
+
+.view-history {
+  position: absolute;
+  right: 6px;
+  z-index: 100;
+  top: 2px;
+}
+
+.raised-add-row {
+  width: 100%;
+  padding-bottom: 20px;
+}
+
+.raised-add-row ul {
+  margin: 0px;
+  padding: 0px;
+}
+
+.raised-add-row ul li {
+  display: inline-block;
+  margin-right: 35px;
+  font-size: 14px;
+}
+
+.raised-add-row ul li span {
+  margin-left: 5px;
+  color: #535454;
+}
+
+.raised-add-row ul li b {
+  color: #7f7f7f;
+}
  
