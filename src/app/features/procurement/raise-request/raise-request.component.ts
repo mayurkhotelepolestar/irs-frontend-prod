@@ -233,8 +233,12 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
             this.employeeNames = response.result[2][0].description;
           }
 
+
           this.apiData=response.result[0];
           this.reasonOfRequest=response.result[2][0].remark;
+          this.level = response.result[2][0].level;
+          this.finance_level = response.result[2][0].finace_level;
+          this.project = response.result[2][0].project;
 
           this.candidateAttachments=[];
 

@@ -379,15 +379,15 @@
     </div>
     <div class="col-md-4" *ngIf="showLevel">
       
-      <p-dropdown placeholder="Select Level" class="fill-timesheet" filter="true" [options]="levelOptions" [(ngModel)]="level" [autoWidth]="true" appendTo="body"></p-dropdown>
+      <p-dropdown placeholder="Select Level" class="fill-timesheet" filter="true" [options]="levelOptions" [(ngModel)]="level" [autoWidth]="true" appendTo="body" [disabled]="arrowData && arrowData[0] && arrowData[0].levelname != 'COST ADMIN 1'"></p-dropdown>
     </div>
     <div class="col-md-4" *ngIf="showFinanceLevel">
       
-      <p-dropdown placeholder="Select Finance Level" class="fill-timesheet" filter="true" [options]="financeLevelOptions" [(ngModel)]="finance_level" [autoWidth]="true" appendTo="body"></p-dropdown>
+      <p-dropdown placeholder="Select Finance Level" class="fill-timesheet" filter="true" [options]="financeLevelOptions" [(ngModel)]="finance_level" [autoWidth]="true" appendTo="body" [disabled]="arrowData && arrowData[0] && arrowData[0].levelname != 'COST ADMIN 1'"></p-dropdown>
     </div>
     <div class="col-md-4" *ngIf="showProjectField">
       
-      <p-dropdown placeholder="Select Project" class="fill-timesheet" filter="true" [options]="projectOptions" [(ngModel)]="project" [autoWidth]="true" appendTo="body"></p-dropdown>
+      <p-dropdown placeholder="Select Project" class="fill-timesheet" filter="true" [options]="projectOptions" [(ngModel)]="project" [autoWidth]="true" appendTo="body" [disabled]="arrowData && arrowData[0] && arrowData[0].levelname != 'COST ADMIN 1'"></p-dropdown>
     </div>
 
       <!-- <div class="col-md-6">
