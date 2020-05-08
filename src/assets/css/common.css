@@ -74,9 +74,9 @@ nav.custom-nav {
 
 nav.custom-nav ul li a {
     color: #fff;
-    padding: 13px 20px;
+    padding: 13px 12px;
     display: block;
-    font-size: 15px;
+    font-size: 14px;
 }
 
 a.side-menu.side-menu--active {
@@ -175,7 +175,7 @@ a.side-menu.side-menu--active {
 }
 
 .custom-nav ul li a.active-menu:after {
-    margin-top: 48px;
+    margin-top: 47px;
     transform: scale(1.04);
 }
 
@@ -417,6 +417,7 @@ button.cancel-btn:hover{
 
 .custom-btn-btm {
     text-align: right;
+    width: 100%;
 }
 
 .form-section {
@@ -672,5 +673,6 @@ div#sidebar-content ul li a {
 div#sidebar-content ul li a i {
     margin-right: 6px;
 }
+
 
 

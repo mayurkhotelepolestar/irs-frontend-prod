@@ -24,7 +24,7 @@
 </div> -->
 
 <div class="row">
-  <div col-md-8 style="float: left;width: 60%;">
+  <div class="col-md-8">
 
 <div id="accordion">
   <div class="card">
@@ -40,7 +40,7 @@
       <div class="card-body">
 
         
-<div class="custome-table" style="margin-top: 15px;">
+<div class="custome-table" style="height: auto;">
   <table *ngIf="tableData.length;">
       <thead>
           <tr>
@@ -85,13 +85,14 @@
   </div> -->
 
 
-  <div class="row" style="margin-top: 25px;">
-      <div class="col-md-6">
-          <label style="display: block;color: #6f6d6d;font-size: 11px;font-weight: bold;letter-spacing: 1px;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';" for="remarks">Remarks<span class="star">*</span> </label>
-          <textarea style="display: block;border: 1px solid #bdb7b7;font-size: 12px;" id="remarks" rows="4" cols="30" disabled [(ngModel)]="reasonOfRequest"></textarea>
-        
+  <div class="row">
+      <div class="col-md-12">
+        <div class="dynamic-common-form">
+          <label class="dynamic-label" for="remarks">Remarks<span class="star">*</span> </label>
+          <textarea style="height: 80px;" id="remarks" rows="4" cols="30" disabled [(ngModel)]="reasonOfRequest"></textarea>
+        </div>
       </div>
-      <div class="col-md-6" *ngIf="candidateAttachments.length">
+      <div class="col-md-12" *ngIf="candidateAttachments.length">
   
 
         <div  class="container-one" style="overflow: auto">
@@ -205,7 +206,7 @@
       <div class="card-body">
         
 
-<div class="custome-table" style="margin-top: 15px;" *ngIf="pendingStationary">
+<div class="custome-table" *ngIf="pendingStationary">
   <table *ngIf="stationaryTableData.length;">
       <thead>
           <tr>
@@ -259,6 +260,7 @@
             <span><i class="fas fa-plus"></i></span>
             <input type="file" class="upload" multiple (change)="onStationarySelectFile($event)" onclick="this.value=null;">
              <p><!--{{fileDetails}}--> Drag files here or <b>browse</b>  </p> 
+             <div class="file-scroll">
             <mat-chip-list #chipList aria-label="Fruit selection" *ngIf="stationaryPropertyAttachments && stationaryPropertyAttachments.length">
               <mat-chip *ngFor="let file of stationaryPropertyAttachments; let i=index;" [removable]="true" (removed)="stationaryRemove(i)">
                 {{file.name}}
@@ -268,6 +270,7 @@
                    </mat-icon>
               </mat-chip>
             </mat-chip-list>
+            </div>
           </div>
               </div>
     </div>
@@ -395,7 +398,8 @@
 </div>
 
   </div>
-  <div col-md-4 class="custome-table" style="float: right;width: 40%;">
+  <div class="col-md-4">
+    <div class="custome-table">
     <table>
       <thead>
           <tr>
@@ -439,20 +443,26 @@
      
     
   </table>
+</div>
   </div>
+
+  <div class="custom-btn-btm" *ngIf="pendingStationary && !stationaryApproved">
+    <button type="button" (click)="apihitting?'':stationaryOnApproveRejectClick(1);" class="main-btn">
+      <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}
+    </button> 
+    
+    <button type="button" class="cancel-btn" (click)="apihitting2?'':stationaryOnApproveRejectClick(2);" class="cancel-btn"> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Reject'}}
+    </button> 
+    </div>
+
 </div>
 
-<div *ngIf="pendingStationary && !stationaryApproved">
-<button type="button" style="margin-top: 60px; float: right;cursor: pointer;padding: 5px 15px;background-color: #5eb55e !important;border-color: #4a7d4a !important;" (click)="apihitting?'':stationaryOnApproveRejectClick(1);" class="btn btn-outline-default">
-  <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}
-</button> 
-
-<button type="button" style="margin-top: 60px; margin-right: 20px;float: right;cursor: pointer;padding: 5px 15px;background-color: #e29598 !important;border-color: #e05985 !important;" (click)="apihitting2?'':stationaryOnApproveRejectClick(2);" class="btn btn-outline-default"> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Reject'}}
-</button> 
-</div>
 
 
-<div *ngIf="!pendingStationary || stationaryApproved">
+
+
+
+<div class="custom-btn-btm" *ngIf="!pendingStationary || stationaryApproved">
 <button type="button" (click)="apihitting?'':onApproveRejectClick(1);" class="main-btn">
   <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}
 </button> 
@@ -491,7 +501,7 @@
 </div> -->
 
 
-<div class="custome-table" style="margin-top: 15px;">
+<div class="custome-table">
   <table *ngIf="tableData.length;">
       <thead>
           <tr>
@@ -536,13 +546,14 @@
   </div> -->
 
 
-  <div class="row" style="margin-top: 25px;">
-      <div class="col-md-6">
-          <label style="display: block;color: #6f6d6d;font-size: 11px;font-weight: bold;letter-spacing: 1px;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';" for="remarks">Remarks<span class="star">*</span> </label>
-          <textarea style="display: block;border: 1px solid #bdb7b7;font-size: 12px;" id="remarks" rows="4" cols="50" disabled [(ngModel)]="reasonOfRequest"></textarea>
-        
+  <div class="row">
+      <div class="col-md-12">
+        <div class="dynamic-common-form">
+          <label class="dynamic-label" for="remarks">Remarks<span class="star">*</span> </label>
+          <textarea id="remarks" rows="6" disabled [(ngModel)]="reasonOfRequest" style="height: 80px;"></textarea>
+        </div>
       </div>
-      <div class="col-md-6" *ngIf="candidateAttachments.length">
+      <div class="col-md-12" *ngIf="candidateAttachments.length">
   
 
 
@@ -636,9 +647,9 @@
 
   <!-- <button class="btn btn-outline-default" type="button" (click)="onCancelClick()">Cancel</button> -->
 
-
-  <button type="button" style="margin-top: 60px; float: right;cursor: pointer;padding: 5px 15px;background-color: #a5afa5 !important;border-color: #767f76 !important;" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
-
+  <div class="custom-btn-btm">
+  <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
+ </div>
 
   
 </div>
@@ -664,7 +675,7 @@
   </div>
 </div>
 
-<div class="custome-table" style="margin-top: 15px;" *ngIf="requestRaised">
+<div class="custome-table" *ngIf="requestRaised">
     <table *ngIf="tableData.length;">
         <thead>
             <tr>
@@ -717,8 +728,8 @@
     <div class="row">
         <div class="col-md-8">
           <div class="dynamic-common-form">
-            <label for="remarks" class="dynamic-label">Reason<span class="star">*</span> </label>
-            <textarea id="remarks" rows="6" [(ngModel)]="reasonOfRequest" style="height: auto;"></textarea>
+            <label class="dynamic-label" for="remarks" class="dynamic-label">Reason<span class="star">*</span> </label>
+            <textarea id="remarks" rows="6" [(ngModel)]="reasonOfRequest" style="height: 80px;"></textarea>
             <span *ngIf="reasonRequired && !reasonOfRequest" style="color: #c02f24;font-size: 11px;">Reason is required</span>
         </div>
       </div>
@@ -728,6 +739,7 @@
                 <span><i class="fas fa-plus"></i></span>
                 <input type="file" class="upload" multiple (change)="onSelectFile($event)" onclick="this.value=null;">
                  <p><!--{{fileDetails}}--> Drag files here or <b>browse</b>  </p> 
+                 <div class="file-scroll">
                 <mat-chip-list #chipList aria-label="Fruit selection" *ngIf="propertyAttachments && propertyAttachments.length">
                   <mat-chip *ngFor="let file of propertyAttachments; let i=index;" [removable]="true" (removed)="remove(i)">
                     {{file.name}}
@@ -738,15 +750,15 @@
                   </mat-chip>
                 </mat-chip-list>
               </div>
+            </div>
                   </div>
         </div>
     </div>
 </div>
 
-    <button type="button" (click)="apihitting?'':onFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Submit'}} </button> 
-
-
+  <div class="custom-btn-btm">
+  <button type="button" (click)="apihitting?'':onFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Submit'}} </button> 
   <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
-    
+</div>
 </div>
 </div>
