@@ -70,6 +70,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   stationaryApproved:boolean=false;
   @ViewChild('dropdownForm') dropdownForm;
   showEmployeesField : boolean;
+  historyDisplay: boolean;
   formFieldDropdownArray: FormField[] = [
     {
       label: 'Type',
@@ -1298,6 +1299,10 @@ getMasterData(master) {
         this.apihitting = false;
       });
       
+  }
+
+  viewHistory(){
+    this.historyDisplay = true;
   }
 
 }
