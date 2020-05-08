@@ -9,6 +9,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/core/services/auth/auth.service';
 import { environment } from 'src/environments/environment';
 import { MasterService } from 'src/app/core/services/master/master.service';
+import * as moment from 'moment';
 
 @Component({
   selector: 'app-raise-request',
@@ -42,12 +43,14 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   approver:string="";
   description:string="";
   candidateAttachments: any=[];
+  stationaryApprovedAttachments:any=[];
   url: any;
   propertyAttachments:any=[];
   allowedFormats: any[] = ['pdf','jpeg','png','jpg','xls','xlsx'];
   fileDetails:string="Click to upload or Drag your files here for attachments.";
   totalValue:string="";
   reasonOfRequest:string="";
+  approverTableData:any=[];
   reasonRequired:boolean=false;
   requestRaised:boolean=false;
   isInfraSelected:boolean=false;
@@ -62,6 +65,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   hideAddBtn:boolean=false;
   pendingStationary:boolean=false;
   createStationaryData:boolean=false;
+  stationaryApproved:boolean=false;
   @ViewChild('dropdownForm') dropdownForm;
   formFieldDropdownArray: FormField[] = [
     {
@@ -177,22 +181,25 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       (response:any)=>{    
         if(response && response.sc==1){ 
 
+          if(response.result[1].length){            
+
+            _.each(response.result[1],item=>{
+              let obj={};
+              obj["name"]=item.approver_name;
+              obj["date"]=item.approvalDate && moment(item.approvalDate).format("DD-MM-YYYY");
+              obj["level"]=item.approvar_level_name;
+              obj["remark"]=item.remark;
+              obj["status"]=item.approval_status_name;
+              this.approverTableData.push(obj);
+              
+            });
+          }
+
 
           this.apiData=response.result[0];
           this.reasonOfRequest=response.result[2][0].remark;
 
           this.candidateAttachments=[];
-
-          // let filesData = response.result[2][0].filepath && response.result[2][0].filepath.split(',');
-          // this.candidateAttachments = [];
-          
-          // if (filesData && filesData.length) {
-          //   _.each(filesData, item => {
-          //     let imgPath=environment.apiUrl+item;
-          //     this.candidateAttachments.push({path : item, blob: imgPath});
-          //   });
-          // }
-
 
           let attachments=response.result[2][0].filepath && response.result[2][0].filepath.split(',');
 
@@ -279,6 +286,74 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
 
                 }
               }
+              else{
+                // approverTableData
+                this.pendingStationary=true;
+
+                if(response.result[0].length){
+
+                  this.stationaryApproved=true;
+  
+                  this.stationaryTableHeader=["S.No.","Name","Remarks","Unit","Cost per unit","Total Cost"];
+                  _.each(response.result[0], (item,index) => {
+                  let obj={};
+                  obj["1S.No."]=index+1;
+                  obj["2Name"]=item.subcategory_name;
+                  // obj["3Value"]=item.value;
+                  obj["4Remarks"]=item.remark;
+                  obj["5Unit"]=item.unit;
+                  obj["6Cost Per Unit"]=item.value;
+                  obj["7Total Cost"]=item.price; 
+            
+                  this.stationaryTableData.push(obj);
+                 
+                })
+                this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
+            
+                }
+
+                if(response.result[1].length){
+
+
+                  this.stationaryApprovedAttachments=[];
+
+          let attachments=response.result[1][0].filepath && response.result[1][0].filepath.split(',');
+
+          if(attachments && attachments.length){
+
+          
+          _.each(attachments,item=>{
+            let obj={};
+            obj["name"]=item;
+            this.stationaryApprovedAttachments.push(obj);
+
+          })
+
+          // this.stationaryApprovedAttachments=
+          _.each(this.stationaryApprovedAttachments,item=>{
+            let image =  this.getExtension(item.name);
+            item["filename"]=image;
+            if(image == 'png' || image=='jpg' || image=='jpeg'){
+              // this.getImagePath(item).then((val)=> {
+              //   item.filepathimage = val || '';
+              //   })
+              // let imgPath=environment.apiUrl+item;
+              // this.propertyDetails.push({path : item, blob: imgPath});
+              item["filepathimage"]=environment.apiUrl+item.name;
+            }
+            });
+
+            console.log("stationaryApprovedAttachments iss",this.stationaryApprovedAttachments);
+          }
+
+
+
+                }
+
+                // let obj2={subcategory:item.id, value: item.price, unit: "1",remarks:""};
+                // this.stationaryApiData.push(obj2);
+
+              }
             }
             this.isInfraSelected=true;
             this.tableHeader=[];
@@ -309,7 +384,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
 
 
         //   this.apiData=response.result[0];
-        //   this.approversDataArray=response.result[1];
+          this.approversDataArray=response.result[1];
         //   this.reasonOfRequest=response.result[2][0].raise_reason;
 
         //   let initObj={levelname:"Raised",approver:""};
@@ -399,9 +474,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       // }
       // else{
       // }
-
+      
       formData.append('data',JSON.stringify(this.stationaryApiData));
       formData.append('status',status);
+      formData.append('remark',this.stationaryReasonOfRequest);
+
       formData.append('type',this.viewType.toString());      
       formData.append('level',"1");
       formData.append('header_id',this.id.toString());
@@ -455,7 +532,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
           this.apihitting2 = true;
         }
         return new Promise((resolve, reject) => {
-          this.globalService.postRequest('procurement/approveRequest',{approval_status:status,header_id:this.id,level:approvar_level_id,approver_id:this.userid}).subscribe(
+          this.globalService.postRequest('procurement/approveRequest',{approval_status:status,header_id:this.id,level:approvar_level_id,approver_id:this.userid,remark:this.stationaryReasonOfRequest}).subscribe(
             (response: any) => {
               this.apihitting = false;
               this.apihitting2 = false;
