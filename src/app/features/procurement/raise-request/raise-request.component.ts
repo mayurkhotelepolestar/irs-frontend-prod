@@ -679,6 +679,11 @@ getImagePath(path){
           this.showTotalCostRow=false;
           this.description=response.result[2][0].description;
 
+          if(response.result[2][0].category_name=='New Recruit'){
+            this.showEmployeesField = true;
+            this.employeeNames = response && response.result && response.result[2] && response.result[2][0] && response.result[2][0].description;
+          }
+
           if(response.result[0][0].category_name=='Infra' || response.result[0][0].category_name=='New Recruit' || response.result[0][0].category_name=='Consummables'){
             this.isInfraSelected=true;
             this.tableHeader=[];
@@ -688,6 +693,7 @@ getImagePath(path){
           
           else{            
             this.tableHeader=["S.No.","Sub Category"];
+
             
             _.each(this.apiData,item =>{
               let obj={};

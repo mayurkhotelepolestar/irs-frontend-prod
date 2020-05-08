@@ -648,6 +648,12 @@
 
 
       </div>
+      <div class="col-md-12" *ngIf="showEmployeesField">
+        <div class="dynamic-common-form">
+          <label for="name" class="dynamic-label">Employee Name<span class="star">*</span> </label>
+          <textarea id="name" rows="2" disabled [(ngModel)]="employeeNames" style="height: auto;"></textarea>
+      </div>
+      </div>
   </div>
 
   <!-- <button class="btn btn-outline-default" type="button" (click)="onCancelClick()">Cancel</button> -->
