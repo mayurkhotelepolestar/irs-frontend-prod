@@ -144,6 +144,13 @@ export class MasterComponent implements OnInit {
         filterKey: 'initial_approvername'
       },
       {
+        label: 'Max Level',
+        columnKeyLabel: 'max_level',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name'
+      },
+      {
         label: 'Status',
         columnKeyLabel: 'statusTxt',
         columnKeyId: 'value',
@@ -320,11 +327,11 @@ export class MasterComponent implements OnInit {
         label: 'Level',
         placeholder: 'Level',
         control_name: 'level',
-        inputType: 'number',
+        inputType: 'single-select',
+        options: [{label: 1, value: 1}, {label: 2, value: 2}],
         validations: [],
         field_width: 'col-md-6',
       },
-
       {
         label: 'Configuration',
         placeholder: 'Configuration',
@@ -343,7 +350,15 @@ export class MasterComponent implements OnInit {
         validations: [],
         field_width: 'col-md-6'
       },
-      
+      {
+        label: 'Max Level',
+        placeholder: 'Max Level',
+        control_name: 'max_level',
+        inputType: 'single-select',
+        options: [{label: 1, value: 1}, {label: 2, value: 2}, {label: 3, value: 3}, {label: 4, value: 4}, {label: 5, value: 5}, {label: 6, value: 6}, {label: 7, value: 7}, {label: 8, value: 8}, {label: 9, value: 9}],
+        validations: [],
+        field_width: 'col-md-6',
+      },
     ]
 
     this.vendorFormArr = [

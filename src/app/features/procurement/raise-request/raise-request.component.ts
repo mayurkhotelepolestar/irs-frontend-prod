@@ -114,6 +114,13 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       hideField: false
     },
   ];
+  standardReason: any;
+  standardReasonRequired: boolean;
+  isCurrentcostAdmin: boolean;
+  vendorList: any;
+  costAdminVendorCode: any;
+  costAdminGLCode: any;
+  category_name: any;
 
   constructor(private globalService:GlobalService,private masterService: MasterService,private toasterService:ToasterService,private sweetAlert:SweetAlertService, 
     private router: Router,private route:ActivatedRoute,private authInfo: AuthService) {
@@ -129,6 +136,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       });
 
       this.route.url.subscribe((url: any)=>{
+        this.url = url && url[0].path;
         if(url && url[0].path == "raise-request")
         {          
           console.log("url raise iss",url);
@@ -181,6 +189,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
   getApproveforRaisedDataById(){
 
     return new Promise((resolve,reject)=>{
+      this.isCurrentcostAdmin = false;
       this.globalService.putRequest('procurement/getRaiseDataId',{id:this.id}).subscribe(
       (response:any)=>{    
         if(response && response.sc==1){ 
@@ -194,14 +203,21 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
               obj["level"]=item.approvar_level_name;
               obj["remark"]=item.remark;
               obj["status"]=item.approval_status_name;
+
+              if(item.approvar_level_name == 'COST ADMIN 1' && item.approver_id == this.authInfo.userInfo.value.id && item.iscurrent)
+                this.isCurrentcostAdmin = true;
               this.approverTableData.push(obj);
               
             });
           }
 
+          if(this.isCurrentcostAdmin)
+            this.getDropdownData('vendor')
+
 
           this.apiData=response.result[0];
           this.reasonOfRequest=response.result[2][0].remark;
+          this.category_name = response.result[2][0].category_name;
 
           this.candidateAttachments=[];
 
@@ -526,7 +542,30 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
 
     let approvar_level_id=_.findWhere(this.approversDataArray, {approver_id:this.userid}).approvar_level_id;
 
+    let obj = {
+      approval_status:status,
+      header_id:this.id,
+      level:approvar_level_id,
+      approver_id:this.userid,
+      remark:this.standardReason
+    }
+
+    if(this.viewType == 1 && !this.standardReason ){
+      this.standardReasonRequired = true;
+      return
+    } else
+      this.standardReasonRequired = false;
+
     // this.approversDataArray
+    if(this.isCurrentcostAdmin && !this.costAdminVendorCode && !this.costAdminGLCode){
+      this.standardReasonRequired = true;
+      return
+    } else {
+      obj['vendor_id'] = this.costAdminVendorCode;
+      obj['gl_code'] = this.costAdminGLCode;
+      if(this.category_name == 'Cartridges')
+      obj['isstandard'] = 1
+    }
     
       this.sweetAlert.confirm(`Are you sure you want to ${status==1?" approve ":" reject "} this request?`).then((value) => {
         if(status==1){
@@ -536,7 +575,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
           this.apihitting2 = true;
         }
         return new Promise((resolve, reject) => {
-          this.globalService.postRequest('procurement/approveRequest',{approval_status:status,header_id:this.id,level:approvar_level_id,approver_id:this.userid,remark:this.stationaryReasonOfRequest}).subscribe(
+          this.globalService.postRequest('procurement/approveRequest',obj).subscribe(
             (response: any) => {
               this.apihitting = false;
               this.apihitting2 = false;
@@ -844,11 +883,10 @@ getMasterData(master) {
 
 
         /***shuchi code starts ****/
-        switch (categorySel){
-          case 'New Recruit' :{
+        if (categorySel == 'New Recruit'){
             this.showEmployeesField = true;
-          }
-        }
+        } else
+          this.showEmployeesField = false;
 
 
         /****shuchi code ends  *****/
@@ -886,7 +924,8 @@ getMasterData(master) {
     this.dropdownForm.newForm.controls['sub_category'].valueChanges.subscribe((val) => {
       if(val){
         this.getDropdownData('masterdata','location');
-        this.dropdownForm.newForm.controls['location'].enable();
+        if(this.url == 'raise-request' && this.tableData.length == 0)
+          this.dropdownForm.newForm.controls['location'].enable();
       }
       else{
         this.dropdownForm.newForm.controls['location'].disable();
@@ -894,7 +933,7 @@ getMasterData(master) {
     });
   }
 
-  getDropdownData(masterType,type){
+  getDropdownData(masterType,type?){
     let obj={};
     if(masterType=="category"){
       obj= {'masterType':masterType,'type':type};
@@ -911,7 +950,9 @@ getMasterData(master) {
     }
     else if(masterType=="project"){
       obj= {'masterType':masterType};
-    }
+    } else if(masterType == 'vendor')
+      obj = {'masterType': masterType}
+
     return new Promise((resolve, reject) => {
       this.globalService.getRequest('procurement/getDropdownData',obj).subscribe(
         (response: any) => {
@@ -923,6 +964,9 @@ getMasterData(master) {
               item.label = masterType=="masterdata"?item.master_value:item.name;
             });
             let options = JSON.parse(JSON.stringify(response.result));
+
+            if(masterType == 'vendor')
+              this.vendorList = JSON.parse(JSON.stringify(response.result));
 
             if(masterType=="project"){
               this.projectOptions=[...options];
@@ -984,7 +1028,7 @@ getMasterData(master) {
       this.tableData.push(obj);
       this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
 
-      let obj2={subcategory:this.dropdownForm.newForm.controls['sub_category'].value,category: this.dropdownForm.newForm.controls['category'].value, value: sub_categorySel.price, unit: "",level:sub_categorySel.level};
+      let obj2={subcategory:this.dropdownForm.newForm.controls['sub_category'].value,category: this.dropdownForm.newForm.controls['category'].value, value: sub_categorySel.price, unit: "1",level:sub_categorySel.level};
       this.apiData.push(obj2);
 
     }
@@ -1212,6 +1256,11 @@ getMasterData(master) {
   deleteItem(i){
     this.tableData.splice(i,1);
     this.apiData.splice(i,1);
+
+    if(this.url == 'raise-request' && this.tableData.length == 0){
+      this.dropdownForm.newForm.controls['type'].enable();
+      this.requestRaised = false;
+    }
 
     console.log("tableData desc",this.tableData);
     console.log("apidata desc",this.apiData);

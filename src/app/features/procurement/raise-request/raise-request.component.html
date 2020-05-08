@@ -199,7 +199,7 @@
       </div>
     </div>
   </div>
-  <div class="card">
+  <div class="card" *ngIf="viewType != 1">
     <div class="card-header" id="headingTwo">
       <h5 class="mb-0">
         <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
@@ -467,13 +467,40 @@
 
 
 
-<div class="custom-btn-btm" *ngIf="!pendingStationary || stationaryApproved">
-<button type="button" (click)="apihitting?'':onApproveRejectClick(1);" class="main-btn">
-  <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}
-</button> 
+<div class="custom-btn-btm" style="display: flex;margin-top: 15px;" *ngIf="!pendingStationary || stationaryApproved">
+  
+  <div *ngIf="viewType == 1" style="width: 85%;">
+    <div class="dynamic-common-form" style="margin-bottom: 0; display: flex; justify-content: space-between;">
+      
+      <div style="width: 38%;position: relative;">
+        <label class="dynamic-label" for="remarks">Remarks<span class="star">*</span> </label>
+        <textarea id="remarks" rows="6" [(ngModel)]="standardReason" style="height: 80px;"></textarea>
+        <span *ngIf="standardReasonRequired && !standardReason" style="color: #c02f24;font-size: 11px;">Reason is required</span>
+      </div>
 
-<button type="button" class="cancel-btn" (click)="apihitting2?'':onApproveRejectClick(2);" class="cancel-btn"> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Reject'}}
-</button>
+      <div style="width: 28%;position: relative;" *ngIf="isCurrentcostAdmin">
+        <label class="dynamic-label" for="vendorcode">Vendor<span class="star">*</span> </label>
+        <p-dropdown id="vendorcode" appendTo="body" filter="true"
+           placeholder="Choose" [options]="vendorList" [(ngModel)]="costAdminVendorCode"></p-dropdown>        
+           <span *ngIf="standardReasonRequired && !costAdminVendorCode" style="color: #c02f24;font-size: 11px;">Vendor Code is required</span>
+      </div>
+
+      <div style="width: 28%;position: relative;" *ngIf="isCurrentcostAdmin">
+        <label class="dynamic-label" for="glcode">GL Code<span class="star">*</span> </label>
+        <input id="glcode"  [(ngModel)]="costAdminGLCode">      
+           <span *ngIf="standardReasonRequired && !costAdminGLCode" style="color: #c02f24;font-size: 11px;">GL Code is required</span>
+      </div>
+    </div>
+  </div>
+
+  <div [ngStyle]="{'width': viewType ==1 ? '15%' : '100%'}">
+    <button type="button" (click)="apihitting?'':onApproveRejectClick(1);" class="main-btn">
+      <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}
+    </button> 
+    
+    <button type="button" class="cancel-btn" (click)="apihitting2?'':onApproveRejectClick(2);" class="cancel-btn"> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Reject'}}
+    </button>
+  </div>
 
 </div>
 
@@ -678,6 +705,12 @@
       <span>Add</span>
     </button>
   </div>
+  <div class="col-md-1" *ngIf="hideAddBtn" style="padding:0px; margin-top: 16px;">
+    <button (click)="requestRaised=false; dropdownForm.newForm.controls['type'].enable(); dropdownForm.newForm.reset();hideAddBtn= !hideAddBtn;"  type="button" class="main-btn dynamic-button" style="padding: 8px 15px;">
+      <i class="fas fa-sync"></i>
+      <span>Reset</span>
+    </button>
+  </div>
 </div>
 
 <div class="custome-table" *ngIf="requestRaised">
@@ -733,8 +766,8 @@
     <div class="row">
         <div class="col-md-8">
           <div class="dynamic-common-form">
-            <label class="dynamic-label" for="remarks" class="dynamic-label">Reason<span class="star">*</span> </label>
-            <textarea id="remarks" rows="6" [(ngModel)]="reasonOfRequest" style="height: 80px;"></textarea>
+            <label class="dynamic-label" for="remarks" class="dynamic-label">Reason for request<span class="star">*</span> </label>
+            <textarea id="remarks" rows="6" [(ngModel)]="reasonOfRequest" style="height: 130px;"></textarea>
             <span *ngIf="reasonRequired && !reasonOfRequest" style="color: #c02f24;font-size: 11px;">Reason is required</span>
         </div>
       </div>
