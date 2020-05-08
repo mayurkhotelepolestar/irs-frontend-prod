@@ -237,7 +237,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
           this.apiData=response.result[0];
           this.reasonOfRequest=response.result[2][0].remark;
           this.level = response.result[2][0].level;
-          this.finance_level = response.result[2][0].finace_level;
+          this.finance_level = response.result[2][0].finance_level;
           this.project = response.result[2][0].project;
 
           this.candidateAttachments=[];
@@ -315,7 +315,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
           this.showTotalCostRow=false;
           this.description=response.result[2][0].description;
 
-          if(response.result[2][0].category_name=='Infra' || response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Consummables'){
+          if(response.result[2][0].category_name=='Infra' || response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Consummables' || response.result[2][0].category_name=='Device'){
             if(response.result[2][0].category_name=='Consummables'){
               this.stationarySubCategory=true;
               if(response.result[1].length==1){
@@ -401,6 +401,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
               // this.stationarySubCategory=true;
               this.showLevel = true;
               this.showFinanceLevel = true;
+              response.result[2][0].category_name=='Infra' ? this.showProjectField = true : null;
               if(response.result[1].length==1){
                 if(response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending"){
                   this.pendingStationary=true;
@@ -413,7 +414,6 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
                   }
                     case 'Infra' : {
                       this.getMasterData('infra');
-                      this.showProjectField = true;
                       break;
                     }
                     
@@ -439,6 +439,85 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
                   obj["5Unit"]=item.unit;
                   obj["6Cost Per Unit"]=item.value;
                   obj["7Total Cost"]=item.price; 
+            
+                  this.stationaryTableData.push(obj);
+                 
+                })
+                this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
+            
+                }
+
+                if(response.result[1].length){
+
+
+                  this.stationaryApprovedAttachments=[];
+
+          let attachments=response.result[1][0].filepath && response.result[1][0].filepath.split(',');
+
+          if(attachments && attachments.length){
+
+          
+          _.each(attachments,item=>{
+            let obj={};
+            obj["name"]=item;
+            this.stationaryApprovedAttachments.push(obj);
+
+          })
+
+          // this.stationaryApprovedAttachments=
+          _.each(this.stationaryApprovedAttachments,item=>{
+            let image =  this.getExtension(item.name);
+            item["filename"]=image;
+            if(image == 'png' || image=='jpg' || image=='jpeg'){
+              // this.getImagePath(item).then((val)=> {
+              //   item.filepathimage = val || '';
+              //   })
+              // let imgPath=environment.apiUrl+item;
+              // this.propertyDetails.push({path : item, blob: imgPath});
+              item["filepathimage"]=environment.apiUrl+item.name;
+            }
+            });
+
+            console.log("stationaryApprovedAttachments iss",this.stationaryApprovedAttachments);
+          }
+
+
+
+                }
+
+                // let obj2={subcategory:item.id, value: item.price, unit: "1",remarks:""};
+                // this.stationaryApiData.push(obj2);
+
+              }
+            }
+
+            if(response.result[2][0].category_name=='Device'){
+              if(response.result[1].length==1){
+                if(response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending"){
+                  this.pendingStationary=true;
+                  this.stationaryApiData=[];
+                  this.stationaryTableData=[];
+                  
+                }
+
+                if(response.result[0].length){
+
+                  response.result[1][0].approvar_level_name!="COST ADMIN 1" ? this.stationaryApproved=true : null;
+                  response.result[1][0].approvar_level_name!="COST ADMIN 1" ? this.createStationaryData=true : null;
+
+                  this.stationaryTableHeader=["S.No.","Name","Value","Remarks","Unit","Cost per unit","Total Cost"];
+                  _.each(response.result[0], (item,index) => {
+                    item.value = item.value || 1;
+                    item.price = item.price || 1;
+                  let obj={};
+                  obj["1S.No."]=index+1;
+                  obj["2Name"]=item.subcategory_name;
+                  obj["3Value"]=item.value;
+                  obj["4Remarks"]=item.remark;
+                  obj["5Unit"]=1;
+                  obj["6Cost Per Unit"]=item.value;
+                  obj["7Total Cost"]=item.price ; 
+                  // obj['id'] = item.id;
             
                   this.stationaryTableData.push(obj);
                  
@@ -621,9 +700,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit {
       formData.append('approval_status',status);
       formData.append('remark',this.stationaryReasonOfRequest);
       formData.append('level',(this.level || "1"));
-      formData.append('finance_level',this.finance_level)
+      this.finance_level ? formData.append('finance_level',this.finance_level) : null;
       formData.append('type',this.viewType.toString());      
-      formData.append('project',this.project);
+      this.project ? formData.append('project',this.project) : null;
       formData.append('header_id',this.id.toString());
       // if(this.stationarySubCategory){
       //   formData.append('subcategory_id',this.dropdownForm.newForm.controls['sub_category'].value)
