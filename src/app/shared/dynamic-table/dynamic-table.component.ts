@@ -399,7 +399,7 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
       if (this.isVariableHeight)
         this.frozenWidth = '0px';
       else
-        this.frozenWidth = ((this.actionOptions && this.actionOptions.length) || this.isRowWiseActionOptions) ? this.isMultipleSelect ? '7em' : '5em' : this.isMultipleSelect ? '3em' : '0px';
+        this.frozenWidth = ((this.actionOptions && this.actionOptions.length) || this.isRowWiseActionOptions) ? this.isMultipleSelect ? '12em' : '7em' : this.isMultipleSelect ? '5em' : '0px';
       this.initializeJQuery();
     }
 

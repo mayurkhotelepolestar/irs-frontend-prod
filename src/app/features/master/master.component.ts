@@ -600,6 +600,7 @@ export class MasterComponent implements OnInit {
       this.display = true;
       this.rowData = event.rowData
       event.rowData.type = event.rowData.type && event.rowData.type.toString();
+      event.rowData.initial_approver  = event.rowData && event.rowData.initial_approver && event.rowData.initial_approver.toString();
       event.rowData.category_id = event.rowData.category_id && event.rowData.category_id.toString();
       setTimeout(() => {
         
