@@ -336,7 +336,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             // obj["4Location"]=item.location_name;
             obj["5Value"]=item.value;
             obj["6Unit"]=item.unit;
-            obj["7Total Cost"]=item.price; 
+            obj["7Total Cost"]=item.price?item.price:0; 
             this.tableData.push(obj);
           });         
           this.raisedTableData=this.tableData;          
@@ -377,7 +377,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   obj["4Remarks"]=item.remark;
                   obj["5Unit"]=item.unit;
                   obj["6Cost Per Unit"]=item.value;
-                  obj["7Total Cost"]=item.price; 
+                  obj["7Total Cost"]=item.price?item.price:0; 
             
                   this.stationaryTableData.push(obj);
                  
@@ -471,7 +471,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   obj["4Remarks"]=item.remark;
                   obj["5Unit"]=item.unit;
                   obj["6Cost Per Unit"]=item.value;
-                  obj["7Total Cost"]=item.price; 
+                  obj["7Total Cost"]=item.price?item.price:0; 
+            console.log("price iss iss",item.price);
             
                   this.stationaryTableData.push(obj);
                  
@@ -954,7 +955,7 @@ getImagePath(path){
             // obj["4Location"]=item.location_name;
             obj["5Value"]=item.value;
             obj["6Unit"]=item.unit;
-            obj["7Total Cost"]=item.price; 
+            obj["7Total Cost"]=item.price?item.price:0; 
             this.tableData.push(obj);
           });         
           this.raisedTableData=this.tableData;          
@@ -992,7 +993,9 @@ getImagePath(path){
                   obj["4Remarks"]=item.remark;
                   obj["5Unit"]=item.unit;
                   obj["6Cost Per Unit"]=item.value;
-                  obj["7Total Cost"]=item.price; 
+                  obj["7Total Cost"]=item.price?item.price:0; 
+            console.log("price iss iss2",item.price);
+
             
                   this.stationaryTableData.push(obj);
                  
@@ -1112,7 +1115,8 @@ getMasterData(master,categoryName?) {
       obj["4Remarks"]="";
       obj["5Unit"]="1";
       obj["6Cost Per Unit"]=item.price;
-      obj["7Total Cost"]=item.price; 
+      obj["7Total Cost"]=item.price?item.price:0; 
+      // console.log("price iss iss3",item.price);
 
       this.stationaryTableData.push(obj);
       this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
@@ -1347,7 +1351,7 @@ getMasterData(master,categoryName?) {
       obj["3Sub Category"]=sub_categorySel.label;
       obj["4Value"]=sub_categorySel.price;
       obj["5Unit"]="1";
-      obj["6Total Cost"]=sub_categorySel.price; 
+      obj["6Total Cost"]=sub_categorySel.price?sub_categorySel.price:0; 
       this.tableData.push(obj);
       this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
 
@@ -1573,20 +1577,32 @@ getMasterData(master,categoryName?) {
 
   stationaryDeleteItem(i){
     this.stationaryTableData.splice(i,1);
-    this.stationaryApiData.splice(i,1);    
+    this.stationaryApiData.splice(i,1);   
+    this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
+    if(i<this.stationaryTableData.length){
+      for(let j=i;j<=this.stationaryTableData.length;j++)
+      {
+        this.stationaryTableData[j]["1S.No."]=j+1;
+      }
+    }         
   }
 
   deleteItem(i){
     this.tableData.splice(i,1);
     this.apiData.splice(i,1);
+    this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
+
+    if(i<this.tableData.length){
+      for(let j=i;j<=this.tableData.length;j++)
+      {
+        this.tableData[j]["1S.No."]=j+1;
+      }
+    }
 
     if(this.url == 'raise-request' && this.tableData.length == 0){
       this.dropdownForm.newForm.controls['type'].enable();
       this.requestRaised = false;
     }
-
-    console.log("tableData desc",this.tableData);
-    console.log("apidata desc",this.apiData);
   }
 
   stationaryRemove(i){ 
