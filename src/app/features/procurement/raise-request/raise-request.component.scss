@@ -39,6 +39,10 @@
     border: 1px solid #ddd;
   }
 
+  .custome-table table tbody tr td input:disabled {
+    border:none !important;
+  }
+
   .container {
     position: relative;
     width:18%;
@@ -159,10 +163,20 @@
 ::ng-deep .fill-timesheet .ui-dropdown{
   min-width: 2.5em;
   padding-right: 0em;
-  width:100%;
-  border-bottom: 1px solid #fffbfb !important;
-  height: 26px;
+  width: 100%;
+  border: 1px solid #d6d4d4 !important;
+  height: 35px;
   font-size: 10px;
+  padding: 3px;
+}
+
+.select-level-section {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.select-level-section .row {
+  margin: 0px;
 }
 
 ::ng-deep .fill-timesheet .ui-dropdown label{
@@ -172,7 +186,7 @@
 
 .stepper {
   display: flex;
-  margin: 15px;
+  margin: 5px 0px 15px;
   padding: 0;
   // width: 45rem;
   list-style: none;
@@ -184,7 +198,7 @@
     left: 0;
     height: 100%;
     content: "";
-    width: calc(100% - 20px);
+    width: calc(100% - 0px);
     background: #c8e1f3;
   }
 }
@@ -192,15 +206,17 @@
 .stepper__item {
   flex: 100%;
   // padding: 20px 20px 20px 40px;
-  padding: 5px 10px 15px 35px;
+  padding: 5px 10px 4px 35px;
+  font-size: 14px;
   background: #c8e1f3;
-  margin: 0 0 0 -19px;
+  margin: 0 0 0 0px;
   -webkit-clip-path: polygon(20px 50%, 0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%);  
 
   &.current {
   background: #017ed5;
-  font-weight: bold;
+  font-weight: 500;
   color: #fff;
+  padding: 5px 35px 4px 20px;
 }
 }
 
@@ -224,15 +240,16 @@
 
 .custom-box-section {
   width: 150px;
-  padding: 10px;
+  // padding: 10px;
   border: 1px solid #ddd;
   float: left;
   margin-right: 20px;
+  overflow: hidden;
 }
 
 .custom-box-section-inn {
   /* border: 1px solid #ddd; */
-  height: 100px;
+  height: 90px;
   text-align: center;
   font-size: 65px;
   color: #565555;
@@ -284,6 +301,11 @@
   top: 0px;
   color: #fff;
   cursor: pointer;
+  padding: 65px 0px;
+}
+.custom-box-hover i{
+  top: 25px;
+  position: absolute;
 }
 
 .custom-box-hover p {

@@ -191,6 +191,15 @@ export class UsersComponent implements OnInit {
         field_width: 'col-md-3'
       },
       {
+        label: 'HOD',
+        placeholder: 'HOD',
+        control_name: 'hod_id',
+        inputType: 'single-select',
+        options:_.filter(this.userList,item=>item.status==1),
+        validations: [Validators.required],
+        field_width: 'col-md-3'
+      },
+      {
         label: 'BU',
         placeholder: 'BU',
         control_name: 'bu_id',
@@ -199,15 +208,7 @@ export class UsersComponent implements OnInit {
         validations: [],
         field_width: 'col-md-3'
       },
-      {
-        label: 'HOD',
-        placeholder: 'HOD',
-        control_name: 'hod_id',
-        inputType: 'single-select',
-        options:_.filter(this.userList,item=>item.status==1),
-        validations: [],
-        field_width: 'col-md-3'
-      },
+
       {
         label: 'CFO',
         placeholder: 'CFO',
@@ -232,7 +233,7 @@ export class UsersComponent implements OnInit {
         control_name: 'cost_admin1_id',
         inputType: 'single-select',
         options:_.filter(this.userList,item=>item.status==1),
-        validations: [],
+        validations: [Validators.required],
         field_width: 'col-md-3'
       },
       {
@@ -269,7 +270,7 @@ export class UsersComponent implements OnInit {
         control_name: 'it_l3_id',
         inputType: 'single-select',
         options:_.filter(this.userList,item=>item.status==1),
-        validations: [],
+        validations: [Validators.required],
         field_width: 'col-md-3'
       }
     ]

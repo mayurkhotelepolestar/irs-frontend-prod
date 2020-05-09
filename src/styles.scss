@@ -1931,6 +1931,7 @@ div#swal2-content{
 
 .view-history {
   margin-bottom: 15px;
+  text-align: right;
 }
 
 .dynamic-common-form textarea:disabled{
@@ -1974,15 +1975,8 @@ div#swal2-content{
 }
 
 .accrodian-s-scroll {
-  height: calc(100vh - 280px);
+  height: calc(100vh - 400px);
   overflow: auto;
-}
-
-.view-history {
-  position: absolute;
-  right: 6px;
-  z-index: 100;
-  top: 2px;
 }
 
 .raised-add-row {
@@ -2009,4 +2003,20 @@ div#swal2-content{
 .raised-add-row ul li b {
   color: #7f7f7f;
 }
- 
+
+
+.custome-table.ghjg {
+  height: calc(100vh - 288px) !important;
+  overflow: auto;
+  max-height: calc(100vh - 197px) !important;
+  overflow-x: hidden !important;
+  padding-bottom: 15px;
+}
+
+.custome-table.fdafdnhf {
+  overflow: inherit !important;
+}
+
+.wi-cny {
+  width: max-content;
+}
