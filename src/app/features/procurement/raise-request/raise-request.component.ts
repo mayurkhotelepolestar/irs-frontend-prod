@@ -782,7 +782,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       header_id:this.id,
       level:approvar_level_id,
       approver_id:this.userid,
-      remark:this.standardReason
+      remark: this.stationaryReasonOfRequest?this.stationaryReasonOfRequest:this.standardReason
     }
 
     if(this.viewType == 1 && !this.standardReason ){
