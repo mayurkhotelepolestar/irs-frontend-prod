@@ -26,7 +26,7 @@
 <div class="row">
   <div class="col-md-12" *ngIf="approverTableData && approverTableData.length">
     <div class="view-history">
-    <button type="button" (click)="viewHistory();" class="main-btn" style="float:right">
+    <button type="button" (click)="viewHistory();" class="main-btn">
       Approval History
     </button>
   </div>
@@ -54,7 +54,7 @@
           <li><b>Location :</b><span>Noida</span></li>
         </ul>
       </div>  
-<div class="custome-table" style="height: auto;">
+<div class="custome-table" style="height: auto; overflow: inherit;">
   <table *ngIf="tableData.length;">
       <thead>
           <tr>
@@ -100,17 +100,19 @@
 
 
   <div class="row">
-      <div class="col-md-12">
+      <div class="col-md-8">
         <div class="dynamic-common-form">
           <label class="dynamic-label" for="remarks">Remarks<span class="star">*</span> </label>
           <textarea style="height: auto;" id="remarks" rows="4" cols="30" disabled [(ngModel)]="reasonOfRequest"></textarea>
         </div>
       </div>
-      <div class="col-md-12" *ngIf="candidateAttachments.length">
+      <div class="col-md-4" *ngIf="candidateAttachments.length">
   
 
         <div  class="container-one" style="overflow: auto">
+          <div class="wi-cny">
           <div *ngFor="let file of candidateAttachments" class="custom-box-section">
+            
               <div class="custom-box-section-inn">
                   <span *ngIf="getExtension(file?.filename) == 'docx'">
                       <i class="material-icons filethumbnail" style="color:rgb(64, 144, 36)">
@@ -191,6 +193,7 @@
               
     </div>
     </div>
+    </div>
 
 
 
@@ -226,7 +229,7 @@
       <div class="card-body">
         
 
-<div class="custome-table" *ngIf="pendingStationary">
+<div class="custome-table fdafdnhf" *ngIf="pendingStationary">
   <table *ngIf="stationaryTableData.length;">
       <thead>
           <tr>
@@ -242,7 +245,7 @@
                      <span style="display: flex;">    
                 <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||stationaryApproved' value="{{itemdata.value}}">  
                 
-                <i title="delete this item" *ngIf="itemdata.key=='1S.No.' && !stationaryApproved" style="padding: 6px 10px;background: #ebebe4;" (click)="stationaryDeleteItem(i)" class="fas fa-trash-alt"></i>
+                <i title="delete this item" *ngIf="itemdata.key=='1S.No.' && !stationaryApproved"  (click)="stationaryDeleteItem(i)" class="fas fa-trash-alt"></i>
               </span>
               
             </td>
@@ -386,6 +389,9 @@
 
 
     </div>
+
+    <div class="select-level-section">
+      <div class="row">
     <div class="col-md-4" *ngIf="showLevel">
       
       <p-dropdown placeholder="Select Level" class="fill-timesheet" filter="true" [options]="levelOptions" [(ngModel)]="level" [autoWidth]="true" appendTo="body"></p-dropdown>
@@ -398,6 +404,8 @@
       
       <p-dropdown placeholder="Select Project" class="fill-timesheet" filter="true" [options]="projectOptions" [(ngModel)]="project" [autoWidth]="true" appendTo="body"></p-dropdown>
     </div>
+    </div>
+  </div>
 
       <!-- <div class="col-md-6">
     
@@ -538,10 +546,10 @@
 <div *ngIf="showUserView">
   <div class="row" *ngIf="headerData">
     <div class="col-md-12">    
-      <ul class="stepper" style="height: 32px;">
+      <ul class="stepper">
         <span *ngFor="let item of headerData;let i=index;">
-          <li class="stepper__item" [ngStyle]="{'-webkit-clip-path': i==0 ? 'polygon(0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%)' : '' }" style="height: 32px;width: 270px;" [ngClass]="currentArrow==i?'current':''">
-            {{i+1}}. {{item}} {{i == 0 ? '(HOD)' : '(BU)'}}
+          <li class="stepper__item" [ngStyle]="{'-webkit-clip-path': i==0 ? 'polygon(0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%)' : '' }" style="height: 32px;" [ngClass]="currentArrow==i?'current':''">
+            {{i+1}} - {{item}} {{i == 0 ? '(HOD)' : '(BU)'}}
           </li>
         </span>
         <li class="stepper__item" [ngStyle]="{'-webkit-clip-path': i==0 ? 'polygon(0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%)' : '', 'background': currentArrow == 2 ? '#1ABB9C': '' }" style="height: 32px;width: 270px;">
@@ -746,7 +754,7 @@
         <div class="card-body">
           
   
-  <div class="custome-table" *ngIf="pendingStationary">
+  <div class="custome-table" *ngIf="pendingStationary" >
     <table *ngIf="stationaryTableData.length;">
         <thead>
             <tr>
@@ -920,7 +928,7 @@
 </div>
 
 
-<div class="custome-table" *ngIf="!pendingStationary">
+<div class="custome-table " *ngIf="!pendingStationary">
   <table *ngIf="tableData.length;">
       <thead>
           <tr>
@@ -1099,8 +1107,8 @@
     </button>
   </div>
   <div class="col-md-1" *ngIf="hideAddBtn" style="padding:0px; margin-top: 16px;">
-    <button (click)="requestRaised=false; dropdownForm.newForm.controls['type'].enable(); dropdownForm.newForm.reset();hideAddBtn= !hideAddBtn;"  type="button" class="main-btn dynamic-button" style="padding: 8px 15px;">
-      <i class="fas fa-sync"></i>
+    <button (click)="requestRaised=false; dropdownForm.newForm.controls['type'].enable(); dropdownForm.newForm.reset();hideAddBtn= !hideAddBtn;"  type="button" class="cancel-btn dynamic-button" style="padding: 8px 15px;">
+      <i class="fas fa-sync" style="margin-right: 5px; font-size: 12px;"></i>
       <span>Reset</span>
     </button>
   </div>
@@ -1110,8 +1118,8 @@
   <div class="col-md-12">    
     <ul class="stepper" style="height: 32px;">
       <span *ngFor="let item of headerData;let i=index;">
-        <li class="stepper__item" [ngStyle]="{'-webkit-clip-path': i==0 ? 'polygon(0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%)' : '' }" style="height: 32px;width: 270px;" [ngClass]="currentArrow==i?'current':''">
-          Level {{i+1}}. {{item}} {{i == 0 ? '(HOD)' : '(BU)'}}
+        <li class="stepper__item" [ngStyle]="{'-webkit-clip-path': i==0 ? 'polygon(0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%)' : '' }" style="height: 32px;" [ngClass]="currentArrow==i?'current':''">
+          Level {{i+1}} - {{item}} {{i == 0 ? '(HOD)' : '(BU)'}}
         </li>
       </span>
       <!-- <li class="stepper__item" [ngStyle]="{'-webkit-clip-path': i==0 ? 'polygon(0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%)' : '', 'background': currentArrow == 2 ? '#1ABB9C': '' }" style="height: 32px;width: 270px;">
@@ -1121,7 +1129,7 @@
   </div>
 </div>
 
-<div class="custome-table" *ngIf="requestRaised">
+<div class="custome-table ghjg" *ngIf="requestRaised">
     <table *ngIf="tableData.length;">
         <thead>
             <tr>
@@ -1137,7 +1145,7 @@
         <tbody>
             <tr *ngFor="let item of tableData;let i=index;">
               <td>
-                <i title="delete this item" style="padding: 6px 10px;background: #ebebe4;" (click)="deleteItem(i)" class="fas fa-trash-alt"></i>
+                <i title="delete this item" style="padding: 6px 10px;" (click)="deleteItem(i)" class="fas fa-trash-alt"></i>
               </td>
                 <td *ngFor="let itemdata of item | keyvalue;">    
                          <span style="display: flex;">    

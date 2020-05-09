@@ -330,7 +330,8 @@ nav.custom-nav ul li a i {
 
 .breadcrumbs ul li span {
     color: #1a74d4;
-    margin-left: 2px;
+    margin: 0px 4px;
+    text-align: center;
 }
 
 .table-section table tbody tr td button:first-child {
