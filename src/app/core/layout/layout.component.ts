@@ -93,7 +93,7 @@ export class LayoutComponent implements OnInit, AfterViewInit{
       routerLink: '/procurement'
     },  
     {
-      module_name: 'Approve Request',
+      module_name: 'Review Request',
       icon: 'far fa-thumbs-up',
       access_roles: ['ADMIN','USER'],
       routerLink: '/procurement/approve-request'

@@ -102,7 +102,7 @@
   <div class="row">
       <div class="col-md-8">
         <div class="dynamic-common-form">
-          <label class="dynamic-label" for="remarks">Remarks<span class="star">*</span> </label>
+          <label class="dynamic-label" for="remarks">Requirement Description<span class="star">*</span> </label>
           <textarea style="height: auto;" id="remarks" rows="4" cols="30" disabled [(ngModel)]="reasonOfRequest"></textarea>
         </div>
       </div>
@@ -206,13 +206,6 @@
       </div>
   </div>
 
-  <!-- <button type="button" (click)="apihitting?'':onApproveRejectClick(1);" class="main-btn">
-    <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}
-  </button> 
-
-<button type="button" class="cancel-btn" (click)="apihitting2?'':onApproveRejectClick(2);" class="cancel-btn"> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Reject'}}
-</button>  -->
-  
 </div>
       </div>
     </div>
@@ -279,7 +272,7 @@
   <div class="row" style="margin-top: 25px;">
       <div class="col-md-8">
         <div class="dynamic-common-form">
-          <label class="dynamic-label" for="remarks">Remarks </label>
+          <label class="dynamic-label" for="remarks">Requirement Description </label>
           <textarea  id="remarks" rows="6" [(ngModel)]="stationaryReasonOfRequest" style="height: auto;"></textarea>
       </div>
     </div>
@@ -515,7 +508,7 @@
     <div class="dynamic-common-form" style="margin-bottom: 0; display: flex; justify-content: space-between;">
       
       <div style="width: 38%;position: relative;">
-        <label class="dynamic-label" for="remarks">Approver's Remark<span class="star">*</span> </label>
+        <label class="dynamic-label" for="remarks">Requirement Description<span class="star">*</span> </label>
         <textarea id="remarks" rows="6" [(ngModel)]="standardReason" style="height: 80px;"></textarea>
         <span *ngIf="standardReasonRequired && !standardReason" style="color: #c02f24;font-size: 11px;">Reason is required</span>
       </div>
@@ -551,6 +544,15 @@
 
 <!-------------------------------------User View------------------------------>
 <div *ngIf="showUserView">
+  <div class="row">
+  <div class="col-md-12" *ngIf="approverTableData && approverTableData.length">
+    <div class="view-history">
+    <button type="button" (click)="viewHistory();" class="main-btn">
+      Approval History
+    </button>
+  </div>
+  </div>
+</div>
   <!-- <div class="row" *ngIf="headerData">
     <div class="col-md-12">    
       <ul class="stepper">
@@ -644,7 +646,7 @@
     <div class="row">
         <div class="col-md-12">
           <div class="dynamic-common-form">
-            <label class="dynamic-label" for="remarks">Remarks<span class="star">*</span> </label>
+            <label class="dynamic-label" for="remarks">Requirement Description<span class="star">*</span> </label>
             <textarea style="height: 80px;" id="remarks" rows="4" cols="30" disabled [(ngModel)]="reasonOfRequest"></textarea>
           </div>
         </div>
@@ -811,7 +813,7 @@
   
     <div class="row" style="margin-top: 25px;">
         <div class="col-md-6">
-            <label style="display: block;color: #6f6d6d;font-size: 11px;font-weight: bold;letter-spacing: 1px;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';" for="remarks">Remark
+            <label style="display: block;color: #6f6d6d;font-size: 11px;font-weight: bold;letter-spacing: 1px;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';" for="remarks">Requirement Description
              
             </label>
             <textarea style="display: block;border: 1px solid #bdb7b7;font-size: 12px;" id="remarks" rows="4" cols="30" disabled [(ngModel)]="stationaryReasonOfRequest"></textarea>
@@ -991,7 +993,7 @@
   <div class="row">
       <div class="col-md-12">
         <div class="dynamic-common-form">
-          <label class="dynamic-label" for="remarks">Remarks<span class="star">*</span> </label>
+          <label class="dynamic-label" for="remarks">Requirement Description<span class="star">*</span> </label>
           <textarea id="remarks" rows="6" disabled [(ngModel)]="reasonOfRequest" style="height: auto;"></textarea>
         </div>
       </div>
@@ -1205,7 +1207,7 @@
     <div class="row">
         <div class="col-md-8">
           <div class="dynamic-common-form">
-            <label class="dynamic-label" for="remarks" class="dynamic-label">Reason For Request<span class="star">*</span> </label>
+            <label class="dynamic-label" for="remarks" class="dynamic-label">Requirement Description<span class="star">*</span> </label>
             <textarea id="remarks" rows="6" [(ngModel)]="reasonOfRequest" style="height: 130px;"></textarea>
             <span *ngIf="reasonRequired && !reasonOfRequest" style="color: #c02f24;font-size: 11px;">Reason is required</span>
         </div>
@@ -1246,6 +1248,10 @@
 </div>
 </div>
 </div>
+
+
+
+<!--------------------------------Approver History------------------------------->
 
 <p-dialog [blockScroll]=true [(visible)]="historyDisplay" header="Approval History" [modal]="true" [responsive]="true" [style]="{width: '700px', minWidth: '200px'}">
   <div class="custome-table" style="height: auto;">

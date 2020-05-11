@@ -104,8 +104,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       hideField: false
     },
     {
-      label: 'Location',
-      placeholder: 'Location',
+      label: 'Delivery Location',
+      placeholder: 'Delivery Location',
       control_name: 'location',
       inputType: 'single-select',
       options: [],
@@ -883,6 +883,30 @@ getImagePath(path){
             });
           }
 
+          if(response.result[1].length){            
+
+            _.each(response.result[1],(item, index)=>{
+              let obj={};
+              obj["name"]=item.approver_name;
+              obj["date"]=item.approvalDate && moment(item.approvalDate).format("DD-MM-YYYY");
+              obj["level"]=item.approvar_level_name;
+              obj["remark"]=item.remark;
+              obj["status"]=item.approval_status_name;
+
+              if(item.approvar_level_name == 'COST ADMIN 1' && item.approver_id == this.authInfo.userInfo.value.id && item.iscurrent)
+                this.isCurrentcostAdmin = true;
+
+                if(item.iscurrent){
+                  this.currentArrow = index;
+                    if(index > 1)
+                      this.currentArrowStatus = `${item.approval_status_name} by ${item.approvar_level_name}`
+                }
+
+              this.approverTableData.push(obj);
+              
+            });
+          }
+
           console.log(this.currentArrow, "888888");
 
           // let filesData = response.result[2][0].filepath && response.result[2][0].filepath.split(',');
@@ -972,7 +996,7 @@ getImagePath(path){
 
 
 
-            if(response.result[2][0].category_name=='Consummables' && finalApproval=="Approved"){
+            if(response.result[2][0].category_name=='Consummables' && finalApproval!="Pending"){
 
               this.stationaryReasonOfRequest=response.result[1][0].remark;
 

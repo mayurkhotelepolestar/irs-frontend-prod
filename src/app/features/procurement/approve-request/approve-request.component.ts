@@ -14,6 +14,7 @@ import * as moment from 'moment';
 export class ApproveRequestComponent implements OnInit {
   
   tableColumnArr:any=[];
+  tableColumnAllArr:any=[];
   id: number=0; 
   tabIndex:number=0;
   tabledata: any=[];
@@ -77,6 +78,39 @@ export class ApproveRequestComponent implements OnInit {
 
   getTable() {
     this.tableColumnArr =
+      [
+               
+        {
+          label: 'Raised by',
+          columnKeyLabel: 'name',
+          filterType: 'input',
+          filterKey: 'searchname'  
+        },
+        {
+          label: 'Type',
+          columnKeyLabel: 'typename', 
+          filterType: 'input',
+          filterKey: 'searchtypename'        
+        },   
+        {
+          label: 'Raised date',
+          columnKeyLabel: 'raised_date',      
+        },         
+        {
+          label: 'Total Amount(Rs.)',
+          columnKeyLabel: 'total_amount', 
+          filterType: 'input',
+          filterKey: 'searchtotal_amount'        
+        },           
+        {
+          label: 'Reason',
+          columnKeyLabel: 'raise_reason', 
+          filterType: 'input',
+          filterKey: 'searchraise_reason'        
+        },
+      ];
+      
+      this.tableColumnAllArr =
       [
                
         {
