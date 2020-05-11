@@ -794,7 +794,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       this.standardReasonRequired = false;
 
     // this.approversDataArray
-    if(this.isCurrentcostAdmin && !this.costAdminVendorCode && !this.costAdminGLCode){
+    if(this.isCurrentcostAdmin && !this.costAdminVendorCode){
       this.standardReasonRequired = true;
       return
     } else {
