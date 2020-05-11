@@ -1121,6 +1121,12 @@ getImagePath(path){
     //   this.globalService.downloadFile(file.name,file.filepathimage);
     // }  
    }
+   viewFile(file){
+     console.log(file,"fileeeeeeeeeee");
+     
+    window.open(environment.apiUrl+file.name)
+   }
+
 
 getMasterData(master,categoryName?) {
   this.masterService.getMaster(master).then(

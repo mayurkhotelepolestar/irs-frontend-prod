@@ -162,9 +162,9 @@ export class DynamicFormComponent implements OnInit, AfterViewInit{
           }
           
         })
-        
+
       this.formField = arr;
-      console.log(arr, "arr in formFields",this.compareValidators);
+      console.log(arr, "arr in formFields",this.editorConfig);
       this.createControl();
     }
   }
