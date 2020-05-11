@@ -233,6 +233,9 @@
   <table *ngIf="stationaryTableData.length;">
       <thead>
           <tr>
+            <th *ngIf="!stationaryApproved">
+              Action
+            </th>
               <th *ngFor="let item of stationaryTableHeader;">
                   {{item}}
               </th>
@@ -241,21 +244,25 @@
       </thead>
       <tbody>
         <tr *ngFor="let item of stationaryTableData;let i=index;">
+          <td *ngIf="!stationaryApproved">
+            <i title="delete this item" style="cursor: pointer;" (click)="stationaryDeleteItem(i)" class="fas fa-trash-alt"></i>
+          </td>
             <td *ngFor="let itemdata of item | keyvalue;">    
                      <span style="display: flex;">    
                 <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||stationaryApproved' value="{{itemdata.value}}">  
                 
-                <i title="delete this item" *ngIf="itemdata.key=='1S.No.' && !stationaryApproved"  (click)="stationaryDeleteItem(i)" class="fas fa-trash-alt"></i>
+                <!-- <i title="delete this item" *ngIf="itemdata.key=='1S.No.' && !stationaryApproved"  (click)="stationaryDeleteItem(i)" class="fas fa-trash-alt"></i> -->
               </span>
               
             </td>
         </tr>
         <tr>
+          <td *ngIf="!stationaryApproved" style="border: none;"></td>          
             <td *ngIf="!stationaryApproved" style="border: none;"></td>
             <td style="border: none;"></td>
             <td style="border: none;"></td>
             <td style="border: none;"></td>
-            <td style="border: none;"></td>
+            <td style="border: none;"></td>            
             <td style="background-color: yellow;">
                     Total Cost
             </td>
@@ -759,6 +766,9 @@
     <table *ngIf="stationaryTableData.length;">
         <thead>
             <tr>
+              <th *ngIf="!stationaryApproved">
+                Action
+              </th>
                 <th *ngFor="let item of stationaryTableHeader;">
                     {{item}}
                 </th>
@@ -767,16 +777,20 @@
         </thead>
         <tbody>
           <tr *ngFor="let item of stationaryTableData;let i=index;">
+            <td *ngIf="!stationaryApproved">
+              <i title="delete this item" style="padding: 6px 10px;background: #ebebe4;" (click)="stationaryDeleteItem(i)" class="fas fa-trash-alt"></i>
+            </td>
               <td *ngFor="let itemdata of item | keyvalue;">    
                        <span style="display: flex;">    
                   <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||stationaryApproved' value="{{itemdata.value}}">  
                   
-                  <i title="delete this item" *ngIf="itemdata.key=='1S.No.' && !stationaryApproved" style="padding: 6px 10px;background: #ebebe4;" (click)="stationaryDeleteItem(i)" class="fas fa-trash-alt"></i>
+                  
                 </span>
                 
               </td>
           </tr>
           <tr>
+            <td *ngIf="!stationaryApproved" style="border: none;"></td>
               <td *ngIf="!stationaryApproved" style="border: none;"></td>
               <td style="border: none;"></td>
               <td style="border: none;"></td>
