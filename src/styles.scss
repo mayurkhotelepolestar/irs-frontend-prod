@@ -1129,6 +1129,7 @@
     font-size: 11px;
     color: #6f6d6d;
     font-weight: 500;
+    height: auto;
   }
   
   .dynamic-common-form .ui-multiselect .ui-multiselect-label{
@@ -1628,6 +1629,7 @@ body .ui-paginator .ui-paginator-first, body .ui-paginator .ui-paginator-prev, b
   white-space: nowrap !important;
 }
 
+
 // .actionbtn1 i {
 //   font-size: 8px;
 // }
@@ -1741,6 +1743,10 @@ span.custome-action-btn label {
 }
 .form-dynamic .custom-fm{
   margin-top: 15px !important
+}
+
+.custom-fm.ui-dropdown label {
+  height: auto;
 }
 
 
