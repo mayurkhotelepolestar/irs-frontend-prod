@@ -112,7 +112,8 @@
         </div>
 
         <div *ngIf="field.inputType == 'editor' && !field.hideField">
-          <editor formControlName="{{field.control_name}}" [init]="tinyInitObj" [disabled]="field.disable"></editor>
+          <angular-editor formControlName="{{field.control_name}}" [config]="editorConfig" ></angular-editor>
+          <!-- <editor formControlName="{{field.control_name}}" [init]="tinyInitObj" [disabled]="field.disable"></editor> -->
         </div>
 
         <div *ngIf="field.inputType == 'textarea' && !field.hideField" class="dynamic-label">
