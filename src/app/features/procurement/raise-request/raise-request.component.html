@@ -1124,7 +1124,7 @@
     </button>
   </div>
   <div class="col-md-1" *ngIf="hideAddBtn" style="padding:0px; margin-top: 16px;">
-    <button (click)="requestRaised=false; dropdownForm.newForm.controls['type'].enable(); dropdownForm.newForm.reset();hideAddBtn= !hideAddBtn;"  type="button" class="cancel-btn dynamic-button" style="padding: 8px 15px;">
+    <button (click)="requestRaised=false;typeRaiseRequest=0; dropdownForm.newForm.controls['category'].enable(); dropdownForm.newForm.reset();hideAddBtn= !hideAddBtn;"  type="button" class="cancel-btn dynamic-button" style="padding: 8px 15px;">
       <i class="fas fa-sync" style="margin-right: 5px; font-size: 12px;"></i>
       <span>Reset</span>
     </button>
@@ -1166,7 +1166,7 @@
               </td>
                 <td *ngFor="let itemdata of item | keyvalue;">    
                          <span style="display: flex;">    
-                    <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (input)="onInputChange($event,$event.target.value,i,itemdata.key)" [disabled]='itemdata.key!="5Unit"' (keydown.space)="$event.preventDefault()" *ngIf='itemdata.key!="4Description"' value="{{itemdata.value}}">
+                    <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onInputChange($event,$event.target.value,i,itemdata.key)" [disabled]='itemdata.key!="5Unit"' (keydown.space)="$event.preventDefault()" *ngIf='itemdata.key!="4Description"' value="{{itemdata.value}}">
                   
                     <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onInputChangeName($event,$event.target.value,i,itemdata.key)" *ngIf='itemdata.key=="4Description"' value="{{itemdata.value}}">    
                     

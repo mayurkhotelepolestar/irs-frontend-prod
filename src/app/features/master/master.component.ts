@@ -107,13 +107,13 @@ export class MasterComponent implements OnInit {
         filterType: 'input',
         filterKey: 'name'
       },
-      {
-        label: 'Configuration',
-        columnKeyLabel: 'configuration',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'name'
-      },
+      // {
+      //   label: 'Configuration',
+      //   columnKeyLabel: 'configuration',
+      //   columnKeyId: 'value',
+      //   filterType: 'input',
+      //   filterKey: 'name'
+      // },
       {
         label: 'Initial Approver',
         columnKeyLabel: 'initial_approvername',

@@ -43,6 +43,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   stationaryTotalValue:any;
   approver:string="";
   description:string="";
+  typeRaiseRequest:any;
   employeeNames:string = '';
   candidateAttachments: any=[];
   stationaryApprovedAttachments:any=[];
@@ -73,24 +74,23 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   showEmployeesField : boolean;
   historyDisplay: boolean;
   formFieldDropdownArray: FormField[] = [
-    {
-      label: 'Type',
-      placeholder: 'Type',
-      control_name: 'type',
-      inputType: 'single-select',
-      options: [{ label: 'Standard', value: '1' }, { label: 'Non-Standard', value: '2' }],
-      validations: [Validators.required, Validators.maxLength(100)],
-      field_width: 'col-md-3 col-from'
-    },
+    // {
+    //   label: 'Type',
+    //   placeholder: 'Type',
+    //   control_name: 'type',
+    //   inputType: 'single-select',
+    //   options: [{ label: 'Standard', value: '1' }, { label: 'Non-Standard', value: '2' }],
+    //   validations: [Validators.required, Validators.maxLength(100)],
+    //   field_width: 'col-md-3 col-from'
+    // },
     {
       label: 'Category',
       placeholder: 'Category',
       control_name: 'category',
       inputType: 'single-select',
       options: [],
-      disable:true,
-      validations: [Validators.required, Validators.maxLength(100)],
-      field_width: 'col-md-3 col-from'
+      validations: [Validators.required],
+      field_width: 'col-md-4 col-from'
     },
     {
       label: 'Sub Category',
@@ -100,7 +100,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       options: [],
       disable:true,
       validations: [],
-      field_width: 'col-md-3 col-from',
+      field_width: 'col-md-4 col-from',
       hideField: false
     },
     {
@@ -111,7 +111,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       options: [],
       disable:true,
       validations: [Validators.required],
-      field_width: 'col-md-3 col-from',
+      field_width: 'col-md-4 col-from',
       hideField: false
     },
   ];
@@ -174,6 +174,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           console.log("url raise iss",url);
           this.showRaiseRequest=true;
           this.showArrowData=false;
+          this.getDropdownData('category');
           this.getDropdownData('project','');
         }          
         else if(url && url[0].path == "view-request")
@@ -1121,12 +1122,6 @@ getImagePath(path){
     //   this.globalService.downloadFile(file.name,file.filepathimage);
     // }  
    }
-   viewFile(file){
-     console.log(file,"fileeeeeeeeeee");
-     
-    window.open(environment.apiUrl+file.name)
-   }
-
 
 getMasterData(master,categoryName?) {
   this.masterService.getMaster(master).then(
@@ -1167,73 +1162,23 @@ getMasterData(master,categoryName?) {
       this.getMasterData('stationary');
 
     }
-    // this.tableData=[];
     this.approver=this.arrowData[i].approver;
     this.currentArrow=i;
-    // if(i==0){
-    //   this.tableData=this.raisedTableData;
-    //   this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
-    
-    // }
-    // else{
-    //   if(this.viewType==1){
-    //     this.showTotalCostRow=true;
-    //     _.each(this.apiData,item =>{
-    //       if(level==item.level){
-    //         let obj={};
-    //         obj["1S.No."]=this.tableData.length+1;
-    //         obj["2Category"]=item.category_name;
-    //         obj["3Sub Category"]=item.subcategory_name;
-    //         obj["4Location"]=item.location_name;
-    //         obj["5Value"]=item.value;
-    //         obj["6Unit"]=item.unit;
-    //         obj["7Total Cost"]=item.price; 
-    //         this.tableData.push(obj);
-    //       }          
-    //     });                 
-    //     this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
-  
-    //   }
-    //   else{
-
-    //     this.showTotalCostRow=false;
-    //     if(this.apiData[0].category_name=='Infra' || this.apiData[0].category_name=='New Recruit'){
-    //       this.isInfraSelected=true;
-    //       this.tableHeader=[];
-    //       this.tableData=[];
-    //       this.apiData=[];
-    //     }
-    //     else{            
-    //       this.tableHeader=["S.No.","Category","Sub Category","Location","Description"];
-          
-    //       _.each(this.apiData,item =>{
-    //         let obj={};
-    //         obj["1S.No."]=this.tableData.length+1;
-    //         obj["2Category"]=item.category_name;
-    //         obj["3Sub Category"]=item.subcategory_name;
-    //         obj["4Location"]=item.location_name;
-    //         obj["5Description"]=item.description;
-    //         this.tableData.push(obj);
-    //       });         
-    //       this.raisedTableData=this.tableData;    
-    //     }
-  
-    //   }
-    // }
+   
   }
 
   ngAfterViewInit(){
-    this.dropdownForm.newForm.controls['type'].valueChanges.subscribe((val) => {
-      if(val){
-        this.getDropdownData('category',val);
-        this.dropdownForm.newForm.controls['category'].enable();
-      }
-      else{
-        this.dropdownForm.newForm.controls['category'].disable();
-        this.dropdownForm.newForm.controls['sub_category'].disable();
-        this.dropdownForm.newForm.controls['location'].disable();
-      }
-    });
+    // this.dropdownForm.newForm.controls['type'].valueChanges.subscribe((val) => {
+    //   if(val){
+    //     this.getDropdownData('category',val);
+    //     this.dropdownForm.newForm.controls['category'].enable();
+    //   }
+    //   else{
+    //     this.dropdownForm.newForm.controls['category'].disable();
+    //     this.dropdownForm.newForm.controls['sub_category'].disable();
+    //     this.dropdownForm.newForm.controls['location'].disable();
+    //   }
+    // });
     this.dropdownForm.newForm.controls['category'].valueChanges.subscribe((val) => {
       if(val){
         let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
@@ -1248,7 +1193,7 @@ getMasterData(master,categoryName?) {
 
         /****shuchi code ends  *****/
         
-        if((categorySel=='Infra' || categorySel=='New Recruit') && this.dropdownForm.newForm.controls['type'].value==2){
+        if(categorySel=='New Recruit'){
           this.dropdownForm.newForm.controls['sub_category'].clearValidators();
           this.dropdownForm.newForm.controls['sub_category'].updateValueAndValidity();
           this.getDropdownData('masterdata','location');
@@ -1280,9 +1225,19 @@ getMasterData(master,categoryName?) {
     });
     this.dropdownForm.newForm.controls['sub_category'].valueChanges.subscribe((val) => {
       if(val){
-        this.getDropdownData('masterdata','location');
-        if(this.url == 'raise-request' && this.tableData.length == 0)
-          this.dropdownForm.newForm.controls['location'].enable();
+        if(this.typeRaiseRequest){
+          let type=_.findWhere(this.sub_categoryOptions, {value:val}).type;
+          if(type!=this.typeRaiseRequest){
+            this.toasterService.showToaster('error','Not allowed to add sub category of different types.');
+            return;
+          }
+          
+        }
+        else{
+          this.getDropdownData('masterdata','location');
+          if(this.url == 'raise-request' && this.tableData.length == 0)
+            this.dropdownForm.newForm.controls['location'].enable();
+        }
       }
       else{
         this.dropdownForm.newForm.controls['location'].disable();
@@ -1293,7 +1248,7 @@ getMasterData(master,categoryName?) {
   getDropdownData(masterType,type?){
     let obj={};
     if(masterType=="category"){
-      obj= {'masterType':masterType,'type':type};
+      obj= {'masterType':masterType};
     }
     else if(masterType=="sub_category"){
       obj= {'masterType':masterType,'category':type};
@@ -1366,10 +1321,17 @@ getMasterData(master,categoryName?) {
       this.isInfraSelected=false;
       this.requestRaised=true;
       this.dropdownForm.isFormInvalid = false;
-      this.dropdownForm.newForm.controls['type'].disable();
+      let subCatSel=this.dropdownForm.newForm.controls['sub_category'].value;
+      console.log("subCatSel",subCatSel);
+      if(subCatSel)
+      this.typeRaiseRequest=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)}).type;
+      else
+      this.typeRaiseRequest=2;
+      // let type=1;
+      // this.dropdownForm.newForm.controls['type'].disable();
       this.dropdownForm.newForm.controls['category'].disable();
     
-    if(this.dropdownForm.newForm.controls['type'].value==1){
+    if(this.typeRaiseRequest==1){
       this.dropdownForm.newForm.controls['location'].disable();
       this.showTotalCostRow=true;
       this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost"];
@@ -1391,38 +1353,44 @@ getMasterData(master,categoryName?) {
     }
 
     else{
-      let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
+      // let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
       this.showTotalCostRow=false;
-      
-      if(categorySel=='Infra' || categorySel=='New Recruit' || categorySel=='Consummables'){
-        this.hideAddBtn=true;
-        if(categorySel=='Consummables'){
-          this.stationarySubCategory=true;
-          this.dropdownForm.newForm.controls['sub_category'].disable();          
-        }
-        this.dropdownForm.newForm.controls['location'].disable();
+
+      this.dropdownForm.newForm.controls['location'].disable();
         this.isInfraSelected=true;
         this.tableHeader=[];
         this.tableData=[];
         this.apiData=[];
-      }      
+      
+      // if(categorySel=='Infra' || categorySel=='New Recruit' || categorySel=='Consummables'){
+        this.hideAddBtn=true;
+      //   if(categorySel=='Consummables'){
+      //     this.stationarySubCategory=true;
+      //     this.dropdownForm.newForm.controls['sub_category'].disable();          
+      //   }
+      //   this.dropdownForm.newForm.controls['location'].disable();
+      //   this.isInfraSelected=true;
+      //   this.tableHeader=[];
+      //   this.tableData=[];
+      //   this.apiData=[];
+      // }      
 
-      else{
-        this.dropdownForm.newForm.controls['location'].disable();
-        this.tableHeader=["S.No.","Category","Sub Category"];
-        let obj={};
-        let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
-        obj["1S.No."]=this.tableData.length+1;
-        obj["2Category"]=categorySel;
-        obj["3Sub Category"]=sub_categorySel.label;
-        // obj["4Description"]="";
-        this.tableData.push(obj);
+      // else{
+      //   this.dropdownForm.newForm.controls['location'].disable();
+      //   this.tableHeader=["S.No.","Category","Sub Category"];
+      //   let obj={};
+      //   let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
+      //   obj["1S.No."]=this.tableData.length+1;
+      //   obj["2Category"]=categorySel;
+      //   obj["3Sub Category"]=sub_categorySel.label;
+      //   // obj["4Description"]="";
+      //   this.tableData.push(obj);
 
 
-      let obj2={subcategory:this.dropdownForm.newForm.controls['sub_category'].value};
+      // let obj2={subcategory:this.dropdownForm.newForm.controls['sub_category'].value};
 
-      this.apiData.push(obj2);
-      }
+      // this.apiData.push(obj2);
+      // }
 
     }
   }
@@ -1630,7 +1598,7 @@ getMasterData(master,categoryName?) {
     }
 
     if(this.url == 'raise-request' && this.tableData.length == 0){
-      this.dropdownForm.newForm.controls['type'].enable();
+      this.dropdownForm.newForm.controls['category'].enable();
       this.requestRaised = false;
     }
   }
@@ -1682,7 +1650,7 @@ getMasterData(master,categoryName?) {
       }
       
       formData.append('description',this.employeeNames);      
-      formData.append('type',this.dropdownForm.newForm.controls['type'].value);
+      formData.append('type',this.typeRaiseRequest?this.typeRaiseRequest:2);
       formData.append('reason',this.reasonOfRequest);
       _.each(this.propertyAttachments, item => {
         formData.append('file', item);

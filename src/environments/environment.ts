@@ -4,7 +4,7 @@
 
 export const environment = {
   production: false,
-  apiUrl: 'http://d993cb28.ngrok.io/dlf-procurement/v1/'
+  apiUrl: 'http://de475dd3.ngrok.io/dlf-procurement/v1/'
 };
 
 /*
