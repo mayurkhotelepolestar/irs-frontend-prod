@@ -24,7 +24,7 @@
     <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
       <div class="card-body">
 
-<div class="custome-table" style="height: auto; overflow: inherit;">
+<div class="custome-table e" style="height: auto; overflow: inherit;">
   <table *ngIf="tableData.length;">
       <thead>
           <tr>
@@ -236,7 +236,7 @@
 
   
 
-  <div class="row" style="margin-top: 25px;">
+  <div class="row">
       <div class="col-md-8">
         <div class="dynamic-common-form">
           <label class="dynamic-label" for="remarks">Requirement Description </label>
@@ -397,7 +397,7 @@
   </div>
 </div>
 
-<div class="custom-btn-btm" style="display: flex;margin-top: 15px;" *ngIf="!pendingStationary || stationaryApproved">
+<div class="custom-btn-btm" *ngIf="!pendingStationary || stationaryApproved">
   
   <div *ngIf="viewType == 1" style="width: 85%;">
     <div class="dynamic-common-form" style="margin-bottom: 0; display: flex; justify-content: space-between;">
@@ -467,7 +467,7 @@
         <div class="card-body">
   
           
-  <div class="custome-table" style="height: auto;">
+  <div class="custome-table f" style="height: auto;">
     <table *ngIf="tableData.length;">
         <thead>
             <tr>
@@ -613,7 +613,7 @@
         <div class="card-body">
           
   
-  <div class="custome-table" *ngIf="pendingStationary" >
+  <div class="custome-table a" *ngIf="pendingStationary" >
     <table *ngIf="stationaryTableData.length;">
         <thead>
             <tr>
@@ -766,7 +766,8 @@
     </div>
 </div>
 
-<div class="custome-table " *ngIf="!pendingStationary">
+<div class="custome-table" *ngIf="!pendingStationary">
+  <div class="custome-table-b">
   <table *ngIf="tableData.length;">
       <thead>
           <tr>
@@ -906,11 +907,10 @@
 
   <!-- <button class="btn btn-outline-default" type="button" (click)="onCancelClick()">Cancel</button> -->
 
-  <div class="custom-btn-btm">
+</div>
+<div class="custom-btn-btm">
   <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
  </div>
-
-  
 </div>
 
 </div>
@@ -955,7 +955,8 @@
   </div>
 </div>
 
-<div class="custome-table ghjg" *ngIf="requestRaised">
+<div class="custome-table c" *ngIf="requestRaised">
+  <div class="custom-n-ghjg">
     <table *ngIf="tableData.length;">
         <thead>
             <tr>
@@ -1040,7 +1041,7 @@
         </div>
     </div>
 </div>
-
+</div>
   <div class="custom-btn-btm">
   <button type="button" (click)="apihitting?'':onFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Submit'}} </button> 
   <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
@@ -1053,7 +1054,7 @@
 <!--------------------------------Approver History------------------------------->
 
 <p-dialog [blockScroll]=true [(visible)]="historyDisplay" header="Approval History" [modal]="true" [responsive]="true" [style]="{width: '700px', minWidth: '200px'}">
-  <div class="custome-table" style="height: auto;">
+  <div class="custome-table d" style="height: auto;">
     <table>
       <thead>
           <tr>

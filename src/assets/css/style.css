@@ -240,10 +240,10 @@ label.dynamic-label {
 }
 
 .col-from {
-    -webkit-box-flex: 0 !important;
+    /* -webkit-box-flex: 0 !important;
     -ms-flex: 0 0 25% !important;
     flex: 0 0 24.5% !important;
-    max-width: 24.5% !important;
+    max-width: 24.5% !important; */
 }
 
 .col-from1 {

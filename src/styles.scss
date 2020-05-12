@@ -1862,7 +1862,6 @@ body .ui-widget{
 
   .user .ui-table .ui-table-scrollable-wrapper{
     height: calc(100vh - 265px) !important;
-    overflow: hidden;
   }
   
   body .ui-chkbox .ui-chkbox-box .ui-chkbox-icon{
@@ -2046,17 +2045,10 @@ div#swal2-content{
   color: #7f7f7f;
 }
 
-
-.custome-table.ghjg {
-  height: calc(100vh - 288px) !important;
-  overflow: auto;
-  max-height: calc(100vh - 197px) !important;
-  overflow-x: hidden !important;
-  padding-bottom: 15px;
-}
-
 .custome-table.fdafdnhf {
   overflow: inherit !important;
+  height: calc(100vh - 195px) !important;
+  max-height: calc(100vh - 195px) !important;
 }
 
 .wi-cny {
@@ -2073,4 +2065,24 @@ div#swal2-content{
 
 .c-p-0{
   padding: 0px;
+}
+
+// .ui-dropdown-label-container{
+//   width: inherit !important;
+//   }
+
+  .custom-n-ghjg {
+    width: 100%;
+    height: calc(100vh - 340px);
+    margin-bottom: 12px;
+    overflow: auto;
+    overflow-x: hidden;
+    max-height: calc(100vh - 340px);
+}
+
+
+.custome-table-b {
+    height: calc(100vh - 275px);
+    overflow: auto;
+    margin-bottom: 10px;
 }
