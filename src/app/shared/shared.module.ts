@@ -7,6 +7,8 @@ import {DialogModule} from 'primeng/dialog';
 import { DynamicFormModule } from './dynamic-form/dynamic-form.module';
 import { DynamicTableModule } from './dynamic-table/dynamic-table.module';
 import { MaterialModule } from './material.module';
+// import { AngularEditorModule } from '@kolkov/angular-editor';
+
 
 @NgModule({
   declarations: [],
@@ -16,7 +18,8 @@ import { MaterialModule } from './material.module';
     MatTabsModule,
     CommonModule,
     DialogModule,
-    MaterialModule
+    MaterialModule,
+    // AngularEditorModule
   ],
   providers: [
   ],

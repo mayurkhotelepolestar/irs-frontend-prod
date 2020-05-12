@@ -55,13 +55,13 @@ export class MasterComponent implements OnInit {
         filterType: 'input',
         filterKey: 'name'
       },
-      {
-        label: 'Type',
-        columnKeyLabel: 'typeText',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'name'
-      },
+      // {
+      //   label: 'Type',
+      //   columnKeyLabel: 'typeText',
+      //   columnKeyId: 'value',
+      //   filterType: 'input',
+      //   filterKey: 'name'
+      // },
       {
         label: 'Status',
         columnKeyLabel: 'statusTxt',
@@ -101,19 +101,19 @@ export class MasterComponent implements OnInit {
         filterKey: 'name'
       },
       {
-        label: 'Price',
+        label: 'Price(in Rs.)',
         columnKeyLabel: 'price',
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name'
       },
-      {
-        label: 'Configuration',
-        columnKeyLabel: 'configuration',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'name'
-      },
+      // {
+      //   label: 'Configuration',
+      //   columnKeyLabel: 'configuration',
+      //   columnKeyId: 'value',
+      //   filterType: 'input',
+      //   filterKey: 'name'
+      // },
       {
         label: 'Initial Approver',
         columnKeyLabel: 'initial_approvername',
@@ -122,7 +122,7 @@ export class MasterComponent implements OnInit {
         filterKey: 'initial_approvername'
       },
       {
-        label: 'Max Level',
+        label: 'Max Access Level',
         columnKeyLabel: 'max_level',
         columnKeyId: 'value',
         filterType: 'input',
@@ -151,6 +151,13 @@ export class MasterComponent implements OnInit {
           filterType: 'input',
           filterKey: 'name'
         },
+        {
+          label: 'Ramco Code',
+          columnKeyLabel: 'ramco_code',
+          columnKeyId: 'value',
+          filterType: 'input',
+          filterKey: 'name'
+        },        
         {
           label: 'Email',
           columnKeyLabel: 'email',
@@ -216,7 +223,7 @@ export class MasterComponent implements OnInit {
         filterKey: 'name'
       }, 
       {
-        label: 'Price',
+        label: 'Value',
         columnKeyLabel: 'price',        
       },
      ]
@@ -229,7 +236,7 @@ export class MasterComponent implements OnInit {
         filterKey: 'name'
       }, 
       {
-        label: 'Price',
+        label: 'Value',
         columnKeyLabel: 'price',        
       },
      ]
@@ -250,23 +257,23 @@ export class MasterComponent implements OnInit {
         inputType: 'input',
         initial_value: null,
         validations: [Validators.required, Validators.maxLength(100)],
-        field_width: 'col-md-6'
+        field_width: 'col-md-12'
       },
-      {
-        label: 'Type',
-        placeholder: 'Type',
-        control_name: 'type',
-        inputType: 'single-select',
-        options: [{ label: 'Standard', value: '1' }, { label: 'Non-Standard', value: '2' }],
-        validations: [Validators.required, Validators.maxLength(100)],
-        field_width: 'col-md-6'
-      },
+      // {
+      //   label: 'Type',
+      //   placeholder: 'Type',
+      //   control_name: 'type',
+      //   inputType: 'single-select',
+      //   options: [{ label: 'Standard', value: '1' }, { label: 'Non-Standard', value: '2' }],
+      //   validations: [Validators.required, Validators.maxLength(100)],
+      //   field_width: 'col-md-6'
+      // },
     ]
 
     this.subcategoryFormArr = [
       {
         label: 'Sub-Category Name',
-        placeholder: 'Category Name',
+        placeholder: 'Sub-Category Name',
         control_name: 'name',
         inputType: 'input',
         initial_value: null,
@@ -292,8 +299,8 @@ export class MasterComponent implements OnInit {
         field_width: 'col-md-6'
       },
       {
-        label: 'Price',
-        placeholder: 'Price',
+        label: 'Price(in Rs.)',
+        placeholder: 'Price(in Rs.)',
         control_name: 'price',
         inputType: 'number',
         initial_value: null,
@@ -310,15 +317,15 @@ export class MasterComponent implements OnInit {
         validations: [],
         field_width: 'col-md-6',
       },
-      {
-        label: 'Configuration',
-        placeholder: 'Configuration',
-        control_name: 'configuration',
-        inputType: 'textarea',
-        initial_value: null,
-        validations: [Validators.required, Validators.maxLength(200)],
-        field_width: 'col-md-6'
-      },
+      // {
+      //   label: 'Configuration',
+      //   placeholder: 'Configuration',
+      //   control_name: 'configuration',
+      //   inputType: 'textarea',
+      //   initial_value: null,
+      //   validations: [Validators.required, Validators.maxLength(200)],
+      //   field_width: 'col-md-6'
+      // },
       {
         label: 'Initial Approver',
         placeholder: 'Initial Approver',
@@ -329,13 +336,23 @@ export class MasterComponent implements OnInit {
         field_width: 'col-md-6'
       },
       {
-        label: 'Max Level',
-        placeholder: 'Max Level',
+        label: 'Max Access Level',
+        placeholder: 'Max Access Level',
         control_name: 'max_level',
         inputType: 'single-select',
         options: [{label: 1, value: 1}, {label: 2, value: 2}, {label: 3, value: 3}, {label: 4, value: 4}, {label: 5, value: 5}, {label: 6, value: 6}, {label: 7, value: 7}, {label: 8, value: 8}, {label: 9, value: 9}],
         validations: [],
         field_width: 'col-md-6',
+      },
+      {
+        label: 'Configuration',
+        placeholder: 'Configuration',
+        control_name: 'configuration',
+        inputType: 'editor',
+        initial_value: null,
+        validations: [Validators.required],
+        field_width: 'col-md-12',
+        editable:true
       },
     ]
 
@@ -358,6 +375,15 @@ export class MasterComponent implements OnInit {
         validations: [Validators.required, Validators.maxLength(100)],
         field_width: 'col-md-6'
       },
+      {
+        label: 'Ramco Code',
+        placeholder: 'Ramco Code',
+        control_name: 'ramco_code',
+        inputType: 'input', 
+        initial_value: null,
+        validations: [Validators.maxLength(100)],
+        field_width: 'col-md-6'
+      },      
       {
         label: 'Email',
         placeholder: 'Email',
@@ -383,7 +409,7 @@ export class MasterComponent implements OnInit {
         inputType: 'input',
         initial_value: null,
         validations: [Validators.required, Validators.maxLength(200)],
-        field_width: 'col-md-12'
+        field_width: 'col-md-6'
       },
 
     ]
@@ -517,18 +543,12 @@ export class MasterComponent implements OnInit {
     switch(this.tabIndex){
       case 1:{
     let indexPrice = _.findIndex(this.subcategoryFormArr, { control_name: 'price' });
-    // let indexLevel = _.findIndex(this.subcategoryFormArr, { control_name: 'level' });
     let indexCategory = _.findIndex(this.subcategoryFormArr, { control_name: 'category_id' });
     if (indexPrice > -1) {
       this.subcategoryFormArr[indexPrice]['hideField'] = true;
-      this.form.newForm.controls['price'].clearValidators();
       this.form.newForm.controls['price'].updateValueAndValidity();
     }
-    // if (indexLevel > -1) {
-    //   this.subcategoryFormArr[indexLevel]['hideField'] = true
-    //   this.form.newForm.controls['level'].clearValidators();
-    //   this.form.newForm.controls['level'].updateValueAndValidity();
-    // }
+   
     this.subcategoryFormArr[indexCategory]['options'] = [];
     break;
   }
@@ -650,32 +670,23 @@ export class MasterComponent implements OnInit {
       (val: any) => {
         if(val){
         let indexPrice = _.findIndex(this.subcategoryFormArr, { control_name: 'price' });
-        // let indexLevel = _.findIndex(this.subcategoryFormArr, { control_name: 'level' });
         let indexCategory = _.findIndex(this.subcategoryFormArr, { control_name: 'category_id' });
+        console.log(val,"vallllllllllll");
+        
         if (val == '1') {
           if (indexPrice > -1) {
             this.subcategoryFormArr[indexPrice]['hideField'] = false;
-            // this.form.newForm.controls['price'].setValidators([Validators.required]);
             this.form.newForm.controls['price'].updateValueAndValidity();
           }
-          // if (indexLevel > -1) {
-          //   this.subcategoryFormArr[indexLevel]['hideField'] = false
-          //   this.form.newForm.controls['level'].setValidators([Validators.required, Validators.min(1), Validators.max(10)]);
-          //   this.form.newForm.controls['level'].updateValueAndValidity();
-          // }
+      
         }
 
         else {
           if (indexPrice > -1) {
             this.subcategoryFormArr[indexPrice]['hideField'] = true;
-            this.form.newForm.controls['price'].clearValidators();
             this.form.newForm.controls['price'].updateValueAndValidity();
           }
-          // if (indexLevel > -1) {
-          //   this.subcategoryFormArr[indexLevel]['hideField'] = true
-          //   this.form.newForm.controls['level'].clearValidators();
-          //   this.form.newForm.controls['level'].updateValueAndValidity();
-          // }
+
         }
         this.getMasterDropdown('category').then(data=>{
           this.subcategoryFormArr[indexCategory]['options'] = _.filter(data,item=>item.type == +val)

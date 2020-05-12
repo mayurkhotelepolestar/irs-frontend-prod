@@ -23,9 +23,11 @@ export class UsersComponent implements OnInit {
   levelList: any=[];
   constructor(private globalService:GlobalService,private toaster:ToasterService,private sweetAlert:SweetAlertService) { 
     this.getColumns();
+    var levelLabel="L ";
     _.each(_.range(10),(item,index)=>{
-      if(item)
-      this.levelList.push({label:item ,value:item && item.toString()})
+      if(item){        
+        this.levelList.push({label:levelLabel+item ,value:item && item.toString()})
+      }
     })
     this.levelList
     this.getUserList().then(
@@ -85,7 +87,7 @@ export class UsersComponent implements OnInit {
         
       },
       {
-        label: 'BU Name',
+        label: 'BU',
         columnKeyLabel: 'bu_name',
         columnKeyId: 'value',
         filterType: 'input',
@@ -205,7 +207,7 @@ export class UsersComponent implements OnInit {
         control_name: 'bu_id',
         inputType: 'single-select',
         options:_.filter(this.userList,item=>item.status==1),
-        validations: [],
+        validations: [Validators.required],
         field_width: 'col-md-3'
       },
 

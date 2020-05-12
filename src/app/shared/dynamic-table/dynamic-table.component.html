@@ -362,7 +362,7 @@
               'successClass':rowData.isColorGreen == 1 && col?.columnKeyLabel == rowData.coloredColumn}" class="text-overflow-container" style="overflow: hidden !important;"
                 [ngStyle]=" {'width': col && col.smallWidth ? '150px' : 'inherit'}">
                 <!-- [pTooltip]="rowData[col.columnKeyLabel]" -->
-                <span *ngIf="!col?.isClickable && !col?.ranking && !col?.isShare"
+                <span *ngIf="!col?.isClickable && !col?.ranking && !col?.isShare && !col?.isButton"
                   [innerHTML]="(rowData[col?.columnKeyLabel]==null ? '' : rowData[col?.columnKeyLabel])"></span>
                 <span *ngIf="col?.ranking" (click)="col?.rankingClickAble ? rankingClicked(rowData,col) : ''">
                   <ng-template #t let-fill="fill">
@@ -376,6 +376,11 @@
                 </span>
                 <span *ngIf="col?.isClickable" [ngClass]="{'clickableLabel' : (isCustomClickable && col?.isClickable && rowData[col?.columnKeyLabel + 'isClickable']) || (!isCustomClickable && col?.isClickable)}" (click)="clickableItemClicked(rowData, col)"
                   [innerHTML]="(rowData[col?.columnKeyLabel]==null ? '' : rowData[col?.columnKeyLabel])"></span>
+
+                  <label *ngIf="col?.isButton" [ngClass]="{'blockedBtnClass':rowData?.isStatusDeactive == 1,'successBtnClass':rowData?.isStatusActive == 1}">
+                    {{rowData[col?.columnKeyLabel]}}
+                  </label>
+
                 <!-- <div *ngIf="col.isShare">
                   <div>
                   <fb-like url="https://michaelafoundation.com/wp-content/uploads/2017/07/we-are-hiring.png">

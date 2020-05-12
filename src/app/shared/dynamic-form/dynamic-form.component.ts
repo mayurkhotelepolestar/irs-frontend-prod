@@ -1,8 +1,9 @@
 import { Component, OnInit, Input, ViewChild, Output, EventEmitter, ElementRef, ViewChildren, QueryList, Injectable, AfterViewInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, FormGroupDirective, FormControl, ValidatorFn } from '@angular/forms';
+import { FormBuilder, FormGroup, FormGroupDirective, FormControl } from '@angular/forms';
 import * as _ from 'underscore';
 import { CalendarModule } from 'primeng/calendar';
 import {DateAdapter, MAT_DATE_FORMATS} from '@angular/material/core';
+import { AngularEditorConfig } from '@kolkov/angular-editor';
 
 // import { tinymce } from '@tinymce/tinymce-angular/editor/editor.component';
 // export const MY_FORMATS = {
@@ -99,14 +100,71 @@ export class DynamicFormComponent implements OnInit, AfterViewInit{
     
     }
   };
-
+  editorConfig :AngularEditorConfig= {
+    spellcheck: true,
+    height: 'auto',
+    minHeight: '0',
+    maxHeight: 'auto',
+    width: 'auto',
+    minWidth: '0',
+    translate: 'yes',
+    enableToolbar: true,
+    showToolbar: true,
+    placeholder: 'Enter text here...',
+    defaultParagraphSeparator: '',
+    defaultFontName: '',
+    defaultFontSize: '',
+    fonts: [
+      { class: 'arial', name: 'Arial' },
+      { class: 'times-new-roman', name: 'Times New Roman' },
+      { class: 'calibri', name: 'Calibri' },
+      { class: 'comic-sans-ms', name: 'Comic Sans MS' }
+    ],
+    customClasses: [
+      {
+        name: 'quote',
+        class: 'quote',
+      },
+      {
+        name: 'redText',
+        class: 'redText'
+      },
+      {
+        name: 'titleText',
+        class: 'titleText',
+        tag: 'h1',
+      },
+    ],
+    uploadUrl: 'v1/image',
+    uploadWithCredentials: false,
+    sanitize: true,
+    toolbarPosition: 'top',
+    toolbarHiddenButtons: [
+    ]
+  };
   @Input('formField') set formFields(arr) {
     if (arr) {
       _.each(arr , (item) => {
         item.validations && item.validations.push(checkSapceValidator);
       })
+
+      _.each(arr, item => {
+        if (item.inputType == 'editor' && !item.editable){
+          this.editorConfig['editable'] = false;
+          console.log("first iff");
+          
+        }
+          if(item.inputType == 'editor' && item.editable)
+          {
+          this.editorConfig['editable'] = true;
+          console.log("second iff");
+          
+          }
+          
+        })
+
       this.formField = arr;
-      console.log(arr, "arr in formFields",this.compareValidators);
+      console.log(arr, "arr in formFields",this.editorConfig);
       this.createControl();
     }
   }
