@@ -22,6 +22,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   sub_categoryOptions:any=[];
   projectOptions:any=[];
   locationOptions:any=[];
+  approversSubCategoryOptions:any=[];
   tableHeader:any=[];
   tableData:any=[];
   apiData:any=[];
@@ -1131,27 +1132,49 @@ getMasterData(master,categoryName?) {
       if(categoryName && categoryName == 'New Recruit'){
         this.data = _.filter(this.data,item=> (item.category_name != 'Consummables' && item.category_name != 'Infra'))
       }
-      _.each(this.data, (item,index) => {
-        this.stationaryTableHeader=["S.No.","Name","Value","Remarks","Unit","Cost per unit","Total Cost"];
-      let obj={};
-      obj["1S.No."]=index+1;
-      obj["2Name"]=item.name;
-      obj["3Value"]=item.price;
-      obj["4Remarks"]="";
-      obj["5Unit"]="1";
-      obj["6Cost Per Unit"]=item.price;
-      obj["7Total Cost"]=item.price?item.price:0; 
-      // console.log("price iss iss3",item.price);
-
-      this.stationaryTableData.push(obj);
-      this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
-
-      let obj2={subcategory:item.id, value: item.price, unit: "1",remarks:""};
-      this.stationaryApiData.push(obj2);
-      })
+      _.each(this.data, item => {
+        item.value = item.id && item.id.toString();
+        item.label = item.name;
+      });
+      // let options = JSON.parse(JSON.stringify(this.data));
+      this.approversSubCategoryOptions=this.data;
+      console.log("approversSubCategoryOptions iss",this.approversSubCategoryOptions);
+      
     }
   )
     .catch(err => err)
+}
+
+onItemSelection(value){
+  console.log("val iss",value);
+  this.stationaryTableData=[];
+  this.stationaryApiData=[];
+  if(value && value.length){
+if(!this.stationaryTableHeader.length){
+  this.stationaryTableHeader=["S.No.","Name","Value","Remarks","Unit","Cost per unit","Total Cost"];
+}
+
+
+    _.each(value, (item) => {
+      let obj3={};
+      let obj=_.findWhere(this.approversSubCategoryOptions, {value:item});
+      console.log("optionSel iss",obj);
+      obj3["1S.No."]=this.stationaryTableData.length+1;
+      obj3["2Name"]=obj.name;
+obj3["3Value"]=obj.price;
+obj3["4Remarks"]="";
+obj3["5Unit"]="1";
+obj3["6Cost Per Unit"]=obj.price;
+obj3["7Total Cost"]=obj.price?obj.price:0; 
+// console.log("price iss iss3",obj.price);
+
+this.stationaryTableData.push(obj3);
+this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
+
+let obj2={subcategory:obj.id, value: obj.price, unit: "1",remarks:""};
+this.stationaryApiData.push(obj2);
+    });
+  }  
 }
 
   onLevelClick(i,level){
@@ -1225,19 +1248,19 @@ getMasterData(master,categoryName?) {
     });
     this.dropdownForm.newForm.controls['sub_category'].valueChanges.subscribe((val) => {
       if(val){
-        if(this.typeRaiseRequest){
-          let type=_.findWhere(this.sub_categoryOptions, {value:val}).type;
-          if(type!=this.typeRaiseRequest){
-            this.toasterService.showToaster('error','Not allowed to add sub category of different types.');
-            return;
-          }
+        // if(this.typeRaiseRequest){
+        //   let type=_.findWhere(this.sub_categoryOptions, {value:val}).type;
+        //   if(type!=this.typeRaiseRequest){
+        //     this.toasterService.showToaster('error','Not allowed to add sub category of different types.');
+        //     return;
+        //   }
           
-        }
-        else{
+        // }
+        // else{
           this.getDropdownData('masterdata','location');
           if(this.url == 'raise-request' && this.tableData.length == 0)
             this.dropdownForm.newForm.controls['location'].enable();
-        }
+        // }
       }
       else{
         this.dropdownForm.newForm.controls['location'].disable();
@@ -1277,8 +1300,10 @@ getMasterData(master,categoryName?) {
             });
             let options = JSON.parse(JSON.stringify(response.result));
 
-            if(masterType == 'vendor')
+            if(masterType == 'vendor'){
               this.vendorList = JSON.parse(JSON.stringify(response.result));
+              return;
+            }
 
             if(masterType=="project"){
               this.projectOptions=[...options];
@@ -1318,6 +1343,14 @@ getMasterData(master,categoryName?) {
   raiseProcurement(){
     
     if(this.dropdownForm && this.dropdownForm.newForm.valid){
+      if(this.typeRaiseRequest){
+          let subtype=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)}).type;
+          if(subtype!=this.typeRaiseRequest){
+            this.toasterService.showToaster('error','Not allowed to add sub category of different types.');
+            return;
+          }
+          
+        }
       this.isInfraSelected=false;
       this.requestRaised=true;
       this.dropdownForm.isFormInvalid = false;
@@ -1645,7 +1678,9 @@ getMasterData(master,categoryName?) {
         formData.append('data',JSON.stringify(this.apiData));
       }
 
-      if(this.stationarySubCategory){
+      let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
+
+      if(categorySel=="Consummables" || categorySel=="Infra"){
         formData.append('subcategory_id',this.dropdownForm.newForm.controls['sub_category'].value)
       }
       

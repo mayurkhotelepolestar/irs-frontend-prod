@@ -179,7 +179,17 @@
       <div class="card-body">
         
 
+        <div class="row" *ngIf="pendingStationary && approversSubCategoryOptions.length">
+          <div class="col-md-4">
+            <div class="dynamic-common-form">
+              <label class="dynamic-label">Chhose Items</label>
+            <p-multiSelect filter="true" [options]="approversSubCategoryOptions" (onChange)="onItemSelection($event.value)" [autoWidth]="true" appendTo="body" [style]="{'width':'100%'}"></p-multiSelect>      
+          </div>
+          </div>
+        </div>     
+
 <div class="custome-table fdafdnhf" *ngIf="pendingStationary">
+  
   <table *ngIf="stationaryTableData.length;">
       <thead>
           <tr>
@@ -224,6 +234,7 @@
     
   </table>
 
+  
 
   <div class="row" style="margin-top: 25px;">
       <div class="col-md-8">

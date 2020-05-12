@@ -42,10 +42,12 @@ export class ProcurementComponent implements OnInit {
             item["typename"]=item.type==1?"Standard":"Non-Standard";
             item.created_at =item.created_at && moment(item.created_at).format("DD-MM-YYYY");
             if(item.approval_status.includes("Approved")){
-              item.isStatusActive=1;        
+              item.isStatusActive=1;     
+              item.isapproval_status="Approved"; 
             }    
             else if(item.approval_status.includes("Rejected")){
               item.isStatusDeactive=1;
+              item.isapproval_status="Rejected";
             }
         });                     
         if(status)     
@@ -146,9 +148,9 @@ export class ProcurementComponent implements OnInit {
           label: 'Current Status',
           columnKeyLabel: 'approval_status',   
           isButton:true,
-          filterType: 'multi-select',
-          filterKey: 'approval_status',
-          dropdownArr:[{label:'All',value:null},{label:'Approved',value:'Approved'},{label:'Rejected',value:'Rejected'}]
+          filterType: 'single-select',
+          filterKey: 'searchisapproval_status',
+          dropdownArr: [{ value: null, label: 'All' }, { value: "Approved", label: 'Approved' }, { value: "Rejected", label: 'Rejected' }]
          
         },  
       ];
