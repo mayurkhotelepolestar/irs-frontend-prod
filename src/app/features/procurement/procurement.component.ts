@@ -54,7 +54,7 @@ export class ProcurementComponent implements OnInit {
           this.tabledataAll=response.result;
         else
           this.tabledata=response.result;
-
+          
         }
         else{
           this.tabledata = [];
@@ -148,9 +148,10 @@ export class ProcurementComponent implements OnInit {
           label: 'Current Status',
           columnKeyLabel: 'approval_status',   
           isButton:true,
-          filterType: 'single-select',
+          filterType: 'multi-select',
+          columnKeyId:'isapproval_status',
           filterKey: 'searchisapproval_status',
-          dropdownArr: [{ value: null, label: 'All' }, { value: "Approved", label: 'Approved' }, { value: "Rejected", label: 'Rejected' }]
+          dropdownArr: [{ value: "Approved", label: 'Approved' }, { value: "Rejected", label: 'Rejected' }]
          
         },  
       ];
