@@ -1,7 +1,31 @@
 <!-- --------------------------------Approve Request------------------------------>
 <div *ngIf="showApproveRequest">
 <div class="row">
-  <div class="col-md-12" *ngIf="approverTableData && approverTableData.length">
+  <div class="col-md-10" *ngIf="raisedByUserData.length">
+    <div class="custome-table e" style="height: auto; overflow: inherit;">
+      <table *ngIf="raisedByUserData.length;">
+          <thead>
+              <tr>
+                  <th *ngFor="let item of raisedByUserHeader;">
+                      {{item}}
+                  </th>
+                  
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td *ngFor="let itemdata of raisedByUserData">    
+                          
+                      <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" disabled value="{{itemdata}}">
+            
+                  </td>
+              </tr>              
+          </tbody>
+      </table>    
+    
+    </div>
+  </div>
+  <div class="col-md-2" *ngIf="approverTableData && approverTableData.length">
     <div class="view-history">
     <button type="button" (click)="viewHistory();" class="main-btn">
       Approval History
@@ -69,7 +93,7 @@
         <div  class="container-one" style="overflow: auto">
           <div *ngFor="let image of candidateAttachments" class="custom-box-section">
               <div class="custom-box-section-inn">
-                <object typemustmatch='false' [data]="image || 'assets/img/favicon.jpg'"
+                <object typemustmatch='false' [data]="image || 'assets/img/noattachment.jpg'"
                 style="width:100%;height:460px !important;min-height:460px !important">
               </object>              
           </div>               
@@ -194,7 +218,7 @@
       <div  class="container-one" style="overflow: auto">
         <div *ngFor="let image of stationaryApprovedAttachments" class="custom-box-section">
             <div class="custom-box-section-inn">
-              <object typemustmatch='false' [data]="image || 'assets/img/favicon.jpg'"
+              <object typemustmatch='false' [data]="image || 'assets/img/noattachment.jpg'"
               style="width:100%;height:460px !important;min-height:460px !important">
             </object>              
         </div>               
@@ -358,7 +382,7 @@
           <div  class="container-one" style="overflow: auto">
             <div *ngFor="let image of candidateAttachments" class="custom-box-section">
                 <div class="custom-box-section-inn">
-                  <object typemustmatch='false' [data]="image || 'assets/img/favicon.jpg'"
+                  <object typemustmatch='false' [data]="image || 'assets/img/noattachment.jpg'"
                   style="width:100%;height:460px !important;min-height:460px !important">
                 </object>              
             </div>               
@@ -445,7 +469,7 @@
         <div  class="container-one" style="overflow: auto">
           <div *ngFor="let image of stationaryApprovedAttachments" class="custom-box-section">
               <div class="custom-box-section-inn">
-                <object typemustmatch='false' [data]="image || 'assets/img/favicon.jpg'"
+                <object typemustmatch='false' [data]="image || 'assets/img/noattachment.jpg'"
                 style="width:100%;height:460px !important;min-height:460px !important">
               </object>              
           </div>               
@@ -510,7 +534,7 @@
         <div  class="container-one" style="overflow: auto">
           <div *ngFor="let image of candidateAttachments" class="custom-box-section">
               <div class="custom-box-section-inn">
-                <object typemustmatch='false' [data]="image || 'assets/img/favicon.jpg'"
+                <object typemustmatch='false' [data]="image || 'assets/img/noattachment.jpg'"
                 style="width:100%;height:460px !important;min-height:460px !important">
               </object>              
           </div>               

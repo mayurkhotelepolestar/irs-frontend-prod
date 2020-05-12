@@ -27,6 +27,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   tableHeader:any=[];
   tableData:any=[];
   apiData:any=[];
+  raisedByUserHeader:any=[];
+  raisedByUserData:any=[];
   stationaryTableHeader:any=[];
   stationaryTableData:any=[];
   stationaryApiData:any=[];
@@ -240,6 +242,16 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       this.globalService.putRequest('procurement/getRaiseDataId',{id:this.id}).subscribe(
       (response:any)=>{    
         if(response && response.sc==1){ 
+
+          if(response.result[2].length){
+            this.raisedByUserHeader=["Raised by","Raised on","Delivery location"];
+            this.raisedByUserData.push(response.result[2][0].raised_by_name);
+            let raiseDate=response.result[2][0].raise_time && moment(response.result[2][0].raise_time).format("DD-MM-YYYY");
+            this.raisedByUserData.push(raiseDate);
+            this.raisedByUserData.push(response.result[2][0].location_name);
+            
+            
+          }
 
           if(response.result[1].length){            
 
