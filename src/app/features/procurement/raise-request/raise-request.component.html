@@ -439,11 +439,11 @@
 
 <!-------------------------------------User View------------------------------>
 <div *ngIf="showUserView">
-  <div class="row">
-  <div class="col-md-12" *ngIf="approverTableData && approverTableData.length">
+  <div class="row ">
+  <div class="col-md-12 " *ngIf="approverTableData && approverTableData.length">
     <div class="view-history">
     <button type="button" (click)="viewHistory();" class="main-btn">
-      Approval History
+      Approval History 
     </button>
   </div>
   </div>
@@ -452,7 +452,7 @@
 <div class="row" *ngIf="pendingStationary">
   
 <div class="col-md-12">
-
+<div class="accrodian-s-scroll">
   <div id="accordion">
     <div class="card">
       <div class="card-header" id="headingOne">
@@ -500,14 +500,14 @@
         </tbody>
     </table>
 
-    <div class="row">
-        <div class="col-md-12">
+    <div class="row r-m-0">
+        <div class="col-md-12 c-p-0">
           <div class="dynamic-common-form">
-            <label class="dynamic-label" for="remarks">Requirement Description<span class="star">*</span> </label>
+            <label class="dynamic-label" for="remarks">Requirement Description <span class="star">*</span> </label>
             <textarea style="height: 80px;" id="remarks" rows="4" cols="30" disabled [(ngModel)]="reasonOfRequest"></textarea>
           </div>
         </div>
-        <div class="col-md-12" *ngIf="candidateAttachments.length">   
+        <div class="col-md-12 c-p-0" *ngIf="candidateAttachments.length">   
   
           <div  class="container-one" style="overflow: auto">
             <div *ngFor="let file of candidateAttachments" class="custom-box-section">
@@ -660,17 +660,16 @@
     </table>
   
   
-    <div class="row" style="margin-top: 25px;">
-        <div class="col-md-6">
-            <label style="display: block;color: #6f6d6d;font-size: 11px;font-weight: bold;letter-spacing: 1px;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';" for="remarks">Requirement Description
-             
-            </label>
-            <textarea style="display: block;border: 1px solid #bdb7b7;font-size: 12px;" id="remarks" rows="4" cols="30" disabled [(ngModel)]="stationaryReasonOfRequest"></textarea>
-          
+    <div class="row r-m-0" style="margin-top: 20px;">
+        <div class="col-md-6 c-p-0">
+          <div class="dynamic-common-form">
+            <label class="dynamic-label" for="remarks">Requirement Description </label>
+            <textarea id="remarks" rows="4" cols="30" disabled [(ngModel)]="stationaryReasonOfRequest" style="height: auto;"></textarea>
+          </div>
         </div>
          
   
-      <div class="col-md-4" *ngIf="stationaryApprovedAttachments.length && stationaryApproved">
+      <div class="col-md-4 c-p-0" *ngIf="stationaryApprovedAttachments.length && stationaryApproved">
     
   
         <div  class="container-one" style="overflow: auto">
@@ -764,6 +763,7 @@
   </div>
   
     </div>
+    </div>
 </div>
 
 <div class="custome-table " *ngIf="!pendingStationary">
@@ -801,14 +801,14 @@
       </tbody>
   </table>
 
-  <div class="row">
-      <div class="col-md-12">
+  <div class="row r-m-0">
+      <div class="col-md-12 c-p-0">
         <div class="dynamic-common-form">
           <label class="dynamic-label" for="remarks">Requirement Description<span class="star">*</span> </label>
           <textarea id="remarks" rows="6" disabled [(ngModel)]="reasonOfRequest" style="height: auto;"></textarea>
         </div>
       </div>
-      <div class="col-md-12" *ngIf="candidateAttachments.length">
+      <div class="col-md-12 c-p-0" *ngIf="candidateAttachments.length">
 
         <div  class="container-one" style="overflow: auto">
           <div *ngFor="let file of candidateAttachments" class="custom-box-section">

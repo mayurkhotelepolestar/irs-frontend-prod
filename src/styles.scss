@@ -1433,8 +1433,8 @@ body .ui-dropdown-panel {
 .custom-t-input span.ui-multiselect-label {
   font-size: 12px !important;
   font-weight: 500;
-  height: 25px;
-  padding: 4px 2px 2px 5px !important;
+  height: 20px;
+  padding: 3px 2px 2px 5px !important;
   text-align: left;
 }
 
@@ -1442,7 +1442,11 @@ body .ui-dropdown-panel {
   border: none !important;
   border-bottom: 1px solid #a6a6a6 !important;
   position: relative;
-  top: 5px;
+  top: 0px;
+}
+
+body .ui-multiselect-panel .ui-multiselect-header .ui-multiselect-filter-container{
+  width: 80% !important;
 }
 
 .customfilter-y .ui-multiselect-label-container {
@@ -1604,11 +1608,17 @@ body .ui-paginator .ui-paginator-first, body .ui-paginator .ui-paginator-prev, b
   border-radius: 5px;
   display: inline-block;
   font-weight: 501;
-  font-size: 12px;
+  font-size: 11px;
   background-color: #ee4d63;
   color: #fff;
   text-align: center;
+  margin: 0px;
 }
+
+.view-history button.main-btn {
+  margin: 0px;
+}
+
 .successBtnClass {
   position: relative;
   width: 100%;
@@ -2007,7 +2017,7 @@ div#swal2-content{
 }
 
 .accrodian-s-scroll {
-  height: calc(100vh - 400px);
+  height: calc(100vh - 280px);
   overflow: auto;
 }
 
@@ -2054,4 +2064,13 @@ div#swal2-content{
 }
 .angular-editor-textarea{
   height: 150px !important;
+}
+
+.r-m-0 {
+  margin-top: 5px !important;
+  margin: 0px;
+}
+
+.c-p-0{
+  padding: 0px;
 }
