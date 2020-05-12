@@ -1175,13 +1175,22 @@ this.stationaryApiData.push(obj2);
       this.typeRaiseRequest=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)}).type;
       else
       this.typeRaiseRequest=2;
-      // let type=1;
-      // this.dropdownForm.newForm.controls['type'].disable();
+      
       this.dropdownForm.newForm.controls['category'].disable();
     
     if(this.typeRaiseRequest==1){
+      if(this.apiData.length){
+        let duplicateSubCat=_.findWhere(this.apiData, {subcategory:(this.dropdownForm.newForm.controls['sub_category'].value)});
+        
+        if(duplicateSubCat){
+          this.toasterService.showToaster('error','Not allowed to add sub category which is already choosen.');
+          return;
+        }
+        
+      }
       this.dropdownForm.newForm.controls['location'].disable();
       this.showTotalCostRow=true;
+      if(!this.tableHeader.length)
       this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost"];
       let obj={};
       let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
