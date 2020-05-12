@@ -347,6 +347,10 @@ nav.custom-nav ul li a i {
     box-shadow: none;
 }
 
+.ad-lef-m nav.custom-nav ul li {
+    text-align: center;
+}
+
  button.main-btn {
     border: none;
 /*    background: linear-gradient(5deg, #494d94 0%, rgb(120, 126, 255));
