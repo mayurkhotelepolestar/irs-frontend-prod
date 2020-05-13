@@ -25,7 +25,7 @@ a:hover{
 }
 
 a.logo {
-    padding: 10px 2px;
+    padding: 0px 2px 13px;
     display: block;
 }
 
@@ -35,7 +35,7 @@ a.logo {
     background-color: #1b5ea7;
     z-index: 10;
     position: relative;
-    margin: 11px 0px 25px;
+    margin: 0px 0px 10px;
 }
 
 .custom-nav .side-menu {
@@ -204,7 +204,7 @@ nav.custom-nav ul li a i {
 
 
 .custom-header-section {
-    padding: 26px 0px;
+    padding: 12px 0px;
     border-bottom: 1px solid #e0dede;
 }
 
@@ -265,7 +265,7 @@ nav.custom-nav ul li a i {
 
 .middle-section {
     background: #fcfcfc;
-    padding: 15px;
+    padding: 10px;
     border-radius: 10px;
 }
 
@@ -677,6 +677,20 @@ div#sidebar-content ul li a {
 
 div#sidebar-content ul li a i {
     margin-right: 6px;
+}
+
+.pdf-scroll-ty {
+    width: 100%;
+    overflow: auto;
+    width: max-content;
+    display: flex;
+    margin: 6px 10px;
+}
+
+.pdf-s-bg {
+    background: #f7f7f7;
+    padding: 9px;
+    border: 1px solid #ddd;
 }
 
 
