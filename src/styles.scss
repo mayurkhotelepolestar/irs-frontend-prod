@@ -1976,6 +1976,10 @@ div#swal2-content{
   text-align: right;
 }
 
+.custom-y-md{
+  height: calc(100vh - 139px);
+}
+
 .opmhj .ui-dropdown-label-container label {
     font-size: 12px !important;
     padding: 8px !important;
@@ -1986,7 +1990,7 @@ div#swal2-content{
 }
 
 .view-history-tyopvb{
-  margin-bottom: 10px;
+  margin-top: 15px;
 }
 
 .view-history-tyopvb{
@@ -2100,7 +2104,7 @@ div#swal2-content{
 
 
 .custome-table-b {
-    height: calc(100vh - 235px);
+    height: calc(100vh - 258px);
     overflow: auto;
     margin-bottom: 10px;
 }
@@ -2128,4 +2132,128 @@ div#swal2-content{
 
   .opmhj .ui-dropdown{
     min-width: 100%;
+  }
+
+  .add-btn-sc{
+    padding:0px;
+    margin-top: 16px;
+  }
+
+  .rowertyuiop {
+    width: max-content;
+    display: flex;
+}
+
+  .custom-col-scroll {
+      overflow: auto;
+  }
+
+
+  @media(max-width:800px){
+    .custom-m-scroll-menu{
+      overflow: auto;
+    }
+
+    .popup-master-project-tyu ul{
+      width: max-content;
+      background: transparent;
+      border-bottom: 1px solid #fff; 
+    }
+
+    .custom-btn{
+      display: inline-flex;
+    }
+
+    .custom-y-md{
+      height: auto;
+    }
+
+    .right-content-section{
+      min-height: auto;
+    }
+
+    .user .ui-table .ui-table-scrollable-wrapper{
+      height: auto !important;
+      margin-bottom: 5px;
+    }
+
+    
+
+    .add-btn-sc {
+      padding: 0px 15px;
+      margin: 2px 0px 10px;
+    }
+
+    .custom-table-scroll {
+      overflow: auto;
+  }
+  
+    .custom-table-scroll table th {
+      min-width: 100px !important;
+    }
+
+    .upload-inn-section p{
+      font-size: 11px;
+    }
+
+    button.main-btn{
+      margin-right: 15px;
+    }
+
+    .view-history-tyopvb{
+      margin: 10px 0px 20px;
+    }
+
+    .view-history-tyopvb button {
+      margin-right: 0px;
+  }
+
+  .custome-table-b{
+    height: auto;
+  }
+
+  .tiopkl{
+    margin-bottom: 20px;
+  }
+
+  .select-level-section .col-md-4 {
+    margin-top: 15px;
+}
+
+.view-history{
+  margin: 15px 0px;
+  text-align: right;
+}
+
+.custome-table.fdafdnhf{
+  max-height: unset !important;
+}
+
+.custom-table-section tr > th{
+  font-size: 11px;
+}
+
+.custom-btn{
+  width: auto;
+}
+
+  }
+
+  @media(max-width:767px){
+    .breadcrumbs ul li{
+      margin-left: 0px;
+    }
+
+    .breadcrumbs h1{
+      padding-bottom: 8px;
+    }
+
+    .custom-search-table input {
+      width: 100%;
+  }
+
+  .custom-search-table{
+    width: 50%;
+  }
+
   }

@@ -1,7 +1,7 @@
 <!-- --------------------------------Approve Request------------------------------>
 <div *ngIf="showApproveRequest">
 <div class="row">
-  <div class="col-md-10">
+  <div class="col-lg-10 col-md-9">
     <div class="custome-table e" *ngIf="raisedByUserData.length" style="height: auto; overflow: inherit;">
       <table *ngIf="raisedByUserData.length;">
           <thead>
@@ -25,7 +25,7 @@
     
     </div>
   </div>
-  <div class="col-md-2" *ngIf="approverTableData && approverTableData.length">
+  <div class="col-lg-2 col-md-3" *ngIf="approverTableData && approverTableData.length">
     <div class="view-history 12">
     <button type="button" (click)="viewHistory();" class="main-btn">
       Approval History
@@ -93,7 +93,7 @@
 
       <div class="col-md-4" *ngIf="attachmentFiles.length">
         		
-        <div class="card-element expanded-element" style="padding-top:10px;">
+        <div class="card-element expanded-element">
           <div class="row stats">
             
             <div class="col-sm-12 col-md-12">
@@ -102,13 +102,12 @@
                 <div class="col-md-12">
 
                   <div class="row">
-                    <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center"
-                      style="height:auto;padding:10px">
-                      <div class="col-md-12">
+                    <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center">
+                      <div class="col-md-122">
                         <div class="body">
                           <div class="custom-col-scroll">
-                            <div class="row" style="margin: 0px -10px;">
-                              <div class="col-md-2 text-center" *ngFor="let image of attachmentFiles;let i= index">
+                            <div class="rowertyuiop" style="margin: 0px -10px;">
+                              <div class="" *ngFor="let image of attachmentFiles;let i= index" style="margin-right: 20px;">
                                 <div class="custom-box-inner" style="min-height: 127px;">
                                  
                                   
@@ -185,7 +184,7 @@
         </div>     
 
 <div class="custome-table fdafdnhf" *ngIf="pendingStationary">
-  
+  <div class="custom-table-scroll tiopkl">
   <table *ngIf="stationaryTableData.length;">
       <thead>
           <tr>
@@ -226,10 +225,8 @@
             </td>
         </tr>
     </tbody>
-     
-    
   </table>
-
+</div>
   
 
   <div class="row">
@@ -267,7 +264,7 @@
 
     <div class="col-md-4" *ngIf="attachmentFilesStationary.length && stationaryApproved">
         		
-      <div class="card-element expanded-element" style="padding-top:10px;">
+      <div class="card-element expanded-element">
         <div class="row stats">
           
           <div class="col-sm-12 col-md-12">
@@ -276,13 +273,12 @@
               <div class="col-md-12">
 
                 <div class="row">
-                  <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center"
-                    style="height:auto;padding:10px">
-                    <div class="col-md-12">
+                  <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center">
+                    <div class="col-md-122">
                       <div class="body">
                         <div class="custom-col-scroll">
-                          <div class="row" style="margin: 0px -10px;">
-                            <div class="col-md-2 text-center" *ngFor="let image of attachmentFilesStationary;let i= index">
+                          <div class="rowertyuiop" style="margin: 0px -10px;">
+                            <div class="" *ngFor="let image of attachmentFilesStationary;let i= index" style="margin-right: 20px;">
                               <div class="custom-box-inner" style="min-height: 127px;">
                                
                                 
@@ -415,7 +411,7 @@
 <!-------------------------------------User View------------------------------>
 <div *ngIf="showUserView">
   <div class="row ">
-    <div class="col-md-10">
+    <div class="col-lg-10 col-md-9">
       <div class="custome-table e" *ngIf="raisedByUserData.length" style="height: auto; overflow: inherit;">
         <table>
             <thead>
@@ -439,7 +435,7 @@
       
       </div>
     </div>
-  <div class="col-md-2" *ngIf="approverTableData && approverTableData.length">
+  <div class="col-lg-2 col-md-3" *ngIf="approverTableData && approverTableData.length">
     <div class="view-history-tyopvb text-right">
     <button type="button" (click)="viewHistory();" class="main-btn">
       Approval History 
@@ -467,6 +463,7 @@
   
           
   <div class="custome-table f" style="height: auto;">
+    <div class="custom-table-scroll tiopkl">
     <table *ngIf="tableData.length;">
         <thead>
             <tr>
@@ -498,7 +495,7 @@
             </tr>
         </tbody>
     </table>
-
+    </div>
     <div class="row r-m-0">
         <div class="col-md-12 c-p-0">
           <div class="dynamic-common-form">
@@ -510,7 +507,7 @@
 
  <div class="col-md-12 c-p-0" *ngIf="attachmentFiles.length">
         		
-  <div class="card-element expanded-element" style="padding-top:10px;">
+  <div class="card-element expanded-element">
     <div class="row stats">
       
       <div class="col-sm-12 col-md-12">
@@ -519,13 +516,12 @@
           <div class="col-md-12">
 
             <div class="row">
-              <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center"
-                style="height:auto;padding:10px">
-                <div class="col-md-12">
+              <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center" >
+                <div class="col-md-122">
                   <div class="body">
                     <div class="custom-col-scroll">
-                      <div class="row" style="margin: 0px -10px;">
-                        <div class="col-md-2 text-center" *ngFor="let image of attachmentFiles;let i= index">
+                      <div class="rowertyuiop" style="margin: 0px -10px;">
+                        <div class="" *ngFor="let image of attachmentFiles;let i= index" style="margin-right: 20px;">
                           <div class="custom-box-inner" style="min-height: 127px;">
                            
                             
@@ -582,6 +578,7 @@
           
   
   <div class="custome-table a" *ngIf="pendingStationary" >
+    <div class="custom-table-scroll tiopkl">
     <table *ngIf="stationaryTableData.length;">
         <thead>
             <tr>
@@ -626,6 +623,7 @@
        
       
     </table>
+    </div>
   
   
     <div class="row r-m-0" style="margin-top: 20px;">
@@ -641,7 +639,7 @@
 
         <div class="col-md-4 c-p-0" *ngIf="attachmentFilesStationary.length && stationaryApproved">
         		
-          <div class="card-element expanded-element" style="padding-top:10px;">
+          <div class="card-element expanded-element">
             <div class="row stats">
               
               <div class="col-sm-12 col-md-12">
@@ -650,13 +648,12 @@
                   <div class="col-md-12">
     
                     <div class="row">
-                      <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center"
-                        style="height:auto;padding:10px">
-                        <div class="col-md-12">
+                      <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center">
+                        <div class="col-md-122">
                           <div class="body">
                             <div class="custom-col-scroll">
-                              <div class="row" style="margin: 0px -10px;">
-                                <div class="col-md-2 text-center" *ngFor="let image of attachmentFilesStationary;let i= index">
+                              <div class="rowertyuiop" style="margin: 0px -10px;">
+                                <div class="" *ngFor="let image of attachmentFilesStationary;let i= index" style="margin-right: 20px;">
                                   <div class="custom-box-inner" style="min-height: 127px;">
                                    
                                     
@@ -709,6 +706,7 @@
 
 <div class="custome-table" *ngIf="!pendingStationary">
   <div class="custome-table-b">
+  <div class="custom-table-scroll tiopkl">
   <table *ngIf="tableData.length;">
       <thead>
           <tr>
@@ -740,7 +738,7 @@
           </tr>
       </tbody>
   </table>
-
+</div>
   <div class="row r-m-0">
       <!-- <div class="col-md-7 c-p-0"> -->
         <div [ngClass]="attachmentFiles.length?'col-md-7 c-p-0':'col-md-12 c-p-0'">
@@ -752,7 +750,7 @@
 
 
       <div class="col-md-5" *ngIf="attachmentFiles.length">
-        <div class="card-element expanded-element" style="padding-top:10px;">
+        <div class="card-element expanded-element">
           <div class="row stats">
             
             <div class="col-sm-12 col-md-12">              
@@ -761,13 +759,12 @@
                 <div class="col-md-12">                  
                   
                   <div class="row">
-                    <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center"
-                      style="height:auto;padding:10px">
-                      <div class="col-md-12">
+                    <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center">
+                      <div class="col-md-122">
                         <div class="body">
                           <div class="custom-col-scroll">
-                            <div class="row" style="margin: 0px -10px;">
-                              <div class="col-md-2 text-center" *ngFor="let image of attachmentFiles;let i= index">
+                            <div class="rowertyuiop">
+                              <div class="" *ngFor="let image of attachmentFiles;let i= index" style="margin-right: 20px;">
                                 <div class="custom-box-inner" style="min-height: 127px;">                                 
                                   
                                   <img [src]="image?.blob" width="100" height="100"
@@ -834,13 +831,13 @@
     <app-dynamic-form #dropdownForm [formField]="formFieldDropdownArray" class="form-dynamic">
     </app-dynamic-form>
   </div>
-  <div class="col-md-1" *ngIf="!hideAddBtn" style="padding:0px; margin-top: 16px;">
+  <div class="col-md-1 add-btn-sc" *ngIf="!hideAddBtn">
     <button (click)="raiseProcurement()"  type="button" class="main-btn dynamic-button" style="padding: 8px 15px;">
       <i class="fas fa-plus-circle"></i>
       <span>Add</span>
     </button>
   </div>
-  <div class="col-md-1" *ngIf="hideAddBtn" style="padding:0px; margin-top: 16px;">
+  <div class="col-md-1 add-btn-sc" *ngIf="hideAddBtn">
     <button (click)="requestRaised=false;typeRaiseRequest=0; dropdownForm.newForm.controls['category'].enable(); dropdownForm.newForm.controls['location'].enable(); dropdownForm.newForm.reset();hideAddBtn= !hideAddBtn;"  type="button" class="cancel-btn dynamic-button" style="padding: 8px 15px;">
       <i class="fas fa-sync" style="margin-right: 5px; font-size: 12px;"></i>
       <span>Reset</span>
@@ -871,6 +868,7 @@
 
 <div class="custome-table c" *ngIf="requestRaised">
   <div class="custom-n-ghjg">
+    <div class="custom-table-scroll">
     <table *ngIf="tableData.length;">
         <thead>
             <tr>
@@ -916,6 +914,7 @@
             </tr>
         </tbody>
     </table>
+  </div>
 
     <div class="remarks-upload-section">
     <div class="row">
