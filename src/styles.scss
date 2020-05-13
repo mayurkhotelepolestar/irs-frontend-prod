@@ -1649,11 +1649,11 @@ body .ui-paginator .ui-paginator-first, body .ui-paginator .ui-paginator-prev, b
 .popup-master-project-tyu ul {
   background: #f1f5f8;
   border-bottom: 1px solid #dfe4e8;
-  margin-bottom: 15px;
+  margin-bottom: 5px;
 }
 
 .popup-master-project-tyu ul li a {
-  padding: 12px 20px;
+  padding: 10px 20px;
   color: #191919;
   font-weight: 600;
   font-size: 13px;
@@ -1861,7 +1861,7 @@ body .ui-widget{
   }
 
   .user .ui-table .ui-table-scrollable-wrapper{
-    height: calc(100vh - 265px) !important;
+    height: calc(100vh - 225px) !important;
   }
   
   body .ui-chkbox .ui-chkbox-box .ui-chkbox-icon{
@@ -1872,15 +1872,15 @@ body .ui-widget{
     height: calc(100vh - 242px) !important;
   }
   .master .ui-table .ui-table-scrollable-wrapper{
-    height: calc(100vh - 325px) !important;
+    height: calc(100vh - 275px) !important;
   }
 
   .master .ui-table-scrollable-body{
-    max-height: calc(100vh - 390px) !important
+    max-height: calc(100vh - 332px) !important;
   }
 
   .user .ui-table-scrollable-body{
-    max-height: calc(100vh - 312px) !important;
+    max-height: calc(100vh - 275px) !important;
   }
 
   .copy-right {
@@ -2016,7 +2016,7 @@ div#swal2-content{
 }
 
 .accrodian-s-scroll {
-  height: calc(100vh - 280px);
+  height: calc(100vh - 240px);
   overflow: auto;
 }
 
@@ -2082,7 +2082,11 @@ div#swal2-content{
 
 
 .custome-table-b {
-    height: calc(100vh - 275px);
+    height: calc(100vh - 235px);
     overflow: auto;
     margin-bottom: 10px;
 }
+
+.ui-dropdown-label-container{
+  width: inherit !important;
+  }
