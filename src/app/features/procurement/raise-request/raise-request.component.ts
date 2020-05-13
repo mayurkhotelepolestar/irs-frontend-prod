@@ -11,6 +11,7 @@ import { environment } from 'src/environments/environment';
 import { MasterService } from 'src/app/core/services/master/master.service';
 import * as moment from 'moment';
 import { Subscription } from 'rxjs';
+import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-raise-request',
@@ -22,9 +23,12 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   sub_categoryOptions:any=[];
   projectOptions:any=[];
   locationOptions:any=[];
+  approversSubCategoryOptions:any=[];
   tableHeader:any=[];
   tableData:any=[];
   apiData:any=[];
+  raisedByUserHeader:any=[];
+  raisedByUserData:any=[];
   stationaryTableHeader:any=[];
   stationaryTableData:any=[];
   stationaryApiData:any=[];
@@ -43,6 +47,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   stationaryTotalValue:any;
   approver:string="";
   description:string="";
+  typeRaiseRequest:any;
   employeeNames:string = '';
   candidateAttachments: any=[];
   stationaryApprovedAttachments:any=[];
@@ -73,24 +78,23 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   showEmployeesField : boolean;
   historyDisplay: boolean;
   formFieldDropdownArray: FormField[] = [
-    {
-      label: 'Type',
-      placeholder: 'Type',
-      control_name: 'type',
-      inputType: 'single-select',
-      options: [{ label: 'Standard', value: '1' }, { label: 'Non-Standard', value: '2' }],
-      validations: [Validators.required, Validators.maxLength(100)],
-      field_width: 'col-md-3 col-from'
-    },
+    // {
+    //   label: 'Type',
+    //   placeholder: 'Type',
+    //   control_name: 'type',
+    //   inputType: 'single-select',
+    //   options: [{ label: 'Standard', value: '1' }, { label: 'Non-Standard', value: '2' }],
+    //   validations: [Validators.required, Validators.maxLength(100)],
+    //   field_width: 'col-md-3 col-from'
+    // },
     {
       label: 'Category',
       placeholder: 'Category',
       control_name: 'category',
       inputType: 'single-select',
       options: [],
-      disable:true,
-      validations: [Validators.required, Validators.maxLength(100)],
-      field_width: 'col-md-3 col-from'
+      validations: [Validators.required],
+      field_width: 'col-md-4'
     },
     {
       label: 'Sub Category',
@@ -100,18 +104,18 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       options: [],
       disable:true,
       validations: [],
-      field_width: 'col-md-3 col-from',
+      field_width: 'col-md-4',
       hideField: false
     },
     {
-      label: 'Location',
-      placeholder: 'Location',
+      label: 'Delivery Location',
+      placeholder: 'Delivery Location',
       control_name: 'location',
       inputType: 'single-select',
       options: [],
       disable:true,
       validations: [Validators.required],
-      field_width: 'col-md-3 col-from',
+      field_width: 'col-md-4',
       hideField: false
     },
   ];
@@ -151,10 +155,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   showProjectField: boolean;
   project: any;
   headerData: any;
+  orgHeaderData:any;
   headerSub: Subscription;
   currentArrowStatus: string;
 
-  constructor(private globalService:GlobalService,private masterService: MasterService,private toasterService:ToasterService,private sweetAlert:SweetAlertService, 
+  constructor(private globalService:GlobalService,private masterService: MasterService,private toasterService:ToasterService,private sweetAlert:SweetAlertService, protected sanitizer: DomSanitizer,
     private router: Router,private route:ActivatedRoute,public authInfo: AuthService) {
 
     this.route.params.subscribe(
@@ -174,6 +179,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           console.log("url raise iss",url);
           this.showRaiseRequest=true;
           this.showArrowData=false;
+          this.getDropdownData('category');
           this.getDropdownData('project','');
         }          
         else if(url && url[0].path == "view-request")
@@ -197,9 +203,12 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       });
 
       this.headerSub = this.authInfo.headerData.subscribe(val =>{
-        console.log(val, "1111111111111");
-        this.headerData = val && Object.values(val[2])
-        
+        if(val){
+          console.log(val, "1111111111111");
+          this.headerData = val && Object.values(val[2]);
+          this.orgHeaderData=this.headerData;
+          console.log("headerData iss",this.orgHeaderData[0]);
+        }        
       })
 
     		
@@ -233,6 +242,16 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       this.globalService.putRequest('procurement/getRaiseDataId',{id:this.id}).subscribe(
       (response:any)=>{    
         if(response && response.sc==1){ 
+
+          if(response.result[2].length){
+            this.raisedByUserHeader=["Raised by","Raised on","Delivery location"];
+            this.raisedByUserData.push(response.result[2][0].raised_by_name);
+            let raiseDate=response.result[2][0].raise_time && moment(response.result[2][0].raise_time).format("DD-MM-YYYY");
+            this.raisedByUserData.push(raiseDate);
+            this.raisedByUserData.push(response.result[2][0].location_name);
+            
+            
+          }
 
           if(response.result[1].length){            
 
@@ -278,31 +297,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           let attachments=response.result[2][0].filepath && response.result[2][0].filepath.split(',');
 
           if(attachments && attachments.length){
-
+          this.candidateAttachments = _.map(attachments, image => {
+            let type = (image.split('.')[image.split('.').length - 1]).toLowerCase();
+            return this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image))
+          });          
           
-
-          _.each(attachments,item=>{
-            let obj={};
-            obj["name"]=item;
-            this.candidateAttachments.push(obj);
-
-          })
-
-          // this.candidateAttachments=
-          _.each(this.candidateAttachments,item=>{
-            let image =  this.getExtension(item.name);
-            item["filename"]=image;
-            if(image == 'png' || image=='jpg' || image=='jpeg'){
-              // this.getImagePath(item).then((val)=> {
-              //   item.filepathimage = val || '';
-              //   })
-              // let imgPath=environment.apiUrl+item;
-              // this.propertyDetails.push({path : item, blob: imgPath});
-              item["filepathimage"]=environment.apiUrl+item.name;
-            }
-            });
-
-            console.log("candidateAttachments iss",this.candidateAttachments);
           }
           this.arrowData=[];
           let initObj={levelname:"Raised",approver:""};
@@ -387,37 +386,17 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 }
 
                 if(response.result[1].length){
-
-
                   this.stationaryApprovedAttachments=[];
 
           let attachments=response.result[1][0].filepath && response.result[1][0].filepath.split(',');
 
-          if(attachments && attachments.length){
+          if(attachments && attachments.length){            
 
-          
-          _.each(attachments,item=>{
-            let obj={};
-            obj["name"]=item;
-            this.stationaryApprovedAttachments.push(obj);
+          this.stationaryApprovedAttachments = _.map(attachments, image => {
+            let type = (image.split('.')[image.split('.').length - 1]).toLowerCase();
+            return this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image))
+          });          
 
-          })
-
-          // this.stationaryApprovedAttachments=
-          _.each(this.stationaryApprovedAttachments,item=>{
-            let image =  this.getExtension(item.name);
-            item["filename"]=image;
-            if(image == 'png' || image=='jpg' || image=='jpeg'){
-              // this.getImagePath(item).then((val)=> {
-              //   item.filepathimage = val || '';
-              //   })
-              // let imgPath=environment.apiUrl+item;
-              // this.propertyDetails.push({path : item, blob: imgPath});
-              item["filepathimage"]=environment.apiUrl+item.name;
-            }
-            });
-
-            console.log("stationaryApprovedAttachments iss",this.stationaryApprovedAttachments);
           }
 
 
@@ -490,119 +469,18 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
           if(attachments && attachments.length){
 
+            this.stationaryApprovedAttachments = _.map(attachments, image => {
+              let type = (image.split('.')[image.split('.').length - 1]).toLowerCase();
+              return this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image))
+            }); 
           
-          _.each(attachments,item=>{
-            let obj={};
-            obj["name"]=item;
-            this.stationaryApprovedAttachments.push(obj);
-
-          })
-
-          // this.stationaryApprovedAttachments=
-          _.each(this.stationaryApprovedAttachments,item=>{
-            let image =  this.getExtension(item.name);
-            item["filename"]=image;
-            if(image == 'png' || image=='jpg' || image=='jpeg'){
-              // this.getImagePath(item).then((val)=> {
-              //   item.filepathimage = val || '';
-              //   })
-              // let imgPath=environment.apiUrl+item;
-              // this.propertyDetails.push({path : item, blob: imgPath});
-              item["filepathimage"]=environment.apiUrl+item.name;
-            }
-            });
-
-            console.log("stationaryApprovedAttachments iss",this.stationaryApprovedAttachments);
           }
 
-
-
                 }
-
-                // let obj2={subcategory:item.id, value: item.price, unit: "1",remarks:""};
-                // this.stationaryApiData.push(obj2);
-
               }
             }
 
-          //   if(response.result[2][0].category_name=='Device'){
-          //     if(response.result[1].length==1){
-          //       if(response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending"){
-          //         this.pendingStationary=true;
-          //         this.stationaryApiData=[];
-          //         this.stationaryTableData=[];
-                  
-          //       }
-
-          //       if(response.result[0].length){
-
-          //         response.result[1][0].approvar_level_name!="COST ADMIN 1" ? this.stationaryApproved=true : null;
-          //         response.result[1][0].approvar_level_name!="COST ADMIN 1" ? this.createStationaryData=true : null;
-
-          //         this.stationaryTableHeader=["S.No.","Name","Value","Remarks","Unit","Cost per unit","Total Cost"];
-          //         _.each(response.result[0], (item,index) => {
-          //           item.value = item.value || 1;
-          //           item.price = item.price || 1;
-          //         let obj={};
-          //         obj["1S.No."]=index+1;
-          //         obj["2Name"]=item.subcategory_name;
-          //         obj["3Value"]=item.value;
-          //         obj["4Remarks"]=item.remark;
-          //         obj["5Unit"]=1;
-          //         obj["6Cost Per Unit"]=item.value;
-          //         obj["7Total Cost"]=item.price ; 
-          //         // obj['id'] = item.id;
-            
-          //         this.stationaryTableData.push(obj);
-                 
-          //       })
-          //       this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
-            
-          //       }
-
-          //       if(response.result[1].length){
-
-
-          //         this.stationaryApprovedAttachments=[];
-
-          // let attachments=response.result[1][0].filepath && response.result[1][0].filepath.split(',');
-
-          // if(attachments && attachments.length){
-
-          
-          // _.each(attachments,item=>{
-          //   let obj={};
-          //   obj["name"]=item;
-          //   this.stationaryApprovedAttachments.push(obj);
-
-          // })
-
-          // // this.stationaryApprovedAttachments=
-          // _.each(this.stationaryApprovedAttachments,item=>{
-          //   let image =  this.getExtension(item.name);
-          //   item["filename"]=image;
-          //   if(image == 'png' || image=='jpg' || image=='jpeg'){
-          //     // this.getImagePath(item).then((val)=> {
-          //     //   item.filepathimage = val || '';
-          //     //   })
-          //     // let imgPath=environment.apiUrl+item;
-          //     // this.propertyDetails.push({path : item, blob: imgPath});
-          //     item["filepathimage"]=environment.apiUrl+item.name;
-          //   }
-          //   });
-
-          //   console.log("stationaryApprovedAttachments iss",this.stationaryApprovedAttachments);
-          // }
-
-
-
-          //       }
-
-          //       // let obj2={subcategory:item.id, value: item.price, unit: "1",remarks:""};
-          //       // this.stationaryApiData.push(obj2);
-
-          //     }
-          //   }
+         
             this.isInfraSelected=true;
             this.tableHeader=[];
             this.tableData=[];
@@ -793,7 +671,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       this.standardReasonRequired = false;
 
     // this.approversDataArray
-    if(this.isCurrentcostAdmin && !this.costAdminVendorCode && !this.costAdminGLCode){
+    if(this.isCurrentcostAdmin && !this.costAdminVendorCode){
       this.standardReasonRequired = true;
       return
     } else {
@@ -883,66 +761,41 @@ getImagePath(path){
             });
           }
 
-          console.log(this.currentArrow, "888888");
+          if(response.result[1].length){            
 
-          // let filesData = response.result[2][0].filepath && response.result[2][0].filepath.split(',');
-          // this.candidateAttachments = [];
+            _.each(response.result[1],(item, index)=>{
+              let obj={};
+              obj["name"]=item.approver_name;
+              obj["date"]=item.approvalDate && moment(item.approvalDate).format("DD-MM-YYYY");
+              obj["level"]=item.approvar_level_name;
+              obj["remark"]=item.remark;
+              obj["status"]=item.approval_status_name;
+
+              if(item.approvar_level_name == 'COST ADMIN 1' && item.approver_id == this.authInfo.userInfo.value.id && item.iscurrent)
+                this.isCurrentcostAdmin = true;
+
+                if(item.iscurrent){
+                  this.currentArrow = index;
+                    if(index > 1)
+                      this.currentArrowStatus = `${item.approval_status_name} by ${item.approvar_level_name}`
+                }
+
+              this.approverTableData.push(obj);
+              
+            });
+          }
+
           
-          // if (filesData && filesData.length) {
-          //   _.each(filesData, item => {
-          //     let imgPath=environment.apiUrl+item;
-          //     this.candidateAttachments.push({path : item, blob: imgPath});
-          //   });
-          // }
-
-
           let attachments=response.result[2][0].filepath && response.result[2][0].filepath.split(',');
 
           if(attachments && attachments.length){
 
+          this.candidateAttachments = _.map(attachments, image => {
+            let type = (image.split('.')[image.split('.').length - 1]).toLowerCase();
+            return this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image))
+          });
           
-
-          _.each(attachments,item=>{
-            let obj={};
-            obj["name"]=item;
-            this.candidateAttachments.push(obj);
-
-          })
-
-          // this.candidateAttachments=
-          _.each(this.candidateAttachments,item=>{
-            let image =  this.getExtension(item.name);
-            item["filename"]=image;
-            if(image == 'png' || image=='jpg' || image=='jpeg'){
-              // this.getImagePath(item).then((val)=> {
-              //   item.filepathimage = val || '';
-              //   })
-              // let imgPath=environment.apiUrl+item;
-              // this.propertyDetails.push({path : item, blob: imgPath});
-              item["filepathimage"]=environment.apiUrl+item.name;
-            }
-            });
-
-            console.log("candidateAttachments iss",this.candidateAttachments);
           }
-
-          // let initObj={levelname:"Raised",approver:""};
-          // this.arrowData.push(initObj);
-      
-          // _.each(response.result[1],item=>{
-          //   let obj={};
-          //   obj["level"]=item.approvar_level_id;
-          //   obj["levelname"]=item.approvar_level_name;
-          //   let str1=item.approver_name;
-          //   let str2=item.approval_status_name?item.approval_status_name:"Pending";
-          //   obj["approver"]=str1.concat('(',str2,')');
-          //   this.arrowData.push(obj);
-          // });
-
-          // console.log("arrow data",this.arrowData);
-          
-
-          // this.approver=this.arrowData[0].approver;
 
         if(this.viewType==1){
           this.showTotalCostRow=true;
@@ -972,7 +825,7 @@ getImagePath(path){
 
 
 
-            if(response.result[2][0].category_name=='Consummables' && finalApproval=="Approved"){
+            if(response.result[2][0].category_name=='Consummables' && finalApproval!="Pending"){
 
               this.stationaryReasonOfRequest=response.result[1][0].remark;
 
@@ -1012,21 +865,10 @@ getImagePath(path){
           let attachments=response.result[1][0].filepath && response.result[1][0].filepath.split(',');
 
           if(attachments && attachments.length){
-
-          
-          _.each(attachments,item=>{
-            let obj={};
-            obj["name"]=item;
-            this.stationaryApprovedAttachments.push(obj);
-
-          })
-          _.each(this.stationaryApprovedAttachments,item=>{
-            let image =  this.getExtension(item.name);
-            item["filename"]=image;
-            if(image == 'png' || image=='jpg' || image=='jpeg'){
-              item["filepathimage"]=environment.apiUrl+item.name;
-            }
-            });
+            this.stationaryApprovedAttachments = _.map(attachments, image => {
+              let type = (image.split('.')[image.split('.').length - 1]).toLowerCase();
+              return this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image))
+            }); 
           }
                 }
 
@@ -1106,27 +948,49 @@ getMasterData(master,categoryName?) {
       if(categoryName && categoryName == 'New Recruit'){
         this.data = _.filter(this.data,item=> (item.category_name != 'Consummables' && item.category_name != 'Infra'))
       }
-      _.each(this.data, (item,index) => {
-        this.stationaryTableHeader=["S.No.","Name","Value","Remarks","Unit","Cost per unit","Total Cost"];
-      let obj={};
-      obj["1S.No."]=index+1;
-      obj["2Name"]=item.name;
-      obj["3Value"]=item.price;
-      obj["4Remarks"]="";
-      obj["5Unit"]="1";
-      obj["6Cost Per Unit"]=item.price;
-      obj["7Total Cost"]=item.price?item.price:0; 
-      // console.log("price iss iss3",item.price);
-
-      this.stationaryTableData.push(obj);
-      this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
-
-      let obj2={subcategory:item.id, value: item.price, unit: "1",remarks:""};
-      this.stationaryApiData.push(obj2);
-      })
+      _.each(this.data, item => {
+        item.value = item.id && item.id.toString();
+        item.label = item.name;
+      });
+      // let options = JSON.parse(JSON.stringify(this.data));
+      this.approversSubCategoryOptions=this.data;
+      console.log("approversSubCategoryOptions iss",this.approversSubCategoryOptions);
+      
     }
   )
     .catch(err => err)
+}
+
+onItemSelection(value){
+  console.log("val iss",value);
+  this.stationaryTableData=[];
+  this.stationaryApiData=[];
+  if(value && value.length){
+if(!this.stationaryTableHeader.length){
+  this.stationaryTableHeader=["S.No.","Name","Value","Remarks","Unit","Cost per unit","Total Cost"];
+}
+
+
+    _.each(value, (item) => {
+      let obj3={};
+      let obj=_.findWhere(this.approversSubCategoryOptions, {value:item});
+      console.log("optionSel iss",obj);
+      obj3["1S.No."]=this.stationaryTableData.length+1;
+      obj3["2Name"]=obj.name;
+obj3["3Value"]=obj.price;
+obj3["4Remarks"]="";
+obj3["5Unit"]="1";
+obj3["6Cost Per Unit"]=obj.price;
+obj3["7Total Cost"]=obj.price?obj.price:0; 
+// console.log("price iss iss3",obj.price);
+
+this.stationaryTableData.push(obj3);
+this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
+
+let obj2={subcategory:obj.id, value: obj.price, unit: "1",remarks:""};
+this.stationaryApiData.push(obj2);
+    });
+  }  
 }
 
   onLevelClick(i,level){
@@ -1137,73 +1001,23 @@ getMasterData(master,categoryName?) {
       this.getMasterData('stationary');
 
     }
-    // this.tableData=[];
     this.approver=this.arrowData[i].approver;
     this.currentArrow=i;
-    // if(i==0){
-    //   this.tableData=this.raisedTableData;
-    //   this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
-    
-    // }
-    // else{
-    //   if(this.viewType==1){
-    //     this.showTotalCostRow=true;
-    //     _.each(this.apiData,item =>{
-    //       if(level==item.level){
-    //         let obj={};
-    //         obj["1S.No."]=this.tableData.length+1;
-    //         obj["2Category"]=item.category_name;
-    //         obj["3Sub Category"]=item.subcategory_name;
-    //         obj["4Location"]=item.location_name;
-    //         obj["5Value"]=item.value;
-    //         obj["6Unit"]=item.unit;
-    //         obj["7Total Cost"]=item.price; 
-    //         this.tableData.push(obj);
-    //       }          
-    //     });                 
-    //     this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
-  
-    //   }
-    //   else{
-
-    //     this.showTotalCostRow=false;
-    //     if(this.apiData[0].category_name=='Infra' || this.apiData[0].category_name=='New Recruit'){
-    //       this.isInfraSelected=true;
-    //       this.tableHeader=[];
-    //       this.tableData=[];
-    //       this.apiData=[];
-    //     }
-    //     else{            
-    //       this.tableHeader=["S.No.","Category","Sub Category","Location","Description"];
-          
-    //       _.each(this.apiData,item =>{
-    //         let obj={};
-    //         obj["1S.No."]=this.tableData.length+1;
-    //         obj["2Category"]=item.category_name;
-    //         obj["3Sub Category"]=item.subcategory_name;
-    //         obj["4Location"]=item.location_name;
-    //         obj["5Description"]=item.description;
-    //         this.tableData.push(obj);
-    //       });         
-    //       this.raisedTableData=this.tableData;    
-    //     }
-  
-    //   }
-    // }
+   
   }
 
   ngAfterViewInit(){
-    this.dropdownForm.newForm.controls['type'].valueChanges.subscribe((val) => {
-      if(val){
-        this.getDropdownData('category',val);
-        this.dropdownForm.newForm.controls['category'].enable();
-      }
-      else{
-        this.dropdownForm.newForm.controls['category'].disable();
-        this.dropdownForm.newForm.controls['sub_category'].disable();
-        this.dropdownForm.newForm.controls['location'].disable();
-      }
-    });
+    // this.dropdownForm.newForm.controls['type'].valueChanges.subscribe((val) => {
+    //   if(val){
+    //     this.getDropdownData('category',val);
+    //     this.dropdownForm.newForm.controls['category'].enable();
+    //   }
+    //   else{
+    //     this.dropdownForm.newForm.controls['category'].disable();
+    //     this.dropdownForm.newForm.controls['sub_category'].disable();
+    //     this.dropdownForm.newForm.controls['location'].disable();
+    //   }
+    // });
     this.dropdownForm.newForm.controls['category'].valueChanges.subscribe((val) => {
       if(val){
         let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
@@ -1218,7 +1032,7 @@ getMasterData(master,categoryName?) {
 
         /****shuchi code ends  *****/
         
-        if((categorySel=='Infra' || categorySel=='New Recruit') && this.dropdownForm.newForm.controls['type'].value==2){
+        if(categorySel=='New Recruit'){
           this.dropdownForm.newForm.controls['sub_category'].clearValidators();
           this.dropdownForm.newForm.controls['sub_category'].updateValueAndValidity();
           this.getDropdownData('masterdata','location');
@@ -1250,9 +1064,30 @@ getMasterData(master,categoryName?) {
     });
     this.dropdownForm.newForm.controls['sub_category'].valueChanges.subscribe((val) => {
       if(val){
-        this.getDropdownData('masterdata','location');
-        if(this.url == 'raise-request' && this.tableData.length == 0)
-          this.dropdownForm.newForm.controls['location'].enable();
+        // if(this.typeRaiseRequest){
+          let level=_.findWhere(this.sub_categoryOptions, {value:val}).level;
+          if(level && level==2){
+            this.headerData=this.orgHeaderData;
+          }
+          else{
+            let data=this.orgHeaderData[0];
+            if(data){
+              this.headerData=data.split(',');
+              console.log("head iss",this.headerData);
+              
+            }
+          }
+        //   if(type!=this.typeRaiseRequest){
+        //     this.toasterService.showToaster('error','Not allowed to add sub category of different types.');
+        //     return;
+        //   }
+          
+        // }
+        // else{
+          this.getDropdownData('masterdata','location');
+          if(this.url == 'raise-request' && this.tableData.length == 0)
+            this.dropdownForm.newForm.controls['location'].enable();
+        // }
       }
       else{
         this.dropdownForm.newForm.controls['location'].disable();
@@ -1263,7 +1098,7 @@ getMasterData(master,categoryName?) {
   getDropdownData(masterType,type?){
     let obj={};
     if(masterType=="category"){
-      obj= {'masterType':masterType,'type':type};
+      obj= {'masterType':masterType};
     }
     else if(masterType=="sub_category"){
       obj= {'masterType':masterType,'category':type};
@@ -1292,8 +1127,10 @@ getMasterData(master,categoryName?) {
             });
             let options = JSON.parse(JSON.stringify(response.result));
 
-            if(masterType == 'vendor')
+            if(masterType == 'vendor'){
               this.vendorList = JSON.parse(JSON.stringify(response.result));
+              return;
+            }
 
             if(masterType=="project"){
               this.projectOptions=[...options];
@@ -1333,15 +1170,39 @@ getMasterData(master,categoryName?) {
   raiseProcurement(){
     
     if(this.dropdownForm && this.dropdownForm.newForm.valid){
+      if(this.typeRaiseRequest){
+          let subtype=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)}).type;
+          if(subtype!=this.typeRaiseRequest){
+            this.toasterService.showToaster('error','Not allowed to add sub category of different types.');
+            return;
+          }
+          
+        }
       this.isInfraSelected=false;
       this.requestRaised=true;
       this.dropdownForm.isFormInvalid = false;
-      this.dropdownForm.newForm.controls['type'].disable();
+      let subCatSel=this.dropdownForm.newForm.controls['sub_category'].value;
+      console.log("subCatSel",subCatSel);
+      if(subCatSel)
+      this.typeRaiseRequest=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)}).type;
+      else
+      this.typeRaiseRequest=2;
+      
       this.dropdownForm.newForm.controls['category'].disable();
     
-    if(this.dropdownForm.newForm.controls['type'].value==1){
+    if(this.typeRaiseRequest==1){
+      if(this.apiData.length){
+        let duplicateSubCat=_.findWhere(this.apiData, {subcategory:(this.dropdownForm.newForm.controls['sub_category'].value)});
+        
+        if(duplicateSubCat){
+          this.toasterService.showToaster('error','Not allowed to add sub category which is already choosen.');
+          return;
+        }
+        
+      }
       this.dropdownForm.newForm.controls['location'].disable();
       this.showTotalCostRow=true;
+      if(!this.tableHeader.length)
       this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost"];
       let obj={};
       let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
@@ -1361,38 +1222,44 @@ getMasterData(master,categoryName?) {
     }
 
     else{
-      let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
+      // let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
       this.showTotalCostRow=false;
-      
-      if(categorySel=='Infra' || categorySel=='New Recruit' || categorySel=='Consummables'){
-        this.hideAddBtn=true;
-        if(categorySel=='Consummables'){
-          this.stationarySubCategory=true;
-          this.dropdownForm.newForm.controls['sub_category'].disable();          
-        }
-        this.dropdownForm.newForm.controls['location'].disable();
+
+      this.dropdownForm.newForm.controls['location'].disable();
         this.isInfraSelected=true;
         this.tableHeader=[];
         this.tableData=[];
         this.apiData=[];
-      }      
+      
+      // if(categorySel=='Infra' || categorySel=='New Recruit' || categorySel=='Consummables'){
+        this.hideAddBtn=true;
+      //   if(categorySel=='Consummables'){
+      //     this.stationarySubCategory=true;
+      //     this.dropdownForm.newForm.controls['sub_category'].disable();          
+      //   }
+      //   this.dropdownForm.newForm.controls['location'].disable();
+      //   this.isInfraSelected=true;
+      //   this.tableHeader=[];
+      //   this.tableData=[];
+      //   this.apiData=[];
+      // }      
 
-      else{
-        this.dropdownForm.newForm.controls['location'].disable();
-        this.tableHeader=["S.No.","Category","Sub Category"];
-        let obj={};
-        let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
-        obj["1S.No."]=this.tableData.length+1;
-        obj["2Category"]=categorySel;
-        obj["3Sub Category"]=sub_categorySel.label;
-        // obj["4Description"]="";
-        this.tableData.push(obj);
+      // else{
+      //   this.dropdownForm.newForm.controls['location'].disable();
+      //   this.tableHeader=["S.No.","Category","Sub Category"];
+      //   let obj={};
+      //   let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
+      //   obj["1S.No."]=this.tableData.length+1;
+      //   obj["2Category"]=categorySel;
+      //   obj["3Sub Category"]=sub_categorySel.label;
+      //   // obj["4Description"]="";
+      //   this.tableData.push(obj);
 
 
-      let obj2={subcategory:this.dropdownForm.newForm.controls['sub_category'].value};
+      // let obj2={subcategory:this.dropdownForm.newForm.controls['sub_category'].value};
 
-      this.apiData.push(obj2);
-      }
+      // this.apiData.push(obj2);
+      // }
 
     }
   }
@@ -1600,7 +1467,7 @@ getMasterData(master,categoryName?) {
     }
 
     if(this.url == 'raise-request' && this.tableData.length == 0){
-      this.dropdownForm.newForm.controls['type'].enable();
+      this.dropdownForm.newForm.controls['category'].enable();
       this.requestRaised = false;
     }
   }
@@ -1647,12 +1514,14 @@ getMasterData(master,categoryName?) {
         formData.append('data',JSON.stringify(this.apiData));
       }
 
-      if(this.stationarySubCategory){
+      let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
+
+      if(categorySel=="Consummables" || categorySel=="Infra"){
         formData.append('subcategory_id',this.dropdownForm.newForm.controls['sub_category'].value)
       }
       
       formData.append('description',this.employeeNames);      
-      formData.append('type',this.dropdownForm.newForm.controls['type'].value);
+      formData.append('type',this.typeRaiseRequest?this.typeRaiseRequest:2);
       formData.append('reason',this.reasonOfRequest);
       _.each(this.propertyAttachments, item => {
         formData.append('file', item);
@@ -1660,21 +1529,8 @@ getMasterData(master,categoryName?) {
       
       this.sweetAlert.confirm(`Are you sure you want to raise this request?`).then((value) => {
         this.apihitting = true;
-        this.globalService.fileSelected(formData, 'procurement/raiseRequest').then(() => {          
-          // this.dropdownForm.newForm.reset();
-          // this.requestRaised=false;
-          // this.stationarySubCategory=false;
-          // this.hideAddBtn=false;
-          // this.reasonOfRequest="";
-          // this.propertyAttachments=[];
-          // this.apiData=[];
-          // this.tableData=[];
-          // this.tableHeader=[];
-          // this.dropdownForm.newForm.controls['type'].enable();
-          // this.dropdownForm.newForm.controls['category'].disable();
-          // this.dropdownForm.newForm.controls['sub_category'].disable();
-          // this.dropdownForm.newForm.controls['location'].disable();
-          // this.fileDetails="Click to upload or Drag your files here for attachments.";
+        this.globalService.fileSelected(formData, 'procurement/raiseRequest').then(() => { 
+          
           this.router.navigate([`/procurement`]);
           this.toasterService.showToaster('success',`Request raised successfully.`);
           this.apihitting = false;

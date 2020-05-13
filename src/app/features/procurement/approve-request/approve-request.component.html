@@ -8,7 +8,7 @@
         <li class="nav-item">
             <a class="nav-link" (click)="tabIndex=1;tabledataAll=null;getTableData(1)" id="profile-tab"
                 data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
-                [ngClass]="{'active show': tabIndex==1}">Old Approvals</a>
+                [ngClass]="{'active show': tabIndex==1}">Completed</a>
         </li>
     </ul>
     <div class="tab-content" id="myTabContent" style="margin-top: 8px;">
@@ -22,7 +22,7 @@
         <div class="tab-pane fade" id="all" role="tabpanel" aria-labelledby="home-tab"
             [ngClass]="{' in active show': tabIndex==1}" >
 
-            <app-dynamic-table class="user" [columns]="tableColumnArr" *ngIf="tabIndex==1" [data]="tabledataAll" [isFilterRow]="true" class="master"></app-dynamic-table>
+            <app-dynamic-table class="user" [columns]="tableColumnAllArr" *ngIf="tabIndex==1" [data]="tabledataAll" [isFilterRow]="true" class="master"></app-dynamic-table>
 
         </div>
 

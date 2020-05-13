@@ -13,6 +13,7 @@ import * as moment from 'moment';
 })
 export class ProcurementComponent implements OnInit {
   procurementTypeArr:any=[];
+  procurementTypeAllArr:any=[];
   id: number=0; 
   tabIndex:number=0;
   tabledata: any;
@@ -26,16 +27,11 @@ export class ProcurementComponent implements OnInit {
     private sweetAlert:SweetAlertService) {
       this.getTable();
       this.getTableData(0);
-      // this.getdata();
      }
 
   ngOnInit() {
   }
-
-  // getdata(){
-  //   // this.tabledata=[{"sno":1,"name":"New Device1","type":"Standard","status":"Pending","raisedby":"Yashneet","totalamount":1000,"raiseddate":"2020-04-24 21:04:48","updatedAt":"2020-04-24 21:04:48"},{"sno":2,"name":"New Consumables","type":"Standard","status":"Pending","raisedby":"Yashneet","totalamount":2000,"raiseddate":"2020-04-24 20:54:41","updatedAt":"2020-04-24 20:54:41"},{"sno":3,"name":"New Cartrsnoge1","type":"P1","status":"Pending","raisedby":"Yashneet","totalamount":2000,"raiseddate":"2020-04-24 20:54:29","updatedAt":"2020-04-24 20:54:29"},{"sno":4,"name":"New Recruit","type":"Non Standard","status":"Pending","raisedby":"Yashneet","totalamount":2000,"raiseddate":"2020-04-24 20:51:00","updatedAt":"2020-04-24 20:51:00"},{"sno":5,"name":"New Infra","type":"Non Standard","status":"Pending","raisedby":"Yashneet","totalamount":2000,"raiseddate":"2020-04-24 20:50:42","updatedAt":"2020-04-24 20:50:42"}];
-  // }
-
+  
   getTableData(status){
     let obj={status:status};
     return new Promise((resolve,reject)=>{
@@ -45,13 +41,20 @@ export class ProcurementComponent implements OnInit {
           _.each(response.result,item =>{
             item["typename"]=item.type==1?"Standard":"Non-Standard";
             item.created_at =item.created_at && moment(item.created_at).format("DD-MM-YYYY");
-            
+            if(item.approval_status.includes("Approved")){
+              item.isStatusActive=1;     
+              item.isapproval_status="Approved"; 
+            }    
+            else if(item.approval_status.includes("Rejected")){
+              item.isStatusDeactive=1;
+              item.isapproval_status="Rejected";
+            }
         });                     
         if(status)     
           this.tabledataAll=response.result;
         else
           this.tabledata=response.result;
-
+          
         }
         else{
           this.tabledata = [];
@@ -111,11 +114,48 @@ export class ProcurementComponent implements OnInit {
         },
         {
           label: 'Current Status',
-          columnKeyLabel: 'approval_status', 
+          columnKeyLabel: 'approval_status',   
           filterType: 'input',
-          filterKey: 'searchapproval_status'        
+          filterKey: 'searchapproval_status' 
         },  
       ];
+
+      this.procurementTypeAllArr =
+      [  
+        {
+          label: 'Type',
+          columnKeyLabel: 'typename', 
+          filterType: 'input',
+          filterKey: 'searchtypename'        
+        },   
+        {
+          label: 'Raised on',
+          columnKeyLabel: 'created_at',      
+        },         
+        {
+          label: 'Total Amount (Rs.)',
+          columnKeyLabel: 'total_amount', 
+          filterType: 'input',
+          filterKey: 'searchtotal_amount'        
+        },           
+        {
+          label: 'Reason',
+          columnKeyLabel: 'raise_reason', 
+          filterType: 'input',
+          filterKey: 'searchraise_reason'        
+        },
+        {
+          label: 'Current Status',
+          columnKeyLabel: 'approval_status',   
+          isButton:true,
+          filterType: 'multi-select',
+          columnKeyId:'isapproval_status',
+          filterKey: 'searchisapproval_status',
+          dropdownArr: [{ value: "Approved", label: 'Approved' }, { value: "Rejected", label: 'Rejected' }]
+         
+        },  
+      ];
+
     }
     
 }

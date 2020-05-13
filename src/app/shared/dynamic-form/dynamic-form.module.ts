@@ -13,16 +13,17 @@ import {CheckboxModule} from 'primeng/checkbox';
 import { DynamicFormComponent } from './dynamic-form.component';
 import { ButtonComponent } from './button/button.component';
 import { ErrorMessageComponent } from './error-message/error-message.component';
-
+import { AngularEditorModule } from '@kolkov/angular-editor';
 
 @NgModule({
     declarations:[
         DynamicFormComponent,
         ButtonComponent,
-        ErrorMessageComponent
+        ErrorMessageComponent,
+        
     ],
-    imports:[OverlayPanelModule,ProgressBarModule, DropdownModule, MultiSelectModule,PaginatorModule,TableModule,FormsModule,ReactiveFormsModule,CommonModule,CalendarModule,TooltipModule,CheckboxModule],
-    exports:[OverlayPanelModule,ProgressBarModule, DropdownModule, MultiSelectModule,PaginatorModule,TooltipModule,CheckboxModule,DynamicFormComponent,ButtonComponent,ErrorMessageComponent],
+    imports:[OverlayPanelModule,ProgressBarModule, DropdownModule, MultiSelectModule,PaginatorModule,TableModule,FormsModule,ReactiveFormsModule,CommonModule,CalendarModule,TooltipModule,CheckboxModule,AngularEditorModule],
+    exports:[OverlayPanelModule,ProgressBarModule, DropdownModule, MultiSelectModule,PaginatorModule,TooltipModule,CheckboxModule,DynamicFormComponent,ButtonComponent,ErrorMessageComponent,AngularEditorModule],
     providers: [ 
       
     ],
