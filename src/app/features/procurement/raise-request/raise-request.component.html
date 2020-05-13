@@ -101,12 +101,12 @@
     </div>
 
       </div>
-      <div class="col-md-12" *ngIf="showEmployeesField">
+      <!-- <div class="col-md-12" *ngIf="showEmployeesField">
         <div class="dynamic-common-form">
           <label for="name" class="dynamic-label">Employee Name<span class="star">*</span> </label>
           <textarea id="name" rows="2" disabled [(ngModel)]="employeeNames" style="height: auto;"></textarea>
       </div>
-      </div>
+      </div> -->
   </div>
 
 </div>
@@ -231,7 +231,7 @@
       <div class="row">
     <div class="col-md-4" *ngIf="showLevel">
       
-      <p-dropdown placeholder="Select Level" class="fill-timesheet" filter="true" [options]="levelOptions" [(ngModel)]="level" [autoWidth]="true" appendTo="body"></p-dropdown>
+      <p-dropdown placeholder="Select Business Level" class="fill-timesheet" filter="true" [options]="levelOptions" [(ngModel)]="level" [autoWidth]="true" appendTo="body"></p-dropdown>
     </div>
     <div class="col-md-4" *ngIf="showFinanceLevel">
       
@@ -311,7 +311,31 @@
 <!-------------------------------------User View------------------------------>
 <div *ngIf="showUserView">
   <div class="row ">
-  <div class="col-md-12 " *ngIf="approverTableData && approverTableData.length">
+    <div class="col-md-10">
+      <div class="custome-table e" *ngIf="raisedByUserData.length" style="height: auto; overflow: inherit;">
+        <table>
+            <thead>
+                <tr>
+                    <th *ngFor="let item of raisedByUserHeader;">
+                        {{item}}
+                    </th>
+                    
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td *ngFor="let itemdata of raisedByUserData">    
+                            
+                        <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" disabled value="{{itemdata}}">
+              
+                    </td>
+                </tr>              
+            </tbody>
+        </table>    
+      
+      </div>
+    </div>
+  <div class="col-md-2 " *ngIf="approverTableData && approverTableData.length">
     <div class="view-history">
     <button type="button" (click)="viewHistory();" class="main-btn">
       Approval History 
@@ -545,12 +569,12 @@
     </div>
   </div>
       </div>
-      <div class="col-md-12" *ngIf="showEmployeesField">
+      <!-- <div class="col-md-12" *ngIf="showEmployeesField">
         <div class="dynamic-common-form">
           <label for="name" class="dynamic-label">Employee Name<span class="star">*</span> </label>
           <textarea id="name" rows="2" disabled [(ngModel)]="employeeNames" style="height: auto;"></textarea>
       </div>
-      </div>
+      </div> -->
   </div>
 
   <!-- <button class="btn btn-outline-default" type="button" (click)="onCancelClick()">Cancel</button> -->
@@ -581,7 +605,7 @@
     </button>
   </div>
   <div class="col-md-1" *ngIf="hideAddBtn" style="padding:0px; margin-top: 16px;">
-    <button (click)="requestRaised=false;typeRaiseRequest=0; dropdownForm.newForm.controls['category'].enable(); dropdownForm.newForm.reset();hideAddBtn= !hideAddBtn;"  type="button" class="cancel-btn dynamic-button" style="padding: 8px 15px;">
+    <button (click)="requestRaised=false;typeRaiseRequest=0; dropdownForm.newForm.controls['category'].enable(); dropdownForm.newForm.controls['location'].enable(); dropdownForm.newForm.reset();hideAddBtn= !hideAddBtn;"  type="button" class="cancel-btn dynamic-button" style="padding: 8px 15px;">
       <i class="fas fa-sync" style="margin-right: 5px; font-size: 12px;"></i>
       <span>Reset</span>
     </button>
@@ -632,7 +656,7 @@
                          <span style="display: flex;">    
                     <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onInputChange($event,$event.target.value,i,itemdata.key)" [disabled]='itemdata.key!="5Unit"' (keydown.space)="$event.preventDefault()" *ngIf='itemdata.key!="4Description"' value="{{itemdata.value}}">
                   
-                    <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onInputChangeName($event,$event.target.value,i,itemdata.key)" *ngIf='itemdata.key=="4Description"' value="{{itemdata.value}}">    
+                    <!-- <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onInputChangeName($event,$event.target.value,i,itemdata.key)" *ngIf='itemdata.key=="4Description"' value="{{itemdata.value}}">     -->
                     
                     <!-- <i title="delete this item" *ngIf="itemdata.key=='1S.No.'" style="padding: 6px 10px;background: #ebebe4;" (click)="deleteItem(i)" class="fas fa-trash-alt"></i> -->
                   </span>
@@ -686,13 +710,13 @@
             </div>
                   </div>
         </div>
-        <div class="col-md-12" *ngIf="showEmployeesField" style="margin-top:10px">
+        <!-- <div class="col-md-12" *ngIf="showEmployeesField" style="margin-top:10px">
           <div class="dynamic-common-form">
             <label for="name" class="dynamic-label">Employee Name<span class="star">*</span> </label>
             <textarea id="name" rows="2" [(ngModel)]="employeeNames" style="height: auto;"></textarea>
             <span *ngIf="employeeNamesRequired && !employeeNames" style="color: #c02f24;font-size: 11px;">Employee Name is required</span>
         </div>
-        </div>
+        </div> -->
     </div>
 </div>
 </div>
