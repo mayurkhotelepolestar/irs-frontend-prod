@@ -268,7 +268,7 @@
 </div>
 
 <div class="custom-btn-btm" *ngIf="!pendingStationary || stationaryApproved">
-  
+  <div>
   <div *ngIf="viewType == 1" style="width: 85%;">
     <div class="dynamic-common-form" style="margin-bottom: 0; display: flex; justify-content: space-between;">
       
@@ -292,6 +292,7 @@
       </div>
     </div>
   </div>
+</div>
 
   <div [ngStyle]="{'width': viewType ==1 ? '15%' : '100%'}">
     <button type="button" (click)="apihitting?'':onApproveRejectClick(1);" class="main-btn">
@@ -523,24 +524,26 @@
   </table>
 
   <div class="row r-m-0">
-      <div class="col-md-12 c-p-0">
+      <div class="col-md-7 c-p-0">
         <div class="dynamic-common-form">
           <label class="dynamic-label" for="remarks">Requirement Description<span class="star">*</span> </label>
           <textarea id="remarks" rows="6" disabled [(ngModel)]="reasonOfRequest" style="height: auto;"></textarea>
         </div>
       </div>
-      <div class="col-md-12 c-p-0" *ngIf="candidateAttachments.length">
-
-        <div  class="container-one" style="overflow: auto">
+      <div class="col-md-5" *ngIf="candidateAttachments.length">
+        <div class="pdf-s-bg">
+        <div  class="container-one" style="overflow: auto;">
+          <div class="pdf-scroll-ty">
           <div *ngFor="let image of candidateAttachments" class="custom-box-section">
               <div class="custom-box-section-inn">
                 <object typemustmatch='false' [data]="image || 'assets/img/noattachment.jpg'"
                 style="width:100%;height:460px !important;min-height:460px !important">
               </object>              
-          </div>               
+          </div>  
+        </div>             
     </div>
     </div>
-
+  </div>
       </div>
       <div class="col-md-12" *ngIf="showEmployeesField">
         <div class="dynamic-common-form">
