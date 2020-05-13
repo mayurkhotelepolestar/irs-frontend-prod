@@ -455,8 +455,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
             if(response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Infra' || response.result[2][0].category_name == 'Device'){
               // this.stationarySubCategory=true;
+              if(response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending"){
               this.showLevel = true;
               this.showFinanceLevel = true;
+              }
               response.result[2][0].category_name=='Infra' ? this.showProjectField = true : null;
               if(response.result[1].length==1){
                 if(response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending"){
