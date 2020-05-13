@@ -86,9 +86,9 @@
 b.internal-h {
     display: block;
     color: #fff;
-    font-size: 18px;
-    text-align: right;
-    padding: 13px 0px;
+    font-size: 14px;
+    text-align: center;
+    padding: 0px 0px 15px;
 }
 
 b.internal-h span {

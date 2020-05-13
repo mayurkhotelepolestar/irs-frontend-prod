@@ -1154,7 +1154,7 @@
   
   .dynamic-common-form {
     width: 100%;
-    margin-bottom: 25px;
+    margin-bottom: 15px;
   }
   
   .dynamic-common-form input {
@@ -1628,6 +1628,7 @@ body .ui-paginator .ui-paginator-first, body .ui-paginator .ui-paginator-prev, b
   display: inline-block;
   background-color: #1ABB9C;
   font-size: 10px;
+  margin: 0px;
   padding: 1px;
   color: #fff;
   background: rgb(0,176,228);
@@ -1971,8 +1972,25 @@ div#swal2-content{
 }
 
 .view-history {
-  margin-bottom: 15px;
+  margin-top: 15px;
   text-align: right;
+}
+
+.opmhj .ui-dropdown-label-container label {
+    font-size: 12px !important;
+    padding: 8px !important;
+}
+
+.opmhj input#glcode{
+  font-size: 12px !important;
+}
+
+.view-history-tyopvb{
+  margin-bottom: 10px;
+}
+
+.view-history-tyopvb{
+  margin-right: 0px;
 }
 
 .dynamic-common-form textarea:disabled{
@@ -2016,7 +2034,7 @@ div#swal2-content{
 }
 
 .accrodian-s-scroll {
-  height: calc(100vh - 240px);
+  height: calc(100vh - 255px);
   overflow: auto;
 }
 
@@ -2047,7 +2065,7 @@ div#swal2-content{
 
 .custome-table.fdafdnhf {
   overflow: inherit !important;
-  height: calc(100vh - 195px) !important;
+  // height: calc(100vh - 195px) !important;
   max-height: calc(100vh - 195px) !important;
 }
 
@@ -2073,11 +2091,11 @@ div#swal2-content{
 
   .custom-n-ghjg {
     width: 100%;
-    height: calc(100vh - 340px);
+    height: calc(100vh - 295px);
     margin-bottom: 12px;
     overflow: auto;
     overflow-x: hidden;
-    max-height: calc(100vh - 340px);
+    max-height: calc(100vh - 295px);
 }
 
 
@@ -2108,3 +2126,6 @@ div#swal2-content{
   height: 460px !important;
 }
 
+  .opmhj .ui-dropdown{
+    min-width: 100%;
+  }

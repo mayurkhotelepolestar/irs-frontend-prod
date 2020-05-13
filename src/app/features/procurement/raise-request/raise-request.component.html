@@ -1,8 +1,8 @@
 <!-- --------------------------------Approve Request------------------------------>
 <div *ngIf="showApproveRequest">
 <div class="row">
-  <div class="col-md-10" *ngIf="raisedByUserData.length">
-    <div class="custome-table e" style="height: auto; overflow: inherit;">
+  <div class="col-md-10">
+    <div class="custome-table e" *ngIf="raisedByUserData.length" style="height: auto; overflow: inherit;">
       <table *ngIf="raisedByUserData.length;">
           <thead>
               <tr>
@@ -26,7 +26,7 @@
     </div>
   </div>
   <div class="col-md-2" *ngIf="approverTableData && approverTableData.length">
-    <div class="view-history">
+    <div class="view-history 12">
     <button type="button" (click)="viewHistory();" class="main-btn">
       Approval History
     </button>
@@ -347,7 +347,52 @@
   </div>
 </div>
 
+<div *ngIf="!pendingStationary || stationaryApproved">
+  
+  <div *ngIf="viewType == 1" style="width: 100%; margin-top: 20px;">
+    <div class="row r-m-0">
+      <div class="col-md-6" style="padding-left: 0px;">
+    <div class="dynamic-common-form">
+        <label class="dynamic-label" for="remarks">Approver's Remark<span class="star">*</span> </label>
+        <textarea id="remarks" rows="6" [(ngModel)]="standardReason"></textarea>
+        <span *ngIf="standardReasonRequired && !standardReason" style="color: #c02f24;font-size: 11px;">Reason is required</span>
+    </div>
   </div>
+
+    <div class="col-md-3 opmhj">
+      <div *ngIf="isCurrentcostAdmin">
+        <label class="dynamic-label" for="vendorcode">Vendor<span class="star">*</span> </label>
+        <p-dropdown id="vendorcode" appendTo="body" filter="true"
+           placeholder="Choose" [options]="vendorList" [(ngModel)]="costAdminVendorCode"></p-dropdown>        
+           <span *ngIf="standardReasonRequired && !costAdminVendorCode" style="color: #c02f24;font-size: 11px;">Vendor Code is required</span>
+      </div>
+    </div>
+
+      <div class="col-md-3 opmhj" style="padding-right: 0px;">
+      <div *ngIf="isCurrentcostAdmin">
+        <label class="dynamic-label" for="glcode">GL Code
+        </label>
+        <input id="glcode" class="form-control" [(ngModel)]="costAdminGLCode" style="height: 35px;">     
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+
+</div>
+
+  </div>
+
+  <div class="custom-btn-btm" *ngIf="!pendingStationary || stationaryApproved" style="margin-top: 10px;">
+    <button type="button" (click)="apihitting?'':onApproveRejectClick(1);" class="main-btn">
+      <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}
+    </button> 
+    
+    <button type="button" class="cancel-btn" (click)="apihitting2?'':onApproveRejectClick(2);" class="cancel-btn"> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Reject'}}
+    </button>
+  </div>
+
 </div>
  
   <div class="col-md-12" style="margin-top: 15px;">
@@ -362,44 +407,7 @@
   </div>
 </div>
 
-<div class="custom-btn-btm" *ngIf="!pendingStationary || stationaryApproved">
-  <div>
-  <div *ngIf="viewType == 1" style="width: 85%;">
-    <div class="dynamic-common-form" style="margin-bottom: 0; display: flex; justify-content: space-between;">
-      
-      <!-- <div style="width: 38%;position: relative;"> -->
-        <div [ngStyle]="{'width':isCurrentcostAdmin?'38%':'100%'}" style="position: relative;">
-        <label class="dynamic-label" for="remarks">Approver's Remark<span class="star">*</span> </label>
-        <textarea id="remarks" rows="6" [(ngModel)]="standardReason" style="height: 80px;"></textarea>
-        <span *ngIf="standardReasonRequired && !standardReason" style="color: #c02f24;font-size: 11px;">Reason is required</span>
-      </div>
 
-      <div style="width: 28%;position: relative;" *ngIf="isCurrentcostAdmin">
-        <label class="dynamic-label" for="vendorcode">Vendor<span class="star">*</span> </label>
-        <p-dropdown id="vendorcode" appendTo="body" filter="true"
-           placeholder="Choose" [options]="vendorList" [(ngModel)]="costAdminVendorCode"></p-dropdown>        
-           <span *ngIf="standardReasonRequired && !costAdminVendorCode" style="color: #c02f24;font-size: 11px;">Vendor Code is required</span>
-      </div>
-
-      <div style="width: 28%;position: relative;" *ngIf="isCurrentcostAdmin">
-        <label class="dynamic-label" for="glcode">GL Code
-        </label>
-        <input id="glcode"  [(ngModel)]="costAdminGLCode">     
-      </div>
-    </div>
-  </div>
-</div>
-
-  <div [ngStyle]="{'width': viewType ==1 ? '15%' : '100%'}">
-    <button type="button" (click)="apihitting?'':onApproveRejectClick(1);" class="main-btn">
-      <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}
-    </button> 
-    
-    <button type="button" class="cancel-btn" (click)="apihitting2?'':onApproveRejectClick(2);" class="cancel-btn"> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Reject'}}
-    </button>
-  </div>
-
-</div>
 
 </div>
 
@@ -431,8 +439,8 @@
       
       </div>
     </div>
-  <div class="col-md-2 " *ngIf="approverTableData && approverTableData.length">
-    <div class="view-history">
+  <div class="col-md-2" *ngIf="approverTableData && approverTableData.length">
+    <div class="view-history-tyopvb text-right">
     <button type="button" (click)="viewHistory();" class="main-btn">
       Approval History 
     </button>
@@ -841,12 +849,12 @@
 </div>
 
 <div class="row"  *ngIf="headerData">
-  <div class="col-md-2">
+  <!-- <div class="col-md-2">
     <label style="font-size: 13px;font-weight: 600;">
       Tentative approval hierarchy
     </label>
-  </div>
-  <div class="col-md-10" style="padding-left: 0px;">   
+  </div> -->
+  <div class="col-md-12">   
    
     <ul class="stepper" style="height: 32px;">
       <span *ngFor="let item of headerData;let i=index;">
@@ -959,7 +967,7 @@
 
 <!--------------------------------Approver History------------------------------->
 
-<p-dialog [blockScroll]=true [(visible)]="historyDisplay" header="Approval History" [modal]="true" [responsive]="true" [style]="{width: '700px', minWidth: '200px'}">
+<p-dialog [blockScroll]=true [(visible)]="historyDisplay" header="Approval History" [modal]="true" [responsive]="true" [style]="{width: '1000px', minWidth: '200px'}">
   <div class="custome-table d" style="height: auto;">
     <table>
       <thead>
