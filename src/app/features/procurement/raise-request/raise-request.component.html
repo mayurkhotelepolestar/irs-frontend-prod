@@ -82,7 +82,8 @@
   </table> 
 
   <div class="row">
-      <div class="col-md-8">
+      <!-- <div class="col-md-8"> -->
+       <div [ngClass]="attachmentFiles.length?'col-md-8':'col-md-12'">
         <div class="dynamic-common-form">
           <label class="dynamic-label" for="remarks">Requirement Description<span class="star">*</span> </label>
           <textarea style="height: auto;" id="remarks" rows="4" cols="30" disabled [(ngModel)]="reasonOfRequest"></textarea>
@@ -366,7 +367,8 @@
   <div *ngIf="viewType == 1" style="width: 85%;">
     <div class="dynamic-common-form" style="margin-bottom: 0; display: flex; justify-content: space-between;">
       
-      <div style="width: 38%;position: relative;">
+      <!-- <div style="width: 38%;position: relative;"> -->
+        <div [ngStyle]="{'width':isCurrentcostAdmin?'38%':'100%'}" style="position: relative;">
         <label class="dynamic-label" for="remarks">Approver's Remark<span class="star">*</span> </label>
         <textarea id="remarks" rows="6" [(ngModel)]="standardReason" style="height: 80px;"></textarea>
         <span *ngIf="standardReasonRequired && !standardReason" style="color: #c02f24;font-size: 11px;">Reason is required</span>
@@ -619,7 +621,8 @@
   
   
     <div class="row r-m-0" style="margin-top: 20px;">
-        <div class="col-md-6 c-p-0">
+        <!-- <div class="col-md-6 c-p-0"> -->
+          <div [ngClass]="attachmentFilesStationary.length && stationaryApproved?'col-md-6 c-p-0':'col-md-12 c-p-0'">
           <div class="dynamic-common-form">
             <label class="dynamic-label" for="remarks">Requirement Description </label>
             <textarea id="remarks" rows="4" cols="30" disabled [(ngModel)]="stationaryReasonOfRequest" style="height: auto;"></textarea>
@@ -731,7 +734,8 @@
   </table>
 
   <div class="row r-m-0">
-      <div class="col-md-7 c-p-0">
+      <!-- <div class="col-md-7 c-p-0"> -->
+        <div [ngClass]="attachmentFiles.length?'col-md-7 c-p-0':'col-md-12 c-p-0'">
         <div class="dynamic-common-form">
           <label class="dynamic-label" for="remarks">Requirement Description<span class="star">*</span> </label>
           <textarea id="remarks" rows="6" disabled [(ngModel)]="reasonOfRequest" style="height: auto;"></textarea>
