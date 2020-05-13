@@ -90,7 +90,7 @@
 
 
 <p-dialog [blockScroll]=true [(visible)]="display" [header]="edit?'Edit':'Add'" [modal]="true" [responsive]="true"
-    [style]="{width: '700px', minWidth: '200px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
+    [style]="{width: '1000px', minWidth: '200px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
     <app-dynamic-form #form [formField]="formArray" class="form-dynamic" #form>
     </app-dynamic-form>
     <div class="custom-btn">
