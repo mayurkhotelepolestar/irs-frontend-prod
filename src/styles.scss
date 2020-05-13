@@ -1154,7 +1154,7 @@
   
   .dynamic-common-form {
     width: 100%;
-    margin-bottom: 25px;
+    margin-bottom: 15px;
   }
   
   .dynamic-common-form input {
@@ -2016,7 +2016,7 @@ div#swal2-content{
 }
 
 .accrodian-s-scroll {
-  height: calc(100vh - 240px);
+  height: calc(100vh - 255px);
   overflow: auto;
 }
 
@@ -2073,11 +2073,11 @@ div#swal2-content{
 
   .custom-n-ghjg {
     width: 100%;
-    height: calc(100vh - 340px);
+    height: calc(100vh - 295px);
     margin-bottom: 12px;
     overflow: auto;
     overflow-x: hidden;
-    max-height: calc(100vh - 340px);
+    max-height: calc(100vh - 295px);
 }
 
 
@@ -2089,4 +2089,8 @@ div#swal2-content{
 
 .ui-dropdown-label-container{
   width: inherit !important;
+  }
+
+  .opmhj .ui-dropdown{
+    min-width: 100%;
   }
