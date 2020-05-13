@@ -25,6 +25,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   projectOptions:any=[];
   locationOptions:any=[];
   approversSubCategoryOptions:any=[];
+  attachmentFiles:any=[];
+  attachmentFilesStationary:any=[];
   tableHeader:any=[];
   tableData:any=[];
   apiData:any=[];
@@ -54,13 +56,42 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   stationaryApprovedAttachments:any=[];
   url: any;
   propertyAttachments:any=[];
-  allowedFormats: any[] = ['pdf','jpeg','png','jpg','xls','xlsx'];
+  allowedFormats: any[] = ['pdf','jpeg','png','jpg','doc','docx'];
+  carouselOptions = {
+    margin: 25,
+    nav: true,
+    navText: ["<div class='nav-btn prev-slide'></div>", "<div class='nav-btn next-slide'></div>"],
+    responsiveClass: true,
+    responsive: {
+      0: {
+        items: 1,
+        nav: true
+      },
+      600: {
+        items: 1,
+        nav: true
+      },
+      1000: {
+        items: 1,
+        nav: true,
+        loop: false
+      },
+      1500: {
+        items: 1,
+        nav: true,
+        loop: false
+      }
+    },
+    startPosition: 0
+  }
   fileDetails:string="Click to upload or Drag your files here for attachments.";
   totalValue:string="";
   reasonOfRequest:string="";
   approverTableData:any=[];
   reasonRequired:boolean=false;
-  employeeNamesRequired:boolean;
+  employeeNamesRequired:boolean=false;
+  attachmentDisplay:boolean=false;
+  attachmentStationaryDisplay:boolean=false;
   requestRaised:boolean=false;
   isInfraSelected:boolean=false;
   showTotalCostRow:boolean=false;
@@ -285,6 +316,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           this.project = response.result[2][0].project;
 
           this.candidateAttachments=[];
+          this.attachmentFiles=[];
 
           let attachments=response.result[2][0].filepath && response.result[2][0].filepath.split(',');
 
@@ -292,7 +324,17 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           this.candidateAttachments = _.map(attachments, image => {
             let type = (image.split('.')[image.split('.').length - 1]).toLowerCase();
             return this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image))
-          });          
+          });     
+          
+                  
+        _.each(attachments,image=>{
+          let obj={};
+          let type=(image.split('.')[image.split('.').length - 1]).toLowerCase();
+          obj["type"]=type;
+          obj["blob"]=this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image));
+          this.attachmentFiles.push(obj);
+        });
+
           
           }
           this.arrowData=[];
@@ -379,6 +421,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
                 if(response.result[1].length){
                   this.stationaryApprovedAttachments=[];
+                  this.attachmentFilesStationary=[];
 
           let attachments=response.result[1][0].filepath && response.result[1][0].filepath.split(',');
 
@@ -387,7 +430,16 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           this.stationaryApprovedAttachments = _.map(attachments, image => {
             let type = (image.split('.')[image.split('.').length - 1]).toLowerCase();
             return this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image))
-          });          
+          });   
+          
+                  
+        _.each(attachments,image=>{
+          let obj={};
+          let type=(image.split('.')[image.split('.').length - 1]).toLowerCase();
+          obj["type"]=type;
+          obj["blob"]=this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image));
+          this.attachmentFilesStationary.push(obj);
+        });
 
           }
 
@@ -456,6 +508,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
 
                   this.stationaryApprovedAttachments=[];
+                  this.attachmentFilesStationary=[];
 
           let attachments=response.result[1][0].filepath && response.result[1][0].filepath.split(',');
 
@@ -465,6 +518,15 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
               let type = (image.split('.')[image.split('.').length - 1]).toLowerCase();
               return this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image))
             }); 
+
+
+_.each(attachments,image=>{
+  let obj={};
+  let type=(image.split('.')[image.split('.').length - 1]).toLowerCase();
+  obj["type"]=type;
+  obj["blob"]=this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image));
+  this.attachmentFilesStationary.push(obj);
+});
           
           }
 
@@ -659,6 +721,20 @@ getImagePath(path){
 
 }
 
+showImageCarousel(imageArray, index) {
+  this.candidateAttachments = _.pluck(imageArray, 'blob');
+  this.carouselOptions.startPosition = index;
+  this.attachmentDisplay = true;
+}
+
+
+showImageStationaryCarousel(imageArray, index) {
+  this.stationaryApprovedAttachments = _.pluck(imageArray, 'blob');
+  this.carouselOptions.startPosition = index;
+  this.attachmentStationaryDisplay = true;
+}
+
+
   getRaisedDataById(){
 
     return new Promise((resolve,reject)=>{
@@ -678,6 +754,7 @@ getImagePath(path){
           this.reasonOfRequest=response.result[2][0].remark;
 
           this.candidateAttachments=[];
+          this.attachmentFiles=[];
 
           if(response.result[1].length){            
 
@@ -723,6 +800,16 @@ getImagePath(path){
             let type = (image.split('.')[image.split('.').length - 1]).toLowerCase();
             return this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image))
           });
+
+          _.each(attachments,image=>{
+            let obj={};
+            let type=(image.split('.')[image.split('.').length - 1]).toLowerCase();
+            obj["type"]=type;
+            obj["blob"]=this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image));
+            this.attachmentFiles.push(obj);
+          });
+          
+          console.log("attachmentFiles iss",this.attachmentFiles);
           
           }
 
@@ -790,6 +877,7 @@ getImagePath(path){
 
 
                   this.stationaryApprovedAttachments=[];
+                  this.attachmentFilesStationary=[];
 
           let attachments=response.result[1][0].filepath && response.result[1][0].filepath.split(',');
 
@@ -798,6 +886,15 @@ getImagePath(path){
               let type = (image.split('.')[image.split('.').length - 1]).toLowerCase();
               return this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image))
             }); 
+
+
+_.each(attachments,image=>{
+  let obj={};
+  let type=(image.split('.')[image.split('.').length - 1]).toLowerCase();
+  obj["type"]=type;
+  obj["blob"]=this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image));
+  this.attachmentFilesStationary.push(obj);
+});
           }
                 }
 
@@ -857,6 +954,7 @@ getImagePath(path){
 
 
                   this.stationaryApprovedAttachments=[];
+                  this.attachmentFilesStationary=[];
 
           let attachments=response.result[1][0].filepath && response.result[1][0].filepath.split(',');
 
@@ -865,6 +963,14 @@ getImagePath(path){
               let type = (image.split('.')[image.split('.').length - 1]).toLowerCase();
               return this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image))
             }); 
+
+_.each(attachments,image=>{
+  let obj={};
+  let type=(image.split('.')[image.split('.').length - 1]).toLowerCase();
+  obj["type"]=type;
+  obj["blob"]=this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image));
+  this.attachmentFilesStationary.push(obj);
+});
           }
                 }
 

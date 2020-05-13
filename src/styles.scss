@@ -2090,3 +2090,21 @@ div#swal2-content{
 .ui-dropdown-label-container{
   width: inherit !important;
   }
+
+  .owl-carousel .owl-item img {
+    // height: 70vh !important;
+    overflow-y: hidden !important;
+  }
+  
+  .owl-theme .owl-nav{
+    margin-top: 0px;
+  }
+
+  .owl-nav {
+    height: 15px;
+  }
+
+.cart-images .owl-carousel .owl-item img{
+  height: 460px !important;
+}
+

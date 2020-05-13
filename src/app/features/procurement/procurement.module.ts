@@ -8,6 +8,7 @@ import {MatChipsModule} from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
 import { ApproveRequestComponent } from './approve-request/approve-request.component';
 import { MatButtonModule } from '@angular/material';
+import { OwlModule } from 'ngx-owl-carousel';
 
 @NgModule({
     declarations: [
@@ -27,7 +28,8 @@ import { MatButtonModule } from '@angular/material';
         SharedModule,
         MatChipsModule,
         MatIconModule,
-        MatButtonModule
+        MatButtonModule,
+        OwlModule
     ],
     providers: [],
     bootstrap: []
