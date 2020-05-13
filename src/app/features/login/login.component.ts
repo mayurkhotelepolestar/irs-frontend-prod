@@ -171,11 +171,11 @@ export class LoginComponent implements OnInit, AfterViewInit {
   }
   storeCookieData() {
     console.log('store cookie',this.ifRemember,this.loginForm.newForm.value);
-    if (this.ifRemember && this.ifRemember[0] == 'Yes') {
+    if (this.ifRemember) {
       
       this.cookieService.put("email", this.loginForm.newForm.value.email);
       this.cookieService.put("password", this.loginForm.newForm.value.password);
-      this.cookieService.put("remember", this.ifRemember[0]);
+      this.cookieService.put("remember", this.ifRemember);
 
     }else{
       this.cookieService.remove("email");
