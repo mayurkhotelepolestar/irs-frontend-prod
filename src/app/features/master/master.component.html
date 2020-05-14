@@ -1,4 +1,5 @@
 <div class="popup-master-project-tyu">
+    <div class="custom-m-scroll-menu">
     <ul class="nav nav-pills" id="myTab" role="tablist">
         <li class="nav-item">
             <a class="nav-link " (click)="tabIndex=0;data=null;assignFormArray('category')" id="home-tab"
@@ -41,6 +42,8 @@
         </li>
       
     </ul>
+</div>
+
     <div class="tab-content" id="myTabContent" style="margin-top: 8px;">
         <div class="tab-pane fade" id="category" *ngIf="tabIndex==0" role="tabpanel" aria-labelledby="home-tab"
             [ngClass]="{' in active show': tabIndex==0}">
@@ -90,7 +93,7 @@
 
 
 <p-dialog [blockScroll]=true [(visible)]="display" [header]="edit?'Edit':'Add'" [modal]="true" [responsive]="true"
-    [style]="{width: '1000px', minWidth: '200px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
+    [style]="{width: '800px', minWidth: '200px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
     <app-dynamic-form #form [formField]="formArray" class="form-dynamic" #form>
     </app-dynamic-form>
     <div class="custom-btn">
