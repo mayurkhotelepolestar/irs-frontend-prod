@@ -843,7 +843,7 @@ showImageStationaryCarousel(imageArray, index) {
 
 
 
-            if(response.result[2][0].category_name=='Consummables' && finalApproval!="Pending"){
+            if((response.result[2][0].category_name=='Infra' || response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Consummables') && finalApproval!="Pending"){
 
               this.stationaryReasonOfRequest=response.result[1][0].remark;
 

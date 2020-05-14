@@ -347,9 +347,10 @@
   
   <div *ngIf="viewType == 1" style="width: 100%; margin-top: 20px;">
     <div class="row r-m-0">
-      <div class="col-md-6" style="padding-left: 0px;">
+      <div [ngClass]="isCurrentcostAdmin?'col-md-6':'col-md-12'" style="padding-left: 0px;">
+        
     <div class="dynamic-common-form">
-        <label class="dynamic-label" for="remarks">Approver's Remark<span class="star">*</span> </label>
+        <label class="dynamic-label" for="remarks">Approver's Remark <span class="star">*</span> </label>
         <textarea id="remarks" rows="6" [(ngModel)]="standardReason"></textarea>
         <span *ngIf="standardReasonRequired && !standardReason" style="color: #c02f24;font-size: 11px;">Reason is required</span>
     </div>
@@ -497,7 +498,7 @@
     </table>
     </div>
     <div class="row r-m-0">
-        <div class="col-md-12 c-p-0">
+        <div [ngClass]="attachmentFiles.length?'col-md-6 c-p-0':'col-md-12 c-p-0'">
           <div class="dynamic-common-form">
             <label class="dynamic-label" for="remarks">Requirement Description <span class="star">*</span> </label>
             <textarea style="height: 80px;" id="remarks" rows="4" cols="30" disabled [(ngModel)]="reasonOfRequest"></textarea>
@@ -505,7 +506,7 @@
         </div>
 
 
- <div class="col-md-12 c-p-0" *ngIf="attachmentFiles.length">
+ <div class="col-md-6 c-p-0" *ngIf="attachmentFiles.length">
         		
   <div class="card-element expanded-element">
     <div class="row stats">
