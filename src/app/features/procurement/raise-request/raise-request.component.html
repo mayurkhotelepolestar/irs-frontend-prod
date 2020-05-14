@@ -828,11 +828,11 @@
 <div *ngIf="showRaiseRequest">
 
 <div class="row"  *ngIf="!showArrowData">
-  <div class="col-md-11">
+  <div class="col-md-10">
     <app-dynamic-form #dropdownForm [formField]="formFieldDropdownArray" class="form-dynamic">
     </app-dynamic-form>
   </div>
-  <div class="col-md-1 add-btn-sc" *ngIf="!hideAddBtn">
+  <div class="col-md-2 add-btn-sc" *ngIf="!hideAddBtn">
     <button (click)="raiseProcurement()"  type="button" class="main-btn dynamic-button" style="padding: 8px 15px;">
       <i class="fas fa-plus-circle"></i>
       <span>Add</span>
