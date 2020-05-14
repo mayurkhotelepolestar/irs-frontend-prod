@@ -690,7 +690,7 @@ export class MasterComponent implements OnInit {
 
         }
         this.getMasterDropdown('category').then(data=>{
-          this.subcategoryFormArr[indexCategory]['options'] = _.filter(data,item=>item.type == +val)
+          this.subcategoryFormArr[indexCategory]['options'] = data
         })
         .catch(err=>err)
       }
