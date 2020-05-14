@@ -2257,3 +2257,12 @@ div#swal2-content{
   }
 
   }
+
+@media (max-width: 800px){
+  body .ui-dialog {
+    width: 98% !important;
+    margin: auto;
+    left: 0px !important;
+    right: 0px !important;
+  }
+}
