@@ -26,7 +26,7 @@
     </div>
   </div>
   <div class="col-md-2" *ngIf="approverTableData && approverTableData.length">
-    <div class="view-history">
+    <div class="view-history 12">
     <button type="button" (click)="viewHistory();" class="main-btn">
       Approval History
     </button>
@@ -82,33 +82,81 @@
   </table> 
 
   <div class="row">
-      <div class="col-md-8">
+      <!-- <div class="col-md-8"> -->
+       <div [ngClass]="attachmentFiles.length?'col-md-8':'col-md-12'">
         <div class="dynamic-common-form">
           <label class="dynamic-label" for="remarks">Requirement Description<span class="star">*</span> </label>
           <textarea style="height: auto;" id="remarks" rows="4" cols="30" disabled [(ngModel)]="reasonOfRequest"></textarea>
         </div>
       </div>
-      <div class="col-md-4" *ngIf="candidateAttachments.length">  
 
-        <div  class="container-one" style="overflow: auto">
-          <div class="pdf-scroll-ty">
-          <div *ngFor="let image of candidateAttachments" class="custom-box-section">
-              <div class="custom-box-section-inn">
-                <object typemustmatch='false' [data]="image || 'assets/img/noattachment.jpg'"
-                style="width:100%;height:460px !important;min-height:460px !important">
-              </object>              
-          </div> 
-        </div>              
-    </div>
-    </div>
 
+      <div class="col-md-4" *ngIf="attachmentFiles.length">
+        		
+        <div class="card-element expanded-element" style="padding-top:10px;">
+          <div class="row stats">
+            
+            <div class="col-sm-12 col-md-12">
+			
+              <div class="row">
+                <div class="col-md-12">
+
+                  <div class="row">
+                    <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center"
+                      style="height:auto;padding:10px">
+                      <div class="col-md-12">
+                        <div class="body">
+                          <div class="custom-col-scroll">
+                            <div class="row" style="margin: 0px -10px;">
+                              <div class="col-md-2 text-center" *ngFor="let image of attachmentFiles;let i= index">
+                                <div class="custom-box-inner" style="min-height: 127px;">
+                                 
+                                  
+                                  <img [src]="image?.blob" width="100" height="100"
+                                    style="padding:5px;cursor: pointer;"
+                                    (click)="showImageCarousel(attachmentFiles,i)"
+                                    *ngIf="image.type == 'jpg' || image.type == 'jpeg' || image.type == 'png'">
+
+                                  <img src="assets/img/pdf.webp" width="100" height="100"
+                                    style="padding:5px;cursor: pointer;"
+                                    (click)="showImageCarousel(attachmentFiles,i)" *ngIf="image.type == 'pdf'">
+
+                                  <img src="assets/img/doc.png" width="100" height="100"
+                                    style="padding:5px;cursor: pointer;"
+                                    (click)="showImageCarousel(attachmentFiles,i)"
+                                    *ngIf="image.type == 'doc' || image.type == 'docx'">
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                       
+                      </div>
+                    </div>
+                  </div>
+
+
+                </div>
+               
+                
+              </div>
+            </div>
+          </div>
+          
+        </div>
       </div>
-      <div class="col-md-12" *ngIf="showEmployeesField">
+
+     
+      
+
+
+
+      <!-- <div class="col-md-12" *ngIf="showEmployeesField">
         <div class="dynamic-common-form">
           <label for="name" class="dynamic-label">Employee Name<span class="star">*</span> </label>
           <textarea id="name" rows="2" disabled [(ngModel)]="employeeNames" style="height: auto;"></textarea>
       </div>
-      </div>
+      </div> -->
   </div>
 
 </div>
@@ -215,27 +263,70 @@
 
 
 
-    <div class="col-md-4" *ngIf="stationaryApprovedAttachments.length && stationaryApproved">  
 
-      <div  class="container-one" style="overflow: auto">
-        <div class="pdf-scroll-ty">
-        <div *ngFor="let image of stationaryApprovedAttachments" class="custom-box-section">
-            <div class="custom-box-section-inn">
-              <object typemustmatch='false' [data]="image || 'assets/img/noattachment.jpg'"
-              style="width:100%;height:460px !important;min-height:460px !important">
-            </object>              
-        </div>  
-      </div>             
-  </div>
-  </div>
 
+    <div class="col-md-4" *ngIf="attachmentFilesStationary.length && stationaryApproved">
+        		
+      <div class="card-element expanded-element" style="padding-top:10px;">
+        <div class="row stats">
+          
+          <div class="col-sm-12 col-md-12">
+    
+            <div class="row">
+              <div class="col-md-12">
+
+                <div class="row">
+                  <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center"
+                    style="height:auto;padding:10px">
+                    <div class="col-md-12">
+                      <div class="body">
+                        <div class="custom-col-scroll">
+                          <div class="row" style="margin: 0px -10px;">
+                            <div class="col-md-2 text-center" *ngFor="let image of attachmentFilesStationary;let i= index">
+                              <div class="custom-box-inner" style="min-height: 127px;">
+                               
+                                
+                                <img [src]="image?.blob" width="100" height="100"
+                                  style="padding:5px;cursor: pointer;"
+                                  (click)="showImageCarousel(attachmentFilesStationary,i)"
+                                  *ngIf="image.type == 'jpg' || image.type == 'jpeg' || image.type == 'png'">
+
+                                <img src="assets/img/pdf.webp" width="100" height="100"
+                                  style="padding:5px;cursor: pointer;"
+                                  (click)="showImageCarousel(attachmentFilesStationary,i)" *ngIf="image.type == 'pdf'">
+
+                                <img src="assets/img/doc.png" width="100" height="100"
+                                  style="padding:5px;cursor: pointer;"
+                                  (click)="showImageCarousel(attachmentFilesStationary,i)"
+                                  *ngIf="image.type == 'doc' || image.type == 'docx'">
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                     
+                    </div>
+                  </div>
+                </div>
+
+
+              </div>
+             
+              
+            </div>
+          </div>
+        </div>
+        
+      </div>
     </div>
+
+
 
     <div class="select-level-section">
       <div class="row">
     <div class="col-md-4" *ngIf="showLevel">
       
-      <p-dropdown placeholder="Select Level" class="fill-timesheet" filter="true" [options]="levelOptions" [(ngModel)]="level" [autoWidth]="true" appendTo="body"></p-dropdown>
+      <p-dropdown placeholder="Select Business Level" class="fill-timesheet" filter="true" [options]="levelOptions" [(ngModel)]="level" [autoWidth]="true" appendTo="body"></p-dropdown>
     </div>
     <div class="col-md-4" *ngIf="showFinanceLevel">
       
@@ -263,7 +354,7 @@
       <div class="col-md-6" style="padding-left: 0px;">
     <div class="dynamic-common-form">
         <label class="dynamic-label" for="remarks">Approver's Remark<span class="star">*</span> </label>
-        <textarea id="remarks" rows="6" [(ngModel)]="standardReason" style="height: 38px;"></textarea>
+        <textarea id="remarks" rows="6" [(ngModel)]="standardReason"></textarea>
         <span *ngIf="standardReasonRequired && !standardReason" style="color: #c02f24;font-size: 11px;">Reason is required</span>
     </div>
   </div>
@@ -324,8 +415,32 @@
 <!-------------------------------------User View------------------------------>
 <div *ngIf="showUserView">
   <div class="row ">
-  <div class="col-md-12 " *ngIf="approverTableData && approverTableData.length">
-    <div class="view-history">
+    <div class="col-md-10">
+      <div class="custome-table e" *ngIf="raisedByUserData.length" style="height: auto; overflow: inherit;">
+        <table>
+            <thead>
+                <tr>
+                    <th *ngFor="let item of raisedByUserHeader;">
+                        {{item}}
+                    </th>
+                    
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td *ngFor="let itemdata of raisedByUserData">    
+                            
+                        <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" disabled value="{{itemdata}}">
+              
+                    </td>
+                </tr>              
+            </tbody>
+        </table>    
+      
+      </div>
+    </div>
+  <div class="col-md-2" *ngIf="approverTableData && approverTableData.length">
+    <div class="view-history-tyopvb text-right">
     <button type="button" (click)="viewHistory();" class="main-btn">
       Approval History 
     </button>
@@ -391,21 +506,63 @@
             <textarea style="height: 80px;" id="remarks" rows="4" cols="30" disabled [(ngModel)]="reasonOfRequest"></textarea>
           </div>
         </div>
-        <div class="col-md-12 c-p-0" *ngIf="candidateAttachments.length">   
-  
-          <div  class="container-one" style="overflow: auto">
-            <div class="pdf-scroll-ty">
-            <div *ngFor="let image of candidateAttachments" class="custom-box-section">
-                <div class="custom-box-section-inn">
-                  <object typemustmatch='false' [data]="image || 'assets/img/noattachment.jpg'"
-                  style="width:100%;height:460px !important;min-height:460px !important">
-                </object>              
-            </div> 
-          </div>              
-      </div>
-      </div>
+
+
+ <div class="col-md-12 c-p-0" *ngIf="attachmentFiles.length">
+        		
+  <div class="card-element expanded-element" style="padding-top:10px;">
+    <div class="row stats">
+      
+      <div class="col-sm-12 col-md-12">
+
+        <div class="row">
+          <div class="col-md-12">
+
+            <div class="row">
+              <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center"
+                style="height:auto;padding:10px">
+                <div class="col-md-12">
+                  <div class="body">
+                    <div class="custom-col-scroll">
+                      <div class="row" style="margin: 0px -10px;">
+                        <div class="col-md-2 text-center" *ngFor="let image of attachmentFiles;let i= index">
+                          <div class="custom-box-inner" style="min-height: 127px;">
+                           
+                            
+                            <img [src]="image?.blob" width="100" height="100"
+                              style="padding:5px;cursor: pointer;"
+                              (click)="showImageCarousel(attachmentFiles,i)"
+                              *ngIf="image.type == 'jpg' || image.type == 'jpeg' || image.type == 'png'">
+
+                            <img src="assets/img/pdf.webp" width="100" height="100"
+                              style="padding:5px;cursor: pointer;"
+                              (click)="showImageCarousel(attachmentFiles,i)" *ngIf="image.type == 'pdf'">
+
+                            <img src="assets/img/doc.png" width="100" height="100"
+                              style="padding:5px;cursor: pointer;"
+                              (click)="showImageCarousel(attachmentFiles,i)"
+                              *ngIf="image.type == 'doc' || image.type == 'docx'">
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                 
+                </div>
+              </div>
+            </div>
+
+
+          </div>
+         
           
         </div>
+      </div>
+    </div>
+    
+  </div>
+</div>
+
     </div>
   
   </div>
@@ -472,29 +629,73 @@
   
   
     <div class="row r-m-0" style="margin-top: 20px;">
-        <div class="col-md-6 c-p-0">
+        <!-- <div class="col-md-6 c-p-0"> -->
+          <div [ngClass]="attachmentFilesStationary.length && stationaryApproved?'col-md-6 c-p-0':'col-md-12 c-p-0'">
           <div class="dynamic-common-form">
             <label class="dynamic-label" for="remarks">Requirement Description </label>
             <textarea id="remarks" rows="4" cols="30" disabled [(ngModel)]="stationaryReasonOfRequest" style="height: auto;"></textarea>
           </div>
         </div>
          
-  
-      <div class="col-md-4 c-p-0" *ngIf="stationaryApprovedAttachments.length && stationaryApproved">
-    
-        <div  class="container-one" style="overflow: auto">
-          <div class="pdf-scroll-ty">
-          <div *ngFor="let image of stationaryApprovedAttachments" class="custom-box-section">
-              <div class="custom-box-section-inn">
-                <object typemustmatch='false' [data]="image || 'assets/img/noattachment.jpg'"
-                style="width:100%;height:460px !important;min-height:460px !important">
-              </object>              
-          </div>  
-        </div>             
-    </div>
-    </div>
 
-  </div>
+
+        <div class="col-md-4 c-p-0" *ngIf="attachmentFilesStationary.length && stationaryApproved">
+        		
+          <div class="card-element expanded-element" style="padding-top:10px;">
+            <div class="row stats">
+              
+              <div class="col-sm-12 col-md-12">
+        
+                <div class="row">
+                  <div class="col-md-12">
+    
+                    <div class="row">
+                      <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center"
+                        style="height:auto;padding:10px">
+                        <div class="col-md-12">
+                          <div class="body">
+                            <div class="custom-col-scroll">
+                              <div class="row" style="margin: 0px -10px;">
+                                <div class="col-md-2 text-center" *ngFor="let image of attachmentFilesStationary;let i= index">
+                                  <div class="custom-box-inner" style="min-height: 127px;">
+                                   
+                                    
+                                    <img [src]="image?.blob" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="showImageCarousel(attachmentFilesStationary,i)"
+                                      *ngIf="image.type == 'jpg' || image.type == 'jpeg' || image.type == 'png'">
+    
+                                    <img src="assets/img/pdf.webp" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="showImageCarousel(attachmentFilesStationary,i)" *ngIf="image.type == 'pdf'">
+    
+                                    <img src="assets/img/doc.png" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="showImageCarousel(attachmentFilesStationary,i)"
+                                      *ngIf="image.type == 'doc' || image.type == 'docx'">
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                         
+                        </div>
+                      </div>
+                    </div>
+    
+    
+                  </div>
+                 
+                  
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+  
+     
+        
     </div>  
   </div>
 </div>
@@ -541,33 +742,75 @@
   </table>
 
   <div class="row r-m-0">
-      <div class="col-md-7 c-p-0">
+      <!-- <div class="col-md-7 c-p-0"> -->
+        <div [ngClass]="attachmentFiles.length?'col-md-7 c-p-0':'col-md-12 c-p-0'">
         <div class="dynamic-common-form">
           <label class="dynamic-label" for="remarks">Requirement Description<span class="star">*</span> </label>
           <textarea id="remarks" rows="6" disabled [(ngModel)]="reasonOfRequest" style="height: auto;"></textarea>
         </div>
       </div>
-      <div class="col-md-5" *ngIf="candidateAttachments.length">
-        <div class="pdf-s-bg">
-        <div  class="container-one" style="overflow: auto;">
-          <div class="pdf-scroll-ty">
-          <div *ngFor="let image of candidateAttachments" class="custom-box-section">
-              <div class="custom-box-section-inn">
-                <object typemustmatch='false' [data]="image || 'assets/img/noattachment.jpg'"
-                style="width:100%;height:460px !important;min-height:460px !important">
-              </object>              
-          </div>  
-        </div>             
-    </div>
-    </div>
-  </div>
+
+
+      <div class="col-md-5" *ngIf="attachmentFiles.length">
+        <div class="card-element expanded-element" style="padding-top:10px;">
+          <div class="row stats">
+            
+            <div class="col-sm-12 col-md-12">              
+
+              <div class="row">
+                <div class="col-md-12">                  
+                  
+                  <div class="row">
+                    <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center"
+                      style="height:auto;padding:10px">
+                      <div class="col-md-12">
+                        <div class="body">
+                          <div class="custom-col-scroll">
+                            <div class="row" style="margin: 0px -10px;">
+                              <div class="col-md-2 text-center" *ngFor="let image of attachmentFiles;let i= index">
+                                <div class="custom-box-inner" style="min-height: 127px;">                                 
+                                  
+                                  <img [src]="image?.blob" width="100" height="100"
+                                    style="padding:5px;cursor: pointer;"
+                                    (click)="showImageCarousel(attachmentFiles,i)"
+                                    *ngIf="image.type == 'jpg' || image.type == 'jpeg' || image.type == 'png'">
+
+                                  <img src="assets/img/pdf.webp" width="100" height="100"
+                                    style="padding:5px;cursor: pointer;"
+                                    (click)="showImageCarousel(attachmentFiles,i)" *ngIf="image.type == 'pdf'">
+
+                                  <img src="assets/img/doc.png" width="100" height="100"
+                                    style="padding:5px;cursor: pointer;"
+                                    (click)="showImageCarousel(attachmentFiles,i)"
+                                    *ngIf="image.type == 'doc' || image.type == 'docx'">
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                       
+                      </div>
+                    </div>
+                  </div>
+
+
+                </div>
+               
+                
+              </div>
+            </div>
+          </div>
+          
+        </div>
+        
+
       </div>
-      <div class="col-md-12" *ngIf="showEmployeesField">
+      <!-- <div class="col-md-12" *ngIf="showEmployeesField">
         <div class="dynamic-common-form">
           <label for="name" class="dynamic-label">Employee Name<span class="star">*</span> </label>
           <textarea id="name" rows="2" disabled [(ngModel)]="employeeNames" style="height: auto;"></textarea>
       </div>
-      </div>
+      </div> -->
   </div>
 
   <!-- <button class="btn btn-outline-default" type="button" (click)="onCancelClick()">Cancel</button> -->
@@ -598,7 +841,7 @@
     </button>
   </div>
   <div class="col-md-1" *ngIf="hideAddBtn" style="padding:0px; margin-top: 16px;">
-    <button (click)="requestRaised=false;typeRaiseRequest=0; dropdownForm.newForm.controls['category'].enable(); dropdownForm.newForm.reset();hideAddBtn= !hideAddBtn;"  type="button" class="cancel-btn dynamic-button" style="padding: 8px 15px;">
+    <button (click)="requestRaised=false;typeRaiseRequest=0; dropdownForm.newForm.controls['category'].enable(); dropdownForm.newForm.controls['location'].enable(); dropdownForm.newForm.reset();hideAddBtn= !hideAddBtn;"  type="button" class="cancel-btn dynamic-button" style="padding: 8px 15px;">
       <i class="fas fa-sync" style="margin-right: 5px; font-size: 12px;"></i>
       <span>Reset</span>
     </button>
@@ -649,7 +892,7 @@
                          <span style="display: flex;">    
                     <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onInputChange($event,$event.target.value,i,itemdata.key)" [disabled]='itemdata.key!="5Unit"' (keydown.space)="$event.preventDefault()" *ngIf='itemdata.key!="4Description"' value="{{itemdata.value}}">
                   
-                    <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onInputChangeName($event,$event.target.value,i,itemdata.key)" *ngIf='itemdata.key=="4Description"' value="{{itemdata.value}}">    
+                    <!-- <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onInputChangeName($event,$event.target.value,i,itemdata.key)" *ngIf='itemdata.key=="4Description"' value="{{itemdata.value}}">     -->
                     
                     <!-- <i title="delete this item" *ngIf="itemdata.key=='1S.No.'" style="padding: 6px 10px;background: #ebebe4;" (click)="deleteItem(i)" class="fas fa-trash-alt"></i> -->
                   </span>
@@ -703,13 +946,13 @@
             </div>
                   </div>
         </div>
-        <div class="col-md-12" *ngIf="showEmployeesField" style="margin-top:10px">
+        <!-- <div class="col-md-12" *ngIf="showEmployeesField" style="margin-top:10px">
           <div class="dynamic-common-form">
             <label for="name" class="dynamic-label">Employee Name<span class="star">*</span> </label>
             <textarea id="name" rows="2" [(ngModel)]="employeeNames" style="height: auto;"></textarea>
             <span *ngIf="employeeNamesRequired && !employeeNames" style="color: #c02f24;font-size: 11px;">Employee Name is required</span>
         </div>
-        </div>
+        </div> -->
     </div>
 </div>
 </div>
@@ -770,4 +1013,57 @@
     
   </table>
 </div>
+</p-dialog>
+
+
+
+<p-dialog [blockScroll]=true [(visible)]="attachmentDisplay" header="Attachments" [modal]="true" [responsive]="true"
+  [maximizable]="true" [style]="{width: '80%', minWidth: '200px'}"
+  (onHide)="attachmentDisplay = false;carouselOptions['startPosition']=0"
+  [contentStyle]="{'max-height':'565px','overflow-y':'auto','min-height' : '565px'}">
+  <div style="margin-top:10px">
+    <div class="img-in-section cart-images">
+      <owl-carousel [options]="carouselOptions" [items]="candidateAttachments" [carouselClasses]="['owl-theme','sliding']"
+        *ngIf="candidateAttachments.length">
+        <div class="item-video" *ngFor="let image of candidateAttachments;let i= index">
+          <object typemustmatch='false' [data]="image || 'assets/img/noattachment.jpg'"
+            style="width:100%;height:460px !important;min-height:460px !important">
+          </object>
+        </div>
+      </owl-carousel>
+      <div *ngIf="!candidateAttachments.length">
+        <div class="alert alert-danger display-flex justify-content-center"
+          style="font-size: 13px;padding: .25rem 1.25rem;margin-bottom: 0px;">
+          No Attachments Available!
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</p-dialog>
+
+
+<p-dialog [blockScroll]=true [(visible)]="attachmentStationaryDisplay" header="Attachments" [modal]="true" [responsive]="true"
+  [maximizable]="true" [style]="{width: '80%', minWidth: '200px'}"
+  (onHide)="attachmentStationaryDisplay = false;carouselOptions['startPosition']=0"
+  [contentStyle]="{'max-height':'565px','overflow-y':'auto','min-height' : '565px'}">
+  <div style="margin-top:10px">
+    <div class="img-in-section cart-images">
+      <owl-carousel [options]="carouselOptions" [items]="stationaryApprovedAttachments" [carouselClasses]="['owl-theme','sliding']"
+        *ngIf="stationaryApprovedAttachments.length">
+        <div class="item-video" *ngFor="let image of stationaryApprovedAttachments;let i= index">
+          <object typemustmatch='false' [data]="image || 'assets/img/noattachment.jpg'"
+            style="width:100%;height:460px !important;min-height:460px !important">
+          </object>
+        </div>
+      </owl-carousel>
+      <div *ngIf="!stationaryApprovedAttachments.length">
+        <div class="alert alert-danger display-flex justify-content-center"
+          style="font-size: 13px;padding: .25rem 1.25rem;margin-bottom: 0px;">
+          No Attachments Available!
+        </div>
+      </div>
+    </div>
+    
+  </div>
 </p-dialog>

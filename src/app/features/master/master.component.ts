@@ -55,6 +55,13 @@ export class MasterComponent implements OnInit {
         filterType: 'input',
         filterKey: 'name'
       },
+      {
+        label: 'Initial Approver',
+        columnKeyLabel: 'initial_approvername',
+        columnKeyId: 'initial_approvername',
+        filterType: 'input',
+        filterKey: 'initial_approvername'
+      },
       // {
       //   label: 'Type',
       //   columnKeyLabel: 'typeText',
@@ -114,13 +121,7 @@ export class MasterComponent implements OnInit {
       //   filterType: 'input',
       //   filterKey: 'name'
       // },
-      {
-        label: 'Initial Approver',
-        columnKeyLabel: 'initial_approvername',
-        columnKeyId: 'initial_approvername',
-        filterType: 'input',
-        filterKey: 'initial_approvername'
-      },
+      
       {
         label: 'Max Access Level',
         columnKeyLabel: 'max_level',
@@ -245,7 +246,7 @@ export class MasterComponent implements OnInit {
   }
 
   assignFormArray(type) {
-    if(type=="sub_category" && !this.userOptions.length){
+    if(type=="category" && !this.userOptions.length){
       this.getDropdownData();
     }
     this.master = type
@@ -257,7 +258,16 @@ export class MasterComponent implements OnInit {
         inputType: 'input',
         initial_value: null,
         validations: [Validators.required, Validators.maxLength(100)],
-        field_width: 'col-md-12'
+        field_width: 'col-md-6'
+      },
+      {
+        label: 'Initial Approver',
+        placeholder: 'Initial Approver',
+        control_name: 'initial_approver',
+        inputType: 'single-select',
+        options: this.userOptions,
+        validations: [],
+        field_width: 'col-md-6'
       },
       // {
       //   label: 'Type',
@@ -325,16 +335,7 @@ export class MasterComponent implements OnInit {
       //   initial_value: null,
       //   validations: [Validators.required, Validators.maxLength(200)],
       //   field_width: 'col-md-6'
-      // },
-      {
-        label: 'Initial Approver',
-        placeholder: 'Initial Approver',
-        control_name: 'initial_approver',
-        inputType: 'single-select',
-        options: this.userOptions,
-        validations: [],
-        field_width: 'col-md-6'
-      },
+      // },      
       {
         label: 'Max Access Level',
         placeholder: 'Max Access Level',
@@ -726,7 +727,7 @@ export class MasterComponent implements OnInit {
               item.label = item.name;
             });
             let options = JSON.parse(JSON.stringify(response.result));
-            this.subcategoryFormArr[_.findIndex(this.subcategoryFormArr, { control_name: 'initial_approver' })].options = options;
+            this.categoryFormArr[_.findIndex(this.categoryFormArr, { control_name: 'initial_approver' })].options = options;
             this.userOptions=[...options]
              
             // if(masterType=="masterdata" && type=="location"){
