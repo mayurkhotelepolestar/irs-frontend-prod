@@ -109,7 +109,7 @@
             </div> -->
 
 
-            <div class="btn-group custom-btn"
+            <!-- <div class="btn-group custom-btn"
               *ngIf="!isDesktop && tableOperations && tableOperations.length && showMobileAction" style="float:left">
               <div class="dt-buttons">
                 <button type="button"
@@ -134,14 +134,14 @@
                   </li>
                 </ul>
               </div>
-            </div>
+            </div> -->
 
 
-            <div class="float-left" *ngIf="isDesktop && tableOperations && tableOperations.length">
+            <div class="float-left" *ngIf="tableOperations && tableOperations.length">
               <span *ngFor="let action of tableOperations">
 
                 <div class="btn-group custom-btn" *ngIf="action?.icon" style="float:left">
-                  <div class="dt-buttons">
+                  <div class="dt-buttons main-r-mobile">
                     <button *ngIf="!(action?.showSelection)" (click)="operationClicked(action?.label)" type="button"
                       class="main-btn dynamic-button" style="margin: 0;">
                       <!-- <i *ngIf="!action.fa" class="material-icons">{{action?.icon}}</i> -->

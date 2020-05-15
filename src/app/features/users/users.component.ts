@@ -23,7 +23,7 @@ export class UsersComponent implements OnInit {
   levelList: any=[];
   constructor(private globalService:GlobalService,private toaster:ToasterService,private sweetAlert:SweetAlertService) { 
     this.getColumns();
-    var levelLabel="L ";
+    var levelLabel="L";
     _.each(_.range(10),(item,index)=>{
       if(item){        
         this.levelList.push({label:levelLabel+item ,value:item && item.toString()})
