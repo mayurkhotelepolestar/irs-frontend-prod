@@ -100,7 +100,7 @@ b.internal-h span {
 .login-right-panel {
     background-color: #fff;
     height: 400px;
-    padding: 25px 40px 40px;
+    padding: 25px 22px 40px;
     -webkit-border-top-right-radius: 20px;
     -webkit-border-bottom-right-radius: 20px;
     -moz-border-radius-topright: 20px;
@@ -133,7 +133,7 @@ b.internal-h span {
 
 
 .login-right-panel .dynamic-common-form {
-    margin-bottom: 30px;
+    margin-bottom: 30px !important;
 }
 
 
@@ -174,8 +174,6 @@ label.dynamic-label {
     border-radius: 5px;
     height: 42px;
 }
-
-
 .login-right-panel button {
     background: #1966b8;
     border: none;

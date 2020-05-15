@@ -1270,7 +1270,7 @@
 //   }
 
 .custom-table-section tr>th {
-  font-size: 12px;
+  font-size: 11px;
   width: 150px;
   background: #1a74d4 !important;
   color: #fff !important;
@@ -1626,15 +1626,13 @@ body .ui-paginator .ui-paginator-first, body .ui-paginator .ui-paginator-prev, b
   text-align: center;
   /* font-weight: 501; */
   display: inline-block;
-  background-color: #1ABB9C;
   font-size: 10px;
   margin: 0px;
   padding: 1px;
   color: #fff;
-  background: rgb(0,176,228);
-  background: linear-gradient(to bottom, rgba(0,176,228,1) 1%,rgba(0,125,160,1) 86%);
-  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#00b0e4', endColorstr='#007da0',GradientType=0 );
+  background: #3e81ca;
 }
+
 .text-overflow-container {
   text-overflow: ellipsis !important;
   white-space: nowrap !important;
@@ -1783,7 +1781,7 @@ body .ui-dialog{
 }
 
 body .ui-dialog .ui-dialog-content {
-  overflow: hidden;
+  overflow-x: hidden;
 }
 .modal-dialog{
 	margin: 100px auto;
@@ -2038,7 +2036,7 @@ div#swal2-content{
 }
 
 .accrodian-s-scroll {
-  height: calc(100vh - 255px);
+  height: calc(100vh - 262px);
   overflow: auto;
 }
 
@@ -2095,11 +2093,11 @@ div#swal2-content{
 
   .custom-n-ghjg {
     width: 100%;
-    height: calc(100vh - 295px);
+    height: calc(100vh - 300px);
     margin-bottom: 12px;
     overflow: auto;
     overflow-x: hidden;
-    max-height: calc(100vh - 295px);
+    max-height: calc(100vh - 300px);
 }
 
 
@@ -2148,10 +2146,39 @@ div#swal2-content{
       overflow: auto;
   }
 
+  .custom-table-scroll {
+    overflow: auto;
+}
+
+.custom-form-raise-m .dynamic-common-form {
+  margin-bottom: 15px;
+}
+
+
+@media (max-width:1024px){
+  .approval-histroy-btn button {
+    font-size: 11px;
+    padding: 7px 4px;
+}
+}
 
   @media(max-width:800px){
     .custom-m-scroll-menu{
       overflow: auto;
+    }
+    .breadcrumbs ul li{
+      font-size: 12px;
+    }
+
+    body .ui-dialog {
+      width: 98% !important;
+      margin: auto;
+      left: 0px !important;
+      right: 0px !important;
+    }
+
+    .breadcrumbs ul li{
+      margin-left: 9px;
     }
 
     .popup-master-project-tyu ul{
@@ -2181,15 +2208,13 @@ div#swal2-content{
 
     .add-btn-sc {
       padding: 0px 15px;
-      margin: 2px 0px 10px;
+      margin: 15px 0px 10px;
     }
 
-    .custom-table-scroll {
-      overflow: auto;
-  }
+  
   
     .custom-table-scroll table th {
-      min-width: 100px !important;
+      min-width: 150px !important;
     }
 
     .upload-inn-section p{
@@ -2208,9 +2233,9 @@ div#swal2-content{
       margin-right: 0px;
   }
 
-  .custome-table-b{
-    height: auto;
-  }
+  // .custome-table-b{
+  //   height: auto;
+  // }
 
   .tiopkl{
     margin-bottom: 20px;
@@ -2244,25 +2269,48 @@ div#swal2-content{
       margin-left: 0px;
     }
 
+    .add-btn-sc{
+      margin: 2px 0px 10px;
+    }
+
     .breadcrumbs h1{
       padding-bottom: 8px;
     }
 
+    .custom-table-scroll {
+      overflow: auto;
+  }
+
     .custom-search-table input {
       width: 100%;
+  }
+
+  .approval-histroy-btn button{
+    font-size: 12px;
+    padding: 7px 11px;
   }
 
   .custom-search-table{
     width: 50%;
   }
 
+  .main-r-mobile button i {
+    display: none;
+    /* font-size: 12px; */
+}
+
+  .main-r-mobile button {
+      font-size: 12px;
+      padding: 7px 9px;
   }
 
-@media (max-width: 800px){
-  body .ui-dialog {
-    width: 98% !important;
-    margin: auto;
-    left: 0px !important;
-    right: 0px !important;
+
+
+  .custome-table-b{
+    height: auto;
   }
-}
+
+  
+
+  }
+
