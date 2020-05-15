@@ -321,16 +321,16 @@
     <div class="select-level-section">
       <div class="row">
     <div class="col-md-4" *ngIf="showLevel">
-      
-      <p-dropdown placeholder="Select Business Level" class="fill-timesheet" filter="true" [options]="levelOptions" [(ngModel)]="level" [autoWidth]="true" appendTo="body"></p-dropdown>
+      <label class="dynamic-label" for="businessLevel">Business Level<span class="star">*</span> </label>
+      <p-dropdown placeholder="Select Business Level" id="businessLevel" class="fill-timesheet" filter="true" [options]="levelOptions" [(ngModel)]="level" [autoWidth]="true" appendTo="body"></p-dropdown>
     </div>
     <div class="col-md-4" *ngIf="showFinanceLevel">
-      
-      <p-dropdown placeholder="Select Finance Level" class="fill-timesheet" filter="true" [options]="financeLevelOptions" [(ngModel)]="finance_level" [autoWidth]="true" appendTo="body"></p-dropdown>
+      <label class="dynamic-label" for="financeLevel">Finance Level<span class="star">*</span> </label>
+      <p-dropdown placeholder="Select Finance Level" id="financeLevel" class="fill-timesheet" filter="true" [options]="financeLevelOptions" [(ngModel)]="finance_level" [autoWidth]="true" appendTo="body"></p-dropdown>
     </div>
     <div class="col-md-4" *ngIf="showProjectField">
-      
-      <p-dropdown placeholder="Select Project" class="fill-timesheet" filter="true" [options]="projectOptions" [(ngModel)]="project" [autoWidth]="true" appendTo="body"></p-dropdown>
+      <label class="dynamic-label" for="project">Project<span class="star">*</span> </label>
+      <p-dropdown placeholder="Select Project" id="project" class="fill-timesheet" filter="true" [options]="projectOptions" [(ngModel)]="project" [autoWidth]="true" appendTo="body"></p-dropdown>
     </div>
     </div>
   </div>
