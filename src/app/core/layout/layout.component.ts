@@ -16,6 +16,12 @@ declare var $:any;
 })
 export class LayoutComponent implements OnInit, AfterViewInit{
   modulename: any;
+  amountBrakupHeader:string="";
+  amountBrakupDisplay:boolean=false;
+  showTotalAmount:boolean=false;
+  breakupTableData:any=[];
+  totalAmountBreakup:any=[];  
+  totalAmountBUBreakup:any=[];
   totalAmount:string="0";
   totalAmountBU:string="0";
   showTooltip: boolean;
@@ -244,6 +250,8 @@ getheaderdata(){
         this.authService.headerData.next(response.result);
         this.totalAmount=response.result[0] && response.result[0].Total_Amount_Approved;
         this.totalAmountBU= response.result[1] && response.result[1].Total_Amount_Approved_IN_BU;
+        this.totalAmountBreakup=response.result[3];
+        this.totalAmountBUBreakup=response.result[4];
     }    
       resolve();
     },
@@ -252,6 +260,20 @@ getheaderdata(){
     }
   )
  });
+}
+
+totalAmountBreakups(){
+  this.amountBrakupHeader="Total amount breakup";
+  this.showTotalAmount=true;
+  this.breakupTableData=this.totalAmountBreakup;
+  this.amountBrakupDisplay=true;
+}
+
+totalAmountBUBreakups(){
+  this.amountBrakupHeader="Total amount breakup in BU";
+  this.showTotalAmount=false;
+  this.breakupTableData=this.totalAmountBUBreakup;
+  this.amountBrakupDisplay=true;
 }
   
 }
