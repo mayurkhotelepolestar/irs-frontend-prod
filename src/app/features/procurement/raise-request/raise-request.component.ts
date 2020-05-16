@@ -10,7 +10,7 @@ import { AuthService } from 'src/app/core/services/auth/auth.service';
 import { environment } from 'src/environments/environment';
 import { MasterService } from 'src/app/core/services/master/master.service';
 import * as moment from 'moment';
-import { Subscription } from 'rxjs';
+import { Subscription, BehaviorSubject } from 'rxjs';
 import { DomSanitizer } from '@angular/platform-browser';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 
@@ -25,6 +25,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   projectOptions:any=[];
   locationOptions:any=[];
   approversSubCategoryOptions:any=[];
+  alreadySelectedItems:any=[];
   attachmentFiles:any=[];
   attachmentFilesStationary:any=[];
   tableHeader:any=[];
@@ -35,6 +36,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   stationaryTableHeader:any=[];
   stationaryTableData:any=[];
   stationaryApiData:any=[];
+  optionsAvailable = new BehaviorSubject(null);
   stationaryDescription:string="";
   stationaryReasonOfRequest:string="";
   stationaryPropertyAttachments:any=[];
@@ -89,6 +91,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   reasonOfRequest:string="";
   approverTableData:any=[];
   reasonRequired:boolean=false;
+  costAdmin2Approval:boolean=false;
   employeeNamesRequired:boolean=false;
   attachmentDisplay:boolean=false;
   attachmentStationaryDisplay:boolean=false;
@@ -381,81 +384,12 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           this.showTotalCostRow=false;
           this.description=response.result[2][0].description;
 
-          if(response.result[2][0].category_name=='Infra' || response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Consummables' || response.result[2][0].category_name=='Device'){
-            if(response.result[2][0].category_name=='Consummables'){
-              this.stationarySubCategory=true;
-              if(response.result[1].length==1){
-                if(response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending"){
-                  this.pendingStationary=true;
-                  this.stationaryApiData=[];
-                  this.stationaryTableData=[];
-                  this.getMasterData('stationary');
+          // if(response.result[2][0].category_name=='Infra' || response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Consummables' || response.result[2][0].category_name=='Device'){
+        
 
-                }
-              }
-              else{
-                // approverTableData
-                this.pendingStationary=true;
-
-                if(response.result[0].length){
-
-                  this.stationaryApproved=true;
-  
-                  this.stationaryTableHeader=["S.No.","Name","Remarks","Unit","Cost per unit","Total Cost"];
-                  _.each(response.result[0], (item,index) => {
-                  let obj={};
-                  obj["1S.No."]=index+1;
-                  obj["2Name"]=item.subcategory_name;
-                  // obj["3Value"]=item.value;
-                  obj["4Remarks"]=item.remark;
-                  obj["5Unit"]=item.unit;
-                  obj["6Cost Per Unit"]=item.value;
-                  obj["7Total Cost"]=item.price?item.price:0; 
-            
-                  this.stationaryTableData.push(obj);
-                 
-                })
-                this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
-            
-                }
-
-                if(response.result[1].length){
-                  this.stationaryApprovedAttachments=[];
-                  this.attachmentFilesStationary=[];
-
-          let attachments=response.result[1][0].filepath && response.result[1][0].filepath.split(',');
-
-          if(attachments && attachments.length){            
-
-          this.stationaryApprovedAttachments = _.map(attachments, image => {
-            let type = (image.split('.')[image.split('.').length - 1]).toLowerCase();
-            return this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image))
-          });   
-          
-                  
-        _.each(attachments,image=>{
-          let obj={};
-          let type=(image.split('.')[image.split('.').length - 1]).toLowerCase();
-          obj["type"]=type;
-          obj["blob"]=this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image));
-          this.attachmentFilesStationary.push(obj);
-        });
-
-          }
-
-
-
-                }
-
-                // let obj2={subcategory:item.id, value: item.price, unit: "1",remarks:""};
-                // this.stationaryApiData.push(obj2);
-
-              }
-            }
-
-            if(response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Infra' || response.result[2][0].category_name == 'Device'){
+            if(response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Infra' || response.result[2][0].category_name == 'Device' || response.result[2][0].category_name=='Consummables'){
               // this.stationarySubCategory=true;
-              if(response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending"){
+              if(response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending" && response.result[2][0].category_name!='Consummables'){
               this.showLevel = true;
               this.showFinanceLevel = true;
               }
@@ -474,6 +408,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                       this.getMasterData('infra');
                       break;
                     }
+                    case 'Consummables' : {
+                      this.getMasterData('stationary');
+                      break;
+                    }
+                    
                     
                   }
 
@@ -483,10 +422,71 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 // approverTableData
                 this.pendingStationary=true;
 
+                if(response.result[1] && response.result[1][1] && response.result[1][1].approvar_level_name=="COST ADMIN 2" && response.result[1][1].approval_status_name=="Pending"){
+                  this.pendingStationary=true;                  
+                  this.stationaryApiData=[];
+                  this.stationaryTableData=[];
+                  switch (response.result[2][0].category_name){
+                    case 'New Recruit' : case 'Device':{
+                      this.getMasterData('sub_category','New Recruit');
+                      break;
+                  }
+                    case 'Infra' : {
+                      this.getMasterData('infra');
+                      break;
+                    }
+                    case 'Consummables' : {
+                      this.getMasterData('stationary');
+                      break;
+                    }
+                    
+                    
+                  }
+
+                }
+
                 if(response.result[0].length){
 
                   this.stationaryApproved=true;
+
+
+                  if(response.result[1] && response.result[1][1] && response.result[1][1].approvar_level_name=="COST ADMIN 2" && response.result[1][1].approval_status_name=="Pending"){
+                    this.costAdmin2Approval=true;
+                    // this.stationaryApproved=false;
+                    this.stationaryTableHeader=["S.No.","Name","Value","Remarks","Unit","Cost per unit","Total Cost"];
+                    _.each(response.result[0],item=>{
+                      this.alreadySelectedItems.push(item.subcategory_id.toString());
+
+                      
+                      let obj3={};
+      // console.log("optionSel iss",obj);
+      obj3["1S.No."]=this.stationaryTableData.length+1;
+      obj3["2Name"]=item.subcategory_name;
+obj3["3Value"]=item.value;
+obj3["4Remarks"]=item.remark;
+obj3["5Unit"]=item.unit;
+obj3["6Cost Per Unit"]=item.value;
+obj3["7Total Cost"]=item.price?item.price:0; 
+// console.log("price iss iss3",obj.price);
+
+this.stationaryTableData.push(obj3);
+this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
+
+let obj2={subcategory:item.subcategory_id, value: item.value, unit: item.unit,remarks:item.remark};
+this.stationaryApiData.push(obj2);
+
+                    });
+                  //   console.log("already iss",this.alreadySelectedItems);
+                  //   this.optionsAvailable.subscribe(val => {
+                  //     console.log("vall iss",val);
+                      
+                  //     if (val) {
+                  //       this.onItemSelection(this.alreadySelectedItems);
+                  //     }
+                  // });
+                  }
   
+                  else{
                   this.stationaryTableHeader=["S.No.","Name","Remarks","Unit","Cost per unit","Total Cost"];
                   _.each(response.result[0], (item,index) => {
                   let obj={};
@@ -503,6 +503,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                  
                 })
                 this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
+
+              }
             
                 }
 
@@ -541,22 +543,22 @@ _.each(attachments,image=>{
             this.tableHeader=[];
             this.tableData=[];
             this.apiData=[];
-          }
+          // }
           
-          else{            
-            this.tableHeader=["S.No.","Sub Category"];
+          // else{            
+          //   this.tableHeader=["S.No.","Sub Category"];
             
-            _.each(this.apiData,item =>{
-              let obj={};
-              obj["1S.No."]=this.tableData.length+1;
-              // obj["2Category"]=item.category_name;
-              obj["3Sub Category"]=item.subcategory_name;
-              // obj["4Location"]=item.location_name;
-              // obj["5Description"]=item.description;
-              this.tableData.push(obj);
-            });         
-            this.raisedTableData=this.tableData;    
-          }
+          //   _.each(this.apiData,item =>{
+          //     let obj={};
+          //     obj["1S.No."]=this.tableData.length+1;
+          //     // obj["2Category"]=item.category_name;
+          //     obj["3Sub Category"]=item.subcategory_name;
+          //     // obj["4Location"]=item.location_name;
+          //     // obj["5Description"]=item.description;
+          //     this.tableData.push(obj);
+          //   });         
+          //   this.raisedTableData=this.tableData;    
+          // }
           this.ngxService.stop();
         }
         
@@ -637,16 +639,32 @@ _.each(attachments,image=>{
   }
 
   onApproveRejectClick(status){
-
+let obj={};
     let approvar_level_id=_.findWhere(this.approversDataArray, {approver_id:this.userid}).approvar_level_id;
 
-    let obj = {
-      approval_status:status,
-      header_id:this.id,
-      level:approvar_level_id,
-      approver_id:this.userid,
-      remark: this.stationaryReasonOfRequest?this.stationaryReasonOfRequest:this.standardReason
+    if(this.costAdmin2Approval){
+      obj  = {
+        approval_status:status,
+        header_id:this.id,
+        level:approvar_level_id,
+        approver_id:this.userid,
+        data:JSON.stringify(this.stationaryApiData),
+        isdata:"1",
+        remark: this.stationaryReasonOfRequest?this.stationaryReasonOfRequest:this.standardReason
+      }      
     }
+
+    
+else{
+
+  obj = {
+    approval_status:status,
+    header_id:this.id,
+    level:approvar_level_id,
+    approver_id:this.userid,
+    remark: this.stationaryReasonOfRequest?this.stationaryReasonOfRequest:this.standardReason
+  }
+}
 
     if(this.viewType == 1 && !this.standardReason ){
       this.standardReasonRequired = true;
@@ -1029,8 +1047,9 @@ getMasterData(master,categoryName?) {
         item.label = item.name;
       });
       // let options = JSON.parse(JSON.stringify(this.data));
-      this.approversSubCategoryOptions=this.data;
-      console.log("approversSubCategoryOptions iss",this.approversSubCategoryOptions);
+      this.approversSubCategoryOptions=[...this.data];
+      if(this.approversSubCategoryOptions.length)
+      this.optionsAvailable.next(this.approversSubCategoryOptions.length)
       
     }
   )
@@ -1048,6 +1067,10 @@ if(!this.stationaryTableHeader.length){
 
 
     _.each(value, (item) => {
+
+      // let itemSelected=_.findWhere(this.stationaryApiData, {subcategory:item});
+      // console.log("itemSelected iss",itemSelected);
+      
       let obj3={};
       let obj=_.findWhere(this.approversSubCategoryOptions, {value:item});
       console.log("optionSel iss",obj);
@@ -1063,7 +1086,7 @@ obj3["7Total Cost"]=obj.price?obj.price:0;
 this.stationaryTableData.push(obj3);
 this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
 
-let obj2={subcategory:obj.id, value: obj.price, unit: "1",remarks:""};
+let obj2={subcategory:obj.id.toString(), value: obj.price, unit: "1",remarks:""};
 this.stationaryApiData.push(obj2);
     });
   }  
@@ -1118,7 +1141,6 @@ this.stationaryApiData.push(obj2);
     });
     this.dropdownForm.newForm.controls['sub_category'].valueChanges.subscribe((val) => {
       if(val){
-        // if(this.typeRaiseRequest){
           let level=_.findWhere(this.sub_categoryOptions, {value:val}).level;
           if(level && level==2){
             this.headerData=this.orgHeaderData;

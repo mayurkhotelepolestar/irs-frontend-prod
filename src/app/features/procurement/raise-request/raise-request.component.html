@@ -178,7 +178,7 @@
           <div class="col-md-4">
             <div class="dynamic-common-form">
               <label class="dynamic-label">Choose Items </label>
-            <p-multiSelect filter="true" [options]="approversSubCategoryOptions" (onChange)="onItemSelection($event.value)" [autoWidth]="true" appendTo="body" [style]="{'width':'100%'}"></p-multiSelect>      
+            <p-multiSelect filter="true" [options]="approversSubCategoryOptions" (onChange)="onItemSelection($event.value)" [(ngModel)]="alreadySelectedItems" [autoWidth]="true" appendTo="body" [style]="{'width':'100%'}"></p-multiSelect>      
           </div>
           </div>
         </div>     
@@ -204,7 +204,7 @@
           </td>
             <td *ngFor="let itemdata of item | keyvalue;">    
                      <span style="display: flex;">    
-                <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||stationaryApproved' value="{{itemdata.value}}">  
+                <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||(stationaryApproved && !costAdmin2Approval)' value="{{itemdata.value}}">  
                                 
               </span>
               
@@ -230,7 +230,7 @@
   
 
   <div class="row">
-      <div  [ngClass]="!stationaryApproved?' col-md-6':'col-md-12'">
+      <div  [ngClass]="(!stationaryApproved || attachmentFilesStationary.length) ?' col-md-6':'col-md-12'">
         <div class="dynamic-common-form">
           <label class="dynamic-label" for="remarks">Approver's Remark </label>
           <textarea  id="remarks" rows="6" [(ngModel)]="stationaryReasonOfRequest" style="height: auto;"></textarea>
