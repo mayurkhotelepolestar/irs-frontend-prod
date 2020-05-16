@@ -472,7 +472,7 @@ obj3["7Total Cost"]=item.price?item.price:0;
 this.stationaryTableData.push(obj3);
 this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
 
-let obj2={subcategory:item.subcategory_id, value: item.value, unit: item.unit,remarks:item.remark};
+let obj2={id:item.id,subcategory:item.subcategory_id.toString(), value: item.value, unit: item.unit,remarks:item.remark};
 this.stationaryApiData.push(obj2);
 
                     });
@@ -1058,20 +1058,70 @@ getMasterData(master,categoryName?) {
 
 onItemSelection(value){
   console.log("val iss",value);
-  this.stationaryTableData=[];
-  this.stationaryApiData=[];
+  console.log("!costAdmin2Approval is",this.stationaryApiData);
+  
+  // this.stationaryTableData=[];
+  // this.stationaryApiData=[];
   if(value && value.length){
 if(!this.stationaryTableHeader.length){
   this.stationaryTableHeader=["S.No.","Name","Value","Remarks","Unit","Cost per unit","Total Cost"];
 }
 
+_.each(this.stationaryApiData,(item,index)=>{
+
+  if(item){
+    let itemSelected2=_.contains(value, item.subcategory);
+    console.log("itemSelected2 iss",itemSelected2);
+
+    if(!itemSelected2){
+      this.stationaryTableData.splice(index,1);
+      this.stationaryApiData.splice(index,1); 
+      return false;
+    }
+  }
+ 
+
+});
+
+this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
+    // if(i<this.stationaryTableData.length){
+      for(let j=0;j<this.stationaryTableData.length;j++)
+      {
+        this.stationaryTableData[j]["1S.No."]=j+1;
+      }
+    // }
+
+
 
     _.each(value, (item) => {
 
-      // let itemSelected=_.findWhere(this.stationaryApiData, {subcategory:item});
-      // console.log("itemSelected iss",itemSelected);
-      
-      let obj3={};
+      if(this.stationaryApiData.length){
+        let itemSelected=_.findWhere(this.stationaryApiData, {subcategory:item});
+        console.log("itemSelected iss",itemSelected);
+        if(!itemSelected)
+        {
+          let obj3={};
+          let obj=_.findWhere(this.approversSubCategoryOptions, {value:item});
+          console.log("optionSel iss",obj);
+          obj3["1S.No."]=this.stationaryTableData.length+1;
+          obj3["2Name"]=obj.name;
+    obj3["3Value"]=obj.price;
+    obj3["4Remarks"]="";
+    obj3["5Unit"]="1";
+    obj3["6Cost Per Unit"]=obj.price;
+    obj3["7Total Cost"]=obj.price?obj.price:0; 
+    // console.log("price iss iss3",obj.price);
+    
+    this.stationaryTableData.push(obj3);
+    this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
+    
+    let obj2={subcategory:obj.id.toString(), value: obj.price, unit: "1",remarks:""};
+    this.stationaryApiData.push(obj2);
+        }
+      }
+
+      else{
+        let obj3={};
       let obj=_.findWhere(this.approversSubCategoryOptions, {value:item});
       console.log("optionSel iss",obj);
       obj3["1S.No."]=this.stationaryTableData.length+1;
@@ -1088,8 +1138,17 @@ this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat
 
 let obj2={subcategory:obj.id.toString(), value: obj.price, unit: "1",remarks:""};
 this.stationaryApiData.push(obj2);
+      }
+      
+      
+      
     });
   }  
+   else{
+    this.stationaryTableData=[];
+    this.stationaryApiData=[];
+   }
+
 }
 
   onLevelClick(i,level){
