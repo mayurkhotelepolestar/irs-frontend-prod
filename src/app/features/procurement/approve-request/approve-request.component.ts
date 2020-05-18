@@ -72,7 +72,8 @@ export class ApproveRequestComponent implements OnInit {
     if (event && event.action && event.action.label == 'View Request') {
       let id = window.btoa(event.rowData.header_id);
       let type=window.btoa(event.rowData.type);
-      this.router.navigate([`/procurement/approve-request/${id}/${type}`]);      
+      let status=this.tabIndex?window.btoa("1"):window.btoa("0");
+      this.router.navigate([`/procurement/approve-request/${id}/${type}/${status}`]);      
     }
   }
 

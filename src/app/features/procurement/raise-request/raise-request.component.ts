@@ -45,6 +45,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   approversDataArray:any=[];
   raisedTableData:any=[];
   tinyInitObj: {} = {};
+  tabIndex:number=0;
   currentArrow:number=0;
   id:number=0;
   userid:number=0;
@@ -90,6 +91,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   totalValue:string="";
   reasonOfRequest:string="";
   approverTableData:any=[];
+  reviewCompleted:boolean=false;
   reasonRequired:boolean=false;
   costAdmin2Approval:boolean=false;
   employeeNamesRequired:boolean=false;
@@ -154,22 +156,22 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
   levelOptions : any[] = [
     {
-      label : 'HOD',
+      label : 'L1-HOD',
       value : '1'
     },
     {
-      label: 'BU',
+      label: 'L2-BU',
       value : '2'
     }
   ];
 
   financeLevelOptions : any[] = [
     {
-      label : 'CFO',
+      label : 'L1-CFO',
       value : '3'
     },
     {
-      label: 'GCFO',
+      label: 'L2-GCFO',
       value : '4'
     }
   ];
@@ -194,7 +196,13 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
            this.id = +window.atob(params['id']);    
 
            if(params && params['type'])
-           this.viewType = +window.atob(params['type']); 
+           this.viewType = +window.atob(params['type']);
+           
+           if(params && params['status']){
+             let approveStatus = +window.atob(params['status']);
+             this.reviewCompleted=approveStatus?true:false; 
+                                     
+           }
            
       });
 
@@ -273,7 +281,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           if(response.result[2].length){
             this.raisedByUserHeader=["Raised by","Raised on","Delivery location"];
             this.raisedByUserData.push(response.result[2][0].raised_by_name);
-            let raiseDate=response.result[2][0].raise_time && moment(response.result[2][0].raise_time).format("DD-MM-YYYY");
+            let raiseDate=response.result[2][0].raise_time && moment(response.result[2][0].raise_time).format("DD-MM-YYYY HH:mm");
             this.raisedByUserData.push(raiseDate);
             this.raisedByUserData.push(response.result[2][0].location_name);
             
@@ -284,7 +292,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             _.each(response.result[1],(item, index)=>{
               let obj={};
               obj["name"]=item.approver_name;
-              obj["date"]=item.approvalDate && moment(item.approvalDate).format("DD-MM-YYYY");
+              obj["date"]=item.approvalDate && moment(item.approvalDate).format("DD-MM-YYYY  HH:mm");
               obj["level"]=item.approvar_level_name;
               obj["remark"]=item.remark;
               obj["status"]=item.approval_status_name;
@@ -352,6 +360,15 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             let str2=item.approval_status_name?item.approval_status_name:"Pending";
             obj["approver"]=str1.concat('(',str2,')');
             this.arrowData.push(obj);
+
+            if(item.approver_id == this.authInfo.userInfo.value.id && this.reviewCompleted){
+              if(this.viewType==1)
+              this.standardReason=item.remark?item.remark:this.standardReason;
+              else
+              this.stationaryReasonOfRequest=item.remark?item.remark:this.stationaryReasonOfRequest;
+
+            }
+
           });
 
         
@@ -383,10 +400,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         else{
           this.showTotalCostRow=false;
           this.description=response.result[2][0].description;
-
-          // if(response.result[2][0].category_name=='Infra' || response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Consummables' || response.result[2][0].category_name=='Device'){
-        
-
+          
             if(response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Infra' || response.result[2][0].category_name == 'Device' || response.result[2][0].category_name=='Consummables'){
               // this.stationarySubCategory=true;
               if(response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending" && response.result[2][0].category_name!='Consummables'){
@@ -543,22 +557,8 @@ _.each(attachments,image=>{
             this.tableHeader=[];
             this.tableData=[];
             this.apiData=[];
-          // }
-          
-          // else{            
-          //   this.tableHeader=["S.No.","Sub Category"];
+         
             
-          //   _.each(this.apiData,item =>{
-          //     let obj={};
-          //     obj["1S.No."]=this.tableData.length+1;
-          //     // obj["2Category"]=item.category_name;
-          //     obj["3Sub Category"]=item.subcategory_name;
-          //     // obj["4Location"]=item.location_name;
-          //     // obj["5Description"]=item.description;
-          //     this.tableData.push(obj);
-          //   });         
-          //   this.raisedTableData=this.tableData;    
-          // }
           this.ngxService.stop();
         }
         
@@ -764,7 +764,7 @@ showImageStationaryCarousel(imageArray, index) {
 
           if(response.result[2].length){
             this.raisedByUserHeader=["Raised on","Delivery location"];
-            let raiseDate=response.result[2][0].raise_time && moment(response.result[2][0].raise_time).format("DD-MM-YYYY");
+            let raiseDate=response.result[2][0].raise_time && moment(response.result[2][0].raise_time).format("DD-MM-YYYY HH:mm");
             this.raisedByUserData.push(raiseDate);
             this.raisedByUserData.push(response.result[2][0].location_name);
             
@@ -792,7 +792,7 @@ showImageStationaryCarousel(imageArray, index) {
             _.each(response.result[1],(item, index)=>{
               let obj={};
               obj["name"]=item.approver_name;
-              obj["date"]=item.approvalDate && moment(item.approvalDate).format("DD-MM-YYYY");
+              obj["date"]=item.approvalDate && moment(item.approvalDate).format("DD-MM-YYYY HH:mm");
               obj["level"]=item.approvar_level_name;
               obj["remark"]=item.remark;
               obj["status"]=item.approval_status_name;
@@ -1599,6 +1599,10 @@ this.stationaryApiData.push(obj2);
 
   onCancelClick(){
     this.router.navigate([`/procurement`]);
+  }
+
+  onApproverCancelClick(){
+    this.router.navigate([`/procurement/approve-request`]);
   }
   
   onFormSubmit(){  
