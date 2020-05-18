@@ -91,6 +91,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   totalValue:string="";
   reasonOfRequest:string="";
   approverTableData:any=[];
+  disableInfraProject:boolean=true;
   reviewCompleted:boolean=false;
   reasonRequired:boolean=false;
   costAdmin2Approval:boolean=false;
@@ -279,7 +280,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         if(response && response.sc==1){           
 
           if(response.result[2].length){
-            this.raisedByUserHeader=["Raised by","Raised on","Delivery location"];
+            this.raisedByUserHeader=["Orderid","Raised by","Raised on","Delivery location"];
+            this.raisedByUserData.push(response.result[2][0].orderid);
             this.raisedByUserData.push(response.result[2][0].raised_by_name);
             let raiseDate=response.result[2][0].raise_time && moment(response.result[2][0].raise_time).format("DD-MM-YYYY HH:mm");
             this.raisedByUserData.push(raiseDate);
@@ -408,8 +410,12 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
               this.showFinanceLevel = true;
               }
               response.result[2][0].category_name=='Infra' ? this.showProjectField = true : null;
+              
               if(response.result[1].length==1){
                 if(response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending"){
+                  if(this.showProjectField){
+                    this.disableInfraProject=false;
+                  }
                   this.pendingStationary=true;
                   this.stationaryApiData=[];
                   this.stationaryTableData=[];
@@ -437,6 +443,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 this.pendingStationary=true;
 
                 if(response.result[1] && response.result[1][1] && response.result[1][1].approvar_level_name=="COST ADMIN 2" && response.result[1][1].approval_status_name=="Pending"){
+                  if(this.showProjectField){
+                    this.disableInfraProject=false;
+                  }
                   this.pendingStationary=true;                  
                   this.stationaryApiData=[];
                   this.stationaryTableData=[];
@@ -763,11 +772,11 @@ showImageStationaryCarousel(imageArray, index) {
         if(response && response.sc==1){ 
 
           if(response.result[2].length){
-            this.raisedByUserHeader=["Raised on","Delivery location"];
+            this.raisedByUserHeader=["Orderid","Raised on","Delivery location"];
+            this.raisedByUserData.push(response.result[2][0].orderid);
             let raiseDate=response.result[2][0].raise_time && moment(response.result[2][0].raise_time).format("DD-MM-YYYY HH:mm");
             this.raisedByUserData.push(raiseDate);
             this.raisedByUserData.push(response.result[2][0].location_name);
-            
           }
 
           this.apiData=response.result[0];
@@ -1292,15 +1301,24 @@ this.stationaryApiData.push(obj2);
 
   raiseProcurement(){
     
-    if(this.dropdownForm && this.dropdownForm.newForm.valid){
-      if(this.typeRaiseRequest){
-          let subtype=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)}).type;
-          if(subtype!=this.typeRaiseRequest){
+    if(this.dropdownForm && this.dropdownForm.newForm.valid){     
+        if(this.typeRaiseRequest && this.apiData.length){
+          let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)});
+          if(categorySel.label=="New Recruit"){
             this.toasterService.showToaster('error','Items of different types cannot be clubbed together.');
-            return;
+              return;
           }
-          
-        }
+            let subtype=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)}).type;
+            if(subtype!=this.typeRaiseRequest){
+              this.toasterService.showToaster('error','Items of different types cannot be clubbed together.');
+              return;
+            }
+            else if(categorySel.initial_approver!=this.apiData[0].initial_approver){
+              this.toasterService.showToaster('error','Initial Approver are different thus items cannot be clubbed together.');
+              return;
+            }
+            
+          }
       this.isInfraSelected=false;
       this.requestRaised=true;
       this.dropdownForm.isFormInvalid = false;
@@ -1311,7 +1329,7 @@ this.stationaryApiData.push(obj2);
       else
       this.typeRaiseRequest=2;
       
-      this.dropdownForm.newForm.controls['category'].disable();
+      
     
     if(this.typeRaiseRequest==1){
       if(this.apiData.length){
@@ -1328,10 +1346,10 @@ this.stationaryApiData.push(obj2);
       if(!this.tableHeader.length)
       this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost"];
       let obj={};
-      let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
+      let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)});
       let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
       obj["1S.No."]=this.tableData.length+1;
-      obj["2Category"]=categorySel;
+      obj["2Category"]=categorySel.label;
       obj["3Sub Category"]=sub_categorySel.label;
       obj["4Value"]=sub_categorySel.price;
       obj["5Unit"]="1";
@@ -1339,7 +1357,7 @@ this.stationaryApiData.push(obj2);
       this.tableData.push(obj);
       this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
 
-      let obj2={subcategory:this.dropdownForm.newForm.controls['sub_category'].value,category: this.dropdownForm.newForm.controls['category'].value, value: sub_categorySel.price, unit: "1",level:sub_categorySel.level};
+      let obj2={subcategory:this.dropdownForm.newForm.controls['sub_category'].value,category: this.dropdownForm.newForm.controls['category'].value, value: sub_categorySel.price, unit: "1",level:sub_categorySel.level,initial_approver:categorySel.initial_approver};
       this.apiData.push(obj2);
 
     }
@@ -1349,6 +1367,7 @@ this.stationaryApiData.push(obj2);
       this.showTotalCostRow=false;
 
       this.dropdownForm.newForm.controls['location'].disable();
+      this.dropdownForm.newForm.controls['category'].disable();
         this.isInfraSelected=true;
         this.tableHeader=[];
         this.tableData=[];

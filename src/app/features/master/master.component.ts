@@ -84,7 +84,8 @@ export class MasterComponent implements OnInit {
         columnKeyLabel: 'name',
         columnKeyId: 'value',
         filterType: 'input',
-        filterKey: 'name'
+        filterKey: 'name',
+        rowicon:true
       },
       {
         label: 'Category',
@@ -658,7 +659,7 @@ export class MasterComponent implements OnInit {
           item.typeText = item.type == 1 ? 'Standard' : 'Non-Standard'
            item.status==1?item.isColorBlocked = 0:item.isColorBlocked=1;
           item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Deactivate',color:'#e89da2'}, { icon: 'fas fa-edit', label: 'Edit' ,color:'#72b5b7'}] : [{ icon: 'fa fa-check-circle', label: 'Activate',color:'#94d3ac' }]
-        })
+        })        
       }
     )
       .catch(err => err)

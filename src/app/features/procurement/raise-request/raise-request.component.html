@@ -324,7 +324,7 @@
             </div>
             <div class="col-md-4" *ngIf="showProjectField">
               <label class="dynamic-label" for="project">Project<span class="star">*</span> </label>
-              <p-dropdown [disabled]="reviewCompleted" placeholder="Select Project" id="project" class="fill-timesheet" filter="true" [options]="projectOptions" [(ngModel)]="project" [autoWidth]="true" appendTo="body"></p-dropdown>
+              <p-dropdown [disabled]="reviewCompleted || disableInfraProject" placeholder="Select Project" id="project" class="fill-timesheet" filter="true" [options]="projectOptions" [(ngModel)]="project" [autoWidth]="true" appendTo="body"></p-dropdown>
             </div>
             </div>
           </div>

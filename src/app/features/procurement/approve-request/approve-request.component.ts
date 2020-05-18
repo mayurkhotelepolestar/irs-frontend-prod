@@ -80,7 +80,12 @@ export class ApproveRequestComponent implements OnInit {
   getTable() {
     this.tableColumnArr =
       [
-               
+        {
+          label: 'Orderid',
+          columnKeyLabel: 'orderid',
+          filterType: 'input',
+          filterKey: 'searchorderid'  
+        },               
         {
           label: 'Raised by',
           columnKeyLabel: 'name',
@@ -92,6 +97,12 @@ export class ApproveRequestComponent implements OnInit {
           columnKeyLabel: 'typename', 
           filterType: 'input',
           filterKey: 'searchtypename'        
+        },   
+        {
+          label: 'Category',
+          columnKeyLabel: 'categoryname', 
+          filterType: 'input',
+          filterKey: 'searchcategoryname'        
         },   
         {
           label: 'Raised date',
@@ -113,7 +124,12 @@ export class ApproveRequestComponent implements OnInit {
       
       this.tableColumnAllArr =
       [
-               
+        {
+          label: 'Orderid',
+          columnKeyLabel: 'orderid',
+          filterType: 'input',
+          filterKey: 'searchorderid'  
+        },               
         {
           label: 'Raised by',
           columnKeyLabel: 'name',
@@ -126,6 +142,12 @@ export class ApproveRequestComponent implements OnInit {
           filterType: 'input',
           filterKey: 'searchtypename'        
         },   
+        {
+          label: 'Category',
+          columnKeyLabel: 'categoryname', 
+          filterType: 'input',
+          filterKey: 'searchcategoryname'        
+        }, 
         {
           label: 'Raised date',
           columnKeyLabel: 'raised_date',      
