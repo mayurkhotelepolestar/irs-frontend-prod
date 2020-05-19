@@ -91,6 +91,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   totalValue:string="";
   reasonOfRequest:string="";
   approverTableData:any=[];
+  isUserApproval:boolean=false;
   pendingCostAdmin2:boolean=false;
   disableInfraProject:boolean=true;
   disablesFinanceLevel:boolean=false;
@@ -219,7 +220,13 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           this.getDropdownData('masterdata','location');
           this.getDropdownData('category');
           this.getDropdownData('project','');
-        }          
+        }        
+        else if(url && url[0].path == "edit-request")
+        {
+          this.showRaiseRequest=true;
+          this.showArrowData=false;
+          this.getData();
+        }  
         else if(url && url[0].path == "view-request")
         {
           this.showUserView=true;
@@ -228,11 +235,18 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           this.getRaisedDataById();
 
         }   
+        else if(url && url[0].path =="user-approval"){
+          this.userid= this.authInfo.userInfo.value && this.authInfo.userInfo.value.id;
+          this.showApproveRequest=true;
+          this.showArrowData=true;
+          this.isUserApproval=true;
+          this.reviewCompleted=true;
+          this.getApproveforRaisedDataById();
+        }
         else if(url && url[0].path == "approve-request")
         {
           this.userid= this.authInfo.userInfo.value && this.authInfo.userInfo.value.id;
           this.showApproveRequest=true;
-          console.log("userid approve iss",this.userid);
           this.showArrowData=true;
           this.getApproveforRaisedDataById();
           this.getDropdownData('project','');
@@ -730,7 +744,7 @@ else{
               this.apihitting2 = false;
               if (response && response.sc == 1) {    
                 this.toasterService.showToaster('success',`Request ${status==1?" approved ":" rejected "} successfully.`);
-                this.router.navigate([`/procurement/approve-request`]);
+                this.isUserApproval?this.router.navigate([`/procurement`]):this.router.navigate([`/procurement/approve-request`]);
                 
               }
               resolve();
@@ -787,6 +801,10 @@ showImageStationaryCarousel(imageArray, index) {
   this.attachmentStationaryDisplay = true;
 }
 
+
+getData(){    
+  
+}
 
   getRaisedDataById(){
 

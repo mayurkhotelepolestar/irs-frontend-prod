@@ -49,6 +49,10 @@ export class ProcurementComponent implements OnInit {
               item.isStatusDeactive=1;
               item.isapproval_status="Rejected";
             }
+            if(!status){
+              item.actionOptions= item.isedit==1? [{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}, { icon: 'fas fa-edit', label: 'Edit Request' ,color:'#72b5b7'}] : item.isselfpending==1?[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}, { icon: 'far fa-thumbs-up', label: 'Approve/Reject' ,color:'rgb(146, 210, 148)'}]:[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
+       
+            }
         });                     
         if(status)     
           this.tabledataAll=response.result;
@@ -78,6 +82,15 @@ export class ProcurementComponent implements OnInit {
       let id = window.btoa(event.rowData.id);
       let type=window.btoa(event.rowData.type);
       this.router.navigate([`/procurement/view-request/${id}/${type}`]);      
+    }
+    else if(event && event.action && event.action.label == 'Edit Request'){
+      let id = window.btoa(event.rowData.id);
+      this.router.navigate([`/procurement/edit-request/${id}`]);  
+    }
+    else if(event && event.action && event.action.label == 'Approve/Reject'){
+      let id = window.btoa(event.rowData.id);
+      let type=window.btoa(event.rowData.type);
+      this.router.navigate([`/procurement/user-approval/${id}/${type}`]);
     }
   }
   
