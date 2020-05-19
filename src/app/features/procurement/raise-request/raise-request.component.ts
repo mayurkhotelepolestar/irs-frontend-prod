@@ -92,6 +92,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   reasonOfRequest:string="";
   approverTableData:any=[];
   disableInfraProject:boolean=true;
+  disablesFinanceLevel:boolean=false;
   reviewCompleted:boolean=false;
   reasonRequired:boolean=false;
   costAdmin2Approval:boolean=false;
@@ -405,10 +406,19 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           
             if(response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Infra' || response.result[2][0].category_name == 'Device' || response.result[2][0].category_name=='Consummables'){
               // this.stationarySubCategory=true;
-              if(response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending" && response.result[2][0].category_name!='Consummables'){
+              if(response.result[1] && response.result[1][0] && response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending" && response.result[2][0].category_name!='Consummables'){
               this.showLevel = true;
               this.showFinanceLevel = true;
               }
+              else if(response.result[1] && response.result[1][1] && response.result[1][1].approvar_level_name=="COST ADMIN 2" && response.result[1][1].approval_status_name=="Pending" && response.result[2][0].category_name!='Consummables'){
+                this.showLevel = true;
+                this.showFinanceLevel = true;
+                }
+                else{
+                  this.disablesFinanceLevel=true;
+                  this.showLevel = true;
+                this.showFinanceLevel = true;
+                }
               response.result[2][0].category_name=='Infra' ? this.showProjectField = true : null;
               
               if(response.result[1].length==1){
@@ -683,10 +693,7 @@ else{
       this.standardReasonRequired = false;
 
     // this.approversDataArray
-    if(this.isCurrentcostAdmin && !this.costAdminVendorCode){
-      this.standardReasonRequired = true;
-      return
-    } else {
+    if(this.isCurrentcostAdmin){
       obj['vendor_id'] = this.costAdminVendorCode;
       obj['gl_code'] = this.costAdminGLCode;
       if(this.category_name == 'Cartridges')

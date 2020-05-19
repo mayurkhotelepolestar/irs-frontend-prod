@@ -321,11 +321,11 @@
               <div class="row">
             <div class="col-md-4" *ngIf="showLevel">
               <label class="dynamic-label" for="businessLevel">Business Level<span class="star">*</span> </label>
-              <p-dropdown [disabled]="reviewCompleted" placeholder="Select Business Level" id="businessLevel" class="fill-timesheet" filter="true" [options]="levelOptions" [(ngModel)]="level" [autoWidth]="true" appendTo="body"></p-dropdown>
+              <p-dropdown [disabled]="reviewCompleted || disablesFinanceLevel" placeholder="Select Business Level" id="businessLevel" class="fill-timesheet" filter="true" [options]="levelOptions" [(ngModel)]="level" [autoWidth]="true" appendTo="body"></p-dropdown>
             </div>
             <div class="col-md-4" *ngIf="showFinanceLevel">
               <label class="dynamic-label" for="financeLevel">Finance Level<span class="star">*</span> </label>
-              <p-dropdown [disabled]="reviewCompleted" placeholder="Select Finance Level" id="financeLevel" class="fill-timesheet" filter="true" [options]="financeLevelOptions" [(ngModel)]="finance_level" [autoWidth]="true" appendTo="body"></p-dropdown>
+              <p-dropdown [disabled]="reviewCompleted || disablesFinanceLevel" placeholder="Select Finance Level" id="financeLevel" class="fill-timesheet" filter="true" [options]="financeLevelOptions" [(ngModel)]="finance_level" [autoWidth]="true" appendTo="body"></p-dropdown>
             </div>
             <div class="col-md-4" *ngIf="showProjectField">
               <label class="dynamic-label" for="project">Project<span class="star">*</span> </label>
@@ -355,10 +355,10 @@
 
     <div class="col-md-3 opmhj">
       <div *ngIf="isCurrentcostAdmin">
-        <label class="dynamic-label" for="vendorcode">Vendor<span class="star">*</span> </label>
+        <label class="dynamic-label" for="vendorcode">Vendor</label>
         <p-dropdown id="vendorcode" [disabled]="reviewCompleted" appendTo="body" filter="true"
            placeholder="Choose" [options]="vendorList" [(ngModel)]="costAdminVendorCode"></p-dropdown>        
-           <span *ngIf="standardReasonRequired && !costAdminVendorCode" style="color: #c02f24;font-size: 11px;">Vendor Code is required</span>
+           <!-- <span *ngIf="standardReasonRequired && !costAdminVendorCode" style="color: #c02f24;font-size: 11px;">Vendor Code is required</span> -->
       </div>
     </div>
 

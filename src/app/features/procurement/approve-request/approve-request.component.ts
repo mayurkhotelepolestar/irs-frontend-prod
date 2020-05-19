@@ -120,6 +120,12 @@ export class ApproveRequestComponent implements OnInit {
           filterType: 'input',
           filterKey: 'searchraise_reason'        
         },
+        {
+          label: 'Status',
+          columnKeyLabel: 'approval_status_name', 
+          filterType: 'input',
+          filterKey: 'searchapproval_status_name'        
+        }, 
       ];
       
       this.tableColumnAllArr =
