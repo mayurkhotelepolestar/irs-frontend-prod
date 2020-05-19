@@ -91,6 +91,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   totalValue:string="";
   reasonOfRequest:string="";
   approverTableData:any=[];
+  pendingCostAdmin2:boolean=false;
   disableInfraProject:boolean=true;
   disablesFinanceLevel:boolean=false;
   reviewCompleted:boolean=false;
@@ -280,7 +281,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       (response:any)=>{    
         if(response && response.sc==1){           
 
-          if(response.result[2].length){
+          if(response.result[2] && response.result[2].length){
             this.raisedByUserHeader=["Order ID","Raised by","Raised on","Delivery location"];
             this.raisedByUserData.push(response.result[2][0].orderid);
             this.raisedByUserData.push(response.result[2][0].raised_by_name);
@@ -290,7 +291,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             
           }
 
-          if(response.result[1].length){            
+          if(response.result[1] && response.result[1].length){            
 
             _.each(response.result[1],(item, index)=>{
               let obj={};
@@ -323,16 +324,16 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
 
           this.apiData=response.result[0];
-          this.reasonOfRequest=response.result[2][0].remark;
-          this.category_name = response.result[2][0].category_name;
-          this.level = response.result[2][0].level;
-          this.finance_level = response.result[2][0].finance_level;
-          this.project = response.result[2][0].project;
+          this.reasonOfRequest=response.result[2] && response.result[2][0] && response.result[2][0].remark;
+          this.category_name = response.result[2] && response.result[2][0] && response.result[2][0].category_name;
+          this.level = response.result[2] && response.result[2][0] && response.result[2][0].level;
+          this.finance_level = response.result[2] && response.result[2][0] && response.result[2][0].finance_level;
+          this.project = response.result[2] && response.result[2][0] && response.result[2][0].project;
 
           this.candidateAttachments=[];
           this.attachmentFiles=[];
 
-          let attachments=response.result[2][0].filepath && response.result[2][0].filepath.split(',');
+          let attachments=response.result[2] && response.result[2][0].filepath && response.result[2][0].filepath.split(',');
 
           if(attachments && attachments.length){
           this.candidateAttachments = _.map(attachments, image => {
@@ -402,7 +403,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     
         else{
           this.showTotalCostRow=false;
-          this.description=response.result[2][0].description;
+          this.description=response.result[2] && response.result[2][0] && response.result[2][0].description;
           
             if(response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Infra' || response.result[2][0].category_name == 'Device' || response.result[2][0].category_name=='Consummables'){
               // this.stationarySubCategory=true;
@@ -413,6 +414,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
               else if(response.result[1] && response.result[1][1] && response.result[1][1].approvar_level_name=="COST ADMIN 2" && response.result[1][1].approval_status_name=="Pending" && response.result[2][0].category_name!='Consummables'){
                 this.showLevel = true;
                 this.showFinanceLevel = true;
+                this.pendingCostAdmin2=true;
                 }
                 else{
                   this.disablesFinanceLevel=true;
@@ -548,7 +550,18 @@ this.stationaryApiData.push(obj2);
                   this.stationaryApprovedAttachments=[];
                   this.attachmentFilesStationary=[];
 
-          let attachments=response.result[1][0].filepath && response.result[1][0].filepath.split(',');
+                  let filepaths="";
+                  if(response.result[1] && response.result[1][0] && response.result[1][0].filepath){
+                    filepaths=response.result[1][0].filepath
+                                     
+                  }
+                  if(response.result[1] && response.result[1][1] && response.result[1][1].filepath){
+                    filepaths=filepaths + ',' + response.result[1][1].filepath
+                                   
+                  }
+                  
+
+          let attachments=filepaths && filepaths.split(',');
 
           if(attachments && attachments.length){
 
@@ -597,6 +610,9 @@ _.each(attachments,image=>{
   }
 
   stationaryOnApproveRejectClick(status){
+    if(!this.stationaryPropertyAttachments.length){
+      return this.toasterService.showToaster('error','Please upload 1 or more attachments');
+    }
       
       let formData = new FormData();
       // formData.append('category',this.dropdownForm.newForm.controls['category'].value);
@@ -873,12 +889,14 @@ showImageStationaryCarousel(imageArray, index) {
           this.showTotalCostRow=false;
           this.description=response.result[2][0].description;
 
-          if(response.result[2][0].category_name=='Infra' || response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Consummables'){
+
+          
+          if(response.result[2][0].category_name=='Infra' || response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Consummables'|| response.result[2][0].category_name == 'Device'){
             let finalApproval=_.findWhere(response.result[1], {iscurrent:1}).approval_status_name;
 
 
 
-            if((response.result[2][0].category_name=='Infra' || response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Consummables') && finalApproval!="Pending"){
+            if((response.result[2][0].category_name=='Infra' || response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Consummables'|| response.result[2][0].category_name == 'Device') && finalApproval!="Pending"){
 
               this.stationaryReasonOfRequest=response.result[1][0].remark;
 
@@ -915,8 +933,19 @@ showImageStationaryCarousel(imageArray, index) {
 
                   this.stationaryApprovedAttachments=[];
                   this.attachmentFilesStationary=[];
+                  let filepaths="";
+                  if(response.result[1] && response.result[1][0] && response.result[1][0].filepath){
+                    filepaths=response.result[1][0].filepath
+                                     
+                  }
 
-          let attachments=response.result[1][0].filepath && response.result[1][0].filepath.split(',');
+                  if(response.result[1] && response.result[1][1] && response.result[1][1].filepath){
+                    filepaths=filepaths + ',' + response.result[1][1].filepath
+                                   
+                  }
+                  
+
+          let attachments=filepaths && filepaths.split(',');                  
 
           if(attachments && attachments.length){
             this.stationaryApprovedAttachments = _.map(attachments, image => {
@@ -937,84 +966,15 @@ _.each(attachments,image=>{
 
               
             }
-
-            // if(response.result[2][0].category_name=='New Recruit'){
-            //   this.showEmployeesField = true;
-            //   this.employeeNames = response && response.result && response.result[2] && response.result[2][0] && response.result[2][0].description;
-            // }         
-
-
+            
             else{
               this.isInfraSelected=true;
               this.tableHeader=[];
               this.tableData=[];
               this.apiData=[];
             }
-          }
+          }          
           
-          else{  
-            let finalApproval=_.findWhere(response.result[1], {iscurrent:1}).approval_status_name;
-            if(finalApproval!="Pending"){
-
-
-              this.stationaryReasonOfRequest=response.result[1][0].remark;
-
-              this.stationarySubCategory=true;
-
-              this.pendingStationary=true;
-
-                if(response.result[0].length){
-
-                  this.stationaryApproved=true;
-  
-                  this.stationaryTableHeader=["S.No.","Name","Remarks","Unit","Cost per unit","Total Cost"];
-                  _.each(response.result[0], (item,index) => {
-                  let obj={};
-                  obj["1S.No."]=index+1;
-                  obj["2Name"]=item.subcategory_name;
-                  // obj["3Value"]=item.value;
-                  obj["4Remarks"]=item.remark;
-                  obj["5Unit"]=item.unit;
-                  obj["6Cost Per Unit"]=item.value;
-                  obj["7Total Cost"]=item.price?item.price:0; 
-            console.log("price iss iss2",item.price);
-
-            
-                  this.stationaryTableData.push(obj);
-                 
-                })
-                this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
-            
-                }
-
-                if(response.result[1].length){
-
-
-                  this.stationaryApprovedAttachments=[];
-                  this.attachmentFilesStationary=[];
-
-          let attachments=response.result[1][0].filepath && response.result[1][0].filepath.split(',');
-
-          if(attachments && attachments.length){
-            this.stationaryApprovedAttachments = _.map(attachments, image => {
-              let type = (image.split('.')[image.split('.').length - 1]).toLowerCase();
-              return this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image))
-            }); 
-
-_.each(attachments,image=>{
-  let obj={};
-  let type=(image.split('.')[image.split('.').length - 1]).toLowerCase();
-  obj["type"]=type;
-  obj["blob"]=this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image));
-  this.attachmentFilesStationary.push(obj);
-});
-          }
-                }
-
-              
-            
-            }   
-          }
           this.ngxService.stop();
         }
         

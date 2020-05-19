@@ -126,7 +126,7 @@
                                   <img src="assets/img/pdf.webp" width="100" height="100"
                                     style="padding:5px;cursor: pointer;"
                                     (click)="showImageCarousel(attachmentFiles,i)" *ngIf="image.type == 'pdf'">
-
+                                   
                                   <img src="assets/img/doc.png" width="100" height="100"
                                     style="padding:5px;cursor: pointer;"
                                     (click)="showImageCarousel(attachmentFiles,i)"
@@ -236,7 +236,7 @@
               </div>
             </div>
         
-              <div class="col-md-6" *ngIf="!stationaryApproved">
+              <div class="col-md-6" *ngIf="!stationaryApproved || pendingCostAdmin2">
                 <div class="upload-inn-section" >
                   <div class="fileUpload">
                     <span><i class="fas fa-plus"></i></span>
@@ -379,7 +379,7 @@
 <div class="custom-btn-btm" *ngIf="reviewCompleted">
   <button type="button" (click)="onApproverCancelClick();" class="cancel-btn">Cancel </button> 
  </div>
-<div class="custom-btn-btm" *ngIf="(!pendingStationary || stationaryApproved) && !reviewCompleted" style="margin-top: 10px;">
+<div class="custom-btn-btm" *ngIf="((!pendingStationary || stationaryApproved) && !pendingCostAdmin2) && !reviewCompleted" style="margin-top: 10px;">
   <button type="button" (click)="apihitting?'':onApproveRejectClick(1);" class="main-btn">
     <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}
   </button> 
@@ -390,7 +390,7 @@
 
 
 <div class="col-md-12" style="margin-top: 15px;">
-  <div class="custom-btn-btm" *ngIf="pendingStationary && !stationaryApproved && !reviewCompleted">
+  <div class="custom-btn-btm" *ngIf="(pendingStationary && !stationaryApproved && !reviewCompleted) || pendingCostAdmin2">
     <button type="button" (click)="apihitting?'':stationaryOnApproveRejectClick(1);" class="main-btn">
       <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}
     </button> 

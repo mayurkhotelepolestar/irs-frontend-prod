@@ -41,11 +41,11 @@ export class ProcurementComponent implements OnInit {
           _.each(response.result,item =>{
             item["typename"]=item.type==1?"Standard":"Non-Standard";
             item.created_at =item.created_at && moment(item.created_at).format("DD-MM-YYYY");
-            if(item.approval_status.includes("Approved")){
+            if(item.approval_status && item.approval_status.includes("Approved")){
               item.isStatusActive=1;     
               item.isapproval_status="Approved"; 
             }    
-            else if(item.approval_status.includes("Rejected")){
+            else if(item.approval_status && item.approval_status.includes("Rejected")){
               item.isStatusDeactive=1;
               item.isapproval_status="Rejected";
             }
