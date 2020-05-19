@@ -12,11 +12,11 @@
                 [ngClass]="{'active show': tabIndex==1}">Sub-Category</a>
         </li>
 
-        <li class="nav-item">
+        <!-- <li class="nav-item">
             <a class="nav-link" (click)="tabIndex=5;data=null;assignFormArray('stationary')" id="profile-tab"
                 data-toggle="tab" href="#stationary" role="tab" aria-controls="profile" aria-selected="false"
                 [ngClass]="{'active show': tabIndex==5}">Stationary</a>
-        </li>
+        </li> -->
         <li class="nav-item">
             <a class="nav-link" (click)="tabIndex=6;data=null;assignFormArray('infra')" id="profile-tab"
                 data-toggle="tab" href="#infra" role="tab" aria-controls="profile" aria-selected="false"
@@ -76,12 +76,12 @@
                 [isRowWiseActionOptions]="true" class="master"></app-dynamic-table>
         </div>
 
-        <div class="tab-pane fade" id="stationary" role="tabpanel" aria-labelledby="home-tab"
+        <!-- <div class="tab-pane fade" id="stationary" role="tabpanel" aria-labelledby="home-tab"
             [ngClass]="{' in active show': tabIndex==5}">
             <app-dynamic-table [columns]="stationaryColumn" [data]="data" *ngIf="tabIndex==5" [tableOptions]="tableOptions"
                 (onOperationClick)="onOperationClick($event)" (onActionClick)="onActionClick($event)"  [isFilterRow]="true"
                 [isRowWiseActionOptions]="true" class="master"></app-dynamic-table>
-        </div>
+        </div> -->
         <div class="tab-pane fade" id="infra" role="tabpanel" aria-labelledby="home-tab"
             [ngClass]="{' in active show': tabIndex==6}">
             <app-dynamic-table [columns]="infraColumn" [data]="data" *ngIf="tabIndex==6" [tableOptions]="tableOptions"
@@ -93,7 +93,7 @@
 
 
 <p-dialog [blockScroll]=true [(visible)]="display" [positionTop]="90" [maximizable]="true" [header]="edit?'Edit':'Add'" [modal]="true" [responsive]="true"
-    [style]="{width: '1000px', minWidth: '200px'}" [contentStyle]="{'max-height':'350px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
+    [style]="{width: '1000px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
     <app-dynamic-form #form [formField]="formArray" class="form-dynamic" #form>
     </app-dynamic-form>
     <div class="custom-btn">
