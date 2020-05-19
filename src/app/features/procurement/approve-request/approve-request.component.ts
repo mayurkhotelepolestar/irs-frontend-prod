@@ -81,7 +81,7 @@ export class ApproveRequestComponent implements OnInit {
     this.tableColumnArr =
       [
         {
-          label: 'Orderid',
+          label: 'Order ID',
           columnKeyLabel: 'orderid',
           filterType: 'input',
           filterKey: 'searchorderid'  
@@ -125,7 +125,7 @@ export class ApproveRequestComponent implements OnInit {
       this.tableColumnAllArr =
       [
         {
-          label: 'Orderid',
+          label: 'Order ID',
           columnKeyLabel: 'orderid',
           filterType: 'input',
           filterKey: 'searchorderid'  

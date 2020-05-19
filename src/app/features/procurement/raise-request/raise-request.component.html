@@ -171,7 +171,7 @@
                 <div class="row" *ngIf="pendingStationary && approversSubCategoryOptions.length">
                   <div class="col-md-4">
                     <div class="dynamic-common-form">
-                      <label class="dynamic-label">Choose Items </label>
+                      <label class="dynamic-label">Choose Items</label>
                     <p-multiSelect filter="true" [options]="approversSubCategoryOptions" (onChange)="onItemSelection($event.value)" [(ngModel)]="alreadySelectedItems" [autoWidth]="true" appendTo="body" [style]="{'width':'100%'}"></p-multiSelect>      
                   </div>
                   </div>
@@ -197,16 +197,21 @@
                     <i title="delete this item" style="cursor: pointer;" (click)="stationaryDeleteItem(i)" class="fas fa-trash-alt"></i>
                   </td> -->
                     <td *ngFor="let itemdata of item | keyvalue;">    
-                             <span style="display: flex;">    
+                             <span style="display: flex;" *ngIf="itemdata.key!='33Configuration'">    
                         <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||(stationaryApproved && !costAdmin2Approval)' value="{{itemdata.value}}">  
                                         
                       </span>
+
+                      <span *ngIf="itemdata.key=='33Configuration'">
+                        <i class='fas fa-info-circle' [pTooltip]="itemdata.value" [escape]="false"></i>
+                    </span>
                       
                     </td>
                 </tr>
                 <tr>
                   <!-- <td *ngIf="!stationaryApproved" style="border: none;"></td>           -->
                     <td *ngIf="!stationaryApproved || costAdmin2Approval" style="border: none;"></td>
+                    <td style="border: none;"></td>
                     <td style="border: none;"></td>
                     <td style="border: none;"></td>
                     <td style="border: none;"></td>
@@ -891,13 +896,14 @@
                 <i title="delete this item" style="padding: 6px 10px;" (click)="deleteItem(i)" class="fas fa-trash-alt"></i>
               </td>
                 <td *ngFor="let itemdata of item | keyvalue;">    
-                         <span style="display: flex;">    
+                         <span style="display: flex;" *ngIf="itemdata.key!='44Config'">    
                     <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onInputChange($event,$event.target.value,i,itemdata.key)" [disabled]='itemdata.key!="5Unit"' (keydown.space)="$event.preventDefault()" *ngIf='itemdata.key!="4Description"' value="{{itemdata.value}}">
-                  
-                    <!-- <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onInputChangeName($event,$event.target.value,i,itemdata.key)" *ngIf='itemdata.key=="4Description"' value="{{itemdata.value}}">     -->
-                    
-                    <!-- <i title="delete this item" *ngIf="itemdata.key=='1S.No.'" style="padding: 6px 10px;background: #ebebe4;" (click)="deleteItem(i)" class="fas fa-trash-alt"></i> -->
+                                    
                   </span>
+
+                  <span *ngIf="itemdata.key=='44Config'">
+                    <i class='fas fa-info-circle' [pTooltip]="itemdata.value" [escape]="false"></i>
+                </span>
                     
                 </td>
             </tr>

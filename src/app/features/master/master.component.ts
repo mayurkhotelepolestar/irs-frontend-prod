@@ -85,7 +85,7 @@ export class MasterComponent implements OnInit {
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
-        rowicon:true
+        // rowicon:true
       },
       {
         label: 'Category',

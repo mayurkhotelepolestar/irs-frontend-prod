@@ -85,7 +85,7 @@ export class ProcurementComponent implements OnInit {
     this.procurementTypeArr =
       [        
         {
-          label: 'Orderid',
+          label: 'Order ID',
           columnKeyLabel: 'orderid',
           filterType: 'input',
           filterKey: 'searchorderid'  
@@ -129,7 +129,7 @@ export class ProcurementComponent implements OnInit {
       this.procurementTypeAllArr =
       [  
         {
-          label: 'Orderid',
+          label: 'Order ID',
           columnKeyLabel: 'orderid',
           filterType: 'input',
           filterKey: 'searchorderid'  

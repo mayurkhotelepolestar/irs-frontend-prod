@@ -9,6 +9,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { ApproveRequestComponent } from './approve-request/approve-request.component';
 import { MatButtonModule } from '@angular/material';
 import { OwlModule } from 'ngx-owl-carousel';
+import { TooltipModule } from 'primeng/tooltip';
 
 @NgModule({
     declarations: [
@@ -29,7 +30,8 @@ import { OwlModule } from 'ngx-owl-carousel';
         MatChipsModule,
         MatIconModule,
         MatButtonModule,
-        OwlModule
+        OwlModule,
+        TooltipModule
     ],
     providers: [],
     bootstrap: []
