@@ -172,7 +172,7 @@
                   <div class="col-md-4">
                     <div class="dynamic-common-form">
                       <label class="dynamic-label">Choose Items</label>
-                    <p-multiSelect filter="true" [options]="approversSubCategoryOptions" (onChange)="onItemSelection($event.value)" [(ngModel)]="alreadySelectedItems" [autoWidth]="true" appendTo="body" [style]="{'width':'100%'}"></p-multiSelect>      
+                    <p-multiSelect filter="true" [disabled]="reviewCompleted" [options]="approversSubCategoryOptions" (onChange)="onItemSelection($event.value)" [(ngModel)]="alreadySelectedItems" [autoWidth]="true" appendTo="body" [style]="{'width':'100%'}"></p-multiSelect>      
                   </div>
                   </div>
                 </div>     
@@ -198,7 +198,7 @@
                   </td> -->
                     <td *ngFor="let itemdata of item | keyvalue;">    
                              <span style="display: flex;" *ngIf="itemdata.key!='33Configuration'">    
-                        <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||(stationaryApproved && !costAdmin2Approval)' value="{{itemdata.value}}">  
+                        <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||(stationaryApproved && !costAdmin2Approval) || reviewCompleted' value="{{itemdata.value}}">  
                                         
                       </span>
 
