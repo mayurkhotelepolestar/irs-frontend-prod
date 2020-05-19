@@ -85,7 +85,8 @@ export class ProcurementComponent implements OnInit {
     }
     else if(event && event.action && event.action.label == 'Edit Request'){
       let id = window.btoa(event.rowData.id);
-      this.router.navigate([`/procurement/edit-request/${id}`]);  
+      let type=window.btoa(event.rowData.type);
+      this.router.navigate([`/procurement/edit-request/${id}/${type}`]);  
     }
     else if(event && event.action && event.action.label == 'Approve/Reject'){
       let id = window.btoa(event.rowData.id);

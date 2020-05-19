@@ -24,7 +24,7 @@ import { TooltipModule } from 'primeng/tooltip';
         {path: 'raise-request', component: RaiseRequestComponent},
         {path: 'view-request/:id/:type', component: RaiseRequestComponent},
         {path: 'user-approval/:id/:type', component: RaiseRequestComponent},        
-        {path: 'edit-request/:id', component: RaiseRequestComponent},
+        {path: 'edit-request/:id/:type', component: RaiseRequestComponent},
         {path: 'approve-request/:id/:type/:status', component: RaiseRequestComponent},
         {path: 'approve-request', component: ApproveRequestComponent},
         ]),

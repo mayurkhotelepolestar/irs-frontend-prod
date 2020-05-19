@@ -91,6 +91,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   totalValue:string="";
   reasonOfRequest:string="";
   approverTableData:any=[];
+  editRaisedRequest:boolean=false;
   isUserApproval:boolean=false;
   pendingCostAdmin2:boolean=false;
   disableInfraProject:boolean=true;
@@ -223,6 +224,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         }        
         else if(url && url[0].path == "edit-request")
         {
+          this.editRaisedRequest=true;
           this.showRaiseRequest=true;
           this.showArrowData=false;
           this.getData();
@@ -803,7 +805,94 @@ showImageStationaryCarousel(imageArray, index) {
 
 
 getData(){    
-  
+  Promise.all([this.getDropdownData('masterdata','location'),this.getDropdownData('category')]).then(val =>{    
+    this.getRaiseConfigById();
+  }).catch(err=>{
+  });
+}
+
+
+getRaiseConfigById() {
+  this.globalService.putRequest('procurement/getRaiseDataId', {id:this.id,user:1}).subscribe(
+    (response: any) => {
+      if (response && response.sc==1) {
+        this.typeRaiseRequest=this.viewType;
+        this.isInfraSelected=false;
+        this.requestRaised=true;
+        this.dropdownForm.isFormInvalid = false;
+
+        if(this.typeRaiseRequest==1 && response.result[0] && response.result[0].length){
+          
+          this.showTotalCostRow=true;
+          if(!this.tableHeader.length)
+          this.tableHeader=["S.No.","Category","Sub Category","Configuration","Value","Unit","Total Cost"];
+
+          _.each(response.result[0],item=>{
+
+            let obj={};
+          // let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)});
+          // let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:item.subcategory_id.toString()});
+          obj["1S.No."]=this.tableData.length+1;
+          obj["2Category"]=item.category_name || "";
+          obj["3Sub Category"]=item.subcategory_name || "";
+          obj["44Config"]=item.configuration || "";
+          obj["4Value"]=item.value;
+          obj["5Unit"]=item.unit;
+          obj["6Total Cost"]=item.price?item.price:0; 
+          this.tableData.push(obj);
+          this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
+    
+          let obj2={subcategory:item.subcategory_id,category: item.category_id || "", value: item.value, unit: item.unit,level:item.level || "",initial_approver:item.initial_approver || ""};
+          this.apiData.push(obj2);
+
+          });         
+    
+        }
+    
+        else{
+          
+          this.showTotalCostRow=false;
+          
+            this.isInfraSelected=true;
+            this.tableHeader=[];
+            this.tableData=[];
+            this.apiData=[];
+            
+            this.hideAddBtn=true;
+        }
+
+        if(response.result[2] && response.result[2].length){
+
+        let temp = Object.assign({}, response.result[2][0]);
+        
+        temp.location = temp.location_id.toString() || null;
+        temp.category = temp.category_id.toString() || null;
+        this.reasonOfRequest=temp.remark || null;
+        
+        this.dropdownForm.newForm.patchValue(temp);
+
+        if(response.result[2][0].filepath){
+
+          let attachedFiles=response.result[2][0].filepath && response.result[2][0].filepath.split(',');
+          _.each(attachedFiles, eventList => {
+            
+            this.propertyAttachments.push(eventList);
+            this.fileDetails=this.propertyAttachments.length.toString()+" file(s) selected";
+            
+          });
+
+        }
+
+      }
+      
+      
+
+        
+      }
+    }, err => {
+      this.apihitting = false;
+    }
+  )
 }
 
   getRaisedDataById(){
@@ -1362,37 +1451,8 @@ this.stationaryApiData.push(obj2);
         this.tableHeader=[];
         this.tableData=[];
         this.apiData=[];
-      
-      // if(categorySel=='Infra' || categorySel=='New Recruit' || categorySel=='Consummables'){
+        
         this.hideAddBtn=true;
-      //   if(categorySel=='Consummables'){
-      //     this.stationarySubCategory=true;
-      //     this.dropdownForm.newForm.controls['sub_category'].disable();          
-      //   }
-      //   this.dropdownForm.newForm.controls['location'].disable();
-      //   this.isInfraSelected=true;
-      //   this.tableHeader=[];
-      //   this.tableData=[];
-      //   this.apiData=[];
-      // }      
-
-      // else{
-      //   this.dropdownForm.newForm.controls['location'].disable();
-      //   this.tableHeader=["S.No.","Category","Sub Category"];
-      //   let obj={};
-      //   let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
-      //   obj["1S.No."]=this.tableData.length+1;
-      //   obj["2Category"]=categorySel;
-      //   obj["3Sub Category"]=sub_categorySel.label;
-      //   // obj["4Description"]="";
-      //   this.tableData.push(obj);
-
-
-      // let obj2={subcategory:this.dropdownForm.newForm.controls['sub_category'].value};
-
-      // this.apiData.push(obj2);
-      // }
-
     }
   }
   else{
@@ -1636,6 +1696,10 @@ this.stationaryApiData.push(obj2);
       }
       else{
         formData.append('data',JSON.stringify(this.apiData));
+      }
+
+      if(this.editRaisedRequest){
+        formData.append('id',this.id.toString());
       }
 
       let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
