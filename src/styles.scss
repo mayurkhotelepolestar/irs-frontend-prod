@@ -1648,7 +1648,7 @@ body .ui-paginator .ui-paginator-first, body .ui-paginator .ui-paginator-prev, b
 .popup-master-project-tyu ul {
   background: #f1f5f8;
   border-bottom: 1px solid #dfe4e8;
-  margin-bottom: 5px;
+  margin-bottom: 1px;
 }
 
 .popup-master-project-tyu ul li a {
@@ -2001,11 +2001,11 @@ div#swal2-content{
 }
 
 .card-header{
-  margin-bottom: 0;
-  background-color: #d0e2f5;
-  border-bottom: 1px solid #e1f0ff;
-  background: #dce9f5;
-  font-size: 14px;
+  margin-bottom: 0b !important;
+  background-color: #d0e2f5 !important;
+  border-bottom: 1px solid #e1f0ff !important;
+  background: #dce9f5 !important;
+  font-size: 14px !important;
 }
 
 .card-header button {
@@ -2032,7 +2032,7 @@ div#swal2-content{
 }
 
 .card-body{
-  padding: 1rem;
+  padding: 0px;
 }
 
 .accrodian-s-scroll {
@@ -2066,9 +2066,9 @@ div#swal2-content{
 }
 
 .custome-table.fdafdnhf {
-  overflow: inherit !important;
-  // height: calc(100vh - 195px) !important;
-  max-height: calc(100vh - 195px) !important;
+  overflow: auto;
+  overflow-x: hidden;
+  max-height: calc(100vh - 375px) !important;
 }
 
 .wi-cny {
@@ -2151,6 +2151,14 @@ div#swal2-content{
 }
 
 .custom-form-raise-m .dynamic-common-form {
+  margin-bottom: 15px;
+}
+
+.raise-ul ul {
+  margin-bottom: 20px;
+}
+
+.raise-ul .dynamic-common-form {
   margin-bottom: 15px;
 }
 

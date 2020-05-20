@@ -36,7 +36,7 @@
   <div class="col-md-12">
 
     
-    <div class="popup-master-project-tyu">
+    <div class="popup-master-project-tyu raise-ul">
       <ul class="nav nav-pills" id="myTab" role="tablist">
           <li class="nav-item">
               <a class="nav-link " (click)="tabIndex=0;" id="home-tab"
@@ -232,7 +232,7 @@
               <div  [ngClass]="(!stationaryApproved || attachmentFilesStationary.length) ?' col-md-6':'col-md-12'">
                 <div class="dynamic-common-form">
                   <label class="dynamic-label" for="remarks">Approver's Remark </label>
-                  <textarea  id="remarks" rows="6" [disabled]="reviewCompleted" [(ngModel)]="stationaryReasonOfRequest" style="height: auto;"></textarea>
+                  <textarea  id="remarks" rows="6" [disabled]="reviewCompleted" [(ngModel)]="stationaryReasonOfRequest"></textarea>
               </div>
             </div>
         
@@ -343,8 +343,8 @@
 <div *ngIf="!pendingStationary || stationaryApproved">
   
   <div *ngIf="viewType == 1" style="width: 100%; margin-top: 20px;">
-    <div class="row r-m-0">
-      <div [ngClass]="isCurrentcostAdmin?'col-md-6':'col-md-12'" style="padding-left: 0px;">
+    <div class="row">
+      <div [ngClass]="isCurrentcostAdmin?'col-md-6':'col-md-12'">
         
     <div class="dynamic-common-form">
         <label class="dynamic-label" for="remarks">Approver's Remark <span class="star">*</span> </label>
@@ -362,7 +362,7 @@
       </div>
     </div>
 
-      <div class="col-md-3 opmhj" style="padding-right: 0px;">
+      <div class="col-md-3 opmhj">
       <div *ngIf="isCurrentcostAdmin">
         <label class="dynamic-label" for="glcode">GL Code
         </label>
@@ -417,7 +417,7 @@
 <div *ngIf="showUserView">
   <div class="row ">
     <div class="col-lg-10 col-md-9">
-      <div class="custome-table e" *ngIf="raisedByUserData.length" style="height: auto; overflow: inherit;">
+      <div class="custome-table e stander-yp" *ngIf="raisedByUserData.length" style="height: auto; overflow: inherit;">
         <table>
             <thead>
                 <tr>
@@ -455,7 +455,7 @@
 
 
 
-  <div class="popup-master-project-tyu">
+  <div class="popup-master-project-tyu raise-ul">
     <ul class="nav nav-pills" id="myTab" role="tablist">
         <li class="nav-item">
             <a class="nav-link " (click)="tabIndex=0;" id="home-tab"
