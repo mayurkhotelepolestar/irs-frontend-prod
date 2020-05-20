@@ -181,7 +181,7 @@
                   </div>
                 </div>     
         
-        <div class="custome-table one" *ngIf="pendingStationary">
+        <div [ngClass]="(pendingStationary && approversSubCategoryOptions.length && !reviewCompleted)?'custome-table one':'custome-table one-one'" *ngIf="pendingStationary">
           <div class="custom-table-scroll tiopkl">
           <table *ngIf="stationaryTableData.length;">
               <thead>
