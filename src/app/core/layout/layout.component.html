@@ -84,8 +84,8 @@
       </div>
       <div class="col-md-9" *ngIf="showAmount">
       <ul>
-        <li style="cursor: pointer;" (click)="totalAmountBreakups()">Total Amount Approved (FY): <span style="text-decoration: underline;"> {{totalAmount}} </span><i class="fas fa-rupee-sign"></i></li>
-        <li style="cursor: pointer;" (click)="totalAmountBUBreakups()">Total Amount Approved in BU (FY): <span style="text-decoration: underline;">{{totalAmountBU}} </span><i class="fas fa-rupee-sign"></i></li>
+        <li style="cursor: pointer;" (click)="totalAmountBreakups()">Total Amount Approved (FY): <span style="text-decoration: underline;"> {{totalAmount | currency:'INR'}} </span></li>
+        <li style="cursor: pointer;" (click)="totalAmountBUBreakups()">Total Amount Approved in BU (FY): <span style="text-decoration: underline;">{{totalAmountBU | currency:'INR'}} </span></li>
       </ul>
     </div>
         </div>
@@ -190,7 +190,7 @@
               {{item.name}}
             </td>
             <td>                       
-              {{showTotalAmount?item.approvedAmount:item.approvedAmountInBU}}  <i class="fas fa-rupee-sign"></i>
+              {{(showTotalAmount?item.approvedAmount:item.approvedAmountInBU) | currency:'INR'}}
             </td>           
         </tr>
        

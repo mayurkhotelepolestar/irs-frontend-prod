@@ -180,13 +180,14 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       value : '4'
     }
   ];
+  maxHeaderLevel:boolean=false;
   showLevel:boolean;
   showFinanceLevel : boolean;
   level: any;
   finance_level: any;
   showProjectField: boolean;
   project: any;
-  headerData: any;
+  headerData: any=[];
   orgHeaderData:any;
   headerSub: Subscription;
   currentArrowStatus: string;
@@ -259,10 +260,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
       this.headerSub = this.authInfo.headerData.subscribe(val =>{
         if(val){
-          console.log(val, "1111111111111");
           this.headerData = val && Object.values(val[2]);
           this.orgHeaderData=this.headerData;
-          console.log("headerData iss",this.orgHeaderData[0]);
+          console.log("headerData iss",this.orgHeaderData);
         }        
       })
 
@@ -845,8 +845,9 @@ getRaiseConfigById() {
           this.tableData.push(obj);
           this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
     
-          let obj2={subcategory:item.subcategory_id,category: item.category_id || "", value: item.value, unit: item.unit,level:item.level || "",initial_approver:item.initial_approver || ""};
+          let obj2={subcategory:item.subcategory_id,category: item.category_id, value: item.value, unit: item.unit,level:item.level};
           this.apiData.push(obj2);
+
 
           });         
     
@@ -1257,6 +1258,7 @@ this.stationaryApiData.push(obj2);
     this.dropdownForm.newForm.controls['category'].valueChanges.subscribe((val) => {
       if(val){
         let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
+        this.dropdownForm.newForm.controls['sub_category'].disable();
 
         /***shuchi code starts ****/
         // if (categorySel == 'New Recruit'){
@@ -1289,18 +1291,19 @@ this.stationaryApiData.push(obj2);
     });
     this.dropdownForm.newForm.controls['sub_category'].valueChanges.subscribe((val) => {
       if(val){
+        if(!this.maxHeaderLevel){
           let level=_.findWhere(this.sub_categoryOptions, {value:val}).level;
-          if(level && level==2){
-            this.headerData=this.orgHeaderData;
-          }
-          else{
-            let data=this.orgHeaderData[0];
-            if(data){
-              this.headerData=data.split(',');
-              console.log("head iss",this.headerData);
-              
+            if(level && level==2){
+              this.headerData=this.orgHeaderData;              
             }
-          }
+            else{
+              let data=this.orgHeaderData[0];
+              if(data){
+                this.headerData=data.split(',');
+                
+              }
+            }
+          }          
       }
      
     });
@@ -1411,6 +1414,22 @@ this.stationaryApiData.push(obj2);
       else
       this.typeRaiseRequest=2;
       
+
+      
+          if(!this.maxHeaderLevel){
+            let level=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)}).level;
+            if(level && level==2){
+              this.headerData=this.orgHeaderData;     
+              this.maxHeaderLevel=true;         
+            }
+            else{
+              let data=this.orgHeaderData[0];
+              if(data){
+                this.headerData=data.split(',');
+                
+              }
+            }
+          }
       
     
     if(this.typeRaiseRequest==1){
@@ -1440,7 +1459,7 @@ this.stationaryApiData.push(obj2);
       this.tableData.push(obj);
       this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
 
-      let obj2={subcategory:this.dropdownForm.newForm.controls['sub_category'].value,category: this.dropdownForm.newForm.controls['category'].value, value: sub_categorySel.price, unit: "1",level:sub_categorySel.level,initial_approver:categorySel.initial_approver};
+      let obj2={subcategory:this.dropdownForm.newForm.controls['sub_category'].value,category: this.dropdownForm.newForm.controls['category'].value, value: sub_categorySel.price, unit: "1",level:sub_categorySel.level};
       this.apiData.push(obj2);
 
     }
@@ -1651,7 +1670,10 @@ this.stationaryApiData.push(obj2);
     }
 
     if(this.url == 'raise-request' && this.tableData.length == 0){
+      this.maxHeaderLevel=false;
       this.dropdownForm.newForm.controls['category'].enable();
+      this.dropdownForm.newForm.controls['location'].enable();
+      this.dropdownForm.newForm.reset();
       this.requestRaised = false;
     }
   }
