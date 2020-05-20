@@ -1189,7 +1189,7 @@
     border: 1px solid #dad4d4;
     padding: 10px;
     border-radius: 5px;
-    height:40px;
+    // height:40px;
     max-height:180px;
     overflow-y: auto;
   }
@@ -2065,10 +2065,10 @@ div#swal2-content{
   color: #7f7f7f;
 }
 
-.custome-table.fdafdnhf {
+.custome-table.one {
   overflow: auto;
   overflow-x: hidden;
-  max-height: calc(100vh - 375px) !important;
+  max-height: calc(100vh - 371px) !important;
 }
 
 .wi-cny {
@@ -2080,12 +2080,12 @@ div#swal2-content{
 
 .r-m-0 {
   margin-top: 5px !important;
-  margin: 0px;
+  // margin: 0px;
 }
 
-.c-p-0{
-  padding: 0px;
-}
+// .c-p-0{
+//   padding: 0px;
+// }
 
 // .ui-dropdown-label-container{
 //   width: inherit !important;
@@ -2102,9 +2102,18 @@ div#swal2-content{
 
 
 .custome-table-b {
-    height: calc(100vh - 258px);
-    overflow: auto;
-    margin-bottom: 10px;
+  height: calc(100vh - 258px);
+  overflow: auto;
+  margin-bottom: 10px;
+  overflow-x: hidden;
+}
+
+.custome-table-bb{
+  height: calc(100vh - 270px);
+  overflow: auto;
+  margin-bottom: 10px;
+  padding-top: 5px;
+  overflow-x: hidden;
 }
 
 .ui-dropdown-label-container{
