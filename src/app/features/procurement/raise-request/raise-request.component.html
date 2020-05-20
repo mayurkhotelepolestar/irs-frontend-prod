@@ -231,8 +231,8 @@
           <div class="row">
               <div  [ngClass]="(!stationaryApproved || attachmentFilesStationary.length) ?' col-md-6':'col-md-12'">
                 <div class="dynamic-common-form">
-                  <label class="dynamic-label" for="remarks">Approver's Remark </label>
-                  <textarea  id="remarks" rows="6" [disabled]="reviewCompleted" [(ngModel)]="stationaryReasonOfRequest"></textarea>
+                  <label class="dynamic-label" for="remarks"> <span *ngIf="isUserApproval"> User's </span>   <span *ngIf="!isUserApproval"> Approver's </span>  Remark </label>
+                  <textarea  id="remarks" rows="6" [disabled]="reviewCompleted && !isUserApproval" [(ngModel)]="stationaryReasonOfRequest"></textarea>
               </div>
             </div>
         

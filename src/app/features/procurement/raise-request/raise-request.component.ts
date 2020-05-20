@@ -244,6 +244,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           this.isUserApproval=true;
           this.reviewCompleted=true;
           this.getApproveforRaisedDataById();
+          this.getDropdownData('project','');
         }
         else if(url && url[0].path == "approve-request")
         {
@@ -381,7 +382,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             obj["approver"]=str1.concat('(',str2,')');
             this.arrowData.push(obj);
 
-            if(item.approver_id == this.authInfo.userInfo.value.id && this.reviewCompleted){
+            if(item.approver_id == this.authInfo.userInfo.value.id && this.reviewCompleted && !this.isUserApproval){
               if(this.viewType==1)
               this.standardReason=item.remark?item.remark:this.standardReason;
               else
@@ -436,8 +437,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   this.disablesFinanceLevel=true;
                   this.showLevel = true;
                 this.showFinanceLevel = true;
-                }
-              response.result[2][0].category_name=='Infra' ? this.showProjectField = true : null;
+                }                
+
+                response.result[2][0].category_name=='Infra' ? this.showProjectField = true : null;
               
               if(response.result[1].length==1){
                 if(response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending"){
@@ -822,6 +824,7 @@ getRaiseConfigById() {
         this.dropdownForm.isFormInvalid = false;
 
         if(this.typeRaiseRequest==1 && response.result[0] && response.result[0].length){
+          this.dropdownForm.newForm.controls['location'].disable();
           
           this.showTotalCostRow=true;
           if(!this.tableHeader.length)
@@ -850,6 +853,9 @@ getRaiseConfigById() {
         }
     
         else{
+
+          this.dropdownForm.newForm.controls['location'].disable();
+          this.dropdownForm.newForm.controls['category'].disable();
           
           this.showTotalCostRow=false;
           
@@ -865,8 +871,9 @@ getRaiseConfigById() {
 
         let temp = Object.assign({}, response.result[2][0]);
         
-        temp.location = temp.location_id.toString() || null;
-        temp.category = temp.category_id.toString() || null;
+        temp.location = (temp.location_id && temp.location_id.toString()) || null;
+        temp.category = (temp.category_id && temp.category_id.toString()) || null;
+        temp.sub_category=(temp.subcategory && temp.subcategory.toString()) || null;
         this.reasonOfRequest=temp.remark || null;
         
         this.dropdownForm.newForm.patchValue(temp);
@@ -884,10 +891,7 @@ getRaiseConfigById() {
         }
 
       }
-      
-      
 
-        
       }
     }, err => {
       this.apihitting = false;
@@ -1131,9 +1135,7 @@ getMasterData(master,categoryName?) {
         item.label = item.name;
       });
       // let options = JSON.parse(JSON.stringify(this.data));
-      this.approversSubCategoryOptions=[...this.data];
-      if(this.approversSubCategoryOptions.length)
-      this.optionsAvailable.next(this.approversSubCategoryOptions.length)
+      this.approversSubCategoryOptions=[...this.data];      
       
     }
   )
@@ -1344,6 +1346,8 @@ this.stationaryApiData.push(obj2);
 
             if(masterType=="project"){
               this.projectOptions=[...options];
+              // if(this.projectOptions.length)
+              // this.optionsAvailable.next(this.projectOptions.length)
               return;
             }
 
@@ -1698,8 +1702,13 @@ this.stationaryApiData.push(obj2);
         formData.append('data',JSON.stringify(this.apiData));
       }
 
+      let api="";
       if(this.editRaisedRequest){
         formData.append('id',this.id.toString());
+        api='procurement/edituserdetail';
+      }
+      else{
+        api='procurement/raiseRequest';
       }
 
       let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
@@ -1717,7 +1726,7 @@ this.stationaryApiData.push(obj2);
       
       this.sweetAlert.confirm(`Are you sure you want to raise this request?`).then((value) => {
         this.apihitting = true;
-        this.globalService.fileSelected(formData, 'procurement/raiseRequest').then(() => { 
+        this.globalService.fileSelected(formData, api).then(() => { 
           
           this.router.navigate([`/procurement`]);
           this.toasterService.showToaster('success',`Request raised successfully.`);
