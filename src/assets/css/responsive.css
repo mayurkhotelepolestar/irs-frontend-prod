@@ -97,8 +97,192 @@ i.fas.fa-bars.m-bar {
 }
 
 .dynamic-common-form {
-    margin-bottom: 25px;
+    margin-bottom: 25px !important;
 }
 
 
 }
+
+
+
+
+
+
+
+
+@media (max-width:1024px){
+    .approval-histroy-btn button {
+      font-size: 11px;
+      padding: 7px 4px;
+  }
+  }
+  
+    @media(max-width:800px){
+      .custom-m-scroll-menu{
+        overflow: auto;
+      }
+      .breadcrumbs ul li{
+        font-size: 12px;
+      }
+  
+      body .ui-dialog {
+        width: 98% !important;
+        margin: auto;
+        left: 0px !important;
+        right: 0px !important;
+      }
+  
+      .breadcrumbs ul li{
+        margin-left: 9px;
+      }
+  
+      .popup-master-project-tyu ul{
+        width: max-content;
+        background: transparent;
+        border-bottom: 1px solid #fff; 
+      }
+  
+      .custom-btn{
+        display: inline-flex;
+      }
+  
+      .custom-y-md{
+        height: auto;
+      }
+  
+      .right-content-section{
+        min-height: auto;
+      }
+  
+      .user .ui-table .ui-table-scrollable-wrapper{
+        height: auto !important;
+        margin-bottom: 5px;
+      }
+  
+      
+  
+      .add-btn-sc {
+        padding: 0px 15px;
+        margin: 15px 0px 10px;
+      }
+  
+    
+    
+      .custom-table-scroll table th {
+        min-width: 150px !important;
+      }
+  
+      .upload-inn-section p{
+        font-size: 11px;
+      }
+  
+      button.main-btn{
+        margin-right: 15px;
+      }
+  
+      .view-history-tyopvb{
+        margin: 10px 0px 20px;
+      }
+  
+      .view-history-tyopvb button {
+        margin-right: 0px;
+    }
+  
+  
+    .tiopkl{
+      margin-bottom: 20px;
+    }
+  
+    .select-level-section .col-md-4 {
+      margin-top: 15px;
+  }
+  
+  .view-history{
+    margin: 15px 0px;
+    text-align: right;
+  }
+  
+  .custome-table.fdafdnhf{
+    max-height: unset !important;
+  }
+  
+  .custom-table-section tr > th{
+    font-size: 11px;
+  }
+  
+  .custom-btn{
+    width: auto;
+  }
+  
+    }
+  
+    @media(max-width:767px){
+      .breadcrumbs ul li{
+        margin-left: 0px;
+      }
+  
+      .add-btn-sc{
+        margin: 2px 0px 10px;
+      }
+  
+      .breadcrumbs h1{
+        padding-bottom: 8px;
+      }
+  
+      .custom-table-scroll {
+        overflow: auto;
+    }
+  
+      .custom-search-table input {
+        width: 100%;
+    }
+  
+    .approval-histroy-btn button{
+      font-size: 12px;
+      padding: 7px 11px;
+    }
+  
+    .custom-search-table{
+      width: 50%;
+    }
+  
+    .main-r-mobile button i {
+      display: none;
+  }
+  
+    .main-r-mobile button {
+        font-size: 12px;
+        padding: 7px 9px;
+    }
+  
+    .custome-table-b{
+      height: auto;
+    }
+
+    .stepper{
+        display: block;
+    }
+
+    .stepper__item{
+        display: block;
+        height: auto !important;
+        font-size: 12px !important;
+    }
+
+    .stepper {
+        display: block !important;
+    }
+
+    .stepper{
+        display: block;
+    }
+  
+    .stepper{
+        margin-bottom: 40px !important;
+        background: #c8e1f3 !important;
+        height: auto !important;
+    }
+
+  
+  
+    }
