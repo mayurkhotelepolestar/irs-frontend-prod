@@ -377,6 +377,10 @@
                 <span *ngIf="col?.isClickable" [ngClass]="{'clickableLabel' : (isCustomClickable && col?.isClickable && rowData[col?.columnKeyLabel + 'isClickable']) || (!isCustomClickable && col?.isClickable)}" (click)="clickableItemClicked(rowData, col)"
                   [innerHTML]="(rowData[col?.columnKeyLabel]==null ? '' : rowData[col?.columnKeyLabel])"></span>
 
+                  <span *ngIf="col?.rowicon" [pTooltip]="rowData?.configuration" [escape]="false" class="buttonSpanIcon">
+                      <i class='fas fa-info-circle'></i>
+                  </span>
+
                   <label *ngIf="col?.isButton" [ngClass]="{'blockedBtnClass':rowData?.isStatusDeactive == 1,'successBtnClass':rowData?.isStatusActive == 1}">
                     {{rowData[col?.columnKeyLabel]}}
                   </label>

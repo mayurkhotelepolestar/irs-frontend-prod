@@ -84,18 +84,24 @@ export class ProcurementComponent implements OnInit {
   getTable() {
     this.procurementTypeArr =
       [        
-        // {
-        //   label: 'Raised by',
-        //   columnKeyLabel: 'raisedby',
-        //   filterType: 'input',
-        //   filterKey: 'searchraisedby'  
-        // },
+        {
+          label: 'Order ID',
+          columnKeyLabel: 'orderid',
+          filterType: 'input',
+          filterKey: 'searchorderid'  
+        },
         {
           label: 'Type',
           columnKeyLabel: 'typename', 
           filterType: 'input',
           filterKey: 'searchtypename'        
         },   
+        {
+          label: 'Category',
+          columnKeyLabel: 'categoryname', 
+          filterType: 'input',
+          filterKey: 'searchcategoryname'        
+        },           
         {
           label: 'Raised on',
           columnKeyLabel: 'created_at',      
@@ -123,10 +129,22 @@ export class ProcurementComponent implements OnInit {
       this.procurementTypeAllArr =
       [  
         {
+          label: 'Order ID',
+          columnKeyLabel: 'orderid',
+          filterType: 'input',
+          filterKey: 'searchorderid'  
+        },
+        {
           label: 'Type',
           columnKeyLabel: 'typename', 
           filterType: 'input',
           filterKey: 'searchtypename'        
+        },   
+        {
+          label: 'Category',
+          columnKeyLabel: 'categoryname', 
+          filterType: 'input',
+          filterKey: 'searchcategoryname'        
         },   
         {
           label: 'Raised on',

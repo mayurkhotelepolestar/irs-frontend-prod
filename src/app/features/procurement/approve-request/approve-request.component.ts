@@ -72,14 +72,20 @@ export class ApproveRequestComponent implements OnInit {
     if (event && event.action && event.action.label == 'View Request') {
       let id = window.btoa(event.rowData.header_id);
       let type=window.btoa(event.rowData.type);
-      this.router.navigate([`/procurement/approve-request/${id}/${type}`]);      
+      let status=this.tabIndex?window.btoa("1"):window.btoa("0");
+      this.router.navigate([`/procurement/approve-request/${id}/${type}/${status}`]);      
     }
   }
 
   getTable() {
     this.tableColumnArr =
       [
-               
+        {
+          label: 'Order ID',
+          columnKeyLabel: 'orderid',
+          filterType: 'input',
+          filterKey: 'searchorderid'  
+        },               
         {
           label: 'Raised by',
           columnKeyLabel: 'name',
@@ -91,6 +97,12 @@ export class ApproveRequestComponent implements OnInit {
           columnKeyLabel: 'typename', 
           filterType: 'input',
           filterKey: 'searchtypename'        
+        },   
+        {
+          label: 'Category',
+          columnKeyLabel: 'categoryname', 
+          filterType: 'input',
+          filterKey: 'searchcategoryname'        
         },   
         {
           label: 'Raised date',
@@ -112,7 +124,12 @@ export class ApproveRequestComponent implements OnInit {
       
       this.tableColumnAllArr =
       [
-               
+        {
+          label: 'Order ID',
+          columnKeyLabel: 'orderid',
+          filterType: 'input',
+          filterKey: 'searchorderid'  
+        },               
         {
           label: 'Raised by',
           columnKeyLabel: 'name',
@@ -125,6 +142,12 @@ export class ApproveRequestComponent implements OnInit {
           filterType: 'input',
           filterKey: 'searchtypename'        
         },   
+        {
+          label: 'Category',
+          columnKeyLabel: 'categoryname', 
+          filterType: 'input',
+          filterKey: 'searchcategoryname'        
+        }, 
         {
           label: 'Raised date',
           columnKeyLabel: 'raised_date',      
