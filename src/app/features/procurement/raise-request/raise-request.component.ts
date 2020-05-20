@@ -879,10 +879,14 @@ getRaiseConfigById() {
         if(response.result[2] && response.result[2].length){
 
         let temp = Object.assign({}, response.result[2][0]);
+
+        let subCat=temp.subcategory && temp.subcategory.split(',');
         
         temp.location = (temp.location_id && temp.location_id.toString()) || null;
         temp.category = (temp.category_id && temp.category_id.toString()) || null;
-        temp.sub_category=(temp.subcategory && temp.subcategory.toString()) || null;
+        if(subCat && subCat.length)
+        temp.sub_category=(subCat[subCat.length-1]) || null;
+
         this.reasonOfRequest=temp.remark || null;
         
         this.dropdownForm.newForm.patchValue(temp);
