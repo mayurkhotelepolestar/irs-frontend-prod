@@ -2072,6 +2072,13 @@ div#swal2-content{
   padding-top: 5px;
 }
 
+.custome-table.one-one {
+  overflow: auto;
+  overflow-x: hidden;
+  max-height: calc(100vh - 315px) !important;
+  padding-top: 5px;
+}
+
 .wi-cny {
   width: max-content;
 }
@@ -2110,7 +2117,7 @@ div#swal2-content{
 }
 
 .custome-table-bb{
-  height: calc(100vh - 270px);
+  height: calc(100vh - 315px);
   overflow: auto;
   margin-bottom: 10px;
   padding-top: 5px;
