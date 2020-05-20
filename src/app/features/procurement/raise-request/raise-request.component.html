@@ -1064,10 +1064,12 @@
 
 
 <p-dialog [blockScroll]=true [(visible)]="configurationDisplay" header="Configuration" [modal]="true" [responsive]="true" [style]="{width: '800px', minWidth: '200px'}">
+
+
   <div class="custome-table seven" style="height: auto;">
     <div class="custom-table-scroll tiopkl">
-   
-      {{subCatConfiguration}}
+      <angular-editor [(ngModel)]="subCatConfiguration" [config]="editorConfig"  [disabled]="true"></angular-editor>
+      <!-- {{subCatConfiguration}} -->
 
 </div>
 </div>

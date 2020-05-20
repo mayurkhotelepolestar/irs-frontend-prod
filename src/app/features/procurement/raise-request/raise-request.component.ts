@@ -13,6 +13,7 @@ import * as moment from 'moment';
 import { Subscription, BehaviorSubject } from 'rxjs';
 import { DomSanitizer } from '@angular/platform-browser';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { AngularEditorConfig } from '@kolkov/angular-editor';
 
 @Component({
   selector: 'app-raise-request',
@@ -182,6 +183,48 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       value : '4'
     }
   ];
+  editorConfig :AngularEditorConfig= {
+    spellcheck: true,
+    height: 'auto',
+    minHeight: '0',
+    maxHeight: 'auto',
+    width: 'auto',
+    minWidth: '0',
+    translate: 'yes',
+    enableToolbar: false,
+    showToolbar: false,
+    placeholder: 'Enter text here...',
+    defaultParagraphSeparator: '',
+    defaultFontName: '',
+    defaultFontSize: '',
+    fonts: [
+      { class: 'arial', name: 'Arial' },
+      { class: 'times-new-roman', name: 'Times New Roman' },
+      { class: 'calibri', name: 'Calibri' },
+      { class: 'comic-sans-ms', name: 'Comic Sans MS' }
+    ],
+    customClasses: [
+      {
+        name: 'quote',
+        class: 'quote',
+      },
+      {
+        name: 'redText',
+        class: 'redText'
+      },
+      {
+        name: 'titleText',
+        class: 'titleText',
+        tag: 'h1',
+      },
+    ],
+    uploadUrl: 'v1/image',
+    uploadWithCredentials: false,
+    sanitize: true,
+    toolbarPosition: 'top',
+    toolbarHiddenButtons: [
+    ]
+  };
   maxHeaderLevel:boolean=false;
   showLevel:boolean;
   showFinanceLevel : boolean;
@@ -1513,8 +1556,8 @@ this.stationaryApiData.push(obj2);
   }
 
   viewStationaryConfiguration(index){
-    let config=this.stationaryApiData[index].configuration;
-    this.subCatConfiguration=config && config.replace(/<[^>]*>?/gm, '');
+    this.subCatConfiguration=this.stationaryApiData[index].configuration;
+    // this.subCatConfiguration=config && config.replace(/<[^>]*>?/gm, '');
     if(this.subCatConfiguration)
     this.configurationDisplay=true;
     else
@@ -1522,9 +1565,9 @@ this.stationaryApiData.push(obj2);
   }
   
   viewConfiguration(index){
-    let config=this.apiData[index].configuration;
+    this.subCatConfiguration=this.apiData[index].configuration;
     
-    this.subCatConfiguration=config && config.replace(/<[^>]*>?/gm, '');
+    // this.subCatConfiguration=config && config.replace(/<[^>]*>?/gm, '');
     
     if(this.subCatConfiguration)
     this.configurationDisplay=true;
