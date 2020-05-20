@@ -69,9 +69,11 @@
       <tbody>
           <tr *ngFor="let item of tableData;let i=index;">
               <td *ngFor="let itemdata of item | keyvalue;">    
-                      
+                      <span style="display: flex;">
                   <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" disabled value="{{itemdata.value}}">
-        
+                  
+                  <i class='fas fa-info-circle' (click)="viewConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="3Sub Category"'></i>
+                </span>
               </td>
           </tr>
           <tr *ngIf="showTotalCostRow">
@@ -170,7 +172,7 @@
               <div class="card-body">
         
 
-                <div class="row" *ngIf="pendingStationary && approversSubCategoryOptions.length">
+                <div class="row" *ngIf="pendingStationary && approversSubCategoryOptions.length && !reviewCompleted">
                   <div class="col-md-4">
                     <div class="dynamic-common-form">
                       <label class="dynamic-label">Choose Items</label>
@@ -199,20 +201,21 @@
                     <i title="delete this item" style="cursor: pointer;" (click)="stationaryDeleteItem(i)" class="fas fa-trash-alt"></i>
                   </td> -->
                     <td *ngFor="let itemdata of item | keyvalue;">    
-                             <span style="display: flex;" *ngIf="itemdata.key!='33Configuration'">    
-                        <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||(stationaryApproved && !costAdmin2Approval) || reviewCompleted' value="{{itemdata.value}}">  
+                             <span style="display: flex;">    
+                        <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||(stationaryApproved && !costAdmin2Approval) || reviewCompleted' value="{{itemdata.value}}"> 
+                        
+                        <i class='fas fa-info-circle' (click)="viewStationaryConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="2Name"'></i>
                                         
                       </span>
 
-                      <span *ngIf="itemdata.key=='33Configuration'">
+                      <!-- <span *ngIf="itemdata.key=='33Configuration'">
                         <i class='fas fa-info-circle' [pTooltip]="itemdata.value" [escape]="false"></i>
-                    </span>
+                    </span> -->
                       
                     </td>
                 </tr>
                 <tr>
-                  <!-- <td *ngIf="!stationaryApproved" style="border: none;"></td>           -->
-                    <td *ngIf="!stationaryApproved || costAdmin2Approval" style="border: none;"></td>
+                  
                     <td *ngIf="!stationaryApproved || costAdmin2Approval" style="border: none;"></td>
                     <td style="border: none;"></td>
                     <td style="border: none;"></td>
@@ -231,14 +234,14 @@
           
         
           <div class="row">
-              <div  [ngClass]="(!stationaryApproved || attachmentFilesStationary.length) ?' col-md-6':'col-md-12'">
+              <div [ngClass]="(costAdmin2Approval && !reviewCompleted)?'col-md-4':'col-md-6'">
                 <div class="dynamic-common-form">
                   <label class="dynamic-label" for="remarks"> <span *ngIf="isUserApproval"> User's </span>   <span *ngIf="!isUserApproval"> Approver's </span>  Remark </label>
                   <textarea  id="remarks" rows="6" [disabled]="reviewCompleted && !isUserApproval" [(ngModel)]="stationaryReasonOfRequest"></textarea>
               </div>
             </div>
         
-              <div class="col-md-6" *ngIf="!stationaryApproved || pendingCostAdmin2">
+              <div [ngClass]="costAdmin2Approval?'col-md-4':'col-md-6'" *ngIf="(!stationaryApproved || pendingCostAdmin2) && !reviewCompleted">
                 <div class="upload-inn-section" >
                   <div class="fileUpload">
                     <span><i class="fas fa-plus"></i></span>
@@ -259,11 +262,8 @@
                       </div>
             </div>
         
-        
-        
-        
-        
-            <div class="col-md-4" *ngIf="attachmentFilesStationary.length && stationaryApproved">
+            
+            <div [ngClass]="(costAdmin2Approval && !reviewCompleted)?'col-md-4':'col-md-6'" *ngIf="attachmentFilesStationary.length && stationaryApproved">
                     
               <div class="card-element expanded-element">
                 <div class="row stats">
@@ -392,7 +392,7 @@
 
 
 <div class="col-md-12" style="margin-top: 15px;">
-  <div class="custom-btn-btm" *ngIf="((pendingStationary && !stationaryApproved && !reviewCompleted) || pendingCostAdmin2) && !isUserApproval">
+  <div class="custom-btn-btm" *ngIf="(pendingStationary && !stationaryApproved) || (!reviewCompleted && pendingCostAdmin2 && !isUserApproval)">
     <button type="button" (click)="apihitting?'':stationaryOnApproveRejectClick(1);" class="main-btn">
       <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}
     </button> 
@@ -492,7 +492,10 @@
                 <td *ngFor="let itemdata of item | keyvalue;">    
                         
                     <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" disabled value="{{itemdata.value}}">
-          
+
+                    <i class='fas fa-info-circle' (click)="viewConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="3Sub Category"'></i>
+                            
+                                      
                 </td>
             </tr>
             <tr *ngIf="showTotalCostRow">
@@ -583,17 +586,12 @@
         <div class="tab-pane fade" id="all" role="tabpanel" aria-labelledby="home-tab"
             [ngClass]="{' in active show': tabIndex==1}">
             
-            
-     
-  
+                  
             <div class="custome-table four" *ngIf="pendingStationary" >
               <div class="custom-table-scroll tiopkl">
               <table *ngIf="stationaryTableData.length;">
                   <thead>
                       <tr>
-                        <th *ngIf="!stationaryApproved">
-                          Action
-                        </th>
                           <th *ngFor="let item of stationaryTableHeader;">
                               {{item}}
                           </th>
@@ -602,12 +600,12 @@
                   </thead>
                   <tbody>
                     <tr *ngFor="let item of stationaryTableData;let i=index;">
-                      <td *ngIf="!stationaryApproved">
-                        <i title="delete this item" style="padding: 6px 10px;background: #ebebe4;" (click)="stationaryDeleteItem(i)" class="fas fa-trash-alt"></i>
-                      </td>
+                     
                         <td *ngFor="let itemdata of item | keyvalue;">    
                                  <span style="display: flex;">    
                             <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||stationaryApproved' value="{{itemdata.value}}">  
+
+                            <i class='fas fa-info-circle' (click)="viewStationaryConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="2Name"'></i>
                             
                             
                           </span>
@@ -728,9 +726,10 @@
       <tbody>
           <tr *ngFor="let item of tableData;let i=index;">
               <td *ngFor="let itemdata of item | keyvalue;">    
-                      
+                      <span style="display: flex;">
                   <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" disabled value="{{itemdata.value}}">
-        
+                  <i class='fas fa-info-circle' (click)="viewConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="3Sub Category"'></i>
+                </span>
               </td>
           </tr>
           <tr *ngIf="showTotalCostRow">
@@ -898,14 +897,16 @@
                 <i title="delete this item" style="padding: 6px 10px;" (click)="deleteItem(i)" class="fas fa-trash-alt"></i>
               </td>
                 <td *ngFor="let itemdata of item | keyvalue;">    
-                         <span style="display: flex;" *ngIf="itemdata.key!='44Config'">    
+                         <span style="display: flex;">    
                     <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onInputChange($event,$event.target.value,i,itemdata.key)" [disabled]='itemdata.key!="5Unit"' (keydown.space)="$event.preventDefault()" *ngIf='itemdata.key!="4Description"' value="{{itemdata.value}}">
+
+                    <i class='fas fa-info-circle' (click)="viewConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="3Sub Category"'></i>
                                     
                   </span>
 
-                  <span *ngIf="itemdata.key=='44Config'">
+                  <!-- <span *ngIf="itemdata.key=='44Config'">
                     <i class='fas fa-info-circle' [pTooltip]="itemdata.value" [escape]="false"></i>
-                </span>
+                </span> -->
                     
                 </td>
             </tr>
@@ -1024,6 +1025,18 @@
      
     
   </table>
+</div>
+</div>
+</p-dialog>
+
+
+
+<p-dialog [blockScroll]=true [(visible)]="configurationDisplay" header="Configuration" [modal]="true" [responsive]="true" [style]="{width: '800px', minWidth: '200px'}">
+  <div class="custome-table seven" style="height: auto;">
+    <div class="custom-table-scroll tiopkl">
+   
+      {{subCatConfiguration}}
+
 </div>
 </div>
 </p-dialog>

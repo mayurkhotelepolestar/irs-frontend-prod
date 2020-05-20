@@ -41,6 +41,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   stationaryReasonOfRequest:string="";
   stationaryPropertyAttachments:any=[];
   data: any;
+  subCatConfiguration:any;
   arrowData:any=[];
   approversDataArray:any=[];
   raisedTableData:any=[];
@@ -91,6 +92,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   totalValue:string="";
   reasonOfRequest:string="";
   approverTableData:any=[];
+  configurationDisplay:boolean=false;
   editRaisedRequest:boolean=false;
   isUserApproval:boolean=false;
   pendingCostAdmin2:boolean=false;
@@ -412,6 +414,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             obj["6Unit"]=item.unit;
             obj["7Total Cost"]=item.price?item.price:0; 
             this.tableData.push(obj);
+
+            let obj2={configuration:item.configuration};
+            this.apiData.push(obj2);
           });         
           this.raisedTableData=this.tableData;          
           this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
@@ -506,7 +511,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   if(response.result[1] && response.result[1][1] && response.result[1][1].approvar_level_name=="COST ADMIN 2" && response.result[1][1].approval_status_name=="Pending"){
                     this.costAdmin2Approval=true;
                     // this.stationaryApproved=false;
-                    this.stationaryTableHeader=["S.No.","Name","Configuration","Value","Remarks","Unit","Cost per unit","Total Cost"];
+                    this.stationaryTableHeader=["S.No.","Name","Value","Remarks","Unit","Cost per unit","Total Cost"];
                     _.each(response.result[0],item=>{
                       this.alreadySelectedItems.push(item.subcategory_id.toString());
 
@@ -515,7 +520,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       // console.log("optionSel iss",obj);
       obj3["1S.No."]=this.stationaryTableData.length+1;
       obj3["2Name"]=item.subcategory_name;
-      obj3["33Configuration"]=item.configuration;
+      // obj3["33Configuration"]=item.configuration;
 obj3["3Value"]=item.value;
 obj3["4Remarks"]=item.remark;
 obj3["5Unit"]=item.unit;
@@ -526,7 +531,7 @@ obj3["7Total Cost"]=item.price?item.price:0;
 this.stationaryTableData.push(obj3);
 this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
 
-let obj2={id:item.id,subcategory:item.subcategory_id.toString(), value: item.value, unit: item.unit,remarks:item.remark};
+let obj2={id:item.id,subcategory:item.subcategory_id.toString(), value: item.value, unit: item.unit,remarks:item.remark,configuration:item.configuration};
 this.stationaryApiData.push(obj2);
 
                     });
@@ -554,9 +559,12 @@ this.stationaryApiData.push(obj2);
             console.log("price iss iss",item.price);
             
                   this.stationaryTableData.push(obj);
+                  
+                  let obj2={configuration:item.configuration};
+                  this.stationaryApiData.push(obj2);
                  
-                })
-                this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
+                });
+                this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);                
 
               }
             
@@ -991,6 +999,8 @@ getRaiseConfigById() {
             obj["6Unit"]=item.unit;
             obj["7Total Cost"]=item.price?item.price:0; 
             this.tableData.push(obj);
+            let obj2={configuration:item.configuration};
+            this.apiData.push(obj2);
           });         
           this.raisedTableData=this.tableData;          
           this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
@@ -1034,6 +1044,9 @@ getRaiseConfigById() {
 
             
                   this.stationaryTableData.push(obj);
+
+                  let obj2={configuration:item.configuration};
+                  this.stationaryApiData.push(obj2);
                  
                 })
                 this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
@@ -1152,7 +1165,7 @@ onItemSelection(value){
   // this.stationaryApiData=[];
   if(value && value.length){
 if(!this.stationaryTableHeader.length){
-  this.stationaryTableHeader=["S.No.","Name","Configuration","Value","Remarks","Unit","Cost per unit","Total Cost"];
+  this.stationaryTableHeader=["S.No.","Name","Value","Remarks","Unit","Cost per unit","Total Cost"];
 }
 
 _.each(this.stationaryApiData,(item,index)=>{
@@ -1193,7 +1206,7 @@ this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat
           console.log("optionSel iss",obj);
           obj3["1S.No."]=this.stationaryTableData.length+1;
           obj3["2Name"]=obj.name;
-          obj3["33Configuration"]=obj.configuration;
+          // obj3["33Configuration"]=obj.configuration;
     obj3["3Value"]=obj.price;
     obj3["4Remarks"]="";
     obj3["5Unit"]="1";
@@ -1204,7 +1217,7 @@ this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat
     this.stationaryTableData.push(obj3);
     this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
     
-    let obj2={subcategory:obj.id.toString(), value: obj.price, unit: "1",remarks:""};
+    let obj2={subcategory:obj.id.toString(), value: obj.price, unit: "1",remarks:"",configuration:obj.configuration};
     this.stationaryApiData.push(obj2);
         }
       }
@@ -1215,7 +1228,7 @@ this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat
       console.log("optionSel iss",obj);
       obj3["1S.No."]=this.stationaryTableData.length+1;
       obj3["2Name"]=obj.name;
-      obj3["33Configuration"]=obj.configuration;
+      // obj3["33Configuration"]=obj.configuration;
 obj3["3Value"]=obj.price;
 obj3["4Remarks"]="";
 obj3["5Unit"]="1";
@@ -1226,7 +1239,7 @@ obj3["7Total Cost"]=obj.price?obj.price:0;
 this.stationaryTableData.push(obj3);
 this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
 
-let obj2={subcategory:obj.id.toString(), value: obj.price, unit: "1",remarks:""};
+let obj2={subcategory:obj.id.toString(), value: obj.price, unit: "1",remarks:"",configuration:obj.configuration};
 this.stationaryApiData.push(obj2);
       }
       
@@ -1445,21 +1458,21 @@ this.stationaryApiData.push(obj2);
       this.dropdownForm.newForm.controls['location'].disable();
       this.showTotalCostRow=true;
       if(!this.tableHeader.length)
-      this.tableHeader=["S.No.","Category","Sub Category","Configuration","Value","Unit","Total Cost"];
+      this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost"];
       let obj={};
       let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)});
       let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
       obj["1S.No."]=this.tableData.length+1;
       obj["2Category"]=categorySel.label;
       obj["3Sub Category"]=sub_categorySel.label;
-      obj["44Config"]=sub_categorySel.configuration;
+      // obj["44Config"]=sub_categorySel.configuration;
       obj["4Value"]=sub_categorySel.price;
       obj["5Unit"]="1";
       obj["6Total Cost"]=sub_categorySel.price?sub_categorySel.price:0; 
       this.tableData.push(obj);
       this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
 
-      let obj2={subcategory:this.dropdownForm.newForm.controls['sub_category'].value,category: this.dropdownForm.newForm.controls['category'].value, value: sub_categorySel.price, unit: "1",level:sub_categorySel.level};
+      let obj2={subcategory:this.dropdownForm.newForm.controls['sub_category'].value,category: this.dropdownForm.newForm.controls['category'].value, value: sub_categorySel.price, unit: "1",level:sub_categorySel.level,configuration:sub_categorySel.configuration};
       this.apiData.push(obj2);
 
     }
@@ -1484,15 +1497,26 @@ this.stationaryApiData.push(obj2);
     
   }
 
-  // worklocchanged(value,index,key){
-  //   console.log("prooptions",this.projectOptions);    
-  //   console.log("value",value,index,key);    
-  //   this.tableData[index][key]=value;
-  //   console.log("tabledata",this.tableData);
-    
-  // }
-
+  viewStationaryConfiguration(index){
+    let config=this.stationaryApiData[index].configuration;
+    this.subCatConfiguration=config && config.replace(/<[^>]*>?/gm, '');
+    if(this.subCatConfiguration)
+    this.configurationDisplay=true;
+    else
+    return this.toasterService.showToaster('error','No configuration available');
+  }
   
+  viewConfiguration(index){
+    let config=this.apiData[index].configuration;
+    
+    this.subCatConfiguration=config && config.replace(/<[^>]*>?/gm, '');
+    
+    if(this.subCatConfiguration)
+    this.configurationDisplay=true;
+    else
+    return this.toasterService.showToaster('error','No configuration available');
+    
+  }  
 
   onInputChangeName(event,value,index,key){
     this.tableData[index][key]=value;
