@@ -13,6 +13,7 @@ import * as moment from 'moment';
 import { Subscription, BehaviorSubject } from 'rxjs';
 import { DomSanitizer } from '@angular/platform-browser';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { AngularEditorConfig } from '@kolkov/angular-editor';
 
 @Component({
   selector: 'app-raise-request',
@@ -182,6 +183,48 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       value : '4'
     }
   ];
+  editorConfig :AngularEditorConfig= {
+    spellcheck: true,
+    height: 'auto',
+    minHeight: '0',
+    maxHeight: 'auto',
+    width: 'auto',
+    minWidth: '0',
+    translate: 'yes',
+    enableToolbar: false,
+    showToolbar: false,
+    placeholder: 'Enter text here...',
+    defaultParagraphSeparator: '',
+    defaultFontName: '',
+    defaultFontSize: '',
+    fonts: [
+      { class: 'arial', name: 'Arial' },
+      { class: 'times-new-roman', name: 'Times New Roman' },
+      { class: 'calibri', name: 'Calibri' },
+      { class: 'comic-sans-ms', name: 'Comic Sans MS' }
+    ],
+    customClasses: [
+      {
+        name: 'quote',
+        class: 'quote',
+      },
+      {
+        name: 'redText',
+        class: 'redText'
+      },
+      {
+        name: 'titleText',
+        class: 'titleText',
+        tag: 'h1',
+      },
+    ],
+    uploadUrl: 'v1/image',
+    uploadWithCredentials: false,
+    sanitize: true,
+    toolbarPosition: 'top',
+    toolbarHiddenButtons: [
+    ]
+  };
   maxHeaderLevel:boolean=false;
   showLevel:boolean;
   showFinanceLevel : boolean;
@@ -301,12 +344,19 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         if(response && response.sc==1){           
 
           if(response.result[2] && response.result[2].length){
+            if(this.viewType==1)
             this.raisedByUserHeader=["Order ID","Raised by","Raised on","Delivery location"];
+            else
+            this.raisedByUserHeader=["Order ID","Raised by","Raised on","Delivery location","Category"];
+
             this.raisedByUserData.push(response.result[2][0].orderid);
             this.raisedByUserData.push(response.result[2][0].raised_by_name);
             let raiseDate=response.result[2][0].raise_time && moment(response.result[2][0].raise_time).format("DD-MM-YYYY HH:mm");
             this.raisedByUserData.push(raiseDate);
             this.raisedByUserData.push(response.result[2][0].location_name);
+
+            if(this.viewType!=1)
+            this.raisedByUserData.push(response.result[2][0].category_name);
             
           }
 
@@ -365,6 +415,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           let obj={};
           let type=(image.split('.')[image.split('.').length - 1]).toLowerCase();
           obj["type"]=type;
+          obj["name"]=image;
           obj["blob"]=this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image));
           this.attachmentFiles.push(obj);
         });
@@ -403,11 +454,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
         if(this.viewType==1){
           this.showTotalCostRow=true;
-          this.tableHeader=["S.No.","Sub Category","Value","Unit","Total Cost"];
+          this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost"];
           _.each(this.apiData,item =>{
             let obj={};
             obj["1S.No."]=this.tableData.length+1;
-            // obj["2Category"]=item.category_name;
+            obj["2Category"]=item.category_name;
             obj["3Sub Category"]=item.subcategory_name;
             // obj["4Location"]=item.location_name;
             obj["5Value"]=item.value;
@@ -444,7 +495,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 this.showFinanceLevel = true;
                 }                
 
-                response.result[2][0].category_name=='Infra' ? this.showProjectField = true : null;
+                // response.result[2][0].category_name=='Infra' ? this.showProjectField = true : null;
+
+                if(response.result[2][0] && response.result[2][0].category_name=='Infra'){
+                  this.showProjectField=true;
+                }
               
               if(response.result[1].length==1){
                 if(response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending"){
@@ -601,6 +656,7 @@ _.each(attachments,image=>{
   let obj={};
   let type=(image.split('.')[image.split('.').length - 1]).toLowerCase();
   obj["type"]=type;
+  obj["name"]=image;
   obj["blob"]=this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image));
   this.attachmentFilesStationary.push(obj);
 });
@@ -636,10 +692,21 @@ _.each(attachments,image=>{
   }
 
   stationaryOnApproveRejectClick(status){
+    let levelFlag = (this.showLevel && !this.level);
+    let financeFlag = (this.showFinanceLevel && !this.finance_level);
+    let projectFlag = (this.showProjectField && !this.project);
+    if(levelFlag || financeFlag || projectFlag){
+      return this.toasterService.showToaster('error','Please fill all the required fields!')
+    }
+    if(!this.stationaryApiData.length){
+      return this.toasterService.showToaster('error','Please choose atleast 1 item');
+    }
+      
     if(!this.stationaryPropertyAttachments.length){
       return this.toasterService.showToaster('error','Please upload 1 or more attachments');
     }
-      
+
+    
       let formData = new FormData();
       // formData.append('category',this.dropdownForm.newForm.controls['category'].value);
       // formData.append('location',this.dropdownForm.newForm.controls['location'].value)
@@ -648,14 +715,7 @@ _.each(attachments,image=>{
       // }
       // else{
       // }
-      
-      let levelFlag = (this.showLevel && !this.level);
-      let financeFlag = (this.showFinanceLevel && !this.finance_level);
-      let projectFlag = (this.showProjectField && !this.project);
-      if(levelFlag || financeFlag || projectFlag){
-        return this.toasterService.showToaster('error','Please fill all the required fields!')
-      }
-      
+            
       formData.append('data',JSON.stringify(this.stationaryApiData));
       formData.append('approval_status',status);
       formData.append('remark',this.stationaryReasonOfRequest);
@@ -836,7 +896,7 @@ getRaiseConfigById() {
           
           this.showTotalCostRow=true;
           if(!this.tableHeader.length)
-          this.tableHeader=["S.No.","Category","Sub Category","Configuration","Value","Unit","Total Cost"];
+          this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost"];
 
           _.each(response.result[0],item=>{
 
@@ -846,14 +906,14 @@ getRaiseConfigById() {
           obj["1S.No."]=this.tableData.length+1;
           obj["2Category"]=item.category_name || "";
           obj["3Sub Category"]=item.subcategory_name || "";
-          obj["44Config"]=item.configuration || "";
+          // obj["44Config"]=item.configuration || "";
           obj["4Value"]=item.value;
           obj["5Unit"]=item.unit;
           obj["6Total Cost"]=item.price?item.price:0; 
           this.tableData.push(obj);
           this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
     
-          let obj2={subcategory:item.subcategory_id,category: item.category_id, value: item.value, unit: item.unit,level:item.level};
+          let obj2={subcategory:item.subcategory_id,category: item.category_id, value: item.value, unit: item.unit,level:item.level,configuration:item.configuration};
           this.apiData.push(obj2);
 
 
@@ -920,11 +980,18 @@ getRaiseConfigById() {
         if(response && response.sc==1){ 
 
           if(response.result[2].length){
+            if(this.viewType==1)
             this.raisedByUserHeader=["Order ID","Raised on","Delivery location"];
+            else
+            this.raisedByUserHeader=["Order ID","Raised on","Delivery location","Category"];
+
             this.raisedByUserData.push(response.result[2][0].orderid);
             let raiseDate=response.result[2][0].raise_time && moment(response.result[2][0].raise_time).format("DD-MM-YYYY HH:mm");
             this.raisedByUserData.push(raiseDate);
             this.raisedByUserData.push(response.result[2][0].location_name);
+            if(this.viewType!=1)
+            this.raisedByUserData.push(response.result[2][0].category_name);
+            
           }
 
           this.apiData=response.result[0];
@@ -982,6 +1049,7 @@ getRaiseConfigById() {
             let obj={};
             let type=(image.split('.')[image.split('.').length - 1]).toLowerCase();
             obj["type"]=type;
+            obj["name"]=image;
             obj["blob"]=this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image));
             this.attachmentFiles.push(obj);
           });
@@ -1087,6 +1155,7 @@ _.each(attachments,image=>{
   let obj={};
   let type=(image.split('.')[image.split('.').length - 1]).toLowerCase();
   obj["type"]=type;
+  obj["name"]=image;
   obj["blob"]=this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image));
   this.attachmentFilesStationary.push(obj);
 });
@@ -1119,25 +1188,10 @@ _.each(attachments,image=>{
   }
 
   downloadFile(file){
-
-    var link = document.createElement("a");
-    link.download = file.name;
-    link.target = "_blank";
-
-    // Construct the URI
-    link.href = file.filepathimage;
-    document.body.appendChild(link);
-    link.click();
-
-    // Cleanup the DOM
-    document.body.removeChild(link);
-    // delete link;
-    // console.log("file iss",file);
-    
-    // if(file && file.name)
-    // {
-    //   this.globalService.downloadFile(file.name,file.filepathimage);
-    // }  
+    if(file)
+    {
+      this.globalService.downloadFile(file);
+    }  
    }
 
 getMasterData(master,categoryName?) {
@@ -1502,8 +1556,8 @@ this.stationaryApiData.push(obj2);
   }
 
   viewStationaryConfiguration(index){
-    let config=this.stationaryApiData[index].configuration;
-    this.subCatConfiguration=config && config.replace(/<[^>]*>?/gm, '');
+    this.subCatConfiguration=this.stationaryApiData[index].configuration;
+    // this.subCatConfiguration=config && config.replace(/<[^>]*>?/gm, '');
     if(this.subCatConfiguration)
     this.configurationDisplay=true;
     else
@@ -1511,9 +1565,9 @@ this.stationaryApiData.push(obj2);
   }
   
   viewConfiguration(index){
-    let config=this.apiData[index].configuration;
+    this.subCatConfiguration=this.apiData[index].configuration;
     
-    this.subCatConfiguration=config && config.replace(/<[^>]*>?/gm, '');
+    // this.subCatConfiguration=config && config.replace(/<[^>]*>?/gm, '');
     
     if(this.subCatConfiguration)
     this.configurationDisplay=true;

@@ -59,9 +59,9 @@ export class GlobalService {
   patchRequest(url, body) {
     return this.httpClient.patch(environment.apiUrl + url, body)
   }
-  downloadFile(filename, filepath) {
-    this.postRequestBlob('downloadFile', {
-      url: filepath
+  downloadFile(filename) {
+    this.postRequestBlob('procurement/downloadFile', {
+      filename: filename
     }).subscribe((data: any) => {
       saveAs(data, filename || 'file');
     },

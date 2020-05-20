@@ -70,14 +70,20 @@
           <tr *ngFor="let item of tableData;let i=index;">
               <td *ngFor="let itemdata of item | keyvalue;">    
                       <span style="display: flex;">
-                  <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" disabled value="{{itemdata.value}}">
+                  <!-- <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" disabled value="{{itemdata.value}}"> -->
+
+                  {{itemdata.value}}
                   
+                  <span style="padding-left:5px;">
                   <i class='fas fa-info-circle' (click)="viewConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="3Sub Category"'></i>
+                  </span>
                 </span>
               </td>
           </tr>
           <tr *ngIf="showTotalCostRow">
               <td style="border: none;"></td>
+              <td style="border: none;"></td>
+
               <td style="border: none;"></td>              
              <td style="border: none;"></td>
               <td *ngIf="tableHeader.length==8" style="border: none;"></td>
@@ -135,6 +141,7 @@
                                     (click)="showImageCarousel(attachmentFiles,i)"
                                     *ngIf="image.type == 'doc' || image.type == 'docx'">
                                 </div>
+                                <i (click)="downloadFile(image.name)"  style="cursor: pointer;" class="fas fa-arrow-circle-down"></i>
                               </div>
                             </div>
                           </div>
@@ -175,7 +182,7 @@
                 <div class="row" *ngIf="pendingStationary && approversSubCategoryOptions.length && !reviewCompleted">
                   <div class="col-md-4">
                     <div class="dynamic-common-form">
-                      <label class="dynamic-label">Choose Items</label>
+                      <label class="dynamic-label">Choose Items<span class="star">*</span></label>
                     <p-multiSelect filter="true" [disabled]="reviewCompleted" [options]="approversSubCategoryOptions" (onChange)="onItemSelection($event.value)" [(ngModel)]="alreadySelectedItems" [autoWidth]="true" appendTo="body" [style]="{'width':'100%'}"></p-multiSelect>      
                   </div>
                   </div>
@@ -201,11 +208,16 @@
                     <i title="delete this item" style="cursor: pointer;" (click)="stationaryDeleteItem(i)" class="fas fa-trash-alt"></i>
                   </td> -->
                     <td *ngFor="let itemdata of item | keyvalue;">    
-                             <span style="display: flex;">    
-                        <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||(stationaryApproved && !costAdmin2Approval) || reviewCompleted' value="{{itemdata.value}}"> 
-                        
+                             <span style="display: flex;">   
+                              
+                              <label *ngIf='(itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")'>
+                                {{itemdata.value}}
+                              </label>
+                              
+                        <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" *ngIf='(itemdata.key=="5Unit" || itemdata.key=="6Cost Per Unit" || itemdata.key=="4Remarks")' (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||(stationaryApproved && !costAdmin2Approval) || reviewCompleted' value="{{itemdata.value}}"> 
+                        <span style="padding-left: 5px;">
                         <i class='fas fa-info-circle' (click)="viewStationaryConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="2Name"'></i>
-                                        
+                      </span>            
                       </span>
 
                       <!-- <span *ngIf="itemdata.key=='33Configuration'">
@@ -297,6 +309,7 @@
                                           (click)="showImageStationaryCarousel(attachmentFilesStationary,i)"
                                           *ngIf="image.type == 'doc' || image.type == 'docx'">
                                       </div>
+                                      <i (click)="downloadFile(image.name)"  style="cursor: pointer;" class="fas fa-arrow-circle-down"></i>
                                     </div>
                                   </div>
                                 </div>
@@ -556,6 +569,7 @@
                               (click)="showImageCarousel(attachmentFiles,i)"
                               *ngIf="image.type == 'doc' || image.type == 'docx'">
                           </div>
+                          <i (click)="downloadFile(image.name)"  style="cursor: pointer;" class="fas fa-arrow-circle-down"></i>
                         </div>
                       </div>
                     </div>
@@ -603,11 +617,15 @@
                      
                         <td *ngFor="let itemdata of item | keyvalue;">    
                                  <span style="display: flex;">    
-                            <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||stationaryApproved' value="{{itemdata.value}}">  
+                            <!-- <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||stationaryApproved' value="{{itemdata.value}}">   -->
+
+                            {{itemdata.value}}
+
+                            <span style="padding-left: 5px;;">
 
                             <i class='fas fa-info-circle' (click)="viewStationaryConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="2Name"'></i>
                             
-                            
+                          </span>
                           </span>
                           
                         </td>
@@ -678,6 +696,7 @@
                                                 (click)="showImageStationaryCarousel(attachmentFilesStationary,i)"
                                                 *ngIf="image.type == 'doc' || image.type == 'docx'">
                                             </div>
+                                            <i (click)="downloadFile(image.name)"  style="cursor: pointer;" class="fas fa-arrow-circle-down"></i>
                                           </div>
                                         </div>
                                       </div>
@@ -727,8 +746,13 @@
           <tr *ngFor="let item of tableData;let i=index;">
               <td *ngFor="let itemdata of item | keyvalue;">    
                       <span style="display: flex;">
-                  <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" disabled value="{{itemdata.value}}">
+                        {{itemdata.value}}
+                  <!-- <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" disabled value="{{itemdata.value}}"> -->
+                  <span style="padding-left: 5px;">
+
                   <i class='fas fa-info-circle' (click)="viewConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="3Sub Category"'></i>
+
+                </span>
                 </span>
               </td>
           </tr>
@@ -789,7 +813,10 @@
                                     (click)="showImageCarousel(attachmentFiles,i)"
                                     *ngIf="image.type == 'doc' || image.type == 'docx'">
                                 </div>
-                              </div>
+
+                                <i (click)="downloadFile(image.name)"  style="cursor: pointer;" class="fas fa-arrow-circle-down"></i>
+
+                              </div>                              
                             </div>
                           </div>
                         </div>
@@ -897,11 +924,16 @@
                 <i title="delete this item" style="padding: 6px 10px;" (click)="deleteItem(i)" class="fas fa-trash-alt"></i>
               </td>
                 <td *ngFor="let itemdata of item | keyvalue;">    
-                         <span style="display: flex;">    
-                    <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onInputChange($event,$event.target.value,i,itemdata.key)" [disabled]='itemdata.key!="5Unit"' (keydown.space)="$event.preventDefault()" *ngIf='itemdata.key!="4Description"' value="{{itemdata.value}}">
+                         <span style="display: flex;">   
+                          <label style="text-align: center;" *ngIf='itemdata.key!="5Unit"'>
+                            {{itemdata.value}}
+                          </label> 
 
+                    <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onInputChange($event,$event.target.value,i,itemdata.key)" [disabled]='itemdata.key!="5Unit"' (keydown.space)="$event.preventDefault()" *ngIf='itemdata.key=="5Unit"' value="{{itemdata.value}}">
+
+                    <span style="padding-left:5px;">
                     <i class='fas fa-info-circle' (click)="viewConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="3Sub Category"'></i>
-                                    
+                  </span>
                   </span>
 
                   <!-- <span *ngIf="itemdata.key=='44Config'">
@@ -1032,10 +1064,12 @@
 
 
 <p-dialog [blockScroll]=true [(visible)]="configurationDisplay" header="Configuration" [modal]="true" [responsive]="true" [style]="{width: '800px', minWidth: '200px'}">
+
+
   <div class="custome-table seven" style="height: auto;">
     <div class="custom-table-scroll tiopkl">
-   
-      {{subCatConfiguration}}
+      <angular-editor [(ngModel)]="subCatConfiguration" [config]="editorConfig"  [disabled]="true"></angular-editor>
+      <!-- {{subCatConfiguration}} -->
 
 </div>
 </div>

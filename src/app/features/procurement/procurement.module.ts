@@ -10,6 +10,7 @@ import { ApproveRequestComponent } from './approve-request/approve-request.compo
 import { MatButtonModule } from '@angular/material';
 import { OwlModule } from 'ngx-owl-carousel';
 import { TooltipModule } from 'primeng/tooltip';
+import { AngularEditorModule } from '@kolkov/angular-editor';
 
 @NgModule({
     declarations: [
@@ -33,7 +34,8 @@ import { TooltipModule } from 'primeng/tooltip';
         MatIconModule,
         MatButtonModule,
         OwlModule,
-        TooltipModule
+        TooltipModule,
+        AngularEditorModule
     ],
     providers: [],
     bootstrap: []
