@@ -27,7 +27,7 @@
     font-size: 11px;
     color: #333 !important;
     text-align: center;
-    padding: 5px 6px;
+    padding: 4px 6px;
   }
   
   .custome-table table tbody tr td input {
@@ -36,7 +36,7 @@
     margin-bottom: 0px;
     // height: 25px;
     background: transparent;
-    border: 1px solid #ddd;
+    border: 1px solid #1f7fc5 !important;
   }
 
   .custome-table table tbody tr td input:disabled {
@@ -328,5 +328,8 @@
 .filethumbnail{
   font-size: 56px;
 }
+
+
+
 
   

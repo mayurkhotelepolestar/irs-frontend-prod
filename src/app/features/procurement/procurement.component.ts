@@ -41,13 +41,17 @@ export class ProcurementComponent implements OnInit {
           _.each(response.result,item =>{
             item["typename"]=item.type==1?"Standard":"Non-Standard";
             item.created_at =item.created_at && moment(item.created_at).format("DD-MM-YYYY");
-            if(item.approval_status.includes("Approved")){
+            if(item.approval_status && item.approval_status.includes("Approved")){
               item.isStatusActive=1;     
               item.isapproval_status="Approved"; 
             }    
-            else if(item.approval_status.includes("Rejected")){
+            else if(item.approval_status && item.approval_status.includes("Rejected")){
               item.isStatusDeactive=1;
               item.isapproval_status="Rejected";
+            }
+            if(!status){
+              item.actionOptions= item.isedit==1? [{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}, { icon: 'fas fa-edit', label: 'Edit Request' ,color:'#72b5b7'}] : item.isselfpending==1?[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}, { icon: 'far fa-thumbs-up', label: 'Approve/Reject' ,color:'rgb(146, 210, 148)'}]:[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
+       
             }
         });                     
         if(status)     
@@ -79,23 +83,39 @@ export class ProcurementComponent implements OnInit {
       let type=window.btoa(event.rowData.type);
       this.router.navigate([`/procurement/view-request/${id}/${type}`]);      
     }
+    else if(event && event.action && event.action.label == 'Edit Request'){
+      let id = window.btoa(event.rowData.id);
+      let type=window.btoa(event.rowData.type);
+      this.router.navigate([`/procurement/edit-request/${id}/${type}`]);  
+    }
+    else if(event && event.action && event.action.label == 'Approve/Reject'){
+      let id = window.btoa(event.rowData.id);
+      let type=window.btoa(event.rowData.type);
+      this.router.navigate([`/procurement/user-approval/${id}/${type}`]);
+    }
   }
   
   getTable() {
     this.procurementTypeArr =
       [        
-        // {
-        //   label: 'Raised by',
-        //   columnKeyLabel: 'raisedby',
-        //   filterType: 'input',
-        //   filterKey: 'searchraisedby'  
-        // },
+        {
+          label: 'Order ID',
+          columnKeyLabel: 'orderid',
+          filterType: 'input',
+          filterKey: 'searchorderid'  
+        },
         {
           label: 'Type',
           columnKeyLabel: 'typename', 
           filterType: 'input',
           filterKey: 'searchtypename'        
         },   
+        {
+          label: 'Category',
+          columnKeyLabel: 'categoryname', 
+          filterType: 'input',
+          filterKey: 'searchcategoryname'        
+        },           
         {
           label: 'Raised on',
           columnKeyLabel: 'created_at',      
@@ -123,10 +143,22 @@ export class ProcurementComponent implements OnInit {
       this.procurementTypeAllArr =
       [  
         {
+          label: 'Order ID',
+          columnKeyLabel: 'orderid',
+          filterType: 'input',
+          filterKey: 'searchorderid'  
+        },
+        {
           label: 'Type',
           columnKeyLabel: 'typename', 
           filterType: 'input',
           filterKey: 'searchtypename'        
+        },   
+        {
+          label: 'Category',
+          columnKeyLabel: 'categoryname', 
+          filterType: 'input',
+          filterKey: 'searchcategoryname'        
         },   
         {
           label: 'Raised on',
