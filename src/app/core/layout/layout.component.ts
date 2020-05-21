@@ -7,6 +7,7 @@ import { CookieService } from 'ngx-cookie';
 import { Validators } from '@angular/forms';
 import { compareValidators } from 'src/app/shared/dynamic-form/interface/form-field.interface';
 import { ToasterService } from '../services/toaster/toaster.service';
+import { BehaviorSubject } from 'rxjs';
 declare var $:any;
 
 @Component({
@@ -24,6 +25,10 @@ export class LayoutComponent implements OnInit, AfterViewInit{
   totalAmountBUBreakup:any=[];
   totalAmount:string="0";
   totalAmountBU:string="0";
+  totalAmountBreakupVal = new BehaviorSubject(null);  
+  totalAmountBUBreakupVal = new BehaviorSubject(null);
+  totalAmountVal = new BehaviorSubject(null);
+  totalAmountBUVal = new BehaviorSubject(null);
   showTooltip: boolean;
   isDesktop: boolean;
   name: any;
@@ -250,14 +255,44 @@ getheaderdata(){
   return new Promise((resolve,reject)=>{
     this.globalService.getRequest('procurement/getheaderdata').subscribe(
     (response:any)=>{    
-      console.log("res iss",response.result[1].Total_Amount_Approved_IN_BU);
       
       if(response && response.sc==1 && response.result && response.result.length){ 
-        this.authService.headerData.next(response.result);
-        this.totalAmount=response.result[0] && response.result[0].Total_Amount_Approved;
-        this.totalAmountBU= response.result[1] && response.result[1].Total_Amount_Approved_IN_BU;
-        this.totalAmountBreakup=response.result[3];
-        this.totalAmountBUBreakup=response.result[4];
+        this.authService.headerData.next(response.result);        
+        
+        this.totalAmountVal.next(response.result[0] && response.result[0].Total_Amount_Approved);
+        
+        this.totalAmountBUVal.next(response.result[1] && response.result[1].Total_Amount_Approved_IN_BU);
+
+         this.totalAmountBreakupVal.next(response.result[3]);
+        this.totalAmountBUBreakupVal.next(response.result[4]);
+
+        this.totalAmountVal.subscribe(val => {
+          if (val) {
+            this.totalAmount=val;
+          }
+        });
+
+        this.totalAmountBUVal.subscribe(val => {
+         
+          if (val) {
+            this.totalAmountBU=val;
+          }
+        });
+
+        this.totalAmountBreakupVal.subscribe(val => {
+          if (val) {
+            this.totalAmountBreakup=val;
+          }
+        });
+
+        this.totalAmountBUBreakupVal.subscribe(val => {
+          console.log("vall iss",val);
+          
+          if (val) {
+            this.totalAmountBUBreakup=val;
+          }
+        });
+       
     }    
       resolve();
     },
@@ -272,14 +307,20 @@ totalAmountBreakups(){
   this.amountBrakupHeader="Total amount breakup";
   this.showTotalAmount=true;
   this.breakupTableData=this.totalAmountBreakup;
+  if(this.breakupTableData.length)
   this.amountBrakupDisplay=true;
+  else
+  return this.toaster.showToaster('error','No amount breakup available')
 }
 
 totalAmountBUBreakups(){
   this.amountBrakupHeader="Total amount breakup in BU";
   this.showTotalAmount=false;
   this.breakupTableData=this.totalAmountBUBreakup;
+  if(this.breakupTableData.length)
   this.amountBrakupDisplay=true;
+  else
+  return this.toaster.showToaster('error','No amount breakup available')
 }
   
 }
