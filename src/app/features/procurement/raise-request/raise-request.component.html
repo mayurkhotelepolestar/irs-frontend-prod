@@ -16,7 +16,8 @@
               <tr>
                   <td *ngFor="let itemdata of raisedByUserData">    
                           
-                      <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" disabled value="{{itemdata}}">
+                      <!-- <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" disabled value="{{itemdata}}"> -->
+                      {{itemdata}}
             
                   </td>
               </tr>              
@@ -359,7 +360,7 @@
   
   <div *ngIf="viewType == 1" style="width: 100%; margin-top: 20px;">
     <div class="row">
-      <div [ngClass]="(isCurrentcostAdmin || isItHead)?'col-md-6':'col-md-12'">
+      <div [ngClass]="(isCurrentcostAdmin || isItHead) && !reviewCompleted?'col-md-6':'col-md-12'">
         
     <div class="dynamic-common-form">
         <label class="dynamic-label" for="remarks">Approver's Remark <span class="star">*</span> </label>
@@ -369,7 +370,7 @@
   </div>
 
     <div class="col-md-3 opmhj">
-      <div *ngIf="isCurrentcostAdmin || isItHead">
+      <div *ngIf="(isCurrentcostAdmin || isItHead) && !reviewCompleted">
         <label class="dynamic-label" for="vendorcode">Vendor</label>
         <p-dropdown id="vendorcode" [disabled]="reviewCompleted || isItHead" appendTo="body" filter="true"
            placeholder="Choose" [options]="vendorList" [(ngModel)]="costAdminVendorCode"></p-dropdown>        
@@ -378,7 +379,7 @@
     </div>
 
       <div class="col-md-3 opmhj">
-      <div *ngIf="isCurrentcostAdmin || isItHead">
+      <div *ngIf="(isCurrentcostAdmin || isItHead) && !reviewCompleted">
         <label class="dynamic-label" for="glcode">GL Code
         </label>
         <input id="glcode" [disabled]="reviewCompleted || isItHead" class="form-control" [(ngModel)]="costAdminGLCode" style="height: 35px;">     
@@ -446,7 +447,8 @@
                 <tr>
                     <td *ngFor="let itemdata of raisedByUserData">    
                             
-                        <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" disabled value="{{itemdata}}">
+                        <!-- <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" disabled value="{{itemdata}}"> -->
+                        {{itemdata}}
               
                     </td>
                 </tr>              
@@ -847,10 +849,11 @@
   <!-- <button class="btn btn-outline-default" type="button" (click)="onCancelClick()">Cancel</button> -->
 
 </div>
+
+</div>
 <div class="custom-btn-btm">
   <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
  </div>
-</div>
 
 </div>
 
@@ -873,7 +876,7 @@
       <span>Add</span>
     </button>
   </div>
-  <div class="col-md-2 add-btn-sc" *ngIf="hideAddBtn">
+  <div class="col-md-2 add-btn-sc" *ngIf="hideAddBtn && !editRaisedRequest">
     <button (click)="requestRaised=false;typeRaiseRequest=0; dropdownForm.newForm.controls['category'].enable(); dropdownForm.newForm.controls['location'].enable(); dropdownForm.newForm.reset();hideAddBtn= !hideAddBtn;"  type="button" class="cancel-btn dynamic-button" style="padding: 8px 15px;">
       <i class="fas fa-sync" style="margin-right: 5px; font-size: 12px;"></i>
       <span>Reset</span>

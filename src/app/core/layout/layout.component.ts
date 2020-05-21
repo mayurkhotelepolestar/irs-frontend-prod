@@ -68,12 +68,18 @@ export class LayoutComponent implements OnInit, AfterViewInit{
     });
     this.authService.completeUrl.subscribe(val => {
       console.log(val, "compleeUrL");
+      
       this.showAmount = val && (val.toString().includes('/raise-request') || val.toString().includes('/approve-request/'))
-      _.each(this.menuItems, item => {
-        if (item['routerLink'] == val ||val.includes( item['routerLink'])) {
-          this.modulename = item.module_name;
-        }
-      })
+      if(val && val.toString()=="/"){
+        this.modulename="Masters";
+      }
+      else{
+        _.each(this.menuItems, item => {
+          if (item['routerLink'] == val ||val.includes( item['routerLink'])) {
+            this.modulename = item.module_name;
+          }
+        });
+      }     
 
     })
   }
