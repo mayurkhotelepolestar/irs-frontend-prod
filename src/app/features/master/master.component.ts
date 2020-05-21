@@ -352,7 +352,7 @@ export class MasterComponent implements OnInit {
         control_name: 'configuration',
         inputType: 'editor',
         initial_value: null,
-        validations: [Validators.required],
+        validations: [],
         field_width: 'col-md-12',
         editable:true
       },

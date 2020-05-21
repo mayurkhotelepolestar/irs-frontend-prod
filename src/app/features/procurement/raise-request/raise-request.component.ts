@@ -107,6 +107,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   attachmentStationaryDisplay:boolean=false;
   requestRaised:boolean=false;
   isInfraSelected:boolean=false;
+  isItHead:boolean=false;
   showTotalCostRow:boolean=false;
   showArrowData:boolean=false;
   showRaiseRequest:boolean=false;
@@ -360,7 +361,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             
           }
 
-          if(response.result[1] && response.result[1].length){            
+          if(response.result[1] && response.result[1].length){ 
+            
+            let costAdminId=0;
 
             _.each(response.result[1],(item, index)=>{
               let obj={};
@@ -372,6 +375,17 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
               if(item.approvar_level_name == 'COST ADMIN 1' && item.approver_id == this.authInfo.userInfo.value.id && item.iscurrent)
                 this.isCurrentcostAdmin = true;
+
+                if(item.approvar_level_name == 'COST ADMIN 1' && item.approver_id == this.authInfo.userInfo.value.id && !item.iscurrent)
+                costAdminId=item.approver_id;
+
+                if(item.approvar_level_name == 'IT HEAD 3' && item.approver_id == this.authInfo.userInfo.value.id && item.approver_id ==costAdminId && item.iscurrent && this.viewType==1){
+                  this.getDropdownData('vendor');
+                  this.isItHead=true;
+                  this.costAdminGLCode=response.result[2] && response.result[2][0] && response.result[2][0].gl_code;
+                  this.costAdminVendorCode=response.result[2] && response.result[2][0] && response.result[2][0].vendor_id && response.result[2][0].vendor_id.toString();
+                }
+
 
                 if(item.iscurrent){
                   this.currentArrow = index;
@@ -453,13 +467,18 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           this.approver=this.arrowData[0].approver;
 
         if(this.viewType==1){
+          
           this.showTotalCostRow=true;
           this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost"];
           _.each(this.apiData,item =>{
             let obj={};
             obj["1S.No."]=this.tableData.length+1;
             obj["2Category"]=item.category_name;
-            obj["3Sub Category"]=item.subcategory_name;
+            // obj["3Sub Category"]=item.subcategory_name;
+            if(item.configuration)
+              obj["3Sub Category"]=item.subcategory_name;
+            else
+              obj["33Sub Category"]=item.subcategory_name;
             // obj["4Location"]=item.location_name;
             obj["5Value"]=item.value;
             obj["6Unit"]=item.unit;
@@ -574,7 +593,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                       let obj3={};
       // console.log("optionSel iss",obj);
       obj3["1S.No."]=this.stationaryTableData.length+1;
-      obj3["2Name"]=item.subcategory_name;
+      // obj3["2Name"]=item.subcategory_name;
+      if(item.configuration)
+              obj3["2Name"]=item.subcategory_name;
+            else
+              obj3["22Name"]=item.subcategory_name;
       // obj3["33Configuration"]=item.configuration;
 obj3["3Value"]=item.value;
 obj3["4Remarks"]=item.remark;
@@ -605,7 +628,11 @@ this.stationaryApiData.push(obj2);
                   _.each(response.result[0], (item,index) => {
                   let obj={};
                   obj["1S.No."]=index+1;
-                  obj["2Name"]=item.subcategory_name;
+                  // obj["2Name"]=item.subcategory_name;
+                  if(item.configuration)
+              obj["2Name"]=item.subcategory_name;
+            else
+              obj["22Name"]=item.subcategory_name;
                   // obj["3Value"]=item.value;
                   obj["4Remarks"]=item.remark;
                   obj["5Unit"]=item.unit;
@@ -905,7 +932,11 @@ getRaiseConfigById() {
           // let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:item.subcategory_id.toString()});
           obj["1S.No."]=this.tableData.length+1;
           obj["2Category"]=item.category_name || "";
-          obj["3Sub Category"]=item.subcategory_name || "";
+          // obj["3Sub Category"]=item.subcategory_name;
+          if(item.configuration)
+              obj["3Sub Category"]=item.subcategory_name;
+            else
+              obj["33Sub Category"]=item.subcategory_name;
           // obj["44Config"]=item.configuration || "";
           obj["4Value"]=item.value;
           obj["5Unit"]=item.unit;
@@ -1065,7 +1096,11 @@ getRaiseConfigById() {
             let obj={};
             obj["1S.No."]=this.tableData.length+1;
             // obj["2Category"]=item.category_name;
-            obj["3Sub Category"]=item.subcategory_name;
+            // obj["3Sub Category"]=item.subcategory_name;
+            if(item.configuration)
+              obj["3Sub Category"]=item.subcategory_name;
+            else
+              obj["33Sub Category"]=item.subcategory_name;
             // obj["4Location"]=item.location_name;
             obj["5Value"]=item.value;
             obj["6Unit"]=item.unit;
@@ -1106,7 +1141,11 @@ getRaiseConfigById() {
                   _.each(response.result[0], (item,index) => {
                   let obj={};
                   obj["1S.No."]=index+1;
-                  obj["2Name"]=item.subcategory_name;
+                  // obj["2Name"]=item.subcategory_name;
+                  if(item.configuration)
+              obj["2Name"]=item.subcategory_name;
+            else
+              obj["22Name"]=item.subcategory_name;
                   // obj["3Value"]=item.value;
                   obj["4Remarks"]=item.remark;
                   obj["5Unit"]=item.unit;
@@ -1263,7 +1302,11 @@ this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat
           let obj=_.findWhere(this.approversSubCategoryOptions, {value:item});
           console.log("optionSel iss",obj);
           obj3["1S.No."]=this.stationaryTableData.length+1;
-          obj3["2Name"]=obj.name;
+          // obj3["2Name"]=obj.name;
+          if(obj.configuration)
+              obj3["2Name"]=obj.name;
+            else
+              obj3["22Name"]=obj.name;
           // obj3["33Configuration"]=obj.configuration;
     obj3["3Value"]=obj.price;
     obj3["4Remarks"]="";
@@ -1285,7 +1328,11 @@ this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat
       let obj=_.findWhere(this.approversSubCategoryOptions, {value:item});
       console.log("optionSel iss",obj);
       obj3["1S.No."]=this.stationaryTableData.length+1;
-      obj3["2Name"]=obj.name;
+      // obj3["2Name"]=obj.name;
+      if(obj.configuration)
+              obj3["2Name"]=obj.name;
+            else
+              obj3["22Name"]=obj.name;
       // obj3["33Configuration"]=obj.configuration;
 obj3["3Value"]=obj.price;
 obj3["4Remarks"]="";
@@ -1522,7 +1569,10 @@ this.stationaryApiData.push(obj2);
       let sub_categorySel=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)});
       obj["1S.No."]=this.tableData.length+1;
       obj["2Category"]=categorySel.label;
+      if(sub_categorySel.configuration)
       obj["3Sub Category"]=sub_categorySel.label;
+      else
+      obj["33Sub Category"]=sub_categorySel.label;
       // obj["44Config"]=sub_categorySel.configuration;
       obj["4Value"]=sub_categorySel.price;
       obj["5Unit"]="1";
