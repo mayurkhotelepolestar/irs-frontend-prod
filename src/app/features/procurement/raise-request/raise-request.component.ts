@@ -1535,6 +1535,8 @@ this.stationaryApiData.push(obj2);
 
       
           if(!this.maxHeaderLevel){
+            let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)});
+            if(categorySel.label!="New Recruit"){            
             let level=_.findWhere(this.sub_categoryOptions, {value:(this.dropdownForm.newForm.controls['sub_category'].value)}).level;
             if(level && level==2){
               this.headerData=this.orgHeaderData;     
@@ -1547,6 +1549,7 @@ this.stationaryApiData.push(obj2);
                 
               }
             }
+          }
           }
       
     

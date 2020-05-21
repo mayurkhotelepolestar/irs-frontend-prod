@@ -69,14 +69,14 @@
       <tbody>
           <tr *ngFor="let item of tableData;let i=index;">
               <td *ngFor="let itemdata of item | keyvalue;">    
-                      <span style="display: flex;">
+                      <span>
                   <!-- <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" disabled value="{{itemdata.value}}"> -->
 
                   {{itemdata.value}}
                   
-                  <span style="padding-left:5px;">
+                  <b style="padding-left:5px;">
                   <i class='fas fa-info-circle' (click)="viewConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="3Sub Category"'></i>
-                  </span>
+                  </b>
                 </span>
               </td>
           </tr>
@@ -140,8 +140,8 @@
                                     style="padding:5px;cursor: pointer;"
                                     (click)="showImageCarousel(attachmentFiles,i)"
                                     *ngIf="image.type == 'doc' || image.type == 'docx'">
+                                    <i (click)="downloadFile(image.name)"  style="cursor: pointer;position: absolute;bottom: 1px;margin: auto;left: 0px;right: 0px;" class="fas fa-arrow-circle-down"></i>
                                 </div>
-                                <i (click)="downloadFile(image.name)"  style="cursor: pointer;" class="fas fa-arrow-circle-down"></i>
                               </div>
                             </div>
                           </div>
@@ -208,16 +208,16 @@
                     <i title="delete this item" style="cursor: pointer;" (click)="stationaryDeleteItem(i)" class="fas fa-trash-alt"></i>
                   </td> -->
                     <td *ngFor="let itemdata of item | keyvalue;">    
-                             <span style="display: flex;">   
+                             <span>   
                               
                               <label *ngIf='(itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")'>
                                 {{itemdata.value}}
                               </label>
                               
                         <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" *ngIf='(itemdata.key=="5Unit" || itemdata.key=="6Cost Per Unit" || itemdata.key=="4Remarks")' (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||(stationaryApproved && !costAdmin2Approval) || reviewCompleted' value="{{itemdata.value}}"> 
-                        <span style="padding-left: 5px;">
+                        <b style="padding-left: 5px;">
                         <i class='fas fa-info-circle' (click)="viewStationaryConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="2Name"'></i>
-                      </span>            
+                        </b>            
                       </span>
 
                       <!-- <span *ngIf="itemdata.key=='33Configuration'">
@@ -308,8 +308,8 @@
                                           style="padding:5px;cursor: pointer;"
                                           (click)="showImageStationaryCarousel(attachmentFilesStationary,i)"
                                           *ngIf="image.type == 'doc' || image.type == 'docx'">
+                                          <i (click)="downloadFile(image.name)"  style="cursor: pointer;position: absolute;bottom: 1px;margin: auto;left: 0px;right: 0px;" class="fas fa-arrow-circle-down"></i>
                                       </div>
-                                      <i (click)="downloadFile(image.name)"  style="cursor: pointer;" class="fas fa-arrow-circle-down"></i>
                                     </div>
                                   </div>
                                 </div>
@@ -359,7 +359,7 @@
   
   <div *ngIf="viewType == 1" style="width: 100%; margin-top: 20px;">
     <div class="row">
-      <div [ngClass]="(isCurrentcostAdmin || isItHead)?'col-md-6':'col-md-12'">
+      <div [ngClass]="(isCurrentcostAdmin || isItHead) && !reviewCompleted?'col-md-6':'col-md-12'">
         
     <div class="dynamic-common-form">
         <label class="dynamic-label" for="remarks">Approver's Remark <span class="star">*</span> </label>
@@ -369,7 +369,7 @@
   </div>
 
     <div class="col-md-3 opmhj">
-      <div *ngIf="isCurrentcostAdmin || isItHead">
+      <div *ngIf="(isCurrentcostAdmin || isItHead) && !reviewCompleted">
         <label class="dynamic-label" for="vendorcode">Vendor</label>
         <p-dropdown id="vendorcode" [disabled]="reviewCompleted || isItHead" appendTo="body" filter="true"
            placeholder="Choose" [options]="vendorList" [(ngModel)]="costAdminVendorCode"></p-dropdown>        
@@ -378,7 +378,7 @@
     </div>
 
       <div class="col-md-3 opmhj">
-      <div *ngIf="isCurrentcostAdmin || isItHead">
+      <div *ngIf="(isCurrentcostAdmin || isItHead) && !reviewCompleted">
         <label class="dynamic-label" for="glcode">GL Code
         </label>
         <input id="glcode" [disabled]="reviewCompleted || isItHead" class="form-control" [(ngModel)]="costAdminGLCode" style="height: 35px;">     
@@ -568,8 +568,8 @@
                               style="padding:5px;cursor: pointer;"
                               (click)="showImageCarousel(attachmentFiles,i)"
                               *ngIf="image.type == 'doc' || image.type == 'docx'">
+                              <i (click)="downloadFile(image.name)"  style="cursor: pointer;position: absolute;bottom: 1px;margin: auto;left: 0px;right: 0px;" class="fas fa-arrow-circle-down"></i>
                           </div>
-                          <i (click)="downloadFile(image.name)"  style="cursor: pointer;" class="fas fa-arrow-circle-down"></i>
                         </div>
                       </div>
                     </div>
@@ -616,16 +616,16 @@
                     <tr *ngFor="let item of stationaryTableData;let i=index;">
                      
                         <td *ngFor="let itemdata of item | keyvalue;">    
-                                 <span style="display: flex;">    
+                                 <span>    
                             <!-- <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||stationaryApproved' value="{{itemdata.value}}">   -->
 
                             {{itemdata.value}}
 
-                            <span style="padding-left: 5px;;">
+                            <b style="padding-left: 5px;;">
 
                             <i class='fas fa-info-circle' (click)="viewStationaryConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="2Name"'></i>
                             
-                          </span>
+                            </b>
                           </span>
                           
                         </td>
@@ -695,8 +695,8 @@
                                                 style="padding:5px;cursor: pointer;"
                                                 (click)="showImageStationaryCarousel(attachmentFilesStationary,i)"
                                                 *ngIf="image.type == 'doc' || image.type == 'docx'">
+                                                <i (click)="downloadFile(image.name)"  style="cursor: pointer;position: absolute;bottom: 1px;margin: auto;left: 0px;right: 0px;" class="fas fa-arrow-circle-down"></i>
                                             </div>
-                                            <i (click)="downloadFile(image.name)"  style="cursor: pointer;" class="fas fa-arrow-circle-down"></i>
                                           </div>
                                         </div>
                                       </div>
@@ -745,14 +745,14 @@
       <tbody>
           <tr *ngFor="let item of tableData;let i=index;">
               <td *ngFor="let itemdata of item | keyvalue;">    
-                      <span style="display: flex;">
+                      <span>
                         {{itemdata.value}}
                   <!-- <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" disabled value="{{itemdata.value}}"> -->
-                  <span style="padding-left: 5px;">
+                  <b style="padding-left: 5px;">
 
                   <i class='fas fa-info-circle' (click)="viewConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="3Sub Category"'></i>
 
-                </span>
+                  </b>
                 </span>
               </td>
           </tr>
@@ -812,9 +812,8 @@
                                     style="padding:5px;cursor: pointer;"
                                     (click)="showImageCarousel(attachmentFiles,i)"
                                     *ngIf="image.type == 'doc' || image.type == 'docx'">
+                                    <i (click)="downloadFile(image.name)"  style="cursor: pointer;position: absolute;bottom: 1px;margin: auto;left: 0px;right: 0px;" class="fas fa-arrow-circle-down"></i>
                                 </div>
-
-                                <i (click)="downloadFile(image.name)"  style="cursor: pointer;" class="fas fa-arrow-circle-down"></i>
 
                               </div>                              
                             </div>
@@ -874,7 +873,7 @@
       <span>Add</span>
     </button>
   </div>
-  <div class="col-md-2 add-btn-sc" *ngIf="hideAddBtn">
+  <div class="col-md-2 add-btn-sc" *ngIf="hideAddBtn && !editRaisedRequest">
     <button (click)="requestRaised=false;typeRaiseRequest=0; dropdownForm.newForm.controls['category'].enable(); dropdownForm.newForm.controls['location'].enable(); dropdownForm.newForm.reset();hideAddBtn= !hideAddBtn;"  type="button" class="cancel-btn dynamic-button" style="padding: 8px 15px;">
       <i class="fas fa-sync" style="margin-right: 5px; font-size: 12px;"></i>
       <span>Reset</span>
@@ -924,16 +923,16 @@
                 <i title="delete this item" style="padding: 6px 10px;" (click)="deleteItem(i)" class="fas fa-trash-alt"></i>
               </td>
                 <td *ngFor="let itemdata of item | keyvalue;">    
-                         <span style="display: flex;">   
+                         <span>   
                           <label style="text-align: center;" *ngIf='itemdata.key!="5Unit"'>
                             {{itemdata.value}}
                           </label> 
 
                     <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onInputChange($event,$event.target.value,i,itemdata.key)" [disabled]='itemdata.key!="5Unit"' (keydown.space)="$event.preventDefault()" *ngIf='itemdata.key=="5Unit"' value="{{itemdata.value}}">
 
-                    <span style="padding-left:5px;">
+                    <b style="padding-left:5px;">
                     <i class='fas fa-info-circle' (click)="viewConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="3Sub Category"'></i>
-                  </span>
+                    </b>
                   </span>
 
                   <!-- <span *ngIf="itemdata.key=='44Config'">
