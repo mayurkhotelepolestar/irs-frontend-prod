@@ -1870,7 +1870,7 @@ this.stationaryApiData.push(obj2);
 
       let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
 
-      if(categorySel=="Consummables" || categorySel=="Infra"){
+      if(this.typeRaiseRequest!=1 && categorySel!="New Recruit"){
         formData.append('subcategory_id',this.dropdownForm.newForm.controls['sub_category'].value)
       }
       
