@@ -14,6 +14,7 @@ import { Subscription, BehaviorSubject } from 'rxjs';
 import { DomSanitizer } from '@angular/platform-browser';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { AngularEditorConfig } from '@kolkov/angular-editor';
+import { LayoutComponent } from 'src/app/core/layout/layout.component';
 
 @Component({
   selector: 'app-raise-request',
@@ -238,7 +239,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   headerSub: Subscription;
   currentArrowStatus: string;
 
-  constructor(private globalService:GlobalService,private masterService: MasterService,private toasterService:ToasterService,private sweetAlert:SweetAlertService, protected sanitizer: DomSanitizer,private ngxService: NgxUiLoaderService, private router: Router,private route:ActivatedRoute,public authInfo: AuthService) {   
+  constructor(private globalService:GlobalService,private masterService: MasterService,private toasterService:ToasterService,private sweetAlert:SweetAlertService, protected sanitizer: DomSanitizer,private ngxService: NgxUiLoaderService, private router: Router,private route:ActivatedRoute,public authInfo: AuthService,private layout:LayoutComponent) {   
 
     this.ngxService.start();
 
@@ -268,6 +269,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           this.getDropdownData('masterdata','location');
           this.getDropdownData('category');
           this.getDropdownData('project','');
+          this.getheaderdata();
         }        
         else if(url && url[0].path == "edit-request")
         {
@@ -328,16 +330,31 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
    }
 
-  ngOnInit(): void {
+  ngOnInit(): void {    
   }
 
-  // getArrowData(){
-  //   this.arrowData=[{level:"Level 1",approver:"Vibhor(Approved)"},{level:"Level 2",approver:"Yashneet(Pending)"},{level:"Level 3",approver:"Avinash(Pending)"}];
-  //   this.approver=this.arrowData[0].approver;
-  // }
-
+getheaderdata(){
+  return new Promise((resolve,reject)=>{
+    this.globalService.getRequest('procurement/getheaderdata').subscribe(
+    (response:any)=>{    
+      
+      if(response && response.sc==1 && response.result && response.result.length){
+        this.layout.totalAmountVal.next(response.result[0] && response.result[0].Total_Amount_Approved);
+        this.layout.totalAmountBUVal.next(response.result[1] && response.result[1].Total_Amount_Approved_IN_BU);
+        this.layout.totalAmountBreakupVal.next(response.result[3]);
+        this.layout.totalAmountBUBreakupVal.next(response.result[4]);
+    }    
+      resolve();
+    },
+    (error:any)=>{
+      reject();
+    }
+  )
+ });
+}
+  
   getApproveforRaisedDataById(){
-
+    
     return new Promise((resolve,reject)=>{
       this.isCurrentcostAdmin = false;
       this.globalService.putRequest('procurement/getRaiseDataId',{id:this.id}).subscribe(
@@ -494,10 +511,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         }
     
         else{
+          let catId=response.result[2] && response.result[2][0] && response.result[2][0].category_id;
           this.showTotalCostRow=false;
           this.description=response.result[2] && response.result[2][0] && response.result[2][0].description;
           
-            if(response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Infra' || response.result[2][0].category_name == 'Device' || response.result[2][0].category_name=='Consummables'){
+            if(response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Infra' || response.result[2][0].category_name == 'Device' || response.result[2][0].category_name == 'License' || response.result[2][0].category_name=='Consummables'){
               // this.stationarySubCategory=true;
               if(response.result[1] && response.result[1][0] && response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending" && response.result[2][0].category_name!='Consummables'){
               this.showLevel = true;
@@ -529,18 +547,26 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   this.stationaryApiData=[];
                   this.stationaryTableData=[];
                   switch (response.result[2][0].category_name){
-                    case 'New Recruit' : case 'Device':{
-                      this.getMasterData('sub_category','New Recruit');
+                    case 'Device':{
+                      this.getMasterData('sub_category',catId);
                       break;
+                  }
+                  case 'License':{
+                    this.getMasterData('sub_category',catId);
+                    break;
+                }
+                  case 'New Recruit' : {
+                    this.getMasterData('sub_category','New Recruit');
+                    break;
                   }
                     case 'Infra' : {
                       this.getMasterData('infra');
                       break;
                     }
-                    case 'Consummables' : {
-                      this.getMasterData('stationary');
-                      break;
-                    }
+                    // case 'Consummables' : {
+                    //   this.getMasterData('stationary');
+                    //   break;
+                    // }
                     
                     
                   }
@@ -559,18 +585,26 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   this.stationaryApiData=[];
                   this.stationaryTableData=[];
                   switch (response.result[2][0].category_name){
-                    case 'New Recruit' : case 'Device':{
-                      this.getMasterData('sub_category','New Recruit');
+                    case 'Device':{
+                      this.getMasterData('sub_category',catId);
                       break;
+                  }
+                  case 'License':{
+                    this.getMasterData('sub_category',catId);
+                    break;
+                }
+                  case 'New Recruit' : {
+                    this.getMasterData('sub_category','New Recruit');
+                    break;
                   }
                     case 'Infra' : {
                       this.getMasterData('infra');
                       break;
                     }
-                    case 'Consummables' : {
-                      this.getMasterData('stationary');
-                      break;
-                    }
+                    // case 'Consummables' : {
+                    //   this.getMasterData('stationary');
+                    //   break;
+                    // }
                     
                     
                   }
@@ -1233,13 +1267,17 @@ _.each(attachments,image=>{
     }  
    }
 
-getMasterData(master,categoryName?) {
+getMasterData(master,categoryId?) {
   this.masterService.getMaster(master).then(
     (res: any) => {
       this.createStationaryData=true;
       this.data = JSON.parse(JSON.stringify(res));
-      if(categoryName && categoryName == 'New Recruit'){
-        this.data = _.filter(this.data,item=> (item.category_name != 'Consummables' && item.category_name != 'Infra'))
+      if(categoryId == 'New Recruit'){
+        
+        this.data = _.filter(this.data,item=> (item.category_name != 'Consummables' && item.category_name != 'Infra' && item.status==1))
+      }
+      if(master!='infra' && categoryId && categoryId != 'New Recruit'){
+        this.data = _.filter(this.data,item=> (item.category_id ==categoryId && item.type==2 && item.status==1));
       }
       _.each(this.data, item => {
         item.value = item.id && item.id.toString();
