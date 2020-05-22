@@ -511,10 +511,11 @@ getheaderdata(){
         }
     
         else{
+          let catId=response.result[2] && response.result[2][0] && response.result[2][0].category_id;
           this.showTotalCostRow=false;
           this.description=response.result[2] && response.result[2][0] && response.result[2][0].description;
           
-            if(response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Infra' || response.result[2][0].category_name == 'Device' || response.result[2][0].category_name=='Consummables'){
+            if(response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Infra' || response.result[2][0].category_name == 'Device' || response.result[2][0].category_name == 'License' || response.result[2][0].category_name=='Consummables'){
               // this.stationarySubCategory=true;
               if(response.result[1] && response.result[1][0] && response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending" && response.result[2][0].category_name!='Consummables'){
               this.showLevel = true;
@@ -546,18 +547,26 @@ getheaderdata(){
                   this.stationaryApiData=[];
                   this.stationaryTableData=[];
                   switch (response.result[2][0].category_name){
-                    case 'New Recruit' : case 'Device':{
-                      this.getMasterData('sub_category','New Recruit');
+                    case 'Device':{
+                      this.getMasterData('sub_category',catId);
                       break;
+                  }
+                  case 'License':{
+                    this.getMasterData('sub_category',catId);
+                    break;
+                }
+                  case 'New Recruit' : {
+                    this.getMasterData('sub_category','New Recruit');
+                    break;
                   }
                     case 'Infra' : {
                       this.getMasterData('infra');
                       break;
                     }
-                    case 'Consummables' : {
-                      this.getMasterData('stationary');
-                      break;
-                    }
+                    // case 'Consummables' : {
+                    //   this.getMasterData('stationary');
+                    //   break;
+                    // }
                     
                     
                   }
@@ -576,18 +585,26 @@ getheaderdata(){
                   this.stationaryApiData=[];
                   this.stationaryTableData=[];
                   switch (response.result[2][0].category_name){
-                    case 'New Recruit' : case 'Device':{
-                      this.getMasterData('sub_category','New Recruit');
+                    case 'Device':{
+                      this.getMasterData('sub_category',catId);
                       break;
+                  }
+                  case 'License':{
+                    this.getMasterData('sub_category',catId);
+                    break;
+                }
+                  case 'New Recruit' : {
+                    this.getMasterData('sub_category','New Recruit');
+                    break;
                   }
                     case 'Infra' : {
                       this.getMasterData('infra');
                       break;
                     }
-                    case 'Consummables' : {
-                      this.getMasterData('stationary');
-                      break;
-                    }
+                    // case 'Consummables' : {
+                    //   this.getMasterData('stationary');
+                    //   break;
+                    // }
                     
                     
                   }
@@ -1250,13 +1267,17 @@ _.each(attachments,image=>{
     }  
    }
 
-getMasterData(master,categoryName?) {
+getMasterData(master,categoryId?) {
   this.masterService.getMaster(master).then(
     (res: any) => {
       this.createStationaryData=true;
       this.data = JSON.parse(JSON.stringify(res));
-      if(categoryName && categoryName == 'New Recruit'){
-        this.data = _.filter(this.data,item=> (item.category_name != 'Consummables' && item.category_name != 'Infra'))
+      if(categoryId == 'New Recruit'){
+        
+        this.data = _.filter(this.data,item=> (item.category_name != 'Consummables' && item.category_name != 'Infra' && item.status==1))
+      }
+      if(master!='infra' && categoryId && categoryId != 'New Recruit'){
+        this.data = _.filter(this.data,item=> (item.category_id ==categoryId && item.type==2 && item.status==1));
       }
       _.each(this.data, item => {
         item.value = item.id && item.id.toString();
