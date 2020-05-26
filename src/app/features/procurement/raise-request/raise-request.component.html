@@ -215,7 +215,10 @@
                                 {{itemdata.value}}
                               </label>
                               
-                        <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" *ngIf='(itemdata.key=="5Unit" || itemdata.key=="6Cost Per Unit" || itemdata.key=="4Remarks")' (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||(stationaryApproved && !costAdmin2Approval) || reviewCompleted' value="{{itemdata.value}}"> 
+                        <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" *ngIf='(itemdata.key=="6Cost Per Unit" || itemdata.key=="4Remarks")' (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||(stationaryApproved && !costAdmin2Approval) || reviewCompleted' value="{{itemdata.value}}"> 
+
+                        <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" *ngIf='(itemdata.key=="5Unit")' (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit")||(stationaryApproved && !costAdmin2Approval) || reviewCompleted' value="{{itemdata.value}}" maxlength="4"> 
+
                         <b style="padding-left: 5px;">
                         <i class='fas fa-info-circle' (click)="viewStationaryConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="2Name"'></i>
                         </b>            
@@ -259,7 +262,10 @@
                   <div class="fileUpload">
                     <span><i class="fas fa-plus"></i></span>
                     <input type="file" class="upload" multiple (change)="onStationarySelectFile($event)" onclick="this.value=null;">
-                     <p><!--{{fileDetails}}--> Drag files here or <b>Browse</b> for attachments </p> 
+                     <p><!--{{fileDetails}}--> 
+                      <!-- Drag files here or <b>Browse</b> for attachments  -->
+                      browse/click on plus button for attachment
+                    </p> 
                      <div class="file-scroll">
                     <mat-chip-list #chipList aria-label="Fruit selection" *ngIf="stationaryPropertyAttachments && stationaryPropertyAttachments.length">
                       <mat-chip *ngFor="let file of stationaryPropertyAttachments; let i=index;" [removable]="true" (removed)="stationaryRemove(i)">
@@ -365,7 +371,7 @@
     <div class="dynamic-common-form">
         <label class="dynamic-label" for="remarks">Approver's Remark <span class="star">*</span> </label>
         <textarea id="remarks" rows="6" [disabled]="reviewCompleted" [(ngModel)]="standardReason"></textarea>
-        <span *ngIf="standardReasonRequired && !standardReason" style="color: #c02f24;font-size: 11px;">Reason is required</span>
+        <span *ngIf="standardReasonRequired && !standardReason" style="color: #c02f24;font-size: 11px;">Approver's Remark is mandatory</span>
     </div>
   </div>
 
@@ -931,7 +937,7 @@
                             {{itemdata.value}}
                           </label> 
 
-                    <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onInputChange($event,$event.target.value,i,itemdata.key)" [disabled]='itemdata.key!="5Unit"' (keydown.space)="$event.preventDefault()" *ngIf='itemdata.key=="5Unit"' value="{{itemdata.value}}">
+                    <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onInputChange($event,$event.target.value,i,itemdata.key)" maxlength="4" [disabled]='itemdata.key!="5Unit"' (keydown.space)="$event.preventDefault()" *ngIf='itemdata.key=="5Unit"' value="{{itemdata.value}}">
 
                     <b style="padding-left:5px;">
                     <i class='fas fa-info-circle' (click)="viewConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="3Sub Category"'></i>
@@ -969,7 +975,7 @@
           <div class="dynamic-common-form">
             <label class="dynamic-label" for="remarks" class="dynamic-label">Requirement Description<span class="star">*</span> </label>
             <textarea id="remarks" rows="6" [(ngModel)]="reasonOfRequest" style="height: 130px;"></textarea>
-            <span *ngIf="reasonRequired && !reasonOfRequest" style="color: #c02f24;font-size: 11px;">Reason is required</span>
+            <span *ngIf="reasonRequired && !reasonOfRequest" style="color: #c02f24;font-size: 11px;">Requirement Description is mandatory</span>
         </div>
       </div>
         <div class="col-md-4">
@@ -977,7 +983,10 @@
               <div class="fileUpload">
                 <span><i class="fas fa-plus"></i></span>
                 <input type="file" class="upload" multiple (change)="onSelectFile($event)" onclick="this.value=null;">
-                 <p><!--{{fileDetails}}--> Drag files here or <b>Browse</b> for attachments </p> 
+                 <p><!--{{fileDetails}}--> 
+                  <!-- Drag files here or <b>Browse</b> for attachments -->
+                  browse/click on plus button for attachment
+                 </p> 
                  <div class="file-scroll">
                 <mat-chip-list #chipList aria-label="Fruit selection" *ngIf="propertyAttachments && propertyAttachments.length">
                   <mat-chip *ngFor="let file of propertyAttachments; let i=index;" [removable]="true" (removed)="remove(i)">

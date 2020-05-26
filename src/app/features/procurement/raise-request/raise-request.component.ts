@@ -363,9 +363,9 @@ getheaderdata(){
 
           if(response.result[2] && response.result[2].length){
             if(this.viewType==1)
-            this.raisedByUserHeader=["Order ID","Raised by","Raised on","Delivery location"];
+            this.raisedByUserHeader=["Order ID","Requested by","Requested on","Delivery location"];
             else
-            this.raisedByUserHeader=["Order ID","Raised by","Raised on","Delivery location","Category"];
+            this.raisedByUserHeader=["Order ID","Requested by","Requested on","Delivery location","Category"];
 
             this.raisedByUserData.push(response.result[2][0].orderid);
             this.raisedByUserData.push(response.result[2][0].raised_by_name);
@@ -698,7 +698,10 @@ this.stationaryApiData.push(obj2);
                                      
                   }
                   if(response.result[1] && response.result[1][1] && response.result[1][1].filepath){
+                    if(filepaths)
                     filepaths=filepaths + ',' + response.result[1][1].filepath
+                    else
+                    filepaths=response.result[1][1].filepath
                                    
                   }
                   
@@ -762,8 +765,28 @@ _.each(attachments,image=>{
     if(!this.stationaryApiData.length){
       return this.toasterService.showToaster('error','Please choose atleast 1 item');
     }
+
+    let noUnit=false;
+    let noValue=false;
+      this.stationaryApiData.find((o, i) => {
+        if (!o.unit || o.unit == '' || o.unit == 0) {
+          noUnit=true;
+            return;
+        }
+        if (!o.value || o.value == '' || o.value == 0) {
+          noValue=true;
+            return;
+        }
+    });
+
+    if(noUnit){
+      return this.toasterService.showToaster('error','Unit must be 1 or more');
+    }
+    if(noValue){
+      return this.toasterService.showToaster('error','Cost Per Unit must be 1 or more');
+    }
       
-    if(!this.stationaryPropertyAttachments.length){
+    if(!this.stationaryPropertyAttachments.length && !this.pendingCostAdmin2){
       return this.toasterService.showToaster('error','Please upload 1 or more attachments');
     }
 
@@ -1046,9 +1069,9 @@ getRaiseConfigById() {
 
           if(response.result[2].length){
             if(this.viewType==1)
-            this.raisedByUserHeader=["Order ID","Raised on","Delivery location"];
+            this.raisedByUserHeader=["Order ID","Requested on","Delivery location"];
             else
-            this.raisedByUserHeader=["Order ID","Raised on","Delivery location","Category"];
+            this.raisedByUserHeader=["Order ID","Requested on","Delivery location","Category"];
 
             this.raisedByUserData.push(response.result[2][0].orderid);
             let raiseDate=response.result[2][0].raise_time && moment(response.result[2][0].raise_time).format("DD-MM-YYYY HH:mm");
@@ -1155,11 +1178,11 @@ getRaiseConfigById() {
 
           
           if(response.result[2][0].category_name=='Infra' || response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Consummables'|| response.result[2][0].category_name == 'Device'){
-            let finalApproval=_.findWhere(response.result[1], {iscurrent:1}).approval_status_name;
+            // let finalApproval=_.findWhere(response.result[1], {iscurrent:1}).approval_status_name;
 
+            let finalApproval=response.result[0] && response.result[0].length;
 
-
-            if((response.result[2][0].category_name=='Infra' || response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Consummables'|| response.result[2][0].category_name == 'Device') && finalApproval!="Pending"){
+            if((response.result[2][0].category_name=='Infra' || response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Consummables'|| response.result[2][0].category_name == 'Device') && finalApproval){
 
               this.stationaryReasonOfRequest=response.result[1][0].remark;
 
@@ -1210,13 +1233,16 @@ getRaiseConfigById() {
                   }
 
                   if(response.result[1] && response.result[1][1] && response.result[1][1].filepath){
+                    if(filepaths)
                     filepaths=filepaths + ',' + response.result[1][1].filepath
+                    else
+                    filepaths=response.result[1][1].filepath
                                    
                   }
                   
 
-          let attachments=filepaths && filepaths.split(',');                  
-
+          let attachments=filepaths && filepaths.split(',');   
+          
           if(attachments && attachments.length){
             this.stationaryApprovedAttachments = _.map(attachments, image => {
               let type = (image.split('.')[image.split('.').length - 1]).toLowerCase();
@@ -1276,7 +1302,7 @@ getMasterData(master,categoryId?) {
         
         this.data = _.filter(this.data,item=> (item.category_name != 'Consummables' && item.category_name != 'Infra' && item.status==1))
       }
-      if(master!='infra' && categoryId && categoryId != 'New Recruit'){
+      else if(master!='infra' && categoryId){
         this.data = _.filter(this.data,item=> (item.category_id ==categoryId && item.type==2 && item.status==1));
       }
       _.each(this.data, item => {
@@ -1287,8 +1313,7 @@ getMasterData(master,categoryId?) {
       this.approversSubCategoryOptions=[...this.data];      
       
     }
-  )
-    .catch(err => err)
+  ).catch(err => err)
 }
 
 onItemSelection(value){
@@ -1886,6 +1911,22 @@ this.stationaryApiData.push(obj2);
       // }
       return;
     } 
+
+    if(this.typeRaiseRequest==1){
+
+      let noUnit=false;
+      this.apiData.find((o, i) => {
+        if (!o.unit || o.unit == '' || o.unit == 0) {
+          noUnit=true;
+            return;
+        }
+    });
+
+    if(noUnit){
+      return this.toasterService.showToaster('error','Unit must be 1 or more');
+    }
+
+    }
      
       let formData = new FormData();
       formData.append('category',this.dropdownForm.newForm.controls['category'].value);
