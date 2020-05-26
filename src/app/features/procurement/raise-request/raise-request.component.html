@@ -1,446 +1,9 @@
 <!-- --------------------------------Approve Request------------------------------>
 <div *ngIf="showApproveRequest">
-<div class="row">
-  <div class="col-lg-10 col-md-9">
-    <div class="custome-table eight" *ngIf="raisedByUserData.length" style="height: auto; overflow: inherit;">
-      <table *ngIf="raisedByUserData.length;">
-          <thead>
-              <tr>
-                  <th *ngFor="let item of raisedByUserHeader;">
-                      {{item}}
-                  </th>
-                  
-              </tr>
-          </thead>
-          <tbody>
-              <tr>
-                  <td *ngFor="let itemdata of raisedByUserData">    
-                          
-                      <!-- <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" disabled value="{{itemdata}}"> -->
-                      {{itemdata}}
-            
-                  </td>
-              </tr>              
-          </tbody>
-      </table>    
-    
-    </div>
-  </div>
-  <div class="col-lg-2 col-md-3" *ngIf="approverTableData && approverTableData.length">
-    <div class="view-history approval-histroy-btn">
-    <button type="button" (click)="viewHistory();" class="main-btn">
-      Approval History
-    </button>
-  </div>
-  </div>
-
-  <div class="col-md-12">
-
-    
-    <div class="popup-master-project-tyu raise-ul">
-      <ul class="nav nav-pills" id="myTab" role="tablist">
-          <li class="nav-item">
-              <a class="nav-link " (click)="tabIndex=0;" id="home-tab"
-                  data-toggle="tab" href="#pending" role="tab" aria-controls="home" aria-selected="true"
-                  [ngClass]="{'active show': tabIndex==0}">Request Details</a>
-          </li>
-          <li class="nav-item">
-              <a class="nav-link" (click)="tabIndex=1;" id="profile-tab"
-                  data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
-                  [ngClass]="{'active show': tabIndex==1}">Approval Details</a>
-          </li>
-      </ul>
-      <div class="tab-content" id="myTabContent" style="margin-top: 8px;">
-          <div class="tab-pane fade" id="pending" *ngIf="tabIndex==0" role="tabpanel" aria-labelledby="home-tab"
-              [ngClass]="{' in active show': tabIndex==0}">
-             
-
-
-<div class="custome-table nine" style="height: auto; overflow: inherit;">
-  <div class="custome-table-bb">
-  <table *ngIf="tableData.length;">
-      <thead>
-          <tr>
-              <th *ngFor="let item of tableHeader;">
-                  {{item}}
-              </th>
-              
-          </tr>
-      </thead>
-      <tbody>
-          <tr *ngFor="let item of tableData;let i=index;">
-              <td *ngFor="let itemdata of item | keyvalue;">    
-                      <span>
-                  <!-- <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" disabled value="{{itemdata.value}}"> -->
-
-                  {{itemdata.value}}
-                  
-                  <b style="padding-left:5px;">
-                  <i class='fas fa-info-circle' (click)="viewConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="3Sub Category"'></i>
-                  </b>
-                </span>
-              </td>
-          </tr>
-          <tr *ngIf="showTotalCostRow">
-              <td style="border: none;"></td>
-              <td style="border: none;"></td>
-
-              <td style="border: none;"></td>              
-             <td style="border: none;"></td>
-              <td *ngIf="tableHeader.length==8" style="border: none;"></td>
-              <td style="background-color: yellow;">
-                      Total Cost
-              </td>
-              <td style="background-color: yellow;">
-                      {{totalValue | currency:'INR'}}
-              </td>
-          </tr>
-      </tbody>
-  </table> 
-
   <div class="row">
-      <!-- <div class="col-md-8"> -->
-       <div [ngClass]="attachmentFiles.length?'col-md-8':'col-md-12'">
-        <div class="dynamic-common-form">
-          <label class="dynamic-label" for="remarks">Requirement Description<span class="star">*</span> </label>
-          <textarea style="height: auto;" id="remarks" rows="6" cols="30" disabled [(ngModel)]="reasonOfRequest"></textarea>
-        </div>
-      </div>
-
-
-      <div class="col-md-4" *ngIf="attachmentFiles.length">
-        		
-        <div class="card-element expanded-element">
-          <div class="row stats">
-            
-            <div class="col-sm-12 col-md-12">
-			
-              <div class="row">
-                <div class="col-md-12">
-
-                  <div class="row">
-                    <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center">
-                      <div class="col-md-122">
-                        <div class="body">
-                          <div class="custom-col-scroll">
-                            <div class="rowertyuiop" style="margin: 0px -10px;">
-                              <div class="" *ngFor="let image of attachmentFiles;let i= index" style="margin-right: 10px; margin-left: 10px;">
-                                <div class="custom-box-inner" style="min-height: 127px;">
-                                 
-                                  
-                                  <img [src]="image?.blob" width="100" height="100"
-                                    style="padding:5px;cursor: pointer;"
-                                    (click)="showImageCarousel(attachmentFiles,i)"
-                                    *ngIf="image.type == 'jpg' || image.type == 'jpeg' || image.type == 'png'">
-
-                                  <img src="assets/img/pdf.webp" width="100" height="100"
-                                    style="padding:5px;cursor: pointer;"
-                                    (click)="showImageCarousel(attachmentFiles,i)" *ngIf="image.type == 'pdf'">
-                                   
-                                  <img src="assets/img/doc.png" width="100" height="100"
-                                    style="padding:5px;cursor: pointer;"
-                                    (click)="showImageCarousel(attachmentFiles,i)"
-                                    *ngIf="image.type == 'doc' || image.type == 'docx'">
-                                    <i (click)="downloadFile(image.name)"  style="cursor: pointer;position: absolute;bottom: 1px;margin: auto;left: 0px;right: 0px;" class="fas fa-arrow-circle-down"></i>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                       
-                      </div>
-                    </div>
-                  </div>
-
-
-                </div>
-               
-                
-              </div>
-            </div>
-          </div>
-          
-        </div>
-      </div>
-    
-  </div>
-</div>
-
-</div>
-
-
-<div class="custom-btn-btm" *ngIf="reviewCompleted && !isUserApproval">
-  <button type="button" (click)="onApproverCancelClick();" class="cancel-btn">Cancel </button> 
- </div>
-              
-          </div>
-          <div class="tab-pane fade" id="all" role="tabpanel" aria-labelledby="home-tab"
-              [ngClass]="{' in active show': tabIndex==1}">
-             
-              <div class="card-body">
-        
-
-                <div class="row" *ngIf="pendingStationary && approversSubCategoryOptions.length && !reviewCompleted">
-                  <div class="col-md-4">
-                    <div class="dynamic-common-form">
-                      <label class="dynamic-label">Choose Items<span class="star">*</span></label>
-                    <p-multiSelect filter="true" [disabled]="reviewCompleted" [options]="approversSubCategoryOptions" (onChange)="onItemSelection($event.value)" [(ngModel)]="alreadySelectedItems" [autoWidth]="true" appendTo="body" [style]="{'width':'100%'}"></p-multiSelect>      
-                  </div>
-                  </div>
-                </div>     
-        
-        <div [ngClass]="(pendingStationary && approversSubCategoryOptions.length && !reviewCompleted)?'custome-table one':'custome-table one-one'" *ngIf="pendingStationary">
-          <div class="custom-table-scroll tiopkl">
-          <table *ngIf="stationaryTableData.length;">
-              <thead>
-                  <tr>
-                    <!-- <th *ngIf="!stationaryApproved">
-                      Action
-                    </th> -->
-                      <th *ngFor="let item of stationaryTableHeader;">
-                          {{item}}
-                      </th>
-                      
-                  </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let item of stationaryTableData;let i=index;">
-                  <!-- <td *ngIf="!stationaryApproved">
-                    <i title="delete this item" style="cursor: pointer;" (click)="stationaryDeleteItem(i)" class="fas fa-trash-alt"></i>
-                  </td> -->
-                    <td *ngFor="let itemdata of item | keyvalue;">    
-                             <span>   
-                              
-                              <label *ngIf='(itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")'>
-                                {{itemdata.value}}
-                              </label>
-                              
-                        <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" *ngIf='(itemdata.key=="6Cost Per Unit" || itemdata.key=="4Remarks")' (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||(stationaryApproved && !costAdmin2Approval) || reviewCompleted' value="{{itemdata.value}}"> 
-
-                        <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" *ngIf='(itemdata.key=="5Unit")' (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit")||(stationaryApproved && !costAdmin2Approval) || reviewCompleted' value="{{itemdata.value}}" maxlength="4"> 
-
-                        <b style="padding-left: 5px;">
-                        <i class='fas fa-info-circle' (click)="viewStationaryConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="2Name"'></i>
-                        </b>            
-                      </span>
-
-                      <!-- <span *ngIf="itemdata.key=='33Configuration'">
-                        <i class='fas fa-info-circle' [pTooltip]="itemdata.value" [escape]="false"></i>
-                    </span> -->
-                      
-                    </td>
-                </tr>
-                <tr>
-                  
-                    <td *ngIf="!stationaryApproved || costAdmin2Approval" style="border: none;"></td>
-                    <td style="border: none;"></td>
-                    <td style="border: none;"></td>
-                    <td style="border: none;"></td>
-                    <td style="border: none;"></td>            
-                    <td style="background-color: yellow;">
-                            Total Cost
-                    </td>
-                    <td style="background-color: yellow;">
-                            {{stationaryTotalValue | currency:'INR'}}
-                    </td>
-                </tr>
-            </tbody>
-          </table>
-        </div>
-          
-        
-          <div class="row">
-              <div [ngClass]="(costAdmin2Approval && !reviewCompleted)?'col-md-4':'col-md-6'">
-                <div class="dynamic-common-form">
-                  <label class="dynamic-label" for="remarks"> <span *ngIf="isUserApproval"> User's </span>   <span *ngIf="!isUserApproval"> Approver's </span>  Remark </label>
-                  <textarea  id="remarks" rows="6" [disabled]="reviewCompleted && !isUserApproval" [(ngModel)]="stationaryReasonOfRequest"></textarea>
-              </div>
-            </div>
-        
-              <div [ngClass]="costAdmin2Approval?'col-md-4':'col-md-6'" *ngIf="(!stationaryApproved || pendingCostAdmin2) && !reviewCompleted">
-                <div class="upload-inn-section" >
-                  <div class="fileUpload">
-                    <span><i class="fas fa-plus"></i></span>
-                    <input type="file" class="upload" multiple (change)="onStationarySelectFile($event)" onclick="this.value=null;">
-                     <p><!--{{fileDetails}}--> 
-                      <!-- Drag files here or <b>Browse</b> for attachments  -->
-                      browse/click on plus button for attachment
-                    </p> 
-                     <div class="file-scroll">
-                    <mat-chip-list #chipList aria-label="Fruit selection" *ngIf="stationaryPropertyAttachments && stationaryPropertyAttachments.length">
-                      <mat-chip *ngFor="let file of stationaryPropertyAttachments; let i=index;" [removable]="true" (removed)="stationaryRemove(i)">
-                        {{file.name}}
-                        <mat-icon matChipRemove>
-                          cancel
-                           <!-- <i class="fas fa-times-circle"></i> -->
-                           </mat-icon>
-                      </mat-chip>
-                    </mat-chip-list>
-                    </div>
-                  </div>
-                      </div>
-            </div>
-        
-            
-            <div [ngClass]="(costAdmin2Approval && !reviewCompleted)?'col-md-4':'col-md-6'" *ngIf="attachmentFilesStationary.length && stationaryApproved">
-                    
-              <div class="card-element expanded-element">
-                <div class="row stats">
-                  
-                  <div class="col-sm-12 col-md-12">
-            
-                    <div class="row">
-                      <div class="col-md-12">
-        
-                        <div class="row">
-                          <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center">
-                            <div class="col-md-122">
-                              <div class="body">
-                                <div class="custom-col-scroll">
-                                  <div class="rowertyuiop" style="margin: 0px -10px;">
-                                    <div class="" *ngFor="let image of attachmentFilesStationary;let i= index" style="margin-right: 10px; margin-left: 10px;">
-                                      <div class="custom-box-inner" style="min-height: 127px;">
-                                       
-                                        
-                                        <img [src]="image?.blob" width="100" height="100"
-                                          style="padding:5px;cursor: pointer;"
-                                          (click)="showImageStationaryCarousel(attachmentFilesStationary,i)"
-                                          *ngIf="image.type == 'jpg' || image.type == 'jpeg' || image.type == 'png'">
-        
-                                        <img src="assets/img/pdf.webp" width="100" height="100"
-                                          style="padding:5px;cursor: pointer;"
-                                          (click)="showImageStationaryCarousel(attachmentFilesStationary,i)" *ngIf="image.type == 'pdf'">
-        
-                                        <img src="assets/img/doc.png" width="100" height="100"
-                                          style="padding:5px;cursor: pointer;"
-                                          (click)="showImageStationaryCarousel(attachmentFilesStationary,i)"
-                                          *ngIf="image.type == 'doc' || image.type == 'docx'">
-                                          <i (click)="downloadFile(image.name)"  style="cursor: pointer;position: absolute;bottom: 1px;margin: auto;left: 0px;right: 0px;" class="fas fa-arrow-circle-down"></i>
-                                      </div>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                             
-                            </div>
-                          </div>
-                        </div>
-        
-        
-                      </div>
-                     
-                      
-                    </div>
-                  </div>
-                </div>
-                
-              </div>
-            </div>
-        
-        
-        
-            <div class="select-level-section">
-              <div class="row">
-            <div class="col-md-4" *ngIf="showLevel">
-              <label class="dynamic-label" for="businessLevel">Business Level<span class="star">*</span> </label>
-              <p-dropdown [disabled]="reviewCompleted || disablesFinanceLevel" placeholder="Select Business Level" id="businessLevel" class="fill-timesheet" filter="true" [options]="levelOptions" [(ngModel)]="level" [autoWidth]="true" appendTo="body"></p-dropdown>
-            </div>
-            <div class="col-md-4" *ngIf="showFinanceLevel">
-              <label class="dynamic-label" for="financeLevel">Finance Level<span class="star">*</span> </label>
-              <p-dropdown [disabled]="reviewCompleted || disablesFinanceLevel" placeholder="Select Finance Level" id="financeLevel" class="fill-timesheet" filter="true" [options]="financeLevelOptions" [(ngModel)]="finance_level" [autoWidth]="true" appendTo="body"></p-dropdown>
-            </div>
-            <div class="col-md-4" *ngIf="showProjectField">
-              <label class="dynamic-label" for="project">Project<span class="star">*</span> </label>
-              <p-dropdown [disabled]="reviewCompleted || disableInfraProject" placeholder="Select Project" id="project" class="fill-timesheet" filter="true" [options]="projectOptions" [(ngModel)]="project" [autoWidth]="true" appendTo="body"></p-dropdown>
-            </div>
-            </div>
-          </div>
-        
-          </div>  
-        </div>
-                
-              </div>
-
-
-<div *ngIf="!pendingStationary || stationaryApproved">
-  
-  <div *ngIf="viewType == 1" style="width: 100%; margin-top: 20px;">
-    <div class="row">
-      <div [ngClass]="(isCurrentcostAdmin || isItHead) && !reviewCompleted?'col-md-6':'col-md-12'">
-        
-    <div class="dynamic-common-form">
-        <label class="dynamic-label" for="remarks">Approver's Remark <span class="star">*</span> </label>
-        <textarea id="remarks" rows="6" [disabled]="reviewCompleted" [(ngModel)]="standardReason"></textarea>
-        <span *ngIf="standardReasonRequired && !standardReason" style="color: #c02f24;font-size: 11px;">Approver's Remark is mandatory</span>
-    </div>
-  </div>
-
-    <div class="col-md-3 opmhj">
-      <div *ngIf="(isCurrentcostAdmin || isItHead) && !reviewCompleted">
-        <label class="dynamic-label" for="vendorcode">Vendor</label>
-        <p-dropdown id="vendorcode" [disabled]="reviewCompleted || isItHead" appendTo="body" filter="true"
-           placeholder="Choose" [options]="vendorList" [(ngModel)]="costAdminVendorCode"></p-dropdown>        
-           <!-- <span *ngIf="standardReasonRequired && !costAdminVendorCode" style="color: #c02f24;font-size: 11px;">Vendor Code is required</span> -->
-      </div>
-    </div>
-
-      <div class="col-md-3 opmhj">
-      <div *ngIf="(isCurrentcostAdmin || isItHead) && !reviewCompleted">
-        <label class="dynamic-label" for="glcode">GL Code
-        </label>
-        <input id="glcode" [disabled]="reviewCompleted || isItHead" class="form-control" [(ngModel)]="costAdminGLCode" style="height: 35px;">     
-      </div>
-    </div>
-    
-  </div>
-</div>
-
-
-</div>
-
-<div class="custom-btn-btm" *ngIf="reviewCompleted && !isUserApproval">
-  <button type="button" (click)="onApproverCancelClick();" class="cancel-btn">Cancel </button> 
- </div>
-<div class="custom-btn-btm" *ngIf="((!pendingStationary || stationaryApproved) && !pendingCostAdmin2) && (!reviewCompleted || isUserApproval)" style="margin-top: 10px;">
-  <button type="button" (click)="apihitting?'':onApproveRejectClick(1);" class="main-btn">
-    <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}
-  </button> 
-    
-  <button type="button" class="cancel-btn" (click)="apihitting2?'':onApproveRejectClick(2);" class="cancel-btn"> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Reject'}}
-  </button>
-</div>
-
-
-<div class="col-md-12" style="margin-top: 15px;">
-  <div class="custom-btn-btm" *ngIf="(pendingStationary && !stationaryApproved) || (!reviewCompleted && pendingCostAdmin2 && !isUserApproval)">
-    <button type="button" (click)="apihitting?'':stationaryOnApproveRejectClick(1);" class="main-btn">
-      <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}
-    </button> 
-    
-    <button type="button" class="cancel-btn" (click)="apihitting2?'':stationaryOnApproveRejectClick(2);" class="cancel-btn"> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Reject'}}
-    </button> 
-    </div>
-  </div>
-
-          </div>
-      </div>
-  </div>
-
-</div>
- 
-</div>
-
-
-
-</div>
-
-
-<!-------------------------------------User View------------------------------>
-<div *ngIf="showUserView">
-  <div class="row ">
     <div class="col-lg-10 col-md-9">
-      <div class="custome-table two stander-yp" *ngIf="raisedByUserData.length" style="height: auto; overflow: inherit;">
-        <table>
+      <div class="custome-table eight" *ngIf="raisedByUserData.length" style="height: auto; overflow: inherit;">
+        <table *ngIf="raisedByUserData.length;">
             <thead>
                 <tr>
                     <th *ngFor="let item of raisedByUserHeader;">
@@ -463,42 +26,38 @@
       
       </div>
     </div>
-  <div class="col-lg-2 col-md-3" *ngIf="approverTableData && approverTableData.length">
-    <div class="view-history-tyopvb text-right approval-histroy-btn">
-    <button type="button" (click)="viewHistory();" class="main-btn">
-      Approval History 
-    </button>
-  </div>
-  </div>
-</div>  
-
-<div class="row" *ngIf="pendingStationary">
+    <div class="col-lg-2 col-md-3" *ngIf="approverTableData && approverTableData.length">
+      <div class="view-history approval-histroy-btn">
+      <button type="button" (click)="viewHistory();" class="main-btn">
+        Approval History
+      </button>
+    </div>
+    </div>
   
-<div class="col-md-12">
-
-
-
-  <div class="popup-master-project-tyu raise-ul">
-    <ul class="nav nav-pills" id="myTab" role="tablist">
-        <li class="nav-item">
-            <a class="nav-link " (click)="tabIndex=0;" id="home-tab"
-                data-toggle="tab" href="#pending" role="tab" aria-controls="home" aria-selected="true"
-                [ngClass]="{'active show': tabIndex==0}">Request Details</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" (click)="tabIndex=1;" id="profile-tab"
-                data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
-                [ngClass]="{'active show': tabIndex==1}">Approval Details</a>
-        </li>
-    </ul>
-    <div class="tab-content" id="myTabContent" style="margin-top: 8px;">
-        <div class="tab-pane fade" id="pending" *ngIf="tabIndex==0" role="tabpanel" aria-labelledby="home-tab"
-            [ngClass]="{' in active show': tabIndex==0}">
-          
-
-                  
-  <div class="custome-table three" style="height: auto;">
-    <div class="custom-table-scroll tiopkl">
+    <div class="col-md-12">
+  
+      
+      <div class="popup-master-project-tyu raise-ul">
+        <!-- <ul class="nav nav-pills" id="myTab" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link " (click)="tabIndex=0;" id="home-tab"
+                    data-toggle="tab" href="#pending" role="tab" aria-controls="home" aria-selected="true"
+                    [ngClass]="{'active show': tabIndex==0}">Request Details</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" (click)="tabIndex=1;" id="profile-tab"
+                    data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
+                    [ngClass]="{'active show': tabIndex==1}">Approval Details</a>
+            </li>
+        </ul> -->
+        <!-- <div class="tab-content" id="myTabContent" style="margin-top: 8px;"> -->
+            <!-- <div class="tab-pane fade" id="pending" *ngIf="tabIndex==0" role="tabpanel" aria-labelledby="home-tab"
+                [ngClass]="{' in active show': tabIndex==0}"> -->
+               
+  
+  
+  <div class="custome-table nine" style="height: auto; overflow: inherit;">
+    <div class="custome-table-bb">
     <table *ngIf="tableData.length;">
         <thead>
             <tr>
@@ -511,415 +70,691 @@
         <tbody>
             <tr *ngFor="let item of tableData;let i=index;">
                 <td *ngFor="let itemdata of item | keyvalue;">    
-                        
-                    <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" disabled value="{{itemdata.value}}">
-
+                        <span *ngIf="itemdata.key!='5Value' && itemdata.key!='7Total Cost'">
+                          
+                    {{itemdata.value}}
+                    
+                    <b style="padding-left:5px;">
                     <i class='fas fa-info-circle' (click)="viewConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="3Sub Category"'></i>
-                            
-                                      
+                    </b>
+                  </span>
+
+                  <span *ngIf="itemdata.key=='5Value' || itemdata.key=='7Total Cost'">
+                    {{itemdata.value | indianCurrency}}                    
+                  </span>
                 </td>
             </tr>
             <tr *ngIf="showTotalCostRow">
                 <td style="border: none;"></td>
                 <td style="border: none;"></td>
+  
+                <td style="border: none;"></td>              
                <td style="border: none;"></td>
                 <td *ngIf="tableHeader.length==8" style="border: none;"></td>
                 <td style="background-color: yellow;">
                         Total Cost
                 </td>
                 <td style="background-color: yellow;">
-                        {{totalValue | currency:'INR'}}
+                        {{totalValue | indianCurrency}}
                 </td>
             </tr>
         </tbody>
-    </table>
-    </div>
-    <div class="row r-m-0">
-        <div [ngClass]="attachmentFiles.length?'col-md-6 c-p-0':'col-md-12 c-p-0'">
+    </table> 
+  
+    <div class="row">
+        <!-- <div class="col-md-8"> -->
+         <div [ngClass]="attachmentFiles.length?'col-md-8':'col-md-12'">
           <div class="dynamic-common-form">
-            <label class="dynamic-label" for="remarks">Requirement Description <span class="star">*</span> </label>
+            <label class="dynamic-label" for="remarks">Requirement Description<span class="star">*</span> </label>
             <textarea style="height: auto;" id="remarks" rows="6" cols="30" disabled [(ngModel)]="reasonOfRequest"></textarea>
           </div>
         </div>
-
-
- <div class="col-md-6 c-p-0" *ngIf="attachmentFiles.length">
-        		
-  <div class="card-element expanded-element">
-    <div class="row stats">
+  
+  
+        <div class="col-md-4" *ngIf="attachmentFiles.length">
+              
+          <div class="card-element expanded-element">
+            <div class="row stats">
+              
+              <div class="col-sm-12 col-md-12">
+        
+                <div class="row">
+                  <div class="col-md-12">
+  
+                    <div class="row">
+                      <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center">
+                        <div class="col-md-122">
+                          <div class="body">
+                            <div class="custom-col-scroll">
+                              <div class="rowertyuiop" style="margin: 0px -10px;">
+                                <div class="" *ngFor="let image of attachmentFiles;let i= index" style="margin-right: 10px; margin-left: 10px;">
+                                  <div class="custom-box-inner" style="min-height: 127px;">
+                                   
+                                    
+                                    <img [src]="image?.blob" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="showImageCarousel(attachmentFiles,i)"
+                                      *ngIf="image.type == 'jpg' || image.type == 'jpeg' || image.type == 'png'">
+  
+                                    <img src="assets/img/pdf.webp" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="showImageCarousel(attachmentFiles,i)" *ngIf="image.type == 'pdf'">
+                                     
+                                    <img src="assets/img/doc.png" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="showImageCarousel(attachmentFiles,i)"
+                                      *ngIf="image.type == 'doc' || image.type == 'docx'">
+                                      <i (click)="downloadFile(image.name)"  style="cursor: pointer;position: absolute;bottom: 1px;margin: auto;left: 0px;right: 0px;" class="fas fa-arrow-circle-down"></i>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                         
+                        </div>
+                      </div>
+                    </div>
+  
+  
+                  </div>
+                 
+                  
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
       
-      <div class="col-sm-12 col-md-12">
+    </div>
+  </div>
+  
+  </div>
+  
+  <!-- 
+  <div class="custom-btn-btm" *ngIf="reviewCompleted && !isUserApproval">
+    <button type="button" (click)="onApproverCancelClick();" class="cancel-btn">Cancel </button> 
+   </div> -->
+                
+            <!-- </div> -->
+            <!-- <div class="tab-pane fade" id="all" role="tabpanel" aria-labelledby="home-tab"
+                [ngClass]="{' in active show': tabIndex==1}"> -->
+               
+                <div class="card-body">
+          
+  
+                  <div class="row" *ngIf="pendingStationary && approversSubCategoryOptions.length && !reviewCompleted">
+                    <div class="col-md-4">
+                      <div class="dynamic-common-form">
+                        <label class="dynamic-label">Choose Items<span class="star">*</span></label>
+                      <p-multiSelect filter="true" [disabled]="reviewCompleted" [options]="approversSubCategoryOptions" (onChange)="onItemSelection($event.value)" [(ngModel)]="alreadySelectedItems" [autoWidth]="true" appendTo="body" [style]="{'width':'100%'}"></p-multiSelect>      
+                    </div>
+                    </div>
+                  </div>     
+          
+          <div [ngClass]="(pendingStationary && approversSubCategoryOptions.length && !reviewCompleted)?'custome-table one':'custome-table one-one'" *ngIf="pendingStationary">
+            <div class="custom-table-scroll tiopkl">
+            <table *ngIf="stationaryTableData.length;">
+                <thead>
+                    <tr>
+                      <!-- <th *ngIf="!stationaryApproved">
+                        Action
+                      </th> -->
+                        <th *ngFor="let item of stationaryTableHeader;">
+                            {{item}}
+                        </th>
+                        
+                    </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of stationaryTableData;let i=index;">
+                    <!-- <td *ngIf="!stationaryApproved">
+                      <i title="delete this item" style="cursor: pointer;" (click)="stationaryDeleteItem(i)" class="fas fa-trash-alt"></i>
+                    </td> -->
+                      <td *ngFor="let itemdata of item | keyvalue;">    
+                               <span>   
+                                
+                                <label *ngIf='(itemdata.key!="3Value" && itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks" && itemdata.key!="7Total Cost")'>
+                                  {{itemdata.value}}
+                                </label>
 
-        <div class="row">
-          <div class="col-md-12">
-
+                                <label *ngIf='(itemdata.key=="3Value" || itemdata.key=="7Total Cost")'>
+                                  {{itemdata.value | indianCurrency}}
+                                </label>
+                                
+                          <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" *ngIf='(itemdata.key=="6Cost Per Unit" || itemdata.key=="4Remarks")' (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||(stationaryApproved && !costAdmin2Approval) || reviewCompleted' value="{{itemdata.value}}"> 
+  
+                          <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" *ngIf='(itemdata.key=="5Unit")' (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit")||(stationaryApproved && !costAdmin2Approval) || reviewCompleted' value="{{itemdata.value}}" maxlength="4"> 
+  
+                          <b style="padding-left: 5px;">
+                          <i class='fas fa-info-circle' (click)="viewStationaryConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="2Name"'></i>
+                          </b>            
+                        </span>
+  
+                        <!-- <span *ngIf="itemdata.key=='33Configuration'">
+                          <i class='fas fa-info-circle' [pTooltip]="itemdata.value" [escape]="false"></i>
+                      </span> -->
+                        
+                      </td>
+                  </tr>
+                  <tr>
+                    
+                      <td *ngIf="!stationaryApproved || costAdmin2Approval" style="border: none;"></td>
+                      <td style="border: none;"></td>
+                      <td style="border: none;"></td>
+                      <td style="border: none;"></td>
+                      <td style="border: none;"></td>            
+                      <td style="background-color: yellow;">
+                              Total Cost
+                      </td>
+                      <td style="background-color: yellow;">
+                              {{stationaryTotalValue | indianCurrency}}
+                      </td>
+                  </tr>
+              </tbody>
+            </table>
+          </div>
+            
+          
             <div class="row">
-              <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center" >
-                <div class="col-md-122">
-                  <div class="body">
-                    <div class="custom-col-scroll">
-                      <div class="rowertyuiop" style="margin-right: 10px; margin-left: 10px;">
-                        <div class="" *ngFor="let image of attachmentFiles;let i= index" style="margin-right: 10px; margin-left: 10px;">
-                          <div class="custom-box-inner" style="min-height: 127px;">
-                           
-                            
-                            <img [src]="image?.blob" width="100" height="100"
-                              style="padding:5px;cursor: pointer;"
-                              (click)="showImageCarousel(attachmentFiles,i)"
-                              *ngIf="image.type == 'jpg' || image.type == 'jpeg' || image.type == 'png'">
-
-                            <img src="assets/img/pdf.webp" width="100" height="100"
-                              style="padding:5px;cursor: pointer;"
-                              (click)="showImageCarousel(attachmentFiles,i)" *ngIf="image.type == 'pdf'">
-
-                            <img src="assets/img/doc.png" width="100" height="100"
-                              style="padding:5px;cursor: pointer;"
-                              (click)="showImageCarousel(attachmentFiles,i)"
-                              *ngIf="image.type == 'doc' || image.type == 'docx'">
-                              <i (click)="downloadFile(image.name)"  style="cursor: pointer;position: absolute;bottom: 1px;margin: auto;left: 0px;right: 0px;" class="fas fa-arrow-circle-down"></i>
+                <div [ngClass]="(costAdmin2Approval && !reviewCompleted)?'col-md-4':'col-md-6'">
+                  <div class="dynamic-common-form">
+                    <label class="dynamic-label" for="remarks"> <span *ngIf="isUserApproval"> User's </span>   <span *ngIf="!isUserApproval"> Approver's </span>  Remark </label>
+                    <textarea  id="remarks" rows="6" [disabled]="reviewCompleted && !isUserApproval" [(ngModel)]="stationaryReasonOfRequest"></textarea>
+                </div>
+              </div>
+          
+                <div [ngClass]="costAdmin2Approval?'col-md-4':'col-md-6'" *ngIf="(!stationaryApproved || pendingCostAdmin2) && !reviewCompleted">
+                  <div class="upload-inn-section" >
+                    <div class="fileUpload">
+                      <span><i class="fas fa-plus"></i></span>
+                      <input type="file" class="upload" multiple (change)="onStationarySelectFile($event)" onclick="this.value=null;">
+                       <p><!--{{fileDetails}}--> 
+                        <!-- Drag files here or <b>Browse</b> for attachments  -->
+                        browse/click on plus button for attachment
+                      </p> 
+                       <div class="file-scroll">
+                      <mat-chip-list #chipList aria-label="Fruit selection" *ngIf="stationaryPropertyAttachments && stationaryPropertyAttachments.length">
+                        <mat-chip *ngFor="let file of stationaryPropertyAttachments; let i=index;" [removable]="true" (removed)="stationaryRemove(i)">
+                          {{file.name}}
+                          <mat-icon matChipRemove>
+                            cancel
+                             <!-- <i class="fas fa-times-circle"></i> -->
+                             </mat-icon>
+                        </mat-chip>
+                      </mat-chip-list>
+                      </div>
+                    </div>
+                        </div>
+              </div>
+          
+              
+              <div [ngClass]="(costAdmin2Approval && !reviewCompleted)?'col-md-4':'col-md-6'" *ngIf="attachmentFilesStationary.length && stationaryApproved">
+                      
+                <div class="card-element expanded-element">
+                  <div class="row stats">
+                    
+                    <div class="col-sm-12 col-md-12">
+              
+                      <div class="row">
+                        <div class="col-md-12">
+          
+                          <div class="row">
+                            <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center">
+                              <div class="col-md-122">
+                                <div class="body">
+                                  <div class="custom-col-scroll">
+                                    <div class="rowertyuiop" style="margin: 0px -10px;">
+                                      <div class="" *ngFor="let image of attachmentFilesStationary;let i= index" style="margin-right: 10px; margin-left: 10px;">
+                                        <div class="custom-box-inner" style="min-height: 127px;">
+                                         
+                                          
+                                          <img [src]="image?.blob" width="100" height="100"
+                                            style="padding:5px;cursor: pointer;"
+                                            (click)="showImageStationaryCarousel(attachmentFilesStationary,i)"
+                                            *ngIf="image.type == 'jpg' || image.type == 'jpeg' || image.type == 'png'">
+          
+                                          <img src="assets/img/pdf.webp" width="100" height="100"
+                                            style="padding:5px;cursor: pointer;"
+                                            (click)="showImageStationaryCarousel(attachmentFilesStationary,i)" *ngIf="image.type == 'pdf'">
+          
+                                          <img src="assets/img/doc.png" width="100" height="100"
+                                            style="padding:5px;cursor: pointer;"
+                                            (click)="showImageStationaryCarousel(attachmentFilesStationary,i)"
+                                            *ngIf="image.type == 'doc' || image.type == 'docx'">
+                                            <i (click)="downloadFile(image.name)"  style="cursor: pointer;position: absolute;bottom: 1px;margin: auto;left: 0px;right: 0px;" class="fas fa-arrow-circle-down"></i>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                               
+                              </div>
+                            </div>
+                          </div>
+          
+          
+                        </div>
+                       
+                        
+                      </div>
+                    </div>
+                  </div>
+                  
+                </div>
+              </div>
+          
+          
+          
+              <div class="select-level-section">
+                <div class="row">
+              <div class="col-md-4" *ngIf="showLevel">
+                <label class="dynamic-label" for="businessLevel">Business Level<span class="star">*</span> </label>
+                <p-dropdown [disabled]="reviewCompleted || disablesFinanceLevel" placeholder="Select Business Level" id="businessLevel" class="fill-timesheet" filter="true" [options]="levelOptions" [(ngModel)]="level" [autoWidth]="true" appendTo="body"></p-dropdown>
+              </div>
+              <div class="col-md-4" *ngIf="showFinanceLevel">
+                <label class="dynamic-label" for="financeLevel">Finance Level<span class="star">*</span> </label>
+                <p-dropdown [disabled]="reviewCompleted || disablesFinanceLevel" placeholder="Select Finance Level" id="financeLevel" class="fill-timesheet" filter="true" [options]="financeLevelOptions" [(ngModel)]="finance_level" [autoWidth]="true" appendTo="body"></p-dropdown>
+              </div>
+              <div class="col-md-4" *ngIf="showProjectField">
+                <label class="dynamic-label" for="project">Project<span class="star">*</span> </label>
+                <p-dropdown [disabled]="reviewCompleted || disableInfraProject" placeholder="Select Project" id="project" class="fill-timesheet" filter="true" [options]="projectOptions" [(ngModel)]="project" [autoWidth]="true" appendTo="body"></p-dropdown>
+              </div>
+              </div>
+            </div>
+          
+            </div>  
+          </div>
+                  
+                </div>
+  
+  
+  <div *ngIf="!pendingStationary || stationaryApproved">
+    
+    <div *ngIf="viewType == 1" style="width: 100%; margin-top: 20px;">
+      <div class="row">
+        <div [ngClass]="(isCurrentcostAdmin || isItHead) && !reviewCompleted?'col-md-6':'col-md-12'">
+          
+      <div class="dynamic-common-form">
+          <label class="dynamic-label" for="remarks">Approver's Remark <span class="star">*</span> </label>
+          <textarea id="remarks" rows="6" [disabled]="reviewCompleted" [(ngModel)]="standardReason"></textarea>
+          <span *ngIf="standardReasonRequired && !standardReason" style="color: #c02f24;font-size: 11px;">Approver's Remark is mandatory</span>
+      </div>
+    </div>
+  
+      <div class="col-md-3 opmhj">
+        <div *ngIf="(isCurrentcostAdmin || isItHead) && !reviewCompleted">
+          <label class="dynamic-label" for="vendorcode">Vendor</label>
+          <p-dropdown id="vendorcode" [disabled]="reviewCompleted || isItHead" appendTo="body" filter="true"
+             placeholder="Choose" [options]="vendorList" [(ngModel)]="costAdminVendorCode"></p-dropdown>        
+             <!-- <span *ngIf="standardReasonRequired && !costAdminVendorCode" style="color: #c02f24;font-size: 11px;">Vendor Code is required</span> -->
+        </div>
+      </div>
+  
+        <div class="col-md-3 opmhj">
+        <div *ngIf="(isCurrentcostAdmin || isItHead) && !reviewCompleted">
+          <label class="dynamic-label" for="glcode">GL Code
+          </label>
+          <input id="glcode" [disabled]="reviewCompleted || isItHead" class="form-control" [(ngModel)]="costAdminGLCode" style="height: 35px;">     
+        </div>
+      </div>
+      
+    </div>
+  </div>
+  
+  
+  </div>
+  
+  <div class="custom-btn-btm" *ngIf="reviewCompleted && !isUserApproval">
+    <button type="button" (click)="onApproverCancelClick();" class="cancel-btn">Cancel </button> 
+   </div>
+  <div class="custom-btn-btm" *ngIf="((!pendingStationary || stationaryApproved) && !pendingCostAdmin2) && (!reviewCompleted || isUserApproval)" style="margin-top: 10px;">
+    <button type="button" (click)="apihitting?'':onApproveRejectClick(1);" class="main-btn">
+      <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}
+    </button> 
+      
+    <button type="button" class="cancel-btn" (click)="apihitting2?'':onApproveRejectClick(2);" class="cancel-btn"> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Reject'}}
+    </button>
+  </div>
+  
+  
+  <div class="col-md-12" style="margin-top: 15px;">
+    <div class="custom-btn-btm" *ngIf="(pendingStationary && !stationaryApproved) || (!reviewCompleted && pendingCostAdmin2 && !isUserApproval)">
+      <button type="button" (click)="apihitting?'':stationaryOnApproveRejectClick(1);" class="main-btn">
+        <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}
+      </button> 
+      
+      <button type="button" class="cancel-btn" (click)="apihitting2?'':stationaryOnApproveRejectClick(2);" class="cancel-btn"> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Reject'}}
+      </button> 
+      </div>
+    </div>
+  
+            <!-- </div> -->
+        <!-- </div> -->
+    </div>
+  
+  </div>
+   
+  </div>
+  
+  
+  
+  </div>
+  
+  
+  <!-------------------------------------User View------------------------------>
+  <div *ngIf="showUserView">
+    <div class="row ">
+      <div class="col-lg-10 col-md-9">
+        <div class="custome-table two stander-yp" *ngIf="raisedByUserData.length" style="height: auto; overflow: inherit;">
+          <table>
+              <thead>
+                  <tr>
+                      <th *ngFor="let item of raisedByUserHeader;">
+                          {{item}}
+                      </th>
+                      
+                  </tr>
+              </thead>
+              <tbody>
+                  <tr>
+                      <td *ngFor="let itemdata of raisedByUserData">    
+                              
+                          <!-- <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" disabled value="{{itemdata}}"> -->
+                          {{itemdata}}
+                
+                      </td>
+                  </tr>              
+              </tbody>
+          </table>    
+        
+        </div>
+      </div>
+    <div class="col-lg-2 col-md-3" *ngIf="approverTableData && approverTableData.length">
+      <div class="view-history-tyopvb text-right approval-histroy-btn">
+      <button type="button" (click)="viewHistory();" class="main-btn">
+        Approval History 
+      </button>
+    </div>
+    </div>
+  </div>  
+  
+  <div class="row" *ngIf="pendingStationary">
+    
+  <div class="col-md-12">
+  
+  
+  
+    <div class="popup-master-project-tyu raise-ul">
+      <!-- <ul class="nav nav-pills" id="myTab" role="tablist">
+          <li class="nav-item">
+              <a class="nav-link " (click)="tabIndex=0;" id="home-tab"
+                  data-toggle="tab" href="#pending" role="tab" aria-controls="home" aria-selected="true"
+                  [ngClass]="{'active show': tabIndex==0}">Request Details</a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" (click)="tabIndex=1;" id="profile-tab"
+                  data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
+                  [ngClass]="{'active show': tabIndex==1}">Approval Details</a>
+          </li>
+      </ul> -->
+      <!-- <div class="tab-content" id="myTabContent" style="margin-top: 8px;"> -->
+          <!-- <div class="tab-pane fade" id="pending" *ngIf="tabIndex==0" role="tabpanel" aria-labelledby="home-tab"
+              [ngClass]="{' in active show': tabIndex==0}"> -->
+            
+  
+                    
+    <div class="custome-table three" style="height: auto;">
+      <div class="custom-table-scroll tiopkl">
+      <table *ngIf="tableData.length;">
+          <thead>
+              <tr>
+                  <th *ngFor="let item of tableHeader;">
+                      {{item}}
+                  </th>
+                  
+              </tr>
+          </thead>
+          <tbody>
+              <tr *ngFor="let item of tableData;let i=index;">
+                  <td *ngFor="let itemdata of item | keyvalue;">    
+                          
+                      <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" disabled value="{{itemdata.value}}">
+  
+                      <i class='fas fa-info-circle' (click)="viewConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="3Sub Category"'></i>
+                              
+                                        
+                  </td>
+              </tr>
+              <tr *ngIf="showTotalCostRow">
+                  <td style="border: none;"></td>
+                  <td style="border: none;"></td>
+                 <td style="border: none;"></td>
+                  <td *ngIf="tableHeader.length==8" style="border: none;"></td>
+                  <td style="background-color: yellow;">
+                          Total Cost
+                  </td>
+                  <td style="background-color: yellow;">
+                          {{totalValue | indianCurrency}}
+                  </td>
+              </tr>
+          </tbody>
+      </table>
+      </div>
+      <div class="row r-m-0">
+          <div [ngClass]="attachmentFiles.length?'col-md-6 c-p-0':'col-md-12 c-p-0'">
+            <div class="dynamic-common-form">
+              <label class="dynamic-label" for="remarks">Requirement Description <span class="star">*</span> </label>
+              <textarea style="height: auto;" id="remarks" rows="6" cols="30" disabled [(ngModel)]="reasonOfRequest"></textarea>
+            </div>
+          </div>
+  
+  
+   <div class="col-md-6 c-p-0" *ngIf="attachmentFiles.length">
+              
+    <div class="card-element expanded-element">
+      <div class="row stats">
+        
+        <div class="col-sm-12 col-md-12">
+  
+          <div class="row">
+            <div class="col-md-12">
+  
+              <div class="row">
+                <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center" >
+                  <div class="col-md-122">
+                    <div class="body">
+                      <div class="custom-col-scroll">
+                        <div class="rowertyuiop" style="margin-right: 10px; margin-left: 10px;">
+                          <div class="" *ngFor="let image of attachmentFiles;let i= index" style="margin-right: 10px; margin-left: 10px;">
+                            <div class="custom-box-inner" style="min-height: 127px;">
+                             
+                              
+                              <img [src]="image?.blob" width="100" height="100"
+                                style="padding:5px;cursor: pointer;"
+                                (click)="showImageCarousel(attachmentFiles,i)"
+                                *ngIf="image.type == 'jpg' || image.type == 'jpeg' || image.type == 'png'">
+  
+                              <img src="assets/img/pdf.webp" width="100" height="100"
+                                style="padding:5px;cursor: pointer;"
+                                (click)="showImageCarousel(attachmentFiles,i)" *ngIf="image.type == 'pdf'">
+  
+                              <img src="assets/img/doc.png" width="100" height="100"
+                                style="padding:5px;cursor: pointer;"
+                                (click)="showImageCarousel(attachmentFiles,i)"
+                                *ngIf="image.type == 'doc' || image.type == 'docx'">
+                                <i (click)="downloadFile(image.name)"  style="cursor: pointer;position: absolute;bottom: 1px;margin: auto;left: 0px;right: 0px;" class="fas fa-arrow-circle-down"></i>
+                            </div>
                           </div>
                         </div>
                       </div>
                     </div>
+                   
                   </div>
-                 
                 </div>
               </div>
+  
+  
             </div>
-
-
+           
+            
           </div>
-         
-          
         </div>
       </div>
+      
     </div>
-    
   </div>
-</div>
-
+  
+      </div>
+    
     </div>
   
-  </div>
-
-            
-
-        </div>
-        <div class="tab-pane fade" id="all" role="tabpanel" aria-labelledby="home-tab"
-            [ngClass]="{' in active show': tabIndex==1}">
-            
-                  
-            <div class="custome-table four" *ngIf="pendingStationary" >
-              <div class="custom-table-scroll tiopkl">
-              <table *ngIf="stationaryTableData.length;">
-                  <thead>
-                      <tr>
-                          <th *ngFor="let item of stationaryTableHeader;">
-                              {{item}}
-                          </th>
-                          
-                      </tr>
-                  </thead>
-                  <tbody>
-                    <tr *ngFor="let item of stationaryTableData;let i=index;">
-                     
-                        <td *ngFor="let itemdata of item | keyvalue;">    
-                                 <span>    
-                            <!-- <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||stationaryApproved' value="{{itemdata.value}}">   -->
-
-                            {{itemdata.value}}
-
-                            <b style="padding-left: 5px;;">
-
-                            <i class='fas fa-info-circle' (click)="viewStationaryConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="2Name"'></i>
+              
+  
+          <!-- </div> -->
+          <!-- <div class="tab-pane fade" id="all" role="tabpanel" aria-labelledby="home-tab"
+              [ngClass]="{' in active show': tabIndex==1}"> -->
+              
+                    
+              <div class="custome-table four" *ngIf="pendingStationary" >
+                <div class="custom-table-scroll tiopkl">
+                <table *ngIf="stationaryTableData.length;">
+                    <thead>
+                        <tr>
+                            <th *ngFor="let item of stationaryTableHeader;">
+                                {{item}}
+                            </th>
                             
-                            </b>
-                          </span>
-                          
-                        </td>
-                    </tr>
-                    <tr>
-                      <td *ngIf="!stationaryApproved" style="border: none;"></td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let item of stationaryTableData;let i=index;">
+                       
+                          <td *ngFor="let itemdata of item | keyvalue;">    
+                                   <span *ngIf='itemdata.key!="6Cost Per Unit" && itemdata.key!="7Total Cost"'>    
+                              <!-- <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||stationaryApproved' value="{{itemdata.value}}">   -->
+  
+                              {{itemdata.value}}
+  
+                              <b style="padding-left: 5px;;">
+  
+                              <i class='fas fa-info-circle' (click)="viewStationaryConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="2Name"'></i>
+                              
+                              </b>
+                            </span>
+
+                            <span *ngIf='itemdata.key=="6Cost Per Unit" || itemdata.key=="7Total Cost"'>
+                              {{itemdata.value | indianCurrency}}
+                            </span>
+                            
+                          </td>
+                      </tr>
+                      <tr>
                         <td *ngIf="!stationaryApproved" style="border: none;"></td>
-                        <td style="border: none;"></td>
-                        <td style="border: none;"></td>
-                        <td style="border: none;"></td>
-                        <td style="border: none;"></td>
-                        <td style="background-color: yellow;">
-                                Total Cost
-                        </td>
-                        <td style="background-color: yellow;">
-                                {{stationaryTotalValue | currency:'INR'}}
-                        </td>
-                    </tr>
-                </tbody>
-                 
-                
-              </table>
-              </div>
-            
-            
-              <div class="row r-m-0" style="margin-top: 20px;">
-                  <!-- <div class="col-md-6 c-p-0"> -->
-                    <div [ngClass]="attachmentFilesStationary.length && stationaryApproved?'col-md-6 c-p-0':'col-md-12 c-p-0'">
-                    <div class="dynamic-common-form">
-                      <label class="dynamic-label" for="remarks">Requirement Description </label>
-                      <textarea id="remarks" rows="6" cols="30" disabled [(ngModel)]="stationaryReasonOfRequest" style="height: auto;"></textarea>
-                    </div>
-                  </div>
+                          <td *ngIf="!stationaryApproved" style="border: none;"></td>
+                          <td style="border: none;"></td>
+                          <td style="border: none;"></td>
+                          <td style="border: none;"></td>
+                          <td style="border: none;"></td>
+                          <td style="background-color: yellow;">
+                                  Total Cost
+                          </td>
+                          <td style="background-color: yellow;">
+                                  {{stationaryTotalValue | indianCurrency}}
+                          </td>
+                      </tr>
+                  </tbody>
                    
-          
-          
-                  <div class="col-md-6 c-p-0" *ngIf="attachmentFilesStationary.length && stationaryApproved">
-                      
-                    <div class="card-element expanded-element">
-                      <div class="row stats">
-                        
-                        <div class="col-sm-12 col-md-12">
                   
-                          <div class="row">
-                            <div class="col-md-12">
+                </table>
+                </div>
               
-                              <div class="row">
-                                <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center">
-                                  <div class="col-md-122">
-                                    <div class="body">
-                                      <div class="custom-col-scroll">
-                                        <div class="rowertyuiop" style="margin-right: 10px; margin-left: 10px;">
-                                          <div class="" *ngFor="let image of attachmentFilesStationary;let i= index" style="margin-right: 10px; margin-left: 10px;">
-                                            <div class="custom-box-inner" style="min-height: 127px;">
-                                             
-                                              
-                                              <img [src]="image?.blob" width="100" height="100"
-                                                style="padding:5px;cursor: pointer;"
-                                                (click)="showImageStationaryCarousel(attachmentFilesStationary,i)"
-                                                *ngIf="image.type == 'jpg' || image.type == 'jpeg' || image.type == 'png'">
               
-                                              <img src="assets/img/pdf.webp" width="100" height="100"
-                                                style="padding:5px;cursor: pointer;"
-                                                (click)="showImageStationaryCarousel(attachmentFilesStationary,i)" *ngIf="image.type == 'pdf'">
-              
-                                              <img src="assets/img/doc.png" width="100" height="100"
-                                                style="padding:5px;cursor: pointer;"
-                                                (click)="showImageStationaryCarousel(attachmentFilesStationary,i)"
-                                                *ngIf="image.type == 'doc' || image.type == 'docx'">
-                                                <i (click)="downloadFile(image.name)"  style="cursor: pointer;position: absolute;bottom: 1px;margin: auto;left: 0px;right: 0px;" class="fas fa-arrow-circle-down"></i>
+                <div class="row r-m-0" style="margin-top: 20px;">
+                    <!-- <div class="col-md-6 c-p-0"> -->
+                      <div [ngClass]="attachmentFilesStationary.length && stationaryApproved?'col-md-6 c-p-0':'col-md-12 c-p-0'">
+                      <div class="dynamic-common-form">
+                        <label class="dynamic-label" for="remarks">Requirement Description </label>
+                        <textarea id="remarks" rows="6" cols="30" disabled [(ngModel)]="stationaryReasonOfRequest" style="height: auto;"></textarea>
+                      </div>
+                    </div>
+                     
+            
+            
+                    <div class="col-md-6 c-p-0" *ngIf="attachmentFilesStationary.length && stationaryApproved">
+                        
+                      <div class="card-element expanded-element">
+                        <div class="row stats">
+                          
+                          <div class="col-sm-12 col-md-12">
+                    
+                            <div class="row">
+                              <div class="col-md-12">
+                
+                                <div class="row">
+                                  <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center">
+                                    <div class="col-md-122">
+                                      <div class="body">
+                                        <div class="custom-col-scroll">
+                                          <div class="rowertyuiop" style="margin-right: 10px; margin-left: 10px;">
+                                            <div class="" *ngFor="let image of attachmentFilesStationary;let i= index" style="margin-right: 10px; margin-left: 10px;">
+                                              <div class="custom-box-inner" style="min-height: 127px;">
+                                               
+                                                
+                                                <img [src]="image?.blob" width="100" height="100"
+                                                  style="padding:5px;cursor: pointer;"
+                                                  (click)="showImageStationaryCarousel(attachmentFilesStationary,i)"
+                                                  *ngIf="image.type == 'jpg' || image.type == 'jpeg' || image.type == 'png'">
+                
+                                                <img src="assets/img/pdf.webp" width="100" height="100"
+                                                  style="padding:5px;cursor: pointer;"
+                                                  (click)="showImageStationaryCarousel(attachmentFilesStationary,i)" *ngIf="image.type == 'pdf'">
+                
+                                                <img src="assets/img/doc.png" width="100" height="100"
+                                                  style="padding:5px;cursor: pointer;"
+                                                  (click)="showImageStationaryCarousel(attachmentFilesStationary,i)"
+                                                  *ngIf="image.type == 'doc' || image.type == 'docx'">
+                                                  <i (click)="downloadFile(image.name)"  style="cursor: pointer;position: absolute;bottom: 1px;margin: auto;left: 0px;right: 0px;" class="fas fa-arrow-circle-down"></i>
+                                              </div>
                                             </div>
                                           </div>
                                         </div>
                                       </div>
+                                     
                                     </div>
-                                   
                                   </div>
                                 </div>
-                              </div>
-              
-              
-                            </div>
-                           
-                            
-                          </div>
-                        </div>
-                      </div>
-                      
-                    </div>
-                  </div>
-            
-               
-                  
-              </div>  
-            </div>
-
-
-        </div>
-    </div>
-</div>
-
-    </div>
-</div>
-
-<div class="custome-table five" *ngIf="!pendingStationary">
-  <div class="custome-table-b">
-  <div class="custom-table-scroll tiopkl">
-  <table *ngIf="tableData.length;">
-      <thead>
-          <tr>
-              <th *ngFor="let item of tableHeader;">
-                  {{item}}
-              </th>
-              
-          </tr>
-      </thead>
-      <tbody>
-          <tr *ngFor="let item of tableData;let i=index;">
-              <td *ngFor="let itemdata of item | keyvalue;">    
-                      <span>
-                        {{itemdata.value}}
-                  <!-- <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" disabled value="{{itemdata.value}}"> -->
-                  <b style="padding-left: 5px;">
-
-                  <i class='fas fa-info-circle' (click)="viewConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="3Sub Category"'></i>
-
-                  </b>
-                </span>
-              </td>
-          </tr>
-          <tr *ngIf="showTotalCostRow">
-              <td style="border: none;"></td>
-              <td style="border: none;"></td>
-             <td style="border: none;"></td>
-              <td *ngIf="tableHeader.length==6" style="border: none;"></td>
-              <td style="background-color: yellow;">
-                      Total Cost
-              </td>
-              <td style="background-color: yellow;">
-                      {{totalValue | currency:'INR'}}
-              </td>
-          </tr>
-      </tbody>
-  </table>
-</div>
-  <div class="row r-m-0">
-      <!-- <div class="col-md-7 c-p-0"> -->
-        <div [ngClass]="attachmentFiles.length?'col-md-7 c-p-0':'col-md-12 c-p-0'">
-        <div class="dynamic-common-form">
-          <label class="dynamic-label" for="remarks">Requirement Description<span class="star">*</span> </label>
-          <textarea id="remarks" rows="6" disabled [(ngModel)]="reasonOfRequest" style="height: auto;"></textarea>
-        </div>
-      </div>
-
-
-      <div class="col-md-5" *ngIf="attachmentFiles.length">
-        <div class="card-element expanded-element">
-          <div class="row stats">
-            
-            <div class="col-sm-12 col-md-12">              
-
-              <div class="row">
-                <div class="col-md-12">                  
-                  
-                  <div class="row">
-                    <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center">
-                      <div class="col-md-122">
-                        <div class="body">
-                          <div class="custom-col-scroll">
-                            <div class="rowertyuiop">
-                              <div class="" *ngFor="let image of attachmentFiles;let i= index" style="margin-right: 10px; margin-left: 10px;">
-                                <div class="custom-box-inner" style="min-height: 127px;">                                 
-                                  
-                                  <img [src]="image?.blob" width="100" height="100"
-                                    style="padding:5px;cursor: pointer;"
-                                    (click)="showImageCarousel(attachmentFiles,i)"
-                                    *ngIf="image.type == 'jpg' || image.type == 'jpeg' || image.type == 'png'">
-
-                                  <img src="assets/img/pdf.webp" width="100" height="100"
-                                    style="padding:5px;cursor: pointer;"
-                                    (click)="showImageCarousel(attachmentFiles,i)" *ngIf="image.type == 'pdf'">
-
-                                  <img src="assets/img/doc.png" width="100" height="100"
-                                    style="padding:5px;cursor: pointer;"
-                                    (click)="showImageCarousel(attachmentFiles,i)"
-                                    *ngIf="image.type == 'doc' || image.type == 'docx'">
-                                    <i (click)="downloadFile(image.name)"  style="cursor: pointer;position: absolute;bottom: 1px;margin: auto;left: 0px;right: 0px;" class="fas fa-arrow-circle-down"></i>
-                                </div>
-
-                              </div>                              
-                            </div>
-                          </div>
-                        </div>
-                       
-                      </div>
-                    </div>
-                  </div>
-
-
-                </div>
-               
                 
+                
+                              </div>
+                             
+                              
+                            </div>
+                          </div>
+                        </div>
+                        
+                      </div>
+                    </div>
+              
+                 
+                    
+                </div>  
               </div>
-            </div>
-          </div>
-          
-        </div>
-        
-
+  
+  
+          <!-- </div> -->
+      <!-- </div> -->
+  </div>
+  
       </div>
-      <!-- <div class="col-md-12" *ngIf="showEmployeesField">
-        <div class="dynamic-common-form">
-          <label for="name" class="dynamic-label">Employee Name<span class="star">*</span> </label>
-          <textarea id="name" rows="2" disabled [(ngModel)]="employeeNames" style="height: auto;"></textarea>
-      </div>
-      </div> -->
   </div>
-
-  <!-- <button class="btn btn-outline-default" type="button" (click)="onCancelClick()">Cancel</button> -->
-
-</div>
-
-</div>
-<div class="custom-btn-btm">
-  <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
- </div>
-
-</div>
-
-
-
-<!---------------------------------Raise Request------------------------------>
-
-<div *ngIf="showRaiseRequest">
-
-<div class="row"  *ngIf="!showArrowData">
-  <div class="col-md-10">
-    <div class="custom-form-raise-m">
-    <app-dynamic-form #dropdownForm [formField]="formFieldDropdownArray" class="form-dynamic">
-    </app-dynamic-form>
-  </div>
-  </div>
-  <div class="col-md-2 add-btn-sc" *ngIf="!hideAddBtn">
-    <button (click)="raiseProcurement()"  type="button" class="main-btn dynamic-button" style="padding: 8px 15px;">
-      <i class="fas fa-plus-circle"></i>
-      <span>Add</span>
-    </button>
-  </div>
-  <div class="col-md-2 add-btn-sc" *ngIf="hideAddBtn && !editRaisedRequest">
-    <button (click)="requestRaised=false;typeRaiseRequest=0; dropdownForm.newForm.controls['category'].enable(); dropdownForm.newForm.controls['location'].enable(); dropdownForm.newForm.reset();hideAddBtn= !hideAddBtn;"  type="button" class="cancel-btn dynamic-button" style="padding: 8px 15px;">
-      <i class="fas fa-sync" style="margin-right: 5px; font-size: 12px;"></i>
-      <span>Reset</span>
-    </button>
-  </div>
-</div>
-
-<div class="row"  *ngIf="headerData.length">
-  <!-- <div class="col-md-2">
-    <label style="font-size: 13px;font-weight: 600;">
-      Tentative approval hierarchy
-    </label>
-  </div> -->
-  <div class="col-md-12">   
-   
-    <ul class="stepper" style="height: 32px;">
-      <span *ngFor="let item of headerData;let i=index;">
-        <li class="stepper__item" [ngStyle]="{'-webkit-clip-path': i==0 ? 'polygon(0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%)' : '' }" style="height: 32px;" [ngClass]="currentArrow==i?'current':''">
-           Level {{i+1}} - {{item}} {{i == 0 ? '(HOD)' : '(BU)'}}
-        </li>
-      </span>
-      <!-- <li class="stepper__item" [ngStyle]="{'-webkit-clip-path': i==0 ? 'polygon(0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%)' : '', 'background': currentArrow == 2 ? '#1ABB9C': '' }" style="height: 32px;width: 270px;">
-        3. Approved
-      </li> -->
-    </ul>
-  </div>
-</div>
-
-<div class="custome-table six" *ngIf="requestRaised">
-  <div class="custom-n-ghjg">
-    <div class="custom-table-scroll">
+  
+  <div class="custome-table five" *ngIf="!pendingStationary">
+    <div class="custome-table-b">
+    <div class="custom-table-scroll tiopkl">
     <table *ngIf="tableData.length;">
         <thead>
             <tr>
-              <th>
-                Action
-              </th>
                 <th *ngFor="let item of tableHeader;">
                     {{item}}
                 </th>
@@ -928,213 +763,399 @@
         </thead>
         <tbody>
             <tr *ngFor="let item of tableData;let i=index;">
-              <td>
-                <i title="delete this item" style="padding: 6px 10px;" (click)="deleteItem(i)" class="fas fa-trash-alt"></i>
-              </td>
                 <td *ngFor="let itemdata of item | keyvalue;">    
-                         <span>   
-                          <label style="text-align: center;" *ngIf='itemdata.key!="5Unit"'>
-                            {{itemdata.value}}
-                          </label> 
-
-                    <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onInputChange($event,$event.target.value,i,itemdata.key)" maxlength="4" [disabled]='itemdata.key!="5Unit"' (keydown.space)="$event.preventDefault()" *ngIf='itemdata.key=="5Unit"' value="{{itemdata.value}}">
-
-                    <b style="padding-left:5px;">
+                        <span *ngIf='itemdata.key!="5Value" && itemdata.key!="7Total Cost"'>
+                          {{itemdata.value}}
+                          
+                    <b style="padding-left: 5px;">
+  
                     <i class='fas fa-info-circle' (click)="viewConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="3Sub Category"'></i>
+  
                     </b>
                   </span>
 
-                  <!-- <span *ngIf="itemdata.key=='44Config'">
-                    <i class='fas fa-info-circle' [pTooltip]="itemdata.value" [escape]="false"></i>
-                </span> -->
-                    
+                  <span *ngIf='itemdata.key=="5Value" || itemdata.key=="7Total Cost"'>
+                    {{itemdata.value | indianCurrency}}
+                    </span>
+                  
+
                 </td>
             </tr>
             <tr *ngIf="showTotalCostRow">
                 <td style="border: none;"></td>
                 <td style="border: none;"></td>
-                <td style="border: none;"></td>
-                <td style="border: none;"></td>
-                <td style="border: none;"></td>
-
-                <td *ngIf="tableHeader.length==7" style="border: none;"></td>
+               <td style="border: none;"></td>
+                <td *ngIf="tableHeader.length==6" style="border: none;"></td>
                 <td style="background-color: yellow;">
                         Total Cost
                 </td>
                 <td style="background-color: yellow;">
-                        {{totalValue | currency:'INR'}}
+                        {{totalValue | indianCurrency}}
                 </td>
             </tr>
         </tbody>
     </table>
   </div>
-
-    <div class="remarks-upload-section">
-    <div class="row">
-        <div class="col-md-8">
+    <div class="row r-m-0">
+        <!-- <div class="col-md-7 c-p-0"> -->
+          <div [ngClass]="attachmentFiles.length?'col-md-7 c-p-0':'col-md-12 c-p-0'">
           <div class="dynamic-common-form">
-            <label class="dynamic-label" for="remarks" class="dynamic-label">Requirement Description<span class="star">*</span> </label>
-            <textarea id="remarks" rows="6" [(ngModel)]="reasonOfRequest" style="height: 130px;"></textarea>
-            <span *ngIf="reasonRequired && !reasonOfRequest" style="color: #c02f24;font-size: 11px;">Requirement Description is mandatory</span>
+            <label class="dynamic-label" for="remarks">Requirement Description<span class="star">*</span> </label>
+            <textarea id="remarks" rows="6" disabled [(ngModel)]="reasonOfRequest" style="height: auto;"></textarea>
+          </div>
         </div>
-      </div>
-        <div class="col-md-4">
-            <div class="upload-inn-section" >
-              <div class="fileUpload">
-                <span><i class="fas fa-plus"></i></span>
-                <input type="file" class="upload" multiple (change)="onSelectFile($event)" onclick="this.value=null;">
-                 <p><!--{{fileDetails}}--> 
-                  <!-- Drag files here or <b>Browse</b> for attachments -->
-                  browse/click on plus button for attachment
-                 </p> 
-                 <div class="file-scroll">
-                <mat-chip-list #chipList aria-label="Fruit selection" *ngIf="propertyAttachments && propertyAttachments.length">
-                  <mat-chip *ngFor="let file of propertyAttachments; let i=index;" [removable]="true" (removed)="remove(i)">
-                    {{file.name?file.name:file}}
-                    <mat-icon matChipRemove>
-                      cancel
-                       <!-- <i class="fas fa-times-circle"></i> -->
-                       </mat-icon>
-                  </mat-chip>
-                </mat-chip-list>
+  
+  
+        <div class="col-md-5" *ngIf="attachmentFiles.length">
+          <div class="card-element expanded-element">
+            <div class="row stats">
+              
+              <div class="col-sm-12 col-md-12">              
+  
+                <div class="row">
+                  <div class="col-md-12">                  
+                    
+                    <div class="row">
+                      <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center">
+                        <div class="col-md-122">
+                          <div class="body">
+                            <div class="custom-col-scroll">
+                              <div class="rowertyuiop">
+                                <div class="" *ngFor="let image of attachmentFiles;let i= index" style="margin-right: 10px; margin-left: 10px;">
+                                  <div class="custom-box-inner" style="min-height: 127px;">                                 
+                                    
+                                    <img [src]="image?.blob" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="showImageCarousel(attachmentFiles,i)"
+                                      *ngIf="image.type == 'jpg' || image.type == 'jpeg' || image.type == 'png'">
+  
+                                    <img src="assets/img/pdf.webp" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="showImageCarousel(attachmentFiles,i)" *ngIf="image.type == 'pdf'">
+  
+                                    <img src="assets/img/doc.png" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="showImageCarousel(attachmentFiles,i)"
+                                      *ngIf="image.type == 'doc' || image.type == 'docx'">
+                                      <i (click)="downloadFile(image.name)"  style="cursor: pointer;position: absolute;bottom: 1px;margin: auto;left: 0px;right: 0px;" class="fas fa-arrow-circle-down"></i>
+                                  </div>
+  
+                                </div>                              
+                              </div>
+                            </div>
+                          </div>
+                         
+                        </div>
+                      </div>
+                    </div>
+  
+  
+                  </div>
+                 
+                  
+                </div>
               </div>
             </div>
-                  </div>
+            
+          </div>
+          
+  
         </div>
-        <!-- <div class="col-md-12" *ngIf="showEmployeesField" style="margin-top:10px">
+        <!-- <div class="col-md-12" *ngIf="showEmployeesField">
           <div class="dynamic-common-form">
             <label for="name" class="dynamic-label">Employee Name<span class="star">*</span> </label>
-            <textarea id="name" rows="2" [(ngModel)]="employeeNames" style="height: auto;"></textarea>
-            <span *ngIf="employeeNamesRequired && !employeeNames" style="color: #c02f24;font-size: 11px;">Employee Name is required</span>
+            <textarea id="name" rows="2" disabled [(ngModel)]="employeeNames" style="height: auto;"></textarea>
         </div>
         </div> -->
     </div>
-</div>
-</div>
+  
+    <!-- <button class="btn btn-outline-default" type="button" (click)="onCancelClick()">Cancel</button> -->
+  
+  </div>
+  
+  </div>
   <div class="custom-btn-btm">
-  <button type="button" (click)="apihitting?'':onFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Submit'}} </button> 
-  <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
-</div>
-</div>
-</div>
+    <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
+   </div>
+  
+  </div>
+  
+  
+  
+  <!---------------------------------Raise Request------------------------------>
+  
+  <div *ngIf="showRaiseRequest">
+  
+  <div class="row"  *ngIf="!showArrowData">
+    <div class="col-md-10">
+      <div class="custom-form-raise-m">
+      <app-dynamic-form #dropdownForm [formField]="formFieldDropdownArray" class="form-dynamic">
+      </app-dynamic-form>
+    </div>
+    </div>
+    <div class="col-md-2 add-btn-sc" *ngIf="!hideAddBtn">
+      <button (click)="raiseProcurement()"  type="button" class="main-btn dynamic-button" style="padding: 8px 15px;">
+        <i class="fas fa-plus-circle"></i>
+        <span>Add</span>
+      </button>
+    </div>
+    <div class="col-md-2 add-btn-sc" *ngIf="hideAddBtn && !editRaisedRequest">
+      <button (click)="requestRaised=false;typeRaiseRequest=0; dropdownForm.newForm.controls['category'].enable(); dropdownForm.newForm.controls['location'].enable(); dropdownForm.newForm.reset();hideAddBtn= !hideAddBtn;"  type="button" class="cancel-btn dynamic-button" style="padding: 8px 15px;">
+        <i class="fas fa-sync" style="margin-right: 5px; font-size: 12px;"></i>
+        <span>Reset</span>
+      </button>
+    </div>
+  </div>
+  
+  <div class="row"  *ngIf="headerData.length">
+    <!-- <div class="col-md-2">
+      <label style="font-size: 13px;font-weight: 600;">
+        Tentative approval hierarchy
+      </label>
+    </div> -->
+    <div class="col-md-12">   
+     
+      <ul class="stepper" style="height: 32px;">
+        <span *ngFor="let item of headerData;let i=index;">
+          <li class="stepper__item" [ngStyle]="{'-webkit-clip-path': i==0 ? 'polygon(0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%)' : '' }" style="height: 32px;" [ngClass]="currentArrow==i?'current':''">
+             Level {{i+1}} - {{item}} {{i == 0 ? '(HOD)' : '(BU)'}}
+          </li>
+        </span>
+        <!-- <li class="stepper__item" [ngStyle]="{'-webkit-clip-path': i==0 ? 'polygon(0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%)' : '', 'background': currentArrow == 2 ? '#1ABB9C': '' }" style="height: 32px;width: 270px;">
+          3. Approved
+        </li> -->
+      </ul>
+    </div>
+  </div>
+  
+  <div class="custome-table six" *ngIf="requestRaised">
+    <div class="custom-n-ghjg">
+      <div class="custom-table-scroll">
+      <table *ngIf="tableData.length;">
+          <thead>
+              <tr>
+                <th>
+                  Action
+                </th>
+                  <th *ngFor="let item of tableHeader;">
+                      {{item}}
+                  </th>
+                  
+              </tr>
+          </thead>
+          <tbody>
+              <tr *ngFor="let item of tableData;let i=index;">
+                <td>
+                  <i title="delete this item" style="padding: 6px 10px;" (click)="deleteItem(i)" class="fas fa-trash-alt"></i>
+                </td>
+                  <td *ngFor="let itemdata of item | keyvalue;">    
+                           <span>   
+                            <label style="text-align: center;" *ngIf='itemdata.key!="5Unit" && itemdata.key!="4Value" && itemdata.key!="6Total Cost"'>
+                              {{itemdata.value}}
+                            </label> 
 
-
-
-<!--------------------------------Approver History------------------------------->
-
-<p-dialog [blockScroll]=true [(visible)]="historyDisplay" header="Approval History" [modal]="true" [responsive]="true" [style]="{width: '1000px', minWidth: '200px'}">
-  <div class="custome-table seven" style="height: auto;">
-    <div class="custom-table-scroll tiopkl">
-    <table>
-      <thead>
-          <tr>
-              <th>
-                 Approver Name
-              </th>
-              <th>
-                Approval Date
+                            <label style="text-align: center;" *ngIf='itemdata.key=="4Value" || itemdata.key=="6Total Cost"'>
+                              {{itemdata.value | indianCurrency}}
+                            </label> 
+  
+                      <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onInputChange($event,$event.target.value,i,itemdata.key)" maxlength="4" [disabled]='itemdata.key!="5Unit"' (keydown.space)="$event.preventDefault()" *ngIf='itemdata.key=="5Unit"' value="{{itemdata.value}}">
+  
+                      <b style="padding-left:5px;">
+                      <i class='fas fa-info-circle' (click)="viewConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="3Sub Category"'></i>
+                      </b>
+                    </span>
+  
+                    <!-- <span *ngIf="itemdata.key=='44Config'">
+                      <i class='fas fa-info-circle' [pTooltip]="itemdata.value" [escape]="false"></i>
+                  </span> -->
+                      
+                  </td>
+              </tr>
+              <tr *ngIf="showTotalCostRow">
+                  <td style="border: none;"></td>
+                  <td style="border: none;"></td>
+                  <td style="border: none;"></td>
+                  <td style="border: none;"></td>
+                  <td style="border: none;"></td>
+  
+                  <td *ngIf="tableHeader.length==7" style="border: none;"></td>
+                  <td style="background-color: yellow;">
+                          Total Cost
+                  </td>
+                  <td style="background-color: yellow;">
+                          {{totalValue | indianCurrency}}
+                  </td>
+              </tr>
+          </tbody>
+      </table>
+    </div>
+  
+      <div class="remarks-upload-section">
+      <div class="row">
+          <div class="col-md-8">
+            <div class="dynamic-common-form">
+              <label class="dynamic-label" for="remarks" class="dynamic-label">Requirement Description<span class="star">*</span> </label>
+              <textarea id="remarks" rows="6" [(ngModel)]="reasonOfRequest" style="height: 130px;"></textarea>
+              <span *ngIf="reasonRequired && !reasonOfRequest" style="color: #c02f24;font-size: 11px;">Requirement Description is mandatory</span>
+          </div>
+        </div>
+          <div class="col-md-4">
+              <div class="upload-inn-section" >
+                <div class="fileUpload">
+                  <span><i class="fas fa-plus"></i></span>
+                  <input type="file" class="upload" multiple (change)="onSelectFile($event)" onclick="this.value=null;">
+                   <p><!--{{fileDetails}}--> 
+                    <!-- Drag files here or <b>Browse</b> for attachments -->
+                    browse/click on plus button for attachment
+                   </p> 
+                   <div class="file-scroll">
+                  <mat-chip-list #chipList aria-label="Fruit selection" *ngIf="propertyAttachments && propertyAttachments.length">
+                    <mat-chip *ngFor="let file of propertyAttachments; let i=index;" [removable]="true" (removed)="remove(i)">
+                      {{file.name?file.name:file}}
+                      <mat-icon matChipRemove>
+                        cancel
+                         <!-- <i class="fas fa-times-circle"></i> -->
+                         </mat-icon>
+                    </mat-chip>
+                  </mat-chip-list>
+                </div>
+              </div>
+                    </div>
+          </div>
+          <!-- <div class="col-md-12" *ngIf="showEmployeesField" style="margin-top:10px">
+            <div class="dynamic-common-form">
+              <label for="name" class="dynamic-label">Employee Name<span class="star">*</span> </label>
+              <textarea id="name" rows="2" [(ngModel)]="employeeNames" style="height: auto;"></textarea>
+              <span *ngIf="employeeNamesRequired && !employeeNames" style="color: #c02f24;font-size: 11px;">Employee Name is required</span>
+          </div>
+          </div> -->
+      </div>
+  </div>
+  </div>
+    <div class="custom-btn-btm">
+    <button type="button" (click)="apihitting?'':onFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Submit'}} </button> 
+    <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
+  </div>
+  </div>
+  </div>
+  
+  
+  
+  <!--------------------------------Approver History------------------------------->
+  
+  <p-dialog [blockScroll]=true [(visible)]="historyDisplay" header="Approval History" [modal]="true" [responsive]="true" [style]="{width: '1000px', minWidth: '200px'}">
+    <div class="custome-table seven" style="height: auto;">
+      <div class="custom-table-scroll tiopkl">
+      <table>
+        <thead>
+            <tr>
+                <th>
+                   Approver Name
+                </th>
+                <th>
+                  Approval Date
+               </th>
+               <th>
+                Approver Level
              </th>
              <th>
-              Approver Level
+              Remark
            </th>
            <th>
-            Remark
+            Status
          </th>
-         <th>
-          Status
-       </th>
+            </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of approverTableData;">
+              <td>                       
+                {{item.name}}
+              </td>
+              <td>                       
+                {{item.date}}
+              </td>
+              <td>                       
+                {{item.level}}
+              </td>
+              <td>
+                {{item.remark}}
+              </td>
+              <td>
+                {{item.status}}
+              </td>
           </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let item of approverTableData;">
-            <td>                       
-              {{item.name}}
-            </td>
-            <td>                       
-              {{item.date}}
-            </td>
-            <td>                       
-              {{item.level}}
-            </td>
-            <td>
-              {{item.remark}}
-            </td>
-            <td>
-              {{item.status}}
-            </td>
-        </tr>
+         
+      </tbody>
        
-    </tbody>
-     
-    
-  </table>
-</div>
-</div>
-</p-dialog>
-
-
-
-<p-dialog [blockScroll]=true [(visible)]="configurationDisplay" header="Configuration" [modal]="true" [responsive]="true" [style]="{width: '800px', minWidth: '200px'}">
-
-
-  <div class="custome-table seven" style="height: auto;">
-    <div class="custom-table-scroll tiopkl">
-      <angular-editor [(ngModel)]="subCatConfiguration" [config]="editorConfig"  [disabled]="true"></angular-editor>
-      <!-- {{subCatConfiguration}} -->
-
-</div>
-</div>
-</p-dialog>
-
-
-
-<p-dialog [blockScroll]=true [(visible)]="attachmentDisplay" [contentStyle]="{'max-height':'350px'}" [positionTop]="90" header="Attachments" [modal]="true" [responsive]="true"
-  [maximizable]="true" [style]="{width: '80%', minWidth: '200px'}"
-  (onHide)="attachmentDisplay = false;carouselOptions['startPosition']=0"
-  [contentStyle]="{'max-height':'565px','overflow-y':'auto','min-height' : '565px'}">
-  <div style="margin-top:10px">
-    <div class="img-in-section cart-images">
-      <owl-carousel [options]="carouselOptions" [items]="candidateAttachments" [carouselClasses]="['owl-theme','sliding']"
-        *ngIf="candidateAttachments.length">
-        <div class="item-video" *ngFor="let image of candidateAttachments;let i= index">
-          <object typemustmatch='false' [data]="image || 'assets/img/noattachment.jpg'"
-            style="width:100%;height:460px !important;min-height:460px !important">
-          </object>
-        </div>
-      </owl-carousel>
-      <div *ngIf="!candidateAttachments.length">
-        <div class="alert alert-danger display-flex justify-content-center"
-          style="font-size: 13px;padding: .25rem 1.25rem;margin-bottom: 0px;">
-          No Attachments Available!
+      
+    </table>
+  </div>
+  </div>
+  </p-dialog>
+  
+  
+  
+  <p-dialog [blockScroll]=true [(visible)]="configurationDisplay" header="Configuration" [modal]="true" [responsive]="true" [style]="{width: '800px', minWidth: '200px'}">
+  
+  
+    <div class="custome-table seven" style="height: auto;">
+      <div class="custom-table-scroll tiopkl">
+        <angular-editor [(ngModel)]="subCatConfiguration" [config]="editorConfig"  [disabled]="true"></angular-editor>
+        <!-- {{subCatConfiguration}} -->
+  
+  </div>
+  </div>
+  </p-dialog>
+  
+  
+  
+  <p-dialog [blockScroll]=true [(visible)]="attachmentDisplay" [contentStyle]="{'max-height':'350px'}" [positionTop]="90" header="Attachments" [modal]="true" [responsive]="true"
+    [maximizable]="true" [style]="{width: '80%', minWidth: '200px'}"
+    (onHide)="attachmentDisplay = false;carouselOptions['startPosition']=0"
+    [contentStyle]="{'max-height':'565px','overflow-y':'auto','min-height' : '565px'}">
+    <div style="margin-top:10px">
+      <div class="img-in-section cart-images">
+        <owl-carousel [options]="carouselOptions" [items]="candidateAttachments" [carouselClasses]="['owl-theme','sliding']"
+          *ngIf="candidateAttachments.length">
+          <div class="item-video" *ngFor="let image of candidateAttachments;let i= index">
+            <object typemustmatch='false' [data]="image || 'assets/img/noattachment.jpg'"
+              style="width:100%;height:460px !important;min-height:460px !important">
+            </object>
+          </div>
+        </owl-carousel>
+        <div *ngIf="!candidateAttachments.length">
+          <div class="alert alert-danger display-flex justify-content-center"
+            style="font-size: 13px;padding: .25rem 1.25rem;margin-bottom: 0px;">
+            No Attachments Available!
+          </div>
         </div>
       </div>
+      
     </div>
-    
-  </div>
-</p-dialog>
-
-
-<p-dialog [blockScroll]=true [(visible)]="attachmentStationaryDisplay" [contentStyle]="{'max-height':'350px'}" header="Attachments" [modal]="true" [responsive]="true"
-  [maximizable]="true" [style]="{width: '80%', minWidth: '200px'}"
-  (onHide)="attachmentStationaryDisplay = false;carouselOptions['startPosition']=0"
-  [contentStyle]="{'max-height':'565px','overflow-y':'auto','min-height' : '565px'}">
-  <div style="margin-top:10px">
-    <div class="img-in-section cart-images">
-      <owl-carousel [options]="carouselOptions" [items]="stationaryApprovedAttachments" [carouselClasses]="['owl-theme','sliding']"
-        *ngIf="stationaryApprovedAttachments.length">
-        <div class="item-video" *ngFor="let image of stationaryApprovedAttachments;let i= index">
-          <object typemustmatch='false' [data]="image || 'assets/img/noattachment.jpg'"
-            style="width:100%;height:460px !important;min-height:460px !important">
-          </object>
-        </div>
-      </owl-carousel>
-      <div *ngIf="!stationaryApprovedAttachments.length">
-        <div class="alert alert-danger display-flex justify-content-center"
-          style="font-size: 13px;padding: .25rem 1.25rem;margin-bottom: 0px;">
-          No Attachments Available!
+  </p-dialog>
+  
+  
+  <p-dialog [blockScroll]=true [(visible)]="attachmentStationaryDisplay" [contentStyle]="{'max-height':'350px'}" header="Attachments" [modal]="true" [responsive]="true"
+    [maximizable]="true" [style]="{width: '80%', minWidth: '200px'}"
+    (onHide)="attachmentStationaryDisplay = false;carouselOptions['startPosition']=0"
+    [contentStyle]="{'max-height':'565px','overflow-y':'auto','min-height' : '565px'}">
+    <div style="margin-top:10px">
+      <div class="img-in-section cart-images">
+        <owl-carousel [options]="carouselOptions" [items]="stationaryApprovedAttachments" [carouselClasses]="['owl-theme','sliding']"
+          *ngIf="stationaryApprovedAttachments.length">
+          <div class="item-video" *ngFor="let image of stationaryApprovedAttachments;let i= index">
+            <object typemustmatch='false' [data]="image || 'assets/img/noattachment.jpg'"
+              style="width:100%;height:460px !important;min-height:460px !important">
+            </object>
+          </div>
+        </owl-carousel>
+        <div *ngIf="!stationaryApprovedAttachments.length">
+          <div class="alert alert-danger display-flex justify-content-center"
+            style="font-size: 13px;padding: .25rem 1.25rem;margin-bottom: 0px;">
+            No Attachments Available!
+          </div>
         </div>
       </div>
+      
     </div>
-    
-  </div>
-</p-dialog>
+  </p-dialog>
