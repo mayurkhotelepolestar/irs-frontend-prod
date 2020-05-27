@@ -1703,12 +1703,14 @@ this.stationaryApiData.push(obj2);
     if(key=="5Unit"){
       this.stationaryApiData[index].unit=value;
       // console.log("iss",value,index,key);
+      var regex = new RegExp(/^[0-9]*$/);
       if(event && event.inputType && event.inputType=="insertFromPaste"){
-        event.target.value = ""; 
-        return false;
+        if(!(regex.test(value))) {
+          event.target.value = ""; 
+          return false;
+        }
       }
   
-      var regex = new RegExp(/^[0-9]*$/);
       if(!(regex.test(value))) {
         event.target.value = ""; 
         return false;
@@ -1722,12 +1724,14 @@ this.stationaryApiData.push(obj2);
     else if(key=="6Cost Per Unit"){
       this.stationaryApiData[index].value=value;
       // console.log("iss",value,index,key);
-      if(event && event.inputType && event.inputType=="insertFromPaste"){
-        event.target.value = ""; 
-        return false;
-      }
-  
       var regex = new RegExp(/^[0-9]*$/);
+      if(event && event.inputType && event.inputType=="insertFromPaste"){
+        if(!(regex.test(value))) {
+          event.target.value = ""; 
+          return false;
+        }
+      }
+        
       if(!(regex.test(value))) {
         event.target.value = ""; 
         return false;
@@ -1773,25 +1777,29 @@ this.stationaryApiData.push(obj2);
 
   onStationaryKeyPress(event,value,index,key){    
     if(key=="6Cost Per Unit"){
+      var regex = new RegExp(/^[0-9]*$/);      
       if(event && event.inputType && event.inputType=="insertFromPaste"){
-        event.target.value = ""; 
-        return false;
+        if(!(regex.test(value))) {
+          event.target.value = ""; 
+          return false;
+        }        
       }
-      var regex = new RegExp(/^[0-9]*$/);
-      if(!(regex.test(value))) {
+      else if(!(regex.test(value))) {
         event.target.value = event.target.value.slice(0, -1);
         return false;
       }     
     }
   }
 
-  onKeyPress(event,value,index,key){    
+  onKeyPress(event,value,index,key){  
+    var regex = new RegExp(/^[0-9]*$/);  
     if(event && event.inputType && event.inputType=="insertFromPaste"){
-      event.target.value = ""; 
-      return false;
-    }
-    var regex = new RegExp(/^[0-9]*$/);
-    if(!(regex.test(value))) {
+      if(!(regex.test(value))) {
+        event.target.value = ""; 
+        return false;
+      }
+    }    
+   else if(!(regex.test(value))) {
       event.target.value = event.target.value.slice(0, -1);
       return false;
     }     
@@ -1800,12 +1808,14 @@ this.stationaryApiData.push(obj2);
   onInputChange(event,value,index,key){
     this.apiData[index].unit=value;
     // console.log("iss",value,index,key);
+    var regex = new RegExp(/^[0-9]*$/);
     if(event && event.inputType && event.inputType=="insertFromPaste"){
-      event.target.value = ""; 
-      return false;
+      if(!(regex.test(value))) {
+        event.target.value = ""; 
+        return false;
+      }
     }
 
-    var regex = new RegExp(/^[0-9]*$/);
     if(!(regex.test(value))) {
       event.target.value = ""; 
       return false;
