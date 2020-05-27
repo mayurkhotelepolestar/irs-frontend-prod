@@ -212,19 +212,31 @@
                       <td *ngFor="let itemdata of item | keyvalue;">    
                                <span>   
                                 
-                                <label *ngIf='(itemdata.key!="3Value" && itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks" && itemdata.key!="7Total Cost")'>
+                                <label *ngIf='(itemdata.key!="3Value" && itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="84Remarks" && itemdata.key!="7Total Cost")'>
                                   {{itemdata.value}}
                                 </label>
 
                                 <label *ngIf='(itemdata.key=="3Value" || itemdata.key=="7Total Cost")'>
                                   {{itemdata.value | indianCurrency}}
                                 </label>
-                                
-                          <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" *ngIf='(itemdata.key=="4Remarks")' (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||(stationaryApproved && !costAdmin2Approval) || reviewCompleted' value="{{itemdata.value}}" maxlength="200"> 
 
-                          <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" *ngIf='(itemdata.key=="6Cost Per Unit")' (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||(stationaryApproved && !costAdmin2Approval) || reviewCompleted' value="{{itemdata.value}}" (input)="onStationaryKeyPress($event,$event.target.value,i,itemdata.key)" maxlength="10"> 
+                                <label *ngIf='(itemdata.key=="84Remarks") && (reviewCompleted || (!isCurrentcostAdmin && !costAdmin2Approval))'>
+                                  {{itemdata.value}}
+                                </label>
+
+                                <label *ngIf='(itemdata.key=="6Cost Per Unit") && (reviewCompleted || (!isCurrentcostAdmin && !costAdmin2Approval))'>
+                                  {{itemdata.value}}
+                                </label>
+
+                                <label *ngIf='(itemdata.key=="5Unit") && (reviewCompleted || (!isCurrentcostAdmin && !costAdmin2Approval))'>
+                                  {{itemdata.value}}
+                                </label>
+                                
+                          <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" *ngIf='(itemdata.key=="84Remarks")&&(isCurrentcostAdmin || costAdmin2Approval) && !reviewCompleted' (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="6Cost Per Unit" && itemdata.key!="84Remarks")||(stationaryApproved && !costAdmin2Approval) || reviewCompleted' value="{{itemdata.value}}" maxlength="200"> 
+
+                          <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" *ngIf='(itemdata.key=="6Cost Per Unit")&&(isCurrentcostAdmin || costAdmin2Approval) && !reviewCompleted' (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="6Cost Per Unit" && itemdata.key!="84Remarks")||(stationaryApproved && !costAdmin2Approval) || reviewCompleted' value="{{itemdata.value}}" (input)="onStationaryKeyPress($event,$event.target.value,i,itemdata.key)" maxlength="9"> 
   
-                          <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" *ngIf='(itemdata.key=="5Unit")' (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit")||(stationaryApproved && !costAdmin2Approval) || reviewCompleted' value="{{itemdata.value}}" maxlength="4" (input)="onKeyPress($event,$event.target.value,i,itemdata.key)"> 
+                          <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" *ngIf='(itemdata.key=="5Unit")&&(isCurrentcostAdmin || costAdmin2Approval) && !reviewCompleted' (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit")||(stationaryApproved && !costAdmin2Approval) || reviewCompleted' value="{{itemdata.value}}" maxlength="4" (input)="onKeyPress($event,$event.target.value,i,itemdata.key)"> 
   
                           <b style="padding-left: 5px;">
                           <i class='fas fa-info-circle' (click)="viewStationaryConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="2Name"'></i>
@@ -243,7 +255,7 @@
                       <td style="border: none;"></td>
                       <td style="border: none;"></td>
                       <td style="border: none;"></td>
-                      <td style="border: none;"></td>            
+                      <!-- <td style="border: none;"></td>             -->
                       <td style="background-color: yellow;">
                               Total Cost
                       </td>
@@ -659,7 +671,7 @@
                           <td style="border: none;"></td>
                           <td style="border: none;"></td>
                           <td style="border: none;"></td>
-                          <td style="border: none;"></td>
+                          <!-- <td style="border: none;"></td> -->
                           <td style="background-color: yellow;">
                                   Total Cost
                           </td>
