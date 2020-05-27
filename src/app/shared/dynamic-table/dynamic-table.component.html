@@ -672,7 +672,7 @@
   </p-multiSelect>
 </p-overlayPanel> -->
 
-<p-dialog header="Add" [(visible)]="displayDialog" [responsive]="true" showEffect="fade" [modal]="true"
+<p-dialog class="custom-close" header="Add" [(visible)]="displayDialog" [responsive]="true" showEffect="fade" [modal]="true"
   [style]="{ minWidth: '400px',maxWidth:'700px'}" class="masterDialog" [maximizable]="true" *ngIf="displayDialog"
   [blockScroll]="true" [baseZIndex]="101" (onHide)="delete()">
   <div class="custom-scroll-p">

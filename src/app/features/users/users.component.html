@@ -2,7 +2,7 @@
 [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)"
 (onActionClick)="onActionClick($event)" [isRowWiseActionOptions]="true"  [isFilterRow]="true"></app-dynamic-table>
 
-<p-dialog [blockScroll]=true [(visible)]="display" [header]="edit?'Edit User':'Add User'" [modal]="true" [responsive]="true"
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="display" [header]="edit?'Edit User':'Add User'" [modal]="true" [responsive]="true"
     [style]="{width: '1000px', minWidth: '200px'}" [contentStyle]="{'max-height':'350px'}" (onHide)="onCancelClick($event)">
     <app-dynamic-form #form [formField]="formArr" class="form-dynamic" #form>
     </app-dynamic-form>

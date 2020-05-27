@@ -220,7 +220,7 @@
                                   {{itemdata.value | indianCurrency}}
                                 </label>
 
-                                <label *ngIf='(itemdata.key=="84Remarks") && (reviewCompleted || (!isCurrentcostAdmin && !costAdmin2Approval))'>
+                                <label style="max-width: 450px;" *ngIf='(itemdata.key=="84Remarks") && (reviewCompleted || (!isCurrentcostAdmin && !costAdmin2Approval))'>
                                   {{itemdata.value}}
                                 </label>
 
@@ -650,7 +650,10 @@
                                    <span *ngIf='itemdata.key!="6Cost Per Unit" && itemdata.key!="7Total Cost"'>    
                               <!-- <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="4Remarks")||stationaryApproved' value="{{itemdata.value}}">   -->
   
-                              {{itemdata.value}}
+                              <label style="max-width: 450px;">
+
+                                {{itemdata.value}}
+                              </label>
   
                               <b style="padding-left: 5px;;">
   
@@ -1060,7 +1063,7 @@
   
   <!--------------------------------Approver History------------------------------->
   
-  <p-dialog [blockScroll]=true [(visible)]="historyDisplay" header="Approval History" [modal]="true" [responsive]="true" [style]="{width: '1000px', minWidth: '200px'}">
+  <p-dialog class="custom-close" [blockScroll]=true [(visible)]="historyDisplay" header="Approval History" [modal]="true" [responsive]="true" [style]="{width: '1000px', minWidth: '200px'}">
     <div class="custome-table seven" style="height: auto;">
       <div class="custom-table-scroll tiopkl">
       <table>
@@ -1112,7 +1115,7 @@
   
   
   
-  <p-dialog [blockScroll]=true [(visible)]="configurationDisplay" header="Configuration" [modal]="true" [responsive]="true" [style]="{width: '800px', minWidth: '200px'}">
+  <p-dialog class="custom-close" [blockScroll]=true [(visible)]="configurationDisplay" header="Configuration" [modal]="true" [responsive]="true" [style]="{width: '800px', minWidth: '200px'}">
   
   
     <div class="custome-table seven" style="height: auto;">
@@ -1126,7 +1129,7 @@
   
   
   
-  <p-dialog [blockScroll]=true [(visible)]="attachmentDisplay" [contentStyle]="{'max-height':'350px'}" [positionTop]="90" header="Attachments" [modal]="true" [responsive]="true"
+  <p-dialog class="custom-close" [blockScroll]=true [(visible)]="attachmentDisplay" [contentStyle]="{'max-height':'350px'}" [positionTop]="90" header="Attachments" [modal]="true" [responsive]="true"
     [maximizable]="true" [style]="{width: '80%', minWidth: '200px'}"
     (onHide)="attachmentDisplay = false;carouselOptions['startPosition']=0"
     [contentStyle]="{'max-height':'565px','overflow-y':'auto','min-height' : '565px'}">
@@ -1152,7 +1155,7 @@
   </p-dialog>
   
   
-  <p-dialog [blockScroll]=true [(visible)]="attachmentStationaryDisplay" [contentStyle]="{'max-height':'350px'}" header="Attachments" [modal]="true" [responsive]="true"
+  <p-dialog class="custom-close" [blockScroll]=true [(visible)]="attachmentStationaryDisplay" [contentStyle]="{'max-height':'350px'}" header="Attachments" [modal]="true" [responsive]="true"
     [maximizable]="true" [style]="{width: '80%', minWidth: '200px'}"
     (onHide)="attachmentStationaryDisplay = false;carouselOptions['startPosition']=0"
     [contentStyle]="{'max-height':'565px','overflow-y':'auto','min-height' : '565px'}">

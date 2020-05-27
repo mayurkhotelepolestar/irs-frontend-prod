@@ -158,7 +158,7 @@
 
   
 
-  <p-dialog [blockScroll]=true *ngIf="display" [(visible)]="display" header="Change Password" [modal]="true" [responsive]="true" [style]="{width: '500px', minWidth: '200px'}" (onHide)="onCancelClick($event)">
+  <p-dialog class="custom-close" [blockScroll]=true *ngIf="display" [(visible)]="display" header="Change Password" [modal]="true" [responsive]="true" [style]="{width: '500px', minWidth: '200px'}" (onHide)="onCancelClick($event)">
   <app-dynamic-form #form [compareValidators]="compareValidators" [formField]="formFields" class="form-dynamic" #form >
   </app-dynamic-form>
   <div class="custom-btn">
@@ -170,7 +170,7 @@
 
 
 
-<p-dialog [blockScroll]=true [(visible)]="amountBrakupDisplay" header="{{amountBrakupHeader}}" [modal]="true" [responsive]="true" [style]="{width: '800px', minWidth: '200px'}">
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="amountBrakupDisplay" header="{{amountBrakupHeader}}" [modal]="true" [responsive]="true" [style]="{width: '800px', minWidth: '200px'}">
   <div class="custome-table d" style="height: auto;">
     <div class="custom-table-scroll tiopkl">
     <table>
