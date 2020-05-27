@@ -1771,6 +1771,31 @@ this.stationaryApiData.push(obj2);
   
   }
 
+  onStationaryKeyPress(event,value,index,key){    
+    if(key=="6Cost Per Unit"){
+      if(event && event.inputType && event.inputType=="insertFromPaste"){
+        event.target.value = ""; 
+        return false;
+      }
+      var regex = new RegExp(/^[0-9]*$/);
+      if(!(regex.test(value))) {
+        event.target.value = event.target.value.slice(0, -1);
+        return false;
+      }     
+    }
+  }
+
+  onKeyPress(event,value,index,key){    
+    if(event && event.inputType && event.inputType=="insertFromPaste"){
+      event.target.value = ""; 
+      return false;
+    }
+    var regex = new RegExp(/^[0-9]*$/);
+    if(!(regex.test(value))) {
+      event.target.value = event.target.value.slice(0, -1);
+      return false;
+    }     
+  }
 
   onInputChange(event,value,index,key){
     this.apiData[index].unit=value;
