@@ -3,7 +3,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 @Pipe({name: 'indianCurrency'})
 export class IndianCurrency implements PipeTransform {
   transform(value: number, args: string[]): any {
-        if (! isNaN(value)) {
+        if (!isNaN(value) && (value || value==0)) {
             var currencySymbol = '₹';
             var result = parseFloat(value.toString()).toFixed(2).toString().split('.');
             var lastThree = result[0].substring(result[0].length - 3);
