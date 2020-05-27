@@ -1172,17 +1172,15 @@ getRaiseConfigById() {
         }
     
         else{
+          let catId=response.result[2] && response.result[2][0] && response.result[2][0].category_id;
           this.showTotalCostRow=false;
-          this.description=response.result[2][0].description;
-
-
-          
-          if(response.result[2][0].category_name=='Infra' || response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Consummables'|| response.result[2][0].category_name == 'Device'){
+          this.description=response.result[2][0].description;          
+          if(response.result[2][0].category_name=='Infra' || response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Consummables'|| response.result[2][0].category_name == 'Device' || response.result[2][0].category_name == 'License'){
             // let finalApproval=_.findWhere(response.result[1], {iscurrent:1}).approval_status_name;
 
             let finalApproval=response.result[0] && response.result[0].length;
 
-            if((response.result[2][0].category_name=='Infra' || response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Consummables'|| response.result[2][0].category_name == 'Device') && finalApproval){
+            if((response.result[2][0].category_name=='Infra' || response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Consummables'|| response.result[2][0].category_name == 'Device' || response.result[2][0].category_name == 'License') && finalApproval){
 
               this.stationaryReasonOfRequest=response.result[1][0].remark;
 
