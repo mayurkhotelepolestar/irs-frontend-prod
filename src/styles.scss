@@ -2071,8 +2071,8 @@ div#swal2-content{
 }
 
 .custome-table.one-one {
-  overflow: auto;
-  overflow-x: hidden;
+  // overflow: auto;
+  // overflow-x: hidden;
   max-height: calc(100vh - 315px) !important;
   padding-top: 5px;
 }
