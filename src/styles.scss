@@ -1567,7 +1567,7 @@ body .ui-paginator .ui-paginator-pages .ui-paginator-page {
   line-height: 2em !important;
 }
 body .pi{
-  font-size: 17px !important;
+  font-size: 12px ;
 }
 
 .ui-paginator .ui-paginator-left-content {
@@ -1588,6 +1588,14 @@ body .ui-paginator .ui-paginator-first, body .ui-paginator .ui-paginator-prev, b
   font-size: 11px;
 }
 
+span.ng-tns-c51-1.pi.pi-times {
+  font-size: 28px;
+  position: absolute;
+  top: 7px;
+  right: 10px;
+  opacity: 0.9;
+  background: #edebeb;
+}
 
 .actionbtn1{
   font-size: 9px;
