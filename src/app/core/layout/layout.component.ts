@@ -304,7 +304,7 @@ getheaderdata(){
 }
 
 totalAmountBreakups(){
-  this.amountBrakupHeader="Total amount breakup";
+  this.amountBrakupHeader="Detail - Total amount approved";
   this.showTotalAmount=true;
   this.breakupTableData=this.totalAmountBreakup;
   if(this.breakupTableData.length)
@@ -314,7 +314,7 @@ totalAmountBreakups(){
 }
 
 totalAmountBUBreakups(){
-  this.amountBrakupHeader="Total amount breakup in BU";
+  this.amountBrakupHeader="Detail - Total amount approved in BU";
   this.showTotalAmount=false;
   this.breakupTableData=this.totalAmountBUBreakup;
   if(this.breakupTableData.length)

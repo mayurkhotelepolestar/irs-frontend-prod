@@ -7,11 +7,12 @@ import {DialogModule} from 'primeng/dialog';
 import { DynamicFormModule } from './dynamic-form/dynamic-form.module';
 import { DynamicTableModule } from './dynamic-table/dynamic-table.module';
 import { MaterialModule } from './material.module';
+import { IndianCurrency } from './pipe/indianCurrency.pipe';
 // import { AngularEditorModule } from '@kolkov/angular-editor';
 
 
 @NgModule({
-  declarations: [],
+  declarations: [IndianCurrency],
   imports: [
     DynamicFormModule,
     DynamicTableModule,
@@ -23,7 +24,7 @@ import { MaterialModule } from './material.module';
   ],
   providers: [
   ],
-  exports: [DynamicFormModule,DynamicTableModule,MatTabsModule,DialogModule,MaterialModule],
+  exports: [DynamicFormModule,DynamicTableModule,MatTabsModule,DialogModule,MaterialModule,IndianCurrency],
   entryComponents: []
 })
 export class SharedModule { }

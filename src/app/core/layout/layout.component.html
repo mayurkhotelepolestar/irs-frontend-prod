@@ -84,8 +84,8 @@
       </div>
       <div class="col-md-9" *ngIf="showAmount">
       <ul>
-        <li style="cursor: pointer;" (click)="totalAmountBreakups()">Total Amount Approved (FY): <span style="text-decoration: underline;"> {{totalAmount | currency:'INR'}} </span></li>
-        <li style="cursor: pointer;" (click)="totalAmountBUBreakups()">Total Amount Approved in BU (FY): <span style="text-decoration: underline;">{{totalAmountBU | currency:'INR'}} </span></li>
+        <li style="cursor: pointer;" (click)="totalAmountBreakups()">Total Amount Approved (FY): <span style="text-decoration: underline;"> {{totalAmount | indianCurrency}} </span></li>
+        <li style="cursor: pointer;" (click)="totalAmountBUBreakups()">Total Amount Approved in BU (FY): <span style="text-decoration: underline;">{{totalAmountBU | indianCurrency}} </span></li>
       </ul>
     </div>
         </div>
@@ -158,7 +158,7 @@
 
   
 
-  <p-dialog [blockScroll]=true *ngIf="display" [(visible)]="display" header="Change Password" [modal]="true" [responsive]="true" [style]="{width: '500px', minWidth: '200px'}" (onHide)="onCancelClick($event)">
+  <p-dialog class="custom-close" [blockScroll]=true *ngIf="display" [(visible)]="display" header="Change Password" [modal]="true" [responsive]="true" [style]="{width: '500px', minWidth: '200px'}" (onHide)="onCancelClick($event)">
   <app-dynamic-form #form [compareValidators]="compareValidators" [formField]="formFields" class="form-dynamic" #form >
   </app-dynamic-form>
   <div class="custom-btn">
@@ -170,7 +170,7 @@
 
 
 
-<p-dialog [blockScroll]=true [(visible)]="amountBrakupDisplay" header="{{amountBrakupHeader}}" [modal]="true" [responsive]="true" [style]="{width: '800px', minWidth: '200px'}">
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="amountBrakupDisplay" header="{{amountBrakupHeader}}" [modal]="true" [responsive]="true" [style]="{width: '800px', minWidth: '200px'}">
   <div class="custome-table d" style="height: auto;">
     <div class="custom-table-scroll tiopkl">
     <table>
@@ -190,7 +190,7 @@
               {{item.name}}
             </td>
             <td>                       
-              {{(showTotalAmount?item.approvedAmount:item.approvedAmountInBU) | currency:'INR'}}
+              {{(showTotalAmount?item.approvedAmount:item.approvedAmountInBU) | indianCurrency}}
             </td>           
         </tr>
        

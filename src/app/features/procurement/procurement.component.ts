@@ -117,7 +117,7 @@ export class ProcurementComponent implements OnInit {
           filterKey: 'searchcategoryname'        
         },           
         {
-          label: 'Raised on',
+          label: 'Requested on',
           columnKeyLabel: 'created_at',      
         },         
         {
@@ -161,7 +161,7 @@ export class ProcurementComponent implements OnInit {
           filterKey: 'searchcategoryname'        
         },   
         {
-          label: 'Raised on',
+          label: 'Requested on',
           columnKeyLabel: 'created_at',      
         },         
         {

@@ -1567,7 +1567,7 @@ body .ui-paginator .ui-paginator-pages .ui-paginator-page {
   line-height: 2em !important;
 }
 body .pi{
-  font-size: 12px !important;
+  font-size: 12px ;
 }
 
 .ui-paginator .ui-paginator-left-content {
@@ -1588,6 +1588,14 @@ body .ui-paginator .ui-paginator-first, body .ui-paginator .ui-paginator-prev, b
   font-size: 11px;
 }
 
+span.ng-tns-c51-1.pi.pi-times {
+  font-size: 28px;
+  position: absolute;
+  top: 7px;
+  right: 10px;
+  opacity: 0.9;
+  background: #edebeb;
+}
 
 .actionbtn1{
   font-size: 9px;
@@ -2066,15 +2074,13 @@ div#swal2-content{
 }
 
 .custome-table.one {
-  overflow: auto;
-  overflow-x: hidden;
   max-height: calc(100vh - 371px) !important;
   padding-top: 5px;
 }
 
 .custome-table.one-one {
-  overflow: auto;
-  overflow-x: hidden;
+  // overflow: auto;
+  // overflow-x: hidden;
   max-height: calc(100vh - 315px) !important;
   padding-top: 5px;
 }
@@ -2117,7 +2123,16 @@ div#swal2-content{
 }
 
 .custome-table-bb{
-  height: calc(100vh - 315px);
+  height: calc(100vh - 255px);
+  overflow: auto;
+  margin-bottom: 10px;
+  padding-top: 5px;
+  overflow-x: hidden;
+}
+
+
+.custom-s-mmmm {
+  height: calc(100vh - 404px);
   overflow: auto;
   margin-bottom: 10px;
   padding-top: 5px;
@@ -2179,5 +2194,12 @@ div#swal2-content{
   margin-bottom: 15px;
 }
 
-
+.custom-close .pi.pi-times {
+  font-size: 28px;
+  position: absolute;
+  top: 7px;
+  right: 10px;
+  opacity: 0.9;
+  background: #edebeb;
+}
 

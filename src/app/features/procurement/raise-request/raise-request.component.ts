@@ -363,9 +363,9 @@ getheaderdata(){
 
           if(response.result[2] && response.result[2].length){
             if(this.viewType==1)
-            this.raisedByUserHeader=["Order ID","Raised by","Raised on","Delivery location"];
+            this.raisedByUserHeader=["Order ID","Requested by","Requested on","Delivery location"];
             else
-            this.raisedByUserHeader=["Order ID","Raised by","Raised on","Delivery location","Category"];
+            this.raisedByUserHeader=["Order ID","Requested by","Requested on","Delivery location","Category"];
 
             this.raisedByUserData.push(response.result[2][0].orderid);
             this.raisedByUserData.push(response.result[2][0].raised_by_name);
@@ -619,7 +619,7 @@ getheaderdata(){
                   if(response.result[1] && response.result[1][1] && response.result[1][1].approvar_level_name=="COST ADMIN 2" && response.result[1][1].approval_status_name=="Pending"){
                     this.costAdmin2Approval=true;
                     // this.stationaryApproved=false;
-                    this.stationaryTableHeader=["S.No.","Name","Value","Remarks","Unit","Cost per unit","Total Cost"];
+                    this.stationaryTableHeader=["S.No.","Name","Value","Unit","Cost per unit","Total Cost","Remarks"];
                     _.each(response.result[0],item=>{
                       this.alreadySelectedItems.push(item.subcategory_id.toString());
 
@@ -634,7 +634,7 @@ getheaderdata(){
               obj3["22Name"]=item.subcategory_name;
       // obj3["33Configuration"]=item.configuration;
 obj3["3Value"]=item.value;
-obj3["4Remarks"]=item.remark;
+obj3["84Remarks"]=item.remark;
 obj3["5Unit"]=item.unit;
 obj3["6Cost Per Unit"]=item.value;
 obj3["7Total Cost"]=item.price?item.price:0; 
@@ -658,7 +658,7 @@ this.stationaryApiData.push(obj2);
                   }
   
                   else{
-                  this.stationaryTableHeader=["S.No.","Name","Remarks","Unit","Cost per unit","Total Cost"];
+                  this.stationaryTableHeader=["S.No.","Name","Unit","Cost per unit","Total Cost","Remarks"];
                   _.each(response.result[0], (item,index) => {
                   let obj={};
                   obj["1S.No."]=index+1;
@@ -668,7 +668,7 @@ this.stationaryApiData.push(obj2);
             else
               obj["22Name"]=item.subcategory_name;
                   // obj["3Value"]=item.value;
-                  obj["4Remarks"]=item.remark;
+                  obj["84Remarks"]=item.remark;
                   obj["5Unit"]=item.unit;
                   obj["6Cost Per Unit"]=item.value;
                   obj["7Total Cost"]=item.price?item.price:0; 
@@ -698,7 +698,10 @@ this.stationaryApiData.push(obj2);
                                      
                   }
                   if(response.result[1] && response.result[1][1] && response.result[1][1].filepath){
+                    if(filepaths)
                     filepaths=filepaths + ',' + response.result[1][1].filepath
+                    else
+                    filepaths=response.result[1][1].filepath
                                    
                   }
                   
@@ -762,8 +765,28 @@ _.each(attachments,image=>{
     if(!this.stationaryApiData.length){
       return this.toasterService.showToaster('error','Please choose atleast 1 item');
     }
+
+    let noUnit=false;
+    let noValue=false;
+      this.stationaryApiData.find((o, i) => {
+        if (!o.unit || o.unit == '' || o.unit == 0) {
+          noUnit=true;
+            return;
+        }
+        if (!o.value || o.value == '' || o.value == 0) {
+          noValue=true;
+            return;
+        }
+    });
+
+    if(noUnit){
+      return this.toasterService.showToaster('error','Unit must be 1 or more');
+    }
+    if(noValue){
+      return this.toasterService.showToaster('error','Cost Per Unit must be 1 or more');
+    }
       
-    if(!this.stationaryPropertyAttachments.length){
+    if(!this.stationaryPropertyAttachments.length && !this.pendingCostAdmin2){
       return this.toasterService.showToaster('error','Please upload 1 or more attachments');
     }
 
@@ -1046,9 +1069,9 @@ getRaiseConfigById() {
 
           if(response.result[2].length){
             if(this.viewType==1)
-            this.raisedByUserHeader=["Order ID","Raised on","Delivery location"];
+            this.raisedByUserHeader=["Order ID","Requested on","Delivery location"];
             else
-            this.raisedByUserHeader=["Order ID","Raised on","Delivery location","Category"];
+            this.raisedByUserHeader=["Order ID","Requested on","Delivery location","Category"];
 
             this.raisedByUserData.push(response.result[2][0].orderid);
             let raiseDate=response.result[2][0].raise_time && moment(response.result[2][0].raise_time).format("DD-MM-YYYY HH:mm");
@@ -1149,17 +1172,15 @@ getRaiseConfigById() {
         }
     
         else{
+          let catId=response.result[2] && response.result[2][0] && response.result[2][0].category_id;
           this.showTotalCostRow=false;
-          this.description=response.result[2][0].description;
+          this.description=response.result[2][0].description;          
+          if(response.result[2][0].category_name=='Infra' || response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Consummables'|| response.result[2][0].category_name == 'Device' || response.result[2][0].category_name == 'License'){
+            // let finalApproval=_.findWhere(response.result[1], {iscurrent:1}).approval_status_name;
 
+            let finalApproval=response.result[0] && response.result[0].length;
 
-          
-          if(response.result[2][0].category_name=='Infra' || response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Consummables'|| response.result[2][0].category_name == 'Device'){
-            let finalApproval=_.findWhere(response.result[1], {iscurrent:1}).approval_status_name;
-
-
-
-            if((response.result[2][0].category_name=='Infra' || response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Consummables'|| response.result[2][0].category_name == 'Device') && finalApproval!="Pending"){
+            if((response.result[2][0].category_name=='Infra' || response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Consummables'|| response.result[2][0].category_name == 'Device' || response.result[2][0].category_name == 'License') && finalApproval){
 
               this.stationaryReasonOfRequest=response.result[1][0].remark;
 
@@ -1171,7 +1192,7 @@ getRaiseConfigById() {
 
                   this.stationaryApproved=true;
   
-                  this.stationaryTableHeader=["S.No.","Name","Remarks","Unit","Cost per unit","Total Cost"];
+                  this.stationaryTableHeader=["S.No.","Name","Unit","Cost per unit","Total Cost","Remarks"];
                   _.each(response.result[0], (item,index) => {
                   let obj={};
                   obj["1S.No."]=index+1;
@@ -1181,7 +1202,7 @@ getRaiseConfigById() {
             else
               obj["22Name"]=item.subcategory_name;
                   // obj["3Value"]=item.value;
-                  obj["4Remarks"]=item.remark;
+                  obj["84Remarks"]=item.remark;
                   obj["5Unit"]=item.unit;
                   obj["6Cost Per Unit"]=item.value;
                   obj["7Total Cost"]=item.price?item.price:0; 
@@ -1210,13 +1231,16 @@ getRaiseConfigById() {
                   }
 
                   if(response.result[1] && response.result[1][1] && response.result[1][1].filepath){
+                    if(filepaths)
                     filepaths=filepaths + ',' + response.result[1][1].filepath
+                    else
+                    filepaths=response.result[1][1].filepath
                                    
                   }
                   
 
-          let attachments=filepaths && filepaths.split(',');                  
-
+          let attachments=filepaths && filepaths.split(',');   
+          
           if(attachments && attachments.length){
             this.stationaryApprovedAttachments = _.map(attachments, image => {
               let type = (image.split('.')[image.split('.').length - 1]).toLowerCase();
@@ -1276,7 +1300,7 @@ getMasterData(master,categoryId?) {
         
         this.data = _.filter(this.data,item=> (item.category_name != 'Consummables' && item.category_name != 'Infra' && item.status==1))
       }
-      if(master!='infra' && categoryId && categoryId != 'New Recruit'){
+      else if(master!='infra' && categoryId){
         this.data = _.filter(this.data,item=> (item.category_id ==categoryId && item.type==2 && item.status==1));
       }
       _.each(this.data, item => {
@@ -1287,8 +1311,7 @@ getMasterData(master,categoryId?) {
       this.approversSubCategoryOptions=[...this.data];      
       
     }
-  )
-    .catch(err => err)
+  ).catch(err => err)
 }
 
 onItemSelection(value){
@@ -1300,7 +1323,7 @@ onItemSelection(value){
   // this.stationaryApiData=[];
   if(value && value.length){
 if(!this.stationaryTableHeader.length){
-  this.stationaryTableHeader=["S.No.","Name","Value","Remarks","Unit","Cost per unit","Total Cost"];
+  this.stationaryTableHeader=["S.No.","Name","Value","Unit","Cost per unit","Total Cost","Remarks"];
 }
 
 _.each(this.stationaryApiData,(item,index)=>{
@@ -1347,7 +1370,7 @@ this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat
               obj3["22Name"]=obj.name;
           // obj3["33Configuration"]=obj.configuration;
     obj3["3Value"]=obj.price;
-    obj3["4Remarks"]="";
+    obj3["84Remarks"]="";
     obj3["5Unit"]="1";
     obj3["6Cost Per Unit"]=obj.price;
     obj3["7Total Cost"]=obj.price?obj.price:0; 
@@ -1373,7 +1396,7 @@ this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat
               obj3["22Name"]=obj.name;
       // obj3["33Configuration"]=obj.configuration;
 obj3["3Value"]=obj.price;
-obj3["4Remarks"]="";
+obj3["84Remarks"]="";
 obj3["5Unit"]="1";
 obj3["6Cost Per Unit"]=obj.price;
 obj3["7Total Cost"]=obj.price?obj.price:0; 
@@ -1680,12 +1703,14 @@ this.stationaryApiData.push(obj2);
     if(key=="5Unit"){
       this.stationaryApiData[index].unit=value;
       // console.log("iss",value,index,key);
+      var regex = new RegExp(/^[0-9]*$/);
       if(event && event.inputType && event.inputType=="insertFromPaste"){
-        event.target.value = ""; 
-        return false;
+        if(!(regex.test(value))) {
+          event.target.value = ""; 
+          return false;
+        }
       }
   
-      var regex = new RegExp(/^[0-9]*$/);
       if(!(regex.test(value))) {
         event.target.value = ""; 
         return false;
@@ -1699,12 +1724,14 @@ this.stationaryApiData.push(obj2);
     else if(key=="6Cost Per Unit"){
       this.stationaryApiData[index].value=value;
       // console.log("iss",value,index,key);
-      if(event && event.inputType && event.inputType=="insertFromPaste"){
-        event.target.value = ""; 
-        return false;
-      }
-  
       var regex = new RegExp(/^[0-9]*$/);
+      if(event && event.inputType && event.inputType=="insertFromPaste"){
+        if(!(regex.test(value))) {
+          event.target.value = ""; 
+          return false;
+        }
+      }
+        
       if(!(regex.test(value))) {
         event.target.value = ""; 
         return false;
@@ -1716,7 +1743,7 @@ this.stationaryApiData.push(obj2);
     this.stationaryTableData[index][key]=value;   
 
     }
-    else if(key=="4Remarks"){
+    else if(key=="84Remarks"){
       this.stationaryApiData[index].remarks=value;
       this.stationaryTableData[index][key]=value;
     }
@@ -1748,16 +1775,47 @@ this.stationaryApiData.push(obj2);
   
   }
 
+  onStationaryKeyPress(event,value,index,key){    
+    if(key=="6Cost Per Unit"){
+      var regex = new RegExp(/^[0-9]*$/);      
+      if(event && event.inputType && event.inputType=="insertFromPaste"){
+        if(!(regex.test(value))) {
+          event.target.value = ""; 
+          return false;
+        }        
+      }
+      else if(!(regex.test(value))) {
+        event.target.value = event.target.value.slice(0, -1);
+        return false;
+      }     
+    }
+  }
+
+  onKeyPress(event,value,index,key){  
+    var regex = new RegExp(/^[0-9]*$/);  
+    if(event && event.inputType && event.inputType=="insertFromPaste"){
+      if(!(regex.test(value))) {
+        event.target.value = ""; 
+        return false;
+      }
+    }    
+   else if(!(regex.test(value))) {
+      event.target.value = event.target.value.slice(0, -1);
+      return false;
+    }     
+  }
 
   onInputChange(event,value,index,key){
     this.apiData[index].unit=value;
     // console.log("iss",value,index,key);
+    var regex = new RegExp(/^[0-9]*$/);
     if(event && event.inputType && event.inputType=="insertFromPaste"){
-      event.target.value = ""; 
-      return false;
+      if(!(regex.test(value))) {
+        event.target.value = ""; 
+        return false;
+      }
     }
 
-    var regex = new RegExp(/^[0-9]*$/);
     if(!(regex.test(value))) {
       event.target.value = ""; 
       return false;
@@ -1886,6 +1944,22 @@ this.stationaryApiData.push(obj2);
       // }
       return;
     } 
+
+    if(this.typeRaiseRequest==1){
+
+      let noUnit=false;
+      this.apiData.find((o, i) => {
+        if (!o.unit || o.unit == '' || o.unit == 0) {
+          noUnit=true;
+            return;
+        }
+    });
+
+    if(noUnit){
+      return this.toasterService.showToaster('error','Unit must be 1 or more');
+    }
+
+    }
      
       let formData = new FormData();
       formData.append('category',this.dropdownForm.newForm.controls['category'].value);

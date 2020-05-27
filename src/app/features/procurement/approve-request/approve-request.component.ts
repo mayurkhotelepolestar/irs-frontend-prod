@@ -87,7 +87,7 @@ export class ApproveRequestComponent implements OnInit {
           filterKey: 'searchorderid'  
         },               
         {
-          label: 'Raised by',
+          label: 'Requested by',
           columnKeyLabel: 'name',
           filterType: 'input',
           filterKey: 'searchname'  
@@ -99,7 +99,7 @@ export class ApproveRequestComponent implements OnInit {
           filterKey: 'searchtypename'        
         },      
         {
-          label: 'Raised date',
+          label: 'Requested date',
           columnKeyLabel: 'raised_date',      
         },         
         {
@@ -131,7 +131,7 @@ export class ApproveRequestComponent implements OnInit {
           filterKey: 'searchorderid'  
         },               
         {
-          label: 'Raised by',
+          label: 'Requested by',
           columnKeyLabel: 'name',
           filterType: 'input',
           filterKey: 'searchname'  
@@ -143,7 +143,7 @@ export class ApproveRequestComponent implements OnInit {
           filterKey: 'searchtypename'        
         },  
         {
-          label: 'Raised date',
+          label: 'Requested date',
           columnKeyLabel: 'raised_date',      
         },         
         {
