@@ -167,9 +167,7 @@
         </div>
       
     </div>
-  </div>
-  
-  </div>
+ 
   
   <!-- 
   <div class="custom-btn-btm" *ngIf="reviewCompleted && !isUserApproval">
@@ -373,7 +371,7 @@
     
     <div *ngIf="viewType == 1" style="width: 100%; margin-top: 20px;">
       <div class="row">
-        <div [ngClass]="(isCurrentcostAdmin || isItHead) && !reviewCompleted?'col-md-6':'col-md-12'">
+        <div [ngClass]="(isCurrentcostAdmin || isItHead) && !reviewCompleted?'col-md-12':'col-md-12'">
           
       <div class="dynamic-common-form">
           <label class="dynamic-label" for="remarks">Approver's Remark <span class="star">*</span> </label>
@@ -382,7 +380,7 @@
       </div>
     </div>
   
-      <div class="col-md-3 opmhj">
+      <div class="col-md-6 opmhj">
         <div *ngIf="(isCurrentcostAdmin || isItHead) && !reviewCompleted">
           <label class="dynamic-label" for="vendorcode">Vendor</label>
           <p-dropdown id="vendorcode" [disabled]="reviewCompleted || isItHead" appendTo="body" filter="true"
@@ -391,7 +389,7 @@
         </div>
       </div>
   
-        <div class="col-md-3 opmhj">
+        <div class="col-md-6 opmhj">
         <div *ngIf="(isCurrentcostAdmin || isItHead) && !reviewCompleted">
           <label class="dynamic-label" for="glcode">GL Code
           </label>
@@ -404,6 +402,9 @@
   
   
   </div>
+</div>
+  
+</div>
   
   <div class="custom-btn-btm" *ngIf="reviewCompleted && !isUserApproval">
     <button type="button" (click)="onApproverCancelClick();" class="cancel-btn">Cancel </button> 
@@ -617,6 +618,7 @@
               
                     
               <div class="custome-table four" *ngIf="pendingStationary" >
+                <div class="custom-s-mmmm">
                 <div class="custom-table-scroll tiopkl">
                 <table *ngIf="stationaryTableData.length;">
                     <thead>
@@ -739,6 +741,7 @@
                  
                     
                 </div>  
+              </div> 
               </div>
   
   

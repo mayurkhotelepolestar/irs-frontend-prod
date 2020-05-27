@@ -1567,7 +1567,7 @@ body .ui-paginator .ui-paginator-pages .ui-paginator-page {
   line-height: 2em !important;
 }
 body .pi{
-  font-size: 12px !important;
+  font-size: 17px !important;
 }
 
 .ui-paginator .ui-paginator-left-content {
@@ -2066,8 +2066,6 @@ div#swal2-content{
 }
 
 .custome-table.one {
-  overflow: auto;
-  overflow-x: hidden;
   max-height: calc(100vh - 371px) !important;
   padding-top: 5px;
 }
@@ -2117,7 +2115,16 @@ div#swal2-content{
 }
 
 .custome-table-bb{
-  height: calc(100vh - 315px);
+  height: calc(100vh - 255px);
+  overflow: auto;
+  margin-bottom: 10px;
+  padding-top: 5px;
+  overflow-x: hidden;
+}
+
+
+.custom-s-mmmm {
+  height: calc(100vh - 404px);
   overflow: auto;
   margin-bottom: 10px;
   padding-top: 5px;
