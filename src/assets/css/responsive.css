@@ -120,9 +120,27 @@ i.fas.fa-bars.m-bar {
     @media(max-width:800px){
       .custom-m-scroll-menu{
         overflow: auto;
+        background: #f1f5f8;
       }
       .breadcrumbs ul li{
         font-size: 12px;
+      }
+
+      .opmhj{
+        margin-bottom: 20px !important;
+      }
+
+      .custome-table-bb{
+        height: auto !important;
+        /* overflow: hidden !important; */
+      }
+
+      .custom-s-mmmm{
+        height: auto !important;
+      }
+
+      .custome-table-b{
+        height: auto !important;
       }
   
       body .ui-dialog {
@@ -147,7 +165,7 @@ i.fas.fa-bars.m-bar {
       }
   
       .custom-y-md{
-        height: auto;
+        height: auto !important;
       }
   
       .right-content-section{
@@ -198,7 +216,7 @@ i.fas.fa-bars.m-bar {
   }
   
   .view-history{
-    margin: 15px 0px;
+    margin: 0px 0px 15px 0px !important;
     text-align: right;
   }
   
@@ -213,6 +231,10 @@ i.fas.fa-bars.m-bar {
   .custom-btn{
     width: auto;
   }
+
+  .select-level-section{
+    width: 98% !important;
+  }
   
     }
   
@@ -220,7 +242,7 @@ i.fas.fa-bars.m-bar {
       .breadcrumbs ul li{
         margin-left: 0px;
       }
-  
+
       .add-btn-sc{
         margin: 2px 0px 10px;
       }
