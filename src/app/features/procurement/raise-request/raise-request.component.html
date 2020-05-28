@@ -3,6 +3,7 @@
   <div class="row">
     <div class="col-lg-10 col-md-9">
       <div class="custome-table eight" *ngIf="raisedByUserData.length" style="height: auto; overflow: inherit;">
+        <div class="custom-table-scroll tiopkl">
         <table *ngIf="raisedByUserData.length;">
             <thead>
                 <tr>
@@ -23,7 +24,7 @@
                 </tr>              
             </tbody>
         </table>    
-      
+      </div>
       </div>
     </div>
     <div class="col-lg-2 col-md-3" *ngIf="approverTableData && approverTableData.length">
@@ -58,6 +59,7 @@
   
   <div class="custome-table nine" style="height: auto; overflow: inherit;">
     <div class="custome-table-bb">
+    <div class="custom-table-scroll tiopkl">
     <table *ngIf="tableData.length;">
         <thead>
             <tr>
@@ -100,6 +102,7 @@
             </tr>
         </tbody>
     </table> 
+    </div>
   
     <div class="row">
         <!-- <div class="col-md-8"> -->
@@ -225,7 +228,7 @@
                                 </label>
 
                                 <label *ngIf='(itemdata.key=="6Cost Per Unit") && (reviewCompleted || (!isCurrentcostAdmin && !costAdmin2Approval))'>
-                                  {{itemdata.value}}
+                                  {{itemdata.value | indianCurrency}}
                                 </label>
 
                                 <label *ngIf='(itemdata.key=="5Unit") && (reviewCompleted || (!isCurrentcostAdmin && !costAdmin2Approval))'>
@@ -234,7 +237,7 @@
                                 
                           <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" *ngIf='(itemdata.key=="84Remarks")&&(isCurrentcostAdmin || costAdmin2Approval) && !reviewCompleted' (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="6Cost Per Unit" && itemdata.key!="84Remarks")||(stationaryApproved && !costAdmin2Approval) || reviewCompleted' value="{{itemdata.value}}" maxlength="200"> 
 
-                          <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" *ngIf='(itemdata.key=="6Cost Per Unit")&&(isCurrentcostAdmin || costAdmin2Approval) && !reviewCompleted' (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="6Cost Per Unit" && itemdata.key!="84Remarks")||(stationaryApproved && !costAdmin2Approval) || reviewCompleted' value="{{itemdata.value}}" (input)="onStationaryKeyPress($event,$event.target.value,i,itemdata.key)" maxlength="9"> 
+                          <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" *ngIf='(itemdata.key=="6Cost Per Unit")&&(isCurrentcostAdmin || costAdmin2Approval) && !reviewCompleted' (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="6Cost Per Unit" && itemdata.key!="84Remarks")||(stationaryApproved && !costAdmin2Approval) || reviewCompleted' value="{{itemdata.value | indianCurrency}}" (input)="onStationaryKeyPress($event,$event.target.value,i,itemdata.key)" maxlength="9"> 
   
                           <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" *ngIf='(itemdata.key=="5Unit")&&(isCurrentcostAdmin || costAdmin2Approval) && !reviewCompleted' (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit")||(stationaryApproved && !costAdmin2Approval) || reviewCompleted' value="{{itemdata.value}}" maxlength="4" (input)="onKeyPress($event,$event.target.value,i,itemdata.key)"> 
   
@@ -462,6 +465,7 @@
     <div class="row ">
       <div class="col-lg-10 col-md-9">
         <div class="custome-table two stander-yp" *ngIf="raisedByUserData.length" style="height: auto; overflow: inherit;">
+         <div class="custom-table-scroll tiopkl">
           <table>
               <thead>
                   <tr>
@@ -482,7 +486,7 @@
                   </tr>              
               </tbody>
           </table>    
-        
+        </div>
         </div>
       </div>
     <div class="col-lg-2 col-md-3" *ngIf="approverTableData && approverTableData.length">
@@ -951,6 +955,7 @@
   <div class="custome-table six" *ngIf="requestRaised">
     <div class="custom-n-ghjg">
       <div class="custom-table-scroll">
+        <div class="custom-table-scroll tiopkl">
       <table *ngIf="tableData.length;">
           <thead>
               <tr>
@@ -1008,6 +1013,7 @@
               </tr>
           </tbody>
       </table>
+    </div>
     </div>
   
       <div class="remarks-upload-section">

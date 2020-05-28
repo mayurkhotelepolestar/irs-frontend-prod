@@ -5,11 +5,13 @@ import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
 import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
 import * as _ from 'underscore';
 import * as moment from 'moment';
+import { IndianCurrency } from 'src/app/shared/pipe/indianCurrency.pipe';
 
 @Component({
   selector: 'app-approve-request',
   templateUrl: './approve-request.component.html',
-  styleUrls: ['./approve-request.component.scss']
+  styleUrls: ['./approve-request.component.scss'],
+  providers: [ IndianCurrency ]
 })
 export class ApproveRequestComponent implements OnInit {
   
@@ -22,7 +24,7 @@ export class ApproveRequestComponent implements OnInit {
   actionOptions=[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
 
   constructor(private globalService: GlobalService,
-    private router: Router,
+    private router: Router,private indCur:IndianCurrency,
     private toasterService: ToasterService,
     private sweetAlert:SweetAlertService) {
       this.getTable();
@@ -46,7 +48,7 @@ export class ApproveRequestComponent implements OnInit {
           _.each(response.result,item =>{
             item["typename"]=item.type==1?"Standard":"Non-Standard";
             item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
-            
+            item.total_amount=item.total_amount && this.indCur.transform(item.total_amount)          
         });  
         if(status)     
           this.tabledataAll=response.result;

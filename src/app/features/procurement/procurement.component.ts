@@ -5,11 +5,13 @@ import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.s
 import { Router } from '@angular/router';
 import * as _ from 'underscore';
 import * as moment from 'moment';
+import { IndianCurrency } from 'src/app/shared/pipe/indianCurrency.pipe';
 
 @Component({
   selector: 'app-procurement',
   templateUrl: './procurement.component.html',
-  styleUrls: ['./procurement.component.scss']
+  styleUrls: ['./procurement.component.scss'],
+  providers: [ IndianCurrency ]
 })
 export class ProcurementComponent implements OnInit {
   procurementTypeArr:any=[];
@@ -22,7 +24,7 @@ export class ProcurementComponent implements OnInit {
   actionOptions=[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
 
   constructor(private globalService: GlobalService,
-    private router: Router,
+    private router: Router,private indCur:IndianCurrency,
     private toasterService: ToasterService,
     private sweetAlert:SweetAlertService) {
       this.getTable();
@@ -53,6 +55,8 @@ export class ProcurementComponent implements OnInit {
               item.actionOptions= item.isedit==1? [{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}, { icon: 'fas fa-edit', label: 'Edit Request' ,color:'#72b5b7'}] : item.isselfpending==1?[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}, { icon: 'far fa-thumbs-up', label: 'Approve/Reject' ,color:'rgb(146, 210, 148)'}]:[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
        
             }
+            item.total_amount=item.total_amount && this.indCur.transform(item.total_amount)          
+       
         });                     
         if(status)     
           this.tabledataAll=response.result;
