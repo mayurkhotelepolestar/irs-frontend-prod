@@ -195,7 +195,9 @@
 
         <div class="col-md-4">
           <div *ngIf="(isCurrentcostAdmin || isItHead) && !reviewCompleted">
-          <label class="dynamic-label" for="project">Project<span class="star">*</span> </label>
+          <label class="dynamic-label" for="project">Project
+            <!-- <span class="star">*</span>  -->
+          </label>
           <p-dropdown [disabled]="reviewCompleted || isItHead" placeholder="Select Project" id="project" class="fill-timesheet" filter="true" [options]="projectOptions" [(ngModel)]="project" [autoWidth]="true" appendTo="body"></p-dropdown>
         </div>
         </div>
