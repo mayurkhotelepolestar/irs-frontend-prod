@@ -52,6 +52,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   currentArrow:number=0;
   id:number=0;
   userid:number=0;
+  uuId:number=0;
   viewType:number=0;
   stationaryTotalValue:any;
   approver:string="";
@@ -303,6 +304,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
              this.reviewCompleted=approveStatus?true:false; 
                                      
            }
+
+           if(params && params['userid'])
+           this.uuId = +window.atob(params['userid']);
+           
            
       });
 
@@ -349,6 +354,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           this.showArrowData=true;
           this.getApproveforRaisedDataById();
           this.getDropdownData('project','');
+          this.getheaderdatabyId(this.uuId);
         }   
             
       });
@@ -380,6 +386,27 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   ngOnInit(): void {    
   }
 
+  getheaderdatabyId(uuid){
+    return new Promise((resolve,reject)=>{
+      this.globalService.getRequest('procurement/getheaderdata',{uuid:uuid}).subscribe(
+      (response:any)=>{    
+        
+        if(response && response.sc==1 && response.result && response.result.length){
+          this.layout.totalAmountVal.next(response.result[0] && response.result[0].Total_Amount_Approved);
+          this.layout.totalAmountBUVal.next(response.result[1] && response.result[1].Total_Amount_Approved_IN_BU);
+          this.layout.totalAmountBreakupVal.next(response.result[3]);
+          this.layout.totalAmountBUBreakupVal.next(response.result[4]);          
+          
+      }    
+        resolve();
+      },
+      (error:any)=>{
+        reject();
+      }
+    )
+   });
+  }
+
 getheaderdata(){
   return new Promise((resolve,reject)=>{
     this.globalService.getRequest('procurement/getheaderdata').subscribe(
@@ -390,6 +417,8 @@ getheaderdata(){
         this.layout.totalAmountBUVal.next(response.result[1] && response.result[1].Total_Amount_Approved_IN_BU);
         this.layout.totalAmountBreakupVal.next(response.result[3]);
         this.layout.totalAmountBUBreakupVal.next(response.result[4]);
+        this.layout.userNameVal.next(this.authInfo.userInfo.value && this.authInfo.userInfo.value['name']);
+        
     }    
       resolve();
     },
@@ -416,6 +445,7 @@ getheaderdata(){
 
             this.raisedByUserData.push(response.result[2][0].orderid);
             this.raisedByUserData.push(response.result[2][0].raised_by_name);
+            this.layout.userNameVal.next(response.result[2][0].raised_by_name);
             let raiseDate=response.result[2][0].raise_time && moment(response.result[2][0].raise_time).format("DD-MM-YYYY HH:mm");
             this.raisedByUserData.push(raiseDate);
             this.raisedByUserData.push(response.result[2][0].location_name);
