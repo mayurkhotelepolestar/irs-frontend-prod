@@ -110,12 +110,12 @@ export class ApproveRequestComponent implements OnInit {
           filterType: 'input',
           filterKey: 'searchtotal_amount'        
         },           
-        {
-          label: 'Reason',
-          columnKeyLabel: 'raise_reason', 
-          filterType: 'input',
-          filterKey: 'searchraise_reason'        
-        },
+        // {
+        //   label: 'Reason',
+        //   columnKeyLabel: 'raise_reason', 
+        //   filterType: 'input',
+        //   filterKey: 'searchraise_reason'        
+        // },
         {
           label: 'Status',
           columnKeyLabel: 'approval_status_name', 
@@ -154,12 +154,12 @@ export class ApproveRequestComponent implements OnInit {
           filterType: 'input',
           filterKey: 'searchtotal_amount'        
         },           
-        {
-          label: 'Reason',
-          columnKeyLabel: 'raise_reason', 
-          filterType: 'input',
-          filterKey: 'searchraise_reason'        
-        },
+        // {
+        //   label: 'Reason',
+        //   columnKeyLabel: 'raise_reason', 
+        //   filterType: 'input',
+        //   filterKey: 'searchraise_reason'        
+        // },
         {
           label: 'Status',
           columnKeyLabel: 'approval_status_name', 

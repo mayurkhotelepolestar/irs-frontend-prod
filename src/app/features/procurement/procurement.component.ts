@@ -130,12 +130,12 @@ export class ProcurementComponent implements OnInit {
           filterType: 'input',
           filterKey: 'searchtotal_amount'        
         },           
-        {
-          label: 'Reason',
-          columnKeyLabel: 'raise_reason', 
-          filterType: 'input',
-          filterKey: 'searchraise_reason'        
-        },
+        // {
+        //   label: 'Reason',
+        //   columnKeyLabel: 'raise_reason', 
+        //   filterType: 'input',
+        //   filterKey: 'searchraise_reason'        
+        // },
         {
           label: 'Current Status',
           columnKeyLabel: 'approval_status',   
@@ -174,12 +174,12 @@ export class ProcurementComponent implements OnInit {
           filterType: 'input',
           filterKey: 'searchtotal_amount'        
         },           
-        {
-          label: 'Reason',
-          columnKeyLabel: 'raise_reason', 
-          filterType: 'input',
-          filterKey: 'searchraise_reason'        
-        },
+        // {
+        //   label: 'Reason',
+        //   columnKeyLabel: 'raise_reason', 
+        //   filterType: 'input',
+        //   filterKey: 'searchraise_reason'        
+        // },
         {
           label: 'Current Status',
           columnKeyLabel: 'approval_status',   

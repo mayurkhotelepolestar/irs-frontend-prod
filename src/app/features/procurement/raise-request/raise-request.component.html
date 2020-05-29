@@ -97,8 +97,11 @@
         <!-- <div class="col-md-8"> -->
          <div [ngClass]="attachmentFiles.length?'col-md-8':'col-md-12'">
           <div class="dynamic-common-form">
-            <label class="dynamic-label" for="remarks">Requirement Description<span class="star">*</span> </label>
-            <textarea style="height: auto;" id="remarks" rows="6" cols="30" disabled [(ngModel)]="reasonOfRequest"></textarea>
+            <label class="dynamic-label" for="remarks">Requirement Description
+              <!-- <span class="star">*</span>  -->
+            </label>
+            <angular-editor [(ngModel)]="reasonOfRequest" [config]="editorConfig"  [disabled]="true"></angular-editor>
+            <!-- <textarea style="height: auto;" id="remarks" rows="6" cols="30" disabled [(ngModel)]="reasonOfRequest"></textarea> -->
           </div>
         </div>
   
@@ -232,8 +235,11 @@
       <!-- <div class="col-md-8"> -->
        <div [ngClass]="attachmentFiles.length?'col-md-8':'col-md-12'">
         <div class="dynamic-common-form">
-          <label class="dynamic-label" for="remarks">Requirement Description<span class="star">*</span> </label>
-          <textarea style="height: auto;" id="remarks" rows="6" cols="30" disabled [(ngModel)]="reasonOfRequest"></textarea>
+          <label class="dynamic-label" for="remarks">Requirement Description
+            <!-- <span class="star">*</span>  -->
+          </label>
+          <angular-editor [(ngModel)]="reasonOfRequest" [config]="editorConfig"  [disabled]="true"></angular-editor>
+          <!-- <textarea style="height: auto;" id="remarks" rows="6" cols="30" disabled [(ngModel)]="reasonOfRequest"></textarea> -->
         </div>
       </div>
 
@@ -652,8 +658,11 @@
         <!-- <div class="col-md-7 c-p-0"> -->
           <div [ngClass]="attachmentFiles.length?'col-md-7 c-p-0':'col-md-12 c-p-0'">
           <div class="dynamic-common-form">
-            <label class="dynamic-label" for="remarks">Requirement Description<span class="star">*</span> </label>
-            <textarea id="remarks" rows="6" disabled [(ngModel)]="reasonOfRequest" style="height: auto;"></textarea>
+            <label class="dynamic-label" for="remarks">Requirement Description
+              <!-- <span class="star">*</span> -->
+             </label>
+            <!-- <textarea id="remarks" rows="6" disabled [(ngModel)]="reasonOfRequest" style="height: auto;"></textarea> -->
+            <angular-editor [(ngModel)]="reasonOfRequest" [config]="editorConfig"  [disabled]="true"></angular-editor>
           </div>
         </div>
   
@@ -742,8 +751,11 @@
     <!-- <div class="col-md-7 c-p-0"> -->
       <div [ngClass]="attachmentFiles.length?'col-md-7 c-p-0':'col-md-12 c-p-0'">
       <div class="dynamic-common-form">
-        <label class="dynamic-label" for="remarks">Requirement Description<span class="star">*</span> </label>
-        <textarea id="remarks" rows="6" disabled [(ngModel)]="reasonOfRequest" style="height: auto;"></textarea>
+        <label class="dynamic-label" for="remarks">Requirement Description
+          <!-- <span class="star">*</span> -->
+         </label>
+        <!-- <textarea id="remarks" rows="6" disabled [(ngModel)]="reasonOfRequest" style="height: auto;"></textarea> -->
+        <angular-editor [(ngModel)]="reasonOfRequest" [config]="editorConfig"  [disabled]="true"></angular-editor>
       </div>
     </div>
 
@@ -982,11 +994,7 @@
   </div>
   
   <div class="row"  *ngIf="headerData.length">
-    <!-- <div class="col-md-2">
-      <label style="font-size: 13px;font-weight: 600;">
-        Tentative approval hierarchy
-      </label>
-    </div> -->
+    
     <div class="col-md-12">   
      
       <ul class="stepper" style="height: 32px;">
@@ -995,9 +1003,7 @@
              Level {{i+1}} - {{item}} {{i == 0 ? '(HOD)' : '(BU)'}}
           </li>
         </span>
-        <!-- <li class="stepper__item" [ngStyle]="{'-webkit-clip-path': i==0 ? 'polygon(0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%)' : '', 'background': currentArrow == 2 ? '#1ABB9C': '' }" style="height: 32px;width: 270px;">
-          3. Approved
-        </li> -->
+        
       </ul>
     </div>
   </div>
@@ -1039,10 +1045,6 @@
                       <i class='fas fa-info-circle' (click)="viewConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="3Sub Category"'></i>
                       </b>
                     </span>
-  
-                    <!-- <span *ngIf="itemdata.key=='44Config'">
-                      <i class='fas fa-info-circle' [pTooltip]="itemdata.value" [escape]="false"></i>
-                  </span> -->
                       
                   </td>
               </tr>
@@ -1071,7 +1073,8 @@
           <div class="col-md-8">
             <div class="dynamic-common-form">
               <label class="dynamic-label" for="remarks" class="dynamic-label">Requirement Description<span class="star">*</span> </label>
-              <textarea id="remarks" rows="6" [(ngModel)]="reasonOfRequest" style="height: 130px;"></textarea>
+              <angular-editor [(ngModel)]="reasonOfRequest" [config]="editorConfigRemark" [disabled]="false"></angular-editor>
+              <!-- <textarea id="remarks" rows="6" [(ngModel)]="reasonOfRequest" style="height: 130px;"></textarea> -->
               <span *ngIf="reasonRequired && !reasonOfRequest" style="color: #c02f24;font-size: 11px;">Requirement Description is mandatory</span>
           </div>
         </div>
@@ -1097,14 +1100,8 @@
                 </div>
               </div>
                     </div>
-          </div>
-          <!-- <div class="col-md-12" *ngIf="showEmployeesField" style="margin-top:10px">
-            <div class="dynamic-common-form">
-              <label for="name" class="dynamic-label">Employee Name<span class="star">*</span> </label>
-              <textarea id="name" rows="2" [(ngModel)]="employeeNames" style="height: auto;"></textarea>
-              <span *ngIf="employeeNamesRequired && !employeeNames" style="color: #c02f24;font-size: 11px;">Employee Name is required</span>
-          </div>
-          </div> -->
+          </div>         
+          
       </div>
   </div>
   </div>
@@ -1170,6 +1167,9 @@
   </p-dialog>
   
   
+
+  <!---------------------------Sub-Category Configuration------------------------>
+  
   
   <p-dialog class="custom-close" [blockScroll]=true [(visible)]="configurationDisplay" header="Configuration" [modal]="true" [responsive]="true" [style]="{width: '800px', minWidth: '200px'}">
   
@@ -1177,7 +1177,6 @@
     <div class="custome-table seven" style="height: auto;">
       <div class="custom-table-scroll tiopkl">
         <angular-editor [(ngModel)]="subCatConfiguration" [config]="editorConfig"  [disabled]="true"></angular-editor>
-        <!-- {{subCatConfiguration}} -->
   
   </div>
   </div>
