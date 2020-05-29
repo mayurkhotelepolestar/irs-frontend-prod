@@ -272,7 +272,9 @@ getheaderdata(){
 
         this.userNameVal.subscribe(val => {
           if (val) {
-            this.userName=val;
+            let fname=val.split(' ');
+            if(fname && fname.length)
+            this.userName=fname[0];
           }
         });
 
