@@ -406,15 +406,29 @@ div#sidebar-content ul li a {
 
 .custom-box-inner {
     background: #fff;
-    padding: 10px 10px 15px;
+    padding: 5px 10px 12px;
     text-align: center;
     border: 1px solid #a8cbea;
     -webkit-transition: .5s;
     transition: .5s;
     box-shadow: 2px 3px 4px -1px #ddd;
-    display: table;
     margin-bottom: 10px;
-    width: 100%;
+    width: auto;
     border-radius: 10px;
     position: relative;
+    margin-right: 10px;
+    margin-left: 10px;
+    min-height: auto !important;
+}
+
+.custom-box-inner img {
+    width: 42px;
+    height: auto;
+    min-height: auto !important;
+}
+
+.custom-box-inner i {
+    font-size: 10px !important;
+    position: absolute !important;
+    bottom: 3px !important;
 }
