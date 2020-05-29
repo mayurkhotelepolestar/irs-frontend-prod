@@ -94,6 +94,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   totalValue:string="";
   reasonOfRequest:string="";
   approverTableData:any=[];
+  // financeLevelNonMandatory:boolean=false;
+  standardForm:boolean=false;
+  nonStandardForm:boolean=false;
   configurationDisplay:boolean=false;
   editRaisedRequest:boolean=false;
   isUserApproval:boolean=false;
@@ -484,6 +487,8 @@ getheaderdata(){
           this.approver=this.arrowData[0].approver;
 
         if(this.viewType==1){
+
+          this.standardForm=true;
           
           this.showTotalCostRow=true;
           this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost"];
@@ -511,6 +516,7 @@ getheaderdata(){
         }
     
         else{
+          this.nonStandardForm=true;
           let catId=response.result[2] && response.result[2][0] && response.result[2][0].category_id;
           this.showTotalCostRow=false;
           this.description=response.result[2] && response.result[2][0] && response.result[2][0].description;
@@ -520,11 +526,17 @@ getheaderdata(){
               if(response.result[1] && response.result[1][0] && response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending" && response.result[2][0].category_name!='Consummables'){
               this.showLevel = true;
               this.showFinanceLevel = true;
+
+              // if(response.result[2][0].category_name=='New Recruit')
+              // this.financeLevelNonMandatory=true;
               }
               else if(response.result[1] && response.result[1][1] && response.result[1][1].approvar_level_name=="COST ADMIN 2" && response.result[1][1].approval_status_name=="Pending" && response.result[2][0].category_name!='Consummables'){
                 this.showLevel = true;
                 this.showFinanceLevel = true;
                 this.pendingCostAdmin2=true;
+
+                // if(response.result[2][0].category_name=='New Recruit')
+                // this.financeLevelNonMandatory=true;
                 }
                 else{
                   this.disablesFinanceLevel=true;
@@ -757,9 +769,9 @@ _.each(attachments,image=>{
 
   stationaryOnApproveRejectClick(status){
     let levelFlag = (this.showLevel && !this.level);
-    let financeFlag = (this.showFinanceLevel && !this.finance_level);
+    // let financeFlag = (this.showFinanceLevel && !this.finance_level);
     let projectFlag = (this.showProjectField && !this.project);
-    if(levelFlag || financeFlag || projectFlag){
+    if(levelFlag || projectFlag){
       return this.toasterService.showToaster('error','Please fill all the required fields!')
     }
     if(!this.stationaryApiData.length){
@@ -1147,6 +1159,7 @@ getRaiseConfigById() {
           }
 
         if(this.viewType==1){
+          this.standardForm=true;
           this.showTotalCostRow=true;
           this.tableHeader=["S.No.","Sub Category","Value","Unit","Total Cost"];
           _.each(this.apiData,item =>{
@@ -1172,6 +1185,7 @@ getRaiseConfigById() {
         }
     
         else{
+          this.nonStandardForm=true;
           let catId=response.result[2] && response.result[2][0] && response.result[2][0].category_id;
           this.showTotalCostRow=false;
           this.description=response.result[2][0].description;          
