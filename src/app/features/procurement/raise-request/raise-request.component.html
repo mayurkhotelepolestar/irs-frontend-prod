@@ -173,7 +173,7 @@
         </div>
       </div>
     
-        <div class="col-md-6 opmhj">
+        <div class="col-md-4 opmhj">
           <div *ngIf="(isCurrentcostAdmin || isItHead) && !reviewCompleted">
             <label class="dynamic-label" for="vendorcode">Vendor</label>
             <p-dropdown id="vendorcode" [disabled]="reviewCompleted || isItHead" appendTo="body" filter="true"
@@ -182,12 +182,19 @@
           </div>
         </div>
     
-          <div class="col-md-6 opmhj">
+          <div class="col-md-4 opmhj">
           <div *ngIf="(isCurrentcostAdmin || isItHead) && !reviewCompleted">
             <label class="dynamic-label" for="glcode">GL Code
             </label>
             <input id="glcode" [disabled]="reviewCompleted || isItHead" class="form-control" [(ngModel)]="costAdminGLCode" style="height: 35px;">     
           </div>
+        </div>
+
+        <div class="col-md-4">
+          <div *ngIf="(isCurrentcostAdmin || isItHead) && !reviewCompleted">
+          <label class="dynamic-label" for="project">Project<span class="star">*</span> </label>
+          <p-dropdown [disabled]="reviewCompleted || isItHead" placeholder="Select Project" id="project" class="fill-timesheet" filter="true" [options]="projectOptions" [(ngModel)]="project" [autoWidth]="true" appendTo="body"></p-dropdown>
+        </div>
         </div>
         
       </div>

@@ -404,6 +404,7 @@ getheaderdata(){
                   this.isItHead=true;
                   this.costAdminGLCode=response.result[2] && response.result[2][0] && response.result[2][0].gl_code;
                   this.costAdminVendorCode=response.result[2] && response.result[2][0] && response.result[2][0].vendor_id && response.result[2][0].vendor_id.toString();
+                  this.project = response.result[2] && response.result[2][0] && response.result[2][0].project;
                 }
 
 
@@ -894,6 +895,7 @@ else{
     if(this.isCurrentcostAdmin){
       obj['vendor_id'] = this.costAdminVendorCode;
       obj['gl_code'] = this.costAdminGLCode;
+      obj['project']=this.project;
       if(this.category_name == 'Cartridges')
       obj['isstandard'] = 1
     }
