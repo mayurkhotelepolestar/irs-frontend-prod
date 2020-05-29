@@ -879,8 +879,8 @@
                 <div class="row r-m-0" style="margin-top: 20px;">
                     <!-- <div class="col-md-6 c-p-0"> -->
                       <div [ngClass]="attachmentFilesStationary.length && stationaryApproved?'col-md-6 c-p-0':'col-md-12 c-p-0'">
-                      <div class="dynamic-common-form">
-                        <label class="dynamic-label" for="remarks">Requirement Description </label>
+                      <div class="dynamic-common-form" *ngIf="stationaryReasonOfRequest">
+                        <label class="dynamic-label" for="remarks">Approver's Remark </label>
                         <textarea id="remarks" rows="6" cols="30" disabled [(ngModel)]="stationaryReasonOfRequest" style="height: auto;"></textarea>
                       </div>
                     </div>
