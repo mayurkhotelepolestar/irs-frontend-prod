@@ -536,14 +536,15 @@ p.type-text {
     position: relative;
     /* overflow: hidden; */
     margin: 5px 0px 0px;
+    text-align: left;
 }
 .fileUpload input.upload {
     position: absolute;
-    width: 27%;
-    top: 2px;
-    right: 0px;
-    left: 0px;
-    margin: auto;
+    width: 6%;
+    top: -5px;
+    right: -8px;
+    left: 2px;
+    /* margin: auto; */
     padding: 0;
     font-size: 20px;
     cursor: pointer;
@@ -554,18 +555,22 @@ p.type-text {
 
 .upload-inn-section {
     background: #f3f8fb;
-    height: 130px;
-    padding: 10px;
+    height: 60px;
+    padding: 5px;
     border: 2px #ddd dashed;
     border-radius: 5px;
     text-align: center;
 }
 
 .fileUpload span {
-    padding: 13px;
-    width: 40px;
+    padding: 6px;
+    width: 30px;
+    left: 2px;
+    top: 0px;
+    position: relative;
     font-size: 12px;
-    height: 40px;
+    text-align: center;
+    height: 30px;
     display: inline-block;
     border-radius: 50%;
     background: linear-gradient(5deg, #1b74d2 0%, rgba(57, 95, 255, 0.6));
@@ -575,10 +580,11 @@ p.type-text {
 }
 
 .upload-inn-section p {
-    padding: 10px 0px 0px;
+    padding: 0px 0px 0px 14px;
     font-size: 14px;
     margin: 0px;
     color: #8f9caa;
+    display: inline-block;
 }
 
 .upload-inn-section p b {

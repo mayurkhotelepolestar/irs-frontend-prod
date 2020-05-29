@@ -9,7 +9,7 @@
   
   .custome-table table {
     width: 100%;
-    margin-bottom: 10px;
+    margin-bottom: 0px;
   }
   
   .custome-table table thead tr th {
@@ -19,7 +19,9 @@
     border: 1px solid #54a3da;
     text-align: center;
     font-size: 11px;
-    padding: 7px 8px;
+    padding: 3px 8px;
+    position: sticky;
+    top: 0;
   }
   
   .custome-table table tbody tr td {
@@ -27,7 +29,7 @@
     font-size: 11px;
     color: #333 !important;
     text-align: center;
-    padding: 4px 6px;
+    padding: 2px 6px;
   }
 
 
@@ -48,6 +50,8 @@
     background: transparent;
     border: 1px solid #1f7fc5 !important;
     text-align: center;
+    height: 16px;
+    font-size: 10px !important;
   }
 
   .custome-table table tbody tr td input:disabled {
@@ -183,7 +187,7 @@
 
 .select-level-section {
   width: 100%;
-  margin-bottom: 20px;
+  margin-bottom: 10px;
 }
 
 .select-level-section .row {

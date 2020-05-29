@@ -1189,8 +1189,7 @@
     border: 1px solid #dad4d4;
     padding: 10px;
     border-radius: 5px;
-    // height:40px;
-    max-height:180px;
+    height: 60px !important;
     overflow-y: auto;
   }
   
@@ -1967,6 +1966,7 @@ div#swal2-content{
 .file-scroll {
   overflow-y: hidden;
   overflow-x: auto;
+  margin-left: 40px;
 }
 
 .card-header {
@@ -2074,7 +2074,7 @@ div#swal2-content{
 }
 
 .custome-table.one {
-  max-height: calc(100vh - 371px) !important;
+  // max-height: calc(100vh - 371px) !important;
   padding-top: 5px;
 }
 
@@ -2123,11 +2123,11 @@ div#swal2-content{
 }
 
 .custome-table-bb{
-  height: calc(100vh - 255px);
-  overflow: auto;
-  margin-bottom: 10px;
+  // height: calc(100vh - 255px);
+  // overflow: auto;
+  // margin-bottom: 10px;
   padding-top: 5px;
-  overflow-x: hidden;
+  // overflow-x: hidden;
 }
 
 
@@ -2180,6 +2180,9 @@ div#swal2-content{
 
   .custom-table-scroll {
     overflow: auto;
+    max-height: calc(100vh - 490px);
+    margin-bottom: 10px;
+    overflow-x: hidden;
 }
 
 .custom-form-raise-m .dynamic-common-form {
@@ -2191,7 +2194,7 @@ div#swal2-content{
 }
 
 .raise-ul .dynamic-common-form {
-  margin-bottom: 15px;
+  margin-bottom: 10px;
 }
 
 .custom-close .pi.pi-times {

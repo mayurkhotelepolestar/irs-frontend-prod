@@ -307,7 +307,7 @@
   
                   <div class="row" *ngIf="pendingStationary && approversSubCategoryOptions.length && !reviewCompleted">
                     <div class="col-md-4">
-                      <div class="dynamic-common-form">
+                      <div class="dynamic-common-form" style="margin-bottom: 0px;">
                         <label class="dynamic-label">Choose Items<span class="star">*</span></label>
                       <p-multiSelect filter="true" [disabled]="reviewCompleted" [options]="approversSubCategoryOptions" (onChange)="onItemSelection($event.value)" [(ngModel)]="alreadySelectedItems" [autoWidth]="true" appendTo="body" [style]="{'width':'100%'}"></p-multiSelect>      
                     </div>
@@ -510,7 +510,7 @@
                 <div class="custom-btn-btm" *ngIf="reviewCompleted && !isUserApproval">
                   <button type="button" (click)="onApproverCancelClick();" class="cancel-btn">Cancel </button> 
                  </div>
-                <div class="custom-btn-btm" *ngIf="((!pendingStationary || stationaryApproved) && !pendingCostAdmin2) && (!reviewCompleted || isUserApproval)" style="margin-top: 10px;">
+                <div class="custom-btn-btm" *ngIf="((!pendingStationary || stationaryApproved) && !pendingCostAdmin2) && (!reviewCompleted || isUserApproval)">
                   <button type="button" (click)="apihitting?'':onApproveRejectClick(1);" class="main-btn">
                     <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}
                   </button> 
@@ -520,7 +520,7 @@
                 </div>
                 
                 
-                <div class="col-md-12" style="margin-top: 15px;">
+                <div class="col-md-12">
                   <div class="custom-btn-btm" *ngIf="(pendingStationary && !stationaryApproved) || (!reviewCompleted && pendingCostAdmin2 && !isUserApproval)">
                     <button type="button" (click)="apihitting?'':stationaryOnApproveRejectClick(1);" class="main-btn">
                       <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}
