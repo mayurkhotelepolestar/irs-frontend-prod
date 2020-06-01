@@ -25,6 +25,24 @@
             <app-dynamic-form [formField]="formFields" (keyup.enter)="apihiting?'':submitLoginForm($event)"  #loginForm>
             </app-dynamic-form>
 
+            <div class="col-md-12">
+              <div class="custom-btn-u">
+                <div class="row">
+                  <div class="col-md-5 mr-b_0p p-r-0">
+                    <h3 class="captchabg">{{random}}</h3>
+                  </div>
+                  <div class="col-md-6 mr-b_0p p-l-0">
+                    <div class="tpyr">
+                      <input id="input" type="text" pInputText style="width:100%" [(ngModel)]="inputcaptcha">
+                    </div>
+                  </div>
+                  <div class="col-md-1 mr-b_0p pd-tyuiop">
+                    <i class="fas fa-sync-alt" (click)="random = generateCaptcha()"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <div class="col-md-12 l-btn p-l-0 p-r-0">
               <button type="submit" (click)="apihiting?'':submitLoginForm($event)" style="cursor:pointer">
                 <i *ngIf="apihiting" class="fas fa-circle-notch fa-spin"></i>

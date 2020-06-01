@@ -99,7 +99,13 @@ export class LoginComponent implements OnInit, AfterViewInit {
   
   ifRemember: any;
   email: any;
-    constructor(private globalService :GlobalService,private route:Router,private toaster:ToasterService,private cookieService:CookieService) { }
+  random: any;
+  inputcaptcha: boolean;
+  captchaflag: boolean;
+
+    constructor(private globalService :GlobalService,private route:Router,private toaster:ToasterService,private cookieService:CookieService) {
+      this.random = this.generateCaptcha();
+     }
     ngOnInit() {
   }
 
@@ -108,8 +114,36 @@ export class LoginComponent implements OnInit, AfterViewInit {
 
   }
 
+    checkcaptcha() {
+        if ((this.inputcaptcha && this.inputcaptcha.toString()) == (this.random && this.random.toString())) {
+          return true
+        } else {
+          this.random = this.generateCaptcha();
+          return false; 
+        }
+      }
+    
+      // refreshcaptcha() {
+      //   this.captchaflag = false
+      //   this.random = this.generateCaptcha()
+      // }
+    
+      generateCaptcha() {
+        var result = '';
+        var characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+       for (var i = 0; i < 5; i++) {
+          result += characters.charAt(Math.floor(Math.random() * charactersLength));
+      }
+        return result;
+      }
+
   submitLoginForm(event){
     if(this.loginForm && this.loginForm.newForm.valid){
+      let captchaFlag = this.checkcaptcha();
+       if(!captchaFlag){
+         return this.toaster.showToaster('error','Invalid Captcha!');
+       }
       this.apihiting = true;
       console.log(this.loginForm,"ghghghg");
       this.loginForm.isFormInvalid = false

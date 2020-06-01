@@ -1978,7 +1978,7 @@ div#swal2-content{
 }
 
 .view-history {
-  margin-top: 15px;
+  margin-top: 8px;
   text-align: right;
 }
 
@@ -1996,7 +1996,7 @@ div#swal2-content{
 }
 
 .view-history-tyopvb{
-  margin-top: 15px;
+  margin-top: 8px;
 }
 
 .view-history-tyopvb{
@@ -2081,7 +2081,7 @@ div#swal2-content{
 .custome-table.one-one {
   // overflow: auto;
   // overflow-x: hidden;
-  max-height: calc(100vh - 315px) !important;
+  // max-height: calc(100vh - 315px) !important;
   padding-top: 5px;
 }
 
@@ -2107,11 +2107,11 @@ div#swal2-content{
 
   .custom-n-ghjg {
     width: 100%;
-    height: calc(100vh - 300px);
-    margin-bottom: 12px;
-    overflow: auto;
-    overflow-x: hidden;
-    max-height: calc(100vh - 300px);
+    // height: calc(100vh - 300px);
+    // margin-bottom: 12px;
+    // overflow: auto;
+    // overflow-x: hidden;
+    // max-height: calc(100vh - 300px);
 }
 
 
@@ -2132,11 +2132,11 @@ div#swal2-content{
 
 
 .custom-s-mmmm {
-  height: calc(100vh - 404px);
-  overflow: auto;
-  margin-bottom: 10px;
-  padding-top: 5px;
-  overflow-x: hidden;
+  // height: calc(100vh - 404px);
+  // overflow: auto;
+  // margin-bottom: 10px;
+  // padding-top: 5px;
+  // overflow-x: hidden;
 }
 
 .ui-dropdown-label-container{
@@ -2206,3 +2206,93 @@ div#swal2-content{
   background: #edebeb;
 }
 
+.remarks-upload-section .angular-editor-textarea {
+  height: 80px !important;
+  font-size: 13px;
+  color: #565353;
+  letter-spacing: 0.5px;
+}
+
+.custom-edit-textaria .angular-editor-textarea{
+  height: 60px !important;
+  font-size: 13px;
+  color: #565353;
+  letter-spacing: 0.5px;
+}
+
+
+
+.upload-inn-section2{
+  background: #f3f8fb;
+  height: 160px;
+  padding: 20px;
+  border: 2px #ddd dashed;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.fileUpload2 {
+  position: relative;
+  /* overflow: hidden; */
+  margin: 5px 0px 5px;
+  text-align: center;
+}
+
+.fileUpload2 input.upload{
+    position: absolute;
+    width: 100%;
+    top: -5px;
+    right: -8px;
+    left: 2px;
+    /* margin: auto; */
+    padding: 0;
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0;
+    filter: alpha(opacity=0);
+}
+
+.fileUpload2 span {
+  padding: 9px;
+  width: 35px;
+  left: 2px;
+  top: 0px;
+  position: relative;
+  font-size: 12px;
+  text-align: center;
+  height: 35px;
+  display: inline-block;
+  border-radius: 50%;
+  background: linear-gradient(5deg, #1b74d2 0%, rgba(57, 95, 255, 0.6));
+  color: #fff;
+  -webkit-box-shadow: 0 7px 14px 0 rgba(80,110,228,0.5);
+  box-shadow: 0 7px 14px 0 rgba(80,110,228,0.5);
+}
+
+.upload-inn-section2 p{
+  padding: 10px 0px 0px 0px;
+  font-size: 14px;
+  margin: 0px;
+  color: #8f9caa;
+  display: inline-block;
+}
+
+.file-scroll2 {
+  overflow-y: hidden;
+  overflow-x: auto;
+}
+
+.standard-custom-table-scroll{
+  overflow: auto;
+  max-height: calc(100vh - 325px);
+  margin-bottom: 10px;
+  overflow-x: hidden;
+}
+
+
+
+@media(max-width:767px){
+  .custom-edit-textaria .angular-editor-textarea {
+    height: auto !important;
+}
+}

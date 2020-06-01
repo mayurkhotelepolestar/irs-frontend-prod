@@ -106,7 +106,14 @@ i.fas.fa-bars.m-bar {
 
 
 
-
+@media (max-width:1200px){
+  .breadcrumbs h1{
+    font-size: 12px !important;
+  }
+  .breadcrumbs ul li{
+    font-size: 12px !important;
+  }
+}
 
 
 
@@ -115,6 +122,24 @@ i.fas.fa-bars.m-bar {
       font-size: 11px;
       padding: 7px 4px;
   }
+
+  .custom-y-md{
+    height: auto !important;
+  }
+
+  .custom-table-scroll{
+    max-height: unset !important;
+  }
+
+  .custom-table-scroll{
+    overflow-x: auto !important;
+  }
+
+  .standard-custom-table-scroll{
+    overflow-x: auto !important;
+    margin-bottom: 20px !important;
+  }
+
   }
   
     @media(max-width:800px){
@@ -125,6 +150,10 @@ i.fas.fa-bars.m-bar {
       .breadcrumbs ul li{
         font-size: 12px;
       }
+
+      .custome-table-bb .dynamic-common-form {
+        margin-bottom: 10px !important;
+    }
 
       .opmhj{
         margin-bottom: 20px !important;
@@ -189,6 +218,10 @@ i.fas.fa-bars.m-bar {
       .custom-table-scroll table th {
         min-width: 150px !important;
       }
+
+      .standard-custom-table-scroll table th {
+        min-width: 150px !important;
+      }
   
       .upload-inn-section p{
         font-size: 11px;
@@ -208,7 +241,7 @@ i.fas.fa-bars.m-bar {
   
   
     .tiopkl{
-      margin-bottom: 20px;
+      margin-bottom: 20px !important;
     }
   
     .select-level-section .col-md-4 {
@@ -243,8 +276,21 @@ i.fas.fa-bars.m-bar {
         margin-left: 0px;
       }
 
+      .rowertyuiop{
+        margin-bottom: 20px !important;
+      }
+
+      .custom-edit-textaria .angular-editor-textarea{
+        height: auto !important;
+      }
+
+      .upload-inn-section{
+        margin-bottom: 20px !important;
+      }
+
       .add-btn-sc{
         margin: 2px 0px 10px;
+        padding: 0px 15px !important;
       }
   
       .breadcrumbs h1{

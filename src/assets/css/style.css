@@ -423,8 +423,13 @@ div#sidebar-content ul li a {
 
 .custom-box-inner img {
     width: 42px;
-    height: auto;
+    height: 42px;
     min-height: auto !important;
+}
+
+.angular-editor-textarea.disabled {
+    background: #f7f7f7 !important;
+    border: 1px solid #ececec !important;
 }
 
 .custom-box-inner i {

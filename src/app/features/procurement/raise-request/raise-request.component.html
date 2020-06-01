@@ -100,7 +100,9 @@
             <label class="dynamic-label" for="remarks">Requirement Description
               <!-- <span class="star">*</span>  -->
             </label>
+            <div class="custom-edit-textaria">
             <angular-editor [(ngModel)]="reasonOfRequest" [config]="editorConfig"  [disabled]="true"></angular-editor>
+          </div>
             <!-- <textarea style="height: auto;" id="remarks" rows="6" cols="30" disabled [(ngModel)]="reasonOfRequest"></textarea> -->
           </div>
         </div>
@@ -122,7 +124,7 @@
                           <div class="body">
                             <div class="custom-col-scroll">
                               <div class="rowertyuiop" style="margin: 0px -10px;">
-                                <div class="" *ngFor="let image of attachmentFiles;let i= index" style="margin-right: 10px; margin-left: 10px;">
+                                <div class="" *ngFor="let image of attachmentFiles;let i= index" >
                                   <div class="custom-box-inner" style="min-height: 127px;">
                                    
                                     
@@ -165,7 +167,7 @@
  
     <div *ngIf="!pendingStationary || stationaryApproved">
     
-      <div *ngIf="viewType == 1" style="width: 100%; margin-top: 20px;">
+      <div *ngIf="viewType == 1" style="width: 100%; margin-top: 15px;">
         <div class="row">
           <div [ngClass]="(isCurrentcostAdmin || isItHead) && !reviewCompleted?'col-md-12':'col-md-12'">
             
@@ -176,8 +178,8 @@
         </div>
       </div>
     
-        <div class="col-md-4 opmhj">
-          <div *ngIf="(isCurrentcostAdmin || isItHead) && !reviewCompleted">
+        <div class="col-md-4 opmhj" *ngIf="(isCurrentcostAdmin || isItHead) && !reviewCompleted">
+          <div>
             <label class="dynamic-label" for="vendorcode">Vendor</label>
             <p-dropdown id="vendorcode" [disabled]="reviewCompleted || isItHead" appendTo="body" filter="true"
                placeholder="Choose" [options]="vendorList" [(ngModel)]="costAdminVendorCode"></p-dropdown>        
@@ -185,16 +187,16 @@
           </div>
         </div>
     
-          <div class="col-md-4 opmhj">
-          <div *ngIf="(isCurrentcostAdmin || isItHead) && !reviewCompleted">
+          <div class="col-md-4 opmhj" *ngIf="(isCurrentcostAdmin || isItHead) && !reviewCompleted">
+          <div>
             <label class="dynamic-label" for="glcode">GL Code
             </label>
             <input id="glcode" [disabled]="reviewCompleted || isItHead" class="form-control" [(ngModel)]="costAdminGLCode" style="height: 35px;">     
           </div>
         </div>
 
-        <div class="col-md-4">
-          <div *ngIf="(isCurrentcostAdmin || isItHead) && !reviewCompleted">
+        <div class="col-md-4" *ngIf="(isCurrentcostAdmin || isItHead) && !reviewCompleted">
+          <div >
           <label class="dynamic-label" for="project">Project
             <!-- <span class="star">*</span>  -->
           </label>
@@ -240,9 +242,11 @@
           <label class="dynamic-label" for="remarks">Requirement Description
             <!-- <span class="star">*</span>  -->
           </label>
+          <div class="custom-edit-textaria">
           <angular-editor [(ngModel)]="reasonOfRequest" [config]="editorConfig"  [disabled]="true"></angular-editor>
           <!-- <textarea style="height: auto;" id="remarks" rows="6" cols="30" disabled [(ngModel)]="reasonOfRequest"></textarea> -->
         </div>
+      </div>
       </div>
 
 
@@ -262,7 +266,7 @@
                         <div class="body">
                           <div class="custom-col-scroll">
                             <div class="rowertyuiop" style="margin: 0px -10px;">
-                              <div class="" *ngFor="let image of attachmentFiles;let i= index" style="margin-right: 10px; margin-left: 10px;">
+                              <div class="" *ngFor="let image of attachmentFiles;let i= index">
                                 <div class="custom-box-inner" style="min-height: 127px;">
                                  
                                   
@@ -443,7 +447,7 @@
                                 <div class="body">
                                   <div class="custom-col-scroll">
                                     <div class="rowertyuiop" style="margin: 0px -10px;">
-                                      <div class="" *ngFor="let image of attachmentFilesStationary;let i= index" style="margin-right: 10px; margin-left: 10px;">
+                                      <div class="" *ngFor="let image of attachmentFilesStationary;let i= index">
                                         <div class="custom-box-inner" style="min-height: 127px;">
                                          
                                           
@@ -610,8 +614,8 @@
 <div *ngIf="standardForm">
   
   <div class="custome-table five">
-    <div class="custome-table-b">
-    <div class="custom-table-scroll tiopkl">
+    <div class="custome-table-b2">
+    <div class="standard-custom-table-scroll tiopkl">
     <table *ngIf="tableData.length;">
         <thead>
             <tr>
@@ -664,8 +668,10 @@
               <!-- <span class="star">*</span> -->
              </label>
             <!-- <textarea id="remarks" rows="6" disabled [(ngModel)]="reasonOfRequest" style="height: auto;"></textarea> -->
+            <div class="custom-edit-textaria">
             <angular-editor [(ngModel)]="reasonOfRequest" [config]="editorConfig"  [disabled]="true"></angular-editor>
           </div>
+        </div>
         </div>
   
   
@@ -684,7 +690,7 @@
                           <div class="body">
                             <div class="custom-col-scroll">
                               <div class="rowertyuiop">
-                                <div class="" *ngFor="let image of attachmentFiles;let i= index" style="margin-right: 10px; margin-left: 10px;">
+                                <div class="" *ngFor="let image of attachmentFiles;let i= index">
                                   <div class="custom-box-inner" style="min-height: 127px;">                                 
                                     
                                     <img [src]="image?.blob" width="100" height="100"
@@ -756,8 +762,9 @@
         <label class="dynamic-label" for="remarks">Requirement Description
           <!-- <span class="star">*</span> -->
          </label>
-        <!-- <textarea id="remarks" rows="6" disabled [(ngModel)]="reasonOfRequest" style="height: auto;"></textarea> -->
+         <div class="custom-edit-textaria">
         <angular-editor [(ngModel)]="reasonOfRequest" [config]="editorConfig"  [disabled]="true"></angular-editor>
+        </div>
       </div>
     </div>
 
@@ -777,7 +784,7 @@
                       <div class="body">
                         <div class="custom-col-scroll">
                           <div class="rowertyuiop">
-                            <div class="" *ngFor="let image of attachmentFiles;let i= index" style="margin-right: 10px; margin-left: 10px;">
+                            <div class="" *ngFor="let image of attachmentFiles;let i= index">
                               <div class="custom-box-inner" style="min-height: 127px;">                                 
                                 
                                 <img [src]="image?.blob" width="100" height="100"
@@ -880,7 +887,7 @@
               
                 <div class="row r-m-0" style="margin-top: 20px;">
                     <!-- <div class="col-md-6 c-p-0"> -->
-                      <div [ngClass]="attachmentFilesStationary.length && stationaryApproved?'col-md-6 c-p-0':'col-md-12 c-p-0'">
+                      <div [ngClass]="attachmentFilesStationary.length && stationaryApproved?'col-md-7 c-p-0':'col-md-12 c-p-0'">
                       <div class="dynamic-common-form" *ngIf="stationaryReasonOfRequest">
                         <label class="dynamic-label" for="remarks">Approver's Remark </label>
                         <textarea id="remarks" rows="6" cols="30" disabled [(ngModel)]="stationaryReasonOfRequest" style="height: auto;"></textarea>
@@ -889,7 +896,7 @@
                      
             
             
-                    <div class="col-md-6 c-p-0" *ngIf="attachmentFilesStationary.length && stationaryApproved">
+                    <div class="col-md-5 c-p-0" *ngIf="attachmentFilesStationary.length && stationaryApproved">
                         
                       <div class="card-element expanded-element">
                         <div class="row stats">
@@ -905,7 +912,7 @@
                                       <div class="body">
                                         <div class="custom-col-scroll">
                                           <div class="rowertyuiop" style="margin-right: 10px; margin-left: 10px;">
-                                            <div class="" *ngFor="let image of attachmentFilesStationary;let i= index" style="margin-right: 10px; margin-left: 10px;">
+                                            <div class="" *ngFor="let image of attachmentFilesStationary;let i= index">
                                               <div class="custom-box-inner" style="min-height: 127px;">
                                                
                                                 
@@ -1012,7 +1019,6 @@
   
   <div class="custome-table six" *ngIf="requestRaised">
     <div class="custom-n-ghjg">
-      <div class="custom-table-scroll">
         <div class="custom-table-scroll tiopkl">
       <table *ngIf="tableData.length;">
           <thead>
@@ -1068,7 +1074,7 @@
           </tbody>
       </table>
     </div>
-    </div>
+   
   
       <div class="remarks-upload-section">
       <div class="row">
@@ -1077,19 +1083,19 @@
               <label class="dynamic-label" for="remarks" class="dynamic-label">Requirement Description<span class="star">*</span> </label>
               <angular-editor [(ngModel)]="reasonOfRequest" [config]="editorConfigRemark" [disabled]="false"></angular-editor>
               <!-- <textarea id="remarks" rows="6" [(ngModel)]="reasonOfRequest" style="height: 130px;"></textarea> -->
-              <span *ngIf="reasonRequired && !reasonOfRequest" style="color: #c02f24;font-size: 11px;">Requirement Description is mandatory</span>
+              <span *ngIf="reasonRequired && !reasonOfRequest" style="color: #c02f24;font-size: 11px; position: absolute;">Requirement Description is mandatory</span>
           </div>
         </div>
           <div class="col-md-4">
-              <div class="upload-inn-section" >
-                <div class="fileUpload">
+              <div class="upload-inn-section2" >
+                <div class="fileUpload2">
                   <span><i class="fas fa-plus"></i></span>
                   <input type="file" class="upload" multiple (change)="onSelectFile($event)" onclick="this.value=null;">
                    <p><!--{{fileDetails}}--> 
                     <!-- Drag files here or <b>Browse</b> for attachments -->
                     Browse/click on plus button for attachment
                    </p> 
-                   <div class="file-scroll">
+                   <div class="file-scroll2">
                   <mat-chip-list #chipList aria-label="Fruit selection" *ngIf="propertyAttachments && propertyAttachments.length">
                     <mat-chip *ngFor="let file of propertyAttachments; let i=index;" [removable]="true" (removed)="remove(i)">
                       {{file.name?file.name:file}}
@@ -1177,10 +1183,10 @@
   
   
     <div class="custome-table seven" style="height: auto;">
-      <div class="custom-table-scroll tiopkl">
+      
         <angular-editor [(ngModel)]="subCatConfiguration" [config]="editorConfig"  [disabled]="true"></angular-editor>
   
-  </div>
+
   </div>
   </p-dialog>
   
