@@ -67,4 +67,45 @@
     }
     
     }
+
+
+.captchabg{
+        background-image: url("/assets/img/background-image-for-captcha.jpg");
+        text-align: center;
+        width: 100%;
+        height: 39px;
+        padding: 5px;
+        user-select: none;
+        cursor: not-allowed;
+    }
+    
+    .tpyr input{
+        height: 40px;
+        background: #ececec;
+        border-bottom: none;
+        margin: 0px;
+        padding: 0px 5px;
+    }
+    
+    .mr-b_0p {
+        margin-bottom: 0px !important;
+    }
+    
+    .pd-tyuiop{
+        padding: 0px 2px;
+    }
+    
+    i.fa-sync-alt {
+        margin: 4px 0 0px 0px;
+        padding: 5px;
+        font-size: 20px;
+        color: rgba(0,0,0,0.2);
+        cursor: pointer;
+        transform-origin: center center;
+        transition: transform 0.2s ease-out, color 0.2s ease-out;
+        &:hover {
+          color: rgba(0,0,0,0.4);
+          transform: rotate(180deg);
+        }
+      }
     
