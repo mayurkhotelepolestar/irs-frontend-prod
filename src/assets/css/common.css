@@ -261,6 +261,7 @@ nav.custom-nav ul li a i {
 .breadcrumbs h1 {
     font-size: 13px;
     margin: 0px;
+    padding: 2px 0px;
 }
 
 .middle-section {
@@ -324,7 +325,7 @@ nav.custom-nav ul li a i {
 .breadcrumbs ul li {
     display: inline-block;
     font-weight: 500;
-    margin-left: 30px;
+    margin-left: 3px;
     font-size: 13px;
 }
 
