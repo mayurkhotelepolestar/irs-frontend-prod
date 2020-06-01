@@ -25,6 +25,8 @@ export class LayoutComponent implements OnInit, AfterViewInit{
   totalAmountBUBreakup:any=[];
   totalAmount:string="0";
   totalAmountBU:string="0";
+  userName:string="";
+  userNameVal = new BehaviorSubject(null);  
   totalAmountBreakupVal = new BehaviorSubject(null);  
   totalAmountBUBreakupVal = new BehaviorSubject(null);
   totalAmountVal = new BehaviorSubject(null);
@@ -265,6 +267,16 @@ getheaderdata(){
 
          this.totalAmountBreakupVal.next(response.result[3]);
         this.totalAmountBUBreakupVal.next(response.result[4]);
+
+        this.userNameVal.next(this.authService.userInfo.value && this.authService.userInfo.value['name']);
+
+        this.userNameVal.subscribe(val => {
+          if (val) {
+            let fname=val.split(' ');
+            if(fname && fname.length)
+            this.userName=fname[0];
+          }
+        });
 
         this.totalAmountVal.subscribe(val => {
           if (val) {

@@ -26,7 +26,7 @@ import { AngularEditorModule } from '@kolkov/angular-editor';
         {path: 'view-request/:id/:type', component: RaiseRequestComponent},
         {path: 'user-approval/:id/:type', component: RaiseRequestComponent},        
         {path: 'edit-request/:id/:type', component: RaiseRequestComponent},
-        {path: 'approve-request/:id/:type/:status', component: RaiseRequestComponent},
+        {path: 'approve-request/:id/:type/:status/:userid', component: RaiseRequestComponent},
         {path: 'approve-request', component: ApproveRequestComponent},
         ]),
         SharedModule,

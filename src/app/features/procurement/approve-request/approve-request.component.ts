@@ -75,7 +75,8 @@ export class ApproveRequestComponent implements OnInit {
       let id = window.btoa(event.rowData.header_id);
       let type=window.btoa(event.rowData.type);
       let status=this.tabIndex?window.btoa("1"):window.btoa("0");
-      this.router.navigate([`/procurement/approve-request/${id}/${type}/${status}`]);      
+      let userid=window.btoa(event.rowData.raised_by);
+      this.router.navigate([`/procurement/approve-request/${id}/${type}/${status}/${userid}`]);      
     }
   }
 
@@ -110,12 +111,12 @@ export class ApproveRequestComponent implements OnInit {
           filterType: 'input',
           filterKey: 'searchtotal_amount'        
         },           
-        {
-          label: 'Reason',
-          columnKeyLabel: 'raise_reason', 
-          filterType: 'input',
-          filterKey: 'searchraise_reason'        
-        },
+        // {
+        //   label: 'Reason',
+        //   columnKeyLabel: 'raise_reason', 
+        //   filterType: 'input',
+        //   filterKey: 'searchraise_reason'        
+        // },
         {
           label: 'Status',
           columnKeyLabel: 'approval_status_name', 
@@ -154,12 +155,12 @@ export class ApproveRequestComponent implements OnInit {
           filterType: 'input',
           filterKey: 'searchtotal_amount'        
         },           
-        {
-          label: 'Reason',
-          columnKeyLabel: 'raise_reason', 
-          filterType: 'input',
-          filterKey: 'searchraise_reason'        
-        },
+        // {
+        //   label: 'Reason',
+        //   columnKeyLabel: 'raise_reason', 
+        //   filterType: 'input',
+        //   filterKey: 'searchraise_reason'        
+        // },
         {
           label: 'Status',
           columnKeyLabel: 'approval_status_name', 

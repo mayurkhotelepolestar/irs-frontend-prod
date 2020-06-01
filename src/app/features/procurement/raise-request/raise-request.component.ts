@@ -52,6 +52,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   currentArrow:number=0;
   id:number=0;
   userid:number=0;
+  uuId:number=0;
   viewType:number=0;
   stationaryTotalValue:any;
   approver:string="";
@@ -94,6 +95,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   totalValue:string="";
   reasonOfRequest:string="";
   approverTableData:any=[];
+  // financeLevelNonMandatory:boolean=false;
+  standardForm:boolean=false;
+  nonStandardForm:boolean=false;
   configurationDisplay:boolean=false;
   editRaisedRequest:boolean=false;
   isUserApproval:boolean=false;
@@ -185,8 +189,52 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       value : '4'
     }
   ];
+  editorConfigRemark :AngularEditorConfig= {
+    spellcheck: true,
+    editable:true,
+    height: 'auto',
+    minHeight: '0',
+    maxHeight: 'auto',
+    width: 'auto',
+    minWidth: '0',
+    translate: 'yes',
+    enableToolbar: true,
+    showToolbar: true,
+    placeholder: 'Enter text here...',
+    defaultParagraphSeparator: '',
+    defaultFontName: '',
+    defaultFontSize: '',
+    fonts: [
+      { class: 'arial', name: 'Arial' },
+      { class: 'times-new-roman', name: 'Times New Roman' },
+      { class: 'calibri', name: 'Calibri' },
+      { class: 'comic-sans-ms', name: 'Comic Sans MS' }
+    ],
+    customClasses: [
+      {
+        name: 'quote',
+        class: 'quote',
+      },
+      {
+        name: 'redText',
+        class: 'redText'
+      },
+      {
+        name: 'titleText',
+        class: 'titleText',
+        tag: 'h1',
+      },
+    ],
+    uploadUrl: 'v1/image',
+    uploadWithCredentials: false,
+    sanitize: true,
+    toolbarPosition: 'top',
+    toolbarHiddenButtons: [
+    ]
+  };
   editorConfig :AngularEditorConfig= {
     spellcheck: true,
+    editable:false,
     height: 'auto',
     minHeight: '0',
     maxHeight: 'auto',
@@ -256,6 +304,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
              this.reviewCompleted=approveStatus?true:false; 
                                      
            }
+
+           if(params && params['userid'])
+           this.uuId = +window.atob(params['userid']);
+           
            
       });
 
@@ -302,6 +354,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           this.showArrowData=true;
           this.getApproveforRaisedDataById();
           this.getDropdownData('project','');
+          this.getheaderdatabyId(this.uuId);
         }   
             
       });
@@ -333,6 +386,27 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   ngOnInit(): void {    
   }
 
+  getheaderdatabyId(uuid){
+    return new Promise((resolve,reject)=>{
+      this.globalService.getRequest('procurement/getheaderdata',{uuid:uuid}).subscribe(
+      (response:any)=>{    
+        
+        if(response && response.sc==1 && response.result && response.result.length){
+          this.layout.totalAmountVal.next(response.result[0] && response.result[0].Total_Amount_Approved);
+          this.layout.totalAmountBUVal.next(response.result[1] && response.result[1].Total_Amount_Approved_IN_BU);
+          this.layout.totalAmountBreakupVal.next(response.result[3]);
+          this.layout.totalAmountBUBreakupVal.next(response.result[4]);          
+          
+      }    
+        resolve();
+      },
+      (error:any)=>{
+        reject();
+      }
+    )
+   });
+  }
+
 getheaderdata(){
   return new Promise((resolve,reject)=>{
     this.globalService.getRequest('procurement/getheaderdata').subscribe(
@@ -343,6 +417,8 @@ getheaderdata(){
         this.layout.totalAmountBUVal.next(response.result[1] && response.result[1].Total_Amount_Approved_IN_BU);
         this.layout.totalAmountBreakupVal.next(response.result[3]);
         this.layout.totalAmountBUBreakupVal.next(response.result[4]);
+        this.layout.userNameVal.next(this.authInfo.userInfo.value && this.authInfo.userInfo.value['name']);
+        
     }    
       resolve();
     },
@@ -369,6 +445,7 @@ getheaderdata(){
 
             this.raisedByUserData.push(response.result[2][0].orderid);
             this.raisedByUserData.push(response.result[2][0].raised_by_name);
+            this.layout.userNameVal.next(response.result[2][0].raised_by_name);
             let raiseDate=response.result[2][0].raise_time && moment(response.result[2][0].raise_time).format("DD-MM-YYYY HH:mm");
             this.raisedByUserData.push(raiseDate);
             this.raisedByUserData.push(response.result[2][0].location_name);
@@ -401,6 +478,7 @@ getheaderdata(){
                   this.isItHead=true;
                   this.costAdminGLCode=response.result[2] && response.result[2][0] && response.result[2][0].gl_code;
                   this.costAdminVendorCode=response.result[2] && response.result[2][0] && response.result[2][0].vendor_id && response.result[2][0].vendor_id.toString();
+                  this.project = response.result[2] && response.result[2][0] && response.result[2][0].project;
                 }
 
 
@@ -484,6 +562,8 @@ getheaderdata(){
           this.approver=this.arrowData[0].approver;
 
         if(this.viewType==1){
+
+          this.standardForm=true;
           
           this.showTotalCostRow=true;
           this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost"];
@@ -511,6 +591,7 @@ getheaderdata(){
         }
     
         else{
+          this.nonStandardForm=true;
           let catId=response.result[2] && response.result[2][0] && response.result[2][0].category_id;
           this.showTotalCostRow=false;
           this.description=response.result[2] && response.result[2][0] && response.result[2][0].description;
@@ -520,11 +601,17 @@ getheaderdata(){
               if(response.result[1] && response.result[1][0] && response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending" && response.result[2][0].category_name!='Consummables'){
               this.showLevel = true;
               this.showFinanceLevel = true;
+
+              // if(response.result[2][0].category_name=='New Recruit')
+              // this.financeLevelNonMandatory=true;
               }
               else if(response.result[1] && response.result[1][1] && response.result[1][1].approvar_level_name=="COST ADMIN 2" && response.result[1][1].approval_status_name=="Pending" && response.result[2][0].category_name!='Consummables'){
                 this.showLevel = true;
                 this.showFinanceLevel = true;
                 this.pendingCostAdmin2=true;
+
+                // if(response.result[2][0].category_name=='New Recruit')
+                // this.financeLevelNonMandatory=true;
                 }
                 else{
                   this.disablesFinanceLevel=true;
@@ -757,9 +844,9 @@ _.each(attachments,image=>{
 
   stationaryOnApproveRejectClick(status){
     let levelFlag = (this.showLevel && !this.level);
-    let financeFlag = (this.showFinanceLevel && !this.finance_level);
+    // let financeFlag = (this.showFinanceLevel && !this.finance_level);
     let projectFlag = (this.showProjectField && !this.project);
-    if(levelFlag || financeFlag || projectFlag){
+    if(levelFlag || projectFlag){
       return this.toasterService.showToaster('error','Please fill all the required fields!')
     }
     if(!this.stationaryApiData.length){
@@ -882,6 +969,7 @@ else{
     if(this.isCurrentcostAdmin){
       obj['vendor_id'] = this.costAdminVendorCode;
       obj['gl_code'] = this.costAdminGLCode;
+      obj['project']=this.project;
       if(this.category_name == 'Cartridges')
       obj['isstandard'] = 1
     }
@@ -1147,6 +1235,7 @@ getRaiseConfigById() {
           }
 
         if(this.viewType==1){
+          this.standardForm=true;
           this.showTotalCostRow=true;
           this.tableHeader=["S.No.","Sub Category","Value","Unit","Total Cost"];
           _.each(this.apiData,item =>{
@@ -1172,6 +1261,7 @@ getRaiseConfigById() {
         }
     
         else{
+          this.nonStandardForm=true;
           let catId=response.result[2] && response.result[2][0] && response.result[2][0].category_id;
           this.showTotalCostRow=false;
           this.description=response.result[2][0].description;          
