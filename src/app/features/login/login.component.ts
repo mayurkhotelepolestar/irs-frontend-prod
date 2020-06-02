@@ -15,8 +15,11 @@ export class LoginComponent implements OnInit, AfterViewInit {
   @ViewChild('loginForm') loginForm;
   @ViewChild('resetpasswordForm') resetpasswordForm;
   @ViewChild('otpform') otpform;
+  @ViewChild('newPasswordform') newPasswordform;
+  userId:any;
   isresetpasswordForm = false;
   isotpform = false;
+  isnewpasswordform=false;
   isloginform = true;
   apihiting = false;
   compareValidators : compareValidators = {
@@ -28,6 +31,29 @@ export class LoginComponent implements OnInit, AfterViewInit {
       },
     ]
   }
+  newPasswordFormFields:FormField[]=[
+      {
+        label: 'New Password',
+        placeholder: 'New Password',
+         control_name: 'newPassword',
+         inputType: 'password',
+         initial_value: null,
+         validations: [Validators.required, Validators.minLength(6),Validators.maxLength(20)],
+         field_width: 'col-md-12',
+   
+        },
+        {
+          label: 'Confirm Password',
+           placeholder: 'Confirm Password',
+           control_name: 'confirm_password',
+           inputType: 'password',
+           initial_value: null,
+           validations: [Validators.required, Validators.minLength(6),Validators.maxLength(20)],
+           field_width: 'col-md-12',
+           validate_equal:'newPassword'
+     
+          },
+    ]
   formFields : FormField[] = [
     {
       label: 'Email ID',
@@ -137,7 +163,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
     if(this.loginForm && this.loginForm.newForm.valid){
       let captchaFlag = this.checkcaptcha();
        if(!captchaFlag){
-         return this.toaster.showToaster('error','Invalid Captcha!');
+        //  return this.toaster.showToaster('error','Invalid Captcha!');
        }
       this.apihiting = true;
       console.log(this.loginForm,"ghghghg");
@@ -146,6 +172,14 @@ export class LoginComponent implements OnInit, AfterViewInit {
         (res:any)=>{
           this.apihiting = false;
           if(res && res.sc==1){
+            if(res.result && res.result.isnew==1){
+              this.userId=res.result && res.result.id
+              this.isotpform = false;
+              this.isresetpasswordForm = false;
+              this.isloginform = false;
+              this.isnewpasswordform=true;
+            }
+            else{              
             this.storeCookieData();
             this.cookieService.put("authToken", res.result && res.result.token);
             this.toaster.showToaster('success',"Logged in successfully")
@@ -159,6 +193,8 @@ export class LoginComponent implements OnInit, AfterViewInit {
                 break;
               }
             }
+          }
+
           }
         },
         err=>this.apihiting = false
@@ -180,6 +216,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
           if(res && res.sc==1){
             this.isotpform = true;
             this.isresetpasswordForm = false;
+            this.isnewpasswordform=false;
             this.isloginform = false
             this.toaster.showToaster('success',res.result && res.result.message)
           }
@@ -196,6 +233,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
     this.isresetpasswordForm = false;
     this.isloginform = true;
     this.isotpform = false;
+    this.isnewpasswordform=false;
    
   }
   storeCookieData() {
@@ -239,6 +277,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
             this.isotpform = false;
             this.isresetpasswordForm = false;
             this.isloginform = true;
+            this.isnewpasswordform=false;
             this.toaster.showToaster('success',res.result && res.result.message)
           }
         },
@@ -250,6 +289,29 @@ export class LoginComponent implements OnInit, AfterViewInit {
     }
   }
 
-
+  submitnewPasswordform(event){
+    if(this.newPasswordform && this.newPasswordform.newForm.valid){
+      this.apihiting = true;
+      this.newPasswordform.isFormInvalid = false;
+      let obj = this.newPasswordform.newForm && this.newPasswordform.newForm.value;
+      obj["id"]=this.userId;
+      this.globalService.putRequest('user/password-update',obj).subscribe(
+        (res:any)=>{
+          this.apihiting = false;
+          if(res && res.sc==1){
+            this.isotpform = false;
+            this.isresetpasswordForm = false;
+            this.isloginform = true;
+            this.isnewpasswordform=false;
+            this.toaster.showToaster('success',res.result && res.result.message)
+          }
+        },
+        err=>this.apihiting = false
+      )
+    }
+    else{
+      this.newPasswordform.isFormInvalid = true;
+    }
+  }
 
 }
