@@ -121,12 +121,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
           this.random = this.generateCaptcha();
           return false; 
         }
-      }
-    
-      // refreshcaptcha() {
-      //   this.captchaflag = false
-      //   this.random = this.generateCaptcha()
-      // }
+      }   
     
       generateCaptcha() {
         var result = '';
