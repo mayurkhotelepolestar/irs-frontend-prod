@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { LoginComponent } from '../login/login.component';
 import { RouterModule } from '@angular/router';
 import { DynamicFormModule } from 'src/app/shared/dynamic-form/dynamic-form.module';
+import { SharedModule } from '../../shared/shared.module';
 
 @NgModule({
     declarations: [
@@ -14,7 +15,8 @@ import { DynamicFormModule } from 'src/app/shared/dynamic-form/dynamic-form.modu
         {path: '', redirectTo: 'login', pathMatch: 'full'},
         {path: 'login', component: LoginComponent}
         ]),
-        DynamicFormModule
+        DynamicFormModule,
+        SharedModule
     ],
     providers: [],
     bootstrap: []

@@ -33,7 +33,7 @@
                   </div>
                   <div class="col-md-6 mr-b_0p p-l-0">
                     <div class="tpyr">
-                      <input id="input" type="text" pInputText style="width:100%" [(ngModel)]="inputcaptcha">
+                      <input id="input" (keyup.enter)="apihiting?'':submitLoginForm($event)" type="text" pInputText style="width:100%" [(ngModel)]="inputcaptcha">
                     </div>
                   </div>
                   <div class="col-md-1 mr-b_0p pd-tyuiop">
@@ -52,17 +52,21 @@
             </div>
 
             <div class="row" style="margin: 0px;">
-            <div class="col-6 col-md-6 p-l-0 p-r-0">
+            <div class="col-4 col-md-4 p-l-0 p-r-0">
               <div class="checkbox">
                 <label> 
                   <input type="checkbox" value="Yes" [(ngModel)]="ifRemember"> 
                   <!-- <p-checkbox class="example-checkbox-group" value="Yes" [(ngModel)]="ifRemember"></p-checkbox>  -->
-                  <span>Remember me</span></label>
+                  <span style="font-size: 10px;">Remember me</span></label>
               </div>
             </div>
 
-            <div class="col-6 col-md-6 p-l-0 p-r-0">
-              <div class="checkbox f-p" id="forgot-click"><a style="cursor: pointer;" (click)="isresetpasswordForm = true;isotpform = false;isloginform = false">Forgot Password</a></div>
+            <div class="col-4 col-md-4 p-l-0 p-r-0">
+              <div class="checkbox f-p" id="assistance-click"><a style="cursor: pointer;" (click)="showChange()">Login Assistance</a></div>
+            </div>
+
+            <div class="col-4 col-md-4 p-l-0 p-r-0">
+              <div class="checkbox f-p" id="forgot-click"><a style="cursor: pointer;color: #ca4242;" (click)="isresetpasswordForm = true;isassistanceform=false;isnewpasswordform=false;isotpform = false;isloginform = false">Forgot Password</a></div>
             </div>
           </div>
 
@@ -143,3 +147,13 @@
     </div>
   </div>
 </div>
+
+<p-dialog class="custom-close" [blockScroll]=true *ngIf="isassistanceform" [(visible)]="isassistanceform" header="Login Assistance" [modal]="true" [responsive]="true" [style]="{width: '500px', minWidth: '200px'}" (onHide)="onCancelClick($event)">
+  <app-dynamic-form #assistanceform [formField]="assistanceformFields" class="form-dynamic">
+  </app-dynamic-form>
+  <div class="custom-btn">
+    <app-button class="form-btn" [btnLabel]="'Submit'" (keyup.enter)="apihiting?'':onAssistanceSubmit($event)" [apihitting]="apihiting" (submitEvent)="onAssistanceSubmit($event)">
+    </app-button>
+    <button class="cancel-btn" type="button" (click)="onCancelClick($event)">Cancel</button>
+  </div>
+</p-dialog>
