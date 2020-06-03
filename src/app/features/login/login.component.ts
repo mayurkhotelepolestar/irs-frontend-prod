@@ -15,8 +15,14 @@ export class LoginComponent implements OnInit, AfterViewInit {
   @ViewChild('loginForm') loginForm;
   @ViewChild('resetpasswordForm') resetpasswordForm;
   @ViewChild('otpform') otpform;
+  @ViewChild('newPasswordform') newPasswordform;
+  @ViewChild('assistanceform') assistanceform;
+  
+  userId:any;
   isresetpasswordForm = false;
   isotpform = false;
+  isnewpasswordform=false;
+  isassistanceform=false
   isloginform = true;
   apihiting = false;
   compareValidators : compareValidators = {
@@ -28,6 +34,77 @@ export class LoginComponent implements OnInit, AfterViewInit {
       },
     ]
   }
+  
+  assistanceformFields:FormField[]=[
+    {
+      label: 'Employee ID',
+      placeholder: 'Employee ID',
+      control_name: 'eid',
+      inputType: 'input',
+      initial_value: null,
+      validations: [Validators.required, Validators.maxLength(100)],
+      field_width: 'col-md-6'
+    },
+    {
+      label: 'Name',
+      placeholder: 'Name',
+      control_name: 'name',
+      inputType: 'input',
+      initial_value: null,
+      validations: [Validators.required, Validators.maxLength(100)],
+      field_width: 'col-md-6'
+    },
+    {
+      label: 'HOD',
+      placeholder: 'HOD',
+      control_name: 'hod',
+      inputType: 'input',
+      initial_value: null,
+      validations: [Validators.required, Validators.maxLength(100)],
+      field_width: 'col-md-6'
+    },
+    {
+      label: 'BU',
+      placeholder: 'BU',
+      control_name: 'bu',
+      inputType: 'input',
+      initial_value: null,
+      validations: [Validators.required, Validators.maxLength(100)],
+      field_width: 'col-md-6'
+    },
+    {
+      label: 'Location',
+      placeholder: 'Location',
+      control_name: 'location',
+      inputType: 'input',
+      initial_value: null,
+      validations: [Validators.required, Validators.maxLength(100)],
+      field_width: 'col-md-12'
+    },
+  ]
+  newPasswordFormFields:FormField[]=[
+      {
+        label: 'New Password',
+        placeholder: 'New Password',
+         control_name: 'newPassword',
+         inputType: 'password',
+         initial_value: null,
+         validations: [Validators.required, Validators.minLength(6),Validators.maxLength(20)],
+         field_width: 'col-md-12',
+   
+        },
+        {
+          label: 'Confirm Password',
+           placeholder: 'Confirm Password',
+           control_name: 'confirm_password',
+           inputType: 'password',
+           initial_value: null,
+           validations: [Validators.required, Validators.minLength(6),Validators.maxLength(20)],
+           field_width: 'col-md-12',
+           validate_equal:'newPassword'
+     
+          },
+    ]
   formFields : FormField[] = [
     {
       label: 'Email ID',
@@ -121,12 +198,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
           this.random = this.generateCaptcha();
           return false; 
         }
-      }
-    
-      // refreshcaptcha() {
-      //   this.captchaflag = false
-      //   this.random = this.generateCaptcha()
-      // }
+      }   
     
       generateCaptcha() {
         var result = '';
@@ -151,6 +223,15 @@ export class LoginComponent implements OnInit, AfterViewInit {
         (res:any)=>{
           this.apihiting = false;
           if(res && res.sc==1){
+            if(res.result && res.result.isnew==1){
+              this.userId=res.result && res.result.id
+              this.isotpform = false;
+              this.isassistanceform=false;
+              this.isresetpasswordForm = false;
+              this.isloginform = false;
+              this.isnewpasswordform=true;
+            }
+            else{              
             this.storeCookieData();
             this.cookieService.put("authToken", res.result && res.result.token);
             this.toaster.showToaster('success',"Logged in successfully")
@@ -164,6 +245,8 @@ export class LoginComponent implements OnInit, AfterViewInit {
                 break;
               }
             }
+          }
+
           }
         },
         err=>this.apihiting = false
@@ -185,6 +268,8 @@ export class LoginComponent implements OnInit, AfterViewInit {
           if(res && res.sc==1){
             this.isotpform = true;
             this.isresetpasswordForm = false;
+            this.isassistanceform=false;
+            this.isnewpasswordform=false;
             this.isloginform = false
             this.toaster.showToaster('success',res.result && res.result.message)
           }
@@ -201,6 +286,8 @@ export class LoginComponent implements OnInit, AfterViewInit {
     this.isresetpasswordForm = false;
     this.isloginform = true;
     this.isotpform = false;
+    this.isassistanceform=false;
+    this.isnewpasswordform=false;
    
   }
   storeCookieData() {
@@ -242,8 +329,10 @@ export class LoginComponent implements OnInit, AfterViewInit {
           this.apihiting = false;
           if(res && res.sc==1){
             this.isotpform = false;
+            this.isassistanceform=false;
             this.isresetpasswordForm = false;
             this.isloginform = true;
+            this.isnewpasswordform=false;
             this.toaster.showToaster('success',res.result && res.result.message)
           }
         },
@@ -255,6 +344,68 @@ export class LoginComponent implements OnInit, AfterViewInit {
     }
   }
 
+  submitnewPasswordform(event){
+    if(this.newPasswordform && this.newPasswordform.newForm.valid){
+      this.apihiting = true;
+      this.newPasswordform.isFormInvalid = false;
+      let obj = this.newPasswordform.newForm && this.newPasswordform.newForm.value;
+      obj["id"]=this.userId;
+      this.globalService.putRequest('user/password-update',obj).subscribe(
+        (res:any)=>{
+          this.apihiting = false;
+          if(res && res.sc==1){
+            this.isotpform = false;
+            this.isassistanceform=false;
+            this.isresetpasswordForm = false;
+            this.isloginform = true;
+            this.isnewpasswordform=false;
+            this.toaster.showToaster('success',"Password updated successfully")
+          }
+        },
+        err=>this.apihiting = false
+      )
+    }
+    else{
+      this.newPasswordform.isFormInvalid = true;
+    }
+  }
 
+  onCancelClick(event){
+    this.isassistanceform = false;
+    this.assistanceform.isFormInvalid = false;
+    this.assistanceform.newForm.reset()
+  }
+  showChange(){
+    this.isotpform = false;
+            this.isassistanceform=true;
+            this.isresetpasswordForm = false;
+            this.isloginform = true;
+            this.isnewpasswordform=false;
+    
+  }
+  onAssistanceSubmit(event){
+    if(this.assistanceform && this.assistanceform.newForm.valid){
+      this.apihiting = true;
+      this.assistanceform.isFormInvalid = false;
+      let obj = this.assistanceform.newForm && this.assistanceform.newForm.value;
+      this.globalService.postRequest('user/login-assistance',obj).subscribe(
+        (res:any)=>{
+          this.apihiting = false;
+          if(res && res.sc==1){
+            this.isotpform = false;
+            this.isassistanceform=false;
+            this.isresetpasswordForm = false;
+            this.isloginform = true;
+            this.isnewpasswordform=false;
+            this.toaster.showToaster('success',"Request submitted successfully")
+          }
+        },
+        err=>this.apihiting = false
+      )
+    }
+    else{
+      this.assistanceform.isFormInvalid = true;
+    }
+}
 
 }
