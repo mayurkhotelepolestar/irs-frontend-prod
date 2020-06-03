@@ -223,9 +223,8 @@ label.dynamic-label {
 
 .f-p a {
     color: #204db3;
-    text-transform: uppercase;
     font-weight: bold;
-    font-size: 9px;
+    font-size: 10px;
 }
 
 .dynamic-common-form textarea {
