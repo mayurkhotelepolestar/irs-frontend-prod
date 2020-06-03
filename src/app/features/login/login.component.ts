@@ -5,6 +5,7 @@ import { GlobalService } from 'src/app/core/services/global/global.service';
 import { Router } from '@angular/router';
 import { CookieService } from 'ngx-cookie';
 import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
+import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
 
 @Component({
   selector: 'app-login',
@@ -37,15 +38,6 @@ export class LoginComponent implements OnInit, AfterViewInit {
   
   assistanceformFields:FormField[]=[
     {
-      label: 'Employee ID',
-      placeholder: 'Employee ID',
-      control_name: 'eid',
-      inputType: 'input',
-      initial_value: null,
-      validations: [Validators.required, Validators.maxLength(100)],
-      field_width: 'col-md-6'
-    },
-    {
       label: 'Name',
       placeholder: 'Name',
       control_name: 'name',
@@ -55,12 +47,31 @@ export class LoginComponent implements OnInit, AfterViewInit {
       field_width: 'col-md-6'
     },
     {
+      label: 'Email ID',
+      placeholder: 'xyz@dlf.in',
+      control_name: 'emailid',
+      inputType: 'input',
+      initial_value: null,
+      validations: [Validators.required, Validators.maxLength(100),Validators.pattern(this.globalService.emailPattern)],
+      field_width: 'col-md-6',
+      custom_msg:'Hint: xyz@dlf.in'
+    },
+    {
+      label: 'Mobile Number',
+      control_name: 'mobile',
+      inputType: 'input',
+      initial_value: null,
+      validations: [Validators.required,Validators.minLength(10),
+      Validators.maxLength(20),Validators.pattern(this.globalService.phonePattern)],
+      field_width: 'col-md-6'
+    },  
+    {
       label: 'HOD',
       placeholder: 'HOD',
       control_name: 'hod',
       inputType: 'input',
       initial_value: null,
-      validations: [Validators.required, Validators.maxLength(100)],
+      validations: [Validators.maxLength(100)],
       field_width: 'col-md-6'
     },
     {
@@ -69,7 +80,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
       control_name: 'bu',
       inputType: 'input',
       initial_value: null,
-      validations: [Validators.required, Validators.maxLength(100)],
+      validations: [Validators.maxLength(100)],
       field_width: 'col-md-6'
     },
     {
@@ -79,7 +90,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
       inputType: 'input',
       initial_value: null,
       validations: [Validators.required, Validators.maxLength(100)],
-      field_width: 'col-md-12'
+      field_width: 'col-md-6'
     },
   ]
   newPasswordFormFields:FormField[]=[
@@ -177,10 +188,10 @@ export class LoginComponent implements OnInit, AfterViewInit {
   ifRemember: any;
   email: any;
   random: any;
-  inputcaptcha: boolean;
+  inputcaptcha: any;
   captchaflag: boolean;
 
-    constructor(private globalService :GlobalService,private route:Router,private toaster:ToasterService,private cookieService:CookieService) {
+    constructor(private globalService :GlobalService,private route:Router,private toaster:ToasterService,private cookieService:CookieService,private sweetAlert:SweetAlertService) {
       this.random = this.generateCaptcha();
      }
     ngOnInit() {
@@ -353,7 +364,9 @@ export class LoginComponent implements OnInit, AfterViewInit {
       this.globalService.putRequest('user/password-update',obj).subscribe(
         (res:any)=>{
           this.apihiting = false;
-          if(res && res.sc==1){
+          if(res && res.sc==1){       
+            this.inputcaptcha="";
+            this.random = this.generateCaptcha();     
             this.isotpform = false;
             this.isassistanceform=false;
             this.isresetpasswordForm = false;
@@ -388,20 +401,26 @@ export class LoginComponent implements OnInit, AfterViewInit {
       this.apihiting = true;
       this.assistanceform.isFormInvalid = false;
       let obj = this.assistanceform.newForm && this.assistanceform.newForm.value;
-      this.globalService.postRequest('user/login-assistance',obj).subscribe(
-        (res:any)=>{
-          this.apihiting = false;
-          if(res && res.sc==1){
-            this.isotpform = false;
-            this.isassistanceform=false;
-            this.isresetpasswordForm = false;
-            this.isloginform = true;
-            this.isnewpasswordform=false;
-            this.toaster.showToaster('success',"Request submitted successfully")
-          }
-        },
-        err=>this.apihiting = false
-      )
+
+this.sweetAlert.confirm(`Are you sure you want to register?`).then((value) => {
+  this.globalService.postRequest('user/login-assistance',obj).subscribe(
+    (res:any)=>{
+      this.apihiting = false;
+      if(res && res.sc==1){
+        this.isotpform = false;
+        this.isassistanceform=false;
+        this.isresetpasswordForm = false;
+        this.isloginform = true;
+        this.isnewpasswordform=false;
+        this.toaster.showToaster('success',"Thankyou for registering, we will get back to you")
+      }
+    },
+    err=>this.apihiting = false
+  )
+}).catch((value) => {
+        this.apihiting = false;
+      });
+      
     }
     else{
       this.assistanceform.isFormInvalid = true;

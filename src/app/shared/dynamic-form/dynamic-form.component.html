@@ -21,7 +21,7 @@
             onfocus="this.removeAttribute('readonly');" readonly
             (keydown.space)="field.inputType == 'password' ? $event.preventDefault() : ''" mask="{{field?.mask}}"
             [dropSpecialCharacters]="field?.dropSpecialChar"
-            *ngIf="!field?.patterns && (field.inputType == 'password' || field.inputType == 'input')" >
+            *ngIf="!field?.patterns && (field.inputType == 'password' || field.inputType == 'input')" [placeholder]="field?.control_name=='emailid'?field?.placeholder:''">
         </div>
 
         <label
