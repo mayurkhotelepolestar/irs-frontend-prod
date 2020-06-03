@@ -62,7 +62,7 @@
             </div>
 
             <div class="col-4 col-md-4 p-l-0 p-r-0">
-              <div class="checkbox f-p" id="assistance-click"><a style="cursor: pointer;" (click)="showChange()">Login Assistance</a></div>
+              <div class="checkbox f-p" id="assistance-click"><a style="cursor: pointer;" (click)="showChange()">New Registration</a></div>
             </div>
 
             <div class="col-4 col-md-4 p-l-0 p-r-0">
@@ -148,7 +148,7 @@
   </div>
 </div>
 
-<p-dialog class="custom-close" [blockScroll]=true *ngIf="isassistanceform" [(visible)]="isassistanceform" header="Login Assistance" [modal]="true" [responsive]="true" [style]="{width: '500px', minWidth: '200px'}" (onHide)="onCancelClick($event)">
+<p-dialog class="custom-close" [blockScroll]=true *ngIf="isassistanceform" [(visible)]="isassistanceform" header="New Registration" [modal]="true" [responsive]="true" [style]="{width: '500px', minWidth: '200px'}" (onHide)="onCancelClick($event)">
   <app-dynamic-form #assistanceform [formField]="assistanceformFields" class="form-dynamic">
   </app-dynamic-form>
   <div class="custom-btn">
