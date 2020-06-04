@@ -46,10 +46,12 @@ export class ProcurementComponent implements OnInit {
             if(item.approval_status && item.approval_status.includes("Approved")){
               item.isStatusActive=1;     
               item.isapproval_status="Approved"; 
+              item.approval_status="Approved";
             }    
             else if(item.approval_status && item.approval_status.includes("Rejected")){
               item.isStatusDeactive=1;
               item.isapproval_status="Rejected";
+              item.approval_status="Rejected";
             }
             if(!status){
               item.actionOptions= item.isedit==1? [{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}, { icon: 'fas fa-edit', label: 'Edit Request' ,color:'#72b5b7'}] : item.isselfpending==1?[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}, { icon: 'far fa-thumbs-up', label: 'Approve/Reject' ,color:'rgb(146, 210, 148)'}]:[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
