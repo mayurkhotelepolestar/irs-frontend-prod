@@ -10,8 +10,9 @@ const routes: Routes = [
   component: LayoutComponent,
   canActivateChild:[AuthGuard],
   children:[
+        { path: '', redirectTo: 'procurement', pathMatch: 'full' },
         {
-          path:'',
+          path:'master',
           loadChildren:()=>import('./features/master/master.module').then(m=>m.MasterModule),
           data: {
             access_roles: ['ADMIN'],
