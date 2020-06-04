@@ -508,29 +508,33 @@ getheaderdata(){
           this.finance_level = response.result[2] && response.result[2][0] && response.result[2][0].finance_level;
           this.project = response.result[2] && response.result[2][0] && response.result[2][0].project;
 
-          this.candidateAttachments=[];
-          this.attachmentFiles=[];
+          if(response.result[2] && response.result[2][0] && response.result[2][0].filepath){
 
-          let attachments=response.result[2] && response.result[2][0].filepath && response.result[2][0].filepath.split(',');
-
-          if(attachments && attachments.length){
-          this.candidateAttachments = _.map(attachments, image => {
-            let type = (image.split('.')[image.split('.').length - 1]).toLowerCase();
-            return this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image))
-          });     
-          
-                  
-        _.each(attachments,image=>{
-          let obj={};
-          let type=(image.split('.')[image.split('.').length - 1]).toLowerCase();
-          obj["type"]=type;
-          obj["name"]=image;
-          obj["blob"]=this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image));
-          this.attachmentFiles.push(obj);
-        });
-
-          
+            this.candidateAttachments=[];
+            this.attachmentFiles=[];
+  
+            let attachments=response.result[2] && response.result[2][0].filepath && response.result[2][0].filepath.split(',');
+  
+            if(attachments && attachments.length){
+            this.candidateAttachments = _.map(attachments, image => {
+              let type = (image.split('.')[image.split('.').length - 1]).toLowerCase();
+              return this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image))
+            });     
+            
+                    
+          _.each(attachments,image=>{
+            let obj={};
+            let type=(image.split('.')[image.split('.').length - 1]).toLowerCase();
+            obj["type"]=type;
+            obj["name"]=image;
+            obj["blob"]=this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image));
+            this.attachmentFiles.push(obj);
+          });
+  
+            
+            }
           }
+
           this.arrowData=[];
           let initObj={levelname:"Raised",approver:""};
           this.arrowData.push(initObj);
@@ -852,6 +856,12 @@ _.each(attachments,image=>{
     if(!this.stationaryApiData.length){
       return this.toasterService.showToaster('error','Please choose atleast 1 item');
     }
+    if(this.viewType == 2 && !this.stationaryReasonOfRequest ){
+      this.standardReasonRequired = true;
+      return
+    } 
+    else
+      this.standardReasonRequired = false;
 
     let noUnit=false;
     let noValue=false;
@@ -962,7 +972,12 @@ else{
     if(this.viewType == 1 && !this.standardReason ){
       this.standardReasonRequired = true;
       return
-    } else
+    } 
+    else if(this.viewType == 2 && !this.stationaryReasonOfRequest ){
+      this.standardReasonRequired = true;
+      return
+    } 
+    else
       this.standardReasonRequired = false;
 
     // this.approversDataArray

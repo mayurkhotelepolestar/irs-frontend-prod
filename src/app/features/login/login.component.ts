@@ -412,7 +412,7 @@ this.sweetAlert.confirm(`Are you sure you want to register?`).then((value) => {
         this.isresetpasswordForm = false;
         this.isloginform = true;
         this.isnewpasswordform=false;
-        this.toaster.showToaster('success',"Thankyou for registering, we will get back to you")
+        this.toaster.showToaster('success',"Thank you for registering, we will get back to you")
       }
     },
     err=>this.apihiting = false
