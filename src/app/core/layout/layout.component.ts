@@ -78,7 +78,7 @@ export class LayoutComponent implements OnInit, AfterViewInit{
       
       this.showAmount = val && (val.toString().includes('/raise-request') || val.toString().includes('/approve-request/'))
       if(val && val.toString()=="/"){
-        this.modulename="Masters";
+        this.modulename="Procurement Request";
       }
       else{
         _.each(this.menuItems, item => {
