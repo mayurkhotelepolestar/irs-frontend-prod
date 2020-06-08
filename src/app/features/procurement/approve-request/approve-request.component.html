@@ -43,7 +43,7 @@
     </div>
 </div>
 
-
+<!-- 
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="itemsDisplay" header="Items" [modal]="true" [responsive]="true" [style]="{width: '800px', minWidth: '200px'}">
 
     <div class="col-lg-12 col-md-12">
@@ -85,7 +85,7 @@
           <div class="dynamic-common-form">
             <label class="dynamic-label" for="remarks"> Approver's Remark <span class="star">*</span></label>
             <textarea  id="remarks" rows="6" [(ngModel)]="approverRemark"></textarea>
-            <!-- <span *ngIf="standardReasonRequired && !stationaryReasonOfRequest" style="color: #c02f24;font-size: 11px;"> Approver's Remark is mandatory</span> -->
+            
 
         </div>
       </div>
@@ -95,8 +95,7 @@
             <div class="fileUpload">
               <span><i class="fas fa-plus"></i></span>
               <input type="file" class="upload" multiple (change)="onSelectFile($event)" onclick="this.value=null;">
-               <p><!--{{fileDetails}}--> 
-                <!-- Drag files here or <b>Browse</b> for attachments  -->
+               <p>
                 Browse/click on plus button for attachment
               </p> 
                <div class="file-scroll">
@@ -105,7 +104,6 @@
                   {{file.name}}
                   <mat-icon matChipRemove>
                     cancel
-                     <!-- <i class="fas fa-times-circle"></i> -->
                      </mat-icon>
                 </mat-chip>
               </mat-chip-list>
@@ -125,4 +123,4 @@
         </button>
       </div>
 
-  </p-dialog>
+  </p-dialog> -->

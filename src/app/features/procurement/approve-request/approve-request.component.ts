@@ -145,7 +145,10 @@ export class ApproveRequestComponent implements OnInit {
     console.log("tabledataItems add-remove iss",this.tabledataItems);
     
     if (event && event.action && event.action.label == 'View Request') {      
-      this.itemsDisplay=true;  
+      // this.itemsDisplay=true;  
+      let id = window.btoa(event.rowData.id);
+      this.router.navigate([`/other-items/approve-items/${id}`]); 
+
     }
   }
 

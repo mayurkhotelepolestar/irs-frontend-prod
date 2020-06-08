@@ -6,15 +6,19 @@ import { SharedModule } from '../../shared/shared.module';
 import {MatChipsModule} from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material';
+import { ViewItemsComponent } from './view-items/view-items.component';
 
 @NgModule({
     declarations: [
-        OtherItemsComponent
+        OtherItemsComponent,
+        ViewItemsComponent
     ],
     imports: [
         CommonModule,
         RouterModule.forChild([
-        {path: '', component: OtherItemsComponent}
+        {path: '', component: OtherItemsComponent},
+        {path: 'view-items/:id', component: ViewItemsComponent},
+        {path: 'approve-items/:id', component: ViewItemsComponent}, 
         ]),
         SharedModule,
         MatChipsModule,
