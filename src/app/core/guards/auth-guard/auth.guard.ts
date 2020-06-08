@@ -35,7 +35,10 @@ export class AuthGuard implements CanActivate {
     let tempSnap = snapshot;
 
     console.log(tempSnap ,this.authService.userInfo.value.role_name,tempSnap.data && tempSnap.data.access_roles && tempSnap.data.access_roles.indexOf(this.authService.userInfo.value.role_name && this.authService.userInfo.value.role_name),"ffffffffffff" );
-     
+
+    if(this.authService.userInfo && this.authService.userInfo.value && this.authService.userInfo.value.role_name=="USER" && tempSnap.data && tempSnap.data.access_roles && tempSnap.data.access_roles.length==1){
+      return this.router.navigate([`/procurement/approve-request`]);
+    }     
       return tempSnap.data && tempSnap.data.access_roles && tempSnap.data.access_roles.indexOf(this.authService.userInfo.value.role_name && this.authService.userInfo.value.role_name) > -1 ? true : false;
   }
 }

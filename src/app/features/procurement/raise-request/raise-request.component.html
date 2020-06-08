@@ -178,7 +178,7 @@
         </div>
       </div>
     
-        <div class="col-md-4 opmhj" *ngIf="(isCurrentcostAdmin || isItHead) && !reviewCompleted">
+        <div class="col-md-4 opmhj" *ngIf="(isCurrentcostAdmin || (isItHead && costAdminVendorCode)) && !reviewCompleted">
           <div>
             <label class="dynamic-label" for="vendorcode">Vendor</label>
             <p-dropdown id="vendorcode" [disabled]="reviewCompleted || isItHead" appendTo="body" filter="true"
@@ -187,7 +187,7 @@
           </div>
         </div>
     
-          <div class="col-md-4 opmhj" *ngIf="(isCurrentcostAdmin || isItHead) && !reviewCompleted">
+          <div class="col-md-4 opmhj" *ngIf="(isCurrentcostAdmin || (isItHead && costAdminGLCode)) && !reviewCompleted">
           <div>
             <label class="dynamic-label" for="glcode">GL Code
             </label>
@@ -195,7 +195,7 @@
           </div>
         </div>
 
-        <div class="col-md-4" *ngIf="(isCurrentcostAdmin || isItHead) && !reviewCompleted">
+        <div class="col-md-4" *ngIf="(isCurrentcostAdmin || (isItHead && project)) && !reviewCompleted">
           <div >
           <label class="dynamic-label" for="project">Project
             <!-- <span class="star">*</span>  -->

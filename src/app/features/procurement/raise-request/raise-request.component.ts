@@ -320,7 +320,6 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           this.showArrowData=false;
           this.getDropdownData('masterdata','location');
           this.getDropdownData('category');
-          this.getDropdownData('project','');
           this.getheaderdata();
         }        
         else if(url && url[0].path == "edit-request")
@@ -1749,7 +1748,7 @@ this.stationaryApiData.push(obj2);
       this.tableData.push(obj);
       this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
 
-      let obj2={subcategory:this.dropdownForm.newForm.controls['sub_category'].value,category: this.dropdownForm.newForm.controls['category'].value, value: sub_categorySel.price, unit: "1",level:sub_categorySel.level,configuration:sub_categorySel.configuration};
+      let obj2={subcategory:this.dropdownForm.newForm.controls['sub_category'].value,category: this.dropdownForm.newForm.controls['category'].value, value: sub_categorySel.price, unit: "1",level:sub_categorySel.level,configuration:sub_categorySel.configuration,initial_approver:categorySel.initial_approver};
       this.apiData.push(obj2);
 
     }

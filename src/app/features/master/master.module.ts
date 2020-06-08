@@ -12,8 +12,8 @@ import { SharedModule } from '../../shared/shared.module';
     imports: [
         CommonModule,
         RouterModule.forChild([
-        {path:'',redirectTo:'master',pathMatch:'full'},
-        {path: 'master', component: MasterComponent}
+        // {path:'',redirectTo:'master',pathMatch:'full'},
+        {path: '', component: MasterComponent}
         ]),
         SharedModule
     ],
