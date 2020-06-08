@@ -47,12 +47,25 @@ export class UsersComponent implements OnInit {
   getColumns(){
     this.userColumn=[
       {
+        label: 'Employee ID',
+        columnKeyLabel: 'empid',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name',        
+      },
+      {
         label: 'Name',
         columnKeyLabel: 'name',
         columnKeyId: 'value',
         filterType: 'input',
-        filterKey: 'name',
-        
+        filterKey: 'name',        
+      },
+      {
+        label: 'Company',
+        columnKeyLabel: 'company',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name',        
       },
       {
         label: 'Email',
@@ -156,13 +169,31 @@ export class UsersComponent implements OnInit {
   initializeForm(){
     this.formArr=[
       {
+        label: 'Employee ID',
+        placeholder: 'Employee ID',
+        control_name: 'empid',
+        inputType: 'input',
+        initial_value: null,
+        validations: [Validators.required, Validators.maxLength(100)],
+        field_width: 'col-md-4'
+      },
+      {
         label: 'Name',
         placeholder: 'Name',
         control_name: 'name',
         inputType: 'input',
         initial_value: null,
         validations: [Validators.required, Validators.maxLength(100)],
-        field_width: 'col-md-12'
+        field_width: 'col-md-4'
+      },
+      {
+        label: 'Company Name',
+        placeholder: 'Company Name',
+        control_name: 'company',
+        inputType: 'input',
+        initial_value: null,
+        validations: [Validators.maxLength(100)],
+        field_width: 'col-md-4'
       },
       {
         label: 'Email',

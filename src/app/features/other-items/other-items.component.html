@@ -1,0 +1,99 @@
+<div class="popup-master-project-tyu">
+    <div class="custom-m-scroll-menu">
+    <ul class="nav nav-pills" id="myTab" role="tablist">
+        <li class="nav-item">
+            <a class="nav-link " (click)="tabIndex=0;" id="home-tab"
+                data-toggle="tab" href="#pending" role="tab" aria-controls="home" aria-selected="true"
+                [ngClass]="{'active show': tabIndex==0}">Uploader</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" (click)="tabIndex=1;" id="profile-tab"
+                data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
+                [ngClass]="{'active show': tabIndex==1}">Reports</a>
+        </li>
+    </ul>
+</div>
+    <div class="tab-content" id="myTabContent" style="margin-top: 8px;">
+        <div class="tab-pane fade" id="pending" role="tabpanel" aria-labelledby="home-tab"
+            [ngClass]="{' in active show': tabIndex==0}">
+
+            <div class="row">
+            <div class="col-md-4">
+                <button (click)="downloadTemplate()" type="button"
+        class="main-btn" style="margin-top:50px;margin-left: 20px;">
+        <i class="fa fa-download" aria-hidden="true"></i>
+        <span>Download Template</span>
+      </button>
+            </div>
+
+            <div class="col-md-4">
+                <div class="upload-inn-section2" >
+                  <div class="fileUpload2">
+                    <span><i class="fas fa-plus"></i></span>
+                    <input type="file" class="upload" multiple (change)="onSelectFile($event)" onclick="this.value=null;">
+                     <p><!--{{fileDetails}}--> 
+                      <!-- Drag files here or <b>Browse</b> for attachments -->
+                      Browse/click on plus button for attachment
+                     </p> 
+                     <div class="file-scroll2">
+                    <mat-chip-list #chipList aria-label="Fruit selection" *ngIf="propertyAttachments && propertyAttachments.length">
+                      <mat-chip *ngFor="let file of propertyAttachments; let i=index;" [removable]="true" (removed)="remove(i)">
+                        {{file.name?file.name:file}}
+                        <mat-icon matChipRemove>
+                          cancel
+                           <!-- <i class="fas fa-times-circle"></i> -->
+                           </mat-icon>
+                      </mat-chip>
+                    </mat-chip-list>
+                  </div>
+                </div>
+                      </div>
+            </div>
+            <div class="col-md-4"></div>
+        </div>
+
+    <div class="custom-btn-btm">
+        <button type="button" (click)="apihitting?'':onFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Upload'}} </button>
+      </div>
+
+        </div>
+        <div class="tab-pane fade" id="all" role="tabpanel" aria-labelledby="home-tab"
+            [ngClass]="{' in active show': tabIndex==1}" >
+
+            <app-dynamic-table class="user" [columns]="tableColumnAllArr" *ngIf="tabIndex==1" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="tabledataAll" [isFilterRow]="true" class="master"></app-dynamic-table>
+
+        </div>
+    </div>
+</div>
+
+
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="itemsDisplay" header="Items" [modal]="true" [responsive]="true" [style]="{width: '800px', minWidth: '200px'}">
+
+    <div class="col-lg-12 col-md-12">
+        <div class="custome-table eight" *ngIf="raisedByUserData.length" style="height: auto; overflow: inherit;">
+          <div class="custom-table-scroll tiopkl">
+          <table *ngIf="raisedByUserData.length;">
+              <thead>
+                  <tr>
+                      <th *ngFor="let item of raisedByUserHeader;">
+                          {{item}}
+                      </th>
+                      
+                  </tr>
+              </thead>
+              <tbody>
+                  <tr>
+                      <td *ngFor="let itemdata of raisedByUserData">    
+                          
+                          {{itemdata}}
+                
+                      </td>
+                  </tr>              
+              </tbody>
+          </table>    
+        </div>
+        </div>
+      </div>
+    
+    <app-dynamic-table class="user" [columns]="tableColumnItemsArr" [data]="tabledataItems" [isFilterRow]="true" class="master"></app-dynamic-table>
+  </p-dialog>
