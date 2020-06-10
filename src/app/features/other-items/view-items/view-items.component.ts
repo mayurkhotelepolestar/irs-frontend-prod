@@ -24,6 +24,7 @@ export class ViewItemsComponent implements OnInit {
   raisedByUserData: any=[];
   tabledataItems:any=[];
   tableColumnItemsArr:any=[];
+  tableColumnItemsStatusArr:any=[];
   propertyAttachments:any=[];
   allowedFormats: any[] = ['pdf','jpeg','png','jpg','doc','docx'];
   itemsActionOptions=[{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}];
@@ -73,7 +74,7 @@ export class ViewItemsComponent implements OnInit {
     this.raisedByUserData.push("25-05-2020");
     this.raisedByUserData.push("10");
 
-    this.tabledataItems=[{"id":978,"header_id":135,"approver_id":6,"status":1,"seqno":4,"approval_status":7,"orderid":"Stationary","approval_status_name":"Pending","approvar_name":"Shubham Sachdeva","approvar_level":"HOD","approvar_level_id":"1","raised_by":6,"raised_date":"2020-06-04 17:30:31","name":"Pen","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"10"},{"id":900,"header_id":135,"approver_id":6,"status":1,"seqno":2,"approval_status":6,"orderid":"Stationary","approval_status_name":"Pending","approvar_name":"Shubham Sachdeva","approvar_level":"COST ADMIN 2","approvar_level_id":"6","raised_by":6,"raised_date":"2020-05-29 19:29:52","name":"Pencil","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"20"},{"id":900,"header_id":135,"approver_id":6,"status":1,"seqno":2,"approval_status":6,"orderid":"Stationary","approval_status_name":"Pending","approvar_name":"Shubham Sachdeva","approvar_level":"COST ADMIN 2","approvar_level_id":"6","raised_by":6,"raised_date":"2020-05-29 19:29:52","name":"Ruler","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"20"},{"id":900,"header_id":135,"approver_id":6,"status":1,"seqno":2,"approval_status":6,"orderid":"Stationary","approval_status_name":"Pending","approvar_name":"Shubham Sachdeva","approvar_level":"COST ADMIN 2","approvar_level_id":"6","raised_by":6,"raised_date":"2020-05-29 19:29:52","name":"Eraser","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"20"},{"id":900,"header_id":135,"approver_id":6,"status":1,"seqno":2,"approval_status":6,"orderid":"Stationary","approval_status_name":"Pending","approvar_name":"Shubham Sachdeva","approvar_level":"COST ADMIN 2","approvar_level_id":"6","raised_by":6,"raised_date":"2020-05-29 19:29:52","name":"Compass","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"20"}];
+    this.tabledataItems=[{"id":978,"header_id":135,"approver_id":6,"status":1,"seqno":4,"approval_status":7,"orderid":"Stationary","approval_status_name":"Approved","approvar_name":"Shubham Sachdeva","approvar_level":"HOD","approvar_level_id":"1","raised_by":6,"raised_date":"2020-06-04 17:30:31","name":"Pen","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"10"},{"id":900,"header_id":135,"approver_id":6,"status":1,"seqno":2,"approval_status":6,"orderid":"Stationary","approval_status_name":"Approved","approvar_name":"Shubham Sachdeva","approvar_level":"COST ADMIN 2","approvar_level_id":"6","raised_by":6,"raised_date":"2020-05-29 19:29:52","name":"Pencil","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"20"},{"id":900,"header_id":135,"approver_id":6,"status":1,"seqno":2,"approval_status":6,"orderid":"Stationary","approval_status_name":"Approved","approvar_name":"Shubham Sachdeva","approvar_level":"COST ADMIN 2","approvar_level_id":"6","raised_by":6,"raised_date":"2020-05-29 19:29:52","name":"Ruler","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"20"},{"id":900,"header_id":135,"approver_id":6,"status":1,"seqno":2,"approval_status":6,"orderid":"Stationary","approval_status_name":"Approved","approvar_name":"Shubham Sachdeva","approvar_level":"COST ADMIN 2","approvar_level_id":"6","raised_by":6,"raised_date":"2020-05-29 19:29:52","name":"Eraser","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"20"},{"id":900,"header_id":135,"approver_id":6,"status":1,"seqno":2,"approval_status":6,"orderid":"Stationary","approval_status_name":"Approved","approvar_name":"Shubham Sachdeva","approvar_level":"COST ADMIN 2","approvar_level_id":"6","raised_by":6,"raised_date":"2020-05-29 19:29:52","name":"Compass","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"20"}];
 
     _.each(this.tabledataItems, item => {
       item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}] : [{ icon: 'fa fa-check-circle', label: 'Add Item',color:'#94d3ac' }]
@@ -89,6 +90,7 @@ export class ViewItemsComponent implements OnInit {
     if (event && event.action && event.action.label == 'Remove Item') {
       
       event.rowData.status=0;
+      event.rowData.approval_status_name="Rejected";
       // event.action={ icon: 'fa fa-check-circle', label: 'Add Item',color:'#94d3ac' }
       
       
@@ -106,6 +108,7 @@ export class ViewItemsComponent implements OnInit {
     }
     else if(event && event.action && event.action.label == 'Add Item'){
       event.rowData.status=1;
+      event.rowData.approval_status_name="Approved";
       // event.action={ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}
       _.each(this.tabledataItems, item => {
         item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}] : [{ icon: 'fa fa-check-circle', label: 'Add Item',color:'#94d3ac' }]
@@ -150,7 +153,7 @@ export class ViewItemsComponent implements OnInit {
   }
 
   onApproveRejectClick(status){
-    this.router.navigate([`/other-items`]);
+    this.router.navigate([`/procurement/approve-request`]);
   }
 
   getTable(){
@@ -166,6 +169,38 @@ export class ViewItemsComponent implements OnInit {
         columnKeyLabel: 'name',
         filterType: 'input',
         filterKey: 'searchname'  
+      },                       
+      {
+        label: 'Current Status',
+        columnKeyLabel: 'approval_status_name',
+        filterType: 'multi-select',
+        columnKeyId:'approval_status_name',
+        filterKey: 'searchapproval_status_name',
+        dropdownArr: [{ value: "Approved", label: 'Approved' }, { value: "Rejected", label: 'Rejected' }]
+         
+      },
+    ];
+    this.tableColumnItemsStatusArr=[               
+      {
+        label: 'Category',
+        columnKeyLabel: 'orderid',
+        filterType: 'input',
+        filterKey: 'searchorderid'  
+      },                       
+      {
+        label: 'Sub-Category',
+        columnKeyLabel: 'name',
+        filterType: 'input',
+        filterKey: 'searchname'  
+      },                       
+      {
+        label: 'Current Status',
+        columnKeyLabel: 'approval_status_name',
+        filterType: 'multi-select',
+        columnKeyId:'approval_status_name',
+        filterKey: 'searchapproval_status_name',
+        dropdownArr: [{ value: "Approved", label: 'Approved' }, { value: "Rejected", label: 'Rejected' }]
+         
       },
     ];
   }

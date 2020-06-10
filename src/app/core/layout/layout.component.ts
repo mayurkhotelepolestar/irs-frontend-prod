@@ -80,6 +80,9 @@ export class LayoutComponent implements OnInit, AfterViewInit{
       if(val && val.toString()=="/"){
         this.modulename="Procurement Request";
       }
+      else if(val && val.includes("/other-items/approve-items")){
+        this.modulename="Review Request";
+      }
       else{
         _.each(this.menuItems, item => {
           if (item['routerLink'] == val ||val.includes( item['routerLink'])) {

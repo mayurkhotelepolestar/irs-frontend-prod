@@ -225,6 +225,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
     if(this.loginForm && this.loginForm.newForm.valid){
       let captchaFlag = this.checkcaptcha();
        if(!captchaFlag){
+        this.inputcaptcha="";
          return this.toaster.showToaster('error','Invalid Captcha!');
        }
       this.apihiting = true;
