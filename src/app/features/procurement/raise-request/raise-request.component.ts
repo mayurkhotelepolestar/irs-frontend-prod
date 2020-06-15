@@ -63,7 +63,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   stationaryApprovedAttachments:any=[];
   url: any;
   propertyAttachments:any=[];
-  allowedFormats: any[] = ['pdf','jpeg','png','jpg','doc','docx'];
+  allowedFormats: any[] = ['pdf','jpeg','png','jpg','doc','docx','xls','xlsx','eml','zip'];
   carouselOptions = {
     margin: 25,
     nav: true,
@@ -1050,6 +1050,10 @@ showImageCarousel(imageArray, index) {
   this.candidateAttachments = _.pluck(imageArray, 'blob');
   this.carouselOptions.startPosition = index;
   this.attachmentDisplay = true;
+}
+
+noPreview(){
+  return this.toasterService.showToaster('error','No preview available, kindly download this file');
 }
 
 

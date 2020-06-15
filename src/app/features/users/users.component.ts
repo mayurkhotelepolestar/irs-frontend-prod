@@ -87,7 +87,7 @@ export class UsersComponent implements OnInit {
         
       },
       {
-        label: 'BU',
+        label: 'BU Head',
         columnKeyLabel: 'bu_name',
         columnKeyId: 'value',
         filterType: 'input',
@@ -202,8 +202,8 @@ export class UsersComponent implements OnInit {
         field_width: 'col-md-3'
       },
       {
-        label: 'BU',
-        placeholder: 'BU',
+        label: 'BU Head',
+        placeholder: 'BU Head',
         control_name: 'bu_id',
         inputType: 'single-select',
         options:_.filter(this.userList,item=>item.status==1),
