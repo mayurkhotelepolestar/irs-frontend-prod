@@ -63,7 +63,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   stationaryApprovedAttachments:any=[];
   url: any;
   propertyAttachments:any=[];
-  allowedFormats: any[] = ['pdf','jpeg','png','jpg','doc','docx'];
+  allowedFormats: any[] = ['pdf','jpeg','png','jpg','doc','docx','xls','xlsx','eml','zip'];
   carouselOptions = {
     margin: 25,
     nav: true,
@@ -388,14 +388,13 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   getheaderdatabyId(uuid){
     return new Promise((resolve,reject)=>{
       this.globalService.getRequest('procurement/getheaderdata',{uuid:uuid}).subscribe(
-      (response:any)=>{    
-        
+      (response:any)=>{  
         if(response && response.sc==1 && response.result && response.result.length){
           this.layout.totalAmountVal.next(response.result[0] && response.result[0].Total_Amount_Approved);
           this.layout.totalAmountBUVal.next(response.result[1] && response.result[1].Total_Amount_Approved_IN_BU);
           this.layout.totalAmountBreakupVal.next(response.result[3]);
           this.layout.totalAmountBUBreakupVal.next(response.result[4]);          
-          
+          this.layout.userNameBUVal.next(this.authInfo.userInfo.value && this.authInfo.userInfo.value['name']);
       }    
         resolve();
       },
@@ -417,7 +416,7 @@ getheaderdata(){
         this.layout.totalAmountBreakupVal.next(response.result[3]);
         this.layout.totalAmountBUBreakupVal.next(response.result[4]);
         this.layout.userNameVal.next(this.authInfo.userInfo.value && this.authInfo.userInfo.value['name']);
-        
+        this.layout.userNameBUVal.next(this.authInfo.userInfo.value && this.authInfo.userInfo.value['name']);
     }    
       resolve();
     },
@@ -1050,6 +1049,10 @@ showImageCarousel(imageArray, index) {
   this.candidateAttachments = _.pluck(imageArray, 'blob');
   this.carouselOptions.startPosition = index;
   this.attachmentDisplay = true;
+}
+
+noPreview(){
+  return this.toasterService.showToaster('error','No preview available, kindly download this file');
 }
 
 
