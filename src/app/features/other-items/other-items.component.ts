@@ -5,6 +5,7 @@ import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
 import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
 import * as _ from 'underscore';
 import { ExcelService } from 'src/app/core/services/excel/excel.service';
+import * as moment from 'moment';
 
 @Component({
   selector: 'app-other-items',
@@ -38,57 +39,53 @@ export class OtherItemsComponent implements OnInit {
     private sweetAlert:SweetAlertService, private excel: ExcelService) {
       this.getTable();
       // this.getTableData(0);
-      this.getdata();
+      // this.getdata();
      }
 
   ngOnInit() {
   }
 
-  getdata(){
-    this.tabledataAll=[{"id":978,"header_id":135,"approver_id":6,"status":1,"seqno":4,"approval_status":7,"orderid":"OD-202052913","approval_status_name":"Pending","approvar_name":"Shubham Sachdeva","approvar_level":"HOD","approvar_level_id":"1","raised_by":6,"raised_date":"2020-06-04 17:30:31","name":"Shubham Sachdeva","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"10"},{"id":900,"header_id":135,"approver_id":6,"status":1,"seqno":2,"approval_status":6,"orderid":"OD-202052913","approval_status_name":"Pending","approvar_name":"Shubham Sachdeva","approvar_level":"COST ADMIN 2","approvar_level_id":"6","raised_by":6,"raised_date":"2020-05-29 19:29:52","name":"Shubham Sachdeva","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"20"}];
+  // getdata(){
+  //   this.tabledataAll=[{"id":978,"header_id":135,"approver_id":6,"status":1,"seqno":4,"approval_status":7,"orderid":"OD-202052913","approval_status_name":"Pending","approvar_name":"Shubham Sachdeva","approvar_level":"HOD","approvar_level_id":"1","raised_by":6,"raised_date":"2020-06-04 17:30:31","name":"Shubham Sachdeva","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"10"},{"id":900,"header_id":135,"approver_id":6,"status":1,"seqno":2,"approval_status":6,"orderid":"OD-202052913","approval_status_name":"Pending","approvar_name":"Shubham Sachdeva","approvar_level":"COST ADMIN 2","approvar_level_id":"6","raised_by":6,"raised_date":"2020-05-29 19:29:52","name":"Shubham Sachdeva","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"20"}];
 
-    this.raisedByUserHeader=["Order ID","Requested by","Manager","Requested date","Total Items"];
+  //   this.raisedByUserHeader=["Order ID","Requested by","Manager","Requested date","Total Items"];
 
-    this.raisedByUserData.push("OD-202052913");
-    this.raisedByUserData.push("Shubham Sachdeva");
-    this.raisedByUserData.push("Shubham Sachdeva");
-    this.raisedByUserData.push("25-05-2020");
-    this.raisedByUserData.push("10");
+  //   this.raisedByUserData.push("OD-202052913");
+  //   this.raisedByUserData.push("Shubham Sachdeva");
+  //   this.raisedByUserData.push("Shubham Sachdeva");
+  //   this.raisedByUserData.push("25-05-2020");
+  //   this.raisedByUserData.push("10");
 
-    this.tabledataItems=[{"id":978,"header_id":135,"approver_id":6,"status":1,"seqno":4,"approval_status":7,"orderid":"Stationary","approval_status_name":"Pending","approvar_name":"Shubham Sachdeva","approvar_level":"HOD","approvar_level_id":"1","raised_by":6,"raised_date":"2020-06-04 17:30:31","name":"Pen","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"10"},{"id":900,"header_id":135,"approver_id":6,"status":1,"seqno":2,"approval_status":6,"orderid":"Stationary","approval_status_name":"Pending","approvar_name":"Shubham Sachdeva","approvar_level":"COST ADMIN 2","approvar_level_id":"6","raised_by":6,"raised_date":"2020-05-29 19:29:52","name":"Pencil","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"20"},{"id":900,"header_id":135,"approver_id":6,"status":1,"seqno":2,"approval_status":6,"orderid":"Stationary","approval_status_name":"Pending","approvar_name":"Shubham Sachdeva","approvar_level":"COST ADMIN 2","approvar_level_id":"6","raised_by":6,"raised_date":"2020-05-29 19:29:52","name":"Ruler","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"20"},{"id":900,"header_id":135,"approver_id":6,"status":1,"seqno":2,"approval_status":6,"orderid":"Stationary","approval_status_name":"Pending","approvar_name":"Shubham Sachdeva","approvar_level":"COST ADMIN 2","approvar_level_id":"6","raised_by":6,"raised_date":"2020-05-29 19:29:52","name":"Eraser","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"20"},{"id":900,"header_id":135,"approver_id":6,"status":1,"seqno":2,"approval_status":6,"orderid":"Stationary","approval_status_name":"Pending","approvar_name":"Shubham Sachdeva","approvar_level":"COST ADMIN 2","approvar_level_id":"6","raised_by":6,"raised_date":"2020-05-29 19:29:52","name":"Compass","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"20"}];
+  //   this.tabledataItems=[{"id":978,"header_id":135,"approver_id":6,"status":1,"seqno":4,"approval_status":7,"orderid":"Stationary","approval_status_name":"Pending","approvar_name":"Shubham Sachdeva","approvar_level":"HOD","approvar_level_id":"1","raised_by":6,"raised_date":"2020-06-04 17:30:31","name":"Pen","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"10"},{"id":900,"header_id":135,"approver_id":6,"status":1,"seqno":2,"approval_status":6,"orderid":"Stationary","approval_status_name":"Pending","approvar_name":"Shubham Sachdeva","approvar_level":"COST ADMIN 2","approvar_level_id":"6","raised_by":6,"raised_date":"2020-05-29 19:29:52","name":"Pencil","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"20"},{"id":900,"header_id":135,"approver_id":6,"status":1,"seqno":2,"approval_status":6,"orderid":"Stationary","approval_status_name":"Pending","approvar_name":"Shubham Sachdeva","approvar_level":"COST ADMIN 2","approvar_level_id":"6","raised_by":6,"raised_date":"2020-05-29 19:29:52","name":"Ruler","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"20"},{"id":900,"header_id":135,"approver_id":6,"status":1,"seqno":2,"approval_status":6,"orderid":"Stationary","approval_status_name":"Pending","approvar_name":"Shubham Sachdeva","approvar_level":"COST ADMIN 2","approvar_level_id":"6","raised_by":6,"raised_date":"2020-05-29 19:29:52","name":"Eraser","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"20"},{"id":900,"header_id":135,"approver_id":6,"status":1,"seqno":2,"approval_status":6,"orderid":"Stationary","approval_status_name":"Pending","approvar_name":"Shubham Sachdeva","approvar_level":"COST ADMIN 2","approvar_level_id":"6","raised_by":6,"raised_date":"2020-05-29 19:29:52","name":"Compass","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"20"}];
 
-  }
-
-  // getTableData(status){
-  //   let obj={status:status};
-  //   return new Promise((resolve,reject)=>{
-  //     this.globalService.getRequest('procurement/getApproverData',obj).subscribe(
-  //     (response:any)=>{    
-  //       if(response && response.sc==1 && response.result && response.result.length){ 
-  //         _.each(response.result,item =>{
-  //           item["typename"]=item.type==1?"Standard":"Non-Standard";
-  //           item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
-  //           item.total_amount=item.total_amount && this.indCur.transform(item.total_amount)          
-  //       });  
-  //       if(status)     
-  //         this.tabledataAll=response.result;
-  //       else
-  //         this.tabledata=response.result;
-
-  //       }
-  //       else 
-  //       {
-  //         this.tabledataAll = [];
-  //         this.tabledata = []
-  //       }
-  //       resolve();
-  //     },
-  //     (error:any)=>{
-  //       reject();
-  //     }
-  //   )
-  //  });
   // }
+
+  getTableData(){
+    this.propertyAttachments=[];
+    let obj={};
+    return new Promise((resolve,reject)=>{
+      this.globalService.postRequest('order/getorderdata',obj).subscribe(
+      (response:any)=>{    
+        if(response && response.sc==1 && response.result && response.result.length){ 
+          _.each(response.result,item =>{
+            item.approval_date =item.approval_date && moment(item.approval_date).format("DD-MM-YYYY");
+            item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");       
+            
+        });  
+        this.tabledataAll=response.result;
+        }
+        else 
+        {
+          this.tabledataAll = [];
+        }
+        resolve();
+      },
+      (error:any)=>{
+        reject();
+      }
+    )
+   });
+  }
   
   onActionClick(event){    
     if (event && event.action && event.action.label == 'View Request') {      
@@ -99,26 +96,32 @@ export class OtherItemsComponent implements OnInit {
   }
 
   downloadTemplate() {
-    // return new Promise((resolve, reject) => {
-    //   this.globalService.getRequest('mstprice/_getmall', { reqtype: '_getproperties', projectid: this.selectedMall }).subscribe(
-    //     (response: any) => {
-    //       if (response && response.state == 1 && response.data && response.data.length) {
-    //         let jsonData = JSON.parse(JSON.stringify(response.data));
-    //         this.excel.exportAsExcelFile(jsonData, "File");
-    //       }
-    //       else {
-    //         this.toasterService.showToaster("No data available for selected mall", 'error');
-    //         return;
-    //       }
-    //       resolve();
-    //     },
-    //     (error: any) => {
-    //       reject();
-    //     }
-    //   )
-    // });
-    let jsonData=[{"employeeid":1,"managerid":2,"category":"stationary","sub-category":"pen"}]
-    this.excel.exportAsExcelFile(jsonData, "File");
+    return new Promise((resolve, reject) => {
+      this.globalService.getRequest('order/excel-headers', {}).subscribe(
+        (response: any) => {
+          if (response && response.sc == 1 && response.result && response.result.length) {
+            let obj = Object.assign({},...response.result.map(key => ({[key]: ""})));
+            let jsonData = JSON.parse(JSON.stringify(obj));
+            console.log("obj iss",obj);
+            console.log("jsonData iss",jsonData);
+            let arr=[jsonData]
+
+            
+            this.excel.exportAsExcelFile(arr, "File");
+          }
+          else {
+            this.toasterService.showToaster('error',"No data available for selected mall");
+            return;
+          }
+          resolve();
+        },
+        (error: any) => {
+          reject();
+        }
+      )
+    });
+    // let jsonData=[{"employeeid":1,"managerid":2,"category":"stationary","sub-category":"pen"}]
+    // this.excel.exportAsExcelFile(jsonData, "File");
   }
 
 
@@ -153,10 +156,39 @@ export class OtherItemsComponent implements OnInit {
 
   }
 
+  // onFormSubmit(){
+  //   // this.propertyAttachments=[];
+  //   // this.tabIndex=1;
+  //   // return this.toasterService.showToaster('success','File uploaded successfully');
+    
+  // }
+
   onFormSubmit(){
-    this.propertyAttachments=[];
-    this.tabIndex=1;
-    return this.toasterService.showToaster('success','File uploaded successfully');
+    if(!this.propertyAttachments.length){
+      return this.toasterService.showToaster('error','Please upload 1 or more attachments');
+    }
+      let formData = new FormData();
+       
+      _.each(this.propertyAttachments, item => {
+        formData.append('file', item);
+      });
+      
+      this.sweetAlert.confirm(`Are you sure you want to upload this file?`).then((value) => {
+        this.apihitting = true;
+        this.globalService.fileSelected(formData, 'order/excel-upload').then(() => { 
+          this.apihitting = false;
+                this.toasterService.showToaster('success','File uploaded successfully');
+                this.propertyAttachments=[];
+                this.getTableData();
+                this.tabIndex=1;
+        }).catch((err) => {
+          this.apihitting = false;
+          console.log('err123', err);
+        });
+
+      }).catch((value) => {
+        this.apihitting = false;
+      });
   }
 
   getTable() {      
@@ -164,22 +196,22 @@ export class OtherItemsComponent implements OnInit {
       [
         {
           label: 'Order ID',
-          columnKeyLabel: 'orderid',
+          columnKeyLabel: 'order_id',
           filterType: 'input',
-          filterKey: 'searchorderid'  
+          filterKey: 'searchorder_id'  
         },               
         {
-          label: 'Employee Name',
-          columnKeyLabel: 'name',
+          label: 'Requested by',
+          columnKeyLabel: 'employee_name',
           filterType: 'input',
-          filterKey: 'searchname'  
+          filterKey: 'searchemployee_name'  
         },
                        
         {
-          label: 'Manager Name',
-          columnKeyLabel: 'name',
+          label: 'Approver',
+          columnKeyLabel: 'approvar_name',
           filterType: 'input',
-          filterKey: 'searchname'  
+          filterKey: 'searchapprovar_name'  
         },
         {
           label: 'Requested date',
@@ -187,13 +219,13 @@ export class OtherItemsComponent implements OnInit {
         },         
         {
           label: 'Approved date',
-          columnKeyLabel: 'raised_date',      
+          columnKeyLabel: 'approval_date',      
         },         
         {
           label: 'Total Items',
-          columnKeyLabel: 'total_amount', 
+          columnKeyLabel: 'total_count', 
           filterType: 'input',
-          filterKey: 'searchtotal_amount'        
+          filterKey: 'searchtotal_count'        
         },  
         {
           label: 'Status',
@@ -203,20 +235,20 @@ export class OtherItemsComponent implements OnInit {
         },  
       ];
 
-      this.tableColumnItemsArr=[               
-        {
-          label: 'Category',
-          columnKeyLabel: 'orderid',
-          filterType: 'input',
-          filterKey: 'searchorderid'  
-        },                       
-        {
-          label: 'Sub-Category',
-          columnKeyLabel: 'name',
-          filterType: 'input',
-          filterKey: 'searchname'  
-        },
-      ];
+      // this.tableColumnItemsArr=[               
+      //   {
+      //     label: 'Category',
+      //     columnKeyLabel: 'orderid',
+      //     filterType: 'input',
+      //     filterKey: 'searchorderid'  
+      //   },                       
+      //   {
+      //     label: 'Sub-Category',
+      //     columnKeyLabel: 'name',
+      //     filterType: 'input',
+      //     filterKey: 'searchname'  
+      //   },
+      // ];
     }
     
 }

@@ -12,7 +12,7 @@
                 [ngClass]="{'active show': tabIndex==1}">Completed</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" (click)="tabIndex=2;" id="profile-tab"
+            <a class="nav-link" (click)="tabIndex=2;tabledataErp=null;getErpData();" id="profile-tab"
                 data-toggle="tab" href="#erp" role="tab" aria-controls="profile" aria-selected="false"
                 [ngClass]="{'active show': tabIndex==2}">Pending ERP Access</a>
         </li>

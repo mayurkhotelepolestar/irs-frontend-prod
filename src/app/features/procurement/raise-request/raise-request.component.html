@@ -136,6 +136,21 @@
                                     <img src="assets/img/pdf.webp" width="100" height="100"
                                       style="padding:5px;cursor: pointer;"
                                       (click)="showImageCarousel(attachmentFiles,i)" *ngIf="image.type == 'pdf'">
+
+                                      <img src="assets/img/xls.jpg" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="noPreview()"
+                                      *ngIf="image.type == 'xls' || image.type == 'xlsx'">
+
+                                      <img src="assets/img/zip.jpg" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="noPreview()"
+                                      *ngIf="image.type == 'zip'">
+
+                                      <img src="assets/img/eml.png" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="noPreview()"
+                                      *ngIf="image.type == 'eml'">
                                      
                                     <img src="assets/img/doc.png" width="100" height="100"
                                       style="padding:5px;cursor: pointer;"
@@ -197,7 +212,7 @@
 
         <div class="col-md-4" *ngIf="(isCurrentcostAdmin || (isItHead && project)) && !reviewCompleted">
           <div >
-          <label class="dynamic-label" for="project">Project
+          <label class="dynamic-label" for="project">Project Name (OU Name # FB ID)
             <!-- <span class="star">*</span>  -->
           </label>
           <p-dropdown [disabled]="reviewCompleted || isItHead" placeholder="Select Project" id="project" class="fill-timesheet" filter="true" [options]="projectOptions" [(ngModel)]="project" [autoWidth]="true" appendTo="body"></p-dropdown>
@@ -278,7 +293,22 @@
                                   <img src="assets/img/pdf.webp" width="100" height="100"
                                     style="padding:5px;cursor: pointer;"
                                     (click)="showImageCarousel(attachmentFiles,i)" *ngIf="image.type == 'pdf'">
-                                   
+
+                                    <img src="assets/img/xls.jpg" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="noPreview()"
+                                      *ngIf="image.type == 'xls' || image.type == 'xlsx'">
+
+                                      <img src="assets/img/zip.jpg" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="noPreview()"
+                                      *ngIf="image.type == 'zip'">
+
+                                      <img src="assets/img/eml.png" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="noPreview()"
+                                      *ngIf="image.type == 'eml'">
+                                                                        
                                   <img src="assets/img/doc.png" width="100" height="100"
                                     style="padding:5px;cursor: pointer;"
                                     (click)="showImageCarousel(attachmentFiles,i)"
@@ -461,7 +491,22 @@
                                           <img src="assets/img/pdf.webp" width="100" height="100"
                                             style="padding:5px;cursor: pointer;"
                                             (click)="showImageStationaryCarousel(attachmentFilesStationary,i)" *ngIf="image.type == 'pdf'">
-          
+
+                                            <img src="assets/img/xls.jpg" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="noPreview()"
+                                      *ngIf="image.type == 'xls' || image.type == 'xlsx'">
+
+                                      <img src="assets/img/zip.jpg" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="noPreview()"
+                                      *ngIf="image.type == 'zip'">
+
+                                      <img src="assets/img/eml.png" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="noPreview()"
+                                      *ngIf="image.type == 'eml'">
+                                               
                                           <img src="assets/img/doc.png" width="100" height="100"
                                             style="padding:5px;cursor: pointer;"
                                             (click)="showImageStationaryCarousel(attachmentFilesStationary,i)"
@@ -503,7 +548,7 @@
                 <p-dropdown [disabled]="reviewCompleted || disablesFinanceLevel" placeholder="Select Finance Level" id="financeLevel" class="fill-timesheet" filter="true" [options]="financeLevelOptions" [(ngModel)]="finance_level" [autoWidth]="true" appendTo="body"></p-dropdown>
               </div>
               <div class="col-md-4" *ngIf="showProjectField">
-                <label class="dynamic-label" for="project">Project<span class="star">*</span> </label>
+                <label class="dynamic-label" for="project">Project Name (OU Name # FB ID)<span class="star">*</span> </label>
                 <p-dropdown [disabled]="reviewCompleted || disableInfraProject" placeholder="Select Project" id="project" class="fill-timesheet" filter="true" [options]="projectOptions" [(ngModel)]="project" [autoWidth]="true" appendTo="body"></p-dropdown>
               </div>
               </div>
@@ -534,7 +579,7 @@
                       <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}
                     </button> 
                     
-                    <button type="button" class="cancel-btn" (click)="apihitting2?'':stationaryOnApproveRejectClick(2);" class="cancel-btn"> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Reject'}}
+                    <button type="button" class="cancel-btn" (click)="apihitting2?'':onApproveRejectClick(2);" class="cancel-btn"> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Reject'}}
                     </button> 
                     </div>
                   </div>
@@ -703,7 +748,22 @@
                                     <img src="assets/img/pdf.webp" width="100" height="100"
                                       style="padding:5px;cursor: pointer;"
                                       (click)="showImageCarousel(attachmentFiles,i)" *ngIf="image.type == 'pdf'">
-  
+
+                                      <img src="assets/img/xls.jpg" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="noPreview()"
+                                      *ngIf="image.type == 'xls' || image.type == 'xlsx'">
+
+                                      <img src="assets/img/zip.jpg" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="noPreview()"
+                                      *ngIf="image.type == 'zip'">
+
+                                      <img src="assets/img/eml.png" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="noPreview()"
+                                      *ngIf="image.type == 'eml'">
+                                       
                                     <img src="assets/img/doc.png" width="100" height="100"
                                       style="padding:5px;cursor: pointer;"
                                       (click)="showImageCarousel(attachmentFiles,i)"
@@ -798,6 +858,21 @@
                                   style="padding:5px;cursor: pointer;"
                                   (click)="showImageCarousel(attachmentFiles,i)" *ngIf="image.type == 'pdf'">
 
+                                  <img src="assets/img/xls.jpg" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="noPreview()"
+                                      *ngIf="image.type == 'xls' || image.type == 'xlsx'">
+
+                                      <img src="assets/img/zip.jpg" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="noPreview()"
+                                      *ngIf="image.type == 'zip'">
+
+                                      <img src="assets/img/eml.png" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="noPreview()"
+                                      *ngIf="image.type == 'eml'">
+                                     
                                 <img src="assets/img/doc.png" width="100" height="100"
                                   style="padding:5px;cursor: pointer;"
                                   (click)="showImageCarousel(attachmentFiles,i)"
@@ -926,7 +1001,22 @@
                                                 <img src="assets/img/pdf.webp" width="100" height="100"
                                                   style="padding:5px;cursor: pointer;"
                                                   (click)="showImageStationaryCarousel(attachmentFilesStationary,i)" *ngIf="image.type == 'pdf'">
-                
+
+                                                  <img src="assets/img/xls.jpg" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="noPreview()"
+                                      *ngIf="image.type == 'xls' || image.type == 'xlsx'">
+
+                                      <img src="assets/img/zip.jpg" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="noPreview()"
+                                      *ngIf="image.type == 'zip'">
+
+                                      <img src="assets/img/eml.png" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="noPreview()"
+                                      *ngIf="image.type == 'eml'">
+                                                     
                                                 <img src="assets/img/doc.png" width="100" height="100"
                                                   style="padding:5px;cursor: pointer;"
                                                   (click)="showImageStationaryCarousel(attachmentFilesStationary,i)"

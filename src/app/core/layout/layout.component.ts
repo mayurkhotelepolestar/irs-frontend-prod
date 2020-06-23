@@ -27,12 +27,15 @@ export class LayoutComponent implements OnInit, AfterViewInit{
   totalAmountBU:string="0";
   userName:string="";
   userNameVal = new BehaviorSubject(null);  
+  userNameBU:string="";
+  userNameBUVal = new BehaviorSubject(null);  
   totalAmountBreakupVal = new BehaviorSubject(null);  
   totalAmountBUBreakupVal = new BehaviorSubject(null);
   totalAmountVal = new BehaviorSubject(null);
   totalAmountBUVal = new BehaviorSubject(null);
   showTooltip: boolean;
   isDesktop: boolean;
+  isApproveRequest:boolean=false;
   name: any;
   display= false;
   @ViewChild('form') form:any;
@@ -75,8 +78,11 @@ export class LayoutComponent implements OnInit, AfterViewInit{
     });
     this.authService.completeUrl.subscribe(val => {
       console.log(val, "compleeUrL");
-      
+      this.isApproveRequest=false;
       this.showAmount = val && (val.toString().includes('/raise-request') || val.toString().includes('/approve-request/'))
+      if(val && (val.toString().includes('/approve-request/'))){
+        this.isApproveRequest=true;
+      }
       if(val && val.toString()=="/"){
         this.modulename="Procurement Request";
       }
@@ -279,11 +285,23 @@ getheaderdata(){
 
         this.userNameVal.next(this.authService.userInfo.value && this.authService.userInfo.value['name']);
 
+        this.userNameBUVal.next(this.authService.userInfo.value && this.authService.userInfo.value['name']);
+
         this.userNameVal.subscribe(val => {
           if (val) {
             let fname=val.split(' ');
             if(fname && fname.length)
-            this.userName=fname[0];
+            this.userName='Total Amount Approved for '+ fname[0] +' (FY):';
+          }
+        });
+
+        this.userNameBUVal.subscribe(val => {
+          if (val) {
+            let fname=val.split(' ');
+            if(fname && fname.length && !this.isApproveRequest)
+            this.userNameBU='Total Amount Approved in '+ fname[0] +"'s BU (FY):";
+            else if(fname && fname.length && this.isApproveRequest)
+            this.userNameBU='Total Amount Approved by '+ fname[0] +" (FY):";
           }
         });
 

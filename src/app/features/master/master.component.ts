@@ -102,7 +102,7 @@ export class MasterComponent implements OnInit {
         filterKey: 'name'
       },
       {
-        label: 'Level',
+        label: 'Approval Level',
         columnKeyLabel: 'level',
         columnKeyId: 'value',
         filterType: 'input',
@@ -154,7 +154,7 @@ export class MasterComponent implements OnInit {
           filterKey: 'name'
         },
         {
-          label: 'Ramco Code',
+          label: 'GSTN No.',
           columnKeyLabel: 'ramco_code',
           columnKeyId: 'value',
           filterType: 'input',
@@ -192,7 +192,7 @@ export class MasterComponent implements OnInit {
 
       this.projectColumn=[
         {
-          label: 'Name',
+          label: 'Project Name (OU Name # FB ID)',
           columnKeyLabel: 'name',
           columnKeyId: 'value',
           filterType: 'input',
@@ -320,11 +320,11 @@ export class MasterComponent implements OnInit {
         hideField: true
       },
       {
-        label: 'Level',
-        placeholder: 'Level',
+        label: 'Approval Level',
+        placeholder: 'Approval Level',
         control_name: 'level',
         inputType: 'single-select',
-        options: [{label: 1, value: 1}, {label: 2, value: 2}],
+        options: [{label: '1-HOD', value: 1}, {label: '2-BU Head', value: 2}],
         validations: [],
         field_width: 'col-md-6',
       },
@@ -378,8 +378,8 @@ export class MasterComponent implements OnInit {
         field_width: 'col-md-6'
       },
       {
-        label: 'Ramco Code',
-        placeholder: 'Ramco Code',
+        label: 'GSTN No.',
+        placeholder: 'GSTN No.',
         control_name: 'ramco_code',
         inputType: 'input', 
         initial_value: null,
@@ -418,8 +418,8 @@ export class MasterComponent implements OnInit {
 
     this.projectFromArr=[
         {
-          label: 'Project Name',
-          placeholder: 'Project Name',
+          label: 'Project Name (OU Name # FB ID)',
+          placeholder: 'Project Name(OU Name # FB ID)',
           control_name: 'name',
           inputType: 'input',
           initial_value: null,
@@ -655,6 +655,9 @@ export class MasterComponent implements OnInit {
       (res: any) => {
         this.data = JSON.parse(JSON.stringify(res));
         _.each(this.data, item => {
+          if(master=='sub_category'){
+            item.level=item.level==1?'1-HOD':item.level==2?'2-BU Head':'';
+          }
           if (item.type)
           item.typeText = item.type == 1 ? 'Standard' : 'Non-Standard'
            item.status==1?item.isColorBlocked = 0:item.isColorBlocked=1;
