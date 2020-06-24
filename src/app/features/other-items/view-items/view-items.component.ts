@@ -203,6 +203,7 @@ export class ViewItemsComponent implements OnInit {
       let formData = new FormData();
             
       formData.append('data',JSON.stringify(this.tabledataItems));
+      formData.append('id',this.id.toString());
       formData.append('approval_status',status);
       formData.append('remark',this.approverRemark);
       _.each(this.propertyAttachments, item => {
