@@ -7,6 +7,7 @@ import {MatChipsModule} from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material';
 import { ViewItemsComponent } from './view-items/view-items.component';
+import { OwlModule } from 'ngx-owl-carousel';
 
 @NgModule({
     declarations: [
@@ -23,7 +24,8 @@ import { ViewItemsComponent } from './view-items/view-items.component';
         SharedModule,
         MatChipsModule,
         MatIconModule,
-        MatButtonModule
+        MatButtonModule,
+        OwlModule
     ],
     providers: [],
     bootstrap: []

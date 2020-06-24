@@ -63,6 +63,10 @@
     height: calc(100vh - 375px) !important;
 }
 
+::ng-deep.view-items .master .custom-table-section {
+  height: calc(100vh - 315px) !important;
+}
+
   ::ng-deep.approve-items .master .ui-table .ui-table-scrollable-wrapper {
     height: calc(100vh - 400px) !important;
 }

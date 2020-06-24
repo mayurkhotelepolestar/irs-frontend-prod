@@ -129,7 +129,7 @@ export class LayoutComponent implements OnInit, AfterViewInit{
     {
       module_name: 'Other Items',
       icon: 'fas fa-sitemap',
-      access_roles: ['ADMIN','USER'],
+      access_roles: ['ADMIN'],
       routerLink: '/other-items'
     },
   ]

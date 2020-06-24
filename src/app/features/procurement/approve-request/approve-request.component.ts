@@ -70,7 +70,7 @@ export class ApproveRequestComponent implements OnInit {
 
     let obj={};
     return new Promise((resolve,reject)=>{
-      this.globalService.postRequest('order/getorderdata',obj).subscribe(
+      this.globalService.postRequest('order/getApprovarData',obj).subscribe(
       (response:any)=>{    
         if(response && response.sc==1 && response.result && response.result.length){ 
           _.each(response.result,item =>{

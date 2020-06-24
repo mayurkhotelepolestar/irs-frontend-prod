@@ -7,6 +7,8 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { AuthService } from 'src/app/core/services/auth/auth.service';
 import * as _ from 'underscore';
 import * as moment from 'moment';
+import { DomSanitizer } from '@angular/platform-browser';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-view-items',
@@ -18,6 +20,7 @@ export class ViewItemsComponent implements OnInit {
   id:number=0;
   url:any;
   approverRemark:any;
+  stationaryReasonOfRequest:any;
   viewItems:boolean=false;
   approveItems:boolean=false;
   raisedByUserHeader: any=[];
@@ -26,14 +29,44 @@ export class ViewItemsComponent implements OnInit {
   tableColumnItemsArr:any=[];
   tableColumnItemsStatusArr:any=[];
   propertyAttachments:any=[];
-  allowedFormats: any[] = ['pdf','jpeg','png','jpg','doc','docx'];
+  allowedFormats: any[] = ['pdf','jpeg','png','jpg','doc','docx','xls','xlsx','eml','zip'];
   itemsActionOptions=[{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}];
   fileDetails:string="Browse/click on plus button for attachment";
   apihitting:boolean=false;
   apihitting2:boolean=false;
   reasonRequired:boolean=false;
+  stationaryApprovedAttachments:any=[];
+  attachmentFilesStationary:any=[];
+  attachmentStationaryDisplay:boolean=false;
+  carouselOptions = {
+    margin: 25,
+    nav: true,
+    navText: ["<div class='nav-btn prev-slide'></div>", "<div class='nav-btn next-slide'></div>"],
+    responsiveClass: true,
+    responsive: {
+      0: {
+        items: 1,
+        nav: true
+      },
+      600: {
+        items: 1,
+        nav: true
+      },
+      1000: {
+        items: 1,
+        nav: true,
+        loop: false
+      },
+      1500: {
+        items: 1,
+        nav: true,
+        loop: false
+      }
+    },
+    startPosition: 0
+  }
 
-  constructor(private globalService:GlobalService,private toasterService:ToasterService,private sweetAlert:SweetAlertService,private ngxService: NgxUiLoaderService, private router: Router,private route:ActivatedRoute,public authInfo: AuthService) {   
+  constructor(private globalService:GlobalService,private toasterService:ToasterService,private sweetAlert:SweetAlertService,private ngxService: NgxUiLoaderService, private router: Router,private route:ActivatedRoute,public authInfo: AuthService, protected sanitizer: DomSanitizer) {   
 
     this.ngxService.start();
 
@@ -103,6 +136,47 @@ export class ViewItemsComponent implements OnInit {
         this.raisedByUserData.push(response.result[1] && response.result[1][0] && response.result[1][0].approvar_name);
         let req_date=response.result[1] && response.result[1][0] && response.result[1][0].created_at && moment(response.result[1][0].created_at).format("DD-MM-YYYY");  
         this.raisedByUserData.push(req_date);
+
+        if(this.viewItems){
+
+if(response.result[1].length){
+
+  this.stationaryReasonOfRequest=response.result[1] && response.result[1][0] && response.result[1][0].approvar_remark;
+  this.stationaryApprovedAttachments=[];
+  this.attachmentFilesStationary=[];
+
+  let filepaths="";
+  if(response.result[1] && response.result[1][0] && response.result[1][0].filepath){
+    filepaths=response.result[1][0].filepath
+                     
+  }
+ 
+  
+
+let attachments=filepaths && filepaths.split(',');
+
+if(attachments && attachments.length){
+
+this.stationaryApprovedAttachments = _.map(attachments, image => {
+let type = (image.split('.')[image.split('.').length - 1]).toLowerCase();
+return this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image))
+}); 
+
+
+_.each(attachments,image=>{
+let obj={};
+let type=(image.split('.')[image.split('.').length - 1]).toLowerCase();
+obj["type"]=type;
+obj["name"]=image;
+obj["blob"]=this.sanitizer.bypassSecurityTrustResourceUrl((type != 'doc' && type != 'docx') ? environment.apiUrl + image : ('https://view.officeapps.live.com/op/embed.aspx?src=' + environment.apiUrl + image));
+this.attachmentFilesStationary.push(obj);
+});
+
+}
+
+}
+        }
+
         }
         else 
         {
@@ -117,6 +191,20 @@ export class ViewItemsComponent implements OnInit {
     )
    });
   }
+
+  downloadFile(file){
+    if(file)
+    {
+      this.globalService.downloadFile(file);
+    }  
+   }
+   
+   
+showImageStationaryCarousel(imageArray, index) {
+  this.stationaryApprovedAttachments = _.pluck(imageArray, 'blob');
+  this.carouselOptions.startPosition = index;
+  this.attachmentStationaryDisplay = true;
+}
 
   onCancelClick(){
     this.router.navigate([`/other-items`]);

@@ -34,6 +34,91 @@
         </div>
       </div>
 
+      <div class="row r-m-0" *ngIf="stationaryReasonOfRequest">
+        <!-- <div class="col-md-6 c-p-0"> -->
+          <div [ngClass]="attachmentFilesStationary.length?'col-md-7 c-p-0':'col-md-12 c-p-0'">
+          <div class="dynamic-common-form" *ngIf="stationaryReasonOfRequest">
+            <label class="dynamic-label" for="remarks">Approver's Remark </label>
+            <textarea id="remarks" rows="6" cols="30" disabled [(ngModel)]="stationaryReasonOfRequest" style="height: auto;"></textarea>
+          </div>
+        </div>
+         
+
+
+        <div class="col-md-5 c-p-0" *ngIf="attachmentFilesStationary.length">
+            
+          <div class="card-element expanded-element">
+            <div class="row stats">
+              
+              <div class="col-sm-12 col-md-12">
+        
+                <div class="row">
+                  <div class="col-md-12">
+    
+                    <div class="row">
+                      <div class="col-12 stats-panel border-top-1 fluid-height display-flex justify-content-center">
+                        <div class="col-md-122">
+                          <div class="body">
+                            <div class="custom-col-scroll">
+                              <div class="rowertyuiop" style="margin-right: 10px; margin-left: 10px;">
+                                <div class="" *ngFor="let image of attachmentFilesStationary;let i= index">
+                                  <div class="custom-box-inner" style="min-height: 127px;">
+                                   
+                                    
+                                    <img [src]="image?.blob" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="showImageStationaryCarousel(attachmentFilesStationary,i)"
+                                      *ngIf="image.type == 'jpg' || image.type == 'jpeg' || image.type == 'png'">
+    
+                                    <img src="assets/img/pdf.webp" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="showImageStationaryCarousel(attachmentFilesStationary,i)" *ngIf="image.type == 'pdf'">
+
+                                      <img src="assets/img/xls.jpg" width="100" height="100"
+                          style="padding:5px;cursor: pointer;"
+                          (click)="noPreview()"
+                          *ngIf="image.type == 'xls' || image.type == 'xlsx'">
+
+                          <img src="assets/img/zip.jpg" width="100" height="100"
+                          style="padding:5px;cursor: pointer;"
+                          (click)="noPreview()"
+                          *ngIf="image.type == 'zip'">
+
+                          <img src="assets/img/eml.png" width="100" height="100"
+                          style="padding:5px;cursor: pointer;"
+                          (click)="noPreview()"
+                          *ngIf="image.type == 'eml'">
+                                         
+                                    <img src="assets/img/doc.png" width="100" height="100"
+                                      style="padding:5px;cursor: pointer;"
+                                      (click)="showImageStationaryCarousel(attachmentFilesStationary,i)"
+                                      *ngIf="image.type == 'doc' || image.type == 'docx'">
+                                      <i (click)="downloadFile(image.name)"  style="cursor: pointer;position: absolute;bottom: 1px;margin: auto;left: 0px;right: 0px;" class="fas fa-arrow-circle-down"></i>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                         
+                        </div>
+                      </div>
+                    </div>
+    
+    
+                  </div>
+                 
+                  
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+                
+        
+    </div> 
+
+
     <div class="row">
         <div class="col-md-12">
             <div class="custom-btn-btm">
@@ -137,3 +222,29 @@
 
 </div>
 </div>
+
+
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="attachmentStationaryDisplay" [contentStyle]="{'max-height':'350px'}" header="Attachments" [modal]="true" [responsive]="true"
+    [maximizable]="true" [style]="{width: '80%', minWidth: '200px'}"
+    (onHide)="attachmentStationaryDisplay = false;carouselOptions['startPosition']=0"
+    [contentStyle]="{'max-height':'565px','overflow-y':'auto','min-height' : '565px'}">
+    <div style="margin-top:10px">
+      <div class="img-in-section cart-images">
+        <owl-carousel [options]="carouselOptions" [items]="stationaryApprovedAttachments" [carouselClasses]="['owl-theme','sliding']"
+          *ngIf="stationaryApprovedAttachments.length">
+          <div class="item-video" *ngFor="let image of stationaryApprovedAttachments;let i= index">
+            <object typemustmatch='false' [data]="image || 'assets/img/noattachment.jpg'"
+              style="width:100%;height:460px !important;min-height:460px !important">
+            </object>
+          </div>
+        </owl-carousel>
+        <div *ngIf="!stationaryApprovedAttachments.length">
+          <div class="alert alert-danger display-flex justify-content-center"
+            style="font-size: 13px;padding: .25rem 1.25rem;margin-bottom: 0px;">
+            No Attachments Available!
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </p-dialog>
