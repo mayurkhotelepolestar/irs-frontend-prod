@@ -589,7 +589,7 @@ getheaderdata(){
           });         
           this.raisedTableData=this.tableData;          
           this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
-          this.ngxService.stop();
+          // this.ngxService.stop();
         }
     
         else{
@@ -827,7 +827,7 @@ _.each(attachments,image=>{
             this.apiData=[];
          
             
-          this.ngxService.stop();
+          // this.ngxService.stop();
         }
         
           this.approversDataArray=response.result[1];
@@ -1274,7 +1274,7 @@ getRaiseConfigById() {
           });         
           this.raisedTableData=this.tableData;          
           this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
-          this.ngxService.stop();
+          // this.ngxService.stop();
         }
     
         else{
@@ -1377,7 +1377,7 @@ _.each(attachments,image=>{
             }
           }          
           
-          this.ngxService.stop();
+          // this.ngxService.stop();
         }
         
         }
@@ -1620,7 +1620,7 @@ this.stationaryApiData.push(obj2);
         (response: any) => {
 
           if (response && response.sc == 1) {
-            this.ngxService.stop();
+            // this.ngxService.stop();
 
             _.each(response.result, item => {
               item.value = item.id && item.id.toString();
