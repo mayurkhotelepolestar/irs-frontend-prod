@@ -160,11 +160,17 @@ export class ApproveRequestComponent implements OnInit {
   
   onActionClick(event){    
     if (event && event.action && event.action.label == 'View Request') {
-      let id = window.btoa(event.rowData.header_id);
-      let type=window.btoa(event.rowData.type);
-      let status=this.tabIndex?window.btoa("1"):window.btoa("0");
-      let userid=window.btoa(event.rowData.raised_by);
-      this.router.navigate([`/procurement/approve-request/${id}/${type}/${status}/${userid}`]);      
+      if(event.rowData && event.rowData.categoryname=="ERP"){
+        let id = window.btoa(event.rowData.id);
+        this.router.navigate([`/other-items/review-items/${id}`]); 
+      }
+      else{
+        let id = window.btoa(event.rowData.header_id);
+        let type=window.btoa(event.rowData.type);
+        let status=this.tabIndex?window.btoa("1"):window.btoa("0");
+        let userid=window.btoa(event.rowData.raised_by);
+        this.router.navigate([`/procurement/approve-request/${id}/${type}/${status}/${userid}`]);      
+      }      
     }
   }
 
@@ -298,7 +304,7 @@ export class ApproveRequestComponent implements OnInit {
         //   filterKey: 'searchraise_reason'        
         // },
         {
-          label: 'Status',
+          label: 'Current Status',
           columnKeyLabel: 'approval_status_name', 
           filterType: 'input',
           filterKey: 'searchapproval_status_name'        

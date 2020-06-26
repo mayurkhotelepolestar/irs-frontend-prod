@@ -35,6 +35,7 @@ export class ViewItemsComponent implements OnInit {
   apihitting:boolean=false;
   apihitting2:boolean=false;
   reasonRequired:boolean=false;
+  reviewItems:boolean=false;
   stationaryApprovedAttachments:any=[];
   attachmentFilesStationary:any=[];
   attachmentStationaryDisplay:boolean=false;
@@ -83,6 +84,11 @@ export class ViewItemsComponent implements OnInit {
         {
           this.viewItems=true;          
         }
+        else if(url && url[0].path == "review-items")
+        {
+          this.reviewItems=true;
+          this.viewItems=true;          
+        }
         else if(url && url[0].path == "approve-items")
         {
           this.approveItems=true;
@@ -127,7 +133,13 @@ export class ViewItemsComponent implements OnInit {
           _.each(response.result[0],item =>{  
             item.approval_status_name=item.status==1?"Approved":"Rejected";
             if(this.approveItems){
-              item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}] : [{ icon: 'fa fa-check-circle', label: 'Add Item',color:'#94d3ac' }]
+              item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}] : [{ icon: 'fa fa-check-circle', label: 'Add Item',color:'#94d3ac' }];
+              if(item.status==1){
+                item.isStatusActive=1;  
+              }
+              else{
+                item.isStatusDeactive=1;
+              }
             }
         });  
         this.tabledataItems=response.result[0];
@@ -207,6 +219,9 @@ showImageStationaryCarousel(imageArray, index) {
 }
 
   onCancelClick(){
+    if(this.reviewItems)
+    this.router.navigate([`/procurement/approve-request`]);
+    else
     this.router.navigate([`/other-items`]);
   }
 
@@ -215,13 +230,14 @@ showImageStationaryCarousel(imageArray, index) {
       
       event.rowData.status=0;
       event.rowData.approval_status_name="Rejected";
-      // event.action={ icon: 'fa fa-check-circle', label: 'Add Item',color:'#94d3ac' }
-      
+      event.rowData.isStatusActive=0; 
+      event.rowData.isStatusDeactive=1;
       
       _.each(this.tabledataItems, item => {
         // if(item.id==event.rowData.id){
         //   item.status=0;
         // }
+        // item.isStatusDeactive=1
         item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}] : [{ icon: 'fa fa-check-circle', label: 'Add Item',color:'#94d3ac' }]
       });  
       
@@ -233,7 +249,9 @@ showImageStationaryCarousel(imageArray, index) {
     else if(event && event.action && event.action.label == 'Add Item'){
       event.rowData.status=1;
       event.rowData.approval_status_name="Approved";
-      // event.action={ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}
+      event.rowData.isStatusActive=1; 
+      event.rowData.isStatusDeactive=0;
+      
       _.each(this.tabledataItems, item => {
         item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}] : [{ icon: 'fa fa-check-circle', label: 'Add Item',color:'#94d3ac' }]
       });  
@@ -284,13 +302,10 @@ showImageStationaryCarousel(imageArray, index) {
     }
     // if(!this.propertyAttachments.length){
     //   return this.toasterService.showToaster('error','Please choose atleast 1 item');
-    // }
+    // }  
     
-
-    
-      let formData = new FormData();
-            
-      formData.append('data',JSON.stringify(this.tabledataItems));
+      let formData = new FormData();           
+      
       formData.append('id',this.id.toString());
       formData.append('approval_status',status);
       formData.append('remark',this.approverRemark);
@@ -299,12 +314,23 @@ showImageStationaryCarousel(imageArray, index) {
       });
       
       this.sweetAlert.confirm(`Are you sure you want to ${status==1?" approve ":" reject "} this request?`).then((value) => {
+        
+        if(status==1){
+          formData.append('data',JSON.stringify(this.tabledataItems));
+        }
+        else{
+          _.each(this.tabledataItems, item => {
+            item.status=0;
+          });
+          formData.append('data',JSON.stringify(this.tabledataItems));
+        }
+        
         if(status==1){
           this.apihitting = true;
         }
         else{
           this.apihitting2 = true;
-        }
+        }        
         this.globalService.fileSelected(formData, 'order/approve-data').then(() => { 
           this.apihitting = false;
               this.apihitting2 = false;  
@@ -340,6 +366,30 @@ showImageStationaryCarousel(imageArray, index) {
       {
         label: 'Current Status',
         columnKeyLabel: 'approval_status_name',
+        filterType: 'multi-select',         
+        isButton:true,
+        columnKeyId:'approval_status_name',
+        filterKey: 'searchapproval_status_name',
+        dropdownArr: [{ value: "Approved", label: 'Approved' }, { value: "Rejected", label: 'Rejected' }]
+         
+      },
+    ];
+    this.tableColumnItemsStatusArr=[               
+      {
+        label: 'Category',
+        columnKeyLabel: 'category_name',
+        filterType: 'input',
+        filterKey: 'searchcategory_name'  
+      },                       
+      {
+        label: 'Sub-Category',
+        columnKeyLabel: 'subcategory_name',
+        filterType: 'input',
+        filterKey: 'searchsubcategory_name'  
+      },                       
+      {
+        label: 'Supervisor Input',
+        columnKeyLabel: 'approval_status_name',
         filterType: 'multi-select',
         columnKeyId:'approval_status_name',
         filterKey: 'searchapproval_status_name',
@@ -347,29 +397,6 @@ showImageStationaryCarousel(imageArray, index) {
          
       },
     ];
-    // this.tableColumnItemsStatusArr=[               
-    //   {
-    //     label: 'Category',
-    //     columnKeyLabel: 'category_name',
-    //     filterType: 'input',
-    //     filterKey: 'searchcategory_name'  
-    //   },                       
-    //   {
-    //     label: 'Sub-Category',
-    //     columnKeyLabel: 'subcategory_name',
-    //     filterType: 'input',
-    //     filterKey: 'searchsubcategory_name'  
-    //   },                       
-    //   {
-    //     label: 'Current Status',
-    //     columnKeyLabel: 'approval_status_name',
-    //     filterType: 'multi-select',
-    //     columnKeyId:'approval_status_name',
-    //     filterKey: 'searchapproval_status_name',
-    //     dropdownArr: [{ value: "Approved", label: 'Approved' }, { value: "Rejected", label: 'Rejected' }]
-         
-    //   },
-    // ];
   }
 
 }

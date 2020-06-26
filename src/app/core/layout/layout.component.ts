@@ -89,6 +89,9 @@ export class LayoutComponent implements OnInit, AfterViewInit{
       else if(val && val.includes("/other-items/approve-items")){
         this.modulename="Review Request";
       }
+      else if(val && val.includes("/other-items/review-items")){
+        this.modulename="Review Request";
+      }
       else{
         _.each(this.menuItems, item => {
           if (item['routerLink'] == val ||val.includes( item['routerLink'])) {
@@ -127,7 +130,7 @@ export class LayoutComponent implements OnInit, AfterViewInit{
       routerLink: '/procurement/approve-request'
     },
     {
-      module_name: 'Other Items',
+      module_name: 'ERP Access',
       icon: 'fas fa-sitemap',
       access_roles: ['ADMIN'],
       routerLink: '/other-items'
