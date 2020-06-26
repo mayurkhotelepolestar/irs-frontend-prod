@@ -305,7 +305,7 @@ showImageStationaryCarousel(imageArray, index) {
     // }  
     
       let formData = new FormData();           
-      
+      formData.append('data',JSON.stringify(this.tabledataItems));
       formData.append('id',this.id.toString());
       formData.append('approval_status',status);
       formData.append('remark',this.approverRemark);
@@ -313,18 +313,8 @@ showImageStationaryCarousel(imageArray, index) {
         formData.append('file', item);
       });
       
-      this.sweetAlert.confirm(`Are you sure you want to ${status==1?" approve ":" reject "} this request?`).then((value) => {
-        
-        if(status==1){
-          formData.append('data',JSON.stringify(this.tabledataItems));
-        }
-        else{
-          _.each(this.tabledataItems, item => {
-            item.status=0;
-          });
-          formData.append('data',JSON.stringify(this.tabledataItems));
-        }
-        
+      this.sweetAlert.confirm(`Are you sure you want to ${status==1?" submit ":" reject "} this request?`).then((value) => {
+                
         if(status==1){
           this.apihitting = true;
         }
@@ -334,7 +324,7 @@ showImageStationaryCarousel(imageArray, index) {
         this.globalService.fileSelected(formData, 'order/approve-data').then(() => { 
           this.apihitting = false;
               this.apihitting2 = false;  
-                this.toasterService.showToaster('success',`Request ${status==1?" approved ":" rejected "} successfully.`);
+                this.toasterService.showToaster('success',`Request ${status==1?" submitted ":" rejected "} successfully.`);
                 this.router.navigate([`/procurement/approve-request`]);
         }).catch((err) => {
           this.apihitting = false;
@@ -344,9 +334,6 @@ showImageStationaryCarousel(imageArray, index) {
       }).catch((value) => {
         this.apihitting = false;
       });
-      
- 
-
   }
 
   getTable(){

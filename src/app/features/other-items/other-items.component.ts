@@ -156,13 +156,6 @@ export class OtherItemsComponent implements OnInit {
 
   }
 
-  // onFormSubmit(){
-  //   // this.propertyAttachments=[];
-  //   // this.tabIndex=1;
-  //   // return this.toasterService.showToaster('success','File uploaded successfully');
-    
-  // }
-
   onFormSubmit(){
     if(!this.propertyAttachments.length){
       return this.toasterService.showToaster('error','Please upload 1 or more attachments');
@@ -175,15 +168,31 @@ export class OtherItemsComponent implements OnInit {
       
       this.sweetAlert.confirm(`Are you sure you want to upload this file?`).then((value) => {
         this.apihitting = true;
-        this.globalService.fileSelected(formData, 'order/excel-upload').then(() => { 
+        this.globalService.fileSelected(formData, 'order/excel-upload').then((res:any) => { 
           this.apihitting = false;
-                this.toasterService.showToaster('success','File uploaded successfully');
-                this.propertyAttachments=[];
-                this.getTableData();
-                this.tabIndex=1;
+          if(res && res.sc==1){
+            if(res.result && res.result[0] && !res.result[0].length){
+              this.toasterService.showToaster('success','File uploaded successfully');
+              this.propertyAttachments=[];
+              this.getTableData();
+              this.tabIndex=1;
+            }
+            else if(res.result && res.result[0] && res.result[0].length){
+              let jsonData=res.result && res.result[0];              
+              this.excel.exportAsExcelFile(jsonData, "Error");
+              this.propertyAttachments=[];
+              this.toasterService.showToaster('error','Please upload file with correct data, check error file for more info');
+            }
+          }
+          else{
+            this.toasterService.showToaster('error','Please upload file with correct data');
+                  this.propertyAttachments=[];
+          }
         }).catch((err) => {
           this.apihitting = false;
-          console.log('err123', err);
+          this.toasterService.showToaster('error','Please upload file with correct data');
+                  this.propertyAttachments=[];
+
         });
 
       }).catch((value) => {

@@ -60,13 +60,13 @@ export class UsersComponent implements OnInit {
         filterType: 'input',
         filterKey: 'name',        
       },
-      {
-        label: 'Company',
-        columnKeyLabel: 'company',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'name',        
-      },
+      // {
+      //   label: 'Company',
+      //   columnKeyLabel: 'company',
+      //   columnKeyId: 'value',
+      //   filterType: 'input',
+      //   filterKey: 'name',        
+      // },
       {
         label: 'Email',
         columnKeyLabel: 'email',
@@ -175,7 +175,7 @@ export class UsersComponent implements OnInit {
         inputType: 'input',
         initial_value: null,
         validations: [Validators.required, Validators.maxLength(100)],
-        field_width: 'col-md-4'
+        field_width: 'col-md-6'
       },
       {
         label: 'Name',
@@ -184,17 +184,17 @@ export class UsersComponent implements OnInit {
         inputType: 'input',
         initial_value: null,
         validations: [Validators.required, Validators.maxLength(100)],
-        field_width: 'col-md-4'
+        field_width: 'col-md-6'
       },
-      {
-        label: 'Company Name',
-        placeholder: 'Company Name',
-        control_name: 'company',
-        inputType: 'input',
-        initial_value: null,
-        validations: [Validators.maxLength(100)],
-        field_width: 'col-md-4'
-      },
+      // {
+      //   label: 'Company Name',
+      //   placeholder: 'Company Name',
+      //   control_name: 'company',
+      //   inputType: 'input',
+      //   initial_value: null,
+      //   validations: [Validators.maxLength(100)],
+      //   field_width: 'col-md-4'
+      // },
       {
         label: 'Email',
         placeholder: 'Email',

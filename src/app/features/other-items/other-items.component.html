@@ -9,7 +9,7 @@
         <li class="nav-item">
             <a class="nav-link" (click)="tabIndex=1;tabledataAll=null;getTableData();" id="profile-tab"
                 data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
-                [ngClass]="{'active show': tabIndex==1}">Reports</a>
+                [ngClass]="{'active show': tabIndex==1}">Report</a>
         </li>
     </ul>
 </div>
@@ -18,42 +18,38 @@
             [ngClass]="{' in active show': tabIndex==0}">
 
             <div class="row">
-            <div class="col-md-4">
-                <button (click)="downloadTemplate()" type="button"
+                <div class="col-md-12">
+                    <div class="upload-inn-section2" >
+                        <div class="fileUpload2">
+                          <span><i class="fas fa-plus"></i></span>
+                          <input type="file" class="upload" multiple (change)="onSelectFile($event)" onclick="this.value=null;">
+                           <p style="display: block;"><!--{{fileDetails}}--> 
+                            <!-- Drag files here or <b>Browse</b> for attachments -->
+                            Browse/click on plus button to upload
+                           </p> 
+                           <div class="file-scroll2">
+                          <mat-chip-list #chipList aria-label="Fruit selection" *ngIf="propertyAttachments && propertyAttachments.length">
+                            <mat-chip *ngFor="let file of propertyAttachments; let i=index;" [removable]="true" (removed)="remove(i)">
+                              {{file.name?file.name:file}}
+                              <mat-icon matChipRemove>
+                                cancel
+                                 <!-- <i class="fas fa-times-circle"></i> -->
+                                 </mat-icon>
+                            </mat-chip>
+                          </mat-chip-list>
+                        </div>
+                      </div>
+                            </div>
+                </div>
+            </div>
+
+    <div class="custom-btn-btm">
+        <button (click)="downloadTemplate()" type="button"
         class="main-btn" style="margin-top:50px;margin-left: 20px;">
         <i class="fa fa-download" aria-hidden="true"></i>
         <span>Download Template</span>
       </button>
-            </div>
-
-            <div class="col-md-4">
-                <div class="upload-inn-section2" >
-                  <div class="fileUpload2">
-                    <span><i class="fas fa-plus"></i></span>
-                    <input type="file" class="upload" multiple (change)="onSelectFile($event)" onclick="this.value=null;">
-                     <p><!--{{fileDetails}}--> 
-                      <!-- Drag files here or <b>Browse</b> for attachments -->
-                      Browse/click on plus button for attachment
-                     </p> 
-                     <div class="file-scroll2">
-                    <mat-chip-list #chipList aria-label="Fruit selection" *ngIf="propertyAttachments && propertyAttachments.length">
-                      <mat-chip *ngFor="let file of propertyAttachments; let i=index;" [removable]="true" (removed)="remove(i)">
-                        {{file.name?file.name:file}}
-                        <mat-icon matChipRemove>
-                          cancel
-                           <!-- <i class="fas fa-times-circle"></i> -->
-                           </mat-icon>
-                      </mat-chip>
-                    </mat-chip-list>
-                  </div>
-                </div>
-                      </div>
-            </div>
-            <div class="col-md-4"></div>
-        </div>
-
-    <div class="custom-btn-btm">
-        <button type="button" (click)="apihitting?'':onFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Upload'}} </button>
+        <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1));" type="button" (click)="apihitting?'':onFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Upload'}} </button>
       </div>
 
         </div>
