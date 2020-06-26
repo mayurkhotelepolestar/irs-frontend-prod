@@ -18,7 +18,7 @@ import { OwlModule } from 'ngx-owl-carousel';
         CommonModule,
         RouterModule.forChild([
         {path: '', component: OtherItemsComponent},
-        {path: 'view-items/:id', component: ViewItemsComponent},
+        {path: 'view-items/:id/:status', component: ViewItemsComponent},
         {path: 'review-items/:id', component: ViewItemsComponent},
         {path: 'approve-items/:id', component: ViewItemsComponent}, 
         ]),
