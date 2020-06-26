@@ -68,8 +68,8 @@ export class OtherItemsComponent implements OnInit {
       (response:any)=>{    
         if(response && response.sc==1 && response.result && response.result.length){ 
           _.each(response.result,item =>{
-            item.approval_date =item.approval_date && moment(item.approval_date).format("DD-MM-YYYY");
-            item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");       
+            item.approval_date =item.approval_date && moment(item.approval_date).format("DD-MM-YYYY HH:mm");
+            item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY HH:mm");       
             
         });  
         this.tabledataAll=response.result;
@@ -91,7 +91,14 @@ export class OtherItemsComponent implements OnInit {
     if (event && event.action && event.action.label == 'View Request') {      
       // this.itemsDisplay=true;  
       let id = window.btoa(event.rowData.id);
-      this.router.navigate([`/other-items/view-items/${id}`]); 
+      let status="";
+      if(event.rowData.approval_status_name=="Pending"){
+        status=window.btoa("1");
+      }
+      else{
+        status=window.btoa("0");
+      }
+      this.router.navigate([`/other-items/view-items/${id}/${status}`]); 
     }
   }
 

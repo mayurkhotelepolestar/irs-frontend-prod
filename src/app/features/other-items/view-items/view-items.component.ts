@@ -18,6 +18,7 @@ import { environment } from 'src/environments/environment';
 export class ViewItemsComponent implements OnInit {
 
   id:number=0;
+  ispending:number=0;
   url:any;
   approverRemark:any;
   stationaryReasonOfRequest:any;
@@ -75,6 +76,9 @@ export class ViewItemsComponent implements OnInit {
       (params:any)=>{
         if(params && params['id'])
            this.id = +window.atob(params['id']);
+
+           if(params && params['status'])
+           this.ispending = +window.atob(params['status']);
       });
 
       this.route.url.subscribe((url: any)=>{
@@ -146,10 +150,16 @@ export class ViewItemsComponent implements OnInit {
         this.raisedByUserData.push(response.result[1] && response.result[1][0] && response.result[1][0].order_id);
         this.raisedByUserData.push(response.result[1] && response.result[1][0] && response.result[1][0].employee_name);
         this.raisedByUserData.push(response.result[1] && response.result[1][0] && response.result[1][0].approvar_name);
-        let req_date=response.result[1] && response.result[1][0] && response.result[1][0].created_at && moment(response.result[1][0].created_at).format("DD-MM-YYYY");  
+        let req_date=response.result[1] && response.result[1][0] && response.result[1][0].created_at && moment(response.result[1][0].created_at).format("DD-MM-YYYY HH:mm");  
         this.raisedByUserData.push(req_date);
 
-        if(this.viewItems){
+        if(this.viewItems){  
+          
+          if(this.ispending){
+            _.each(this.tabledataItems,item=>{
+              item.approval_status_name="Pending";
+            });
+          }
 
 if(response.result[1].length){
 
