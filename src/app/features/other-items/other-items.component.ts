@@ -133,6 +133,7 @@ export class OtherItemsComponent implements OnInit {
   }
 
   onSelectFile(event){
+    if(this.propertyAttachments && !this.propertyAttachments.length){
     if (event.target.files && event.target.files[0]) {
       _.each(event.target.files, eventList => {
         if (this.allowedFormats.indexOf(eventList.name.split('.')[eventList.name.split('.').length - 1].toLowerCase()) > -1) {
@@ -151,8 +152,9 @@ export class OtherItemsComponent implements OnInit {
           eventList.target.files[0] = null;
         }
       });
-
     }
+  }
+
 
   }
 
