@@ -19,7 +19,9 @@ export class ToasterService {
 showToaster(type?:string,message?:string){
   this.messageService.add({severity: type?type:'success', summary:null, detail:message});
 }
-
+displayToaster(type?:string,message?:string,sticky?:boolean){
+  this.messageService.add({severity: type?type:'success',summary:null, detail:message,sticky});
+}
 
 clear() {
   this.messageService.clear();

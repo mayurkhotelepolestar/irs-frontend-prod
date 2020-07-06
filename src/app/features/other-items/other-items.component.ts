@@ -180,17 +180,17 @@ export class OtherItemsComponent implements OnInit {
         this.globalService.fileSelected(formData, 'order/excel-upload').then((res:any) => { 
           this.apihitting = false;
           if(res && res.sc==1){
-            if(res.result && res.result[0] && !res.result[0].length){
+            if(res.result && res.result && !res.result.length){
               this.toasterService.showToaster('success','File uploaded successfully');
               this.propertyAttachments=[];
               this.getTableData();
               this.tabIndex=1;
             }
-            else if(res.result && res.result[0] && res.result[0].length){
-              let jsonData=res.result && res.result[0];              
+            else if(res.result && res.result && res.result.length){
+              let jsonData=res.result && res.result;              
               this.excel.exportAsExcelFile(jsonData, "Error");
               this.propertyAttachments=[];
-              this.toasterService.showToaster('error','Please upload file with correct data, check error file for more info');
+              this.toasterService.displayToaster('error','Please upload file with correct data, check error file for more info',true);
             }
           }
           else{
