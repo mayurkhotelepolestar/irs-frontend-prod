@@ -62,6 +62,13 @@ export class MasterComponent implements OnInit {
         filterType: 'input',
         filterKey: 'initial_approvername'
       },
+      {
+        label: 'Delivery Remarks',
+        columnKeyLabel: 'remark',
+        columnKeyId: 'remark',
+        filterType: 'input',
+        filterKey: 'remark'
+      },
       // {
       //   label: 'Type',
       //   columnKeyLabel: 'typeText',
@@ -72,9 +79,9 @@ export class MasterComponent implements OnInit {
       {
         label: 'Status',
         columnKeyLabel: 'statusTxt',
-        columnKeyId: 'value',
+        columnKeyId: 'statusTxt',
         filterType: 'input',
-        filterKey: 'name'
+        filterKey: 'statusTxt'
       },
     ]
 
@@ -269,6 +276,15 @@ export class MasterComponent implements OnInit {
         options: this.userOptions,
         validations: [],
         field_width: 'col-md-6'
+      },
+      {
+        label: 'Delivery Remark',
+        placeholder: 'Delivery Remark',
+        control_name: 'remark',
+        inputType: 'textarea',
+        initial_value: null,
+        validations: [Validators.maxLength(200)],
+        field_width: 'col-md-12'
       },
       // {
       //   label: 'Type',
