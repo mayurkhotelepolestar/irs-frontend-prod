@@ -415,6 +415,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             let options = JSON.parse(JSON.stringify(response.result));
             this.buheadOptions=[...options];
             this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'bu_id' })].options = options;
+            let defaultBu=_.findWhere(this.buheadOptions, {isdefault:1}).value;
+
+this.dropdownForm.newForm.controls['bu_id'].patchValue(defaultBu);
+
           }
           resolve();
         },
@@ -1604,10 +1608,16 @@ this.stationaryApiData.push(obj2);
           
           this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'sub_category' })].hideField = true;
 
+          this.dropdownForm.newForm.controls['bu_id'].setValidators([Validators.required]);
+          this.dropdownForm.newForm.controls['bu_id'].updateValueAndValidity();
+
         this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'bu_id' })].hideField = false;
         this.dropdownForm.newForm.controls['bu_id'].enable();
         }
         else{
+          this.dropdownForm.newForm.controls['sub_category'].clearValidators();
+          this.dropdownForm.newForm.controls['sub_category'].updateValueAndValidity();
+          
           this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'bu_id' })].hideField = true;
           this.dropdownForm.newForm.controls['sub_category'].setValidators([Validators.required]);
           this.dropdownForm.newForm.controls['sub_category'].updateValueAndValidity();
