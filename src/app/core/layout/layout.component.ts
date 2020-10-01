@@ -129,12 +129,12 @@ export class LayoutComponent implements OnInit, AfterViewInit{
       access_roles: ['ADMIN','USER'],
       routerLink: '/procurement/approve-request'
     },
-    {
-      module_name: 'ERP Access',
-      icon: 'fas fa-sitemap',
-      access_roles: ['ADMIN'],
-      routerLink: '/other-items'
-    },
+    // {
+    //   module_name: 'ERP Access',
+    //   icon: 'fas fa-sitemap',
+    //   access_roles: ['ADMIN'],
+    //   routerLink: '/other-items'
+    // },
   ]
 
   hasAccess(row) {
