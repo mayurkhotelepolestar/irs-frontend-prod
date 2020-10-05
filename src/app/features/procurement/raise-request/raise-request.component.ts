@@ -415,9 +415,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             let options = JSON.parse(JSON.stringify(response.result));
             this.buheadOptions=[...options];
             this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'bu_id' })].options = options;
-            let defaultBu=_.findWhere(this.buheadOptions, {isdefault:1}).value;
 
-this.dropdownForm.newForm.controls['bu_id'].patchValue(defaultBu);
+//             let defaultBu=_.findWhere(this.buheadOptions, {isdefault:1}).value;
+
+// this.dropdownForm.newForm.controls['bu_id'].patchValue(defaultBu);
 
           }
           resolve();

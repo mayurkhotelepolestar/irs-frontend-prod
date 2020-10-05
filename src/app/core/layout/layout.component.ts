@@ -128,6 +128,12 @@ export class LayoutComponent implements OnInit, AfterViewInit{
       icon: 'far fa-thumbs-up',
       access_roles: ['ADMIN','USER'],
       routerLink: '/procurement/approve-request'
+    },  
+    {
+      module_name: 'All Request',
+      icon: 'fa fa-tasks',
+      access_roles: ['ADMIN'],
+      routerLink: '/all-request'
     },
     // {
     //   module_name: 'ERP Access',

@@ -38,7 +38,7 @@ export class ApproveRequestComponent implements OnInit {
   fileDetails:string="Browse/click on plus button for attachment";
   apihitting:boolean=false;
   apihitting2:boolean=false;
-
+  
   constructor(private globalService: GlobalService,
     private router: Router,private indCur:IndianCurrency,
     private toasterService: ToasterService,
@@ -322,8 +322,8 @@ export class ApproveRequestComponent implements OnInit {
           filterKey: 'searchtypename'        
         },      
         {
-          label: 'Requested date',
-          columnKeyLabel: 'raised_date',      
+          label: 'Requested Date',
+          columnKeyLabel: 'raised_date', 
         },         
         {
           label: 'Total Amount(Rs.)',
