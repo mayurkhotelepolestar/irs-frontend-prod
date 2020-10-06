@@ -9,6 +9,7 @@ import * as _ from 'underscore';
 import * as moment from 'moment';
 import { Validators } from '@angular/forms';
 import { FormField } from 'src/app/shared/dynamic-form/interface/form-field.interface';
+import { ExcelService } from 'src/app/core/services/excel/excel.service';
 
 @Component({
   selector: 'app-all-request',
@@ -83,7 +84,7 @@ export class AllRequestComponent implements OnInit {
   constructor(private globalService: GlobalService,
     private router: Router,private indCur:IndianCurrency,
     private toasterService: ToasterService,
-    private sweetAlert:SweetAlertService,public authService: AuthService) {
+    private sweetAlert:SweetAlertService,public authService: AuthService, private excel: ExcelService) {
     this.getColumns();
     Promise.all([this.getDropdownData('category'), this.getUserList()]).then(val =>{    
       this.getTableDataOrder();
@@ -165,9 +166,9 @@ export class AllRequestComponent implements OnInit {
             item.header_id=item.id;
             item.approver_id=item.created_by;
             item.approval_status_name=item.status;
-            item["typename"]=item.type==1?"Standard":"Non-Standard";
-            item.raised_date =item.requested_date && moment(item.requested_date).format("DD-MM-YYYY");
-            item.total_amount=item.price && this.indCur.transform(item.price)          
+            // item["typename"]=item.type==1?"Standard":"Non-Standard";
+            item.raised_date =item.created_at && moment(item.created_at).format("DD-MMM-YYYY HH:mm:ss");
+            //item.total_amount=item.price && this.indCur.transform(item.price)          
         });  
         
         this.tabledataOrder=response.result;
@@ -187,7 +188,8 @@ export class AllRequestComponent implements OnInit {
   }
 
   exportData(){
-
+    
+    this.excel.exportAsExcelFile(this.tabledataOrder, "File");
   }
 
   onActionClick(event){    
@@ -201,7 +203,7 @@ export class AllRequestComponent implements OnInit {
         let type=window.btoa(event.rowData.type);
         let status=window.btoa("1");
         let userid=window.btoa(event.rowData.raised_by);
-        this.router.navigate([`/procurement/approve-request/${id}/${type}/${status}/${userid}`]);      
+        this.router.navigate([`/all-request/display-request/${id}/${type}/${status}/${userid}`]);      
       }      
     }
   }
@@ -211,9 +213,9 @@ export class AllRequestComponent implements OnInit {
       [
         {
           label: 'Transaction ID',
-          columnKeyLabel: 'orderid',
+          columnKeyLabel: 'order_id',
           filterType: 'input',
-          filterKey: 'searchorderid'  
+          filterKey: 'searchorder_id'  
         },               
         {
           label: 'Requested by',
@@ -222,20 +224,38 @@ export class AllRequestComponent implements OnInit {
           filterKey: 'searchname'  
         },
         {
+          label: 'Requested date',
+          columnKeyLabel: 'raised_date', 
+        },                  
+        {
+          label: 'HOD Name',
+          columnKeyLabel: 'hod_name',
+          filterType: 'input',
+          filterKey: 'searchhod_name'  
+        },               
+        {
+          label: 'BU Head Name',
+          columnKeyLabel: 'bu_name',
+          filterType: 'input',
+          filterKey: 'searchbu_name'  
+        },      
+        {
           label: 'Request Type',
           columnKeyLabel: 'typename', 
           filterType: 'input',
           filterKey: 'searchtypename'        
         },      
         {
-          label: 'Requested Date',
-          columnKeyLabel: 'raised_date', 
-        },         
-        {
-          label: 'Total Amount(Rs.)',
-          columnKeyLabel: 'total_amount', 
+          label: 'Category',
+          columnKeyLabel: 'category_name', 
           filterType: 'input',
-          filterKey: 'searchtotal_amount'        
+          filterKey: 'searchcategory_name'        
+        },      
+        {
+          label: 'Pending at',
+          columnKeyLabel: 'pendingat', 
+          filterType: 'input',
+          filterKey: 'searchpendingat'        
         },      
         {
           label: 'Final Status',

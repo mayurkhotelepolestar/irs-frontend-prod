@@ -128,6 +128,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   stationaryApproved:boolean=false;
   @ViewChild('dropdownForm') dropdownForm;
   showEmployeesField : boolean=false;
+  isdisplayRequest:boolean=false;
   historyDisplay: boolean;
   formFieldDropdownArray: FormField[] = [    
     {
@@ -370,7 +371,16 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           this.getDropdownData('project','');
           this.getheaderdatabyId(this.uuId);
         }   
-            
+        else if(url && url[0].path == "display-request")
+        {
+          this.isdisplayRequest=true;
+          this.userid= this.authInfo.userInfo.value && this.authInfo.userInfo.value.id;
+          this.showApproveRequest=true;
+          this.showArrowData=true;
+          this.getApproveforRaisedDataById();
+          this.getDropdownData('project','');
+          this.getheaderdatabyId(this.uuId);
+        }   
       });
 
       this.headerSub = this.authInfo.headerData.subscribe(val =>{
@@ -2096,6 +2106,9 @@ this.stationaryApiData.push(obj2);
   }
 
   onApproverCancelClick(){
+    if(this.isdisplayRequest)
+    this.router.navigate([`/all-request`]);
+    else
     this.router.navigate([`/procurement/approve-request`]);
   }
   
