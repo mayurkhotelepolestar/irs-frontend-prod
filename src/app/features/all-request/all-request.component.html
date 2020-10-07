@@ -6,11 +6,13 @@
 <div class="custom-btn-btm" style="text-align: left;margin-bottom: 1%;">
     <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1));" type="button" (click)="apihitting?'':getTableDataOrder();" class="main-btn">  <i *ngIf="!apihitting" class="far fa-eye" aria-hidden="true"></i> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'View Report'}} </button>
 
-    <button (click)="exportData()" type="button"
+    <!-- <button (click)="exportData()" type="button"
     class="main-btn">
     <i class="fa fa-download" aria-hidden="true"></i>
     <span>Export To Excel</span>
-  </button>
+  </button> -->
+
+  <button type="button" (click)="apihitting2?'':exportData();" class="main-btn">  <i *ngIf="!apihitting2" class="fa fa-download" aria-hidden="true"></i> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Export To Excel'}} </button>
    
   </div>
 

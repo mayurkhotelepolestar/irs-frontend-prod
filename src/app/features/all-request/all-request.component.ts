@@ -23,6 +23,7 @@ export class AllRequestComponent implements OnInit {
   categoryOptions:any=[];
   userList:any=[];
   apihitting:boolean=false;
+  apihitting2:boolean=false;
   actionOptions=[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
   @ViewChild('dropdownForm') dropdownForm;
   formFieldDropdownArray: FormField[] = [    
@@ -166,7 +167,7 @@ export class AllRequestComponent implements OnInit {
             item.header_id=item.id;
             item.approver_id=item.created_by;
             item.approval_status_name=item.status;
-            // item["typename"]=item.type==1?"Standard":"Non-Standard";
+            item["typename"]=item.type==1?"Standard":"Non-Standard";
             item.raised_date =item.created_at && moment(item.created_at).format("DD-MMM-YYYY HH:mm:ss");
             //item.total_amount=item.price && this.indCur.transform(item.price)          
         });  
@@ -188,8 +189,34 @@ export class AllRequestComponent implements OnInit {
   }
 
   exportData(){
+    this.apihitting2=true;
+    let obj=this.dropdownForm.newForm.value;
+    return new Promise((resolve,reject)=>{
+      this.globalService.getRequest('procurement/order-review-excel',obj).subscribe(
+      (response:any)=>{  
+        this.apihitting2=false;  
+        if(response && response.sc==1 && response.result && response.result.length){ 
+        //   _.each(response.result,item =>{
+        //     // item.header_id=item.id;
+        //     // item.approver_id=item.created_by;
+        //     // item.approval_status_name=item.status;
+        //     // item["typename"]=item.type==1?"Standard":"Non-Standard";
+        //     item.raised_date =item.created_at && moment(item.created_at).format("DD-MMM-YYYY HH:mm:ss");
+        //     //item.total_amount=item.price && this.indCur.transform(item.price)          
+        // });  
+        this.excel.exportAsExcelFile(response.result, "File");
+        // this.tabledataOrder=response.result;
+          
+        }
+        
+        resolve();
+      },
+      (error:any)=>{
+        reject();
+      }
+    )
+   });    
     
-    this.excel.exportAsExcelFile(this.tabledataOrder, "File");
   }
 
   onActionClick(event){    
@@ -202,7 +229,7 @@ export class AllRequestComponent implements OnInit {
         let id = window.btoa(event.rowData.header_id);
         let type=window.btoa(event.rowData.type);
         let status=window.btoa("1");
-        let userid=window.btoa(event.rowData.raised_by);
+        let userid=window.btoa(event.rowData.created_by);
         this.router.navigate([`/all-request/display-request/${id}/${type}/${status}/${userid}`]);      
       }      
     }
