@@ -6,6 +6,7 @@ import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.s
 import * as _ from 'underscore';
 import * as moment from 'moment';
 import { IndianCurrency } from 'src/app/shared/pipe/indianCurrency.pipe';
+import { AuthService } from 'src/app/core/services/auth/auth.service';
 
 @Component({
   selector: 'app-approve-request',
@@ -17,6 +18,7 @@ export class ApproveRequestComponent implements OnInit {
   approverRemark:any;
   tableColumnArr:any=[];
   tableColumnAllArr:any=[];
+  tableColumnArrOrder:any=[];
   tableColumnErpArr:any=[];
   raisedByUserHeader:any=[];
   raisedByUserData:any=[];
@@ -28,6 +30,7 @@ export class ApproveRequestComponent implements OnInit {
   tabIndex:number=0;
   tabledata: any=[];
   tabledataAll:any=[];
+  tabledataOrder:any=[];
   tabledataErp:any=[];
   actionOptions=[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
   allowedFormats: any[] = ['pdf','jpeg','png','jpg','doc','docx'];
@@ -35,11 +38,11 @@ export class ApproveRequestComponent implements OnInit {
   fileDetails:string="Browse/click on plus button for attachment";
   apihitting:boolean=false;
   apihitting2:boolean=false;
-
+  
   constructor(private globalService: GlobalService,
     private router: Router,private indCur:IndianCurrency,
     private toasterService: ToasterService,
-    private sweetAlert:SweetAlertService) {
+    private sweetAlert:SweetAlertService,public authService: AuthService) {
       this.getTable();
       this.getTableData(0);
      }
@@ -92,6 +95,37 @@ export class ApproveRequestComponent implements OnInit {
     )
    });
    
+  }
+
+  getTableDataOrder(){
+    let obj={};
+    return new Promise((resolve,reject)=>{
+      this.globalService.getRequest('procurement/order-review',obj).subscribe(
+      (response:any)=>{    
+        if(response && response.sc==1 && response.result && response.result.length){ 
+          _.each(response.result,item =>{
+            item.header_id=item.id;
+            item.approver_id=item.created_by;
+            item.approval_status_name=item.status;
+            item["typename"]=item.type==1?"Standard":"Non-Standard";
+            item.raised_date =item.requested_date && moment(item.requested_date).format("DD-MM-YYYY");
+            item.total_amount=item.price && this.indCur.transform(item.price)          
+        });  
+        
+        this.tabledataOrder=response.result;
+          
+        }
+        else 
+        {
+          this.tabledataOrder = [];
+        }
+        resolve();
+      },
+      (error:any)=>{
+        reject();
+      }
+    )
+   });
   }
 
   getTableData(status){
@@ -266,7 +300,46 @@ export class ApproveRequestComponent implements OnInit {
           filterKey: 'searchapproval_status_name'        
         }, 
       ];
-      
+    
+      this.tableColumnArrOrder =
+      [
+        {
+          label: 'Transaction ID',
+          columnKeyLabel: 'orderid',
+          filterType: 'input',
+          filterKey: 'searchorderid'  
+        },               
+        {
+          label: 'Requested by',
+          columnKeyLabel: 'name',
+          filterType: 'input',
+          filterKey: 'searchname'  
+        },
+        {
+          label: 'Request Type',
+          columnKeyLabel: 'typename', 
+          filterType: 'input',
+          filterKey: 'searchtypename'        
+        },      
+        {
+          label: 'Requested Date',
+          columnKeyLabel: 'raised_date', 
+        },         
+        {
+          label: 'Total Amount(Rs.)',
+          columnKeyLabel: 'total_amount', 
+          filterType: 'input',
+          filterKey: 'searchtotal_amount'        
+        },      
+        {
+          label: 'Final Status',
+          columnKeyLabel: 'approval_status_name', 
+          filterType: 'input',
+          filterKey: 'searchapproval_status_name'        
+        }, 
+      ];
+    
+
       this.tableColumnAllArr =
       [
         {

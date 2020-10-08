@@ -58,7 +58,10 @@
 
         <div *ngIf="field.inputType == 'datepicker' && !field.hideField">
           <label
-            [ngClass]="{'required': hasValidator(field.control_name, !field.hideField ? field.validations : [])}">{{field.label}}</label>
+          *ngIf="(field.inputType == 'datepicker') && !field.hideField"
+          [ngClass]="{'required': hasValidator(field.control_name, !field.hideField ? field.validations : [])}" class="dynamic-label">{{field?.label}}</label>
+          <!-- <label
+            [ngClass]="{'required': hasValidator(field.control_name, !field.hideField ? field.validations : [])}">{{field.label}}</label> -->
           <p-calendar placeholder="Select" [readonlyInput]="true" showButtonBar="true" class="custom-cal-icon"
             formControlName="{{field.control_name}}" appendTo="body" dateFormat="dd/mm/yy" [minDate]="field.min"
             [maxDate]="field.max" [showIcon]="true"></p-calendar>
