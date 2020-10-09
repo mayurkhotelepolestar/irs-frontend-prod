@@ -5,6 +5,7 @@ import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
 import { MasterService } from 'src/app/core/services/master/master.service';
 import * as _ from 'underscore'
 import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
+import { ExcelService } from 'src/app/core/services/excel/excel.service';
 
 @Component({
   selector: 'app-master',
@@ -13,7 +14,8 @@ import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.s
 })
 export class MasterComponent implements OnInit {
   columns: any = [];
-  tableOptions = [{ icon: 'fas fa-plus-circle', label: 'Add', showSelection: false }]
+  // tableOptions = [{ icon: 'fas fa-plus-circle', label: 'Add', showSelection: false }]
+  tableOptions:any=[];
   data: any;
   tabIndex: number = 0;
   display: boolean;
@@ -29,6 +31,7 @@ export class MasterComponent implements OnInit {
   stationaryColumn: any[];
   infraColumn: any[];
   vendorColumn: { label: string; columnKeyLabel: string; columnKeyId: string; filterType: string; filterKey: string; }[];
+  vendorSubCatColumn:any[];
   vendorFormArr: any;
   rowData: any;
   projectColumn: any[];
@@ -37,7 +40,16 @@ export class MasterComponent implements OnInit {
   stationaryFromArr:any[];
   infraFromArr:any[];
   userOptions:any=[];
-  constructor(private globalservice: GlobalService, private toaster: ToasterService, private masterService: MasterService,private sweetAlert :SweetAlertService) {
+
+  displayMapper:boolean=false;
+  propertyAttachments:any=[];  
+  allowedFormats: any[] = ['xls','xlsx'];
+  fileDetails:string="Browse/click on plus button for attachment";
+  vendorOptions:any=[];
+  subcategoryOptions:any=[];
+  vendorSubcategoryFormArr:any[];
+
+  constructor(private globalservice: GlobalService, private toaster: ToasterService, private masterService: MasterService,private sweetAlert :SweetAlertService,private excel:ExcelService) {
     this.getColumn();
     this.assignFormArray('category')
   }
@@ -197,6 +209,30 @@ export class MasterComponent implements OnInit {
         },
       ]
 
+      this.vendorSubCatColumn=[
+        {
+          label: 'Sub-Category',
+          columnKeyLabel: 'name',
+          columnKeyId: 'value',
+          filterType: 'input',
+          filterKey: 'name'
+        },
+        {
+          label: 'Vendor',
+          columnKeyLabel: 'name',
+          columnKeyId: 'value',
+          filterType: 'input',
+          filterKey: 'name'
+        },
+        {
+          label: 'Preferred',
+          columnKeyLabel: 'statusTxt',
+          columnKeyId: 'value',
+          filterType: 'input',
+          filterKey: 'name'
+        },
+      ]
+
       this.projectColumn=[
         {
           label: 'Project Name (OU Name # FB ID)',
@@ -254,8 +290,17 @@ export class MasterComponent implements OnInit {
   }
 
   assignFormArray(type) {
+    if(this.tabIndex==7){
+      this.tableOptions=[{ icon: 'fas fa-plus-circle', label: 'Add', showSelection: false },{ icon: 'fa fa-upload', label: 'Upload Mapping', showSelection: false }];
+    }
+    else{
+      this.tableOptions=[{ icon: 'fas fa-plus-circle', label: 'Add', showSelection: false }];
+    }
     if(type=="category" && !this.userOptions.length){
-      this.getDropdownData();
+      this.getDropdownData("userlist");
+    }
+    if(this.tabIndex==7){
+      this.getDropdownData("vendor");
     }
     this.master = type
     this.categoryFormArr = [
@@ -507,6 +552,37 @@ export class MasterComponent implements OnInit {
       },
     ]
 
+    this.vendorSubcategoryFormArr = [
+      {
+        label: 'Sub-Category',
+        placeholder: 'Sub-Category',
+        control_name: 'subcategory',
+        inputType: 'single-select',
+        options: this.subcategoryOptions,
+        validations: [Validators.required],
+        field_width: 'col-md-4'
+      },
+      {
+        label: 'Vendor',
+        placeholder: 'Vendor',
+        control_name: 'vendor',
+        inputType: 'single-select',
+        options: this.vendorOptions,
+        validations: [Validators.required],
+        field_width: 'col-md-4'
+      },
+      {
+        label: 'Preferred',
+        placeholder: 'Preferred',
+        control_name: 'preferred',
+        inputType: 'single-select',
+        options: [{ label: 'Yes', value: 'yes' }, { label: 'No', value: 'no' }],
+        validations: [Validators.required],
+        field_width: 'col-md-4'
+      },
+      
+    ]
+
     switch (this.tabIndex) {
       case 0: {
         this.formArray = this.categoryFormArr;
@@ -544,6 +620,11 @@ export class MasterComponent implements OnInit {
         this.getMasterData(type);
         break;
       }
+      case 7: {
+        this.formArray = this.vendorSubcategoryFormArr;
+        this.getMasterData(type);
+        break;
+      }
     }
   }
 
@@ -551,6 +632,9 @@ export class MasterComponent implements OnInit {
     this.edit = false;
     if (event && event.action == 'Add') {
       this.display = true
+    }
+    else if (event && event.action == 'Upload Mapping') {
+      this.displayMapper = true
     }
   }
 
@@ -735,9 +819,10 @@ export class MasterComponent implements OnInit {
     })
   }
 
-  getDropdownData(){    
+  getDropdownData(masterType){    
+    let obj={"masterType":masterType};
     return new Promise((resolve, reject) => {
-      this.globalservice.getRequest('procurement/getDropdownData', {"masterType":"userlist"}).subscribe(
+      this.globalservice.getRequest('procurement/getDropdownData', obj).subscribe(
         (response: any) => {
 
           if (response && response.sc == 1) {
@@ -747,8 +832,14 @@ export class MasterComponent implements OnInit {
               item.label = item.name;
             });
             let options = JSON.parse(JSON.stringify(response.result));
-            this.categoryFormArr[_.findIndex(this.categoryFormArr, { control_name: 'initial_approver' })].options = options;
-            this.userOptions=[...options]
+            if(masterType=="userlist"){
+              this.categoryFormArr[_.findIndex(this.categoryFormArr, { control_name: 'initial_approver' })].options = options;
+              this.userOptions=[...options];
+            }
+            else if(masterType=="vendor"){
+              this.vendorSubcategoryFormArr[_.findIndex(this.vendorSubcategoryFormArr, { control_name: 'vendor' })].options = options;
+              this.vendorOptions=[...options];
+            }
              
             // if(masterType=="masterdata" && type=="location"){
             //   
@@ -767,6 +858,116 @@ export class MasterComponent implements OnInit {
         }
       )
     });
+  }
+
+
+  downloadTemplate() {
+    // return new Promise((resolve, reject) => {
+    //   this.globalservice.getRequest('order/excel-headers', {}).subscribe(
+    //     (response: any) => {
+    //       if (response && response.sc == 1 && response.result && response.result.length) {
+    //         let obj = Object.assign({},...response.result.map(key => ({[key]: ""})));
+    //         let jsonData = JSON.parse(JSON.stringify(obj));
+    //         console.log("obj iss",obj);
+    //         console.log("jsonData iss",jsonData);
+    //         let arr=[jsonData]
+
+            
+    //         this.excel.exportAsExcelFile(arr, "File");
+    //       }
+    //       else {
+    //         this.toaster.showToaster('error',"No data available for selected mall");
+    //         return;
+    //       }
+    //       resolve();
+    //     },
+    //     (error: any) => {
+    //       reject();
+    //     }
+    //   )
+    // });
+    let jsonData=[{"sub-category":"pen","vendor":"Sunshine IT Infra","preferred":"yes"}]
+    this.excel.exportAsExcelFile(jsonData, "File");
+  }
+  
+
+onSelectFile(event){
+    if(this.propertyAttachments && !this.propertyAttachments.length){
+    if (event.target.files && event.target.files[0]) {
+      _.each(event.target.files, eventList => {
+        if (this.allowedFormats.indexOf(eventList.name.split('.')[eventList.name.split('.').length - 1].toLowerCase()) > -1) {
+          if (eventList.size > 10485760) {
+            return this.toaster.showToaster('error','file size is too large, allowed maximum size is 10 MB.');
+          }
+          else {
+            console.log("eventList iss", eventList);
+            this.propertyAttachments.push(eventList);
+            console.log("propertyAttachments iss", this.propertyAttachments);
+            this.fileDetails=this.propertyAttachments.length.toString()+" file(s) selected";
+          }
+        }
+        else {
+          this.toaster.showToaster('error',`Invalid file format.The allowed file formats are ${this.allowedFormats.toString()}`);
+          eventList.target.files[0] = null;
+        }
+      });
+    }
+  }
+  }
+  
+  remove(i){   
+    if(this.propertyAttachments && this.propertyAttachments.length){
+      this.propertyAttachments.splice(i,1); 
+      this.propertyAttachments.length?this.fileDetails=this.propertyAttachments.length.toString()+" file(s) selected":this.fileDetails="Click to upload or Drag your files here for attachments.";   
+    }
+  }
+
+onFormSubmit(){
+    if(!this.propertyAttachments.length){
+      return this.toaster.showToaster('error','Please upload 1 or more attachments');
+    }
+      let formData = new FormData();
+       
+      _.each(this.propertyAttachments, item => {
+        formData.append('file', item);
+      });
+      
+      this.sweetAlert.confirm(`Are you sure you want to upload this file?`).then((value) => {
+        this.apihitting = true;
+        this.globalservice.fileSelected(formData, 'order/excel-upload').then((res:any) => { 
+          this.apihitting = false;
+          if(res && res.sc==1){
+            if(res.result && res.result && !res.result.length){
+              this.toaster.showToaster('success','File uploaded successfully');
+              this.propertyAttachments=[];
+              this.assignFormArray('vendor');
+            }
+            else if(res.result && res.result && res.result.length){
+              let jsonData=res.result && res.result;              
+              this.excel.exportAsExcelFile(jsonData, "Error");
+              this.propertyAttachments=[];
+              this.toaster.displayToaster('error','Please upload file with correct data, check error file for more info',true);
+            }
+          }
+          else{
+            this.toaster.showToaster('error','Please upload file with correct data');
+                  this.propertyAttachments=[];
+          }
+        }).catch((err) => {
+          this.apihitting = false;
+          this.toaster.showToaster('error','Please upload file with correct data');
+                  this.propertyAttachments=[];
+
+        });
+
+      }).catch((value) => {
+        this.apihitting = false;
+      });
+  }
+
+  onUploaderCancelClick(event){
+    this.propertyAttachments=[];
+    this.displayMapper=false;
   }
 
 }
