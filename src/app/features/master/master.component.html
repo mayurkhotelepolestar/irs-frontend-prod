@@ -42,7 +42,7 @@
         </li>
 
         <li class="nav-item">
-            <a class="nav-link" (click)="tabIndex=7;data=null;assignFormArray('vendor')" id="profile-tab"
+            <a class="nav-link" (click)="tabIndex=7;data=null;assignFormArray('subvendormapping')" id="profile-tab"
                 data-toggle="tab" href="#vendorSubcatMap" role="tab" aria-controls="profile" aria-selected="false"
                 [ngClass]="{'active show': tabIndex==7}">Vendor Sub-Category</a>
         </li>
@@ -122,7 +122,7 @@
 
 
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="displayMapper" [positionTop]="90" [maximizable]="true" header="Upload Mapping" [modal]="true" [responsive]="true"
-    [style]="{width: '1000px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onUploaderCancelClick($event)">
+    [style]="{width: '1000px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onHide)="onUploaderCancelClick($event)">
     
     <div class="row">
         <div class="col-md-12">
