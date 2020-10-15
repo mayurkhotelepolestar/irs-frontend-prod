@@ -32,7 +32,7 @@
           [formControl]="newForm.controls[field.control_name]" (onFocus)="onelementfocus($event,field)" [showClear]="field.showClear"></p-dropdown>
 
         <p-multiSelect  appendTo="body" (onPanelHide)="field?.showcustomEvent ? customEventTriggered($event) : ''" *ngIf="field.inputType == 'multi-select' && !field.hideField" [options]="field?.options" filter="true"
-          [style]="{'width':'100%'}" formControlName="{{field.control_name}}" [virtualScroll]="field.virtual" maxSelectedLabels	="100"	>
+          [style]="{'width':'100%'}" formControlName="{{field.control_name}}" [virtualScroll]="field.virtual" maxSelectedLabels	="4"	>
         </p-multiSelect>
 
         <p-inputSwitch *ngIf="field.inputType == 'slider' && !field.hideField" formControlName="{{field.control_name}}"></p-inputSwitch>

@@ -40,6 +40,12 @@
                 data-toggle="tab" href="#vendor" role="tab" aria-controls="profile" aria-selected="false"
                 [ngClass]="{'active show': tabIndex==2}">Vendor</a>
         </li>
+
+        <!-- <li class="nav-item">
+            <a class="nav-link" (click)="tabIndex=7;data=null;assignFormArray('subvendormapping')" id="profile-tab"
+                data-toggle="tab" href="#vendorSubcatMap" role="tab" aria-controls="profile" aria-selected="false"
+                [ngClass]="{'active show': tabIndex==7}">Vendor Sub-Category</a>
+        </li> -->
       
     </ul>
 </div>
@@ -51,7 +57,7 @@
                 (onOperationClick)="onOperationClick($event)" (onActionClick)="onActionClick($event)"  [isFilterRow]="true"
                 [isRowWiseActionOptions]="true"></app-dynamic-table>
         </div>
-        <div class="tab-pane fade" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
+        <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
             [ngClass]="{' in active show': tabIndex==1}">
             <app-dynamic-table [columns]="subcategoryColumn" class="master" *ngIf="tabIndex==1" [data]="data"
                 [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)"
@@ -63,6 +69,16 @@
                 (onOperationClick)="onOperationClick($event)" (onActionClick)="onActionClick($event)"  [isFilterRow]="true"
                 [isRowWiseActionOptions]="true"></app-dynamic-table>
         </div>
+
+        <!-- <div class="tab-pane fade vendor-subcategory-table" id="vendorSubcatMap" role="tabpanel" aria-labelledby="home-tab"
+            [ngClass]="{' in active show': tabIndex==7}">
+            <app-dynamic-table [columns]="vendorSubCatColumn"  class="master" [data]="data" *ngIf="tabIndex==7" [tableOptions]="tableOptions"
+                (onOperationClick)="onOperationClick($event)" (onActionClick)="onActionClick($event)"  [isFilterRow]="true"
+                [isRowWiseActionOptions]="true"></app-dynamic-table>
+        </div> -->
+
+        
+
         <div class="tab-pane fade" id="project" role="tabpanel" aria-labelledby="home-tab"
             [ngClass]="{' in active show': tabIndex==3}">
             <app-dynamic-table [columns]="projectColumn" [data]="data" *ngIf="tabIndex==3" [tableOptions]="tableOptions"
@@ -103,3 +119,46 @@
         <button class="cancel-btn" type="button" (click)="onCancelClick($event)">Cancel</button>
     </div>
 </p-dialog>
+
+
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="displayMapper" [positionTop]="90" [maximizable]="true" header="Upload Mapping" [modal]="true" [responsive]="true"
+    [style]="{width: '1000px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onHide)="onUploaderCancelClick($event)">
+    
+    <div class="row">
+        <div class="col-md-12">
+            <div class="upload-inn-section2" >
+                <div class="fileUpload2">
+                  <span><i class="fas fa-plus"></i></span>
+                  <input type="file" class="upload" (change)="onSelectFile($event)" onclick="this.value=null;">
+                   <p style="display: block;"><!--{{fileDetails}}--> 
+                    <!-- Drag files here or <b>Browse</b> for attachments -->
+                    Browse/click on plus button to upload
+                   </p> 
+                   <div class="file-scroll2">
+                  <mat-chip-list #chipList aria-label="Fruit selection" *ngIf="propertyAttachments && propertyAttachments.length">
+                    <mat-chip *ngFor="let file of propertyAttachments; let i=index;" [removable]="true" (removed)="remove(i)">
+                      {{file.name?file.name:file}}
+                      <mat-icon matChipRemove>
+                        cancel
+                         <!-- <i class="fas fa-times-circle"></i> -->
+                         </mat-icon>
+                    </mat-chip>
+                  </mat-chip-list>
+                </div>
+              </div>
+                    </div>
+        </div>
+    </div>
+
+<div class="custom-btn-btm">
+<button (click)="downloadTemplate()" type="button"
+class="main-btn" style="margin-top:50px;margin-left: 20px;">
+<i class="fa fa-download" aria-hidden="true"></i>
+<span>Download Template</span>
+</button>
+<button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1));" type="button" (click)="apihitting?'':onFormSubmit();" class="main-btn"> <i *ngIf="!apihitting" class="fa fa-upload"></i> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Upload'}} </button>
+</div>
+
+    
+</p-dialog>
+

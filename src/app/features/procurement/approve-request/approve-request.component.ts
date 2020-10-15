@@ -137,7 +137,8 @@ export class ApproveRequestComponent implements OnInit {
           _.each(response.result,item =>{
             item["typename"]=item.type==1?"Standard":"Non-Standard";
             item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
-            item.total_amount=item.total_amount && this.indCur.transform(item.total_amount)          
+            item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+            item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);          
         });  
         if(status)     
           this.tabledataAll=response.result;
@@ -382,6 +383,10 @@ export class ApproveRequestComponent implements OnInit {
           filterType: 'input',
           filterKey: 'searchapproval_status_name'        
         },  
+        {
+          label: 'Approved date',
+          columnKeyLabel: 'updated_at',      
+        },     
       ];
       this.tableColumnErpArr =
       [

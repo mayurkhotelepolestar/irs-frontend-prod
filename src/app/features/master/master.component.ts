@@ -5,6 +5,7 @@ import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
 import { MasterService } from 'src/app/core/services/master/master.service';
 import * as _ from 'underscore'
 import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
+import { ExcelService } from 'src/app/core/services/excel/excel.service';
 
 @Component({
   selector: 'app-master',
@@ -13,7 +14,8 @@ import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.s
 })
 export class MasterComponent implements OnInit {
   columns: any = [];
-  tableOptions = [{ icon: 'fas fa-plus-circle', label: 'Add', showSelection: false }]
+  // tableOptions = [{ icon: 'fas fa-plus-circle', label: 'Add', showSelection: false }]
+  tableOptions:any=[];
   data: any;
   tabIndex: number = 0;
   display: boolean;
@@ -29,6 +31,7 @@ export class MasterComponent implements OnInit {
   stationaryColumn: any[];
   infraColumn: any[];
   vendorColumn: { label: string; columnKeyLabel: string; columnKeyId: string; filterType: string; filterKey: string; }[];
+  vendorSubCatColumn:any[];
   vendorFormArr: any;
   rowData: any;
   projectColumn: any[];
@@ -37,7 +40,16 @@ export class MasterComponent implements OnInit {
   stationaryFromArr:any[];
   infraFromArr:any[];
   userOptions:any=[];
-  constructor(private globalservice: GlobalService, private toaster: ToasterService, private masterService: MasterService,private sweetAlert :SweetAlertService) {
+
+  displayMapper:boolean=false;
+  propertyAttachments:any=[];  
+  allowedFormats: any[] = ['xls','xlsx'];
+  fileDetails:string="Browse/click on plus button for attachment";
+  vendorOptions:any=[];
+  subcategoryOptions:any=[];
+  vendorSubcategoryFormArr:any[];
+
+  constructor(private globalservice: GlobalService, private toaster: ToasterService, private masterService: MasterService,private sweetAlert :SweetAlertService,private excel:ExcelService) {
     this.getColumn();
     this.assignFormArray('category')
   }
@@ -110,7 +122,7 @@ export class MasterComponent implements OnInit {
       },
       {
         label: 'Approval Level',
-        columnKeyLabel: 'level',
+        columnKeyLabel: 'approval_level',
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name'
@@ -136,6 +148,27 @@ export class MasterComponent implements OnInit {
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name'
+      },
+      {
+        label: 'Vendor 1',
+        columnKeyLabel: 'vendor1name',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'vendor1name'
+      },
+      {
+        label: 'Vendor 2',
+        columnKeyLabel: 'vendor2name',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'vendor2name'
+      },
+      {
+        label: 'Vendor 3',
+        columnKeyLabel: 'vendor3name',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'vendor3name'
       },
       {
         label: 'Status',
@@ -197,6 +230,37 @@ export class MasterComponent implements OnInit {
         },
       ]
 
+      // this.vendorSubCatColumn=[
+      //   {
+      //     label: 'Category',
+      //     columnKeyLabel: 'category_name',
+      //     columnKeyId: 'value',
+      //     filterType: 'input',
+      //     filterKey: 'category_name'
+      //   },
+      //   {
+      //     label: 'Sub-Category',
+      //     columnKeyLabel: 'subcategory_name',
+      //     columnKeyId: 'value',
+      //     filterType: 'input',
+      //     filterKey: 'subcategory_name'
+      //   },
+      //   {
+      //     label: 'Vendor',
+      //     columnKeyLabel: 'vendor_name',
+      //     columnKeyId: 'value',
+      //     filterType: 'input',
+      //     filterKey: 'vendor_name'
+      //   },
+      //   {
+      //     label: 'Preferred',
+      //     columnKeyLabel: 'preferred_name',
+      //     columnKeyId: 'value',
+      //     filterType: 'input',
+      //     filterKey: 'preferred_name'
+      //   },
+      // ]
+
       this.projectColumn=[
         {
           label: 'Project Name (OU Name # FB ID)',
@@ -248,14 +312,50 @@ export class MasterComponent implements OnInit {
         label: 'Value',
         columnKeyLabel: 'price',        
       },
+      {
+        label: 'Vendor 1',
+        columnKeyLabel: 'vendor1name',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'vendor1name'
+      },
+      {
+        label: 'Vendor 2',
+        columnKeyLabel: 'vendor2name',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'vendor2name'
+      },
+      {
+        label: 'Vendor 3',
+        columnKeyLabel: 'vendor3name',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'vendor3name'
+      },
      ]
 
 
   }
 
   assignFormArray(type) {
+    if(this.tabIndex==1){
+      //this.tableOptions=[{ icon: 'fas fa-plus-circle', label: 'Add', showSelection: false },{ icon: 'fa fa-upload', label: 'Upload Mapping', showSelection: false }];
+      this.tableOptions=[{ icon: 'fas fa-plus-circle', label: 'Add', showSelection: false }];
+    }
+    else{
+      this.tableOptions=[{ icon: 'fas fa-plus-circle', label: 'Add', showSelection: false }];
+    }
     if(type=="category" && !this.userOptions.length){
-      this.getDropdownData();
+      this.getDropdownData("userlist");
+    }
+    if(this.tabIndex==1 || this.tabIndex==6){
+      this.getDropdownData("vendor");
+      // let indexCategory = _.findIndex(this.vendorSubcategoryFormArr, { control_name: 'category_id' });
+      // this.getMasterDropdown('category').then(data=>{
+      //   this.vendorSubcategoryFormArr[indexCategory]['options'] = data
+      // })
+      // .catch(err=>err)
     }
     this.master = type
     this.categoryFormArr = [
@@ -361,6 +461,33 @@ export class MasterComponent implements OnInit {
         options: [{label: 1, value: 1}, {label: 2, value: 2}, {label: 3, value: 3}, {label: 4, value: 4}, {label: 5, value: 5}, {label: 6, value: 6}, {label: 7, value: 7}, {label: 8, value: 8}, {label: 9, value: 9}],
         validations: [],
         field_width: 'col-md-6',
+      },
+      {
+        label: 'Vendor 1',
+        placeholder: 'Vendor 1',
+        control_name: 'vendor1',
+        inputType: 'single-select',
+        options: [],
+        validations: [Validators.required],
+        field_width: 'col-md-6'
+      },
+      {
+        label: 'Vendor 2',
+        placeholder: 'Vendor 2',
+        control_name: 'vendor2',
+        inputType: 'single-select',
+        options: [],
+        validations: [],
+        field_width: 'col-md-6'
+      },
+      {
+        label: 'Vendor 3',
+        placeholder: 'Vendor 3',
+        control_name: 'vendor3',
+        inputType: 'single-select',
+        options: [],
+        validations: [],
+        field_width: 'col-md-6'
       },
       {
         label: 'Configuration',
@@ -505,7 +632,74 @@ export class MasterComponent implements OnInit {
         validations: [],
         field_width: 'col-md-6',
       },
+      {
+        label: 'Vendor 1',
+        placeholder: 'Vendor 1',
+        control_name: 'vendor1',
+        inputType: 'single-select',
+        options: [],
+        validations: [Validators.required],
+        field_width: 'col-md-6'
+      },
+      {
+        label: 'Vendor 2',
+        placeholder: 'Vendor 2',
+        control_name: 'vendor2',
+        inputType: 'single-select',
+        options: [],
+        validations: [],
+        field_width: 'col-md-6'
+      },
+      {
+        label: 'Vendor 3',
+        placeholder: 'Vendor 3',
+        control_name: 'vendor3',
+        inputType: 'single-select',
+        options: [],
+        validations: [],
+        field_width: 'col-md-6'
+      },
     ]
+
+    // this.vendorSubcategoryFormArr = [      
+    //   {
+    //     label: 'Category',
+    //     placeholder: 'Category',
+    //     control_name: 'category_id',
+    //     inputType: 'single-select',
+    //     options: [],
+    //     validations: [Validators.required],
+    //     field_width: 'col-md-6'
+    //   },
+    //   {
+    //     label: 'Sub-Category',
+    //     placeholder: 'Sub-Category',
+    //     control_name: 'subcategory',
+    //     inputType: 'single-select',
+    //     options: this.subcategoryOptions,
+    //     validations: [Validators.required],
+    //     field_width: 'col-md-6'
+    //   },
+    //   {
+    //     label: 'Vendor',
+    //     placeholder: 'Vendor',
+    //     control_name: 'vendor',
+    //     inputType: 'single-select',
+    //     options: this.vendorOptions,
+    //     validations: [Validators.required],
+    //     field_width: 'col-md-6'
+    //   },
+    //   {
+    //     label: 'Preferred',
+    //     placeholder: 'Preferred',
+    //     control_name: 'preferred',
+    //     inputType: 'single-select',
+    //     options: [{ label: 'Yes', value: '1' }, { label: 'No', value: '0' }],
+    //     validations: [Validators.required],
+    //     field_width: 'col-md-6'
+    //   },
+      
+    // ]
 
     switch (this.tabIndex) {
       case 0: {
@@ -544,6 +738,11 @@ export class MasterComponent implements OnInit {
         this.getMasterData(type);
         break;
       }
+      case 7: {
+        this.formArray = this.vendorSubcategoryFormArr;
+        this.getMasterData(type);
+        break;
+      }
     }
   }
 
@@ -551,6 +750,9 @@ export class MasterComponent implements OnInit {
     this.edit = false;
     if (event && event.action == 'Add') {
       this.display = true
+    }
+    else if (event && event.action == 'Upload Mapping') {
+      this.displayMapper = true
     }
   }
 
@@ -633,6 +835,9 @@ export class MasterComponent implements OnInit {
       event.rowData.type = event.rowData.type && event.rowData.type.toString();
       event.rowData.initial_approver  = event.rowData && event.rowData.initial_approver && event.rowData.initial_approver.toString();
       event.rowData.category_id = event.rowData.category_id && event.rowData.category_id.toString();
+      event.rowData.vendor1 = event.rowData.vendor1 && event.rowData.vendor1.toString();
+      event.rowData.vendor2 = event.rowData.vendor2 && event.rowData.vendor2.toString();
+      event.rowData.vendor3 = event.rowData.vendor3 && event.rowData.vendor3.toString();
       setTimeout(() => {
         
         this.form.newForm.patchValue(event.rowData)
@@ -671,13 +876,20 @@ export class MasterComponent implements OnInit {
       (res: any) => {
         this.data = JSON.parse(JSON.stringify(res));
         _.each(this.data, item => {
+          if(this.tabIndex==7){
+            item.preferred_name=item.preferred==1?'Yes':'No';
+            item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Deactivate',color:'#e89da2'}] : [{ icon: 'fa fa-check-circle', label: 'Activate',color:'#94d3ac' }];
+          }
+          else{
+            item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Deactivate',color:'#e89da2'}, { icon: 'fas fa-edit', label: 'Edit' ,color:'#72b5b7'}] : [{ icon: 'fa fa-check-circle', label: 'Activate',color:'#94d3ac' }];
+          }
           if(master=='sub_category'){
-            item.level=item.level==1?'1-HOD':item.level==2?'2-BU Head':'';
+            item.approval_level=item.level==1?'1-HOD':item.level==2?'2-BU Head':'';
           }
           if (item.type)
           item.typeText = item.type == 1 ? 'Standard' : 'Non-Standard'
            item.status==1?item.isColorBlocked = 0:item.isColorBlocked=1;
-          item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Deactivate',color:'#e89da2'}, { icon: 'fas fa-edit', label: 'Edit' ,color:'#72b5b7'}] : [{ icon: 'fa fa-check-circle', label: 'Activate',color:'#94d3ac' }]
+          
         })        
       }
     )
@@ -685,8 +897,12 @@ export class MasterComponent implements OnInit {
   }
 
   showValueChanges(event) {
+    console.log("this.tabIndex iss",this.tabIndex);
+    
     switch(this.tabIndex){
       case 1:{
+        console.log("iam inside");
+        
     this.form.newForm.controls['type'].valueChanges.subscribe(
       (val: any) => {
         if(val){
@@ -718,6 +934,40 @@ export class MasterComponent implements OnInit {
       break;
     
     }
+
+
+    case 7:{
+      console.log("iam inside");
+      
+      
+  this.form.newForm.controls['category_id'].valueChanges.subscribe(
+    (val: any) => {
+      if(val){
+        // let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
+        this.form.newForm.controls['subcategory'].disable();
+
+        this.form.newForm.controls['subcategory'].clearValidators();
+          this.form.newForm.controls['subcategory'].updateValueAndValidity();
+          
+        
+          this.form.newForm.controls['subcategory'].setValidators([Validators.required]);
+          this.form.newForm.controls['subcategory'].updateValueAndValidity();
+
+          
+          this.getDropdownData('sub_category',val);
+          this.form.newForm.controls['subcategory'].enable();
+          
+       
+      }
+      else{
+        
+        this.form.newForm.controls['subcategory'].disable();
+      }
+    })
+    break;
+  
+  }
+
   }
   }
 
@@ -735,21 +985,45 @@ export class MasterComponent implements OnInit {
     })
   }
 
-  getDropdownData(){    
+  getDropdownData(masterType,type?){    
+    let obj={};
+    if(masterType=="sub_category"){
+      obj= {'masterType':masterType,'category':type};
+    }
+    else{
+      obj={"masterType":masterType};
+    }
     return new Promise((resolve, reject) => {
-      this.globalservice.getRequest('procurement/getDropdownData', {"masterType":"userlist"}).subscribe(
+      this.globalservice.getRequest('procurement/getDropdownData', obj).subscribe(
         (response: any) => {
 
           if (response && response.sc == 1) {
 
             _.each(response.result, item => {
               item.value = item.id && item.id.toString();
-              item.label = item.name;
+              item.label = masterType=="sub_category"?item.name+" ("+(item.type==2?"Non Standard":"Standard")+")":item.name;
             });
             let options = JSON.parse(JSON.stringify(response.result));
-            this.categoryFormArr[_.findIndex(this.categoryFormArr, { control_name: 'initial_approver' })].options = options;
-            this.userOptions=[...options]
-             
+            if(masterType=="userlist"){
+              this.categoryFormArr[_.findIndex(this.categoryFormArr, { control_name: 'initial_approver' })].options = options;
+              this.userOptions=[...options];
+            }
+            else if(masterType=="vendor" && this.tabIndex==1){
+              this.subcategoryFormArr[_.findIndex(this.subcategoryFormArr, { control_name: 'vendor1' })].options = options;
+              this.subcategoryFormArr[_.findIndex(this.subcategoryFormArr, { control_name: 'vendor2' })].options = options;
+              this.subcategoryFormArr[_.findIndex(this.subcategoryFormArr, { control_name: 'vendor3' })].options = options;
+              this.vendorOptions=[...options];
+            }
+            else if(masterType=="vendor" && this.tabIndex==6){
+              this.infraFromArr[_.findIndex(this.infraFromArr, { control_name: 'vendor1' })].options = options;
+              this.infraFromArr[_.findIndex(this.infraFromArr, { control_name: 'vendor2' })].options = options;
+              this.infraFromArr[_.findIndex(this.infraFromArr, { control_name: 'vendor3' })].options = options;
+              this.vendorOptions=[...options];
+            }            
+            else if(masterType=="sub_category"){
+              this.vendorSubcategoryFormArr[_.findIndex(this.vendorSubcategoryFormArr, { control_name: 'subcategory' })].options = options;
+            }
+
             // if(masterType=="masterdata" && type=="location"){
             //   
             //   this.locationOptions=[...options];
@@ -767,6 +1041,116 @@ export class MasterComponent implements OnInit {
         }
       )
     });
+  }
+
+
+  downloadTemplate() {
+    // return new Promise((resolve, reject) => {
+    //   this.globalservice.getRequest('order/excel-headers', {}).subscribe(
+    //     (response: any) => {
+    //       if (response && response.sc == 1 && response.result && response.result.length) {
+    //         let obj = Object.assign({},...response.result.map(key => ({[key]: ""})));
+    //         let jsonData = JSON.parse(JSON.stringify(obj));
+    //         console.log("obj iss",obj);
+    //         console.log("jsonData iss",jsonData);
+    //         let arr=[jsonData]
+
+            
+    //         this.excel.exportAsExcelFile(arr, "File");
+    //       }
+    //       else {
+    //         this.toaster.showToaster('error',"No data available for selected mall");
+    //         return;
+    //       }
+    //       resolve();
+    //     },
+    //     (error: any) => {
+    //       reject();
+    //     }
+    //   )
+    // });
+    let jsonData=[{"category":"stationary","sub-category":"pen","vendor":"Sunshine IT Infra","preferred":"yes"}]
+    this.excel.exportAsExcelFile(jsonData, "File");
+  }
+  
+
+onSelectFile(event){
+    if(this.propertyAttachments && !this.propertyAttachments.length){
+    if (event.target.files && event.target.files[0]) {
+      _.each(event.target.files, eventList => {
+        if (this.allowedFormats.indexOf(eventList.name.split('.')[eventList.name.split('.').length - 1].toLowerCase()) > -1) {
+          if (eventList.size > 10485760) {
+            return this.toaster.showToaster('error','file size is too large, allowed maximum size is 10 MB.');
+          }
+          else {
+            console.log("eventList iss", eventList);
+            this.propertyAttachments.push(eventList);
+            console.log("propertyAttachments iss", this.propertyAttachments);
+            this.fileDetails=this.propertyAttachments.length.toString()+" file(s) selected";
+          }
+        }
+        else {
+          this.toaster.showToaster('error',`Invalid file format.The allowed file formats are ${this.allowedFormats.toString()}`);
+          eventList.target.files[0] = null;
+        }
+      });
+    }
+  }
+  }
+  
+  remove(i){   
+    if(this.propertyAttachments && this.propertyAttachments.length){
+      this.propertyAttachments.splice(i,1); 
+      this.propertyAttachments.length?this.fileDetails=this.propertyAttachments.length.toString()+" file(s) selected":this.fileDetails="Click to upload or Drag your files here for attachments.";   
+    }
+  }
+
+onFormSubmit(){
+    if(!this.propertyAttachments.length){
+      return this.toaster.showToaster('error','Please upload 1 or more attachments');
+    }
+      let formData = new FormData();
+       
+      _.each(this.propertyAttachments, item => {
+        formData.append('file', item);
+      });
+      
+      this.sweetAlert.confirm(`Are you sure you want to upload this file?`).then((value) => {
+        this.apihitting = true;
+        this.globalservice.fileSelected(formData, 'order/excel-upload').then((res:any) => { 
+          this.apihitting = false;
+          if(res && res.sc==1){
+            if(res.result && res.result && !res.result.length){
+              this.toaster.showToaster('success','File uploaded successfully');
+              this.propertyAttachments=[];
+              this.assignFormArray('vendor');
+            }
+            else if(res.result && res.result && res.result.length){
+              let jsonData=res.result && res.result;              
+              this.excel.exportAsExcelFile(jsonData, "Error");
+              this.propertyAttachments=[];
+              this.toaster.displayToaster('error','Please upload file with correct data, check error file for more info',true);
+            }
+          }
+          else{
+            this.toaster.showToaster('error','Please upload file with correct data');
+                  this.propertyAttachments=[];
+          }
+        }).catch((err) => {
+          this.apihitting = false;
+          this.toaster.showToaster('error','Please upload file with correct data');
+                  this.propertyAttachments=[];
+
+        });
+
+      }).catch((value) => {
+        this.apihitting = false;
+      });
+  }
+
+  onUploaderCancelClick(event){
+    this.propertyAttachments=[];
+    this.displayMapper=false;
   }
 
 }
