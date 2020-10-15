@@ -41,11 +41,11 @@
                 [ngClass]="{'active show': tabIndex==2}">Vendor</a>
         </li>
 
-        <li class="nav-item">
+        <!-- <li class="nav-item">
             <a class="nav-link" (click)="tabIndex=7;data=null;assignFormArray('subvendormapping')" id="profile-tab"
                 data-toggle="tab" href="#vendorSubcatMap" role="tab" aria-controls="profile" aria-selected="false"
                 [ngClass]="{'active show': tabIndex==7}">Vendor Sub-Category</a>
-        </li>
+        </li> -->
       
     </ul>
 </div>
@@ -57,7 +57,7 @@
                 (onOperationClick)="onOperationClick($event)" (onActionClick)="onActionClick($event)"  [isFilterRow]="true"
                 [isRowWiseActionOptions]="true"></app-dynamic-table>
         </div>
-        <div class="tab-pane fade" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
+        <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
             [ngClass]="{' in active show': tabIndex==1}">
             <app-dynamic-table [columns]="subcategoryColumn" class="master" *ngIf="tabIndex==1" [data]="data"
                 [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)"
@@ -70,12 +70,12 @@
                 [isRowWiseActionOptions]="true"></app-dynamic-table>
         </div>
 
-        <div class="tab-pane fade vendor-subcategory-table" id="vendorSubcatMap" role="tabpanel" aria-labelledby="home-tab"
+        <!-- <div class="tab-pane fade vendor-subcategory-table" id="vendorSubcatMap" role="tabpanel" aria-labelledby="home-tab"
             [ngClass]="{' in active show': tabIndex==7}">
             <app-dynamic-table [columns]="vendorSubCatColumn"  class="master" [data]="data" *ngIf="tabIndex==7" [tableOptions]="tableOptions"
                 (onOperationClick)="onOperationClick($event)" (onActionClick)="onActionClick($event)"  [isFilterRow]="true"
                 [isRowWiseActionOptions]="true"></app-dynamic-table>
-        </div>
+        </div> -->
 
         
 

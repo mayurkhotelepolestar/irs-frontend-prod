@@ -301,6 +301,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   currentArrowStatus: string;
   selBuhead:any;
 
+  // vendorOptions:any=[[{label:"vendor1",value:"1"},{label:"vendor11",value:"11"}],[{label:"vendor2",value:"2"},{label:"vendor22",value:"22"}],[{label:"vendor3",value:"3"},{label:"vendor33",value:"33"}],[{label:"vendor4",value:"4"},{label:"vendor44",value:"44"}]];
+  // vendorOptions:any=[];
+  // vendorOrgOptions:any=[];
+
   constructor(private globalService:GlobalService,private masterService: MasterService,private toasterService:ToasterService,private sweetAlert:SweetAlertService, protected sanitizer: DomSanitizer,private ngxService: NgxUiLoaderService, private router: Router,private route:ActivatedRoute,public authInfo: AuthService,private layout:LayoutComponent) {   
 
     this.ngxService.start();
@@ -367,6 +371,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           this.userid= this.authInfo.userInfo.value && this.authInfo.userInfo.value.id;
           this.showApproveRequest=true;
           this.showArrowData=true;
+          // this.getDropdownData('subvendormapping');
           this.getApproveforRaisedDataById();
           this.getDropdownData('project','');
           this.getheaderdatabyId(this.uuId);
@@ -1466,6 +1471,9 @@ getMasterData(master,categoryId?) {
       else if(master!='infra' && categoryId){
         this.data = _.filter(this.data,item=> (item.category_id ==categoryId && item.type==2 && item.status==1));
       }
+      else{
+        this.data = _.filter(this.data,item=>(item.status==1));
+      }
       _.each(this.data, item => {
         item.value = item.id && item.id.toString();
         item.label = item.name;
@@ -1480,7 +1488,7 @@ getMasterData(master,categoryId?) {
 onItemSelection(value){
   console.log("val iss",value);
   console.log("!costAdmin2Approval is",this.stationaryApiData);
-  
+  // this.vendorOptions=[];
 
   // this.stationaryTableData=[];
   // this.stationaryApiData=[];
@@ -1515,13 +1523,22 @@ this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat
 
 
 
-    _.each(value, (item) => {
+    _.each(value, (item,index) => {
 
+      // let option=_.filter(this.vendorOrgOptions,item2=>{
+      //   return item2.subcategory_id==item
+      // });
+      // this.vendorOptions.push(option);
+      // let prefer=_.findWhere(option, {preferred:1}).value;
+      // console.log("options vendor iss",option);
+      // console.log("vendorOptions vendor iss",this.vendorOptions);
+      
       if(this.stationaryApiData.length){
         let itemSelected=_.findWhere(this.stationaryApiData, {subcategory:item});
         console.log("itemSelected iss",itemSelected);
         if(!itemSelected)
         {
+          
           let obj3={};
           let obj=_.findWhere(this.approversSubCategoryOptions, {value:item});
           console.log("optionSel iss",obj);
@@ -1537,6 +1554,9 @@ this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat
     obj3["5Unit"]="1";
     obj3["6Cost Per Unit"]=obj.price;
     obj3["7Total Cost"]=obj.price?obj.price:0; 
+
+    // obj3["8Vendor"]=prefer;
+    
     // console.log("price iss iss3",obj.price);
     
     this.stationaryTableData.push(obj3);
@@ -1563,6 +1583,7 @@ obj3["84Remarks"]="";
 obj3["5Unit"]="1";
 obj3["6Cost Per Unit"]=obj.price;
 obj3["7Total Cost"]=obj.price?obj.price:0; 
+// obj3["8Vendor"]=prefer;
 // console.log("price iss iss3",obj.price);
 
 this.stationaryTableData.push(obj3);
@@ -1579,6 +1600,7 @@ this.stationaryApiData.push(obj2);
    else{
     this.stationaryTableData=[];
     this.stationaryApiData=[];
+    // this.vendorOptions=[];
    }
 
 }
@@ -1680,6 +1702,9 @@ this.stationaryApiData.push(obj2);
       }
       obj= {'masterType':masterType,'mastercode':type};
     }
+    else if(masterType=="subvendormapping"){
+      obj={'masterType':masterType};
+    }
     else if(masterType=="project"){
       obj= {'masterType':masterType};
     } else if(masterType == 'vendor')
@@ -1694,9 +1719,14 @@ this.stationaryApiData.push(obj2);
 
             _.each(response.result, item => {
               item.value = item.id && item.id.toString();
-              item.label = masterType=="masterdata"?item.master_value:masterType=="sub_category"?item.name+" ("+(item.type==2?"Non Standard":"Standard")+")":item.name;
+              item.label = masterType=="subvendormapping"?item.vendor_name: masterType=="masterdata"?item.master_value:masterType=="sub_category"?item.name+" ("+(item.type==2?"Non Standard":"Standard")+")":item.name;
             });
             let options = JSON.parse(JSON.stringify(response.result));
+
+            // if(masterType=="subvendormapping"){
+            //   this.vendorOrgOptions=[...options];
+            //   return;
+            // }
 
             if(masterType == 'vendor'){
               this.vendorList = JSON.parse(JSON.stringify(response.result));
