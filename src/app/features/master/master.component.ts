@@ -48,6 +48,7 @@ export class MasterComponent implements OnInit {
   vendorOptions:any=[];
   subcategoryOptions:any=[];
   vendorSubcategoryFormArr:any[];
+  apihitting2:boolean=false;
 
   constructor(private globalservice: GlobalService, private toaster: ToasterService, private masterService: MasterService,private sweetAlert :SweetAlertService,private excel:ExcelService) {
     this.getColumn();
@@ -340,7 +341,7 @@ export class MasterComponent implements OnInit {
 
   assignFormArray(type) {
     if(this.tabIndex==1){
-      //this.tableOptions=[{ icon: 'fas fa-plus-circle', label: 'Add', showSelection: false },{ icon: 'fa fa-upload', label: 'Upload Mapping', showSelection: false }];
+      // this.tableOptions=[{ icon: 'fas fa-plus-circle', label: 'Add', showSelection: false },{ icon: 'fa fa-upload', label: 'Upload Mapping', showSelection: false }];
       this.tableOptions=[{ icon: 'fas fa-plus-circle', label: 'Add', showSelection: false }];
     }
     else{
@@ -1045,32 +1046,34 @@ export class MasterComponent implements OnInit {
 
 
   downloadTemplate() {
-    // return new Promise((resolve, reject) => {
-    //   this.globalservice.getRequest('order/excel-headers', {}).subscribe(
-    //     (response: any) => {
-    //       if (response && response.sc == 1 && response.result && response.result.length) {
-    //         let obj = Object.assign({},...response.result.map(key => ({[key]: ""})));
-    //         let jsonData = JSON.parse(JSON.stringify(obj));
-    //         console.log("obj iss",obj);
-    //         console.log("jsonData iss",jsonData);
-    //         let arr=[jsonData]
+    this.apihitting2=true;
+    return new Promise((resolve, reject) => {
+      this.globalservice.getRequest('master/get-subcategory-excel', {}).subscribe(
+        (response: any) => {
+          this.apihitting2=false;
+          if (response && response.sc == 1 && response.result && response.result.length) {
+            // let obj = Object.assign({},...response.result.map(key => ({[key]: ""})));
+            // let jsonData = JSON.parse(JSON.stringify(obj));
+            // console.log("obj iss",obj);
+            // console.log("jsonData iss",jsonData);
+            // let arr=[jsonData]
 
             
-    //         this.excel.exportAsExcelFile(arr, "File");
-    //       }
-    //       else {
-    //         this.toaster.showToaster('error',"No data available for selected mall");
-    //         return;
-    //       }
-    //       resolve();
-    //     },
-    //     (error: any) => {
-    //       reject();
-    //     }
-    //   )
-    // });
-    let jsonData=[{"category":"stationary","sub-category":"pen","vendor":"Sunshine IT Infra","preferred":"yes"}]
-    this.excel.exportAsExcelFile(jsonData, "File");
+            this.excel.exportAsExcelFile(response.result, "File");
+          }
+          else {
+            this.toaster.showToaster('error',"No data available for selected mall");
+            return;
+          }
+          resolve();
+        },
+        (error: any) => {
+          reject();
+        }
+      )
+    });
+    // let jsonData=[{"category":"stationary","sub-category":"pen","vendor":"Sunshine IT Infra","preferred":"yes"}]
+    // this.excel.exportAsExcelFile(jsonData, "File");
   }
   
 
@@ -1107,7 +1110,7 @@ onSelectFile(event){
 
 onFormSubmit(){
     if(!this.propertyAttachments.length){
-      return this.toaster.showToaster('error','Please upload 1 or more attachments');
+      return this.toaster.showToaster('error','Please upload atleast 1 file');
     }
       let formData = new FormData();
        
@@ -1117,13 +1120,13 @@ onFormSubmit(){
       
       this.sweetAlert.confirm(`Are you sure you want to upload this file?`).then((value) => {
         this.apihitting = true;
-        this.globalservice.fileSelected(formData, 'order/excel-upload').then((res:any) => { 
+        this.globalservice.fileSelected(formData, 'master/subcategory-excel-upload').then((res:any) => { 
           this.apihitting = false;
           if(res && res.sc==1){
             if(res.result && res.result && !res.result.length){
               this.toaster.showToaster('success','File uploaded successfully');
               this.propertyAttachments=[];
-              this.assignFormArray('vendor');
+              this.assignFormArray('sub_category');
             }
             else if(res.result && res.result && res.result.length){
               let jsonData=res.result && res.result;              

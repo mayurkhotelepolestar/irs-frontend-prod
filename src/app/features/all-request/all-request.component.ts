@@ -253,7 +253,19 @@ export class AllRequestComponent implements OnInit {
         {
           label: 'Requested date',
           columnKeyLabel: 'raised_date', 
-        },                  
+        },        
+        {
+          label: 'Pending at',
+          columnKeyLabel: 'pendingat', 
+          filterType: 'input',
+          filterKey: 'searchpendingat'        
+        },      
+        {
+          label: 'Final Status',
+          columnKeyLabel: 'approval_status_name', 
+          filterType: 'input',
+          filterKey: 'searchapproval_status_name'        
+        },              
         {
           label: 'HOD Name',
           columnKeyLabel: 'hod_name',
@@ -277,19 +289,7 @@ export class AllRequestComponent implements OnInit {
           columnKeyLabel: 'category_name', 
           filterType: 'input',
           filterKey: 'searchcategory_name'        
-        },      
-        {
-          label: 'Pending at',
-          columnKeyLabel: 'pendingat', 
-          filterType: 'input',
-          filterKey: 'searchpendingat'        
-        },      
-        {
-          label: 'Final Status',
-          columnKeyLabel: 'approval_status_name', 
-          filterType: 'input',
-          filterKey: 'searchapproval_status_name'        
-        }, 
+        },   
       ];
   }
 
