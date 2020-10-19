@@ -150,12 +150,13 @@
         </div>
     </div>
 
-<div class="custom-btn-btm">
-<button (click)="downloadTemplate()" type="button"
+<div class="custom-btn-btm" style="margin-top: 10px;">
+    <button type="button" (click)="apihitting2?'':downloadTemplate();" class="main-btn"> <i *ngIf="!apihitting2" class="fa fa-download"></i> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Download Template'}} </button>
+<!-- <button (click)="downloadTemplate()" type="button"
 class="main-btn" style="margin-top:50px;margin-left: 20px;">
 <i class="fa fa-download" aria-hidden="true"></i>
 <span>Download Template</span>
-</button>
+</button> -->
 <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1));" type="button" (click)="apihitting?'':onFormSubmit();" class="main-btn"> <i *ngIf="!apihitting" class="fa fa-upload"></i> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Upload'}} </button>
 </div>
 
