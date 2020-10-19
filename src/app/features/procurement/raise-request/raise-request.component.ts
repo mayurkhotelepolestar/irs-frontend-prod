@@ -22,6 +22,7 @@ import { LayoutComponent } from 'src/app/core/layout/layout.component';
   styleUrls: ['./raise-request.component.scss']
 })
 export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
+  buheadOptions:any=[];
   categoryOptions:any=[];
   sub_categoryOptions:any=[];
   projectOptions:any=[];
@@ -127,6 +128,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   stationaryApproved:boolean=false;
   @ViewChild('dropdownForm') dropdownForm;
   showEmployeesField : boolean=false;
+  isdisplayRequest:boolean=false;
   historyDisplay: boolean;
   formFieldDropdownArray: FormField[] = [    
     {
@@ -158,6 +160,17 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       validations: [],
       field_width: 'col-md-4',
       hideField: false
+    },
+    {
+      label: 'BU Head',
+      placeholder: 'BU Head',
+      control_name: 'bu_id',
+      inputType: 'single-select',
+      options: [],
+      disable:false,
+      validations: [],
+      field_width: 'col-md-4',
+      hideField: true
     },
   ];
   standardReason: any;
@@ -286,6 +299,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   orgHeaderData:any;
   headerSub: Subscription;
   currentArrowStatus: string;
+  selBuhead:any;
+
+  // vendorOptions:any=[[{label:"vendor1",value:"1"},{label:"vendor11",value:"11"}],[{label:"vendor2",value:"2"},{label:"vendor22",value:"22"}],[{label:"vendor3",value:"3"},{label:"vendor33",value:"33"}],[{label:"vendor4",value:"4"},{label:"vendor44",value:"44"}]];
+  // vendorOptions:any=[];
+  // vendorOrgOptions:any=[];
 
   constructor(private globalService:GlobalService,private masterService: MasterService,private toasterService:ToasterService,private sweetAlert:SweetAlertService, protected sanitizer: DomSanitizer,private ngxService: NgxUiLoaderService, private router: Router,private route:ActivatedRoute,public authInfo: AuthService,private layout:LayoutComponent) {   
 
@@ -321,12 +339,14 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           this.getDropdownData('masterdata','location');
           this.getDropdownData('category');
           this.getheaderdata();
+          this.getbuheadOptions();
         }        
         else if(url && url[0].path == "edit-request")
         {
           this.editRaisedRequest=true;
           this.showRaiseRequest=true;
           this.showArrowData=false;
+          this.getbuheadOptions();
           this.getData();
         }  
         else if(url && url[0].path == "view-request")
@@ -351,11 +371,21 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           this.userid= this.authInfo.userInfo.value && this.authInfo.userInfo.value.id;
           this.showApproveRequest=true;
           this.showArrowData=true;
+          // this.getDropdownData('subvendormapping');
           this.getApproveforRaisedDataById();
           this.getDropdownData('project','');
           this.getheaderdatabyId(this.uuId);
         }   
-            
+        else if(url && url[0].path == "display-request")
+        {
+          this.isdisplayRequest=true;
+          this.userid= this.authInfo.userInfo.value && this.authInfo.userInfo.value.id;
+          this.showApproveRequest=true;
+          this.showArrowData=true;
+          this.getApproveforRaisedDataById();
+          this.getDropdownData('project','');
+          this.getheaderdatabyId(this.uuId);
+        }   
       });
 
       this.headerSub = this.authInfo.headerData.subscribe(val =>{
@@ -383,6 +413,36 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
    }
 
   ngOnInit(): void {    
+  }
+
+  getbuheadOptions(){
+    return new Promise((resolve, reject) => {
+      this.globalService.getRequest('user/bulist',{}).subscribe(
+        (response: any) => {
+
+          if (response && response.sc == 1) {
+            // this.ngxService.stop();
+
+            _.each(response.result, item => {
+              item.value = item.id && item.id.toString();
+              item.label = item.name;
+            });
+            let options = JSON.parse(JSON.stringify(response.result));
+            this.buheadOptions=[...options];
+            this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'bu_id' })].options = options;
+
+//             let defaultBu=_.findWhere(this.buheadOptions, {isdefault:1}).value;
+
+// this.dropdownForm.newForm.controls['bu_id'].patchValue(defaultBu);
+
+          }
+          resolve();
+        },
+        (error: any) => {
+          reject();
+        }
+      )
+    });
   }
 
   getheaderdatabyId(uuid){
@@ -589,7 +649,7 @@ getheaderdata(){
           });         
           this.raisedTableData=this.tableData;          
           this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
-          this.ngxService.stop();
+          // this.ngxService.stop();
         }
     
         else{
@@ -827,7 +887,7 @@ _.each(attachments,image=>{
             this.apiData=[];
          
             
-          this.ngxService.stop();
+          // this.ngxService.stop();
         }
         
           this.approversDataArray=response.result[1];
@@ -1081,8 +1141,9 @@ getRaiseConfigById() {
         this.dropdownForm.isFormInvalid = false;
 
         if(this.typeRaiseRequest==1 && response.result[0] && response.result[0].length){
-          this.dropdownForm.newForm.controls['location'].disable();
-          
+          this.dropdownForm.newForm.controls['location'].disable();          
+          this.dropdownForm.newForm.controls['category'].disable();
+
           this.showTotalCostRow=true;
           if(!this.tableHeader.length)
           this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost"];
@@ -1274,7 +1335,7 @@ getRaiseConfigById() {
           });         
           this.raisedTableData=this.tableData;          
           this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
-          this.ngxService.stop();
+          // this.ngxService.stop();
         }
     
         else{
@@ -1377,7 +1438,7 @@ _.each(attachments,image=>{
             }
           }          
           
-          this.ngxService.stop();
+          // this.ngxService.stop();
         }
         
         }
@@ -1410,6 +1471,9 @@ getMasterData(master,categoryId?) {
       else if(master!='infra' && categoryId){
         this.data = _.filter(this.data,item=> (item.category_id ==categoryId && item.type==2 && item.status==1));
       }
+      else{
+        this.data = _.filter(this.data,item=>(item.status==1));
+      }
       _.each(this.data, item => {
         item.value = item.id && item.id.toString();
         item.label = item.name;
@@ -1424,7 +1488,7 @@ getMasterData(master,categoryId?) {
 onItemSelection(value){
   console.log("val iss",value);
   console.log("!costAdmin2Approval is",this.stationaryApiData);
-  
+  // this.vendorOptions=[];
 
   // this.stationaryTableData=[];
   // this.stationaryApiData=[];
@@ -1459,13 +1523,22 @@ this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat
 
 
 
-    _.each(value, (item) => {
+    _.each(value, (item,index) => {
 
+      // let option=_.filter(this.vendorOrgOptions,item2=>{
+      //   return item2.subcategory_id==item
+      // });
+      // this.vendorOptions.push(option);
+      // let prefer=_.findWhere(option, {preferred:1}).value;
+      // console.log("options vendor iss",option);
+      // console.log("vendorOptions vendor iss",this.vendorOptions);
+      
       if(this.stationaryApiData.length){
         let itemSelected=_.findWhere(this.stationaryApiData, {subcategory:item});
         console.log("itemSelected iss",itemSelected);
         if(!itemSelected)
         {
+          
           let obj3={};
           let obj=_.findWhere(this.approversSubCategoryOptions, {value:item});
           console.log("optionSel iss",obj);
@@ -1481,6 +1554,9 @@ this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat
     obj3["5Unit"]="1";
     obj3["6Cost Per Unit"]=obj.price;
     obj3["7Total Cost"]=obj.price?obj.price:0; 
+
+    // obj3["8Vendor"]=prefer;
+    
     // console.log("price iss iss3",obj.price);
     
     this.stationaryTableData.push(obj3);
@@ -1507,6 +1583,7 @@ obj3["84Remarks"]="";
 obj3["5Unit"]="1";
 obj3["6Cost Per Unit"]=obj.price;
 obj3["7Total Cost"]=obj.price?obj.price:0; 
+// obj3["8Vendor"]=prefer;
 // console.log("price iss iss3",obj.price);
 
 this.stationaryTableData.push(obj3);
@@ -1523,6 +1600,7 @@ this.stationaryApiData.push(obj2);
    else{
     this.stationaryTableData=[];
     this.stationaryApiData=[];
+    // this.vendorOptions=[];
    }
 
 }
@@ -1545,6 +1623,8 @@ this.stationaryApiData.push(obj2);
       if(val){
         let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
         this.dropdownForm.newForm.controls['sub_category'].disable();
+        this.dropdownForm.newForm.controls['bu_id'].disable();       
+        
 
         /***shuchi code starts ****/
         // if (categorySel == 'New Recruit'){
@@ -1560,8 +1640,18 @@ this.stationaryApiData.push(obj2);
           this.dropdownForm.newForm.controls['sub_category'].updateValueAndValidity();
           
           this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'sub_category' })].hideField = true;
+
+          this.dropdownForm.newForm.controls['bu_id'].setValidators([Validators.required]);
+          this.dropdownForm.newForm.controls['bu_id'].updateValueAndValidity();
+
+        this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'bu_id' })].hideField = false;
+        this.dropdownForm.newForm.controls['bu_id'].enable();
         }
         else{
+          this.dropdownForm.newForm.controls['sub_category'].clearValidators();
+          this.dropdownForm.newForm.controls['sub_category'].updateValueAndValidity();
+          
+          this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'bu_id' })].hideField = true;
           this.dropdownForm.newForm.controls['sub_category'].setValidators([Validators.required]);
           this.dropdownForm.newForm.controls['sub_category'].updateValueAndValidity();
 
@@ -1569,9 +1659,11 @@ this.stationaryApiData.push(obj2);
           
           this.getDropdownData('sub_category',val);
           this.dropdownForm.newForm.controls['sub_category'].enable();
+
         }
       }
       else{
+        this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'bu_id' })].hideField = true;
         this.dropdownForm.newForm.controls['sub_category'].disable();
       }
     });
@@ -1610,6 +1702,9 @@ this.stationaryApiData.push(obj2);
       }
       obj= {'masterType':masterType,'mastercode':type};
     }
+    else if(masterType=="subvendormapping"){
+      obj={'masterType':masterType};
+    }
     else if(masterType=="project"){
       obj= {'masterType':masterType};
     } else if(masterType == 'vendor')
@@ -1620,13 +1715,18 @@ this.stationaryApiData.push(obj2);
         (response: any) => {
 
           if (response && response.sc == 1) {
-            this.ngxService.stop();
+            // this.ngxService.stop();
 
             _.each(response.result, item => {
               item.value = item.id && item.id.toString();
-              item.label = masterType=="masterdata"?item.master_value:masterType=="sub_category"?item.name+" ("+(item.type==2?"Non Standard":"Standard")+")":item.name;
+              item.label = masterType=="subvendormapping"?item.vendor_name: masterType=="masterdata"?item.master_value:masterType=="sub_category"?item.name+" ("+(item.type==2?"Non Standard":"Standard")+")":item.name;
             });
             let options = JSON.parse(JSON.stringify(response.result));
+
+            // if(masterType=="subvendormapping"){
+            //   this.vendorOrgOptions=[...options];
+            //   return;
+            // }
 
             if(masterType == 'vendor'){
               this.vendorList = JSON.parse(JSON.stringify(response.result));
@@ -1732,6 +1832,7 @@ this.stationaryApiData.push(obj2);
         
       }
       this.dropdownForm.newForm.controls['location'].disable();
+      this.dropdownForm.newForm.controls['category'].disable();
       this.showTotalCostRow=true;
       if(!this.tableHeader.length)
       this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost"];
@@ -2035,6 +2136,9 @@ this.stationaryApiData.push(obj2);
   }
 
   onApproverCancelClick(){
+    if(this.isdisplayRequest)
+    this.router.navigate([`/all-request`]);
+    else
     this.router.navigate([`/procurement/approve-request`]);
   }
   
@@ -2091,6 +2195,10 @@ this.stationaryApiData.push(obj2);
 
       if(this.typeRaiseRequest!=1 && categorySel!="New Recruit"){
         formData.append('subcategory_id',this.dropdownForm.newForm.controls['sub_category'].value)
+      }
+
+      if(this.typeRaiseRequest!=1 && categorySel=="New Recruit"){
+        formData.append('bu_id',this.dropdownForm.newForm.controls['bu_id'].value)
       }
       
       formData.append('description',this.employeeNames);      

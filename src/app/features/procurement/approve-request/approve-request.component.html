@@ -11,6 +11,16 @@
                 data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
                 [ngClass]="{'active show': tabIndex==1}">Completed</a>
         </li>
+        <!-- <li class="nav-item" *ngIf="authService.userInfo.value && authService.userInfo.value.role_name=='ADMIN'">
+          <a class="nav-link" (click)="tabIndex=3;tabledataOrder=null;getTableDataOrder()" id="profile-tab"
+              data-toggle="tab" href="#order" role="tab" aria-controls="profile" aria-selected="false"
+              [ngClass]="{'active show': tabIndex==3}">Order Review</a>
+      </li> -->
+        <!-- <li class="nav-item">
+            <a class="nav-link" (click)="tabIndex=2;tabledataErp=null;getErpData();" id="profile-tab"
+                data-toggle="tab" href="#erp" role="tab" aria-controls="profile" aria-selected="false"
+                [ngClass]="{'active show': tabIndex==2}">Pending ERP Access</a>
+        </li> -->
     </ul>
 </div>
     <div class="tab-content" id="myTabContent" style="margin-top: 8px;">
@@ -27,6 +37,102 @@
 
         </div>
 
+        <div class="tab-pane fade" id="order" role="tabpanel" aria-labelledby="home-tab"
+            [ngClass]="{' in active show': tabIndex==3}" >
+
+            <app-dynamic-table class="user" [columns]="tableColumnArrOrder" *ngIf="tabIndex==3" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="tabledataOrder" [isFilterRow]="true" class="master"></app-dynamic-table>
+
+        </div>
+
+        <div class="tab-pane fade" id="erp" role="tabpanel" aria-labelledby="home-tab"
+            [ngClass]="{' in active show': tabIndex==2}" >
+
+            <app-dynamic-table class="user" [columns]="tableColumnErpArr" *ngIf="tabIndex==2" [actionOptions]="actionOptions" (onActionClick)="onErpActionClick($event)" [data]="tabledataErp" [isFilterRow]="true" class="master"></app-dynamic-table>
+
+        </div>
+
 
     </div>
 </div>
+
+<!-- 
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="itemsDisplay" header="Items" [modal]="true" [responsive]="true" [style]="{width: '800px', minWidth: '200px'}">
+
+    <div class="col-lg-12 col-md-12">
+        <div class="custome-table eight" *ngIf="raisedByUserData.length" style="height: auto; overflow: inherit;">
+          <div class="custom-table-scroll tiopkl">
+          <table *ngIf="raisedByUserData.length;">
+              <thead>
+                  <tr>
+                      <th *ngFor="let item of raisedByUserHeader;">
+                          {{item}}
+                      </th>
+                      
+                  </tr>
+              </thead>
+              <tbody>
+                  <tr>
+                      <td *ngFor="let itemdata of raisedByUserData">    
+                          
+                          {{itemdata}}
+                
+                      </td>
+                  </tr>              
+              </tbody>
+          </table>    
+        </div>
+        </div>
+      </div>
+    
+      <div class="row">
+          <div class="col-md-12">
+            <app-dynamic-table class="user" [columns]="tableColumnItemsArr" [data]="tabledataItems" [isRowWiseActionOptions]="true" (onActionClick)="onItemActionClick($event)" [isFilterRow]="true" class="master"></app-dynamic-table>
+          </div>
+      </div>
+    
+
+
+    <div class="row" style="margin-top: 15px;">
+        <div class="col-md-6">
+          <div class="dynamic-common-form">
+            <label class="dynamic-label" for="remarks"> Approver's Remark <span class="star">*</span></label>
+            <textarea  id="remarks" rows="6" [(ngModel)]="approverRemark"></textarea>
+            
+
+        </div>
+      </div>
+  
+        <div class="col-md-6">
+          <div class="upload-inn-section" >
+            <div class="fileUpload">
+              <span><i class="fas fa-plus"></i></span>
+              <input type="file" class="upload" multiple (change)="onSelectFile($event)" onclick="this.value=null;">
+               <p>
+                Browse/click on plus button for attachment
+              </p> 
+               <div class="file-scroll">
+              <mat-chip-list #chipList aria-label="Fruit selection" *ngIf="propertyAttachments && propertyAttachments.length">
+                <mat-chip *ngFor="let file of propertyAttachments; let i=index;" [removable]="true" (removed)="remove(i)">
+                  {{file.name}}
+                  <mat-icon matChipRemove>
+                    cancel
+                     </mat-icon>
+                </mat-chip>
+              </mat-chip-list>
+              </div>
+            </div>
+                </div>
+      </div>    
+  
+    </div>  
+
+    <div class="custom-btn-btm">
+        <button type="button" (click)="apihitting?'':onApproveRejectClick(1);" class="main-btn">
+          <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}
+        </button> 
+          
+        <button type="button" class="cancel-btn" (click)="apihitting2?'':onApproveRejectClick(2);" class="cancel-btn"> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Reject'}}
+        </button>
+      </div>
+
+  </p-dialog> -->

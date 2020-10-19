@@ -31,6 +31,20 @@ const routes: Routes = [
           data: {
             access_roles: ['ADMIN','USER'],
           }
+        },
+        {
+          path:'other-items',
+          loadChildren:()=>import('./features/other-items/other-items.module').then(m=>m.OtherItemsModule),
+          data: {
+            access_roles: ['ADMIN','USER'],
+          }
+        },
+        {
+          path:'all-request',
+          loadChildren:()=>import('./features/all-request/all-request.module').then(m=>m.AllRequestModule),
+          data: {
+            access_roles: ['ADMIN'],
+          }
         }
   ]
 },

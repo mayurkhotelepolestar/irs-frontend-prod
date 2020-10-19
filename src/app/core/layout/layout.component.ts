@@ -86,6 +86,12 @@ export class LayoutComponent implements OnInit, AfterViewInit{
       if(val && val.toString()=="/"){
         this.modulename="Procurement Request";
       }
+      else if(val && val.includes("/other-items/approve-items")){
+        this.modulename="Review Request";
+      }
+      else if(val && val.includes("/other-items/review-items")){
+        this.modulename="Review Request";
+      }
       else{
         _.each(this.menuItems, item => {
           if (item['routerLink'] == val ||val.includes( item['routerLink'])) {
@@ -122,7 +128,19 @@ export class LayoutComponent implements OnInit, AfterViewInit{
       icon: 'far fa-thumbs-up',
       access_roles: ['ADMIN','USER'],
       routerLink: '/procurement/approve-request'
+    },  
+    {
+      module_name: 'All Request',
+      icon: 'fa fa-tasks',
+      access_roles: ['ADMIN'],
+      routerLink: '/all-request'
     },
+    // {
+    //   module_name: 'ERP Access',
+    //   icon: 'fas fa-sitemap',
+    //   access_roles: ['ADMIN'],
+    //   routerLink: '/other-items'
+    // },
   ]
 
   hasAccess(row) {

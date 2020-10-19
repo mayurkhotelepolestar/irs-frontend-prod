@@ -228,14 +228,16 @@
     <div class="custom-btn-btm" *ngIf="reviewCompleted && !isUserApproval">
       <button type="button" (click)="onApproverCancelClick();" class="cancel-btn">Cancel </button> 
      </div>
-    <div class="custom-btn-btm" *ngIf="((!pendingStationary || stationaryApproved) && !pendingCostAdmin2) && (!reviewCompleted || isUserApproval)" style="margin-top: 10px;">
-      <button type="button" (click)="apihitting?'':onApproveRejectClick(1);" class="main-btn">
-        <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}
-      </button> 
-        
-      <button type="button" class="cancel-btn" (click)="apihitting2?'':onApproveRejectClick(2);" class="cancel-btn"> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Reject'}}
-      </button>
-    </div>
+     <!-- <div *ngIf="!isdisplayRequest"> -->
+       <div class="custom-btn-btm" *ngIf="((!pendingStationary || stationaryApproved) && !pendingCostAdmin2) && (!reviewCompleted || isUserApproval)" style="margin-top: 10px;">
+         <button type="button" (click)="apihitting?'':onApproveRejectClick(1);" class="main-btn">
+           <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}
+         </button> 
+           
+         <button type="button" class="cancel-btn" (click)="apihitting2?'':onApproveRejectClick(2);" class="cancel-btn"> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Reject'}}
+         </button>
+       </div>
+     <!-- </div> -->
 
   </div>
 
@@ -372,7 +374,7 @@
                       <td *ngFor="let itemdata of item | keyvalue;">    
                                <span>   
                                 
-                                <label *ngIf='(itemdata.key!="3Value" && itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="84Remarks" && itemdata.key!="7Total Cost")'>
+                                <label *ngIf='(itemdata.key!="3Value" && itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="84Remarks" && itemdata.key!="7Total Cost" && itemdata.key!="8Vendor")'>
                                   {{itemdata.value}}
                                 </label>
 
@@ -400,7 +402,11 @@
   
                           <b style="padding-left: 5px;">
                           <i class='fas fa-info-circle' (click)="viewStationaryConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="2Name"'></i>
-                          </b>            
+                          </b>    
+                          
+
+                          <!-- <p-dropdown *ngIf='(itemdata.key=="8Vendor")&&(isCurrentcostAdmin || costAdmin2Approval) && !reviewCompleted' placeholder="Select Vendor" class="fill-timesheet" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" [autoWidth]="true" appendTo="body"></p-dropdown> -->
+                          
                         </span>
   
                         <!-- <span *ngIf="itemdata.key=='33Configuration'">
@@ -573,7 +579,7 @@
                 </div>
                 
                 
-                <div class="col-md-12">
+                <div class="col-md-12" *ngIf="!isdisplayRequest">
                   <div class="custom-btn-btm" *ngIf="(pendingStationary && !stationaryApproved) || (!reviewCompleted && pendingCostAdmin2 && !isUserApproval)">
                     <button type="button" (click)="apihitting?'':stationaryOnApproveRejectClick(1);" class="main-btn">
                       <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}

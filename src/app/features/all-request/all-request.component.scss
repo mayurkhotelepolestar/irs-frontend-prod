@@ -1,0 +1,12 @@
+
+::ng-deep.view-items .ui-table-caption{
+    display: none;
+}
+
+::ng-deep.view-items .ui-calendar{
+    display: flex;
+}
+
+::ng-deep.view-items .ui-calendar-button{
+    margin: auto;
+}
