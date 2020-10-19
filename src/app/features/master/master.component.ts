@@ -150,27 +150,27 @@ export class MasterComponent implements OnInit {
         filterType: 'input',
         filterKey: 'name'
       },
-      {
-        label: 'Vendor 1',
-        columnKeyLabel: 'vendor1name',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'vendor1name'
-      },
-      {
-        label: 'Vendor 2',
-        columnKeyLabel: 'vendor2name',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'vendor2name'
-      },
-      {
-        label: 'Vendor 3',
-        columnKeyLabel: 'vendor3name',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'vendor3name'
-      },
+      // {
+      //   label: 'Vendor 1',
+      //   columnKeyLabel: 'vendor1name',
+      //   columnKeyId: 'value',
+      //   filterType: 'input',
+      //   filterKey: 'vendor1name'
+      // },
+      // {
+      //   label: 'Vendor 2',
+      //   columnKeyLabel: 'vendor2name',
+      //   columnKeyId: 'value',
+      //   filterType: 'input',
+      //   filterKey: 'vendor2name'
+      // },
+      // {
+      //   label: 'Vendor 3',
+      //   columnKeyLabel: 'vendor3name',
+      //   columnKeyId: 'value',
+      //   filterType: 'input',
+      //   filterKey: 'vendor3name'
+      // },
       {
         label: 'Status',
         columnKeyLabel: 'statusTxt',
@@ -313,27 +313,27 @@ export class MasterComponent implements OnInit {
         label: 'Value',
         columnKeyLabel: 'price',        
       },
-      {
-        label: 'Vendor 1',
-        columnKeyLabel: 'vendor1name',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'vendor1name'
-      },
-      {
-        label: 'Vendor 2',
-        columnKeyLabel: 'vendor2name',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'vendor2name'
-      },
-      {
-        label: 'Vendor 3',
-        columnKeyLabel: 'vendor3name',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'vendor3name'
-      },
+      // {
+      //   label: 'Vendor 1',
+      //   columnKeyLabel: 'vendor1name',
+      //   columnKeyId: 'value',
+      //   filterType: 'input',
+      //   filterKey: 'vendor1name'
+      // },
+      // {
+      //   label: 'Vendor 2',
+      //   columnKeyLabel: 'vendor2name',
+      //   columnKeyId: 'value',
+      //   filterType: 'input',
+      //   filterKey: 'vendor2name'
+      // },
+      // {
+      //   label: 'Vendor 3',
+      //   columnKeyLabel: 'vendor3name',
+      //   columnKeyId: 'value',
+      //   filterType: 'input',
+      //   filterKey: 'vendor3name'
+      // },
      ]
 
 
@@ -350,14 +350,9 @@ export class MasterComponent implements OnInit {
     if(type=="category" && !this.userOptions.length){
       this.getDropdownData("userlist");
     }
-    if(this.tabIndex==1 || this.tabIndex==6){
-      this.getDropdownData("vendor");
-      // let indexCategory = _.findIndex(this.vendorSubcategoryFormArr, { control_name: 'category_id' });
-      // this.getMasterDropdown('category').then(data=>{
-      //   this.vendorSubcategoryFormArr[indexCategory]['options'] = data
-      // })
-      // .catch(err=>err)
-    }
+    // if(this.tabIndex==1 || this.tabIndex==6){
+    //   this.getDropdownData("vendor");
+    // }
     this.master = type
     this.categoryFormArr = [
       {
@@ -463,33 +458,33 @@ export class MasterComponent implements OnInit {
         validations: [],
         field_width: 'col-md-6',
       },
-      {
-        label: 'Vendor 1',
-        placeholder: 'Vendor 1',
-        control_name: 'vendor1',
-        inputType: 'single-select',
-        options: [],
-        validations: [Validators.required],
-        field_width: 'col-md-6'
-      },
-      {
-        label: 'Vendor 2',
-        placeholder: 'Vendor 2',
-        control_name: 'vendor2',
-        inputType: 'single-select',
-        options: [],
-        validations: [],
-        field_width: 'col-md-6'
-      },
-      {
-        label: 'Vendor 3',
-        placeholder: 'Vendor 3',
-        control_name: 'vendor3',
-        inputType: 'single-select',
-        options: [],
-        validations: [],
-        field_width: 'col-md-6'
-      },
+      // {
+      //   label: 'Vendor 1',
+      //   placeholder: 'Vendor 1',
+      //   control_name: 'vendor1',
+      //   inputType: 'single-select',
+      //   options: [],
+      //   validations: [Validators.required],
+      //   field_width: 'col-md-6'
+      // },
+      // {
+      //   label: 'Vendor 2',
+      //   placeholder: 'Vendor 2',
+      //   control_name: 'vendor2',
+      //   inputType: 'single-select',
+      //   options: [],
+      //   validations: [],
+      //   field_width: 'col-md-6'
+      // },
+      // {
+      //   label: 'Vendor 3',
+      //   placeholder: 'Vendor 3',
+      //   control_name: 'vendor3',
+      //   inputType: 'single-select',
+      //   options: [],
+      //   validations: [],
+      //   field_width: 'col-md-6'
+      // },
       {
         label: 'Configuration',
         placeholder: 'Configuration',
@@ -633,33 +628,33 @@ export class MasterComponent implements OnInit {
         validations: [],
         field_width: 'col-md-6',
       },
-      {
-        label: 'Vendor 1',
-        placeholder: 'Vendor 1',
-        control_name: 'vendor1',
-        inputType: 'single-select',
-        options: [],
-        validations: [Validators.required],
-        field_width: 'col-md-6'
-      },
-      {
-        label: 'Vendor 2',
-        placeholder: 'Vendor 2',
-        control_name: 'vendor2',
-        inputType: 'single-select',
-        options: [],
-        validations: [],
-        field_width: 'col-md-6'
-      },
-      {
-        label: 'Vendor 3',
-        placeholder: 'Vendor 3',
-        control_name: 'vendor3',
-        inputType: 'single-select',
-        options: [],
-        validations: [],
-        field_width: 'col-md-6'
-      },
+      // {
+      //   label: 'Vendor 1',
+      //   placeholder: 'Vendor 1',
+      //   control_name: 'vendor1',
+      //   inputType: 'single-select',
+      //   options: [],
+      //   validations: [Validators.required],
+      //   field_width: 'col-md-6'
+      // },
+      // {
+      //   label: 'Vendor 2',
+      //   placeholder: 'Vendor 2',
+      //   control_name: 'vendor2',
+      //   inputType: 'single-select',
+      //   options: [],
+      //   validations: [],
+      //   field_width: 'col-md-6'
+      // },
+      // {
+      //   label: 'Vendor 3',
+      //   placeholder: 'Vendor 3',
+      //   control_name: 'vendor3',
+      //   inputType: 'single-select',
+      //   options: [],
+      //   validations: [],
+      //   field_width: 'col-md-6'
+      // },
     ]
 
     // this.vendorSubcategoryFormArr = [      
@@ -836,9 +831,9 @@ export class MasterComponent implements OnInit {
       event.rowData.type = event.rowData.type && event.rowData.type.toString();
       event.rowData.initial_approver  = event.rowData && event.rowData.initial_approver && event.rowData.initial_approver.toString();
       event.rowData.category_id = event.rowData.category_id && event.rowData.category_id.toString();
-      event.rowData.vendor1 = event.rowData.vendor1 && event.rowData.vendor1.toString();
-      event.rowData.vendor2 = event.rowData.vendor2 && event.rowData.vendor2.toString();
-      event.rowData.vendor3 = event.rowData.vendor3 && event.rowData.vendor3.toString();
+      // event.rowData.vendor1 = event.rowData.vendor1 && event.rowData.vendor1.toString();
+      // event.rowData.vendor2 = event.rowData.vendor2 && event.rowData.vendor2.toString();
+      // event.rowData.vendor3 = event.rowData.vendor3 && event.rowData.vendor3.toString();
       setTimeout(() => {
         
         this.form.newForm.patchValue(event.rowData)
@@ -1009,18 +1004,18 @@ export class MasterComponent implements OnInit {
               this.categoryFormArr[_.findIndex(this.categoryFormArr, { control_name: 'initial_approver' })].options = options;
               this.userOptions=[...options];
             }
-            else if(masterType=="vendor" && this.tabIndex==1){
-              this.subcategoryFormArr[_.findIndex(this.subcategoryFormArr, { control_name: 'vendor1' })].options = options;
-              this.subcategoryFormArr[_.findIndex(this.subcategoryFormArr, { control_name: 'vendor2' })].options = options;
-              this.subcategoryFormArr[_.findIndex(this.subcategoryFormArr, { control_name: 'vendor3' })].options = options;
-              this.vendorOptions=[...options];
-            }
-            else if(masterType=="vendor" && this.tabIndex==6){
-              this.infraFromArr[_.findIndex(this.infraFromArr, { control_name: 'vendor1' })].options = options;
-              this.infraFromArr[_.findIndex(this.infraFromArr, { control_name: 'vendor2' })].options = options;
-              this.infraFromArr[_.findIndex(this.infraFromArr, { control_name: 'vendor3' })].options = options;
-              this.vendorOptions=[...options];
-            }            
+            // else if(masterType=="vendor" && this.tabIndex==1){
+            //   this.subcategoryFormArr[_.findIndex(this.subcategoryFormArr, { control_name: 'vendor1' })].options = options;
+            //   this.subcategoryFormArr[_.findIndex(this.subcategoryFormArr, { control_name: 'vendor2' })].options = options;
+            //   this.subcategoryFormArr[_.findIndex(this.subcategoryFormArr, { control_name: 'vendor3' })].options = options;
+            //   this.vendorOptions=[...options];
+            // }
+            // else if(masterType=="vendor" && this.tabIndex==6){
+            //   this.infraFromArr[_.findIndex(this.infraFromArr, { control_name: 'vendor1' })].options = options;
+            //   this.infraFromArr[_.findIndex(this.infraFromArr, { control_name: 'vendor2' })].options = options;
+            //   this.infraFromArr[_.findIndex(this.infraFromArr, { control_name: 'vendor3' })].options = options;
+            //   this.vendorOptions=[...options];
+            // }            
             else if(masterType=="sub_category"){
               this.vendorSubcategoryFormArr[_.findIndex(this.vendorSubcategoryFormArr, { control_name: 'subcategory' })].options = options;
             }
