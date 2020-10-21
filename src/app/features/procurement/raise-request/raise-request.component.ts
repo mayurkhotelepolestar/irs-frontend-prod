@@ -301,7 +301,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   currentArrowStatus: string;
   selBuhead:any;
 
-  // vendorOptions:any=[[{label:"vendor1",value:"1"},{label:"vendor11",value:"11"}],[{label:"vendor2",value:"2"},{label:"vendor22",value:"22"}],[{label:"vendor3",value:"3"},{label:"vendor33",value:"33"}],[{label:"vendor4",value:"4"},{label:"vendor44",value:"44"}]];
+  displayItemVendor:any=false;
+  vendorOptions:any=[[{label:"vendor1",value:"1"},{label:"vendor11",value:"11"}],[{label:"vendor2",value:"1"},{label:"vendor22",value:"22"}],[{label:"vendor3",value:"1"},{label:"vendor33",value:"33"}],[{label:"vendor4",value:"1"},{label:"vendor44",value:"44"}]];
   // vendorOptions:any=[];
   // vendorOrgOptions:any=[];
 
@@ -488,7 +489,7 @@ getheaderdata(){
 }
   
   getApproveforRaisedDataById(){
-    
+    this.displayItemVendor=false;
     return new Promise((resolve,reject)=>{
       this.isCurrentcostAdmin = false;
       this.globalService.putRequest('procurement/getRaiseDataId',{id:this.id}).subscribe(
@@ -526,7 +527,15 @@ getheaderdata(){
               obj["status"]=item.approval_status_name;
 
               if(item.approvar_level_name == 'COST ADMIN 1' && item.approver_id == this.authInfo.userInfo.value.id && item.iscurrent)
+              {
                 this.isCurrentcostAdmin = true;
+                this.displayItemVendor=true;
+              }
+
+              if(item.approvar_level_name == 'COST ADMIN 2' && item.approver_id == this.authInfo.userInfo.value.id && item.iscurrent)
+              {
+                this.displayItemVendor=true;
+              }
 
                 if(item.approvar_level_name == 'COST ADMIN 1' && item.approver_id == this.authInfo.userInfo.value.id && !item.iscurrent)
                 costAdminId=item.approver_id;
@@ -628,7 +637,12 @@ getheaderdata(){
           this.standardForm=true;
           
           this.showTotalCostRow=true;
-          this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost"];
+          if(this.displayItemVendor){
+            this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost","Vendor"];
+          }
+          else{
+            this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost"];
+          }
           _.each(this.apiData,item =>{
             let obj={};
             obj["1S.No."]=this.tableData.length+1;
@@ -641,7 +655,10 @@ getheaderdata(){
             // obj["4Location"]=item.location_name;
             obj["5Value"]=item.value;
             obj["6Unit"]=item.unit;
-            obj["7Total Cost"]=item.price?item.price:0; 
+            obj["7Total Cost"]=item.price?item.price:0;
+            if(this.displayItemVendor)
+            obj["8Vendor"]="1";
+
             this.tableData.push(obj);
 
             let obj2={configuration:item.configuration};
@@ -689,6 +706,7 @@ getheaderdata(){
               
               if(response.result[1].length==1){
                 if(response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending"){
+                  this.displayItemVendor=true;
                   if(this.showProjectField){
                     this.disableInfraProject=false;
                   }
@@ -727,6 +745,7 @@ getheaderdata(){
                 this.pendingStationary=true;
 
                 if(response.result[1] && response.result[1][1] && response.result[1][1].approvar_level_name=="COST ADMIN 2" && response.result[1][1].approval_status_name=="Pending"){
+                  this.displayItemVendor=true;
                   if(this.showProjectField){
                     this.disableInfraProject=false;
                   }
@@ -768,7 +787,13 @@ getheaderdata(){
                   if(response.result[1] && response.result[1][1] && response.result[1][1].approvar_level_name=="COST ADMIN 2" && response.result[1][1].approval_status_name=="Pending"){
                     this.costAdmin2Approval=true;
                     // this.stationaryApproved=false;
-                    this.stationaryTableHeader=["S.No.","Name","Value","Unit","Cost per unit","Total Cost","Remarks"];
+                    if(this.displayItemVendor){
+                      this.stationaryTableHeader=["S.No.","Name","Value","Unit","Cost per unit","Total Cost","Remarks","Vendor"];
+                    }
+                    else{
+
+                      this.stationaryTableHeader=["S.No.","Name","Value","Unit","Cost per unit","Total Cost","Remarks"];
+                    }
                     _.each(response.result[0],item=>{
                       this.alreadySelectedItems.push(item.subcategory_id.toString());
 
@@ -788,6 +813,8 @@ obj3["5Unit"]=item.unit;
 obj3["6Cost Per Unit"]=item.value;
 obj3["7Total Cost"]=item.price?item.price:0; 
 // console.log("price iss iss3",obj.price);
+if(this.displayItemVendor)
+obj3["8Vendor"]="1";
 
 this.stationaryTableData.push(obj3);
 this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
@@ -1494,7 +1521,7 @@ onItemSelection(value){
   // this.stationaryApiData=[];
   if(value && value.length){
 if(!this.stationaryTableHeader.length){
-  this.stationaryTableHeader=["S.No.","Name","Value","Unit","Cost per unit","Total Cost","Remarks"];
+  this.stationaryTableHeader=["S.No.","Name","Value","Unit","Cost per unit","Total Cost","Remarks","Vendor"];
 }
 
 _.each(this.stationaryApiData,(item,index)=>{
@@ -1555,7 +1582,7 @@ this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat
     obj3["6Cost Per Unit"]=obj.price;
     obj3["7Total Cost"]=obj.price?obj.price:0; 
 
-    // obj3["8Vendor"]=prefer;
+    obj3["8Vendor"]="1";
     
     // console.log("price iss iss3",obj.price);
     
@@ -1583,7 +1610,8 @@ obj3["84Remarks"]="";
 obj3["5Unit"]="1";
 obj3["6Cost Per Unit"]=obj.price;
 obj3["7Total Cost"]=obj.price?obj.price:0; 
-// obj3["8Vendor"]=prefer;
+
+obj3["8Vendor"]="1";
 // console.log("price iss iss3",obj.price);
 
 this.stationaryTableData.push(obj3);
@@ -1852,7 +1880,7 @@ this.stationaryApiData.push(obj2);
       this.tableData.push(obj);
       this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
 
-      let obj2={subcategory:this.dropdownForm.newForm.controls['sub_category'].value,category: this.dropdownForm.newForm.controls['category'].value, value: sub_categorySel.price, unit: "1",level:sub_categorySel.level,configuration:sub_categorySel.configuration,initial_approver:categorySel.initial_approver};
+      let obj2={subcategory:this.dropdownForm.newForm.controls['sub_category'].value,category: this.dropdownForm.newForm.controls['category'].value, value: sub_categorySel.price, unit: "1",level:sub_categorySel.level,configuration:sub_categorySel.configuration,initial_approver:categorySel.initial_approver,vendor:sub_categorySel.vendor1};
       this.apiData.push(obj2);
 
     }
