@@ -507,6 +507,43 @@ getheaderdata(){
  });
 }
 
+onVendorHeaderChange(vendorid){
+  console.log("vendor changes",vendorid);
+  let idarr=[];
+  _.each(this.vendorOptions,item=>{
+    let selid={};
+    if(item && item.length){
+      selid=_.findWhere(item,{value:vendorid && vendorid.toString()});
+      if(!(_.isEmpty(selid))){
+console.log("sselisd iss",selid);
+
+        idarr.push(selid['id']);
+      }
+    }
+  });
+  //let selOption=this.vendorOptions[index];
+  //console.log("selOption iss",selOption);
+  if(idarr && idarr.length){
+    // let selid=_.findWhere(selOption,{value:vendorid && vendorid.toString()}).id;
+    // console.log("selid iss",selid);
+    
+    return new Promise((resolve, reject) => {
+      this.globalService.postRequest('procurement/update-vendor',{"id": idarr.toString(),"vendor": vendorid}).subscribe(
+        (response: any) => {
+          this.getApproveforRaisedDataById();
+          resolve();
+        },
+        (error: any) => {
+          // this.apihitting = false;
+          // this.apihitting2 = false;
+          reject();
+        }
+      )
+    });
+  }
+
+}
+
 onVendorItemChange(vendorid,index){
 console.log("vendor changes",vendorid,index);
 let selOption=this.vendorOptions[index];
@@ -523,8 +560,8 @@ if(selOption && selOption.length){
         resolve();
       },
       (error: any) => {
-        this.apihitting = false;
-        this.apihitting2 = false;
+        // this.apihitting = false;
+        // this.apihitting2 = false;
         reject();
       }
     )
@@ -534,6 +571,10 @@ if(selOption && selOption.length){
 }
   
   getApproveforRaisedDataById(){
+    this.approverTableData=[];
+this.raisedByUserData=[];
+this.tableData=[];
+this.apiData=[];
     this.displayItemVendor=false;
     return new Promise((resolve,reject)=>{
       this.isCurrentcostAdmin = false;

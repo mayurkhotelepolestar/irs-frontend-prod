@@ -74,7 +74,7 @@
                     {{itemdata.value | indianCurrency}}                    
                   </span>
 
-                  <p-dropdown *ngIf='(itemdata.key=="8Vendor") && displayItemVendor' placeholder="Select Vendor" class="fill-timesheet" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" (onChange)="onVendorItemChange($event.value,i)" [autoWidth]="true" appendTo="body"></p-dropdown>
+                  <p-dropdown *ngIf='(itemdata.key=="8Vendor") && displayItemVendor' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" (onChange)="onVendorItemChange($event.value,i)" [autoWidth]="true" appendTo="body"></p-dropdown>
 
 
                 </td>
@@ -210,7 +210,7 @@
         <div class="col-md-4 opmhj" *ngIf="displayItemVendor">
             <label class="dynamic-label" for="vendorcode">Vendor</label>
             <p-dropdown id="vendorcode" appendTo="body" filter="true"
-               placeholder="Choose" [options]="vendorHeaderList" [(ngModel)]="VendorHeaderCode"></p-dropdown> 
+               placeholder="Choose" [options]="vendorHeaderList" (onChange)="onVendorHeaderChange($event.value)" [(ngModel)]="VendorHeaderCode"></p-dropdown> 
         </div>
     
           <div class="col-md-4 opmhj" *ngIf="(isCurrentcostAdmin || (isItHead && costAdminGLCode)) && !reviewCompleted">
