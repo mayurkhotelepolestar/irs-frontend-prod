@@ -507,6 +507,32 @@ getheaderdata(){
  });
 }
 
+onVendorNonHeaderChange(vendorid){
+  _.each(this.vendorOptions,(item,index)=>{
+    let selid={};
+    if(item && item.length){
+      selid=_.findWhere(item,{value:vendorid && vendorid.toString()});
+      if(!(_.isEmpty(selid))){
+console.log("sselisd iss",selid);
+if(this.stationaryApiData && this.stationaryApiData.length){
+  if(this.stationaryApiData[index] && this.stationaryApiData[index].vendor){
+    this.stationaryApiData[index].vendor=vendorid && vendorid.toString();
+  }
+}
+
+if(this.stationaryTableData && this.stationaryTableData.length){
+  if(this.stationaryTableData[index] && this.stationaryTableData[index]['8Vendor']){
+    this.stationaryTableData[index]['8Vendor']=vendorid && vendorid.toString();
+  }
+}
+        // idarr.push(selid['id']);
+      }
+    }
+  });
+}
+
+
+
 onVendorHeaderChange(vendorid){
   console.log("vendor changes",vendorid);
   let idarr=[];
@@ -542,6 +568,19 @@ console.log("sselisd iss",selid);
     });
   }
 
+}
+
+onVendorNonItemChange(vendorid,index){
+  if(this.stationaryApiData && this.stationaryApiData.length){
+    if(this.stationaryApiData[index] && this.stationaryApiData[index].vendor){
+      this.stationaryApiData[index].vendor=vendorid && vendorid.toString();
+    }
+  }
+  if(this.stationaryTableData && this.stationaryTableData.length){
+    if(this.stationaryTableData[index] && this.stationaryTableData[index]['8Vendor']){
+      this.stationaryTableData[index]['8Vendor']=vendorid && vendorid.toString();
+    }
+  }
 }
 
 onVendorItemChange(vendorid,index){
@@ -915,6 +954,10 @@ this.apiData=[];
 
                 if(response.result[1] && response.result[1][1] && response.result[1][1].approvar_level_name=="COST ADMIN 2" && response.result[1][1].approval_status_name=="Pending"){
                   this.displayItemVendor=true;
+                  if(response.result[2] && response.result[2][0] && response.result[2][0].vendor_id){
+                    this.VendorHeaderCode=response.result[2][0].vendor_id && response.result[2][0].vendor_id.toString();
+                    
+                  }
                   if(this.showProjectField){
                     this.disableInfraProject=false;
                   }
@@ -982,13 +1025,78 @@ obj3["5Unit"]=item.unit;
 obj3["6Cost Per Unit"]=item.value;
 obj3["7Total Cost"]=item.price?item.price:0; 
 // console.log("price iss iss3",obj.price);
+
+
 if(this.displayItemVendor)
-obj3["8Vendor"]="1";
+            {
+              let option=_.filter(this.vendorOrgOptions,item2=>{
+        return item2.id==item.subcategory_id
+      });
+      let vendorarr=[];
+      if(option && option.length){        
+        if(option[0].vendor1){
+          let vendorobj={};
+          vendorobj["id"]=item.id;
+          vendorobj["label"]=option[0].vendor1name;
+          vendorobj["value"]=option[0].vendor1 && option[0].vendor1.toString();     
+          vendorarr.push(vendorobj);     
+        }
+        if(option[0].vendor2){
+          let vendorobj={};
+          vendorobj["id"]=item.id;
+          vendorobj["label"]=option[0].vendor2name;
+          vendorobj["value"]=option[0].vendor2 && option[0].vendor2.toString();     
+          vendorarr.push(vendorobj);     
+        }
+        if(option[0].vendor3){
+          let vendorobj={};
+          vendorobj["id"]=item.id;
+          vendorobj["label"]=option[0].vendor3name;
+          vendorobj["value"]=option[0].vendor3 && option[0].vendor3.toString();     
+          vendorarr.push(vendorobj);     
+        }
+
+        this.vendorOptions.push(vendorarr);
+
+        if(this.vendorOptions && this.vendorOptions.length){
+          _.each(this.vendorOptions,itemVen=>{
+            if(itemVen && itemVen.length){
+              _.each(itemVen,itemdata=>{
+
+                if(this.vendorHeaderList && this.vendorHeaderList.length){
+
+                  let itemobj=_.findWhere(this.vendorHeaderList,{value:itemdata.value});
+                  if(_.isEmpty(itemobj)){
+                    this.vendorHeaderList.push(itemdata);
+                  }
+
+                }
+                else{
+                  this.vendorHeaderList.push(itemdata);
+                }
+
+              });
+            }
+
+          });
+        }
+      }
+      else{
+        this.vendorOptions.push(vendorarr);
+      }
+
+              obj3["8Vendor"]=item.vendor && item.vendor.toString();
+            }
+
+// if(this.displayItemVendor)
+// obj3["8Vendor"]="1";
+
+
 
 this.stationaryTableData.push(obj3);
 this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
 
-let obj2={id:item.id,subcategory:item.subcategory_id.toString(), value: item.value, unit: item.unit,remarks:item.remark,configuration:item.configuration};
+let obj2={id:item.id,subcategory:item.subcategory_id.toString(), value: item.value, unit: item.unit,remarks:item.remark,configuration:item.configuration,vendor:item.vendor};
 this.stationaryApiData.push(obj2);
 
                     });
@@ -1159,6 +1267,11 @@ _.each(attachments,image=>{
       formData.append('type',this.viewType.toString());      
       this.project ? formData.append('project',this.project) : null;
       formData.append('header_id',this.id.toString());
+
+      if(this.displayItemVendor && this.VendorHeaderCode){
+        formData.append('vendor',this.VendorHeaderCode.toString());
+      }
+
       // if(this.stationarySubCategory){
       //   formData.append('subcategory_id',this.dropdownForm.newForm.controls['sub_category'].value)
       // }
@@ -1689,6 +1802,7 @@ getMasterData(master,categoryId?) {
 onItemSelection(value){
   console.log("val iss",value);
   console.log("!costAdmin2Approval is",this.stationaryApiData);
+  // this.vendorHeaderList=[];
   // this.vendorOptions=[];
 
   // this.stationaryTableData=[];
@@ -1707,6 +1821,7 @@ _.each(this.stationaryApiData,(item,index)=>{
     if(!itemSelected2){
       this.stationaryTableData.splice(index,1);
       this.stationaryApiData.splice(index,1); 
+      this.vendorOptions.splice(index,1); 
       return false;
     }
   }
@@ -1756,14 +1871,75 @@ this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat
     obj3["6Cost Per Unit"]=obj.price;
     obj3["7Total Cost"]=obj.price?obj.price:0; 
 
-    obj3["8Vendor"]="1";
+
+
+    let option=_.filter(this.vendorOrgOptions,item2=>{
+      return item2.id==item
+    });
+    let vendorarr=[];
+    if(option && option.length){        
+      if(option[0].vendor1){
+        let vendorobj={};
+        // vendorobj["id"]=item.id;
+        vendorobj["label"]=option[0].vendor1name;
+        vendorobj["value"]=option[0].vendor1 && option[0].vendor1.toString();     
+        vendorarr.push(vendorobj);     
+      }
+      if(option[0].vendor2){
+        let vendorobj={};
+        // vendorobj["id"]=item.id;
+        vendorobj["label"]=option[0].vendor2name;
+        vendorobj["value"]=option[0].vendor2 && option[0].vendor2.toString();     
+        vendorarr.push(vendorobj);     
+      }
+      if(option[0].vendor3){
+        let vendorobj={};
+        // vendorobj["id"]=item.id;
+        vendorobj["label"]=option[0].vendor3name;
+        vendorobj["value"]=option[0].vendor3 && option[0].vendor3.toString();     
+        vendorarr.push(vendorobj);     
+      }
+
+      this.vendorOptions.push(vendorarr);
+      // this.vendorHeaderList=[];
+      if(this.vendorOptions && this.vendorOptions.length){
+        _.each(this.vendorOptions,itemVen=>{
+          if(itemVen && itemVen.length){
+            _.each(itemVen,itemdata=>{
+
+              if(this.vendorHeaderList && this.vendorHeaderList.length){
+
+                let itemobj=_.findWhere(this.vendorHeaderList,{value:itemdata.value});
+                if(_.isEmpty(itemobj)){
+                  this.vendorHeaderList.push(itemdata);
+                }
+
+              }
+              else{
+                this.vendorHeaderList.push(itemdata);
+              }
+
+            });
+          }
+
+        });
+      }
+    }
+    else{
+      this.vendorOptions.push(vendorarr);
+    }
+
+            obj3["8Vendor"]=vendorarr && vendorarr[0] && vendorarr[0].value && vendorarr[0].value.toString();
+
+
+    // obj3["8Vendor"]="1";
     
     // console.log("price iss iss3",obj.price);
     
     this.stationaryTableData.push(obj3);
     this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
     
-    let obj2={subcategory:obj.id.toString(), value: obj.price, unit: "1",remarks:"",configuration:obj.configuration};
+    let obj2={subcategory:obj.id.toString(), value: obj.price, unit: "1",remarks:"",configuration:obj.configuration,vendor:vendorarr && vendorarr[0] && vendorarr[0].value && vendorarr[0].value.toString()};
     this.stationaryApiData.push(obj2);
         }
       }
@@ -1785,13 +1961,73 @@ obj3["5Unit"]="1";
 obj3["6Cost Per Unit"]=obj.price;
 obj3["7Total Cost"]=obj.price?obj.price:0; 
 
-obj3["8Vendor"]="1";
+
+let option=_.filter(this.vendorOrgOptions,item2=>{
+  return item2.id==item
+});
+let vendorarr=[];
+if(option && option.length){        
+  if(option[0].vendor1){
+    let vendorobj={};
+    // vendorobj["id"]=item.id;
+    vendorobj["label"]=option[0].vendor1name;
+    vendorobj["value"]=option[0].vendor1 && option[0].vendor1.toString();     
+    vendorarr.push(vendorobj);     
+  }
+  if(option[0].vendor2){
+    let vendorobj={};
+    // vendorobj["id"]=item.id;
+    vendorobj["label"]=option[0].vendor2name;
+    vendorobj["value"]=option[0].vendor2 && option[0].vendor2.toString();     
+    vendorarr.push(vendorobj);     
+  }
+  if(option[0].vendor3){
+    let vendorobj={};
+    // vendorobj["id"]=item.id;
+    vendorobj["label"]=option[0].vendor3name;
+    vendorobj["value"]=option[0].vendor3 && option[0].vendor3.toString();     
+    vendorarr.push(vendorobj);     
+  }
+
+  this.vendorOptions.push(vendorarr);
+  // this.vendorHeaderList=[];
+  if(this.vendorOptions && this.vendorOptions.length){
+    _.each(this.vendorOptions,itemVen=>{
+      if(itemVen && itemVen.length){
+        _.each(itemVen,itemdata=>{
+
+          if(this.vendorHeaderList && this.vendorHeaderList.length){
+
+            let itemobj=_.findWhere(this.vendorHeaderList,{value:itemdata.value});
+            if(_.isEmpty(itemobj)){
+              this.vendorHeaderList.push(itemdata);
+            }
+
+          }
+          else{
+            this.vendorHeaderList.push(itemdata);
+          }
+
+        });
+      }
+
+    });
+  }
+}
+else{
+  this.vendorOptions.push(vendorarr);
+}
+
+        obj3["8Vendor"]=vendorarr && vendorarr[0] && vendorarr[0].value && vendorarr[0].value.toString();
+
+
+// obj3["8Vendor"]="1";
 // console.log("price iss iss3",obj.price);
 
 this.stationaryTableData.push(obj3);
 this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
 
-let obj2={subcategory:obj.id.toString(), value: obj.price, unit: "1",remarks:"",configuration:obj.configuration};
+let obj2={subcategory:obj.id.toString(), value: obj.price, unit: "1",remarks:"",configuration:obj.configuration,vendor:vendorarr && vendorarr[0] && vendorarr[0].value && vendorarr[0].value.toString()};
 this.stationaryApiData.push(obj2);
       }
       

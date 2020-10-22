@@ -416,7 +416,7 @@
                           </b>    
                           
 
-                          <p-dropdown *ngIf='(itemdata.key=="8Vendor") && displayItemVendor' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" [autoWidth]="true" appendTo="body"></p-dropdown>
+                          <p-dropdown *ngIf='(itemdata.key=="8Vendor") && displayItemVendor' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" (onChange)="onVendorNonItemChange($event.value,i)" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" [autoWidth]="true" appendTo="body"></p-dropdown>
                           
                         </span>
   
@@ -557,7 +557,7 @@
                   <div class="opmhj" [ngClass]="showLevel && showFinanceLevel && showProjectField?'col-md-3':'col-md-4'" *ngIf="displayItemVendor">
                     <label class="dynamic-label" for="vendorcode">Vendor</label>
                     <p-dropdown id="vendorcode" appendTo="body" filter="true"
-                       placeholder="Choose" [options]="vendorList" [(ngModel)]="costAdminVendorCode"></p-dropdown> 
+                       placeholder="Choose" (onChange)="onVendorNonHeaderChange($event.value)" [options]="vendorHeaderList" [(ngModel)]="VendorHeaderCode"></p-dropdown> 
                 </div>
               <div [ngClass]="displayItemVendor && showFinanceLevel && showProjectField?'col-md-3':'col-md-4'" *ngIf="showLevel">
                 <label class="dynamic-label" for="businessLevel">Business Level<span class="star">*</span> </label>
