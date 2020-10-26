@@ -751,7 +751,10 @@ this.apiData=[];
 
           });
 
-        
+          if(response.result[2] && response.result[2][0] && response.result[2][0].vendor_id){
+            this.VendorHeaderCode=response.result[2][0].vendor_id && response.result[2][0].vendor_id.toString();
+            
+          }
 
           console.log("arrow data",this.arrowData);
           
@@ -953,11 +956,7 @@ this.apiData=[];
                 this.pendingStationary=true;
 
                 if(response.result[1] && response.result[1][1] && response.result[1][1].approvar_level_name=="COST ADMIN 2" && response.result[1][1].approval_status_name=="Pending"){
-                  this.displayItemVendor=true;
-                  if(response.result[2] && response.result[2][0] && response.result[2][0].vendor_id){
-                    this.VendorHeaderCode=response.result[2][0].vendor_id && response.result[2][0].vendor_id.toString();
-                    
-                  }
+                  this.displayItemVendor=true;                  
                   if(this.showProjectField){
                     this.disableInfraProject=false;
                   }

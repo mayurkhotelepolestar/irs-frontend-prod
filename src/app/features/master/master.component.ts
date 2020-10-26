@@ -1126,6 +1126,7 @@ onFormSubmit(){
             if(res.result && res.result && !res.result.length){
               this.toaster.showToaster('success','File uploaded successfully');
               this.propertyAttachments=[];
+              this.displayMapper=false;
               this.assignFormArray('sub_category');
             }
             else if(res.result && res.result && res.result.length){
