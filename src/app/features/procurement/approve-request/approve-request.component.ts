@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { GlobalService } from 'src/app/core/services/global/global.service';
 import { Router } from '@angular/router';
 import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
@@ -7,6 +7,7 @@ import * as _ from 'underscore';
 import * as moment from 'moment';
 import { IndianCurrency } from 'src/app/shared/pipe/indianCurrency.pipe';
 import { AuthService } from 'src/app/core/services/auth/auth.service';
+import { Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-approve-request',
@@ -35,12 +36,27 @@ export class ApproveRequestComponent implements OnInit {
   tabledataOrder:any=[];
   tabledataErp:any=[];
   actionOptions=[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
-  actionTrackOptions=[{ icon: 'far fa-eye', label: 'Resend Email',color:'rgb(247 107 144)'}];
+  actionTrackOptions=[{ icon: 'fa fa-check-circle', label: 'Resend Email',color:'rgb(148, 211, 172)'}];
   allowedFormats: any[] = ['pdf','jpeg','png','jpg','doc','docx'];
   itemsActionOptions=[{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}];
   fileDetails:string="Browse/click on plus button for attachment";
   apihitting:boolean=false;
   apihitting2:boolean=false;
+
+  displayVendorDialog:boolean=false;
+  apihittingVendor:boolean=false;
+  @ViewChild('formEmail') formEmail:any;
+  formEmailArr: any[]=[
+    {
+      label: 'Vendor',
+      placeholder: 'Vendor',
+      control_name: 'vendor_id',
+      inputType: 'multi-select',
+      options:[],
+      validations: [Validators.required],
+      field_width: 'col-md-12'
+    }
+  ];
   
   constructor(private globalService: GlobalService,
     private router: Router,private indCur:IndianCurrency,
@@ -164,9 +180,8 @@ export class ApproveRequestComponent implements OnInit {
   }
 
   getTableDataTrack(){
-    let obj={status:1};
     return new Promise((resolve,reject)=>{
-      this.globalService.getRequest('procurement/getApproverData',obj).subscribe(
+      this.globalService.getRequest('procurement/approve-request-data',{}).subscribe(
       (response:any)=>{    
         if(response && response.sc==1 && response.result && response.result.length){ 
           _.each(response.result,item =>{
@@ -224,6 +239,8 @@ export class ApproveRequestComponent implements OnInit {
   }
   
   onActionClick(event){    
+    console.log("event iss",event);
+    
     if (event && event.action && event.action.label == 'View Request') {
       if(event.rowData && event.rowData.categoryname=="ERP"){
         let id = window.btoa(event.rowData.id);
@@ -238,8 +255,40 @@ export class ApproveRequestComponent implements OnInit {
       }      
     }
     else if(event && event.action && event.action.label == 'Resend Email'){
-
+      // this.displayVendorDialog=true;
+      let headerId=event.rowData && event.rowData.header_id;
+      console.log("headerId iss",headerId);
+      this.getVendorUsingHeaderId(headerId);
+      
     }
+  }
+
+  getVendorUsingHeaderId(headerId){
+    return new Promise((resolve,reject)=>{
+      this.globalService.getRequest('procurement/vendor-on-request',{header_id:headerId}).subscribe(
+      (response:any)=>{    
+        if(response && response.sc==1 && response.result && response.result.length){ 
+          _.each(response.result, item => {
+            item.value = item.vendor_id && item.vendor_id.toString();
+            item.label = item.vendor_name+" ("+item.subcategory_name+")";
+          });
+          let options = JSON.parse(JSON.stringify(response.result));
+          this.formEmailArr[_.findIndex(this.formEmailArr, { control_name: 'vendor_id' })].options = options;
+          this.displayVendorDialog=true;
+        }
+        else{
+          this.displayVendorDialog=false;
+          this.toasterService.showToaster('error','No vendors available');
+        }
+        
+        resolve();
+      },
+      (error:any)=>{
+        reject();
+      }
+    )
+   });
+    
   }
 
   onErpActionClick(event){
@@ -288,6 +337,18 @@ export class ApproveRequestComponent implements OnInit {
   onApproveRejectClick(status){
     this.itemsDisplay=false;
 
+  }
+
+  onCancelClick(){
+    this.displayVendorDialog=false;
+    this.formEmail.isFormInvalid = false;
+    this.formEmail && this.formEmail.newForm && this.formEmail.newForm.reset();
+  }
+
+  onResendClick(){
+    this.displayVendorDialog=false;
+    this.formEmail.isFormInvalid = false;
+    this.formEmail && this.formEmail.newForm && this.formEmail.newForm.reset();
   }
 
   getTable() {
@@ -465,6 +526,10 @@ export class ApproveRequestComponent implements OnInit {
         },  
         {
           label: 'Approved date',
+          columnKeyLabel: 'updated_at',      
+        },      
+        {
+          label: 'Email Trigger date',
           columnKeyLabel: 'updated_at',      
         },     
       ];

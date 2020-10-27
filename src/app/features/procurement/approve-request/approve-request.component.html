@@ -67,6 +67,25 @@
     </div>
 </div>
 
+
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="displayVendorDialog" header="Resend Email" [modal]="true" [responsive]="true"
+    [style]="{width: '400px', minWidth: '200px'}" [contentStyle]="{'max-height':'350px'}" (onHide)="onCancelClick()">
+    <app-dynamic-form #formEmail [formField]="formEmailArr" class="form-dynamic">
+    </app-dynamic-form>
+    
+    <div class="custom-btn-btm">
+      <button type="button" (click)="apihittingVendor?'':onResendClick();" class="main-btn">
+        <i *ngIf="apihittingVendor" class="fas fa-circle-notch fa-spin"></i> {{apihittingVendor?'':'Resend'}}
+      </button> 
+        
+      <button type="button" class="cancel-btn" (click)="onCancelClick()" class="cancel-btn"> Cancel
+      </button>
+    </div>
+
+
+</p-dialog>
+
+
 <!-- 
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="itemsDisplay" header="Items" [modal]="true" [responsive]="true" [style]="{width: '800px', minWidth: '200px'}">
 
