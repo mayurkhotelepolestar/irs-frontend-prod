@@ -21,6 +21,11 @@
                 data-toggle="tab" href="#erp" role="tab" aria-controls="profile" aria-selected="false"
                 [ngClass]="{'active show': tabIndex==2}">Pending ERP Access</a>
         </li> -->
+        <li class="nav-item">
+          <a class="nav-link" (click)="tabIndex=4;tabledataTrack=null;getTableDataTrack()" id="profile-tab"
+              data-toggle="tab" href="#track" role="tab" aria-controls="profile" aria-selected="false"
+              [ngClass]="{'active show': tabIndex==4}">Order Tracking</a>
+      </li>
     </ul>
 </div>
     <div class="tab-content" id="myTabContent" style="margin-top: 8px;">
@@ -48,6 +53,13 @@
             [ngClass]="{' in active show': tabIndex==2}" >
 
             <app-dynamic-table class="user" [columns]="tableColumnErpArr" *ngIf="tabIndex==2" [actionOptions]="actionOptions" (onActionClick)="onErpActionClick($event)" [data]="tabledataErp" [isFilterRow]="true" class="master"></app-dynamic-table>
+
+        </div>
+
+        <div class="tab-pane fade" id="track" role="tabpanel" aria-labelledby="home-tab"
+            [ngClass]="{' in active show': tabIndex==4}" >
+
+            <app-dynamic-table class="user" [columns]="tableColumnTrackArr" *ngIf="tabIndex==4" [actionOptions]="actionTrackOptions" (onActionClick)="onActionClick($event)" [data]="tabledataTrack" [isFilterRow]="true" class="master"></app-dynamic-table>
 
         </div>
 

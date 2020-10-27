@@ -18,6 +18,7 @@ export class ApproveRequestComponent implements OnInit {
   approverRemark:any;
   tableColumnArr:any=[];
   tableColumnAllArr:any=[];
+  tableColumnTrackArr:any=[];
   tableColumnArrOrder:any=[];
   tableColumnErpArr:any=[];
   raisedByUserHeader:any=[];
@@ -30,9 +31,11 @@ export class ApproveRequestComponent implements OnInit {
   tabIndex:number=0;
   tabledata: any=[];
   tabledataAll:any=[];
+  tabledataTrack:any=[];
   tabledataOrder:any=[];
   tabledataErp:any=[];
   actionOptions=[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
+  actionTrackOptions=[{ icon: 'far fa-eye', label: 'Resend Email',color:'rgb(247 107 144)'}];
   allowedFormats: any[] = ['pdf','jpeg','png','jpg','doc','docx'];
   itemsActionOptions=[{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}];
   fileDetails:string="Browse/click on plus button for attachment";
@@ -160,6 +163,33 @@ export class ApproveRequestComponent implements OnInit {
    });
   }
 
+  getTableDataTrack(){
+    let obj={status:1};
+    return new Promise((resolve,reject)=>{
+      this.globalService.getRequest('procurement/getApproverData',obj).subscribe(
+      (response:any)=>{    
+        if(response && response.sc==1 && response.result && response.result.length){ 
+          _.each(response.result,item =>{
+            item["typename"]=item.type==1?"Standard":"Non-Standard";
+            item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
+            item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+            item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);          
+        }); 
+        this.tabledataTrack=response.result;
+        }
+        else 
+        {
+          this.tabledataTrack = [];
+        }
+        resolve();
+      },
+      (error:any)=>{
+        reject();
+      }
+    )
+   });
+  }
+
   onItemActionClick(event){
     if (event && event.action && event.action.label == 'Remove Item') {
       
@@ -206,6 +236,9 @@ export class ApproveRequestComponent implements OnInit {
         let userid=window.btoa(event.rowData.raised_by);
         this.router.navigate([`/procurement/approve-request/${id}/${type}/${status}/${userid}`]);      
       }      
+    }
+    else if(event && event.action && event.action.label == 'Resend Email'){
+
     }
   }
 
@@ -388,6 +421,54 @@ export class ApproveRequestComponent implements OnInit {
           columnKeyLabel: 'updated_at',      
         },     
       ];
+
+      this.tableColumnTrackArr=[
+        {
+          label: 'Order ID',
+          columnKeyLabel: 'orderid',
+          filterType: 'input',
+          filterKey: 'searchorderid'  
+        },               
+        {
+          label: 'Requested by',
+          columnKeyLabel: 'name',
+          filterType: 'input',
+          filterKey: 'searchname'  
+        },
+        {
+          label: 'Type',
+          columnKeyLabel: 'typename', 
+          filterType: 'input',
+          filterKey: 'searchtypename'        
+        },  
+        {
+          label: 'Requested date',
+          columnKeyLabel: 'raised_date',      
+        },         
+        {
+          label: 'Total Amount(Rs.)',
+          columnKeyLabel: 'total_amount', 
+          filterType: 'input',
+          filterKey: 'searchtotal_amount'        
+        },           
+        // {
+        //   label: 'Reason',
+        //   columnKeyLabel: 'raise_reason', 
+        //   filterType: 'input',
+        //   filterKey: 'searchraise_reason'        
+        // },
+        {
+          label: 'Current Status',
+          columnKeyLabel: 'approval_status_name', 
+          filterType: 'input',
+          filterKey: 'searchapproval_status_name'        
+        },  
+        {
+          label: 'Approved date',
+          columnKeyLabel: 'updated_at',      
+        },     
+      ];
+
       this.tableColumnErpArr =
       [
         {
