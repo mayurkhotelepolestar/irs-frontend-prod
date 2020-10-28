@@ -45,6 +45,7 @@ export class ApproveRequestComponent implements OnInit {
 
   displayVendorDialog:boolean=false;
   apihittingVendor:boolean=false;
+  orderTrackHeaderId:any;
   @ViewChild('formEmail') formEmail:any;
   formEmailArr: any[]=[
     {
@@ -257,6 +258,7 @@ export class ApproveRequestComponent implements OnInit {
     else if(event && event.action && event.action.label == 'Resend Email'){
       // this.displayVendorDialog=true;
       let headerId=event.rowData && event.rowData.header_id;
+      this.orderTrackHeaderId=headerId;
       console.log("headerId iss",headerId);
       this.getVendorUsingHeaderId(headerId);
       
@@ -346,9 +348,26 @@ export class ApproveRequestComponent implements OnInit {
   }
 
   onResendClick(){
-    this.displayVendorDialog=false;
-    this.formEmail.isFormInvalid = false;
-    this.formEmail && this.formEmail.newForm && this.formEmail.newForm.reset();
+    
+    if(this.formEmail && this.formEmail.newForm && this.formEmail.newForm.valid){
+      this.apihittingVendor = true;
+      this.formEmail.isFormInvalid = false;
+      let vendorid=this.formEmail.newForm && this.formEmail.newForm.value && this.formEmail.newForm.value.vendor_id && this.formEmail.newForm.value.vendor_id.toString();
+      this.globalService.postRequest('procurement/resend-mail',{header_id:this.orderTrackHeaderId,vendor:vendorid}).subscribe(
+        (res:any)=>{
+          this.apihittingVendor = false;
+          if(res && res.sc==1){
+            this.toasterService.showToaster('success',"Mail sent successfully");
+            this.displayVendorDialog = false;            
+            this.getTableDataTrack();
+          }
+        },
+        err=>this.apihittingVendor = false
+      )
+    }
+    else{
+      this.formEmail.isFormInvalid = true;
+    }
   }
 
   getTable() {

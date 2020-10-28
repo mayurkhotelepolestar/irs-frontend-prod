@@ -54,6 +54,7 @@
             <tr>
                 <th *ngFor="let item of tableHeader;">
                     {{item}}
+                    <input type="checkbox" style="vertical-align: sub;padding-left: 10px;" *ngIf="item=='Vendor'" title="set to default" (change)="onVendorDefaultChange($event)" [(ngModel)]="defaultVendorChecked" [disabled]="defaultVendorChecked"> 
                 </th>
                 
             </tr>
@@ -188,14 +189,7 @@
     
       <div *ngIf="viewType == 1" style="width: 100%; margin-top: 15px;">
         <div class="row">
-          <div [ngClass]="(isCurrentcostAdmin || isItHead) && !reviewCompleted?'col-md-12':'col-md-12'">
-            
-        <div class="dynamic-common-form">
-            <label class="dynamic-label" for="remarks">Approver's Remark <span class="star">*</span> </label>
-            <textarea id="remarks" rows="6" [disabled]="reviewCompleted" [(ngModel)]="standardReason"></textarea>
-            <span *ngIf="standardReasonRequired && !standardReason" style="color: #c02f24;font-size: 11px;">Approver's Remark is mandatory</span>
-        </div>
-      </div>
+          
     
         <!-- <div class="col-md-4 opmhj" *ngIf="(isCurrentcostAdmin || (isItHead && costAdminVendorCode)) && !reviewCompleted">
           <div>
@@ -205,14 +199,7 @@
                
           </div>
         </div> -->
-
-        
-        <div class="col-md-4 opmhj" *ngIf="displayItemVendor">
-            <label class="dynamic-label" for="vendorcode">Vendor</label>
-            <p-dropdown id="vendorcode" appendTo="body" filter="true"
-               placeholder="Choose" [options]="vendorHeaderList" (onChange)="onVendorHeaderChange($event.value)" [(ngModel)]="VendorHeaderCode"></p-dropdown> 
-        </div>
-    
+           
           <div class="col-md-4 opmhj" *ngIf="(isCurrentcostAdmin || (isItHead && costAdminGLCode)) && !reviewCompleted">
           <div>
             <label class="dynamic-label" for="glcode">GL Code
@@ -229,6 +216,21 @@
           <p-dropdown [disabled]="reviewCompleted || isItHead" placeholder="Select Project" id="project" class="fill-timesheet" filter="true" [options]="projectOptions" [(ngModel)]="project" [autoWidth]="true" appendTo="body"></p-dropdown>
         </div>
         </div>
+
+        <div class="col-md-4 opmhj" *ngIf="displayItemVendor">
+          <label class="dynamic-label" for="vendorcode">Vendor</label>
+          <p-dropdown id="vendorcode" appendTo="body" filter="true"
+             placeholder="Choose" [options]="vendorHeaderList" (onChange)="onVendorHeaderChange($event.value)" [(ngModel)]="VendorHeaderCode"></p-dropdown> 
+      </div>
+
+      <div [ngClass]="(isCurrentcostAdmin || isItHead) && !reviewCompleted?'col-md-12':'col-md-12'" style="margin-top: 20px;">
+            
+        <div class="dynamic-common-form">
+            <label class="dynamic-label" for="remarks">Approver's Remark <span class="star">*</span> </label>
+            <textarea id="remarks" rows="6" [disabled]="reviewCompleted" [(ngModel)]="standardReason"></textarea>
+            <span *ngIf="standardReasonRequired && !standardReason" style="color: #c02f24;font-size: 11px;">Approver's Remark is mandatory</span>
+        </div>
+      </div>
         
       </div>
     </div>
