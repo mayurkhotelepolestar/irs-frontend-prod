@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { GlobalService } from 'src/app/core/services/global/global.service';
 import { Router } from '@angular/router';
 import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
@@ -7,6 +7,7 @@ import * as _ from 'underscore';
 import * as moment from 'moment';
 import { IndianCurrency } from 'src/app/shared/pipe/indianCurrency.pipe';
 import { AuthService } from 'src/app/core/services/auth/auth.service';
+import { Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-approve-request',
@@ -18,6 +19,7 @@ export class ApproveRequestComponent implements OnInit {
   approverRemark:any;
   tableColumnArr:any=[];
   tableColumnAllArr:any=[];
+  tableColumnTrackArr:any=[];
   tableColumnArrOrder:any=[];
   tableColumnErpArr:any=[];
   raisedByUserHeader:any=[];
@@ -30,14 +32,32 @@ export class ApproveRequestComponent implements OnInit {
   tabIndex:number=0;
   tabledata: any=[];
   tabledataAll:any=[];
+  tabledataTrack:any=[];
   tabledataOrder:any=[];
   tabledataErp:any=[];
   actionOptions=[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
+  actionTrackOptions=[{ icon: 'fa fa-eye', label: 'Resend Email',color:'rgb(121, 172, 228)'}];
   allowedFormats: any[] = ['pdf','jpeg','png','jpg','doc','docx'];
   itemsActionOptions=[{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}];
   fileDetails:string="Browse/click on plus button for attachment";
   apihitting:boolean=false;
   apihitting2:boolean=false;
+
+  displayVendorDialog:boolean=false;
+  apihittingVendor:boolean=false;
+  orderTrackHeaderId:any;
+  @ViewChild('formEmail') formEmail:any;
+  formEmailArr: any[]=[
+    {
+      label: 'Vendor',
+      placeholder: 'Vendor',
+      control_name: 'vendor_id',
+      inputType: 'multi-select',
+      options:[],
+      validations: [Validators.required],
+      field_width: 'col-md-12'
+    }
+  ];
   
   constructor(private globalService: GlobalService,
     private router: Router,private indCur:IndianCurrency,
@@ -160,6 +180,33 @@ export class ApproveRequestComponent implements OnInit {
    });
   }
 
+  getTableDataTrack(){
+    return new Promise((resolve,reject)=>{
+      this.globalService.getRequest('procurement/approve-request-data',{}).subscribe(
+      (response:any)=>{    
+        if(response && response.sc==1 && response.result && response.result.length){ 
+          _.each(response.result,item =>{
+            item["typename"]=item.type==1?"Standard":"Non-Standard";
+            item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
+            item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+            item.vendor_mail_time=item.vendor_mail_time && moment(item.vendor_mail_time).format("DD-MMM-YYYY HH:mm:ss");            
+            item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);          
+        }); 
+        this.tabledataTrack=response.result;
+        }
+        else 
+        {
+          this.tabledataTrack = [];
+        }
+        resolve();
+      },
+      (error:any)=>{
+        reject();
+      }
+    )
+   });
+  }
+
   onItemActionClick(event){
     if (event && event.action && event.action.label == 'Remove Item') {
       
@@ -194,6 +241,8 @@ export class ApproveRequestComponent implements OnInit {
   }
   
   onActionClick(event){    
+    console.log("event iss",event);
+    
     if (event && event.action && event.action.label == 'View Request') {
       if(event.rowData && event.rowData.categoryname=="ERP"){
         let id = window.btoa(event.rowData.id);
@@ -207,6 +256,42 @@ export class ApproveRequestComponent implements OnInit {
         this.router.navigate([`/procurement/approve-request/${id}/${type}/${status}/${userid}`]);      
       }      
     }
+    else if(event && event.action && event.action.label == 'Resend Email'){
+      // this.displayVendorDialog=true;
+      let headerId=event.rowData && event.rowData.header_id;
+      this.orderTrackHeaderId=headerId;
+      console.log("headerId iss",headerId);
+      this.getVendorUsingHeaderId(headerId);
+      
+    }
+  }
+
+  getVendorUsingHeaderId(headerId){
+    return new Promise((resolve,reject)=>{
+      this.globalService.getRequest('procurement/vendor-on-request',{header_id:headerId}).subscribe(
+      (response:any)=>{    
+        if(response && response.sc==1 && response.result && response.result.length){ 
+          _.each(response.result, item => {
+            item.value = item.vendor_id && item.vendor_id.toString();
+            item.label = item.vendor_name+" ("+item.subcategory_name+")";
+          });
+          let options = JSON.parse(JSON.stringify(response.result));
+          this.formEmailArr[_.findIndex(this.formEmailArr, { control_name: 'vendor_id' })].options = options;
+          this.displayVendorDialog=true;
+        }
+        else{
+          this.displayVendorDialog=false;
+          this.toasterService.showToaster('error','No vendors available');
+        }
+        
+        resolve();
+      },
+      (error:any)=>{
+        reject();
+      }
+    )
+   });
+    
   }
 
   onErpActionClick(event){
@@ -255,6 +340,35 @@ export class ApproveRequestComponent implements OnInit {
   onApproveRejectClick(status){
     this.itemsDisplay=false;
 
+  }
+
+  onCancelClick(){
+    this.displayVendorDialog=false;
+    this.formEmail.isFormInvalid = false;
+    this.formEmail && this.formEmail.newForm && this.formEmail.newForm.reset();
+  }
+
+  onResendClick(){
+    
+    if(this.formEmail && this.formEmail.newForm && this.formEmail.newForm.valid){
+      this.apihittingVendor = true;
+      this.formEmail.isFormInvalid = false;
+      let vendorid=this.formEmail.newForm && this.formEmail.newForm.value && this.formEmail.newForm.value.vendor_id && this.formEmail.newForm.value.vendor_id.toString();
+      this.globalService.postRequest('procurement/resend-mail',{header_id:this.orderTrackHeaderId,vendor:vendorid}).subscribe(
+        (res:any)=>{
+          this.apihittingVendor = false;
+          if(res && res.sc==1){
+            this.toasterService.showToaster('success',"Mail sent successfully");
+            this.displayVendorDialog = false;            
+            this.getTableDataTrack();
+          }
+        },
+        err=>this.apihittingVendor = false
+      )
+    }
+    else{
+      this.formEmail.isFormInvalid = true;
+    }
   }
 
   getTable() {
@@ -388,6 +502,58 @@ export class ApproveRequestComponent implements OnInit {
           columnKeyLabel: 'updated_at',      
         },     
       ];
+
+      this.tableColumnTrackArr=[
+        {
+          label: 'Order ID',
+          columnKeyLabel: 'orderid',
+          filterType: 'input',
+          filterKey: 'searchorderid'  
+        },               
+        {
+          label: 'Requested by',
+          columnKeyLabel: 'name',
+          filterType: 'input',
+          filterKey: 'searchname'  
+        },
+        {
+          label: 'Type',
+          columnKeyLabel: 'typename', 
+          filterType: 'input',
+          filterKey: 'searchtypename'        
+        },  
+        {
+          label: 'Requested date',
+          columnKeyLabel: 'raised_date',      
+        },         
+        {
+          label: 'Total Amount(Rs.)',
+          columnKeyLabel: 'total_amount', 
+          filterType: 'input',
+          filterKey: 'searchtotal_amount'        
+        },           
+        // {
+        //   label: 'Reason',
+        //   columnKeyLabel: 'raise_reason', 
+        //   filterType: 'input',
+        //   filterKey: 'searchraise_reason'        
+        // },
+        {
+          label: 'Current Status',
+          columnKeyLabel: 'approval_status_name', 
+          filterType: 'input',
+          filterKey: 'searchapproval_status_name'        
+        },  
+        {
+          label: 'Approved date',
+          columnKeyLabel: 'updated_at',      
+        },      
+        {
+          label: 'Email Trigger date',
+          columnKeyLabel: 'vendor_mail_time',      
+        },     
+      ];
+
       this.tableColumnErpArr =
       [
         {

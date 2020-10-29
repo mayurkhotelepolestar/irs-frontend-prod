@@ -2711,6 +2711,27 @@ this.stationaryApiData.push(obj2);
     this.historyDisplay = true;
   }
 
+  defaultVendorChecked:boolean=false;
+  onVendorDefaultChange(event){
+    
+  if(this.defaultVendorChecked){
+    
+    return new Promise((resolve, reject) => {
+      this.globalService.postRequest('procurement/reset-vendor',{header_id:this.id}).subscribe(
+        (response: any) => {
+          this.getApproveforRaisedDataById();
+          resolve();
+        },
+        (error: any) => {
+          // this.apihitting = false;
+          // this.apihitting2 = false;
+          reject();
+        }
+      )
+    });
+  }
+  }
+
   ngOnDestroy(){
     if(this.headerSub)
       this.headerSub.unsubscribe();
