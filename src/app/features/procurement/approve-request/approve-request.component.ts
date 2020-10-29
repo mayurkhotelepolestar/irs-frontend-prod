@@ -36,7 +36,7 @@ export class ApproveRequestComponent implements OnInit {
   tabledataOrder:any=[];
   tabledataErp:any=[];
   actionOptions=[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
-  actionTrackOptions=[{ icon: 'fa fa-check-circle', label: 'Resend Email',color:'rgb(148, 211, 172)'}];
+  actionTrackOptions=[{ icon: 'fa fa-eye', label: 'Resend Email',color:'rgb(121, 172, 228)'}];
   allowedFormats: any[] = ['pdf','jpeg','png','jpg','doc','docx'];
   itemsActionOptions=[{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}];
   fileDetails:string="Browse/click on plus button for attachment";
@@ -189,6 +189,7 @@ export class ApproveRequestComponent implements OnInit {
             item["typename"]=item.type==1?"Standard":"Non-Standard";
             item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
             item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+            item.vendor_mail_time=item.vendor_mail_time && moment(item.vendor_mail_time).format("DD-MMM-YYYY HH:mm:ss");            
             item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);          
         }); 
         this.tabledataTrack=response.result;
@@ -549,7 +550,7 @@ export class ApproveRequestComponent implements OnInit {
         },      
         {
           label: 'Email Trigger date',
-          columnKeyLabel: 'updated_at',      
+          columnKeyLabel: 'vendor_mail_time',      
         },     
       ];
 
