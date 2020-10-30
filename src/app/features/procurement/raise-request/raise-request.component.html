@@ -54,7 +54,8 @@
             <tr>
                 <th *ngFor="let item of tableHeader;">
                     {{item}}
-                    <input type="checkbox" style="vertical-align: sub;padding-left: 10px;" *ngIf="item=='Vendor'" title="set to default" (change)="onVendorDefaultChange($event)" [(ngModel)]="defaultVendorChecked" [disabled]="defaultVendorChecked"> 
+                    <input type="checkbox" style="vertical-align: sub;padding-left: 10px;" *ngIf="item=='Vendor'" title="reset to default" (change)="onVendorDefaultChange($event)" [(ngModel)]="defaultVendorChecked" [disabled]="defaultVendorChecked"> 
+                    <span style="padding-left: 1px;" *ngIf="item=='Vendor'">Reset</span>
                 </th>
                 
             </tr>

@@ -555,6 +555,7 @@ console.log("sselisd iss",selid);
     // let selid=_.findWhere(selOption,{value:vendorid && vendorid.toString()}).id;
     // console.log("selid iss",selid);
     
+  this.defaultVendorChecked=false;
     return new Promise((resolve, reject) => {
       this.globalService.postRequest('procurement/update-vendor',{"id": idarr.toString(),"vendor": vendorid}).subscribe(
         (response: any) => {
@@ -590,6 +591,7 @@ console.log("vendor changes",vendorid,index);
 let selOption=this.vendorOptions[index];
 console.log("selOption iss",selOption);
 if(selOption && selOption.length){
+  this.defaultVendorChecked=false;
   let selid=_.findWhere(selOption,{value:vendorid && vendorid.toString()}).id;
   console.log("selid iss",selid);
   

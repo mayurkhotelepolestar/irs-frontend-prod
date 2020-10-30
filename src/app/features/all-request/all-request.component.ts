@@ -33,7 +33,8 @@ export class AllRequestComponent implements OnInit {
       control_name: 'fromdate',
       inputType: 'datepicker',
       validations: [],
-      initial_value:new Date(moment().subtract(1, 'months').startOf('month').format('YYYY-MM-DD hh:mm')),
+      // initial_value:new Date(moment().subtract(1, 'months').startOf('month').format('YYYY-MM-DD hh:mm')),
+      initial_value:new Date(moment().startOf('month').format('YYYY-MM-DD hh:mm')),
       field_width: 'col-md-2'
     },
     {
@@ -42,7 +43,7 @@ export class AllRequestComponent implements OnInit {
       control_name: 'todate',
       inputType: 'datepicker',
       validations: [],
-      initial_value:new Date(moment().subtract(1, 'months').endOf('month').format('YYYY-MM-DD hh:mm')),
+      initial_value:new Date(moment().format('YYYY-MM-DD hh:mm')),
       field_width: 'col-md-2'
     },
     {
