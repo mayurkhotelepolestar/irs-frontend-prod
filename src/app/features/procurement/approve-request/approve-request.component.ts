@@ -36,7 +36,7 @@ export class ApproveRequestComponent implements OnInit {
   tabledataOrder:any=[];
   tabledataErp:any=[];
   actionOptions=[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
-  actionTrackOptions=[{ icon: 'fa fa-redo', label: 'Resend Email',color:'rgb(236 122 154)'}];
+  actionTrackOptions=[{ icon: 'fa fa-redo', label: 'Resend Email',color:'rgb(232, 157, 162)'}];
   allowedFormats: any[] = ['pdf','jpeg','png','jpg','doc','docx'];
   itemsActionOptions=[{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}];
   fileDetails:string="Browse/click on plus button for attachment";
