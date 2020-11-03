@@ -303,6 +303,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
   displayItemVendor:any=false;
   isInfraSubCatVendor:any=false;
+  isSuspendRequest:boolean=false;
   // vendorOptions:any=[[{label:"vendor1",value:"1"},{label:"vendor11",value:"11"}],[{label:"vendor2",value:"1"},{label:"vendor22",value:"22"}],[{label:"vendor3",value:"1"},{label:"vendor33",value:"33"}],[{label:"vendor4",value:"1"},{label:"vendor44",value:"44"}]];
   vendorOptions:any=[];
   vendorOrgOptions:any=[];
@@ -356,6 +357,15 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         }  
         else if(url && url[0].path == "view-request")
         {
+          this.showUserView=true;
+          console.log("url view iss",url);
+          this.showArrowData=true;
+          this.getRaisedDataById();
+
+        }   
+        else if(url && url[0].path == "suspend-request")
+        {
+          this.isSuspendRequest=true;
           this.showUserView=true;
           console.log("url view iss",url);
           this.showArrowData=true;
@@ -2614,7 +2624,14 @@ this.stationaryApiData.push(obj2);
     }
   }
 
+  onSuspendFormSubmit(){
+    this.router.navigate([`/deactivate-request`]);
+  }
+
   onCancelClick(){
+    if(this.isSuspendRequest)
+    this.router.navigate([`/deactivate-request`]);
+    else
     this.router.navigate([`/procurement`]);
   }
 

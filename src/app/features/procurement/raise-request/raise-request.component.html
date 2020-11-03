@@ -828,6 +828,7 @@
 
 
   <div class="custom-btn-btm">
+    <button type="button" *ngIf="isSuspendRequest" (click)="apihitting?'':onSuspendFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Suspend'}} </button> 
     <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
    </div>
   
@@ -1075,6 +1076,7 @@
 
 
   <div class="custom-btn-btm">
+    <button type="button" *ngIf="isSuspendRequest" (click)="apihitting?'':onSuspendFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Suspend'}} </button> 
     <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
    </div>
 
