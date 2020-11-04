@@ -36,7 +36,7 @@ export class ApproveRequestComponent implements OnInit {
   tabledataOrder:any=[];
   tabledataErp:any=[];
   actionOptions=[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
-  actionTrackOptions=[{ icon: 'fa fa-eye', label: 'Resend Email',color:'rgb(121, 172, 228)'}];
+  actionTrackOptions=[{ icon: 'fa fa-redo', label: 'Resend Email',color:'rgb(232, 157, 162)'}];
   allowedFormats: any[] = ['pdf','jpeg','png','jpg','doc','docx'];
   itemsActionOptions=[{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}];
   fileDetails:string="Browse/click on plus button for attachment";
@@ -503,7 +503,11 @@ export class ApproveRequestComponent implements OnInit {
         },     
       ];
 
-      this.tableColumnTrackArr=[
+      this.tableColumnTrackArr=[     
+        {
+          label: 'Email Trigger date',
+          columnKeyLabel: 'vendor_mail_time',      
+        }, 
         {
           label: 'Order ID',
           columnKeyLabel: 'orderid',
@@ -516,16 +520,16 @@ export class ApproveRequestComponent implements OnInit {
           filterType: 'input',
           filterKey: 'searchname'  
         },
-        {
-          label: 'Type',
-          columnKeyLabel: 'typename', 
-          filterType: 'input',
-          filterKey: 'searchtypename'        
-        },  
-        {
-          label: 'Requested date',
-          columnKeyLabel: 'raised_date',      
-        },         
+        // {
+        //   label: 'Type',
+        //   columnKeyLabel: 'typename', 
+        //   filterType: 'input',
+        //   filterKey: 'searchtypename'        
+        // },  
+        // {
+        //   label: 'Requested date',
+        //   columnKeyLabel: 'raised_date',      
+        // },         
         {
           label: 'Total Amount(Rs.)',
           columnKeyLabel: 'total_amount', 
@@ -547,10 +551,6 @@ export class ApproveRequestComponent implements OnInit {
         {
           label: 'Approved date',
           columnKeyLabel: 'updated_at',      
-        },      
-        {
-          label: 'Email Trigger date',
-          columnKeyLabel: 'vendor_mail_time',      
         },     
       ];
 

@@ -203,7 +203,7 @@
           <ng-template pTemplate="frozenheader">
             <tr>
               <th *ngIf="((actionOptions && actionOptions.length) || isRowWiseActionOptions) && !isVariableHeight"
-                style="height: 32px;width: 6em;">Action</th>
+                style="height: 32px;width: 6em;">{{actionHeaderLabel?actionHeaderLabel:'Action'}}</th>
               <th style="width: 3em; height: 34px;" *ngIf="isMultipleSelect">
                 <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
               </th>

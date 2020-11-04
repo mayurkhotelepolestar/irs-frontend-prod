@@ -303,6 +303,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
   displayItemVendor:any=false;
   isInfraSubCatVendor:any=false;
+  isSuspendRequest:boolean=false;
   // vendorOptions:any=[[{label:"vendor1",value:"1"},{label:"vendor11",value:"11"}],[{label:"vendor2",value:"1"},{label:"vendor22",value:"22"}],[{label:"vendor3",value:"1"},{label:"vendor33",value:"33"}],[{label:"vendor4",value:"1"},{label:"vendor44",value:"44"}]];
   vendorOptions:any=[];
   vendorOrgOptions:any=[];
@@ -356,6 +357,15 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         }  
         else if(url && url[0].path == "view-request")
         {
+          this.showUserView=true;
+          console.log("url view iss",url);
+          this.showArrowData=true;
+          this.getRaisedDataById();
+
+        }   
+        else if(url && url[0].path == "suspend-request")
+        {
+          this.isSuspendRequest=true;
           this.showUserView=true;
           console.log("url view iss",url);
           this.showArrowData=true;
@@ -555,6 +565,7 @@ console.log("sselisd iss",selid);
     // let selid=_.findWhere(selOption,{value:vendorid && vendorid.toString()}).id;
     // console.log("selid iss",selid);
     
+  this.defaultVendorChecked=false;
     return new Promise((resolve, reject) => {
       this.globalService.postRequest('procurement/update-vendor',{"id": idarr.toString(),"vendor": vendorid}).subscribe(
         (response: any) => {
@@ -590,6 +601,7 @@ console.log("vendor changes",vendorid,index);
 let selOption=this.vendorOptions[index];
 console.log("selOption iss",selOption);
 if(selOption && selOption.length){
+  this.defaultVendorChecked=false;
   let selid=_.findWhere(selOption,{value:vendorid && vendorid.toString()}).id;
   console.log("selid iss",selid);
   
@@ -2612,7 +2624,14 @@ this.stationaryApiData.push(obj2);
     }
   }
 
+  onSuspendFormSubmit(){
+    this.router.navigate([`/deactivate-request`]);
+  }
+
   onCancelClick(){
+    if(this.isSuspendRequest)
+    this.router.navigate([`/deactivate-request`]);
+    else
     this.router.navigate([`/procurement`]);
   }
 

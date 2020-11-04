@@ -54,7 +54,8 @@
             <tr>
                 <th *ngFor="let item of tableHeader;">
                     {{item}}
-                    <input type="checkbox" style="vertical-align: sub;padding-left: 10px;" *ngIf="item=='Vendor'" title="set to default" (change)="onVendorDefaultChange($event)" [(ngModel)]="defaultVendorChecked" [disabled]="defaultVendorChecked"> 
+                    <input type="checkbox" style="vertical-align: sub;padding-left: 10px;" *ngIf="item=='Vendor'" title="reset to default" (change)="onVendorDefaultChange($event)" [(ngModel)]="defaultVendorChecked" [disabled]="defaultVendorChecked"> 
+                    <span style="padding-left: 1px;" *ngIf="item=='Vendor'">Reset</span>
                 </th>
                 
             </tr>
@@ -827,6 +828,7 @@
 
 
   <div class="custom-btn-btm">
+    <button type="button" *ngIf="isSuspendRequest" (click)="apihitting?'':onSuspendFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Suspend'}} </button> 
     <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
    </div>
   
@@ -1074,6 +1076,7 @@
 
 
   <div class="custom-btn-btm">
+    <button type="button" *ngIf="isSuspendRequest" (click)="apihitting?'':onSuspendFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Suspend'}} </button> 
     <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
    </div>
 

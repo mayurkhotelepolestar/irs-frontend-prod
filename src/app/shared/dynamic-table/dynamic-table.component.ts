@@ -171,6 +171,9 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
   @Input('isLazyLoadData') isLazyLoadData = false;
   @Input('totalRecords') totalRecords: number;
   @Input('isMultipleSelect') isMultipleSelect = false;
+
+  @Input('actionHeaderLabel') actionHeaderLabel :any;
+
   // @Input('isMassUpdate') isMassUpdate = false;
   // for starting checkbox column
   actionOptions: any[] = [];
