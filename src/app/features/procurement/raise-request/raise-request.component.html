@@ -218,11 +218,17 @@
         </div>
         </div>
 
-        <div class="col-md-4 opmhj" *ngIf="displayItemVendor">
-          <label class="dynamic-label" for="vendorcode">Vendor</label>
-          <p-dropdown id="vendorcode" appendTo="body" filter="true"
-             placeholder="Choose" [options]="vendorHeaderList" (onChange)="onVendorHeaderChange($event.value)" [(ngModel)]="VendorHeaderCode"></p-dropdown> 
+        <div class="col-md-4 opmhj" *ngIf="isApproverItHead">
+          <label class="dynamic-label" for="companycode">Company</label>
+          <p-dropdown id="companycode" appendTo="body" filter="true"
+             placeholder="Choose" [options]="userCompanyOptions" [(ngModel)]="userDefaultCompanyId"></p-dropdown> 
       </div>
+
+      <div class="col-md-4 opmhj" *ngIf="displayItemVendor">
+        <label class="dynamic-label" for="vendorcode">Vendor</label>
+        <p-dropdown id="vendorcode" appendTo="body" filter="true"
+           placeholder="Choose" [options]="vendorHeaderList" (onChange)="onVendorHeaderChange($event.value)" [(ngModel)]="VendorHeaderCode"></p-dropdown> 
+    </div>
 
       <div [ngClass]="(isCurrentcostAdmin || isItHead) && !reviewCompleted?'col-md-12':'col-md-12'" style="margin-top: 20px;">
             
@@ -562,17 +568,24 @@
                     <p-dropdown id="vendorcode" appendTo="body" filter="true"
                        placeholder="Choose" (onChange)="onVendorNonHeaderChange($event.value)" [options]="vendorHeaderList" [(ngModel)]="VendorHeaderCode"></p-dropdown> 
                 </div>
-              <div [ngClass]="displayItemVendor && showFinanceLevel && showProjectField?'col-md-3':'col-md-4'" *ngIf="showLevel">
+
+                <div class="opmhj" [ngClass]="showLevel && showFinanceLevel && showProjectField?'col-md-3':'col-md-4'" *ngIf="isApproverItHead">
+                  <label class="dynamic-label" for="companycode">Company</label>
+                  <p-dropdown id="companycode" appendTo="body" filter="true"
+                     placeholder="Choose" [options]="userCompanyOptions" [(ngModel)]="userDefaultCompanyId"></p-dropdown> 
+              </div>
+
+              <div [ngClass]="(displayItemVendor || isApproverItHead) && showFinanceLevel && showProjectField?'col-md-3':'col-md-4'" *ngIf="showLevel">
                 <label class="dynamic-label" for="businessLevel">Business Level<span class="star">*</span> </label>
                 <p-dropdown [disabled]="reviewCompleted || disablesFinanceLevel" placeholder="Select Business Level" id="businessLevel" class="fill-timesheet" filter="true" [options]="levelOptions" [(ngModel)]="level" [autoWidth]="true" appendTo="body"></p-dropdown>
               </div>
-              <div [ngClass]="showLevel && displayItemVendor && showProjectField?'col-md-3':'col-md-4'" *ngIf="showFinanceLevel">
+              <div [ngClass]="showLevel && (displayItemVendor || isApproverItHead) && showProjectField?'col-md-3':'col-md-4'" *ngIf="showFinanceLevel">
                 <label class="dynamic-label" for="financeLevel">Finance Level
               <!-- <span class="star" *ngIf="!financeLevelNonMandatory">*</span>-->
                 </label>
                 <p-dropdown [disabled]="reviewCompleted || disablesFinanceLevel" placeholder="Select Finance Level" id="financeLevel" class="fill-timesheet" filter="true" [options]="financeLevelOptions" [(ngModel)]="finance_level" [autoWidth]="true" appendTo="body"></p-dropdown>
               </div>
-              <div [ngClass]="showLevel && displayItemVendor && showFinanceLevel?'col-md-3':'col-md-4'" *ngIf="showProjectField">
+              <div [ngClass]="showLevel && (displayItemVendor || isApproverItHead) && showFinanceLevel?'col-md-3':'col-md-4'" *ngIf="showProjectField">
                 <label class="dynamic-label" for="project">Project Name (OU Name # FB ID)<span class="star">*</span> </label>
                 <p-dropdown [disabled]="reviewCompleted || disableInfraProject" placeholder="Select Project" id="project" class="fill-timesheet" filter="true" [options]="projectOptions" [(ngModel)]="project" [autoWidth]="true" appendTo="body"></p-dropdown>
               </div>

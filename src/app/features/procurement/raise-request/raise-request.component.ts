@@ -311,6 +311,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   vendorHeaderList:any=[];
   VendorHeaderCode:any;
 
+  isApproverItHead:boolean=false;
+  userDefaultCompanyId:any;
+  userCompanyOptions:any=[];
+
   constructor(private globalService:GlobalService,private masterService: MasterService,private toasterService:ToasterService,private sweetAlert:SweetAlertService, protected sanitizer: DomSanitizer,private ngxService: NgxUiLoaderService, private router: Router,private route:ActivatedRoute,public authInfo: AuthService,private layout:LayoutComponent) {   
 
     this.ngxService.start();
@@ -436,7 +440,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   getApproveRequestData(){
-    Promise.all([this.getMasterData('sub_category','subcatvendor'),this.getMasterData('infra','subcatvendorinfra')]).then(val =>{    
+    Promise.all([this.getMasterData('sub_category','subcatvendor'),this.getMasterData('infra','subcatvendorinfra'),this.getMasterData('company')]).then(val =>{    
       setTimeout(() => {
         
         this.getApproveforRaisedDataById();
@@ -676,6 +680,16 @@ this.apiData=[];
                 this.displayItemVendor=true;
               }
 
+              if(item.approvar_level_name == 'IT HEAD 1' && item.approver_id == this.authInfo.userInfo.value.id && item.iscurrent)
+              {
+                this.isApproverItHead=true;
+              }
+
+              if(item.approvar_level_name == 'IT HEAD 2' && item.approver_id == this.authInfo.userInfo.value.id && item.iscurrent)
+              {
+                this.isApproverItHead=true;
+              }
+
                 if(item.approvar_level_name == 'COST ADMIN 1' && item.approver_id == this.authInfo.userInfo.value.id && !item.iscurrent)
                 costAdminId=item.approver_id;
 
@@ -706,6 +720,10 @@ this.apiData=[];
           //   this.showEmployeesField = true;
           //   this.employeeNames = response.result[2][0].description;
           // }
+
+          if(this.isApproverItHead){
+            this.userDefaultCompanyId=response.result[2] && response.result[2][0] && response.result[2][0].company && response.result[2][0].company.toString();
+          }
 
 
           this.apiData=response.result[0];
@@ -1383,6 +1401,12 @@ else{
       if(this.category_name == 'Cartridges')
       obj['isstandard'] = 1
     }
+
+    if(this.isApproverItHead){
+
+      obj['company']=this.userDefaultCompanyId;
+      
+    }
     
       this.sweetAlert.confirm(`Are you sure you want to ${status==1?" approve ":" reject "} this request?`).then((value) => {
         if(status==1){
@@ -1799,6 +1823,10 @@ _.each(attachments,image=>{
 getMasterData(master,categoryId?) {
   this.masterService.getMaster(master).then(
     (res: any) => {
+      if(master=='company'){
+        this.userCompanyOptions=res;
+        return;
+      }
       if(categoryId == 'subcatvendor'){
         this.vendorOrgOptions=res;
         console.log("vendorOrgOptions iss",this.vendorOrgOptions);
