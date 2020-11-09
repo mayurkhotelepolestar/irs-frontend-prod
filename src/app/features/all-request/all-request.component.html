@@ -17,49 +17,49 @@
 </div>
 
 
-<div id="contentpdf" style="display: none;margin-top: 0%;">
+<div id="contentpdf" #contentpdf style="display: none;margin-top: 0%;">
   <div *ngFor="let maindata of exportPdfDataArr;let i=index;" style="margin-top: 4%;">
     <h4 style="font-weight: bold;text-decoration: underline;text-align: center;">Order ID:{{maindata[2][0].orderid}}</h4>
     <div *ngFor="let innerdata of maindata;let j=index;">
       <div *ngIf="j==2">
-        <div class="custome-table five">
+        <div class="custometable five">
           <div class="custome-table-b2">
           <div class="standard-custom-table-scroll tiopkl">
-      <table>
+      <table class="custometabletb">
           <thead>
               <tr>
-                  <th>
+                  <th class="custometableth">
                      Order ID
                   </th>
-                  <th>
+                  <th class="custometableth">
                     Requested by
                  </th>
-                 <th>
+                 <th class="custometableth">
                    Requested on
                 </th>
-                <th>
+                <th class="custometableth">
                   Location
                </th>
-               <th>
+               <th class="custometableth">
                  Category
               </th>
               </tr>
           </thead>
           <tbody>
               <tr>
-                  <td>                          
+                  <td class="custometabletd">                          
                       {{innerdata[0].orderid}}            
                   </td>
-                  <td>                          
+                  <td class="custometabletd">                          
                     {{innerdata[0].raised_by_name}}            
                 </td>
-                <td>                          
+                <td class="custometabletd">                          
                   {{innerdata[0].raise_time}}            
               </td>
-              <td>                          
+              <td class="custometabletd">                          
                 {{innerdata[0].location_name}}            
             </td>
-            <td>                          
+            <td class="custometabletd">                          
               {{innerdata[0].category_name}}            
           </td>
               </tr>              
@@ -73,50 +73,50 @@
 
 
   <div *ngIf="j==0">
-    <div class="custome-table five">
+    <div class="custometable five">
       <div class="custome-table-b2">
       <div class="standard-custom-table-scroll tiopkl">
-  <table>
+  <table class="custometabletb">
       <thead>
           <tr>
-              <th>
+              <th class="custometableth">
                  Sub-Category
               </th>
-              <th>
+              <th class="custometableth">
                 Unit
              </th>
-             <th>
+             <th class="custometableth">
                Cost per unit
             </th>
-            <th>
+            <th class="custometableth">
               Total Cost
            </th>
-           <th>
+           <th class="custometableth">
              Remarks
           </th>
-          <th>
+          <th class="custometableth">
             Vendor
          </th>
           </tr>
       </thead>
       <tbody>
           <tr *ngFor="let itemdata of innerdata;let z=index;">
-              <td>                          
+              <td class="custometabletd">                          
                   {{itemdata.subcategory_name}}            
               </td>
-              <td>                          
+              <td class="custometabletd">                          
                 {{itemdata.unit}}            
             </td>
-            <td>                          
+            <td class="custometabletd">                          
               {{itemdata.price}}            
           </td>
-          <td>                          
+          <td class="custometabletd">                          
             {{itemdata.value}}            
         </td>
-        <td>                          
+        <td class="custometabletd">                          
           {{itemdata.remark}}            
       </td>
-      <td>                          
+      <td class="custometabletd">                          
         {{itemdata.vendor_name}}            
     </td>
           </tr>              
@@ -129,44 +129,44 @@
 
 
 <div *ngIf="j==1">
-  <div class="custome-table five">
+  <div class="custometable five">
     <div class="custome-table-b2">
     <div class="standard-custom-table-scroll tiopkl">
-<table>
+<table class="custometabletb">
     <thead>
         <tr>
-            <th>
+            <th class="custometableth">
                Approver Name
             </th>
-            <th>
+            <th class="custometableth">
               Approval Date
            </th>
-           <th>
+           <th class="custometableth">
             Approver Level
           </th>
-          <th>
+          <th class="custometableth">
             Remark
          </th>
-        <th>
+        <th class="custometableth">
           Status
        </th>
         </tr>
     </thead>
     <tbody>
         <tr *ngFor="let itemdata of innerdata;let z=index;">
-            <td>                          
+            <td class="custometabletd">                          
                 {{itemdata.approver_name}}            
             </td>
-            <td>                          
+            <td class="custometabletd">                          
               {{itemdata.approvalDate}}            
           </td>
-          <td>                          
+          <td class="custometabletd">                          
             {{itemdata.approvar_level_name}}            
         </td>
-        <td>                          
+        <td class="custometabletd">                          
           {{itemdata.remark}}            
       </td>
-      <td>                          
+      <td class="custometabletd">                          
         {{itemdata.approval_status_name}}            
     </td>
         </tr>              

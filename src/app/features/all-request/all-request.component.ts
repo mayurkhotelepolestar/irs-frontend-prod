@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { GlobalService } from 'src/app/core/services/global/global.service';
 import { Router } from '@angular/router';
 import { IndianCurrency } from 'src/app/shared/pipe/indianCurrency.pipe';
@@ -13,6 +13,12 @@ import { ExcelService } from 'src/app/core/services/excel/excel.service';
 import { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas';
 
+
+import pdfMake from 'pdfmake/build/pdfmake';
+import pdfFonts from 'pdfmake/build/vfs_fonts';
+pdfMake.vfs = pdfFonts.pdfMake.vfs;
+import htmlToPdfmake from 'html-to-pdfmake';
+
 @Component({
   selector: 'app-all-request',
   templateUrl: './all-request.component.html',
@@ -20,7 +26,7 @@ import html2canvas from 'html2canvas';
   providers: [ IndianCurrency ]
 })
 export class AllRequestComponent implements OnInit {
-  
+  @ViewChild('contentpdf') pdfTable: ElementRef;
   exportPdfDataArr:any=[];
   tableColumnArrOrder:any=[];
   tabledataOrder:any=[];
@@ -257,52 +263,119 @@ export class AllRequestComponent implements OnInit {
     
     setTimeout(() => {
       var data = document.getElementById('contentpdf');  
-      data.style.display = "block";
-       
-       html2canvas(data).then(canvas => {  
-         
 
+      // data.style.display = "block";
+      
+      console.log("data iss",data);
+      
+      
+      const pdfTable = this.pdfTable.nativeElement;
+      console.log("pdfTable iss",pdfTable);
+      console.log("pdfTable.innerHTML iss",pdfTable.innerHTML);
+      
+      
+      //html to pdf format
+      var html = htmlToPdfmake(pdfTable.innerHTML);
 
-        var imgData = canvas.toDataURL('image/png');
-        var imgWidth = 208;
-        var pageHeight = 295;
-        var imgHeight = canvas.height * imgWidth / canvas.width;
-        var heightLeft = imgHeight;
-  
-        var doc = new jsPDF('p', 'mm', "a4");
-        var position = 8;
-  
-        doc.addImage(imgData, 'PNG', 1, position, imgWidth, imgHeight+10);
-        heightLeft -= pageHeight;
-  
-        while (heightLeft >= 0) {
-            position = heightLeft - imgHeight;
-            doc.addPage();
-            doc.addImage(imgData, 'PNG', 1, position, imgWidth, imgHeight+10);
-            heightLeft -= pageHeight;
-        }
-      doc.save("File.pdf");
-
-
-
-        //  var imgWidth = 208;   
-        //  var pageHeight = 295;    
-        //  var imgHeight = canvas.height * imgWidth / canvas.width;  
-        //  var heightLeft = imgHeight;  
+      
      
-        //  const contentDataURL = canvas.toDataURL('image/png')  
+      // const documentDefinition = { content: html,styles:{custometable:
+      //   {
+      //   'width': '100%'
+      // },
+      // custometabletb:
+      //   {
+      //   'width': '100%',
+      //   'margin-bottom': '0px'
+      // },
+      // custometableth:
+      //   {
+      //     'background': '#007ed6',
+      //     'color': '#fff',
+      //     'border': '1px solid #54a3da',
+      //     'text-align': 'center',
+      //     'font-size': '11px',
+      //     'padding': '3px 8px',
+      //     'position': 'sticky',
+      //     'top': 0
+      // },
+      // custometabletd:
+      //   {
+      //     'border': '1px solid #d8d3d3',
+      //     'font-size': '11px',
+      //     'color': '#000 !important',
+      //     'text-align': 'center',
+      //     'padding': '2px 6px'
+      // },
+      // } };
+      const documentDefinition = { content: [html],styles:{
+        // 'html-th':{
+        //   background: '#007ed6',
+        //   color: '#fff',
+        //   border: '1px solid #54a3da',
+        //   'text-align': 'center',
+        //   'font-size': '11px',
+        //   padding: '3px 8px',
+        //   position: 'sticky',
+        //   top: 0
+        // }
+        // 'html-div':{
+        //   width:'100%'
+        // },
+
+        'html-table':{
+          width:'100% !important'
+        },
+      }}
+      pdfMake.createPdf(documentDefinition).download();
+  
+
+
+      //  html2canvas(data).then(canvas => {  
          
-        //  let pdf = new jsPDF('p', 'mm', 'a4'); // A4 size page of PDF  
-        //  var position = 2;  
-        //  pdf.addImage(contentDataURL, 'PNG', 1, position, imgWidth, imgHeight)  
-        //  pdf.save('File.pdf'); // Generated PDF  
+
+
+      //   var imgData = canvas.toDataURL('image/png');
+      //   var imgWidth = 208;
+      //   var pageHeight = 295;
+      //   var imgHeight = canvas.height * imgWidth / canvas.width;
+      //   var heightLeft = imgHeight;
+  
+      //   var doc = new jsPDF('p', 'mm', "a4");
+      //   var position = 8;
+  
+      //   doc.addImage(imgData, 'PNG', 1, position, imgWidth, imgHeight+10);
+      //   heightLeft -= pageHeight;
+  
+      //   while (heightLeft >= 0) {
+      //       position = heightLeft - imgHeight;
+      //       doc.addPage();
+      //       doc.addImage(imgData, 'PNG', 1, position, imgWidth, imgHeight+10);
+      //       heightLeft -= pageHeight;
+      //   }
+      // doc.save("File.pdf");
+
+
+
+      //   //  var imgWidth = 208;   
+      //   //  var pageHeight = 295;    
+      //   //  var imgHeight = canvas.height * imgWidth / canvas.width;  
+      //   //  var heightLeft = imgHeight;  
+     
+      //   //  const contentDataURL = canvas.toDataURL('image/png')  
+         
+      //   //  let pdf = new jsPDF('p', 'mm', 'a4'); // A4 size page of PDF  
+      //   //  var position = 2;  
+      //   //  pdf.addImage(contentDataURL, 'PNG', 1, position, imgWidth, imgHeight)  
+      //   //  pdf.save('File.pdf'); // Generated PDF  
         
         
 
 
-         data.style.display = "none";
+      //    data.style.display = "none";
          this.apihitting3=false;
-       });  
+      //  });  
+
      }, 1000);   
     
     
