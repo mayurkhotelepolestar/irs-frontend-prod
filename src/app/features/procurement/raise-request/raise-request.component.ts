@@ -798,12 +798,15 @@ this.apiData=[];
           this.standardForm=true;
           
           this.showTotalCostRow=true;
-          if(this.displayItemVendor){
-            this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost","Vendor"];
-          }
-          else{
-            this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost"];
-          }
+
+          this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost","Vendor"];
+          // if(this.displayItemVendor){
+          //   this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost","Vendor"];
+          // }
+          // else{
+          //   this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost"];
+          // }
+
           _.each(this.apiData,item =>{
             let obj={};
             obj["1S.No."]=this.tableData.length+1;
@@ -876,6 +879,9 @@ this.apiData=[];
       }
 
               obj["8Vendor"]=item.vendor && item.vendor.toString();
+            }
+            else{
+              obj["9Vendor"]=item.vendor_name;
             }
 
             this.tableData.push(obj);
@@ -1157,7 +1163,7 @@ this.stationaryApiData.push(obj2);
                   }
   
                   else{
-                  this.stationaryTableHeader=["S.No.","Name","Unit","Cost per unit","Total Cost","Remarks"];
+                  this.stationaryTableHeader=["S.No.","Name","Unit","Cost per unit","Total Cost","Remarks","Vendor"];
                   _.each(response.result[0], (item,index) => {
                   let obj={};
                   obj["1S.No."]=index+1;
@@ -1171,6 +1177,8 @@ this.stationaryApiData.push(obj2);
                   obj["5Unit"]=item.unit;
                   obj["6Cost Per Unit"]=item.value;
                   obj["7Total Cost"]=item.price?item.price:0; 
+
+                  obj["9Vendor"]=item.vendor_name;
             console.log("price iss iss",item.price);
             
                   this.stationaryTableData.push(obj);
@@ -1824,7 +1832,10 @@ getMasterData(master,categoryId?) {
   this.masterService.getMaster(master).then(
     (res: any) => {
       if(master=='company'){
-        this.userCompanyOptions=res;
+        
+        this.userCompanyOptions=_.filter(res,item=>{
+          return item.status==1;
+        });
         return;
       }
       if(categoryId == 'subcatvendor'){
@@ -2766,6 +2777,7 @@ this.stationaryApiData.push(obj2);
     return new Promise((resolve, reject) => {
       this.globalService.postRequest('procurement/reset-vendor',{header_id:this.id}).subscribe(
         (response: any) => {
+          this.VendorHeaderCode="";
           this.getApproveforRaisedDataById();
           resolve();
         },
