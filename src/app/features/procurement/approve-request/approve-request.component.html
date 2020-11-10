@@ -59,7 +59,7 @@
         <div class="tab-pane fade" id="track" role="tabpanel" aria-labelledby="home-tab"
             [ngClass]="{' in active show': tabIndex==4}" >
 
-            <app-dynamic-table class="user" [columns]="tableColumnTrackArr" *ngIf="tabIndex==4" [actionOptions]="actionTrackOptions" (onActionClick)="onActionClick($event)" [data]="tabledataTrack" [isFilterRow]="true" class="master" actionHeaderLabel="Resend"></app-dynamic-table>
+            <app-dynamic-table class="user" [columns]="tableColumnTrackArr" *ngIf="tabIndex==4" [actionOptions]="actionTrackOptions" (onActionClick)="onActionClick($event)" (onclickableItemClicked)= "onClickingCell($event)" [data]="tabledataTrack" [isFilterRow]="true" class="master" actionHeaderLabel="Resend"></app-dynamic-table>
 
         </div>
 
