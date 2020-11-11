@@ -520,8 +520,7 @@ export class ApproveRequestComponent implements OnInit {
           label: 'Order ID',
           columnKeyLabel: 'orderid',
           filterType: 'input',
-          filterKey: 'searchorderid',
-          isClickable: true  
+          filterKey: 'searchorderid'
         },               
         {
           label: 'Requested by',
