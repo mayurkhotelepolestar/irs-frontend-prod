@@ -264,7 +264,7 @@ export class AllRequestComponent implements OnInit {
     setTimeout(() => {
       var data = document.getElementById('contentpdf');  
 
-      // data.style.display = "block";
+     // data.style.display = "block";
       
       console.log("data iss",data);
       
@@ -277,8 +277,8 @@ export class AllRequestComponent implements OnInit {
       //html to pdf format
       var html = htmlToPdfmake(pdfTable.innerHTML);
 
+      console.log("html iss",html);
       
-     
       // const documentDefinition = { content: html,styles:{custometable:
       //   {
       //   'width': '100%'
@@ -308,7 +308,8 @@ export class AllRequestComponent implements OnInit {
       //     'padding': '2px 6px'
       // },
       // } };
-      const documentDefinition = { content: [html],styles:{
+      const documentDefinition = { content: html
+        //,styles:{
         // 'html-th':{
         //   background: '#007ed6',
         //   color: '#fff',
@@ -322,11 +323,14 @@ export class AllRequestComponent implements OnInit {
         // 'html-div':{
         //   width:'100%'
         // },
-
-        'html-table':{
-          width:'100% !important'
-        },
-      }}
+// 'html-table':{
+//           width:'100%'
+//         },
+      //   table:{
+      //     widths: [200, 'auto', 'auto'],
+      //   },
+      // }
+    }
       pdfMake.createPdf(documentDefinition).download();
   
 
