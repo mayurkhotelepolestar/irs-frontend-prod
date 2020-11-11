@@ -45,7 +45,15 @@ const routes: Routes = [
           data: {
             access_roles: ['ADMIN'],
           }
+        },
+        {
+          path:'deactivate-request',
+          loadChildren:()=>import('./features/deactivate-request/deactivate-request.module').then(m=>m.DeactivateRequestModule),
+          data: {
+            access_roles: ['ADMIN'],
+          }
         }
+        
   ]
 },
   {

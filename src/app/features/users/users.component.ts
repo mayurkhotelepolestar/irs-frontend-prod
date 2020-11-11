@@ -4,6 +4,7 @@ import { GlobalService } from 'src/app/core/services/global/global.service';
 import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
 import * as _ from 'underscore'
 import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
+import { MasterService } from 'src/app/core/services/master/master.service';
 
 @Component({
   selector: 'app-users',
@@ -21,7 +22,8 @@ export class UsersComponent implements OnInit {
   userList: any;
   rowData: any;
   levelList: any=[];
-  constructor(private globalService:GlobalService,private toaster:ToasterService,private sweetAlert:SweetAlertService) { 
+  companyOptions:any=[];
+  constructor(private globalService:GlobalService,private toaster:ToasterService,private sweetAlert:SweetAlertService, private masterService: MasterService) { 
     this.getColumns();
     var levelLabel="L";
     _.each(_.range(10),(item,index)=>{
@@ -33,6 +35,15 @@ export class UsersComponent implements OnInit {
     this.getUserList().then(
       val=>{
         this.initializeForm();
+        this.getMasterDropdown('company').then(data=>{
+          data=_.filter(data,item=>{
+            return item.status==1
+          });
+          this.companyOptions=data;
+          let indexCompany = _.findIndex(this.formArr, { control_name: 'company' });
+          this.formArr[indexCompany]['options'] = data
+        })
+        .catch(err=>err)
       }
     )
     .catch(err=>err);
@@ -42,6 +53,20 @@ export class UsersComponent implements OnInit {
   ngOnInit(): void {
     
      
+  }
+
+  getMasterDropdown(master){
+    return new Promise((resolve,reject)=>{
+      this.masterService.getMaster(master).then(
+        (res:any)=>{
+          resolve(res)
+        }
+      ).catch(
+        (err)=>{
+          reject()
+        }
+      )
+    })
   }
 
   getColumns(){
@@ -60,13 +85,20 @@ export class UsersComponent implements OnInit {
         filterType: 'input',
         filterKey: 'name',        
       },
-      // {
-      //   label: 'Company',
-      //   columnKeyLabel: 'company',
-      //   columnKeyId: 'value',
-      //   filterType: 'input',
-      //   filterKey: 'name',        
-      // },
+      {
+        label: 'Company',
+        columnKeyLabel: 'company_name',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name',        
+      },
+      {
+        label: 'Contact No.',
+        columnKeyLabel: 'contactno',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name',        
+      },
       {
         label: 'Email',
         columnKeyLabel: 'email',
@@ -184,17 +216,26 @@ export class UsersComponent implements OnInit {
         inputType: 'input',
         initial_value: null,
         validations: [Validators.required, Validators.maxLength(100)],
-        field_width: 'col-md-12'
+        field_width: 'col-md-6'
       },
-      // {
-      //   label: 'Company Name',
-      //   placeholder: 'Company Name',
-      //   control_name: 'company',
-      //   inputType: 'input',
-      //   initial_value: null,
-      //   validations: [Validators.maxLength(100)],
-      //   field_width: 'col-md-4'
-      // },
+      {
+        label: 'Company',
+        placeholder: 'Company',
+        control_name: 'company',
+        inputType: 'single-select',
+        options:[],
+        validations: [Validators.required],
+        field_width: 'col-md-3'
+      },
+      {
+        label: 'Contact No.',
+        placeholder: 'Contact No.',
+        control_name: 'contactno',
+        inputType: 'number',
+        initial_value: null,
+        validations: [Validators.required, Validators.pattern(this.globalService.phonePattern)],
+        field_width:'col-md-3'  
+      },
       {
         label: 'Email',
         placeholder: 'Email',
@@ -353,6 +394,8 @@ export class UsersComponent implements OnInit {
                 this.getUserList().then(
                   val=>{
                     this.initializeForm();
+                    let indexCompany = _.findIndex(this.formArr, { control_name: 'company' });
+                    this.formArr[indexCompany]['options'] = this.companyOptions
                   }
                 )
                 .catch(err=>err)
@@ -381,6 +424,8 @@ export class UsersComponent implements OnInit {
             this.display = false;
             this.getUserList().then(val=>{
               this.initializeForm();
+              let indexCompany = _.findIndex(this.formArr, { control_name: 'company' });
+                    this.formArr[indexCompany]['options'] = this.companyOptions
             })
             .catch(err=>err);
           }
@@ -408,6 +453,8 @@ export class UsersComponent implements OnInit {
             this.display = false;
             this.getUserList().then(val=>{
               this.initializeForm();
+              let indexCompany = _.findIndex(this.formArr, { control_name: 'company' });
+                    this.formArr[indexCompany]['options'] = this.companyOptions
             })
             .catch(err=>err);
           }

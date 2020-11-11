@@ -54,6 +54,8 @@
             <tr>
                 <th *ngFor="let item of tableHeader;">
                     {{item}}
+                    <input type="checkbox" style="vertical-align: sub;padding-left: 10px;" *ngIf="item=='Vendor' && displayItemVendor" title="reset to default" (change)="onVendorDefaultChange($event)" [(ngModel)]="defaultVendorChecked" [disabled]="defaultVendorChecked"> 
+                    <span *ngIf="item=='Vendor' && displayItemVendor" style="padding-left: 1px;">Reset</span>
                 </th>
                 
             </tr>
@@ -61,7 +63,7 @@
         <tbody>
             <tr *ngFor="let item of tableData;let i=index;">
                 <td *ngFor="let itemdata of item | keyvalue;">    
-                        <span *ngIf="itemdata.key!='5Value' && itemdata.key!='7Total Cost'">
+                        <span *ngIf="itemdata.key!='5Value' && itemdata.key!='7Total Cost' && itemdata.key!='8Vendor'">
                           
                     {{itemdata.value}}
                     
@@ -73,6 +75,10 @@
                   <span *ngIf="itemdata.key=='5Value' || itemdata.key=='7Total Cost'">
                     {{itemdata.value | indianCurrency}}                    
                   </span>
+
+                  <p-dropdown *ngIf='(itemdata.key=="8Vendor") && displayItemVendor' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" (onChange)="onVendorItemChange($event.value,i)" [autoWidth]="true" appendTo="body"></p-dropdown>
+
+
                 </td>
             </tr>
             <tr *ngIf="showTotalCostRow">
@@ -184,24 +190,17 @@
     
       <div *ngIf="viewType == 1" style="width: 100%; margin-top: 15px;">
         <div class="row">
-          <div [ngClass]="(isCurrentcostAdmin || isItHead) && !reviewCompleted?'col-md-12':'col-md-12'">
-            
-        <div class="dynamic-common-form">
-            <label class="dynamic-label" for="remarks">Approver's Remark <span class="star">*</span> </label>
-            <textarea id="remarks" rows="6" [disabled]="reviewCompleted" [(ngModel)]="standardReason"></textarea>
-            <span *ngIf="standardReasonRequired && !standardReason" style="color: #c02f24;font-size: 11px;">Approver's Remark is mandatory</span>
-        </div>
-      </div>
+          
     
-        <div class="col-md-4 opmhj" *ngIf="(isCurrentcostAdmin || (isItHead && costAdminVendorCode)) && !reviewCompleted">
+        <!-- <div class="col-md-4 opmhj" *ngIf="(isCurrentcostAdmin || (isItHead && costAdminVendorCode)) && !reviewCompleted">
           <div>
             <label class="dynamic-label" for="vendorcode">Vendor</label>
             <p-dropdown id="vendorcode" [disabled]="reviewCompleted || isItHead" appendTo="body" filter="true"
                placeholder="Choose" [options]="vendorList" [(ngModel)]="costAdminVendorCode"></p-dropdown>        
-               <!-- <span *ngIf="standardReasonRequired && !costAdminVendorCode" style="color: #c02f24;font-size: 11px;">Vendor Code is required</span> -->
+               
           </div>
-        </div>
-    
+        </div> -->
+           
           <div class="col-md-4 opmhj" *ngIf="(isCurrentcostAdmin || (isItHead && costAdminGLCode)) && !reviewCompleted">
           <div>
             <label class="dynamic-label" for="glcode">GL Code
@@ -218,6 +217,27 @@
           <p-dropdown [disabled]="reviewCompleted || isItHead" placeholder="Select Project" id="project" class="fill-timesheet" filter="true" [options]="projectOptions" [(ngModel)]="project" [autoWidth]="true" appendTo="body"></p-dropdown>
         </div>
         </div>
+
+        <div class="col-md-4 opmhj" *ngIf="isApproverItHead">
+          <label class="dynamic-label" for="companycode">Company</label>
+          <p-dropdown id="companycode" appendTo="body" filter="true"
+             placeholder="Choose" [options]="userCompanyOptions" [(ngModel)]="userDefaultCompanyId"></p-dropdown> 
+      </div>
+
+      <div class="col-md-4 opmhj" *ngIf="displayItemVendor">
+        <label class="dynamic-label" for="vendorcode">Vendor</label>
+        <p-dropdown id="vendorcode" appendTo="body" filter="true"
+           placeholder="Choose" [options]="vendorHeaderList" (onChange)="onVendorHeaderChange($event.value)" [(ngModel)]="VendorHeaderCode"></p-dropdown> 
+    </div>
+
+      <div [ngClass]="(isCurrentcostAdmin || isItHead) && !reviewCompleted?'col-md-12':'col-md-12'" style="margin-top: 20px;">
+            
+        <div class="dynamic-common-form">
+            <label class="dynamic-label" for="remarks">Approver's Remark <span class="star">*</span> </label>
+            <textarea id="remarks" rows="6" [disabled]="reviewCompleted" [(ngModel)]="standardReason"></textarea>
+            <span *ngIf="standardReasonRequired && !standardReason" style="color: #c02f24;font-size: 11px;">Approver's Remark is mandatory</span>
+        </div>
+      </div>
         
       </div>
     </div>
@@ -405,7 +425,7 @@
                           </b>    
                           
 
-                          <!-- <p-dropdown *ngIf='(itemdata.key=="8Vendor")&&(isCurrentcostAdmin || costAdmin2Approval) && !reviewCompleted' placeholder="Select Vendor" class="fill-timesheet" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" [autoWidth]="true" appendTo="body"></p-dropdown> -->
+                          <p-dropdown *ngIf='(itemdata.key=="8Vendor") && displayItemVendor' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" (onChange)="onVendorNonItemChange($event.value,i)" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" [autoWidth]="true" appendTo="body"></p-dropdown>
                           
                         </span>
   
@@ -435,6 +455,10 @@
             
           
             <div class="row">
+
+
+             
+
                 <div [ngClass]="(costAdmin2Approval && !reviewCompleted)?'col-md-4':'col-md-6'">
                   <div class="dynamic-common-form">
                     <label class="dynamic-label" for="remarks"> <span *ngIf="isUserApproval"> User's </span>   <span *ngIf="!isUserApproval"> Approver's </span>  Remark <span class="star">*</span></label>
@@ -540,27 +564,46 @@
               </div>
           
           
-          
               <div class="select-level-section">
                 <div class="row">
-              <div class="col-md-4" *ngIf="showLevel">
+
+                  <div class="opmhj" [ngClass]="showLevel && showFinanceLevel && showProjectField?'col-md-3':'col-md-4'" *ngIf="displayItemVendor">
+                    <label class="dynamic-label" for="vendorcode">Vendor</label>
+                    <p-dropdown id="vendorcode" appendTo="body" filter="true"
+                       placeholder="Choose" (onChange)="onVendorNonHeaderChange($event.value)" [options]="vendorHeaderList" [(ngModel)]="VendorHeaderCode"></p-dropdown> 
+                </div>
+                
+                <div class="opmhj" [ngClass]="showLevel && showFinanceLevel && showProjectField?'col-md-3':'col-md-4'" *ngIf="isApproverItHead">
+                  <label class="dynamic-label" for="companycode">Company</label>
+                  <p-dropdown id="companycode" appendTo="body" filter="true"
+                     placeholder="Choose" [options]="userCompanyOptions" [(ngModel)]="userDefaultCompanyId"></p-dropdown> 
+              </div>
+
+              <div [ngClass]="(displayItemVendor || isApproverItHead) && showFinanceLevel && showProjectField?'col-md-3':'col-md-4'" *ngIf="showLevel">
                 <label class="dynamic-label" for="businessLevel">Business Level<span class="star">*</span> </label>
                 <p-dropdown [disabled]="reviewCompleted || disablesFinanceLevel" placeholder="Select Business Level" id="businessLevel" class="fill-timesheet" filter="true" [options]="levelOptions" [(ngModel)]="level" [autoWidth]="true" appendTo="body"></p-dropdown>
               </div>
-              <div class="col-md-4" *ngIf="showFinanceLevel">
+              <div [ngClass]="showLevel && (displayItemVendor || isApproverItHead) && showProjectField?'col-md-3':'col-md-4'" *ngIf="showFinanceLevel">
                 <label class="dynamic-label" for="financeLevel">Finance Level
               <!-- <span class="star" *ngIf="!financeLevelNonMandatory">*</span>-->
                 </label>
                 <p-dropdown [disabled]="reviewCompleted || disablesFinanceLevel" placeholder="Select Finance Level" id="financeLevel" class="fill-timesheet" filter="true" [options]="financeLevelOptions" [(ngModel)]="finance_level" [autoWidth]="true" appendTo="body"></p-dropdown>
               </div>
-              <div class="col-md-4" *ngIf="showProjectField">
+              <div [ngClass]="showLevel && (displayItemVendor || isApproverItHead) && showFinanceLevel?'col-md-3':'col-md-4'" *ngIf="showProjectField">
                 <label class="dynamic-label" for="project">Project Name (OU Name # FB ID)<span class="star">*</span> </label>
                 <p-dropdown [disabled]="reviewCompleted || disableInfraProject" placeholder="Select Project" id="project" class="fill-timesheet" filter="true" [options]="projectOptions" [(ngModel)]="project" [autoWidth]="true" appendTo="body"></p-dropdown>
               </div>
+
+              
+
               </div>
             </div>
           
+          
             </div>  
+
+
+
           </div>
                   
                 </div>
@@ -809,6 +852,7 @@
 
 
   <div class="custom-btn-btm">
+    <button type="button" *ngIf="isSuspendRequest" (click)="apihitting?'':onSuspendFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Suspend'}} </button> 
     <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
    </div>
   
@@ -1056,6 +1100,7 @@
 
 
   <div class="custom-btn-btm">
+    <button type="button" *ngIf="isSuspendRequest" (click)="apihitting?'':onSuspendFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Suspend'}} </button> 
     <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
    </div>
 

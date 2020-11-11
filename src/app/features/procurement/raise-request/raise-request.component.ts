@@ -301,9 +301,19 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   currentArrowStatus: string;
   selBuhead:any;
 
-  // vendorOptions:any=[[{label:"vendor1",value:"1"},{label:"vendor11",value:"11"}],[{label:"vendor2",value:"2"},{label:"vendor22",value:"22"}],[{label:"vendor3",value:"3"},{label:"vendor33",value:"33"}],[{label:"vendor4",value:"4"},{label:"vendor44",value:"44"}]];
-  // vendorOptions:any=[];
-  // vendorOrgOptions:any=[];
+  displayItemVendor:any=false;
+  isInfraSubCatVendor:any=false;
+  isSuspendRequest:boolean=false;
+  // vendorOptions:any=[[{label:"vendor1",value:"1"},{label:"vendor11",value:"11"}],[{label:"vendor2",value:"1"},{label:"vendor22",value:"22"}],[{label:"vendor3",value:"1"},{label:"vendor33",value:"33"}],[{label:"vendor4",value:"1"},{label:"vendor44",value:"44"}]];
+  vendorOptions:any=[];
+  vendorOrgOptions:any=[];
+  vendorInfraOrgOptions:any=[];
+  vendorHeaderList:any=[];
+  VendorHeaderCode:any;
+
+  isApproverItHead:boolean=false;
+  userDefaultCompanyId:any;
+  userCompanyOptions:any=[];
 
   constructor(private globalService:GlobalService,private masterService: MasterService,private toasterService:ToasterService,private sweetAlert:SweetAlertService, protected sanitizer: DomSanitizer,private ngxService: NgxUiLoaderService, private router: Router,private route:ActivatedRoute,public authInfo: AuthService,private layout:LayoutComponent) {   
 
@@ -357,6 +367,15 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           this.getRaisedDataById();
 
         }   
+        else if(url && url[0].path == "suspend-request")
+        {
+          this.isSuspendRequest=true;
+          this.showUserView=true;
+          console.log("url view iss",url);
+          this.showArrowData=true;
+          this.getRaisedDataById();
+
+        }   
         else if(url && url[0].path =="user-approval"){
           this.userid= this.authInfo.userInfo.value && this.authInfo.userInfo.value.id;
           this.showApproveRequest=true;
@@ -371,10 +390,15 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           this.userid= this.authInfo.userInfo.value && this.authInfo.userInfo.value.id;
           this.showApproveRequest=true;
           this.showArrowData=true;
+          // this.getMasterData('sub_category','subcatvendor')
+          // this.getApproveforRaisedDataById();
+          //   this.getDropdownData('project','');
+          //   this.getheaderdatabyId(this.uuId);
+
+          this.getApproveRequestData();
+          
           // this.getDropdownData('subvendormapping');
-          this.getApproveforRaisedDataById();
-          this.getDropdownData('project','');
-          this.getheaderdatabyId(this.uuId);
+          
         }   
         else if(url && url[0].path == "display-request")
         {
@@ -413,6 +437,18 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
    }
 
   ngOnInit(): void {    
+  }
+
+  getApproveRequestData(){
+    Promise.all([this.getMasterData('sub_category','subcatvendor'),this.getMasterData('infra','subcatvendorinfra'),this.getMasterData('company')]).then(val =>{    
+      setTimeout(() => {
+        
+        this.getApproveforRaisedDataById();
+      }, 1000);      
+            this.getDropdownData('project','');
+            this.getheaderdatabyId(this.uuId);
+          }).catch(err=>{
+          });
   }
 
   getbuheadOptions(){
@@ -486,9 +522,117 @@ getheaderdata(){
   )
  });
 }
+
+onVendorNonHeaderChange(vendorid){
+  _.each(this.vendorOptions,(item,index)=>{
+    let selid={};
+    if(item && item.length){
+      selid=_.findWhere(item,{value:vendorid && vendorid.toString()});
+      if(!(_.isEmpty(selid))){
+console.log("sselisd iss",selid);
+if(this.stationaryApiData && this.stationaryApiData.length){
+  if(this.stationaryApiData[index] && this.stationaryApiData[index].vendor){
+    this.stationaryApiData[index].vendor=vendorid && vendorid.toString();
+  }
+}
+
+if(this.stationaryTableData && this.stationaryTableData.length){
+  if(this.stationaryTableData[index] && this.stationaryTableData[index]['8Vendor']){
+    this.stationaryTableData[index]['8Vendor']=vendorid && vendorid.toString();
+  }
+}
+        // idarr.push(selid['id']);
+      }
+    }
+  });
+}
+
+
+
+onVendorHeaderChange(vendorid){
+  console.log("vendor changes",vendorid);
+  let idarr=[];
+  _.each(this.vendorOptions,item=>{
+    let selid={};
+    if(item && item.length){
+      selid=_.findWhere(item,{value:vendorid && vendorid.toString()});
+      if(!(_.isEmpty(selid))){
+console.log("sselisd iss",selid);
+
+        idarr.push(selid['id']);
+      }
+    }
+  });
+  //let selOption=this.vendorOptions[index];
+  //console.log("selOption iss",selOption);
+  if(idarr && idarr.length){
+    // let selid=_.findWhere(selOption,{value:vendorid && vendorid.toString()}).id;
+    // console.log("selid iss",selid);
+    
+  this.defaultVendorChecked=false;
+    return new Promise((resolve, reject) => {
+      this.globalService.postRequest('procurement/update-vendor',{"id": idarr.toString(),"vendor": vendorid}).subscribe(
+        (response: any) => {
+          this.getApproveforRaisedDataById();
+          resolve();
+        },
+        (error: any) => {
+          // this.apihitting = false;
+          // this.apihitting2 = false;
+          reject();
+        }
+      )
+    });
+  }
+
+}
+
+onVendorNonItemChange(vendorid,index){
+  if(this.stationaryApiData && this.stationaryApiData.length){
+    if(this.stationaryApiData[index] && this.stationaryApiData[index].vendor){
+      this.stationaryApiData[index].vendor=vendorid && vendorid.toString();
+    }
+  }
+  if(this.stationaryTableData && this.stationaryTableData.length){
+    if(this.stationaryTableData[index] && this.stationaryTableData[index]['8Vendor']){
+      this.stationaryTableData[index]['8Vendor']=vendorid && vendorid.toString();
+    }
+  }
+}
+
+onVendorItemChange(vendorid,index){
+console.log("vendor changes",vendorid,index);
+let selOption=this.vendorOptions[index];
+console.log("selOption iss",selOption);
+if(selOption && selOption.length){
+  this.defaultVendorChecked=false;
+  let selid=_.findWhere(selOption,{value:vendorid && vendorid.toString()}).id;
+  console.log("selid iss",selid);
+  
+  return new Promise((resolve, reject) => {
+    this.globalService.postRequest('procurement/update-vendor',{"id" : selid,
+    "vendor": vendorid}).subscribe(
+      (response: any) => {
+        
+        resolve();
+      },
+      (error: any) => {
+        // this.apihitting = false;
+        // this.apihitting2 = false;
+        reject();
+      }
+    )
+  });
+}
+
+}
   
   getApproveforRaisedDataById(){
-    
+    this.approverTableData=[];
+this.raisedByUserData=[];
+this.tableData=[];
+this.apiData=[];
+    this.displayItemVendor=false;
     return new Promise((resolve,reject)=>{
       this.isCurrentcostAdmin = false;
       this.globalService.putRequest('procurement/getRaiseDataId',{id:this.id}).subscribe(
@@ -526,16 +670,34 @@ getheaderdata(){
               obj["status"]=item.approval_status_name;
 
               if(item.approvar_level_name == 'COST ADMIN 1' && item.approver_id == this.authInfo.userInfo.value.id && item.iscurrent)
+              {
                 this.isCurrentcostAdmin = true;
+                this.displayItemVendor=true;                
+              }
+
+              if(item.approvar_level_name == 'COST ADMIN 2' && item.approver_id == this.authInfo.userInfo.value.id && item.iscurrent)
+              {
+                this.displayItemVendor=true;
+              }
+
+              if(item.approvar_level_name == 'IT HEAD 1' && item.approver_id == this.authInfo.userInfo.value.id && item.iscurrent)
+              {
+                this.isApproverItHead=true;
+              }
+
+              if(item.approvar_level_name == 'IT HEAD 2' && item.approver_id == this.authInfo.userInfo.value.id && item.iscurrent)
+              {
+                this.isApproverItHead=true;
+              }
 
                 if(item.approvar_level_name == 'COST ADMIN 1' && item.approver_id == this.authInfo.userInfo.value.id && !item.iscurrent)
                 costAdminId=item.approver_id;
 
                 if(item.approvar_level_name == 'IT HEAD 3' && item.approver_id == this.authInfo.userInfo.value.id && item.approver_id ==costAdminId && item.iscurrent && this.viewType==1){
-                  this.getDropdownData('vendor');
+                  // this.getDropdownData('vendor');
                   this.isItHead=true;
                   this.costAdminGLCode=response.result[2] && response.result[2][0] && response.result[2][0].gl_code;
-                  this.costAdminVendorCode=response.result[2] && response.result[2][0] && response.result[2][0].vendor_id && response.result[2][0].vendor_id.toString();
+                  // this.costAdminVendorCode=response.result[2] && response.result[2][0] && response.result[2][0].vendor_id && response.result[2][0].vendor_id.toString();
                   this.project = response.result[2] && response.result[2][0] && response.result[2][0].project;
                 }
 
@@ -551,12 +713,17 @@ getheaderdata(){
             });
           }
 
-          if(this.isCurrentcostAdmin)
-            this.getDropdownData('vendor')
+          // if(this.isCurrentcostAdmin)
+          //   this.getDropdownData('vendor')
+
           // if(response && response.result && response.result[2] && response.result[2][0] &&response.result[2][0].category_name && response.result[2][0].category_name == 'New Recruit'){
           //   this.showEmployeesField = true;
           //   this.employeeNames = response.result[2][0].description;
           // }
+
+          if(this.isApproverItHead){
+            this.userDefaultCompanyId=response.result[2] && response.result[2][0] && response.result[2][0].company && response.result[2][0].company.toString();
+          }
 
 
           this.apiData=response.result[0];
@@ -616,7 +783,10 @@ getheaderdata(){
 
           });
 
-        
+          if(response.result[2] && response.result[2][0] && response.result[2][0].vendor_id){
+            this.VendorHeaderCode=response.result[2][0].vendor_id && response.result[2][0].vendor_id.toString();
+            
+          }
 
           console.log("arrow data",this.arrowData);
           
@@ -628,7 +798,15 @@ getheaderdata(){
           this.standardForm=true;
           
           this.showTotalCostRow=true;
-          this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost"];
+
+          this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost","Vendor"];
+          // if(this.displayItemVendor){
+          //   this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost","Vendor"];
+          // }
+          // else{
+          //   this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost"];
+          // }
+
           _.each(this.apiData,item =>{
             let obj={};
             obj["1S.No."]=this.tableData.length+1;
@@ -641,7 +819,71 @@ getheaderdata(){
             // obj["4Location"]=item.location_name;
             obj["5Value"]=item.value;
             obj["6Unit"]=item.unit;
-            obj["7Total Cost"]=item.price?item.price:0; 
+            obj["7Total Cost"]=item.price?item.price:0;
+            if(this.displayItemVendor)
+            {
+              let option=_.filter(this.vendorOrgOptions,item2=>{
+        return item2.id==item.subcategory_id
+      });
+      let vendorarr=[];
+      if(option && option.length){        
+        if(option[0].vendor1){
+          let vendorobj={};
+          vendorobj["id"]=item.id;
+          vendorobj["label"]=option[0].vendor1name;
+          vendorobj["value"]=option[0].vendor1 && option[0].vendor1.toString();     
+          vendorarr.push(vendorobj);     
+        }
+        if(option[0].vendor2){
+          let vendorobj={};
+          vendorobj["id"]=item.id;
+          vendorobj["label"]=option[0].vendor2name;
+          vendorobj["value"]=option[0].vendor2 && option[0].vendor2.toString();     
+          vendorarr.push(vendorobj);     
+        }
+        if(option[0].vendor3){
+          let vendorobj={};
+          vendorobj["id"]=item.id;
+          vendorobj["label"]=option[0].vendor3name;
+          vendorobj["value"]=option[0].vendor3 && option[0].vendor3.toString();     
+          vendorarr.push(vendorobj);     
+        }
+
+        this.vendorOptions.push(vendorarr);
+
+        if(this.vendorOptions && this.vendorOptions.length){
+          _.each(this.vendorOptions,itemVen=>{
+            if(itemVen && itemVen.length){
+              _.each(itemVen,itemdata=>{
+
+                if(this.vendorHeaderList && this.vendorHeaderList.length){
+
+                  let itemobj=_.findWhere(this.vendorHeaderList,{value:itemdata.value});
+                  if(_.isEmpty(itemobj)){
+                    this.vendorHeaderList.push(itemdata);
+                  }
+
+                }
+                else{
+                  this.vendorHeaderList.push(itemdata);
+                }
+
+              });
+            }
+
+          });
+        }
+      }
+      else{
+        this.vendorOptions.push(vendorarr);
+      }
+
+              obj["8Vendor"]=item.vendor && item.vendor.toString();
+            }
+            else{
+              obj["9Vendor"]=item.vendor_name;
+            }
+
             this.tableData.push(obj);
 
             let obj2={configuration:item.configuration};
@@ -650,6 +892,30 @@ getheaderdata(){
           this.raisedTableData=this.tableData;          
           this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
           // this.ngxService.stop();
+          if(this.displayItemVendor){
+            // if(this.vendorOptions && this.vendorOptions.length){
+            //   _.each(this.vendorOptions,item=>{
+            //     if(item && item.length){
+            //       _.each(item,itemdata=>{
+
+            //         if(this.vendorHeaderList && this.vendorHeaderList.length){
+
+            //           let itemobj=_.findWhere(this.vendorHeaderList,{value:itemdata.value});
+            //           if(_.isEmpty(itemobj)){
+            //             this.vendorHeaderList.push(itemdata);
+            //           }
+
+            //         }
+            //         else{
+            //           this.vendorHeaderList.push(itemdata);
+            //         }
+
+            //       });
+            //     }
+
+            //   });
+            // }
+          }
         }
     
         else{
@@ -657,6 +923,13 @@ getheaderdata(){
           let catId=response.result[2] && response.result[2][0] && response.result[2][0].category_id;
           this.showTotalCostRow=false;
           this.description=response.result[2] && response.result[2][0] && response.result[2][0].description;
+
+          if(response.result[2][0].category_name && response.result[2][0].category_name=='Infra'){
+            this.isInfraSubCatVendor=true;
+          }
+          else{
+            this.isInfraSubCatVendor=false;
+          }
           
             if(response.result[2][0].category_name=='New Recruit' || response.result[2][0].category_name=='Infra' || response.result[2][0].category_name == 'Device' || response.result[2][0].category_name == 'License' || response.result[2][0].category_name=='Consummables'){
               // this.stationarySubCategory=true;
@@ -689,6 +962,7 @@ getheaderdata(){
               
               if(response.result[1].length==1){
                 if(response.result[1][0].approvar_level_name=="COST ADMIN 1" && response.result[1][0].approval_status_name=="Pending"){
+                  this.displayItemVendor=true;
                   if(this.showProjectField){
                     this.disableInfraProject=false;
                   }
@@ -727,6 +1001,7 @@ getheaderdata(){
                 this.pendingStationary=true;
 
                 if(response.result[1] && response.result[1][1] && response.result[1][1].approvar_level_name=="COST ADMIN 2" && response.result[1][1].approval_status_name=="Pending"){
+                  this.displayItemVendor=true;                  
                   if(this.showProjectField){
                     this.disableInfraProject=false;
                   }
@@ -768,7 +1043,13 @@ getheaderdata(){
                   if(response.result[1] && response.result[1][1] && response.result[1][1].approvar_level_name=="COST ADMIN 2" && response.result[1][1].approval_status_name=="Pending"){
                     this.costAdmin2Approval=true;
                     // this.stationaryApproved=false;
-                    this.stationaryTableHeader=["S.No.","Name","Value","Unit","Cost per unit","Total Cost","Remarks"];
+                    if(this.displayItemVendor){
+                      this.stationaryTableHeader=["S.No.","Name","Value","Unit","Cost per unit","Total Cost","Remarks","Vendor"];
+                    }
+                    else{
+
+                      this.stationaryTableHeader=["S.No.","Name","Value","Unit","Cost per unit","Total Cost","Remarks"];
+                    }
                     _.each(response.result[0],item=>{
                       this.alreadySelectedItems.push(item.subcategory_id.toString());
 
@@ -789,10 +1070,85 @@ obj3["6Cost Per Unit"]=item.value;
 obj3["7Total Cost"]=item.price?item.price:0; 
 // console.log("price iss iss3",obj.price);
 
+
+if(this.displayItemVendor)
+            {
+              let option=[];
+              if(this.isInfraSubCatVendor){
+                option=_.filter(this.vendorInfraOrgOptions,item2=>{
+                  return item2.id==item.subcategory_id
+                });
+              }
+              else{
+                option=_.filter(this.vendorOrgOptions,item2=>{
+                  return item2.id==item.subcategory_id
+                });
+              }
+      let vendorarr=[];
+      if(option && option.length){        
+        if(option[0].vendor1){
+          let vendorobj={};
+          vendorobj["id"]=item.id;
+          vendorobj["label"]=option[0].vendor1name;
+          vendorobj["value"]=option[0].vendor1 && option[0].vendor1.toString();     
+          vendorarr.push(vendorobj);     
+        }
+        if(option[0].vendor2){
+          let vendorobj={};
+          vendorobj["id"]=item.id;
+          vendorobj["label"]=option[0].vendor2name;
+          vendorobj["value"]=option[0].vendor2 && option[0].vendor2.toString();     
+          vendorarr.push(vendorobj);     
+        }
+        if(option[0].vendor3){
+          let vendorobj={};
+          vendorobj["id"]=item.id;
+          vendorobj["label"]=option[0].vendor3name;
+          vendorobj["value"]=option[0].vendor3 && option[0].vendor3.toString();     
+          vendorarr.push(vendorobj);     
+        }
+
+        this.vendorOptions.push(vendorarr);
+
+        if(this.vendorOptions && this.vendorOptions.length){
+          _.each(this.vendorOptions,itemVen=>{
+            if(itemVen && itemVen.length){
+              _.each(itemVen,itemdata=>{
+
+                if(this.vendorHeaderList && this.vendorHeaderList.length){
+
+                  let itemobj=_.findWhere(this.vendorHeaderList,{value:itemdata.value});
+                  if(_.isEmpty(itemobj)){
+                    this.vendorHeaderList.push(itemdata);
+                  }
+
+                }
+                else{
+                  this.vendorHeaderList.push(itemdata);
+                }
+
+              });
+            }
+
+          });
+        }
+      }
+      else{
+        this.vendorOptions.push(vendorarr);
+      }
+
+              obj3["8Vendor"]=item.vendor && item.vendor.toString();
+            }
+
+// if(this.displayItemVendor)
+// obj3["8Vendor"]="1";
+
+
+
 this.stationaryTableData.push(obj3);
 this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
 
-let obj2={id:item.id,subcategory:item.subcategory_id.toString(), value: item.value, unit: item.unit,remarks:item.remark,configuration:item.configuration};
+let obj2={id:item.id,subcategory:item.subcategory_id.toString(), value: item.value, unit: item.unit,remarks:item.remark,configuration:item.configuration,vendor:item.vendor};
 this.stationaryApiData.push(obj2);
 
                     });
@@ -807,7 +1163,7 @@ this.stationaryApiData.push(obj2);
                   }
   
                   else{
-                  this.stationaryTableHeader=["S.No.","Name","Unit","Cost per unit","Total Cost","Remarks"];
+                  this.stationaryTableHeader=["S.No.","Name","Unit","Cost per unit","Total Cost","Remarks","Vendor"];
                   _.each(response.result[0], (item,index) => {
                   let obj={};
                   obj["1S.No."]=index+1;
@@ -821,6 +1177,8 @@ this.stationaryApiData.push(obj2);
                   obj["5Unit"]=item.unit;
                   obj["6Cost Per Unit"]=item.value;
                   obj["7Total Cost"]=item.price?item.price:0; 
+
+                  obj["9Vendor"]=item.vendor_name;
             console.log("price iss iss",item.price);
             
                   this.stationaryTableData.push(obj);
@@ -963,6 +1321,11 @@ _.each(attachments,image=>{
       formData.append('type',this.viewType.toString());      
       this.project ? formData.append('project',this.project) : null;
       formData.append('header_id',this.id.toString());
+
+      if(this.displayItemVendor && this.VendorHeaderCode){
+        formData.append('vendor',this.VendorHeaderCode.toString());
+      }
+
       // if(this.stationarySubCategory){
       //   formData.append('subcategory_id',this.dropdownForm.newForm.controls['sub_category'].value)
       // }
@@ -1040,11 +1403,17 @@ else{
 
     // this.approversDataArray
     if(this.isCurrentcostAdmin){
-      obj['vendor_id'] = this.costAdminVendorCode;
+      // obj['vendor_id'] = this.costAdminVendorCode;
       obj['gl_code'] = this.costAdminGLCode;
       obj['project']=this.project;
       if(this.category_name == 'Cartridges')
       obj['isstandard'] = 1
+    }
+
+    if(this.isApproverItHead){
+
+      obj['company']=this.userDefaultCompanyId;
+      
     }
     
       this.sweetAlert.confirm(`Are you sure you want to ${status==1?" approve ":" reject "} this request?`).then((value) => {
@@ -1462,6 +1831,23 @@ _.each(attachments,image=>{
 getMasterData(master,categoryId?) {
   this.masterService.getMaster(master).then(
     (res: any) => {
+      if(master=='company'){
+        
+        this.userCompanyOptions=_.filter(res,item=>{
+          return item.status==1;
+        });
+        return;
+      }
+      if(categoryId == 'subcatvendor'){
+        this.vendorOrgOptions=res;
+        console.log("vendorOrgOptions iss",this.vendorOrgOptions);
+        return;
+      }
+      if(categoryId == 'subcatvendorinfra'){
+        this.vendorInfraOrgOptions=res;
+        console.log("vendorInfraOrgOptions iss",this.vendorInfraOrgOptions);
+        return;
+      }
       this.createStationaryData=true;
       this.data = JSON.parse(JSON.stringify(res));
       if(categoryId == 'New Recruit'){
@@ -1488,13 +1874,14 @@ getMasterData(master,categoryId?) {
 onItemSelection(value){
   console.log("val iss",value);
   console.log("!costAdmin2Approval is",this.stationaryApiData);
+  // this.vendorHeaderList=[];
   // this.vendorOptions=[];
 
   // this.stationaryTableData=[];
   // this.stationaryApiData=[];
   if(value && value.length){
 if(!this.stationaryTableHeader.length){
-  this.stationaryTableHeader=["S.No.","Name","Value","Unit","Cost per unit","Total Cost","Remarks"];
+  this.stationaryTableHeader=["S.No.","Name","Value","Unit","Cost per unit","Total Cost","Remarks","Vendor"];
 }
 
 _.each(this.stationaryApiData,(item,index)=>{
@@ -1506,6 +1893,7 @@ _.each(this.stationaryApiData,(item,index)=>{
     if(!itemSelected2){
       this.stationaryTableData.splice(index,1);
       this.stationaryApiData.splice(index,1); 
+      this.vendorOptions.splice(index,1); 
       return false;
     }
   }
@@ -1555,14 +1943,86 @@ this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat
     obj3["6Cost Per Unit"]=obj.price;
     obj3["7Total Cost"]=obj.price?obj.price:0; 
 
-    // obj3["8Vendor"]=prefer;
+
+    let option=[];
+              if(this.isInfraSubCatVendor){
+                option=_.filter(this.vendorInfraOrgOptions,item2=>{
+                  return item2.id==item
+                });
+              }
+              else{
+                option=_.filter(this.vendorOrgOptions,item2=>{
+                  return item2.id==item
+                });
+              }
+
+    // let option=_.filter(this.vendorOrgOptions,item2=>{
+    //   return item2.id==item
+    // });
+    let vendorarr=[];
+    if(option && option.length){        
+      if(option[0].vendor1){
+        let vendorobj={};
+        // vendorobj["id"]=item.id;
+        vendorobj["label"]=option[0].vendor1name;
+        vendorobj["value"]=option[0].vendor1 && option[0].vendor1.toString();     
+        vendorarr.push(vendorobj);     
+      }
+      if(option[0].vendor2){
+        let vendorobj={};
+        // vendorobj["id"]=item.id;
+        vendorobj["label"]=option[0].vendor2name;
+        vendorobj["value"]=option[0].vendor2 && option[0].vendor2.toString();     
+        vendorarr.push(vendorobj);     
+      }
+      if(option[0].vendor3){
+        let vendorobj={};
+        // vendorobj["id"]=item.id;
+        vendorobj["label"]=option[0].vendor3name;
+        vendorobj["value"]=option[0].vendor3 && option[0].vendor3.toString();     
+        vendorarr.push(vendorobj);     
+      }
+
+      this.vendorOptions.push(vendorarr);
+      // this.vendorHeaderList=[];
+      if(this.vendorOptions && this.vendorOptions.length){
+        _.each(this.vendorOptions,itemVen=>{
+          if(itemVen && itemVen.length){
+            _.each(itemVen,itemdata=>{
+
+              if(this.vendorHeaderList && this.vendorHeaderList.length){
+
+                let itemobj=_.findWhere(this.vendorHeaderList,{value:itemdata.value});
+                if(_.isEmpty(itemobj)){
+                  this.vendorHeaderList.push(itemdata);
+                }
+
+              }
+              else{
+                this.vendorHeaderList.push(itemdata);
+              }
+
+            });
+          }
+
+        });
+      }
+    }
+    else{
+      this.vendorOptions.push(vendorarr);
+    }
+
+            obj3["8Vendor"]=vendorarr && vendorarr[0] && vendorarr[0].value && vendorarr[0].value.toString();
+
+
+    // obj3["8Vendor"]="1";
     
     // console.log("price iss iss3",obj.price);
     
     this.stationaryTableData.push(obj3);
     this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
     
-    let obj2={subcategory:obj.id.toString(), value: obj.price, unit: "1",remarks:"",configuration:obj.configuration};
+    let obj2={subcategory:obj.id.toString(), value: obj.price, unit: "1",remarks:"",configuration:obj.configuration,vendor:vendorarr && vendorarr[0] && vendorarr[0].value && vendorarr[0].value.toString()};
     this.stationaryApiData.push(obj2);
         }
       }
@@ -1583,13 +2043,85 @@ obj3["84Remarks"]="";
 obj3["5Unit"]="1";
 obj3["6Cost Per Unit"]=obj.price;
 obj3["7Total Cost"]=obj.price?obj.price:0; 
-// obj3["8Vendor"]=prefer;
+
+let option=[];
+              if(this.isInfraSubCatVendor){
+                option=_.filter(this.vendorInfraOrgOptions,item2=>{
+                  return item2.id==item
+                });
+              }
+              else{
+                option=_.filter(this.vendorOrgOptions,item2=>{
+                  return item2.id==item
+                });
+              }
+
+// let option=_.filter(this.vendorOrgOptions,item2=>{
+//   return item2.id==item
+// });
+let vendorarr=[];
+if(option && option.length){        
+  if(option[0].vendor1){
+    let vendorobj={};
+    // vendorobj["id"]=item.id;
+    vendorobj["label"]=option[0].vendor1name;
+    vendorobj["value"]=option[0].vendor1 && option[0].vendor1.toString();     
+    vendorarr.push(vendorobj);     
+  }
+  if(option[0].vendor2){
+    let vendorobj={};
+    // vendorobj["id"]=item.id;
+    vendorobj["label"]=option[0].vendor2name;
+    vendorobj["value"]=option[0].vendor2 && option[0].vendor2.toString();     
+    vendorarr.push(vendorobj);     
+  }
+  if(option[0].vendor3){
+    let vendorobj={};
+    // vendorobj["id"]=item.id;
+    vendorobj["label"]=option[0].vendor3name;
+    vendorobj["value"]=option[0].vendor3 && option[0].vendor3.toString();     
+    vendorarr.push(vendorobj);     
+  }
+
+  this.vendorOptions.push(vendorarr);
+  // this.vendorHeaderList=[];
+  if(this.vendorOptions && this.vendorOptions.length){
+    _.each(this.vendorOptions,itemVen=>{
+      if(itemVen && itemVen.length){
+        _.each(itemVen,itemdata=>{
+
+          if(this.vendorHeaderList && this.vendorHeaderList.length){
+
+            let itemobj=_.findWhere(this.vendorHeaderList,{value:itemdata.value});
+            if(_.isEmpty(itemobj)){
+              this.vendorHeaderList.push(itemdata);
+            }
+
+          }
+          else{
+            this.vendorHeaderList.push(itemdata);
+          }
+
+        });
+      }
+
+    });
+  }
+}
+else{
+  this.vendorOptions.push(vendorarr);
+}
+
+        obj3["8Vendor"]=vendorarr && vendorarr[0] && vendorarr[0].value && vendorarr[0].value.toString();
+
+
+// obj3["8Vendor"]="1";
 // console.log("price iss iss3",obj.price);
 
 this.stationaryTableData.push(obj3);
 this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
 
-let obj2={subcategory:obj.id.toString(), value: obj.price, unit: "1",remarks:"",configuration:obj.configuration};
+let obj2={subcategory:obj.id.toString(), value: obj.price, unit: "1",remarks:"",configuration:obj.configuration,vendor:vendorarr && vendorarr[0] && vendorarr[0].value && vendorarr[0].value.toString()};
 this.stationaryApiData.push(obj2);
       }
       
@@ -1852,7 +2384,7 @@ this.stationaryApiData.push(obj2);
       this.tableData.push(obj);
       this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
 
-      let obj2={subcategory:this.dropdownForm.newForm.controls['sub_category'].value,category: this.dropdownForm.newForm.controls['category'].value, value: sub_categorySel.price, unit: "1",level:sub_categorySel.level,configuration:sub_categorySel.configuration,initial_approver:categorySel.initial_approver};
+      let obj2={subcategory:this.dropdownForm.newForm.controls['sub_category'].value,category: this.dropdownForm.newForm.controls['category'].value, value: sub_categorySel.price, unit: "1",level:sub_categorySel.level,configuration:sub_categorySel.configuration,initial_approver:categorySel.initial_approver,vendor:sub_categorySel.vendor1};
       this.apiData.push(obj2);
 
     }
@@ -2131,7 +2663,14 @@ this.stationaryApiData.push(obj2);
     }
   }
 
+  onSuspendFormSubmit(){
+    this.router.navigate([`/deactivate-request`]);
+  }
+
   onCancelClick(){
+    if(this.isSuspendRequest)
+    this.router.navigate([`/deactivate-request`]);
+    else
     this.router.navigate([`/procurement`]);
   }
 
@@ -2228,6 +2767,28 @@ this.stationaryApiData.push(obj2);
 
   viewHistory(){
     this.historyDisplay = true;
+  }
+
+  defaultVendorChecked:boolean=false;
+  onVendorDefaultChange(event){
+    
+  if(this.defaultVendorChecked){
+    
+    return new Promise((resolve, reject) => {
+      this.globalService.postRequest('procurement/reset-vendor',{header_id:this.id}).subscribe(
+        (response: any) => {
+          this.VendorHeaderCode="";
+          this.getApproveforRaisedDataById();
+          resolve();
+        },
+        (error: any) => {
+          // this.apihitting = false;
+          // this.apihitting2 = false;
+          reject();
+        }
+      )
+    });
+  }
   }
 
   ngOnDestroy(){
