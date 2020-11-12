@@ -455,6 +455,42 @@
             
           
             <div class="row">
+
+
+              <div class="select-level-section">
+                <div class="row">
+
+
+                <div class="opmhj" [ngClass]="showLevel && showFinanceLevel && showProjectField?'col-md-3':'col-md-4'" *ngIf="isApproverItHead">
+                  <label class="dynamic-label" for="companycode">Company</label>
+                  <p-dropdown id="companycode" appendTo="body" filter="true"
+                     placeholder="Choose" [options]="userCompanyOptions" [(ngModel)]="userDefaultCompanyId"></p-dropdown> 
+              </div>
+
+              <div [ngClass]="(displayItemVendor || isApproverItHead) && showFinanceLevel && showProjectField?'col-md-3':'col-md-4'" *ngIf="showLevel">
+                <label class="dynamic-label" for="businessLevel">Business Level<span class="star">*</span> </label>
+                <p-dropdown [disabled]="reviewCompleted || disablesFinanceLevel" placeholder="Select Business Level" id="businessLevel" class="fill-timesheet" filter="true" [options]="levelOptions" [(ngModel)]="level" [autoWidth]="true" appendTo="body"></p-dropdown>
+              </div>
+              <div [ngClass]="showLevel && (displayItemVendor || isApproverItHead) && showProjectField?'col-md-3':'col-md-4'" *ngIf="showFinanceLevel">
+                <label class="dynamic-label" for="financeLevel">Finance Level
+              <!-- <span class="star" *ngIf="!financeLevelNonMandatory">*</span>-->
+                </label>
+                <p-dropdown [disabled]="reviewCompleted || disablesFinanceLevel" placeholder="Select Finance Level" id="financeLevel" class="fill-timesheet" filter="true" [options]="financeLevelOptions" [(ngModel)]="finance_level" [autoWidth]="true" appendTo="body"></p-dropdown>
+              </div>
+              <div [ngClass]="showLevel && (displayItemVendor || isApproverItHead) && showFinanceLevel?'col-md-3':'col-md-4'" *ngIf="showProjectField">
+                <label class="dynamic-label" for="project">Project Name (OU Name # FB ID)<span class="star">*</span> </label>
+                <p-dropdown [disabled]="reviewCompleted || disableInfraProject" placeholder="Select Project" id="project" class="fill-timesheet" filter="true" [options]="projectOptions" [(ngModel)]="project" [autoWidth]="true" appendTo="body"></p-dropdown>
+              </div>
+
+              <div class="opmhj" [ngClass]="showLevel && showFinanceLevel && showProjectField?'col-md-3':'col-md-4'" *ngIf="displayItemVendor">
+                <label class="dynamic-label" for="vendorcode">Vendor</label>
+                <p-dropdown id="vendorcode" appendTo="body" filter="true"
+                   placeholder="Choose" (onChange)="onVendorNonHeaderChange($event.value)" [options]="vendorHeaderList" [(ngModel)]="VendorHeaderCode"></p-dropdown> 
+            </div>
+
+              </div>
+            </div>
+
                 <div [ngClass]="(costAdmin2Approval && !reviewCompleted)?'col-md-4':'col-md-6'">
                   <div class="dynamic-common-form">
                     <label class="dynamic-label" for="remarks"> <span *ngIf="isUserApproval"> User's </span>   <span *ngIf="!isUserApproval"> Approver's </span>  Remark <span class="star">*</span></label>
@@ -561,38 +597,11 @@
           
           
           
-              <div class="select-level-section">
-                <div class="row">
-                  <div class="opmhj" [ngClass]="showLevel && showFinanceLevel && showProjectField?'col-md-3':'col-md-4'" *ngIf="displayItemVendor">
-                    <label class="dynamic-label" for="vendorcode">Vendor</label>
-                    <p-dropdown id="vendorcode" appendTo="body" filter="true"
-                       placeholder="Choose" (onChange)="onVendorNonHeaderChange($event.value)" [options]="vendorHeaderList" [(ngModel)]="VendorHeaderCode"></p-dropdown> 
-                </div>
-
-                <div class="opmhj" [ngClass]="showLevel && showFinanceLevel && showProjectField?'col-md-3':'col-md-4'" *ngIf="isApproverItHead">
-                  <label class="dynamic-label" for="companycode">Company</label>
-                  <p-dropdown id="companycode" appendTo="body" filter="true"
-                     placeholder="Choose" [options]="userCompanyOptions" [(ngModel)]="userDefaultCompanyId"></p-dropdown> 
-              </div>
-
-              <div [ngClass]="(displayItemVendor || isApproverItHead) && showFinanceLevel && showProjectField?'col-md-3':'col-md-4'" *ngIf="showLevel">
-                <label class="dynamic-label" for="businessLevel">Business Level<span class="star">*</span> </label>
-                <p-dropdown [disabled]="reviewCompleted || disablesFinanceLevel" placeholder="Select Business Level" id="businessLevel" class="fill-timesheet" filter="true" [options]="levelOptions" [(ngModel)]="level" [autoWidth]="true" appendTo="body"></p-dropdown>
-              </div>
-              <div [ngClass]="showLevel && (displayItemVendor || isApproverItHead) && showProjectField?'col-md-3':'col-md-4'" *ngIf="showFinanceLevel">
-                <label class="dynamic-label" for="financeLevel">Finance Level
-              <!-- <span class="star" *ngIf="!financeLevelNonMandatory">*</span>-->
-                </label>
-                <p-dropdown [disabled]="reviewCompleted || disablesFinanceLevel" placeholder="Select Finance Level" id="financeLevel" class="fill-timesheet" filter="true" [options]="financeLevelOptions" [(ngModel)]="finance_level" [autoWidth]="true" appendTo="body"></p-dropdown>
-              </div>
-              <div [ngClass]="showLevel && (displayItemVendor || isApproverItHead) && showFinanceLevel?'col-md-3':'col-md-4'" *ngIf="showProjectField">
-                <label class="dynamic-label" for="project">Project Name (OU Name # FB ID)<span class="star">*</span> </label>
-                <p-dropdown [disabled]="reviewCompleted || disableInfraProject" placeholder="Select Project" id="project" class="fill-timesheet" filter="true" [options]="projectOptions" [(ngModel)]="project" [autoWidth]="true" appendTo="body"></p-dropdown>
-              </div>
-              </div>
-            </div>
           
             </div>  
+
+
+
           </div>
                   
                 </div>

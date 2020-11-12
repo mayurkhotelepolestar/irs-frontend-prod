@@ -2289,7 +2289,10 @@ div#swal2-content{
   overflow-x: hidden;
 }
 
-
+.clickableLabel {
+  color: #005b9f;
+  cursor: pointer;
+}
 
 @media(max-width:767px){
   .custom-edit-textaria .angular-editor-textarea {

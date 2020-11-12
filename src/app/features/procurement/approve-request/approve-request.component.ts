@@ -241,8 +241,6 @@ export class ApproveRequestComponent implements OnInit {
   }
   
   onActionClick(event){    
-    console.log("event iss",event);
-    
     if (event && event.action && event.action.label == 'View Request') {
       if(event.rowData && event.rowData.categoryname=="ERP"){
         let id = window.btoa(event.rowData.id);
@@ -368,6 +366,16 @@ export class ApproveRequestComponent implements OnInit {
     }
     else{
       this.formEmail.isFormInvalid = true;
+    }
+  }
+
+  onClickingCell(event){
+    if(event && event.column && event.column.columnKeyLabel == 'orderid'){
+      let id = window.btoa(event.rowData.header_id);
+      let type=window.btoa(event.rowData.type);
+      let status=window.btoa("1");
+      let userid=window.btoa(event.rowData.raised_by);
+      this.router.navigate([`/procurement/approve-request/${id}/${type}/${status}/${userid}`]);
     }
   }
 
@@ -512,7 +520,8 @@ export class ApproveRequestComponent implements OnInit {
           label: 'Order ID',
           columnKeyLabel: 'orderid',
           filterType: 'input',
-          filterKey: 'searchorderid'  
+          filterKey: 'searchorderid',
+          isClickable: true  
         },               
         {
           label: 'Requested by',
