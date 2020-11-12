@@ -1376,9 +1376,7 @@ let obj={};
         isdata:"1",
         remark: this.stationaryReasonOfRequest?this.stationaryReasonOfRequest:this.standardReason
       }      
-    }
-
-    
+    }    
 else{
 
   obj = {
@@ -2663,8 +2661,30 @@ this.stationaryApiData.push(obj2);
     }
   }
 
-  onSuspendFormSubmit(){
-    this.router.navigate([`/deactivate-request`]);
+  onSuspendFormSubmit(){    
+    this.sweetAlert.confirm(`Are you sure you want to Suspend this request?`).then((value) => {
+      this.apihitting=true;
+      return new Promise((resolve, reject) => {
+        this.globalService.postRequest('procurement/suspend-request',{id:this.id}).subscribe(
+          (response: any) => {
+            this.apihitting = false;
+            if (response && response.sc == 1) {    
+              this.toasterService.showToaster('success',`Request Suspended successfully.`);
+              this.router.navigate([`/deactivate-request`]);              
+            }
+            resolve();
+          },
+          (error: any) => {
+            this.apihitting = false;
+            reject();
+          }
+        )
+      });
+
+    }).catch((value) => {
+      this.apihitting = false;
+
+    });
   }
 
   onCancelClick(){
