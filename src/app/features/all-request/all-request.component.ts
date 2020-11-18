@@ -249,6 +249,56 @@ export class AllRequestComponent implements OnInit {
   }
 
   exportPdf(){
+    this.exportPdfDataArr=[];
+    this.apihitting3=true;
+    let obj=this.dropdownForm.newForm.value;
+    return new Promise((resolve,reject)=>{
+      this.globalService.getRequest('procurement/getRaiseDataMultipleId',obj).subscribe(
+      (response:any)=>{  
+        if(response && response.sc==1 && response.result && response.result.length){
+          this.exportPdfDataArr=response.result;  
+          setTimeout(() => {
+            var data = document.getElementById('contentpdf'); 
+            const pdfTable = this.pdfTable.nativeElement;
+            var html = htmlToPdfmake(pdfTable.innerHTML,{tableAutoSize:true});
+      
+            const documentDefinition = { content: html
+              // ,pageBreakBefore: function(currentNode) {
+              //   return currentNode.style && currentNode.style.indexOf('pdf-pagebreak-before') > -1;
+              // }
+      
+              //,styles:{        
+              // "html-table":{
+              //   color:'red',
+              //   // background:'green',
+              //   // 'max-width':'600px',
+              //   // 'min-width':'600px',
+              // },
+          //     "customdiv":{
+          //       width: '100%'
+          //     },
+            //}
+          }
+            pdfMake.createPdf(documentDefinition).download();
+            this.apihitting3=false;
+           }, 1000);  
+        }
+        else{
+          this.apihitting3=false;
+        }
+        
+        resolve();
+      },
+      (error:any)=>{
+        reject();
+        this.apihitting3=false;
+      }
+    )
+   });        
+    
+  }
+
+  samplePdf(){
     this.apihitting3=true;
 
     this.exportPdfDataArr=[[[{category_id: 1,category_name: "Device",configuration: "<div></div>",header_id: 27,id: 47,level: 1,price: 40000,remark: null,subcategory_id: 1,subcategory_name: "Laptop- Low",unit: 1,value: 40000,vendor: 6,vendor_name: "TATA Communications Ltd."},{category_id: 1,category_name: "Device",configuration: "<div></div>",header_id: 27,id: 47,level: 1,price: 40000,remark: null,subcategory_id: 1,subcategory_name: "Mouse",unit: 1,value: 40000,vendor: 6,vendor_name: "Rising Stationary & Printers"}],[{approvalDate: "2020-10-23 15:58:28",approval_status: 6,approval_status_name: "Approved",approvar_level_id: "5",approvar_level_name: "COST ADMIN 1",approver_id: 28,approver_name: "Vibhor Malik",filepath: "eml.png",header_id: 27,id: 123,iscurrent: 0,remark: "cost1"},{approvalDate: "2020-10-23 15:58:28",approval_status: 6,approval_status_name: "Approved",approvar_level_id: "5",approvar_level_name: "COST ADMIN 2",approver_id: 28,approver_name: "Vibhor Kumar",filepath: "eml.png",header_id: 27,id: 123,iscurrent: 0,remark: "cost2"}],[{bu_id: "28",category_id: 15,category_name: "New Recruit",description: null,filepath: null,finance_level: null,gl_code: null,id: 27,
@@ -263,128 +313,16 @@ export class AllRequestComponent implements OnInit {
     
     setTimeout(() => {
       var data = document.getElementById('contentpdf');  
-
-     // data.style.display = "block";
-      
-      console.log("data iss",data);
-      
-      
       const pdfTable = this.pdfTable.nativeElement;
-      console.log("pdfTable iss",pdfTable);
-      console.log("pdfTable.innerHTML iss",pdfTable.innerHTML);
-      
-      
-      //html to pdf format
-      var html = htmlToPdfmake(pdfTable.innerHTML);
-
-      console.log("html iss",html);
-      
-      // const documentDefinition = { content: html,styles:{custometable:
-      //   {
-      //   'width': '100%'
-      // },
-      // custometabletb:
-      //   {
-      //   'width': '100%',
-      //   'margin-bottom': '0px'
-      // },
-      // custometableth:
-      //   {
-      //     'background': '#007ed6',
-      //     'color': '#fff',
-      //     'border': '1px solid #54a3da',
-      //     'text-align': 'center',
-      //     'font-size': '11px',
-      //     'padding': '3px 8px',
-      //     'position': 'sticky',
-      //     'top': 0
-      // },
-      // custometabletd:
-      //   {
-      //     'border': '1px solid #d8d3d3',
-      //     'font-size': '11px',
-      //     'color': '#000 !important',
-      //     'text-align': 'center',
-      //     'padding': '2px 6px'
-      // },
-      // } };
-      const documentDefinition = { content: html
-        //,styles:{
-        // 'html-th':{
-        //   background: '#007ed6',
-        //   color: '#fff',
-        //   border: '1px solid #54a3da',
-        //   'text-align': 'center',
-        //   'font-size': '11px',
-        //   padding: '3px 8px',
-        //   position: 'sticky',
-        //   top: 0
-        // }
-        // 'html-div':{
-        //   width:'100%'
-        // },
-// 'html-table':{
-//           width:'100%'
-//         },
-      //   table:{
-      //     widths: [200, 'auto', 'auto'],
-      //   },
-      // }
-    }
+      var html = htmlToPdfmake(pdfTable.innerHTML,{tableAutoSize:true});
+      const documentDefinition = { content: html }
       pdfMake.createPdf(documentDefinition).download();
-  
-
-
-      //  html2canvas(data).then(canvas => {  
-         
-
-
-      //   var imgData = canvas.toDataURL('image/png');
-      //   var imgWidth = 208;
-      //   var pageHeight = 295;
-      //   var imgHeight = canvas.height * imgWidth / canvas.width;
-      //   var heightLeft = imgHeight;
-  
-      //   var doc = new jsPDF('p', 'mm', "a4");
-      //   var position = 8;
-  
-      //   doc.addImage(imgData, 'PNG', 1, position, imgWidth, imgHeight+10);
-      //   heightLeft -= pageHeight;
-  
-      //   while (heightLeft >= 0) {
-      //       position = heightLeft - imgHeight;
-      //       doc.addPage();
-      //       doc.addImage(imgData, 'PNG', 1, position, imgWidth, imgHeight+10);
-      //       heightLeft -= pageHeight;
-      //   }
-      // doc.save("File.pdf");
-
-
-
-      //   //  var imgWidth = 208;   
-      //   //  var pageHeight = 295;    
-      //   //  var imgHeight = canvas.height * imgWidth / canvas.width;  
-      //   //  var heightLeft = imgHeight;  
-     
-      //   //  const contentDataURL = canvas.toDataURL('image/png')  
-         
-      //   //  let pdf = new jsPDF('p', 'mm', 'a4'); // A4 size page of PDF  
-      //   //  var position = 2;  
-      //   //  pdf.addImage(contentDataURL, 'PNG', 1, position, imgWidth, imgHeight)  
-      //   //  pdf.save('File.pdf'); // Generated PDF  
-        
-        
-
-
-      //    data.style.display = "none";
          this.apihitting3=false;
-      //  });  
-
-     }, 1000);   
-    
+		 
+     }, 1000);      
     
   }
-
+  
   getColumns(){
     this.tableColumnArrOrder =
       [
