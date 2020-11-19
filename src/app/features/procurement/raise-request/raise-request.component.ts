@@ -316,6 +316,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   userCompanyOptions:any=[];
   currentTabindex: number;
 
+  isUpdateVendor:boolean=false;
+  updateVendorArr:any=[];
+
   constructor(private globalService:GlobalService,private masterService: MasterService,private toasterService:ToasterService,private sweetAlert:SweetAlertService, protected sanitizer: DomSanitizer,private ngxService: NgxUiLoaderService, private router: Router,private route:ActivatedRoute,public authInfo: AuthService,private layout:LayoutComponent) {   
 
     this.ngxService.start();
@@ -410,7 +413,15 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           this.getApproveforRaisedDataById();
           this.getDropdownData('project','');
           this.getheaderdatabyId(this.uuId);
-        }   
+        }  
+        else if(url && url[0].path == "update-vendor")
+        {
+          this.userid= this.authInfo.userInfo.value && this.authInfo.userInfo.value.id;
+          this.showApproveRequest=true;
+          this.showArrowData=true;
+          this.isUpdateVendor=true;
+          this.getApproveRequestData();          
+        }    
       });
 
       this.headerSub = this.authInfo.headerData.subscribe(val =>{
@@ -548,6 +559,108 @@ if(this.stationaryTableData && this.stationaryTableData.length){
   });
 }
 
+onAltVendorNonHeaderChange(vendorid){
+
+  _.each(this.vendorOptions,(item,index)=>{
+    let selid={};
+    if(item && item.length){
+      selid=_.findWhere(item,{value:vendorid && vendorid.toString()});
+      if(!(_.isEmpty(selid))){
+
+        if(this.stationaryApiData && this.stationaryApiData.length){
+  if(this.stationaryApiData[index] && this.stationaryApiData[index].vendor){
+    this.stationaryApiData[index].vendor=vendorid && vendorid.toString();
+  }
+}
+
+let obj={};
+  
+  if(this.updateVendorArr && this.updateVendorArr.length){
+    let rowid = selid["id"];
+    let vendorObj=_.findWhere(this.updateVendorArr,{id:rowid})
+    if(_.isEmpty(vendorObj)){
+      obj["id"]=rowid;
+    obj["vendor"]=selid["value"];
+    this.updateVendorArr.push(obj);    
+            }
+            else{
+              vendorObj["vendor"]=selid["value"]
+            }
+  }
+  else{
+    
+    obj["id"]=selid["id"];
+    obj["vendor"]=selid["value"];
+    this.updateVendorArr.push(obj);
+    
+  }
+  console.log("updateVendorArr",this.updateVendorArr);
+
+
+if(this.stationaryTableData && this.stationaryTableData.length){
+  if(this.stationaryTableData[index] && this.stationaryTableData[index]['9WVendor']){
+    this.stationaryTableData[index]['9WVendor']=vendorid && vendorid.toString();
+  }
+}
+        // idarr.push(selid['id']);
+      }
+    }
+  });
+}
+
+
+onAltVendorHeaderChange(vendorid){
+  console.log("vendorid",vendorid);
+  console.log("vendorOptions iss",this.vendorOptions);
+
+  // console.log("data iss",this.vendorOptions);
+  
+  _.each(this.vendorOptions,(item,index)=>{
+    let selid={};
+    if(item && item.length){
+      selid=_.findWhere(item,{value:vendorid && vendorid.toString()});
+      if(!(_.isEmpty(selid))){
+console.log("sselisd iss",selid);
+if(this.apiData && this.apiData.length){
+  if(this.apiData[index] && this.apiData[index].vendor){
+    this.apiData[index].vendor=vendorid && vendorid.toString();
+  }
+}
+
+let obj={};
+  
+  if(this.updateVendorArr && this.updateVendorArr.length){
+    let rowid = selid["id"];
+    let vendorObj=_.findWhere(this.updateVendorArr,{id:rowid})
+    if(_.isEmpty(vendorObj)){
+      obj["id"]=rowid;
+    obj["vendor"]=selid["value"];
+    this.updateVendorArr.push(obj);    
+            }
+            else{
+              vendorObj["vendor"]=selid["value"]
+            }
+  }
+  else{
+    
+    obj["id"]=selid["id"];
+    obj["vendor"]=selid["value"];
+    this.updateVendorArr.push(obj);
+    
+  }
+  console.log("updateVendorArr",this.updateVendorArr);
+
+if(this.tableData && this.tableData.length){
+  if(this.tableData[index] && this.tableData[index]['9WVendor']){
+    this.tableData[index]['9WVendor']=vendorid && vendorid.toString();
+  }
+}
+        // idarr.push(selid['id']);
+      }
+    }
+  });  
+  
+}
 
 
 onVendorHeaderChange(vendorid){
@@ -588,6 +701,34 @@ console.log("sselisd iss",selid);
 
 }
 
+onAltVendorNonItemChange(vendorid,index){
+  let obj={};
+  console.log("data",vendorid,index);
+  console.log("table",this.stationaryApiData,this.stationaryTableData);
+  
+  if(this.updateVendorArr && this.updateVendorArr.length){
+    let rowid = this.stationaryApiData[index].id;
+    let vendorObj=_.findWhere(this.updateVendorArr,{id:rowid})
+    if(_.isEmpty(vendorObj)){
+      obj["id"]=rowid;
+    obj["vendor"]=vendorid;
+    this.updateVendorArr.push(obj);    
+            }
+            else{
+              vendorObj["vendor"]=vendorid
+            }
+  }
+  else{
+    let rowid = this.stationaryApiData[index].id;
+    obj["id"]=rowid;
+    obj["vendor"]=vendorid;
+    this.updateVendorArr.push(obj);
+    
+  }
+  console.log("updateVendorArr",this.updateVendorArr);
+
+}
+
 onVendorNonItemChange(vendorid,index){
   if(this.stationaryApiData && this.stationaryApiData.length){
     if(this.stationaryApiData[index] && this.stationaryApiData[index].vendor){
@@ -601,10 +742,34 @@ onVendorNonItemChange(vendorid,index){
   }
 }
 
+onAltVendorItemChange(vendorid,index){
+
+  let obj={};
+
+  if(this.updateVendorArr && this.updateVendorArr.length){
+    let rowid = this.apiData[index].id;
+    let vendorObj=_.findWhere(this.updateVendorArr,{id:rowid})
+    if(_.isEmpty(vendorObj)){
+      obj["id"]=rowid;
+    obj["vendor"]=vendorid;
+    this.updateVendorArr.push(obj);    
+            }
+            else{
+              vendorObj["vendor"]=vendorid
+            }
+  }
+  else{
+    let rowid = this.apiData[index].id;
+    obj["id"]=rowid;
+    obj["vendor"]=vendorid;
+    this.updateVendorArr.push(obj);
+    
+  } 
+
+}
+
 onVendorItemChange(vendorid,index){
-console.log("vendor changes",vendorid,index);
 let selOption=this.vendorOptions[index];
-console.log("selOption iss",selOption);
 if(selOption && selOption.length){
   this.defaultVendorChecked=false;
   let selid=_.findWhere(selOption,{value:vendorid && vendorid.toString()}).id;
@@ -800,13 +965,13 @@ this.apiData=[];
           
           this.showTotalCostRow=true;
 
-          this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost","Vendor"];
-          // if(this.displayItemVendor){
-          //   this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost","Vendor"];
-          // }
-          // else{
-          //   this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost"];
-          // }
+          //this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost","Vendor"];
+          if(this.isUpdateVendor){
+            this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost","Vendor","Alternate Vendor"];
+          }
+          else{
+            this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost","Vendor"];
+          }
 
           _.each(this.apiData,item =>{
             let obj={};
@@ -885,10 +1050,71 @@ this.apiData=[];
               obj["9Vendor"]=item.vendor_name;
             }
 
+            if(this.isUpdateVendor)
+            {
+              let option=_.filter(this.vendorOrgOptions,item2=>{
+        return item2.id==item.subcategory_id
+      });
+      let vendorarr=[];
+      if(option && option.length){        
+        if(option[0].vendor1){
+          let vendorobj={};
+          vendorobj["id"]=item.id;
+          vendorobj["label"]=option[0].vendor1name;
+          vendorobj["value"]=option[0].vendor1 && option[0].vendor1.toString();     
+          vendorarr.push(vendorobj);     
+        }
+        if(option[0].vendor2){
+          let vendorobj={};
+          vendorobj["id"]=item.id;
+          vendorobj["label"]=option[0].vendor2name;
+          vendorobj["value"]=option[0].vendor2 && option[0].vendor2.toString();     
+          vendorarr.push(vendorobj);     
+        }
+        if(option[0].vendor3){
+          let vendorobj={};
+          vendorobj["id"]=item.id;
+          vendorobj["label"]=option[0].vendor3name;
+          vendorobj["value"]=option[0].vendor3 && option[0].vendor3.toString();     
+          vendorarr.push(vendorobj);     
+        }
+
+        this.vendorOptions.push(vendorarr);
+
+        if(this.vendorOptions && this.vendorOptions.length){
+          _.each(this.vendorOptions,itemVen=>{
+            if(itemVen && itemVen.length){
+              _.each(itemVen,itemdata=>{
+
+                if(this.vendorHeaderList && this.vendorHeaderList.length){
+
+                  let itemobj=_.findWhere(this.vendorHeaderList,{value:itemdata.value});
+                  if(_.isEmpty(itemobj)){
+                    this.vendorHeaderList.push(itemdata);
+                  }
+
+                }
+                else{
+                  this.vendorHeaderList.push(itemdata);
+                }
+
+              });
+            }
+
+          });
+        }
+      }
+      else{
+        this.vendorOptions.push(vendorarr);
+      }
+
+              obj["9WVendor"]=item.vendor && item.vendor.toString();
+            }
+
             this.tableData.push(obj);
 
-            let obj2={configuration:item.configuration};
-            this.apiData.push(obj2);
+            // let obj2={configuration:item.configuration};
+            // this.apiData.push(obj2);
           });         
           this.raisedTableData=this.tableData;          
           this.totalValue = this.tableData.reduce((s, f) => s + f["7Total Cost"], 0);
@@ -1164,7 +1390,13 @@ this.stationaryApiData.push(obj2);
                   }
   
                   else{
-                  this.stationaryTableHeader=["S.No.","Name","Unit","Cost per unit","Total Cost","Remarks","Vendor"];
+                    if(this.isUpdateVendor){
+                      this.stationaryTableHeader=["S.No.","Name","Unit","Cost per unit","Total Cost","Remarks","Vendor","Alternate Vendor"];
+                    }
+                    else{
+                      this.stationaryTableHeader=["S.No.","Name","Unit","Cost per unit","Total Cost","Remarks","Vendor"];
+                    }
+                  
                   _.each(response.result[0], (item,index) => {
                   let obj={};
                   obj["1S.No."]=index+1;
@@ -1180,11 +1412,79 @@ this.stationaryApiData.push(obj2);
                   obj["7Total Cost"]=item.price?item.price:0; 
 
                   obj["9Vendor"]=item.vendor_name;
-            console.log("price iss iss",item.price);
+            
+                  if(this.isUpdateVendor)
+            {
+              let option=[];
+              if(this.isInfraSubCatVendor){
+                option=_.filter(this.vendorInfraOrgOptions,item2=>{
+                  return item2.id==item.subcategory_id
+                });
+              }
+              else{
+                option=_.filter(this.vendorOrgOptions,item2=>{
+                  return item2.id==item.subcategory_id
+                });
+              }
+      let vendorarr=[];
+      if(option && option.length){        
+        if(option[0].vendor1){
+          let vendorobj={};
+          vendorobj["id"]=item.id;
+          vendorobj["label"]=option[0].vendor1name;
+          vendorobj["value"]=option[0].vendor1 && option[0].vendor1.toString();     
+          vendorarr.push(vendorobj);     
+        }
+        if(option[0].vendor2){
+          let vendorobj={};
+          vendorobj["id"]=item.id;
+          vendorobj["label"]=option[0].vendor2name;
+          vendorobj["value"]=option[0].vendor2 && option[0].vendor2.toString();     
+          vendorarr.push(vendorobj);     
+        }
+        if(option[0].vendor3){
+          let vendorobj={};
+          vendorobj["id"]=item.id;
+          vendorobj["label"]=option[0].vendor3name;
+          vendorobj["value"]=option[0].vendor3 && option[0].vendor3.toString();     
+          vendorarr.push(vendorobj);     
+        }
+
+        this.vendorOptions.push(vendorarr);
+
+        if(this.vendorOptions && this.vendorOptions.length){
+          _.each(this.vendorOptions,itemVen=>{
+            if(itemVen && itemVen.length){
+              _.each(itemVen,itemdata=>{
+
+                if(this.vendorHeaderList && this.vendorHeaderList.length){
+
+                  let itemobj=_.findWhere(this.vendorHeaderList,{value:itemdata.value});
+                  if(_.isEmpty(itemobj)){
+                    this.vendorHeaderList.push(itemdata);
+                  }
+
+                }
+                else{
+                  this.vendorHeaderList.push(itemdata);
+                }
+
+              });
+            }
+
+          });
+        }
+      }
+      else{
+        this.vendorOptions.push(vendorarr);
+      }
+
+              obj["9WVendor"]=item.vendor && item.vendor.toString();
+            }
             
                   this.stationaryTableData.push(obj);
                   
-                  let obj2={configuration:item.configuration};
+                  let obj2={configuration:item.configuration,id:item.id};
                   this.stationaryApiData.push(obj2);
                  
                 });
