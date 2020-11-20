@@ -235,7 +235,7 @@
     <div class="col-md-4 opmhj" *ngIf="isUpdateVendor">
       <label class="dynamic-label" for="vendorcode">Alternate Vendor</label>
       <p-dropdown id="vendorcode" appendTo="body" filter="true"
-         placeholder="Choose" [options]="vendorHeaderList" (onChange)="onAltVendorHeaderChange($event.value)" [(ngModel)]="VendorHeaderCode"></p-dropdown> 
+         placeholder="Choose" [options]="vendorHeaderList" (onChange)="onAltVendorHeaderChange($event.value)"></p-dropdown> 
   </div>
 
       <div [ngClass]="(isCurrentcostAdmin || isItHead) && !reviewCompleted?'col-md-12':'col-md-12'" style="margin-top: 20px;">
@@ -254,7 +254,8 @@
     </div>
 
     <div class="custom-btn-btm" *ngIf="reviewCompleted && !isUserApproval">
-      <button type="button" (click)="onApproverCancelClick();" class="cancel-btn">Cancel </button> 
+      <button type="button" *ngIf="isUpdateVendor" (click)="apihitting?'':onUpdateVendorClick();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Update'}} </button> 
+      <button type="button" (click)="onApproverCancelClick();" class="cancel-btn">Cancel</button> 
      </div>
      <!-- <div *ngIf="!isdisplayRequest"> -->
        <div class="custom-btn-btm" *ngIf="((!pendingStationary || stationaryApproved) && !pendingCostAdmin2) && (!reviewCompleted || isUserApproval)" style="margin-top: 10px;">
@@ -501,7 +502,7 @@
             <div class="opmhj col-md-4" *ngIf="isUpdateVendor">
               <label class="dynamic-label" for="vendorcode">Alternate Vendor</label>
               <p-dropdown id="vendorcode" appendTo="body" filter="true"
-                 placeholder="Choose" (onChange)="onAltVendorNonHeaderChange($event.value)" [options]="vendorHeaderList" [(ngModel)]="VendorHeaderCode"></p-dropdown> 
+                 placeholder="Choose" (onChange)="onAltVendorNonHeaderChange($event.value)" [options]="vendorHeaderList"></p-dropdown> 
           </div>
 
               </div>
@@ -624,7 +625,8 @@
   
 
                 <div class="custom-btn-btm" *ngIf="reviewCompleted && !isUserApproval">
-                  <button type="button" (click)="onApproverCancelClick();" class="cancel-btn">Cancel </button> 
+                  <button type="button" *ngIf="isUpdateVendor" (click)="apihitting?'':onUpdateVendorClick();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Update'}} </button> 
+                  <button type="button" (click)="onApproverCancelClick();" class="cancel-btn">Cancel</button> 
                  </div>
                 <div class="custom-btn-btm" *ngIf="((!pendingStationary || stationaryApproved) && !pendingCostAdmin2) && (!reviewCompleted || isUserApproval)">
                   <button type="button" (click)="apihitting?'':onApproveRejectClick(1);" class="main-btn">

@@ -560,6 +560,7 @@ if(this.stationaryTableData && this.stationaryTableData.length){
 }
 
 onAltVendorNonHeaderChange(vendorid){
+//console.log("stationaryApiData iss",this.stationaryApiData);
 
   _.each(this.vendorOptions,(item,index)=>{
     let selid={};
@@ -567,35 +568,41 @@ onAltVendorNonHeaderChange(vendorid){
       selid=_.findWhere(item,{value:vendorid && vendorid.toString()});
       if(!(_.isEmpty(selid))){
 
+        let currentVendor="";
+
         if(this.stationaryApiData && this.stationaryApiData.length){
   if(this.stationaryApiData[index] && this.stationaryApiData[index].vendor){
+    currentVendor=this.stationaryApiData[index].vendor;
     this.stationaryApiData[index].vendor=vendorid && vendorid.toString();
   }
-}
+} 
+
+if(currentVendor!=selid["value"]){
 
 let obj={};
   
-  if(this.updateVendorArr && this.updateVendorArr.length){
-    let rowid = selid["id"];
-    let vendorObj=_.findWhere(this.updateVendorArr,{id:rowid})
-    if(_.isEmpty(vendorObj)){
-      obj["id"]=rowid;
-    obj["vendor"]=selid["value"];
-    this.updateVendorArr.push(obj);    
-            }
-            else{
-              vendorObj["vendor"]=selid["value"]
-            }
-  }
-  else{
-    
-    obj["id"]=selid["id"];
-    obj["vendor"]=selid["value"];
-    this.updateVendorArr.push(obj);
-    
-  }
-  console.log("updateVendorArr",this.updateVendorArr);
+if(this.updateVendorArr && this.updateVendorArr.length){
+  let rowid = selid["id"];
+  let vendorObj=_.findWhere(this.updateVendorArr,{id:rowid})
+  if(_.isEmpty(vendorObj)){
+    obj["id"]=rowid;
+  obj["vendor"]=selid["value"];
+  this.updateVendorArr.push(obj);    
+          }
+          else{
+            vendorObj["vendor"]=selid["value"]
+          }
+}
+else{
+  
+  obj["id"]=selid["id"];
+  obj["vendor"]=selid["value"];
+  this.updateVendorArr.push(obj);
+  
+}
+console.log("updateVendorArr",this.updateVendorArr);
 
+}
 
 if(this.stationaryTableData && this.stationaryTableData.length){
   if(this.stationaryTableData[index] && this.stationaryTableData[index]['9WVendor']){
@@ -621,34 +628,41 @@ onAltVendorHeaderChange(vendorid){
       selid=_.findWhere(item,{value:vendorid && vendorid.toString()});
       if(!(_.isEmpty(selid))){
 console.log("sselisd iss",selid);
+let currentVendor="";
 if(this.apiData && this.apiData.length){
   if(this.apiData[index] && this.apiData[index].vendor){
+    currentVendor=this.apiData[index].vendor;
     this.apiData[index].vendor=vendorid && vendorid.toString();
   }
 }
+//console.log("currentVendor",currentVendor,selid["value"]);
+
+if(currentVendor!=selid["value"]){
 
 let obj={};
   
-  if(this.updateVendorArr && this.updateVendorArr.length){
-    let rowid = selid["id"];
-    let vendorObj=_.findWhere(this.updateVendorArr,{id:rowid})
-    if(_.isEmpty(vendorObj)){
-      obj["id"]=rowid;
-    obj["vendor"]=selid["value"];
-    this.updateVendorArr.push(obj);    
-            }
-            else{
-              vendorObj["vendor"]=selid["value"]
-            }
-  }
-  else{
-    
-    obj["id"]=selid["id"];
-    obj["vendor"]=selid["value"];
-    this.updateVendorArr.push(obj);
-    
-  }
-  console.log("updateVendorArr",this.updateVendorArr);
+if(this.updateVendorArr && this.updateVendorArr.length){
+  let rowid = selid["id"];
+  let vendorObj=_.findWhere(this.updateVendorArr,{id:rowid})
+  if(_.isEmpty(vendorObj)){
+    obj["id"]=rowid;
+  obj["vendor"]=selid["value"];
+  this.updateVendorArr.push(obj);    
+          }
+          else{
+            vendorObj["vendor"]=selid["value"]
+          }
+}
+else{
+  
+  obj["id"]=selid["id"];
+  obj["vendor"]=selid["value"];
+  this.updateVendorArr.push(obj);
+  
+}
+//console.log("updateVendorArr",this.updateVendorArr);
+
+}
 
 if(this.tableData && this.tableData.length){
   if(this.tableData[index] && this.tableData[index]['9WVendor']){
@@ -1484,7 +1498,7 @@ this.stationaryApiData.push(obj2);
             
                   this.stationaryTableData.push(obj);
                   
-                  let obj2={configuration:item.configuration,id:item.id};
+                  let obj2={configuration:item.configuration,id:item.id,vendor:item.vendor};
                   this.stationaryApiData.push(obj2);
                  
                 });
@@ -3117,6 +3131,15 @@ this.stationaryApiData.push(obj2);
       )
     });
   }
+  }
+
+  onUpdateVendorClick(){
+
+    console.log("this.updateVendorArr iss",this.updateVendorArr);
+    console.log("this.apihitting iss",this.apihitting);
+    let status=window.btoa(this.currentTabindex.toString());
+        this.router.navigate([`/procurement/approve-request/${status}`]);
+
   }
 
   ngOnDestroy(){
