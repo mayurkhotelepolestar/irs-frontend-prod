@@ -73,10 +73,9 @@ export class DeactivateRequestComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  getTableData(status=0){
-    let obj={status:status};
+  getTableData(){
     return new Promise((resolve,reject)=>{
-      this.globalService.getRequest('procurement/getApproverData',obj).subscribe(
+      this.globalService.getRequest('procurement/pending-request',{}).subscribe(
       (response:any)=>{    
         if(response && response.sc==1 && response.result && response.result.length){ 
           _.each(response.result,item =>{

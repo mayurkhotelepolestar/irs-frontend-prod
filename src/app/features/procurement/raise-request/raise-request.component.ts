@@ -314,6 +314,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   isApproverItHead:boolean=false;
   userDefaultCompanyId:any;
   userCompanyOptions:any=[];
+  currentTabindex: number;
 
   constructor(private globalService:GlobalService,private masterService: MasterService,private toasterService:ToasterService,private sweetAlert:SweetAlertService, protected sanitizer: DomSanitizer,private ngxService: NgxUiLoaderService, private router: Router,private route:ActivatedRoute,public authInfo: AuthService,private layout:LayoutComponent) {   
 
@@ -330,7 +331,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
            if(params && params['status']){
              let approveStatus = +window.atob(params['status']);
              this.reviewCompleted=approveStatus?true:false; 
-                                     
+             this.currentTabindex=approveStatus;                                     
            }
 
            if(params && params['userid'])
@@ -1376,9 +1377,7 @@ let obj={};
         isdata:"1",
         remark: this.stationaryReasonOfRequest?this.stationaryReasonOfRequest:this.standardReason
       }      
-    }
-
-    
+    }    
 else{
 
   obj = {
@@ -2663,8 +2662,30 @@ this.stationaryApiData.push(obj2);
     }
   }
 
-  onSuspendFormSubmit(){
-    this.router.navigate([`/deactivate-request`]);
+  onSuspendFormSubmit(){    
+    this.sweetAlert.confirm(`Are you sure you want to Suspend this request?`).then((value) => {
+      this.apihitting=true;
+      return new Promise((resolve, reject) => {
+        this.globalService.postRequest('procurement/suspend-request',{id:this.id}).subscribe(
+          (response: any) => {
+            this.apihitting = false;
+            if (response && response.sc == 1) {    
+              this.toasterService.showToaster('success',`Request Suspended successfully.`);
+              this.router.navigate([`/deactivate-request`]);              
+            }
+            resolve();
+          },
+          (error: any) => {
+            this.apihitting = false;
+            reject();
+          }
+        )
+      });
+
+    }).catch((value) => {
+      this.apihitting = false;
+
+    });
   }
 
   onCancelClick(){
@@ -2677,8 +2698,15 @@ this.stationaryApiData.push(obj2);
   onApproverCancelClick(){
     if(this.isdisplayRequest)
     this.router.navigate([`/all-request`]);
-    else
-    this.router.navigate([`/procurement/approve-request`]);
+    else{
+      if(this.reviewCompleted){
+        let status=window.btoa(this.currentTabindex.toString());
+        this.router.navigate([`/procurement/approve-request/${status}`]);
+      }
+      else{
+        this.router.navigate([`/procurement/approve-request`]);
+      }
+    }
   }
   
   onFormSubmit(){  

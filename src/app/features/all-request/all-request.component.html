@@ -1,22 +1,161 @@
 <div class="view-items">
-<app-dynamic-form #dropdownForm [formField]="formFieldDropdownArray" class="form-dynamic">
-</app-dynamic-form>
-
-
-<div class="custom-btn-btm" style="text-align: left;margin-bottom: 1%;">
-    <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1));" type="button" (click)="apihitting?'':getTableDataOrder();" class="main-btn">  <i *ngIf="!apihitting" class="far fa-eye" aria-hidden="true"></i> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'View Report'}} </button>
-
-    <!-- <button (click)="exportData()" type="button"
-    class="main-btn">
-    <i class="fa fa-download" aria-hidden="true"></i>
-    <span>Export To Excel</span>
-  </button> -->
-
-  <button type="button" (click)="apihitting2?'':exportData();" class="main-btn">  <i *ngIf="!apihitting2" class="fa fa-download" aria-hidden="true"></i> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Export To Excel'}} </button>
+  <app-dynamic-form #dropdownForm [formField]="formFieldDropdownArray" class="form-dynamic">
+  </app-dynamic-form>
+  
+  
+  <div class="custom-btn-btm" style="text-align: left;margin-bottom: 1%;">
+      <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1));" type="button" (click)="apihitting?'':getTableDataOrder();" class="main-btn">  <i *ngIf="!apihitting" class="far fa-eye" aria-hidden="true"></i> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'View Report'}} </button>
+  
+    <button type="button" (click)="apihitting2?'':exportData();" class="main-btn">  <i *ngIf="!apihitting2" class="fa fa-download" aria-hidden="true"></i> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Export To Excel'}} </button>
+  
+    <button type="button" style="background: linear-gradient(5deg, #d21b57 0%, rgb(255 57 108 / 60%));" (click)="apihitting3?'':exportPdf();" class="main-btn">  <i *ngIf="!apihitting3" class="fa fa-download" aria-hidden="true"></i> <i *ngIf="apihitting3" class="fas fa-circle-notch fa-spin"></i> {{apihitting3?'':'Export To PDF'}} </button>
+     
+    </div>
+  
+      <app-dynamic-table class="user" [columns]="tableColumnArrOrder" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="tabledataOrder" [isFilterRow]="true" class="master"></app-dynamic-table>
    
-  </div>
-
-    <app-dynamic-table class="user" [columns]="tableColumnArrOrder" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="tabledataOrder" [isFilterRow]="true" class="master"></app-dynamic-table>
 </div>
 
 
+<div id="contentpdf" #contentpdf style="display: none;margin-top: 0%;">
+  <div *ngFor="let maindata of exportPdfDataArr;let i=index;">
+    
+    <h4 *ngIf="i==0" style="font-weight: bold;text-decoration: underline;text-align: center;margin-top: 0px;">Order ID:{{maindata[2][0].orderid}}</h4>
+    <h4 *ngIf="i>0" class="pdf-pagebreak-before" style="font-weight: bold;text-decoration: underline;text-align: center;margin-top: 30px;">Order ID:{{maindata[2][0].orderid}}</h4>
+    <div *ngFor="let innerdata of maindata;let j=index;" class="customdiv">
+             
+      <table class="customtable">
+          <thead *ngIf="j==2">
+              <tr>
+                  <th style="width: 18%;text-align: center;" class="customth">
+                     Order ID
+                  </th>
+                  <th style="width: 16%;text-align: center;" class="customth">
+                    Requested by
+                 </th>
+                 <th style="width: 16%;text-align: center;" class="customth">
+                   Requested on
+                </th>
+                <th style="width: 34%;text-align: center;" class="customth">
+                  Location
+               </th>
+               <th style="width: 16%;text-align: center;" class="customth">
+                 Category
+              </th>
+              </tr>
+          </thead>
+          <tbody *ngIf="j==2">
+              <tr>
+                  <td class="customtd">                          
+                      {{innerdata[0].orderid}}            
+                  </td>
+                  <td class="customtd">                          
+                    {{innerdata[0].raised_by_name}}            
+                </td>
+                <td class="customtd">                          
+                  {{innerdata[0].raise_time}}            
+              </td>
+              <td class="customtd">                          
+                {{innerdata[0].location_name}}            
+            </td>
+            <td class="customtd">                          
+              {{innerdata[0].category_name}}            
+          </td>
+              </tr>              
+          </tbody>
+     
+      <thead *ngIf="j==0">
+          <tr>
+              <th style="width: 16%;text-align: center;" class="customth">
+                 Sub-Category
+              </th>
+              <th style="width: 5%;text-align: center;" class="customth">
+                Unit
+             </th>
+             <th style="width: 15%;text-align: center;" class="customth">
+               Cost per unit
+            </th>
+            <th style="width: 12%;text-align: center;" class="customth">
+              Total Cost
+           </th>
+           <th style="width: 27%;text-align: center;" class="customth">
+             Remark
+          </th>
+          <th style="width: 25%;text-align: center;" class="customth">
+            Vendor
+         </th>
+          </tr>
+      </thead>
+      <tbody *ngIf="j==0">
+        <tr *ngIf="innerdata.length==0">
+          <td colspan="6" style="text-align: center;">
+            No record found!
+          </td>
+        </tr>
+          <tr *ngFor="let itemdata of innerdata;let z=index;">
+              <td class="customtd">                          
+                  {{itemdata.subcategory_name}}            
+              </td>
+              <td class="customtd">                          
+                {{itemdata.unit}}            
+            </td>
+          <td class="customtd">                          
+            {{itemdata.value}}            
+        </td>
+        <td class="customtd">                          
+          {{itemdata.price}}            
+      </td>
+        <td class="customtd">                          
+          {{itemdata.remark}}            
+      </td>
+      <td class="customtd">                          
+        {{itemdata.vendor_name}}            
+    </td>
+          </tr>              
+      </tbody>
+  
+    <thead *ngIf="j==1">
+        <tr>
+            <th style="width: 18%;text-align: center;" class="customth">
+               Approver Name
+            </th>
+            <th style="width: 18%;text-align: center;" class="customth">
+              Approval Date
+           </th>
+           <th style="width: 18%;text-align: center;" class="customth">
+            Approver Level
+          </th>
+          <th style="width: 34%;text-align: center;" class="customth">
+            Remark
+         </th>
+        <th style="width: 12%;text-align: center;" class="customth">
+          Status
+       </th>
+        </tr>
+    </thead>
+    <tbody *ngIf="j==1">
+        <tr *ngFor="let itemdata of innerdata;let z=index;">
+            <td class="customtd">                          
+                {{itemdata.approver_name}}            
+            </td>
+            <td class="customtd">                          
+              {{itemdata.approvalDate}}            
+          </td>
+          <td class="customtd">                          
+            {{itemdata.approvar_level_name}}            
+        </td>
+        <td class="customtd">                          
+          {{itemdata.remark}}            
+      </td>
+      <td class="customtd">                          
+        {{itemdata.approval_status_name}}            
+    </td>
+        </tr>              
+    </tbody>
+</table>    
+
+
+  </div>
+</div>
+
+</div>

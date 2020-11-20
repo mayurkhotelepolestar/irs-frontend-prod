@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { GlobalService } from 'src/app/core/services/global/global.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
 import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
 import * as _ from 'underscore';
@@ -62,8 +62,27 @@ export class ApproveRequestComponent implements OnInit {
   constructor(private globalService: GlobalService,
     private router: Router,private indCur:IndianCurrency,
     private toasterService: ToasterService,
-    private sweetAlert:SweetAlertService,public authService: AuthService) {
+    private sweetAlert:SweetAlertService,public authService: AuthService, private route:ActivatedRoute) {
       this.getTable();
+      this.route.params.subscribe(
+        (params:any)=>{          
+             if(params && params['status']){
+               let approveStatus = +window.atob(params['status']);
+               this.tabIndex=approveStatus;  
+               if(this.tabIndex==1){
+                this.getTableData(1);
+               }                     
+               else if(this.tabIndex==2){
+                this.getErpData();
+               }                         
+               else if(this.tabIndex==3){
+                this.getTableDataOrder();
+               }                       
+               else if(this.tabIndex==4){
+                this.getTableDataTrack();
+               }                                 
+             }             
+        });
       this.getTableData(0);
      }
 
@@ -373,7 +392,7 @@ export class ApproveRequestComponent implements OnInit {
     if(event && event.column && event.column.columnKeyLabel == 'orderid'){
       let id = window.btoa(event.rowData.header_id);
       let type=window.btoa(event.rowData.type);
-      let status=window.btoa("1");
+      let status=window.btoa(this.tabIndex.toString());
       let userid=window.btoa(event.rowData.raised_by);
       this.router.navigate([`/procurement/approve-request/${id}/${type}/${status}/${userid}`]);
     }
