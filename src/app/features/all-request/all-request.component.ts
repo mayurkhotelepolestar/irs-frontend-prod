@@ -221,6 +221,10 @@ export class AllRequestComponent implements OnInit {
         // this.tabledataOrder=response.result;
           
         }
+        else{
+          this.toasterService.showToaster('error','No records found');
+          this.apihitting3=false;
+        }
         
         resolve();
       },
@@ -260,7 +264,15 @@ export class AllRequestComponent implements OnInit {
           setTimeout(() => {
             var data = document.getElementById('contentpdf'); 
             const pdfTable = this.pdfTable.nativeElement;
-            var html = htmlToPdfmake(pdfTable.innerHTML,{tableAutoSize:true});
+            //var html = htmlToPdfmake(pdfTable.innerHTML,{tableAutoSize:true});
+            var html = htmlToPdfmake(pdfTable.innerHTML,{tableAutoSize:true,
+              defaultStyles:{
+                th:{
+                  fillColor:'#027ed6',
+                  color:'#fff'                  
+                }                
+              }
+            });
       
             const documentDefinition = { content: html
               // ,pageBreakBefore: function(currentNode) {

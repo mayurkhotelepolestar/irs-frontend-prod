@@ -87,6 +87,11 @@
           </tr>
       </thead>
       <tbody *ngIf="j==0">
+        <tr *ngIf="innerdata.length==0">
+          <td colspan="6" style="text-align: center;">
+            No record found!
+          </td>
+        </tr>
           <tr *ngFor="let itemdata of innerdata;let z=index;">
               <td class="customtd">                          
                   {{itemdata.subcategory_name}}            
@@ -94,12 +99,12 @@
               <td class="customtd">                          
                 {{itemdata.unit}}            
             </td>
-            <td class="customtd">                          
-              {{itemdata.price}}            
-          </td>
           <td class="customtd">                          
             {{itemdata.value}}            
         </td>
+        <td class="customtd">                          
+          {{itemdata.price}}            
+      </td>
         <td class="customtd">                          
           {{itemdata.remark}}            
       </td>
