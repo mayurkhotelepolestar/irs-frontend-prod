@@ -1614,7 +1614,7 @@ _.each(attachments,image=>{
       return this.toasterService.showToaster('error','Cost Per Unit must be 1 or more');
     }
       
-    if(!this.stationaryPropertyAttachments.length && !this.pendingCostAdmin2){
+    if(!this.stationaryPropertyAttachments.length && !this.pendingCostAdmin2 && !this.isInfraSubCatVendor){
       return this.toasterService.showToaster('error','Please upload 1 or more attachments');
     }
 
@@ -3135,10 +3135,30 @@ this.stationaryApiData.push(obj2);
 
   onUpdateVendorClick(){
 
-    console.log("this.updateVendorArr iss",this.updateVendorArr);
-    console.log("this.apihitting iss",this.apihitting);
-    let status=window.btoa(this.currentTabindex.toString());
-        this.router.navigate([`/procurement/approve-request/${status}`]);
+    this.sweetAlert.confirm(`Are you sure you want to update vendor?`).then((value) => {
+      this.apihitting=true;
+      return new Promise((resolve, reject) => {
+        this.globalService.postRequest('procurement/update-multiple-vendor',{data:this.updateVendorArr}).subscribe(
+          (response: any) => {
+            this.apihitting = false;
+            if (response && response.sc == 1) {    
+              this.toasterService.showToaster('success',`Vendor updated successfully.`);
+              let status=window.btoa(this.currentTabindex.toString());
+              this.router.navigate([`/procurement/approve-request/${status}`]);           
+            }
+            resolve();
+          },
+          (error: any) => {
+            this.apihitting = false;
+            reject();
+          }
+        )
+      });
+
+    }).catch((value) => {
+      this.apihitting = false;
+
+    });
 
   }
 
