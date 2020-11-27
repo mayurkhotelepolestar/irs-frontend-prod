@@ -92,6 +92,9 @@ export class LayoutComponent implements OnInit, AfterViewInit{
       else if(val && val.includes("/other-items/review-items")){
         this.modulename="Review Request";
       }
+      else if(val && val.includes("/update-vendor")){
+        this.modulename="Review Request";
+      }
       else{
         _.each(this.menuItems, item => {
           if (item['routerLink'] == val ||val.includes( item['routerLink'])) {
@@ -135,12 +138,12 @@ export class LayoutComponent implements OnInit, AfterViewInit{
       access_roles: ['ADMIN'],
       routerLink: '/all-request'
     },
-    // {
-    //   module_name: 'Deactivate Request',
-    //   icon: 'fa fa-window-close',
-    //   access_roles: ['ADMIN'],
-    //   routerLink: '/deactivate-request'
-    // },
+    {
+      module_name: 'Deactivate Request',
+      icon: 'fa fa-window-close',
+      access_roles: ['ADMIN'],
+      routerLink: '/deactivate-request'
+    },
     // {
     //   module_name: 'ERP Access',
     //   icon: 'fas fa-sitemap',

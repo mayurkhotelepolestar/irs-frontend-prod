@@ -36,7 +36,7 @@ export class ApproveRequestComponent implements OnInit {
   tabledataOrder:any=[];
   tabledataErp:any=[];
   actionOptions=[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
-  actionTrackOptions=[{ icon: 'fa fa-redo', label: 'Resend Email',color:'rgb(232, 157, 162)'}];
+  actionTrackOptions=[{ icon: 'fa fa-redo', label: 'Resend Email',color:'rgb(232, 157, 162)'},{ icon: 'fas fa-edit', label: 'Update Vendor' ,color:'#72b5b7'}];
   allowedFormats: any[] = ['pdf','jpeg','png','jpg','doc','docx'];
   itemsActionOptions=[{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}];
   fileDetails:string="Browse/click on plus button for attachment";
@@ -277,9 +277,15 @@ export class ApproveRequestComponent implements OnInit {
       // this.displayVendorDialog=true;
       let headerId=event.rowData && event.rowData.header_id;
       this.orderTrackHeaderId=headerId;
-      console.log("headerId iss",headerId);
       this.getVendorUsingHeaderId(headerId);
       
+    }
+    else if(event && event.action && event.action.label == 'Update Vendor'){
+      let id = window.btoa(event.rowData.header_id);
+      let type=window.btoa(event.rowData.type);
+      let status=window.btoa(this.tabIndex.toString());
+      let userid=window.btoa(event.rowData.raised_by);
+      this.router.navigate([`/procurement/update-vendor/${id}/${type}/${status}/${userid}`]);
     }
   }
 
