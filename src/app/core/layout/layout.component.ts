@@ -138,12 +138,12 @@ export class LayoutComponent implements OnInit, AfterViewInit{
       access_roles: ['ADMIN'],
       routerLink: '/all-request'
     },
-    // {
-    //   module_name: 'Deactivate Request',
-    //   icon: 'fa fa-window-close',
-    //   access_roles: ['ADMIN'],
-    //   routerLink: '/deactivate-request'
-    // },
+    {
+      module_name: 'Deactivate Request',
+      icon: 'fa fa-window-close',
+      access_roles: ['ADMIN'],
+      routerLink: '/deactivate-request'
+    },
     // {
     //   module_name: 'ERP Access',
     //   icon: 'fas fa-sitemap',

@@ -54,8 +54,8 @@
             <tr>
                 <th *ngFor="let item of tableHeader;">
                     {{item}}
-                    <input type="checkbox" style="vertical-align: sub;padding-left: 10px;" *ngIf="item=='Vendor' && displayItemVendor" title="reset to default" (change)="onVendorDefaultChange($event)" [(ngModel)]="defaultVendorChecked" [disabled]="defaultVendorChecked"> 
-                    <span *ngIf="item=='Vendor' && displayItemVendor" style="padding-left: 1px;">Reset</span>
+                    <input type="checkbox" style="vertical-align: sub;padding-left: 10px;" *ngIf="item=='Vendor' && displayItemVendor && !isdisplayRequest" title="reset to default" (change)="onVendorDefaultChange($event)" [(ngModel)]="defaultVendorChecked" [disabled]="defaultVendorChecked"> 
+                    <span *ngIf="item=='Vendor' && displayItemVendor && !isdisplayRequest" style="padding-left: 1px;">Reset</span>
                 </th>
                 
             </tr>
@@ -76,7 +76,7 @@
                     {{itemdata.value | indianCurrency}}                    
                   </span>
 
-                  <p-dropdown *ngIf='(itemdata.key=="8Vendor") && displayItemVendor' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" (onChange)="onVendorItemChange($event.value,i)" autoWidth="true" appendTo="body"></p-dropdown>
+                  <p-dropdown *ngIf='(itemdata.key=="8Vendor") && displayItemVendor' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" (onChange)="onVendorItemChange($event.value,i)" autoWidth="true" appendTo="body" [disabled]="isdisplayRequest"></p-dropdown>
 
                   <p-dropdown *ngIf='(itemdata.key=="9WVendor") && isUpdateVendor' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" (onChange)="onAltVendorItemChange($event.value,i)" autoWidth="true" appendTo="body"></p-dropdown>
 
@@ -226,7 +226,7 @@
              placeholder="Choose" [options]="userCompanyOptions" [(ngModel)]="userDefaultCompanyId"></p-dropdown> 
       </div>
 
-      <div class="col-md-4 opmhj" *ngIf="displayItemVendor">
+      <div class="col-md-4 opmhj" *ngIf="displayItemVendor && !isdisplayRequest">
         <label class="dynamic-label" for="vendorcode">Vendor</label>
         <p-dropdown id="vendorcode" appendTo="body" filter="true"
            placeholder="Choose" [options]="vendorHeaderList" (onChange)="onVendorHeaderChange($event.value)" [(ngModel)]="VendorHeaderCode"></p-dropdown> 
@@ -493,7 +493,7 @@
                 <p-dropdown [disabled]="reviewCompleted || disableInfraProject" placeholder="Select Project" id="project" class="fill-timesheet" filter="true" [options]="projectOptions" [(ngModel)]="project" autoWidth="true" appendTo="body"></p-dropdown>
               </div>
 
-              <div class="opmhj" [ngClass]="showLevel && showFinanceLevel && showProjectField?'col-md-3':'col-md-4'" *ngIf="displayItemVendor">
+              <div class="opmhj" [ngClass]="showLevel && showFinanceLevel && showProjectField?'col-md-3':'col-md-4'" *ngIf="displayItemVendor && !isdisplayRequest">
                 <label class="dynamic-label" for="vendorcode">Vendor</label>
                 <p-dropdown id="vendorcode" appendTo="body" filter="true"
                    placeholder="Choose" (onChange)="onVendorNonHeaderChange($event.value)" [options]="vendorHeaderList" [(ngModel)]="VendorHeaderCode"></p-dropdown> 
