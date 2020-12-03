@@ -20,35 +20,41 @@
 <div id="contentpdf" #contentpdf style="display: none;margin-top: 0%;">
   <div *ngFor="let maindata of exportPdfDataArr;let i=index;">
     
-    <h4 *ngIf="i==0" style="font-weight: bold;text-decoration: underline;text-align: center;margin-top: 0px;">Order ID:{{maindata[2][0].orderid}}</h4>
-    <h4 *ngIf="i>0" class="pdf-pagebreak-before" style="font-weight: bold;text-decoration: underline;text-align: center;margin-top: 30px;">Order ID:{{maindata[2][0].orderid}}</h4>
+    <h4 *ngIf="i==0" style="font-weight: bold;text-decoration: underline;text-align: center;margin-top: 0px;">Order ID:{{maindata[0][0].orderid}}</h4>
+    <h4 *ngIf="i>0" class="pdf-pagebreak-before" style="font-weight: bold;text-decoration: underline;text-align: center;margin-top: 30px;">Order ID:{{maindata[0][0].orderid}}</h4>
     <div *ngFor="let innerdata of maindata;let j=index;" class="customdiv">
              
       <table class="customtable">
-          <thead *ngIf="j==2">
+          <thead *ngIf="j==0">
               <tr>
                   <th style="width: 18%;text-align: center;" class="customth">
-                     Order ID
+                     Request ID
                   </th>
+                  <th style="width: 10%;text-align: center;" class="customth">
+                    Value
+                 </th>
                   <th style="width: 16%;text-align: center;" class="customth">
                     Requested by
                  </th>
-                 <th style="width: 16%;text-align: center;" class="customth">
+                 <th style="width: 17%;text-align: center;" class="customth">
                    Requested on
                 </th>
-                <th style="width: 34%;text-align: center;" class="customth">
+                <th style="width: 25%;text-align: center;" class="customth">
                   Location
                </th>
-               <th style="width: 16%;text-align: center;" class="customth">
+               <th style="width: 14%;text-align: center;" class="customth">
                  Category
               </th>
               </tr>
           </thead>
-          <tbody *ngIf="j==2">
+          <tbody *ngIf="j==0">
               <tr>
                   <td class="customtd">                          
                       {{innerdata[0].orderid}}            
                   </td>
+                  <td class="customtd">                          
+                    {{innerdata[0].price}}            
+                </td>
                   <td class="customtd">                          
                     {{innerdata[0].raised_by_name}}            
                 </td>
@@ -64,7 +70,7 @@
               </tr>              
           </tbody>
      
-      <thead *ngIf="j==0">
+      <thead *ngIf="j==1">
           <tr>
               <th style="width: 16%;text-align: center;" class="customth">
                  Sub-Category
@@ -86,7 +92,7 @@
          </th>
           </tr>
       </thead>
-      <tbody *ngIf="j==0">
+      <tbody *ngIf="j==1">
         <tr *ngIf="innerdata.length==0">
           <td colspan="6" style="text-align: center;">
             No record found!
@@ -114,7 +120,7 @@
           </tr>              
       </tbody>
   
-    <thead *ngIf="j==1">
+    <thead *ngIf="j==2">
         <tr>
             <th style="width: 18%;text-align: center;" class="customth">
                Approver Name
@@ -133,7 +139,7 @@
        </th>
         </tr>
     </thead>
-    <tbody *ngIf="j==1">
+    <tbody *ngIf="j==2">
         <tr *ngFor="let itemdata of innerdata;let z=index;">
             <td class="customtd">                          
                 {{itemdata.approver_name}}            

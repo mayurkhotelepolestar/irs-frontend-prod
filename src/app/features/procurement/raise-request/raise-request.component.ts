@@ -3134,31 +3134,67 @@ this.stationaryApiData.push(obj2);
   }
 
   onUpdateVendorClick(){
+    
+// let updatedVendorList=_.intersection(this.updateVendorArr,this.vendorHeaderList,function(item1,item2){
+//   return item1.vendor==item2.value
+// });
 
-    this.sweetAlert.confirm(`Are you sure you want to update vendor?`).then((value) => {
-      this.apihitting=true;
-      return new Promise((resolve, reject) => {
-        this.globalService.postRequest('procurement/update-multiple-vendor',{data:this.updateVendorArr}).subscribe(
-          (response: any) => {
-            this.apihitting = false;
-            if (response && response.sc == 1) {    
-              this.toasterService.showToaster('success',`Vendor updated successfully.`);
-              let status=window.btoa(this.currentTabindex.toString());
-              this.router.navigate([`/procurement/approve-request/${status}`]);           
-            }
-            resolve();
-          },
-          (error: any) => {
-            this.apihitting = false;
-            reject();
-          }
-        )
-      });
-
-    }).catch((value) => {
-      this.apihitting = false;
-
+// let updatedVendorList=this.vendorHeaderList.filter(a => this.updateVendorArr.includes(a.user)).map(a => a.id);
+if(this.updateVendorArr && this.updateVendorArr.length){
+  let updatedVendorList=[];
+  let updatedVendorNames=[];
+      
+  _.filter(this.vendorHeaderList,(item)=>{
+    _.each(this.updateVendorArr,(item2)=>{ 
+      if(item2.vendor==item.value){
+        updatedVendorList.push(item);
+      }   
     });
+  })
+  if(updatedVendorList && updatedVendorList.length){
+    updatedVendorList=_.uniq(updatedVendorList, 'label');
+    updatedVendorNames=_.pluck(updatedVendorList, 'label');
+  }   
+  
+  let vendorNames="";
+  if(updatedVendorNames && updatedVendorNames.length){
+    vendorNames=updatedVendorNames.toString();
+  }
+  
+      this.sweetAlert.confirm(`Are you sure you want to update vendor?`).then((value) => {
+        this.apihitting=true;
+        return new Promise((resolve, reject) => {
+          this.globalService.postRequest('procurement/update-multiple-vendor',{data:this.updateVendorArr}).subscribe(
+            (response: any) => {
+              this.apihitting = false;
+              if (response && response.sc == 1) {   
+                if(vendorNames){
+                  this.toasterService.displayToaster('success',`${vendorNames} vendor(s) will receive email containing Order details.`,true);
+                } 
+                else{                  
+                  this.toasterService.showToaster('success',`Vendor updated successfully.`);
+                }
+                let status=window.btoa(this.currentTabindex.toString());
+                this.router.navigate([`/procurement/approve-request/${status}`]);           
+              }
+              resolve();
+            },
+            (error: any) => {
+              this.apihitting = false;
+              reject();
+            }
+          )
+        });
+  
+      }).catch((value) => {
+        this.apihitting = false;
+  
+      });
+  
+}
+else{
+  return this.toasterService.showToaster('error','Please choose alternate vendor to update vendor.');
+}
 
   }
 
