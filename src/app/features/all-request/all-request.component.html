@@ -20,8 +20,8 @@
 <div id="contentpdf" #contentpdf style="display: none;margin-top: 0%;">
   <div *ngFor="let maindata of exportPdfDataArr;let i=index;">
     
-    <h4 *ngIf="i==0" style="font-weight: bold;text-decoration: underline;text-align: center;margin-top: 0px;">Order ID:{{maindata[0][0].orderid}}</h4>
-    <h4 *ngIf="i>0" class="pdf-pagebreak-before" style="font-weight: bold;text-decoration: underline;text-align: center;margin-top: 30px;">Order ID:{{maindata[0][0].orderid}}</h4>
+    <h4 *ngIf="i==0" style="font-weight: bold;text-decoration: underline;text-align: center;margin-top: 0px;">Request ID:{{maindata[0][0].orderid}}</h4>
+    <h4 *ngIf="i>0" class="pdf-pagebreak-before" style="font-weight: bold;text-decoration: underline;text-align: center;margin-top: 30px;">Request ID:{{maindata[0][0].orderid}}</h4>
     <div *ngFor="let innerdata of maindata;let j=index;" class="customdiv">
              
       <table class="customtable">
