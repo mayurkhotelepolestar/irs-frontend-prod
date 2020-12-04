@@ -3161,19 +3161,19 @@ if(this.updateVendorArr && this.updateVendorArr.length){
     vendorNames=updatedVendorNames.toString();
   }
   
-      this.sweetAlert.confirm(`Are you sure you want to update vendor?`).then((value) => {
+      this.sweetAlert.confirm(`${vendorNames} ${updatedVendorNames && updatedVendorNames.length && updatedVendorNames.length>1?'vendors':'vendor'} will receive email containing Order details.Are you sure you want to update vendor?`).then((value) => {
         this.apihitting=true;
         return new Promise((resolve, reject) => {
           this.globalService.postRequest('procurement/update-multiple-vendor',{data:this.updateVendorArr}).subscribe(
             (response: any) => {
               this.apihitting = false;
               if (response && response.sc == 1) {   
-                if(vendorNames){
-                  this.toasterService.displayToaster('success',`${vendorNames} vendor(s) will receive email containing Order details.`,true);
-                } 
-                else{                  
-                  this.toasterService.showToaster('success',`Vendor updated successfully.`);
-                }
+                // if(vendorNames){
+                //   this.toasterService.displayToaster('success',`${vendorNames} vendor(s) will receive email containing Order details.`,true);
+                // } 
+                // else{                  
+                //   this.toasterService.showToaster('success',`Vendor updated successfully.`);
+                // }
                 let status=window.btoa(this.currentTabindex.toString());
                 this.router.navigate([`/procurement/approve-request/${status}`]);           
               }
