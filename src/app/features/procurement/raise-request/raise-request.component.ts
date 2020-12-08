@@ -318,11 +318,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
   isUpdateVendor:boolean=false;
   updateVendorArr:any=[];
+  poVendorRemark:any="* For Monitor Sunshine IT Infra updated to Rising Stationary & Printers by Vibhor on 8-Nov-2020 08:56:44 \n* For Mouse Sunshine IT Infra updated to Rising Stationary & Printers by Vibhor on 8-Nov-2020 08:56:44";
 
   constructor(private globalService:GlobalService,private masterService: MasterService,private toasterService:ToasterService,private sweetAlert:SweetAlertService, protected sanitizer: DomSanitizer,private ngxService: NgxUiLoaderService, private router: Router,private route:ActivatedRoute,public authInfo: AuthService,private layout:LayoutComponent) {   
 
     this.ngxService.start();
-
     this.route.params.subscribe(
       (params:any)=>{
         if(params && params['id'])

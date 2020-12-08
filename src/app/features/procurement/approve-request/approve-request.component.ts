@@ -8,6 +8,7 @@ import * as moment from 'moment';
 import { IndianCurrency } from 'src/app/shared/pipe/indianCurrency.pipe';
 import { AuthService } from 'src/app/core/services/auth/auth.service';
 import { Validators } from '@angular/forms';
+import { ExcelService } from 'src/app/core/services/excel/excel.service';
 
 @Component({
   selector: 'app-approve-request',
@@ -58,11 +59,17 @@ export class ApproveRequestComponent implements OnInit {
       field_width: 'col-md-12'
     }
   ];
+
+  tableColumnExceptionArr:any=[];
+  tabledataException:any=[];
+  tableOptionsException = [{icon: 'fa fa-download', label: 'Export to Excel', showSelection: false}];
+  tableOptionsExceptionApihitting = [{icon: 'fas fa-circle-notch fa-spin', label: 'Export to Excel', showSelection: false}];
+  apihitting3:boolean=false;
   
   constructor(private globalService: GlobalService,
     private router: Router,private indCur:IndianCurrency,
     private toasterService: ToasterService,
-    private sweetAlert:SweetAlertService,public authService: AuthService, private route:ActivatedRoute) {
+    private sweetAlert:SweetAlertService,public authService: AuthService, private route:ActivatedRoute, private excel: ExcelService) {
       this.getTable();
       this.route.params.subscribe(
         (params:any)=>{          
@@ -80,6 +87,9 @@ export class ApproveRequestComponent implements OnInit {
                }                       
                else if(this.tabIndex==4){
                 this.getTableDataTrack();
+               }                       
+               else if(this.tabIndex==5){
+                this.getTableDataException();
                }                                 
              }             
         });
@@ -197,6 +207,16 @@ export class ApproveRequestComponent implements OnInit {
       }
     )
    });
+  }
+
+  getTableDataException(){
+    this.tabledataException=[{orderid:"OD-21313123",original:"Ramco",final:"Tata",updatedby:"Vibhor",updatedon:"8-Nov-2020 08:56:44",remark:"For laptop Ramco updated to Tata by Vibhor on 8-Nov-2020 08:56:44"},{orderid:"OD-21313124",original:"Toner",final:"Bharti",updatedby:"Vibhor",updatedon:"6-Nov-2020 08:56:44",remark:"For pen Toner updated to Bharti by Vibhor on 6-Nov-2020 08:56:44"}];
+  }
+
+  exportExceptionData(){
+    this.apihitting3=true;
+    this.excel.exportAsExcelFile(this.tabledataException, "File");
+    this.apihitting3=false;
   }
 
   getTableDataTrack(){
@@ -587,6 +607,43 @@ export class ApproveRequestComponent implements OnInit {
           columnKeyLabel: 'updated_at',      
         },     
       ];
+
+      this.tableColumnExceptionArr=[
+        {
+          label: 'Order ID',
+          columnKeyLabel: 'orderid',
+          filterType: 'input',
+          filterKey: 'searchorderid'
+        },                
+        {
+          label: 'Original Vendor',
+          columnKeyLabel: 'original',
+          filterType: 'input',
+          filterKey: 'searchoriginal'  
+        },             
+        {
+          label: 'Final Vendor',
+          columnKeyLabel: 'final',
+          filterType: 'input',
+          filterKey: 'searchfinal'  
+        },             
+        {
+          label: 'Updated by',
+          columnKeyLabel: 'updatedby',
+          filterType: 'input',
+          filterKey: 'searchupdatedby'  
+        },                 
+        {
+          label: 'Updated on',
+          columnKeyLabel: 'updatedon'  
+        },         
+        {
+          label: 'PO to Vendor Remark',
+          columnKeyLabel: 'remark',
+          filterType: 'input',
+          filterKey: 'searchremark'  
+        },
+      ]
 
       this.tableColumnErpArr =
       [

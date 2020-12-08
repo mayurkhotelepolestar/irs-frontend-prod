@@ -232,11 +232,20 @@
            placeholder="Choose" [options]="vendorHeaderList" (onChange)="onVendorHeaderChange($event.value)" [(ngModel)]="VendorHeaderCode"></p-dropdown> 
     </div>
 
-    <div class="col-md-4 opmhj" *ngIf="isUpdateVendor">
-      <label class="dynamic-label" for="vendorcode">Alternate Vendor</label>
-      <p-dropdown id="vendorcode" appendTo="body" filter="true"
-         placeholder="Choose" [options]="vendorHeaderList" (onChange)="onAltVendorHeaderChange($event.value)"></p-dropdown> 
-  </div>
+    
+
+  <div class="col-md-9 opmhj" *ngIf="isUpdateVendor && poVendorRemark">
+    <div class="dynamic-common-form">
+      <label class="dynamic-label" for="vendorRemark" style="color: red;">PO to Vendor Remarks</label>
+      <textarea id="vendorRemark" rows="6" disabled="true" [(ngModel)]="poVendorRemark"></textarea>
+    </div>
+</div>
+
+<div class="col-md-3 opmhj" *ngIf="isUpdateVendor">
+  <label class="dynamic-label" for="vendorcode">Alternate Vendor</label>
+  <p-dropdown id="vendorcode" appendTo="body" filter="true"
+     placeholder="Choose" [options]="vendorHeaderList" (onChange)="onAltVendorHeaderChange($event.value)"></p-dropdown> 
+</div>
 
       <div [ngClass]="(isCurrentcostAdmin || isItHead) && !reviewCompleted?'col-md-12':'col-md-12'" style="margin-top: 20px;">
             
@@ -472,38 +481,46 @@
                 <div class="row">
 
 
-                <div class="opmhj" [ngClass]="showLevel && showFinanceLevel && showProjectField?'col-md-3':'col-md-4'" *ngIf="isApproverItHead">
+                <div class="opmhj" [ngClass]="showLevel && showFinanceLevel && showProjectField?'col-md-3':'col-md-4'" *ngIf="isApproverItHead && !isUpdateVendor">
                   <label class="dynamic-label" for="companycode">Company</label>
                   <p-dropdown id="companycode" appendTo="body" filter="true"
                      placeholder="Choose" [options]="userCompanyOptions" [(ngModel)]="userDefaultCompanyId"></p-dropdown> 
               </div>
 
-              <div [ngClass]="(displayItemVendor || isApproverItHead) && showFinanceLevel && showProjectField?'col-md-3':'col-md-4'" *ngIf="showLevel">
+              <div [ngClass]="(displayItemVendor || isApproverItHead) && showFinanceLevel && showProjectField?'col-md-3':'col-md-4'" *ngIf="showLevel && !isUpdateVendor">
                 <label class="dynamic-label" for="businessLevel">Business Level<span class="star">*</span> </label>
                 <p-dropdown [disabled]="reviewCompleted || disablesFinanceLevel" placeholder="Select Business Level" id="businessLevel" class="fill-timesheet" filter="true" [options]="levelOptions" [(ngModel)]="level" autoWidth="true" appendTo="body"></p-dropdown>
               </div>
-              <div [ngClass]="showLevel && (displayItemVendor || isApproverItHead) && showProjectField?'col-md-3':'col-md-4'" *ngIf="showFinanceLevel">
+              <div [ngClass]="showLevel && (displayItemVendor || isApproverItHead) && showProjectField?'col-md-3':'col-md-4'" *ngIf="showFinanceLevel && !isUpdateVendor">
                 <label class="dynamic-label" for="financeLevel">Finance Level
               <!-- <span class="star" *ngIf="!financeLevelNonMandatory">*</span>-->
                 </label>
                 <p-dropdown [disabled]="reviewCompleted || disablesFinanceLevel" placeholder="Select Finance Level" id="financeLevel" class="fill-timesheet" filter="true" [options]="financeLevelOptions" [(ngModel)]="finance_level" autoWidth="true" appendTo="body"></p-dropdown>
               </div>
-              <div [ngClass]="showLevel && (displayItemVendor || isApproverItHead) && showFinanceLevel?'col-md-3':'col-md-4'" *ngIf="showProjectField">
+              <div [ngClass]="showLevel && (displayItemVendor || isApproverItHead) && showFinanceLevel?'col-md-3':'col-md-4'" *ngIf="showProjectField && !isUpdateVendor">
                 <label class="dynamic-label" for="project">Project Name (OU Name # FB ID)<span class="star">*</span> </label>
                 <p-dropdown [disabled]="reviewCompleted || disableInfraProject" placeholder="Select Project" id="project" class="fill-timesheet" filter="true" [options]="projectOptions" [(ngModel)]="project" autoWidth="true" appendTo="body"></p-dropdown>
               </div>
 
-              <div class="opmhj" [ngClass]="showLevel && showFinanceLevel && showProjectField?'col-md-3':'col-md-4'" *ngIf="displayItemVendor && !isdisplayRequest">
+              <div class="opmhj" [ngClass]="showLevel && showFinanceLevel && showProjectField?'col-md-3':'col-md-4'" *ngIf="displayItemVendor && !isdisplayRequest && !isUpdateVendor">
                 <label class="dynamic-label" for="vendorcode">Vendor</label>
                 <p-dropdown id="vendorcode" appendTo="body" filter="true"
                    placeholder="Choose" (onChange)="onVendorNonHeaderChange($event.value)" [options]="vendorHeaderList" [(ngModel)]="VendorHeaderCode"></p-dropdown> 
-            </div>
+            </div>          
 
-            <div class="opmhj col-md-4" *ngIf="isUpdateVendor">
-              <label class="dynamic-label" for="vendorcode">Alternate Vendor</label>
-              <p-dropdown id="vendorcode" appendTo="body" filter="true"
-                 placeholder="Choose" (onChange)="onAltVendorNonHeaderChange($event.value)" [options]="vendorHeaderList"></p-dropdown> 
-          </div>
+
+  <div class="col-md-9 opmhj" *ngIf="isUpdateVendor && poVendorRemark">
+    <div class="dynamic-common-form">
+      <label class="dynamic-label" for="vendorRemark" style="color: red;">PO to Vendor Remarks</label>
+      <textarea id="vendorRemark" rows="6" disabled="true" [(ngModel)]="poVendorRemark"></textarea>
+    </div>
+</div>
+
+<div class="opmhj col-md-3" *ngIf="isUpdateVendor">
+  <label class="dynamic-label" for="vendorcode">Alternate Vendor</label>
+  <p-dropdown id="vendorcode" appendTo="body" filter="true"
+     placeholder="Choose" (onChange)="onAltVendorNonHeaderChange($event.value)" [options]="vendorHeaderList"></p-dropdown> 
+</div>
 
               </div>
             </div>
