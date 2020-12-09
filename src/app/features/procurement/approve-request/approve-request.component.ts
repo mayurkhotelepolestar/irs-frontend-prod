@@ -62,6 +62,7 @@ export class ApproveRequestComponent implements OnInit {
 
   tableColumnExceptionArr:any=[];
   tabledataException:any=[];
+  exportExceptionDataArr:any=[];
   tableOptionsException = [{icon: 'fa fa-download', label: 'Export to Excel', showSelection: false}];
   tableOptionsExceptionApihitting = [{icon: 'fas fa-circle-notch fa-spin', label: 'Export to Excel', showSelection: false}];
   apihitting3:boolean=false;
@@ -210,13 +211,46 @@ export class ApproveRequestComponent implements OnInit {
   }
 
   getTableDataException(){
-    this.tabledataException=[{orderid:"OD-21313123",original:"Ramco",final:"Tata",updatedby:"Vibhor",updatedon:"8-Nov-2020 08:56:44",remark:"For laptop Ramco updated to Tata by Vibhor on 8-Nov-2020 08:56:44"},{orderid:"OD-21313124",original:"Toner",final:"Bharti",updatedby:"Vibhor",updatedon:"6-Nov-2020 08:56:44",remark:"For pen Toner updated to Bharti by Vibhor on 6-Nov-2020 08:56:44"}];
+    this.exportExceptionDataArr=[];
+    return new Promise((resolve,reject)=>{
+      this.globalService.postRequest('procurement/get-vendor-history',{}).subscribe(
+      (response:any)=>{    
+        if(response && response.sc==1 && response.result && response.result.length){ 
+          _.each(response.result,item =>{
+            item.updatedAt=item.updatedAt && moment(item.updatedAt).format("DD-MMM-YYYY HH:mm:ss");    
+            let obj={
+              "Order ID":item.order_id,
+              "Original Vendor":item.original_vendor_name,
+              "Final Vendor":item.final_vendor_name,
+              "Updated by":item.updated_name,
+              "Updated on":item.updatedAt,
+              "PO to Vendor Remark":item.vendor_remark
+            };    
+            this.exportExceptionDataArr.push(obj);
+        }); 
+        this.tabledataException=response.result;
+        }
+        else 
+        {
+          this.tabledataException = [];
+        }
+        resolve();
+      },
+      (error:any)=>{
+        reject();
+      }
+    )
+   });
+   
   }
 
   exportExceptionData(){
     this.apihitting3=true;
-    this.excel.exportAsExcelFile(this.tabledataException, "File");
-    this.apihitting3=false;
+    setTimeout(() => {
+      this.excel.exportAsExcelFile(this.exportExceptionDataArr, "File");
+      this.apihitting3=false;      
+    }, 1000);
+    
   }
 
   getTableDataTrack(){
@@ -611,37 +645,37 @@ export class ApproveRequestComponent implements OnInit {
       this.tableColumnExceptionArr=[
         {
           label: 'Order ID',
-          columnKeyLabel: 'orderid',
+          columnKeyLabel: 'order_id',
           filterType: 'input',
-          filterKey: 'searchorderid'
+          filterKey: 'searchorder_id'
         },                
         {
           label: 'Original Vendor',
-          columnKeyLabel: 'original',
+          columnKeyLabel: 'original_vendor_name',
           filterType: 'input',
-          filterKey: 'searchoriginal'  
+          filterKey: 'searchoriginal_vendor_name'  
         },             
         {
           label: 'Final Vendor',
-          columnKeyLabel: 'final',
+          columnKeyLabel: 'final_vendor_name',
           filterType: 'input',
-          filterKey: 'searchfinal'  
+          filterKey: 'searchfinal_vendor_name'  
         },             
         {
           label: 'Updated by',
-          columnKeyLabel: 'updatedby',
+          columnKeyLabel: 'updated_name',
           filterType: 'input',
-          filterKey: 'searchupdatedby'  
+          filterKey: 'searchupdated_name'  
         },                 
         {
           label: 'Updated on',
-          columnKeyLabel: 'updatedon'  
+          columnKeyLabel: 'updatedAt'  
         },         
         {
           label: 'PO to Vendor Remark',
-          columnKeyLabel: 'remark',
+          columnKeyLabel: 'vendor_remark',
           filterType: 'input',
-          filterKey: 'searchremark'  
+          filterKey: 'searchvendor_remark'  
         },
       ]
 

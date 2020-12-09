@@ -318,7 +318,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
   isUpdateVendor:boolean=false;
   updateVendorArr:any=[];
-  poVendorRemark:any="* For Monitor Sunshine IT Infra updated to Rising Stationary & Printers by Vibhor on 8-Nov-2020 08:56:44 \n* For Mouse Sunshine IT Infra updated to Rising Stationary & Printers by Vibhor on 8-Nov-2020 08:56:44";
+  poVendorRemark:any="";
 
   constructor(private globalService:GlobalService,private masterService: MasterService,private toasterService:ToasterService,private sweetAlert:SweetAlertService, protected sanitizer: DomSanitizer,private ngxService: NgxUiLoaderService, private router: Router,private route:ActivatedRoute,public authInfo: AuthService,private layout:LayoutComponent) {   
 
@@ -347,7 +347,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         this.url = url && url[0].path;
         if(url && url[0].path == "raise-request")
         {          
-          console.log("url raise iss",url);
+          // console.log("url raise iss",url);
           this.showRaiseRequest=true;
           this.showArrowData=false;
           this.getDropdownData('masterdata','location');
@@ -459,8 +459,38 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       }, 1000);      
             this.getDropdownData('project','');
             this.getheaderdatabyId(this.uuId);
+            if(this.isUpdateVendor)
+            this.getVendorHistory();
           }).catch(err=>{
           });
+  }
+
+  getVendorHistory(){
+    this.poVendorRemark="";
+    return new Promise((resolve,reject)=>{
+      this.globalService.postRequest('procurement/get-vendor-history',{id:this.id}).subscribe(
+      (response:any)=>{    
+        if(response && response.sc==1 && response.result && response.result.length){ 
+          _.each(response.result,(item,index) =>{
+            item.updatedAt=item.updatedAt && moment(item.updatedAt).format("DD-MMM-YYYY HH:mm:ss"); 
+            if(index)  
+            this.poVendorRemark=this.poVendorRemark+"\n* "+item.vendor_remark+" on "+item.updatedAt;
+            else
+            this.poVendorRemark=this.poVendorRemark+"* "+item.vendor_remark+" on "+item.updatedAt;
+        }); 
+        
+        }
+        else 
+        {
+          this.poVendorRemark = "";
+        }
+        resolve();
+      },
+      (error:any)=>{
+        reject();
+      }
+    )
+   });
   }
 
   getbuheadOptions(){
