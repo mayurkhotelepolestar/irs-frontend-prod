@@ -8,6 +8,7 @@ import * as moment from 'moment';
 import { IndianCurrency } from 'src/app/shared/pipe/indianCurrency.pipe';
 import { AuthService } from 'src/app/core/services/auth/auth.service';
 import { Validators } from '@angular/forms';
+import { ExcelService } from 'src/app/core/services/excel/excel.service';
 
 @Component({
   selector: 'app-approve-request',
@@ -58,11 +59,18 @@ export class ApproveRequestComponent implements OnInit {
       field_width: 'col-md-12'
     }
   ];
+
+  tableColumnExceptionArr:any=[];
+  tabledataException:any=[];
+  exportExceptionDataArr:any=[];
+  tableOptionsException = [{icon: 'fa fa-download', label: 'Export to Excel', showSelection: false}];
+  tableOptionsExceptionApihitting = [{icon: 'fas fa-circle-notch fa-spin', label: 'Export to Excel', showSelection: false}];
+  apihitting3:boolean=false;
   
   constructor(private globalService: GlobalService,
     private router: Router,private indCur:IndianCurrency,
     private toasterService: ToasterService,
-    private sweetAlert:SweetAlertService,public authService: AuthService, private route:ActivatedRoute) {
+    private sweetAlert:SweetAlertService,public authService: AuthService, private route:ActivatedRoute, private excel: ExcelService) {
       this.getTable();
       this.route.params.subscribe(
         (params:any)=>{          
@@ -80,6 +88,9 @@ export class ApproveRequestComponent implements OnInit {
                }                       
                else if(this.tabIndex==4){
                 this.getTableDataTrack();
+               }                       
+               else if(this.tabIndex==5){
+                this.getTableDataException();
                }                                 
              }             
         });
@@ -197,6 +208,49 @@ export class ApproveRequestComponent implements OnInit {
       }
     )
    });
+  }
+
+  getTableDataException(){
+    this.exportExceptionDataArr=[];
+    return new Promise((resolve,reject)=>{
+      this.globalService.postRequest('procurement/get-vendor-history',{}).subscribe(
+      (response:any)=>{    
+        if(response && response.sc==1 && response.result && response.result.length){ 
+          _.each(response.result,item =>{
+            item.updatedAt=item.updatedAt && moment(item.updatedAt).format("DD-MMM-YYYY HH:mm:ss");    
+            let obj={
+              "Order ID":item.order_id,
+              "Original Vendor":item.original_vendor_name,
+              "Final Vendor":item.final_vendor_name,
+              "Updated by":item.updated_name,
+              "Updated on":item.updatedAt,
+              "PO to Vendor Remark":item.vendor_remark
+            };    
+            this.exportExceptionDataArr.push(obj);
+        }); 
+        this.tabledataException=response.result;
+        }
+        else 
+        {
+          this.tabledataException = [];
+        }
+        resolve();
+      },
+      (error:any)=>{
+        reject();
+      }
+    )
+   });
+   
+  }
+
+  exportExceptionData(){
+    this.apihitting3=true;
+    setTimeout(() => {
+      this.excel.exportAsExcelFile(this.exportExceptionDataArr, "File");
+      this.apihitting3=false;      
+    }, 1000);
+    
   }
 
   getTableDataTrack(){
@@ -587,6 +641,43 @@ export class ApproveRequestComponent implements OnInit {
           columnKeyLabel: 'updated_at',      
         },     
       ];
+
+      this.tableColumnExceptionArr=[
+        {
+          label: 'Order ID',
+          columnKeyLabel: 'order_id',
+          filterType: 'input',
+          filterKey: 'searchorder_id'
+        },                
+        {
+          label: 'Original Vendor',
+          columnKeyLabel: 'original_vendor_name',
+          filterType: 'input',
+          filterKey: 'searchoriginal_vendor_name'  
+        },             
+        {
+          label: 'Final Vendor',
+          columnKeyLabel: 'final_vendor_name',
+          filterType: 'input',
+          filterKey: 'searchfinal_vendor_name'  
+        },             
+        {
+          label: 'Updated by',
+          columnKeyLabel: 'updated_name',
+          filterType: 'input',
+          filterKey: 'searchupdated_name'  
+        },                 
+        {
+          label: 'Updated on',
+          columnKeyLabel: 'updatedAt'  
+        },         
+        {
+          label: 'PO to Vendor Remark',
+          columnKeyLabel: 'vendor_remark',
+          filterType: 'input',
+          filterKey: 'searchvendor_remark'  
+        },
+      ]
 
       this.tableColumnErpArr =
       [

@@ -26,6 +26,12 @@
               data-toggle="tab" href="#track" role="tab" aria-controls="profile" aria-selected="false"
               [ngClass]="{'active show': tabIndex==4}">Order Tracking</a>
       </li>
+
+      <li class="nav-item" *ngIf="authService.userInfo.value && authService.userInfo.value.role_name=='ADMIN'">
+        <a class="nav-link" (click)="tabIndex=5;tabledataException=null;getTableDataException()" id="profile-tab"
+            data-toggle="tab" href="#exception" role="tab" aria-controls="profile" aria-selected="false"
+            [ngClass]="{'active show': tabIndex==5}">Exception Report</a>
+    </li>
     </ul>
 </div>
     <div class="tab-content" id="myTabContent" style="margin-top: 8px;">
@@ -60,6 +66,13 @@
             [ngClass]="{' in active show': tabIndex==4}" >
 
             <app-dynamic-table class="user" [columns]="tableColumnTrackArr" *ngIf="tabIndex==4" [actionOptions]="actionTrackOptions" (onActionClick)="onActionClick($event)" (onclickableItemClicked)= "onClickingCell($event)" [data]="tabledataTrack" [isFilterRow]="true" class="master" actionHeaderLabel="Resend"></app-dynamic-table>
+
+        </div>
+
+        <div class="tab-pane fade" id="exception" role="tabpanel" aria-labelledby="home-tab"
+            [ngClass]="{' in active show': tabIndex==5}" >
+
+            <app-dynamic-table class="user" [columns]="tableColumnExceptionArr" *ngIf="tabIndex==5" [data]="tabledataException" [tableOptions]="apihitting3?tableOptionsExceptionApihitting:tableOptionsException" (onOperationClick)="apihitting3?'':exportExceptionData()" [isFilterRow]="true" class="master"></app-dynamic-table>
 
         </div>
 
