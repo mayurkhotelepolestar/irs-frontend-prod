@@ -247,7 +247,12 @@ export class ApproveRequestComponent implements OnInit {
   exportExceptionData(){
     this.apihitting3=true;
     setTimeout(() => {
-      this.excel.exportAsExcelFile(this.exportExceptionDataArr, "File");
+      if(this.exportExceptionDataArr && this.exportExceptionDataArr.length){
+        this.excel.exportAsExcelFile(this.exportExceptionDataArr, "File");
+      }
+      else{
+        return this.toasterService.showToaster('error','No record found');
+      }
       this.apihitting3=false;      
     }, 1000);
     
