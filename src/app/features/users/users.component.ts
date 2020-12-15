@@ -290,7 +290,8 @@ export class UsersComponent implements OnInit {
         inputType: 'single-select',
         options:_.filter(this.userList,item=>item.status==1),
         validations: [],
-        field_width: 'col-md-3'
+        field_width: 'col-md-3',
+        showClear:true
       },
       {
         label: 'GCFO',
@@ -299,7 +300,8 @@ export class UsersComponent implements OnInit {
         inputType: 'single-select',
         options:_.filter(this.userList,item=>item.status==1),
         validations: [],
-        field_width: 'col-md-3'
+        field_width: 'col-md-3',
+        showClear:true
       },
       {
         label: 'Cost Admin 1',
@@ -317,7 +319,8 @@ export class UsersComponent implements OnInit {
         inputType: 'single-select',
         options:_.filter(this.userList,item=>item.status==1),
         validations: [],
-        field_width: 'col-md-3'
+        field_width: 'col-md-3',
+        showClear:true
       },
       {
         label: 'IT-1',
@@ -326,7 +329,8 @@ export class UsersComponent implements OnInit {
         inputType: 'single-select',
         options:_.filter(this.userList,item=>item.status==1),
         validations: [],
-        field_width: 'col-md-3'
+        field_width: 'col-md-3',
+        showClear:true
       },
 
       {
@@ -336,7 +340,8 @@ export class UsersComponent implements OnInit {
         inputType: 'single-select',
         options:_.filter(this.userList,item=>item.status==1),
         validations: [],
-        field_width: 'col-md-3'
+        field_width: 'col-md-3',
+        showClear:true
       },
       {
         label: 'IT-3',
