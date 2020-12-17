@@ -224,7 +224,7 @@ export class ApproveRequestComponent implements OnInit {
               "Final Vendor":item.final_vendor_name,
               "Updated by":item.updated_name,
               "Updated on":item.updatedAt,
-              "PO to Vendor Remark":item.vendor_remark
+              "Vendor Update Log":item.vendor_remark
             };    
             this.exportExceptionDataArr.push(obj);
         }); 
@@ -677,7 +677,7 @@ export class ApproveRequestComponent implements OnInit {
           columnKeyLabel: 'updatedAt'  
         },         
         {
-          label: 'PO to Vendor Remark',
+          label: 'Vendor Update Log',
           columnKeyLabel: 'vendor_remark',
           filterType: 'input',
           filterKey: 'searchvendor_remark'  

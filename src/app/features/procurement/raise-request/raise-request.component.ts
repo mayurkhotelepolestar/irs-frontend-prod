@@ -3006,11 +3006,18 @@ this.stationaryApiData.push(obj2);
     }
   }
 
-  onSuspendFormSubmit(){    
+  isSuspensionRemarkRequired:boolean=false;
+  suspensionRemark:any;
+  onSuspendFormSubmit(){  
+    this.isSuspensionRemarkRequired=false;  
+    if(!this.suspensionRemark){
+      this.isSuspensionRemarkRequired = true;
+      return;
+    } 
     this.sweetAlert.confirm(`Are you sure you want to Suspend this request?`).then((value) => {
       this.apihitting=true;
       return new Promise((resolve, reject) => {
-        this.globalService.postRequest('procurement/suspend-request',{id:this.id}).subscribe(
+        this.globalService.postRequest('procurement/suspend-request',{id:this.id,remark:this.suspensionRemark}).subscribe(
           (response: any) => {
             this.apihitting = false;
             if (response && response.sc == 1) {    
