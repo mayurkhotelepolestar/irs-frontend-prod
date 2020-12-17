@@ -4,7 +4,7 @@
 
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="display" [header]="edit?'Edit User':'Add User'" [modal]="true" [responsive]="true"
     [style]="{width: '1000px', minWidth: '200px'}" [contentStyle]="{'max-height':'350px'}" (onHide)="onCancelClick($event)">
-    <app-dynamic-form #form [formField]="formArr" class="form-dynamic" #form>
+    <app-dynamic-form #form [formField]="formArr" class="form-dynamic users-form" #form>
     </app-dynamic-form>
     <div class="custom-btn">
         <app-button class="form-btn" [btnLabel]="'Save'" [apihitting]="apihitting"

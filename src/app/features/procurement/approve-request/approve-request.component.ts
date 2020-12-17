@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { GlobalService } from 'src/app/core/services/global/global.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
 import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
 import * as _ from 'underscore';
@@ -8,6 +8,7 @@ import * as moment from 'moment';
 import { IndianCurrency } from 'src/app/shared/pipe/indianCurrency.pipe';
 import { AuthService } from 'src/app/core/services/auth/auth.service';
 import { Validators } from '@angular/forms';
+import { ExcelService } from 'src/app/core/services/excel/excel.service';
 
 @Component({
   selector: 'app-approve-request',
@@ -36,7 +37,7 @@ export class ApproveRequestComponent implements OnInit {
   tabledataOrder:any=[];
   tabledataErp:any=[];
   actionOptions=[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
-  actionTrackOptions=[{ icon: 'fa fa-redo', label: 'Resend Email',color:'rgb(232, 157, 162)'}];
+  actionTrackOptions=[{ icon: 'fa fa-redo', label: 'Resend Email',color:'rgb(232, 157, 162)'},{ icon: 'fas fa-edit', label: 'Update Vendor' ,color:'#72b5b7'}];
   allowedFormats: any[] = ['pdf','jpeg','png','jpg','doc','docx'];
   itemsActionOptions=[{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}];
   fileDetails:string="Browse/click on plus button for attachment";
@@ -58,12 +59,41 @@ export class ApproveRequestComponent implements OnInit {
       field_width: 'col-md-12'
     }
   ];
+
+  tableColumnExceptionArr:any=[];
+  tabledataException:any=[];
+  exportExceptionDataArr:any=[];
+  tableOptionsException = [{icon: 'fa fa-download', label: 'Export to Excel', showSelection: false}];
+  tableOptionsExceptionApihitting = [{icon: 'fas fa-circle-notch fa-spin', label: 'Export to Excel', showSelection: false}];
+  apihitting3:boolean=false;
   
   constructor(private globalService: GlobalService,
     private router: Router,private indCur:IndianCurrency,
     private toasterService: ToasterService,
-    private sweetAlert:SweetAlertService,public authService: AuthService) {
+    private sweetAlert:SweetAlertService,public authService: AuthService, private route:ActivatedRoute, private excel: ExcelService) {
       this.getTable();
+      this.route.params.subscribe(
+        (params:any)=>{          
+             if(params && params['status']){
+               let approveStatus = +window.atob(params['status']);
+               this.tabIndex=approveStatus;  
+               if(this.tabIndex==1){
+                this.getTableData(1);
+               }                     
+               else if(this.tabIndex==2){
+                this.getErpData();
+               }                         
+               else if(this.tabIndex==3){
+                this.getTableDataOrder();
+               }                       
+               else if(this.tabIndex==4){
+                this.getTableDataTrack();
+               }                       
+               else if(this.tabIndex==5){
+                this.getTableDataException();
+               }                                 
+             }             
+        });
       this.getTableData(0);
      }
 
@@ -180,6 +210,54 @@ export class ApproveRequestComponent implements OnInit {
    });
   }
 
+  getTableDataException(){
+    this.exportExceptionDataArr=[];
+    return new Promise((resolve,reject)=>{
+      this.globalService.postRequest('procurement/get-vendor-history',{}).subscribe(
+      (response:any)=>{    
+        if(response && response.sc==1 && response.result && response.result.length){ 
+          _.each(response.result,item =>{
+            item.updatedAt=item.updatedAt && moment(item.updatedAt).format("DD-MMM-YYYY HH:mm:ss");    
+            let obj={
+              "Order ID":item.order_id,
+              "Original Vendor":item.original_vendor_name,
+              "Final Vendor":item.final_vendor_name,
+              "Updated by":item.updated_name,
+              "Updated on":item.updatedAt,
+              "PO to Vendor Remark":item.vendor_remark
+            };    
+            this.exportExceptionDataArr.push(obj);
+        }); 
+        this.tabledataException=response.result;
+        }
+        else 
+        {
+          this.tabledataException = [];
+        }
+        resolve();
+      },
+      (error:any)=>{
+        reject();
+      }
+    )
+   });
+   
+  }
+
+  exportExceptionData(){
+    this.apihitting3=true;
+    setTimeout(() => {
+      if(this.exportExceptionDataArr && this.exportExceptionDataArr.length){
+        this.excel.exportAsExcelFile(this.exportExceptionDataArr, "File");
+      }
+      else{
+        this.toasterService.showToaster('error','No record found');
+      }
+      this.apihitting3=false;      
+    }, 1000);
+    
+  }
+
   getTableDataTrack(){
     return new Promise((resolve,reject)=>{
       this.globalService.getRequest('procurement/approve-request-data',{}).subscribe(
@@ -258,9 +336,15 @@ export class ApproveRequestComponent implements OnInit {
       // this.displayVendorDialog=true;
       let headerId=event.rowData && event.rowData.header_id;
       this.orderTrackHeaderId=headerId;
-      console.log("headerId iss",headerId);
       this.getVendorUsingHeaderId(headerId);
       
+    }
+    else if(event && event.action && event.action.label == 'Update Vendor'){
+      let id = window.btoa(event.rowData.header_id);
+      let type=window.btoa(event.rowData.type);
+      let status=window.btoa(this.tabIndex.toString());
+      let userid=window.btoa(event.rowData.raised_by);
+      this.router.navigate([`/procurement/update-vendor/${id}/${type}/${status}/${userid}`]);
     }
   }
 
@@ -373,7 +457,7 @@ export class ApproveRequestComponent implements OnInit {
     if(event && event.column && event.column.columnKeyLabel == 'orderid'){
       let id = window.btoa(event.rowData.header_id);
       let type=window.btoa(event.rowData.type);
-      let status=window.btoa("1");
+      let status=window.btoa(this.tabIndex.toString());
       let userid=window.btoa(event.rowData.raised_by);
       this.router.navigate([`/procurement/approve-request/${id}/${type}/${status}/${userid}`]);
     }
@@ -520,7 +604,8 @@ export class ApproveRequestComponent implements OnInit {
           label: 'Order ID',
           columnKeyLabel: 'orderid',
           filterType: 'input',
-          filterKey: 'searchorderid'
+          filterKey: 'searchorderid',
+          isClickable: true  
         },               
         {
           label: 'Requested by',
@@ -561,6 +646,43 @@ export class ApproveRequestComponent implements OnInit {
           columnKeyLabel: 'updated_at',      
         },     
       ];
+
+      this.tableColumnExceptionArr=[
+        {
+          label: 'Order ID',
+          columnKeyLabel: 'order_id',
+          filterType: 'input',
+          filterKey: 'searchorder_id'
+        },                
+        {
+          label: 'Original Vendor',
+          columnKeyLabel: 'original_vendor_name',
+          filterType: 'input',
+          filterKey: 'searchoriginal_vendor_name'  
+        },             
+        {
+          label: 'Final Vendor',
+          columnKeyLabel: 'final_vendor_name',
+          filterType: 'input',
+          filterKey: 'searchfinal_vendor_name'  
+        },             
+        {
+          label: 'Updated by',
+          columnKeyLabel: 'updated_name',
+          filterType: 'input',
+          filterKey: 'searchupdated_name'  
+        },                 
+        {
+          label: 'Updated on',
+          columnKeyLabel: 'updatedAt'  
+        },         
+        {
+          label: 'PO to Vendor Remark',
+          columnKeyLabel: 'vendor_remark',
+          filterType: 'input',
+          filterKey: 'searchvendor_remark'  
+        },
+      ]
 
       this.tableColumnErpArr =
       [

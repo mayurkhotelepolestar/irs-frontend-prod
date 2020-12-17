@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { GlobalService } from 'src/app/core/services/global/global.service';
 import { Router } from '@angular/router';
 import { IndianCurrency } from 'src/app/shared/pipe/indianCurrency.pipe';
@@ -10,6 +10,14 @@ import * as moment from 'moment';
 import { Validators } from '@angular/forms';
 import { FormField } from 'src/app/shared/dynamic-form/interface/form-field.interface';
 import { ExcelService } from 'src/app/core/services/excel/excel.service';
+import { jsPDF } from 'jspdf';
+import html2canvas from 'html2canvas';
+
+
+import pdfMake from 'pdfmake/build/pdfmake';
+import pdfFonts from 'pdfmake/build/vfs_fonts';
+pdfMake.vfs = pdfFonts.pdfMake.vfs;
+import htmlToPdfmake from 'html-to-pdfmake';
 
 @Component({
   selector: 'app-all-request',
@@ -18,12 +26,15 @@ import { ExcelService } from 'src/app/core/services/excel/excel.service';
   providers: [ IndianCurrency ]
 })
 export class AllRequestComponent implements OnInit {
+  @ViewChild('contentpdf') pdfTable: ElementRef;
+  exportPdfDataArr:any=[];
   tableColumnArrOrder:any=[];
   tabledataOrder:any=[];
   categoryOptions:any=[];
   userList:any=[];
   apihitting:boolean=false;
   apihitting2:boolean=false;
+  apihitting3:boolean=false;
   actionOptions=[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
   @ViewChild('dropdownForm') dropdownForm;
   formFieldDropdownArray: FormField[] = [    
@@ -53,7 +64,7 @@ export class AllRequestComponent implements OnInit {
       inputType: 'multi-select',
       options: [],
       validations: [],
-      field_width: 'col-md-3'
+      field_width: 'col-md-2'
     },
     {
       label: 'Category',
@@ -62,7 +73,7 @@ export class AllRequestComponent implements OnInit {
       inputType: 'multi-select',
       options: [],
       validations: [],
-      field_width: 'col-md-3'
+      field_width: 'col-md-2'
     },
     {
       label: 'Request ID',
@@ -70,7 +81,7 @@ export class AllRequestComponent implements OnInit {
       control_name: 'orderid',
       inputType: 'input',
       validations: [],
-      field_width: 'col-md-2'
+      field_width: 'col-md-4'
     },    
     // {
     //   label: 'Approved by',
@@ -92,6 +103,7 @@ export class AllRequestComponent implements OnInit {
       this.getTableDataOrder();
     }).catch(err=>{
     });
+    
    }
 
   ngOnInit(): void {
@@ -209,6 +221,10 @@ export class AllRequestComponent implements OnInit {
         // this.tabledataOrder=response.result;
           
         }
+        else{
+          this.toasterService.showToaster('error','No records found');
+          this.apihitting3=false;
+        }
         
         resolve();
       },
@@ -236,6 +252,90 @@ export class AllRequestComponent implements OnInit {
     }
   }
 
+  exportPdf(){
+    this.exportPdfDataArr=[];
+    this.apihitting3=true;
+    let obj=this.dropdownForm.newForm.value;
+    return new Promise((resolve,reject)=>{
+      this.globalService.getRequest('procurement/getRaiseDataMultipleId',obj).subscribe(
+      (response:any)=>{  
+        if(response && response.sc==1 && response.result && response.result.length){
+          this.exportPdfDataArr=response.result;  
+          setTimeout(() => {
+            var data = document.getElementById('contentpdf'); 
+            const pdfTable = this.pdfTable.nativeElement;
+            //var html = htmlToPdfmake(pdfTable.innerHTML,{tableAutoSize:true});
+            var html = htmlToPdfmake(pdfTable.innerHTML,{tableAutoSize:true,
+              defaultStyles:{
+                th:{
+                  fillColor:'#027ed6',
+                  color:'#fff'                  
+                }                
+              }
+            });
+      
+            const documentDefinition = { content: html
+              // ,pageBreakBefore: function(currentNode) {
+              //   return currentNode.style && currentNode.style.indexOf('pdf-pagebreak-before') > -1;
+              // }
+      
+              //,styles:{        
+              // "html-table":{
+              //   color:'red',
+              //   // background:'green',
+              //   // 'max-width':'600px',
+              //   // 'min-width':'600px',
+              // },
+          //     "customdiv":{
+          //       width: '100%'
+          //     },
+            //}
+          }
+            pdfMake.createPdf(documentDefinition).download();
+            this.apihitting3=false;
+           }, 1000);  
+        }
+        else{
+          this.toasterService.showToaster('error','No records found');
+          this.apihitting3=false;
+        }
+        
+        resolve();
+      },
+      (error:any)=>{
+        reject();
+        this.apihitting3=false;
+      }
+    )
+   });        
+    
+  }
+
+  samplePdf(){
+    this.apihitting3=true;
+
+    this.exportPdfDataArr=[[[{category_id: 1,category_name: "Device",configuration: "<div></div>",header_id: 27,id: 47,level: 1,price: 40000,remark: null,subcategory_id: 1,subcategory_name: "Laptop- Low",unit: 1,value: 40000,vendor: 6,vendor_name: "TATA Communications Ltd."},{category_id: 1,category_name: "Device",configuration: "<div></div>",header_id: 27,id: 47,level: 1,price: 40000,remark: null,subcategory_id: 1,subcategory_name: "Mouse",unit: 1,value: 40000,vendor: 6,vendor_name: "Rising Stationary & Printers"}],[{approvalDate: "2020-10-23 15:58:28",approval_status: 6,approval_status_name: "Approved",approvar_level_id: "5",approvar_level_name: "COST ADMIN 1",approver_id: 28,approver_name: "Vibhor Malik",filepath: "eml.png",header_id: 27,id: 123,iscurrent: 0,remark: "cost1"},{approvalDate: "2020-10-23 15:58:28",approval_status: 6,approval_status_name: "Approved",approvar_level_id: "5",approvar_level_name: "COST ADMIN 2",approver_id: 28,approver_name: "Vibhor Kumar",filepath: "eml.png",header_id: 27,id: 123,iscurrent: 0,remark: "cost2"}],[{bu_id: "28",category_id: 15,category_name: "New Recruit",description: null,filepath: null,finance_level: null,gl_code: null,id: 27,
+    level: "1",location_id: 108,location_name: "MyPad Club, TCG-6/6 Vibhuti Khand, Gomti Nagar, Lucknow",orderid: "OD-202010237",project: null,raise_time: "2020-10-23 12:08:41",raised_by: 28,raised_by_name: "Vibhor Malik",remark: "new",
+    subcategory: "1,6,5,1,6,5",type: 2,vendor_id: 11}]], [[{category_id: 1,category_name: "Device2",configuration: "<div></div>",header_id: 27,id: 47,level: 1,price: 40000,remark: null,subcategory_id: 1,subcategory_name: "Laptop- Low2",unit: 1,value: 40000,vendor: 6,vendor_name: "TATA Communications Ltd.2"},{category_id: 1,category_name: "Device2",configuration: "<div></div>",header_id: 27,id: 47,level: 1,price: 40000,remark: null,subcategory_id: 1,subcategory_name: "Mouse2",unit: 1,value: 40000,vendor: 6,vendor_name: "Rising Stationary & Printers2"}],[{approvalDate: "2020-10-23 15:58:28",approval_status: 6,approval_status_name: "Approved",approvar_level_id: "5",approvar_level_name: "COST ADMIN 12",approver_id: 28,approver_name: "Vibhor Malik2",filepath: "eml.png",header_id: 27,id: 123,iscurrent: 0,remark: "cost12"},{approvalDate: "2020-10-23 15:58:28",approval_status: 6,approval_status_name: "Approved",approvar_level_id: "5",approvar_level_name: "COST ADMIN 22",approver_id: 28,approver_name: "Vibhor Kumar2",filepath: "eml.png",header_id: 27,id: 123,iscurrent: 0,remark: "cost22"}],[{bu_id: "28",category_id: 15,category_name: "New Recruit2",description: null,filepath: null,finance_level: null,gl_code: null,id: 27,
+    level: "1",location_id: 108,location_name: "MyPad Club, TCG-6/6 Vibhuti Khand, Gomti Nagar, Lucknow2",orderid: "OD-2020102372",project: null,raise_time: "2020-10-23 12:08:41",raised_by: 28,raised_by_name: "Vibhor Malik2",remark: "new2",
+    subcategory: "1,6,5,1,6,5",type: 2,vendor_id: 11}]], [[{category_id: 1,category_name: "Device2",configuration: "<div></div>",header_id: 27,id: 47,level: 1,price: 40000,remark: null,subcategory_id: 1,subcategory_name: "Laptop- Low2",unit: 1,value: 40000,vendor: 6,vendor_name: "TATA Communications Ltd.2"},{category_id: 1,category_name: "Device2",configuration: "<div></div>",header_id: 27,id: 47,level: 1,price: 40000,remark: null,subcategory_id: 1,subcategory_name: "Mouse2",unit: 1,value: 40000,vendor: 6,vendor_name: "Rising Stationary & Printers2"}],[{approvalDate: "2020-10-23 15:58:28",approval_status: 6,approval_status_name: "Approved",approvar_level_id: "5",approvar_level_name: "COST ADMIN 12",approver_id: 28,approver_name: "Vibhor Malik2",filepath: "eml.png",header_id: 27,id: 123,iscurrent: 0,remark: "cost12"},{approvalDate: "2020-10-23 15:58:28",approval_status: 6,approval_status_name: "Approved",approvar_level_id: "5",approvar_level_name: "COST ADMIN 22",approver_id: 28,approver_name: "Vibhor Kumar2",filepath: "eml.png",header_id: 27,id: 123,iscurrent: 0,remark: "cost22"}],[{bu_id: "28",category_id: 15,category_name: "New Recruit2",description: null,filepath: null,finance_level: null,gl_code: null,id: 27,
+    level: "1",location_id: 108,location_name: "MyPad Club, TCG-6/6 Vibhuti Khand, Gomti Nagar, Lucknow2",orderid: "OD-2020102372",project: null,raise_time: "2020-10-23 12:08:41",raised_by: 28,raised_by_name: "Vibhor Malik2",remark: "new2",
+    subcategory: "1,6,5,1,6,5",type: 2,vendor_id: 11}]], [[{category_id: 1,category_name: "Device2",configuration: "<div></div>",header_id: 27,id: 47,level: 1,price: 40000,remark: null,subcategory_id: 1,subcategory_name: "Laptop- Low2",unit: 1,value: 40000,vendor: 6,vendor_name: "TATA Communications Ltd.2"},{category_id: 1,category_name: "Device2",configuration: "<div></div>",header_id: 27,id: 47,level: 1,price: 40000,remark: null,subcategory_id: 1,subcategory_name: "Mouse2",unit: 1,value: 40000,vendor: 6,vendor_name: "Rising Stationary & Printers2"}],[{approvalDate: "2020-10-23 15:58:28",approval_status: 6,approval_status_name: "Approved",approvar_level_id: "5",approvar_level_name: "COST ADMIN 12",approver_id: 28,approver_name: "Vibhor Malik2",filepath: "eml.png",header_id: 27,id: 123,iscurrent: 0,remark: "cost12"},{approvalDate: "2020-10-23 15:58:28",approval_status: 6,approval_status_name: "Approved",approvar_level_id: "5",approvar_level_name: "COST ADMIN 22",approver_id: 28,approver_name: "Vibhor Kumar2",filepath: "eml.png",header_id: 27,id: 123,iscurrent: 0,remark: "cost22"}],[{bu_id: "28",category_id: 15,category_name: "New Recruit2",description: null,filepath: null,finance_level: null,gl_code: null,id: 27,
+    level: "1",location_id: 108,location_name: "MyPad Club, TCG-6/6 Vibhuti Khand, Gomti Nagar, Lucknow2",orderid: "OD-2020102372",project: null,raise_time: "2020-10-23 12:08:41",raised_by: 28,raised_by_name: "Vibhor Malik2",remark: "new2",
+    subcategory: "1,6,5,1,6,5",type: 2,vendor_id: 11}]]];
+    
+    setTimeout(() => {
+      var data = document.getElementById('contentpdf');  
+      const pdfTable = this.pdfTable.nativeElement;
+      var html = htmlToPdfmake(pdfTable.innerHTML,{tableAutoSize:true});
+      const documentDefinition = { content: html }
+      pdfMake.createPdf(documentDefinition).download();
+         this.apihitting3=false;
+		 
+     }, 1000);      
+    
+  }
+  
   getColumns(){
     this.tableColumnArrOrder =
       [

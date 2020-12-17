@@ -290,7 +290,8 @@ export class UsersComponent implements OnInit {
         inputType: 'single-select',
         options:_.filter(this.userList,item=>item.status==1),
         validations: [],
-        field_width: 'col-md-3'
+        field_width: 'col-md-3',
+        showClear:true
       },
       {
         label: 'GCFO',
@@ -299,7 +300,8 @@ export class UsersComponent implements OnInit {
         inputType: 'single-select',
         options:_.filter(this.userList,item=>item.status==1),
         validations: [],
-        field_width: 'col-md-3'
+        field_width: 'col-md-3',
+        showClear:true
       },
       {
         label: 'Cost Admin 1',
@@ -351,6 +353,25 @@ export class UsersComponent implements OnInit {
   }
 
   onOperationClick(event){
+    
+    let costAdmin1Obj=_.findWhere(this.userList,{name:"Vishal Johari"});
+
+    let costAdmin2Obj=_.findWhere(this.userList,{name:"Gyan Tripathy"});
+
+    let itHead3Obj=_.findWhere(this.userList,{name:"Deepankar Srivastava"});
+
+    if(!(_.isEmpty(costAdmin1Obj))){
+      this.form.newForm.controls["cost_admin1_id"].patchValue(costAdmin1Obj.value);
+      this.form.newForm.controls["it_l1_id"].patchValue(costAdmin1Obj.value);
+    }
+    if(!(_.isEmpty(costAdmin2Obj))){
+      this.form.newForm.controls["cost_admin2_id"].patchValue(costAdmin2Obj.value);
+      this.form.newForm.controls["it_l2_id"].patchValue(costAdmin2Obj.value);
+    }
+    if(!(_.isEmpty(itHead3Obj))){
+      this.form.newForm.controls["it_l3_id"].patchValue(itHead3Obj.value);
+    }
+    
    this.edit = false;
    if (event && event.action == 'Add') {
     this.display = true
