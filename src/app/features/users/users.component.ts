@@ -353,12 +353,13 @@ export class UsersComponent implements OnInit {
   }
 
   onOperationClick(event){
+    console.log("userList iss",this.userList);
     
-    let costAdmin1Obj=_.findWhere(this.userList,{name:"Vishal Johari"});
+    let costAdmin1Obj=_.findWhere(this.userList,{email:"johari-vishal@dlf.in"});
 
-    let costAdmin2Obj=_.findWhere(this.userList,{name:"Gyan Tripathy"});
+    let costAdmin2Obj=_.findWhere(this.userList,{email:"tripathy-gyan@dlf.in"});
 
-    let itHead3Obj=_.findWhere(this.userList,{name:"Deepankar Srivastava"});
+    let itHead3Obj=_.findWhere(this.userList,{email:"s-deepankar@dlf.in"});
 
     if(!(_.isEmpty(costAdmin1Obj))){
       this.form.newForm.controls["cost_admin1_id"].patchValue(costAdmin1Obj.value);
