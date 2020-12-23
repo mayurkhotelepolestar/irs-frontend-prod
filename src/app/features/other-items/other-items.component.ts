@@ -102,18 +102,17 @@ export class OtherItemsComponent implements OnInit {
     }
   }
 
+  apihitting3:boolean=false;
   downloadTemplate() {
+    this.apihitting3=true;
     return new Promise((resolve, reject) => {
       this.globalService.getRequest('order/excel-headers', {}).subscribe(
         (response: any) => {
+          this.apihitting3=false;
           if (response && response.sc == 1 && response.result && response.result.length) {
             let obj = Object.assign({},...response.result.map(key => ({[key]: ""})));
-            let jsonData = JSON.parse(JSON.stringify(obj));
-            console.log("obj iss",obj);
-            console.log("jsonData iss",jsonData);
-            let arr=[jsonData]
-
-            
+            let jsonData = JSON.parse(JSON.stringify(obj));            
+            let arr=[jsonData]            
             this.excel.exportAsExcelFile(arr, "File");
           }
           else {
