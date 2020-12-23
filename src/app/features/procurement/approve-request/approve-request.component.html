@@ -6,6 +6,11 @@
                 data-toggle="tab" href="#pending" role="tab" aria-controls="home" aria-selected="true"
                 [ngClass]="{'active show': tabIndex==0}">Pending For Approval</a>
         </li>
+
+        <li class="nav-item">
+          <a class="nav-link" (click)="tabIndex=2;tabledataErp=null;getErpData();" id="profile-tab" data-toggle="tab" href="#erp" role="tab" aria-controls="profile" aria-selected="false" [ngClass]="{'active show': tabIndex==2}">Pending ERP Access</a>
+      </li>
+
         <li class="nav-item">
             <a class="nav-link" (click)="tabIndex=1;tabledataAll=null;getTableData(1)" id="profile-tab"
                 data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
@@ -29,9 +34,7 @@
             [ngClass]="{'active show': tabIndex==5}">Exception Report</a>
     </li>
 
-    <li class="nav-item">
-      <a class="nav-link" (click)="tabIndex=2;tabledataErp=null;getErpData();" id="profile-tab" data-toggle="tab" href="#erp" role="tab" aria-controls="profile" aria-selected="false" [ngClass]="{'active show': tabIndex==2}">Pending ERP Access</a>
-  </li>
+    
     </ul>
 </div>
     <div class="tab-content" id="myTabContent" style="margin-top: 8px;">
