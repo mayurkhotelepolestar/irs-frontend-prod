@@ -43,10 +43,11 @@
                 </div>
             </div>
 
+
     <div class="custom-btn-btm">
-        <button (click)="downloadTemplate()" type="button"
+        <button (click)="apihitting3?'':downloadTemplate()" type="button"
         class="main-btn" style="margin-top:50px;margin-left: 20px;">
-        <i class="fa fa-download" aria-hidden="true"></i>
+        <i *ngIf="!apihitting3" class="fa fa-download" aria-hidden="true"></i><i *ngIf="apihitting3" class="fas fa-circle-notch fa-spin"></i>
         <span>Download Template</span>
       </button>
         <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1));" type="button" (click)="apihitting?'':onFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Upload'}} </button>

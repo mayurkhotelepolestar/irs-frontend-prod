@@ -16,11 +16,7 @@
               data-toggle="tab" href="#order" role="tab" aria-controls="profile" aria-selected="false"
               [ngClass]="{'active show': tabIndex==3}">Order Review</a>
       </li> -->
-        <!-- <li class="nav-item">
-            <a class="nav-link" (click)="tabIndex=2;tabledataErp=null;getErpData();" id="profile-tab"
-                data-toggle="tab" href="#erp" role="tab" aria-controls="profile" aria-selected="false"
-                [ngClass]="{'active show': tabIndex==2}">Pending ERP Access</a>
-        </li> -->
+        
         <li class="nav-item" *ngIf="authService.userInfo.value && authService.userInfo.value.role_name=='ADMIN'">
           <a class="nav-link" (click)="tabIndex=4;tabledataTrack=null;getTableDataTrack()" id="profile-tab"
               data-toggle="tab" href="#track" role="tab" aria-controls="profile" aria-selected="false"
@@ -32,6 +28,10 @@
             data-toggle="tab" href="#exception" role="tab" aria-controls="profile" aria-selected="false"
             [ngClass]="{'active show': tabIndex==5}">Exception Report</a>
     </li>
+
+    <li class="nav-item">
+      <a class="nav-link" (click)="tabIndex=2;tabledataErp=null;getErpData();" id="profile-tab" data-toggle="tab" href="#erp" role="tab" aria-controls="profile" aria-selected="false" [ngClass]="{'active show': tabIndex==2}">Pending ERP Access</a>
+  </li>
     </ul>
 </div>
     <div class="tab-content" id="myTabContent" style="margin-top: 8px;">

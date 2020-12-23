@@ -71,13 +71,13 @@ export class UsersComponent implements OnInit {
 
   getColumns(){
     this.userColumn=[
-      // {
-      //   label: 'Employee ID',
-      //   columnKeyLabel: 'empid',
-      //   columnKeyId: 'value',
-      //   filterType: 'input',
-      //   filterKey: 'name',        
-      // },
+      {
+        label: 'Employee ID',
+        columnKeyLabel: 'empid',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name',        
+      },
       {
         label: 'Name',
         columnKeyLabel: 'name',
@@ -200,15 +200,15 @@ export class UsersComponent implements OnInit {
 
   initializeForm(){
     this.formArr=[
-      // {
-      //   label: 'Employee ID',
-      //   placeholder: 'Employee ID',
-      //   control_name: 'empid',
-      //   inputType: 'input',
-      //   initial_value: null,
-      //   validations: [Validators.required, Validators.maxLength(100)],
-      //   field_width: 'col-md-6'
-      // },
+      {
+        label: 'Employee ID',
+        placeholder: 'Employee ID',
+        control_name: 'empid',
+        inputType: 'input',
+        initial_value: null,
+        validations: [Validators.required, Validators.maxLength(100)],
+        field_width: 'col-md-3'
+      },
       {
         label: 'Name',
         placeholder: 'Name',
@@ -216,7 +216,7 @@ export class UsersComponent implements OnInit {
         inputType: 'input',
         initial_value: null,
         validations: [Validators.required, Validators.maxLength(100)],
-        field_width: 'col-md-6'
+        field_width: 'col-md-3'
       },
       {
         label: 'Company',
@@ -353,7 +353,6 @@ export class UsersComponent implements OnInit {
   }
 
   onOperationClick(event){
-    console.log("userList iss",this.userList);
     
     let costAdmin1Obj=_.findWhere(this.userList,{email:"johari-vishal@dlf.in"});
 
