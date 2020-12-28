@@ -349,13 +349,13 @@ showImageStationaryCarousel(imageArray, index) {
   getTable(){
     this.tableColumnItemsArr=[               
       {
-        label: 'Category',
+        label: 'OU',
         columnKeyLabel: 'category_name',
         filterType: 'input',
         filterKey: 'searchcategory_name'  
       },                       
       {
-        label: 'Sub-Category',
+        label: 'Role',
         columnKeyLabel: 'subcategory_name',
         filterType: 'input',
         filterKey: 'searchsubcategory_name'  
@@ -373,13 +373,13 @@ showImageStationaryCarousel(imageArray, index) {
     ];
     this.tableColumnItemsStatusArr=[               
       {
-        label: 'Category',
+        label: 'OU',
         columnKeyLabel: 'category_name',
         filterType: 'input',
         filterKey: 'searchcategory_name'  
       },                       
       {
-        label: 'Sub-Category',
+        label: 'Role',
         columnKeyLabel: 'subcategory_name',
         filterType: 'input',
         filterKey: 'searchsubcategory_name'  

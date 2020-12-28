@@ -82,3 +82,7 @@
 ::ng-deep.view-items .ui-table-caption{
     display: none;
 }
+
+::ng-deep .view-items .master .ui-table-scrollable-body{
+  max-height: calc(100vh - 443px)!important;
+}

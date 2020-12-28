@@ -2616,7 +2616,12 @@ this.stationaryApiData.push(obj2);
             }
 
             if(masterType=="category"){
-              console.log("options",options);
+              
+              if(this.showRaiseRequest){                
+                options=_.filter(options,item=>{
+                  return !(item.label.toLowerCase().startsWith("ou"))
+                });
+              }
               
               this.categoryOptions=[...options];
             }
