@@ -71,13 +71,13 @@ export class UsersComponent implements OnInit {
 
   getColumns(){
     this.userColumn=[
-      {
-        label: 'Employee ID',
-        columnKeyLabel: 'empid',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'name',        
-      },
+      // {
+      //   label: 'Employee ID',
+      //   columnKeyLabel: 'empid',
+      //   columnKeyId: 'value',
+      //   filterType: 'input',
+      //   filterKey: 'name',        
+      // },
       {
         label: 'Name',
         columnKeyLabel: 'name',
@@ -200,15 +200,15 @@ export class UsersComponent implements OnInit {
 
   initializeForm(){
     this.formArr=[
-      {
-        label: 'Employee ID',
-        placeholder: 'Employee ID',
-        control_name: 'empid',
-        inputType: 'input',
-        initial_value: null,
-        validations: [Validators.required, Validators.maxLength(100)],
-        field_width: 'col-md-3'
-      },
+      // {
+      //   label: 'Employee ID',
+      //   placeholder: 'Employee ID',
+      //   control_name: 'empid',
+      //   inputType: 'input',
+      //   initial_value: null,
+      //   validations: [Validators.required, Validators.maxLength(100)],
+      //   field_width: 'col-md-3'
+      // },
       {
         label: 'Name',
         placeholder: 'Name',
@@ -216,7 +216,7 @@ export class UsersComponent implements OnInit {
         inputType: 'input',
         initial_value: null,
         validations: [Validators.required, Validators.maxLength(100)],
-        field_width: 'col-md-3'
+        field_width: 'col-md-6'
       },
       {
         label: 'Company',
@@ -501,7 +501,7 @@ export class UsersComponent implements OnInit {
           item.rolename = item.role==1?'Admin':'User';
           item.status==1?item.isColorBlocked = 0:item.isColorBlocked=1;
           item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Deactivate',color:'#e89da2'}, { icon: 'fas fa-edit', label: 'Edit' ,color:'#72b5b7'}] : [{ icon: 'fa fa-check-circle', label: 'Activate',color:'#94d3ac' }];
-          resolve();
+          resolve(this.userList);
         }) 
       }
     },
