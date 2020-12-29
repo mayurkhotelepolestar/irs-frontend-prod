@@ -167,7 +167,7 @@
     
       <div class="row">
           <div class="col-md-12">
-            <app-dynamic-table class="user" [columns]="tableColumnItemsArr" [data]="tabledataItems" [isRowWiseActionOptions]="true" (onActionClick)="onItemActionClick($event)" [isFilterRow]="true" class="master"></app-dynamic-table>
+            <app-dynamic-table class="user master" [columns]="tableColumnItemsArr" [data]="tabledataItems" [isRowWiseActionOptions]="true" (onActionClick)="onItemActionClick($event)" [isFilterRow]="true"></app-dynamic-table>
           </div>
       </div>
     
@@ -215,10 +215,10 @@
 
 
     <div class="custom-btn-btm">
-      
+
       <button type="button" (click)="apihitting3?'':exportDataToExcel();" class="main-btn">  <i *ngIf="!apihitting3" class="fa fa-download" aria-hidden="true"></i> <i *ngIf="apihitting3" class="fas fa-circle-notch fa-spin"></i> Export To Excel </button>
 
-        <button type="button" (click)="apihitting?'':onApproveRejectClick(1);" class="main-btn">
+        <button type="button" style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1));" (click)="apihitting?'':onApproveRejectClick(1);" class="main-btn">
           <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Submit'}}
         </button> 
           
