@@ -82,7 +82,7 @@ export class OtherItemsComponent implements OnInit {
         {
           this.tabledataAll = [];
         }
-        resolve();
+        resolve(this.tabledataAll);
       },
       (error:any)=>{
         reject();
@@ -123,7 +123,7 @@ export class OtherItemsComponent implements OnInit {
             this.toasterService.showToaster('error',"No data available for selected mall");
             return;
           }
-          resolve();
+          // resolve(response);
         },
         (error: any) => {
           reject();
