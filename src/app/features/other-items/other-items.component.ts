@@ -6,6 +6,10 @@ import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.s
 import * as _ from 'underscore';
 import { ExcelService } from 'src/app/core/services/excel/excel.service';
 import * as moment from 'moment';
+import * as FileSaver from 'file-saver';
+import * as XLSX from 'xlsx';
+const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
+const EXCEL_EXTENSION = '.xlsx';
 
 @Component({
   selector: 'app-other-items',
@@ -78,7 +82,7 @@ export class OtherItemsComponent implements OnInit {
         {
           this.tabledataAll = [];
         }
-        resolve();
+        resolve(this.tabledataAll);
       },
       (error:any)=>{
         reject();
@@ -119,7 +123,7 @@ export class OtherItemsComponent implements OnInit {
             this.toasterService.showToaster('error',"No data available for selected mall");
             return;
           }
-          resolve();
+          // resolve(response);
         },
         (error: any) => {
           reject();
@@ -128,6 +132,25 @@ export class OtherItemsComponent implements OnInit {
     });
     // let jsonData=[{"employeeid":1,"managerid":2,"category":"stationary","sub-category":"pen"}]
     // this.excel.exportAsExcelFile(jsonData, "File");
+  }
+
+
+  downloadTemplateTest(){
+    let jsonData1=[{"employeeid":1,"managerid":2,"category":"stationary","sub-category":"pen"}];
+    let jsonData2=[{"emp":1,"manager":2,"cat":"station","sub-cat":"pen"}];
+
+    const worksheet1: XLSX.WorkSheet = XLSX.utils.json_to_sheet(jsonData1);
+    const worksheet2: XLSX.WorkSheet = XLSX.utils.json_to_sheet(jsonData2);
+    const workbook: XLSX.WorkBook = { Sheets: { 'sheet1': worksheet1,'sheet2': worksheet2}, SheetNames: ['sheet1','sheet2'] };
+    const excelBuffer: any = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+    
+    this.saveAsExcelFile(excelBuffer, 'file');
+
+  }
+
+  saveAsExcelFile(buffer: any, fileName: string): void {
+    const data: Blob = new Blob([buffer], { type: EXCEL_TYPE });
+    FileSaver.saveAs(data, fileName + '_export_' + new Date().getTime() + EXCEL_EXTENSION);
   }
 
 

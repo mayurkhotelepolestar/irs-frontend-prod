@@ -10,6 +10,12 @@ import * as moment from 'moment';
 import { DomSanitizer } from '@angular/platform-browser';
 import { environment } from 'src/environments/environment';
 
+import * as FileSaver from 'file-saver';
+import * as XLSX from 'xlsx';
+const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
+const EXCEL_EXTENSION = '.xlsx';
+
+
 @Component({
   selector: 'app-view-items',
   templateUrl: './view-items.component.html',
@@ -35,6 +41,7 @@ export class ViewItemsComponent implements OnInit {
   fileDetails:string="Browse/click on plus button for attachment";
   apihitting:boolean=false;
   apihitting2:boolean=false;
+  apihitting3:boolean=false;
   reasonRequired:boolean=false;
   reviewItems:boolean=false;
   stationaryApprovedAttachments:any=[];
@@ -128,13 +135,34 @@ export class ViewItemsComponent implements OnInit {
   }
 
   getTableData(){
+    this.userOuRoleArr=[];
+    this.userOuProjectArr=[];
     let obj={id:this.id};
     return new Promise((resolve,reject)=>{
       this.globalService.postRequest('order/ApprovarDatabyId',obj).subscribe(
       (response:any)=>{ 
         this.raisedByUserHeader=["Order ID","Requested by","Approver","Requested date"];
-        if(response && response.sc==1 && response.result && response.result[0].length  && response.result[1].length){ 
+        if(response && response.sc==1 && response.result && response.result[0].length  && response.result[1].length){
+          
+          if(response.result[2] && response.result[2].length){
+            _.each(response.result[2],item =>{
+              let userOuProjectObj={
+                Emp:item.username,
+                OU:item.category_name,
+                Project:item.project
+              }            
+              this.userOuProjectArr.push(userOuProjectObj);
+            });
+          }
+
           _.each(response.result[0],item =>{  
+            let userOuRoleObj={
+              Emp:item.username,
+              OU:item.category_name,
+              Role:item.subcategory_name
+            }            
+            this.userOuRoleArr.push(userOuRoleObj);
+
             item.approval_status_name=item.status==1?"Approved":"Rejected";
             if(this.approveItems){
               item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}] : [{ icon: 'fa fa-check-circle', label: 'Add Item',color:'#94d3ac' }];
@@ -205,7 +233,7 @@ this.attachmentFilesStationary.push(obj);
           this.tabledataItems = [];
           this.raisedByUserData=[];
         }
-        resolve();
+        resolve(this.tabledataItems);
       },
       (error:any)=>{
         reject();
@@ -251,10 +279,6 @@ showImageStationaryCarousel(imageArray, index) {
         item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}] : [{ icon: 'fa fa-check-circle', label: 'Add Item',color:'#94d3ac' }]
       });  
       
-      console.log("event.rowData remove iss",event);
-
-
-      console.log("tabledataItems remove iss",this.tabledataItems);
     }
     else if(event && event.action && event.action.label == 'Add Item'){
       event.rowData.status=1;
@@ -265,10 +289,7 @@ showImageStationaryCarousel(imageArray, index) {
       _.each(this.tabledataItems, item => {
         item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}] : [{ icon: 'fa fa-check-circle', label: 'Add Item',color:'#94d3ac' }]
       });  
-      console.log("event.rowData add iss",event);
-
-      console.log("tabledataItems add iss",this.tabledataItems);
-      
+           
         
     }
   }
@@ -346,16 +367,43 @@ showImageStationaryCarousel(imageArray, index) {
       });
   }
 
+  userOuRoleArr:any=[];
+  userOuProjectArr:any=[];
+  exportDataToExcel(){
+    //let jsonData1=[{"employeeid":1,"managerid":2,"category":"stationary","sub-category":"pen"}];
+    //let jsonData2=[{"emp":1,"manager":2,"cat":"station","sub-cat":"pen"}];
+    if(this.userOuRoleArr && this.userOuRoleArr.length){
+      this.apihitting3=true;
+      const worksheet1: XLSX.WorkSheet = XLSX.utils.json_to_sheet(this.userOuRoleArr);
+      const worksheet2: XLSX.WorkSheet = XLSX.utils.json_to_sheet(this.userOuProjectArr);
+      const workbook: XLSX.WorkBook = { Sheets: { 'sheet': worksheet1,'sheet2': worksheet2}, SheetNames: ['sheet','sheet2'] };
+      const excelBuffer: any = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });      
+      this.saveAsExcelFile(excelBuffer, 'file');
+      setTimeout(() => {        
+        this.apihitting3=false;
+      }, 100);
+    }
+    else{
+      return this.toasterService.showToaster('error','No record found!');
+    }
+
+  }
+
+  saveAsExcelFile(buffer: any, fileName: string): void {
+    const data: Blob = new Blob([buffer], { type: EXCEL_TYPE });
+    FileSaver.saveAs(data, fileName + '_export_' + new Date().getTime() + EXCEL_EXTENSION);
+  }
+
   getTable(){
     this.tableColumnItemsArr=[               
       {
-        label: 'Category',
+        label: 'OU',
         columnKeyLabel: 'category_name',
         filterType: 'input',
         filterKey: 'searchcategory_name'  
       },                       
       {
-        label: 'Sub-Category',
+        label: 'Role',
         columnKeyLabel: 'subcategory_name',
         filterType: 'input',
         filterKey: 'searchsubcategory_name'  
@@ -373,13 +421,13 @@ showImageStationaryCarousel(imageArray, index) {
     ];
     this.tableColumnItemsStatusArr=[               
       {
-        label: 'Category',
+        label: 'OU',
         columnKeyLabel: 'category_name',
         filterType: 'input',
         filterKey: 'searchcategory_name'  
       },                       
       {
-        label: 'Sub-Category',
+        label: 'Role',
         columnKeyLabel: 'subcategory_name',
         filterType: 'input',
         filterKey: 'searchsubcategory_name'  
