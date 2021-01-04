@@ -74,6 +74,7 @@ export class ViewItemsComponent implements OnInit {
     },
     startPosition: 0
   }
+  currentTabindex:any;
 
   constructor(private globalService:GlobalService,private toasterService:ToasterService,private sweetAlert:SweetAlertService,private ngxService: NgxUiLoaderService, private router: Router,private route:ActivatedRoute,public authInfo: AuthService, protected sanitizer: DomSanitizer) {   
 
@@ -86,6 +87,9 @@ export class ViewItemsComponent implements OnInit {
 
            if(params && params['status'])
            this.ispending = +window.atob(params['status']);
+
+           if(params && params['tab'])
+           this.currentTabindex = +window.atob(params['tab']);
       });
 
       this.route.url.subscribe((url: any)=>{
@@ -257,10 +261,14 @@ showImageStationaryCarousel(imageArray, index) {
 }
 
   onCancelClick(){
-    if(this.reviewItems)
-    this.router.navigate([`/procurement/approve-request`]);
-    else
-    this.router.navigate([`/other-items`]);
+    if(this.reviewItems){
+      let status=window.btoa(this.currentTabindex.toString());
+      this.router.navigate([`/procurement/approve-request/${status}`]);
+    }
+    else{
+      let tab=window.btoa(this.currentTabindex.toString());
+      this.router.navigate([`/other-items/reports/${tab}`]);
+    }
   }
 
   onItemActionClick(event){
@@ -325,7 +333,7 @@ showImageStationaryCarousel(imageArray, index) {
 
   }
 
-  onApproveRejectClick(status){      
+  onApproveRejectClick(statusId){      
       this.reasonRequired=false; 
     if(!this.approverRemark){
       this.reasonRequired=true; 
@@ -338,15 +346,15 @@ showImageStationaryCarousel(imageArray, index) {
       let formData = new FormData();           
       formData.append('data',JSON.stringify(this.tabledataItems));
       formData.append('id',this.id.toString());
-      formData.append('approval_status',status);
+      formData.append('approval_status',statusId);
       formData.append('remark',this.approverRemark);
       _.each(this.propertyAttachments, item => {
         formData.append('file', item);
       });
       
-      this.sweetAlert.confirm(`Are you sure you want to ${status==1?" submit ":" reject "} this request?`).then((value) => {
+      this.sweetAlert.confirm(`Are you sure you want to ${statusId==1?" submit ":" reject "} this request?`).then((value) => {
                 
-        if(status==1){
+        if(statusId==1){
           this.apihitting = true;
         }
         else{
@@ -355,8 +363,9 @@ showImageStationaryCarousel(imageArray, index) {
         this.globalService.fileSelected(formData, 'order/approve-data').then(() => { 
           this.apihitting = false;
               this.apihitting2 = false;  
-                this.toasterService.showToaster('success',`Request ${status==1?" submitted ":" rejected "} successfully.`);
-                this.router.navigate([`/procurement/approve-request`]);
+                this.toasterService.showToaster('success',`Request ${statusId==1?" submitted ":" rejected "} successfully.`);
+                let status=window.btoa(this.currentTabindex.toString());
+                this.router.navigate([`/procurement/approve-request/${status}`]);
         }).catch((err) => {
           this.apihitting = false;
           console.log('err123', err);
