@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { GlobalService } from 'src/app/core/services/global/global.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
 import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
 import * as _ from 'underscore';
@@ -36,12 +36,21 @@ export class OtherItemsComponent implements OnInit {
   itemsDisplay:boolean=false;
   actionOptions=[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
 
+  tableOptionsReport = [{icon: 'fa fa-download', label: 'Export to Excel', showSelection: false}];
+  tableOptionsReportApihitting = [{icon: 'fas fa-circle-notch fa-spin', label: 'Export to Excel', showSelection: false}];
 
   constructor(private globalService: GlobalService,
     private router: Router,
     private toasterService: ToasterService,
-    private sweetAlert:SweetAlertService, private excel: ExcelService) {
+    private sweetAlert:SweetAlertService, private excel: ExcelService,private route:ActivatedRoute) {
       this.getTable();
+      this.route.params.subscribe(
+        (params:any)=>{
+          if(params && params['tab']){
+            this.tabIndex = +window.atob(params['tab']);
+            this.getTableData();
+          }
+        });
       // this.getTableData(0);
       // this.getdata();
      }
@@ -102,7 +111,8 @@ export class OtherItemsComponent implements OnInit {
       else{
         status=window.btoa("0");
       }
-      this.router.navigate([`/other-items/view-items/${id}/${status}`]); 
+      let tab=window.btoa(this.tabIndex.toString());
+      this.router.navigate([`/other-items/view-items/${id}/${status}/${tab}`]); 
     }
   }
 
@@ -229,6 +239,31 @@ export class OtherItemsComponent implements OnInit {
       }).catch((value) => {
         this.apihitting = false;
       });
+  }
+
+  apihitting4:boolean=false;
+  exportReportData(){
+    this.apihitting4=true;
+    return new Promise((resolve,reject)=>{
+      this.globalService.getRequest('order/order-report',{}).subscribe(
+      (response:any)=>{  
+        this.apihitting4=false;  
+        if(response && response.sc==1 && response.result && response.result.length){
+          this.excel.exportAsExcelFile(response.result, "File");
+        
+        }
+        else{
+          this.toasterService.showToaster('error','No record found');
+        }
+        
+        // resolve();
+      },
+      (error:any)=>{
+        reject();
+      }
+    )
+   });
+
   }
 
   getTable() {      

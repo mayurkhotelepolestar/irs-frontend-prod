@@ -484,7 +484,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         {
           this.poVendorRemark = "";
         }
-        resolve();
+        // resolve();
       },
       (error:any)=>{
         reject();
@@ -514,7 +514,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 // this.dropdownForm.newForm.controls['bu_id'].patchValue(defaultBu);
 
           }
-          resolve();
+          // resolve();
         },
         (error: any) => {
           reject();
@@ -534,7 +534,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           this.layout.totalAmountBUBreakupVal.next(response.result[4]);          
           this.layout.userNameBUVal.next(this.authInfo.userInfo.value && this.authInfo.userInfo.value['name']);
       }    
-        resolve();
+        // resolve();
       },
       (error:any)=>{
         reject();
@@ -556,7 +556,7 @@ getheaderdata(){
         this.layout.userNameVal.next(this.authInfo.userInfo.value && this.authInfo.userInfo.value['name']);
         this.layout.userNameBUVal.next(this.authInfo.userInfo.value && this.authInfo.userInfo.value['name']);
     }    
-      resolve();
+      // resolve();
     },
     (error:any)=>{
       reject();
@@ -732,7 +732,7 @@ console.log("sselisd iss",selid);
       this.globalService.postRequest('procurement/update-vendor',{"id": idarr.toString(),"vendor": vendorid}).subscribe(
         (response: any) => {
           this.getApproveforRaisedDataById();
-          resolve();
+          // resolve();
         },
         (error: any) => {
           // this.apihitting = false;
@@ -824,7 +824,7 @@ if(selOption && selOption.length){
     "vendor": vendorid}).subscribe(
       (response: any) => {
         
-        resolve();
+        // resolve();
       },
       (error: any) => {
         // this.apihitting = false;
@@ -1596,7 +1596,7 @@ _.each(attachments,image=>{
           this.approversDataArray=response.result[1];
         
         }
-        resolve();
+        // resolve();
       },
       (error:any)=>{
         reject();
@@ -1776,7 +1776,7 @@ else{
                 this.isUserApproval?this.router.navigate([`/procurement`]):this.router.navigate([`/procurement/approve-request`]);
                 
               }
-              resolve();
+              // resolve();
             },
             (error: any) => {
               this.apihitting = false;
@@ -2154,7 +2154,7 @@ _.each(attachments,image=>{
         }
         
         }
-        resolve();
+        // resolve();
       },
       (error:any)=>{
         reject();
@@ -2641,7 +2641,7 @@ this.stationaryApiData.push(obj2);
               this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: masterType })].options = options;
             }
           }
-          resolve();
+          // resolve();
         },
         (error: any) => {
           reject();
@@ -3029,7 +3029,7 @@ this.stationaryApiData.push(obj2);
               this.toasterService.showToaster('success',`Request Suspended successfully.`);
               this.router.navigate([`/deactivate-request`]);              
             }
-            resolve();
+            // resolve();
           },
           (error: any) => {
             this.apihitting = false;
@@ -3163,7 +3163,7 @@ this.stationaryApiData.push(obj2);
         (response: any) => {
           this.VendorHeaderCode="";
           this.getApproveforRaisedDataById();
-          resolve();
+          // resolve();
         },
         (error: any) => {
           // this.apihitting = false;
@@ -3219,7 +3219,7 @@ if(this.updateVendorArr && this.updateVendorArr.length){
                 let status=window.btoa(this.currentTabindex.toString());
                 this.router.navigate([`/procurement/approve-request/${status}`]);           
               }
-              resolve();
+              // resolve();
             },
             (error: any) => {
               this.apihitting = false;
