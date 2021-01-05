@@ -53,3 +53,8 @@
   .custome-table table tbody tr td input:disabled {
     border:none !important;
   }
+
+  ::ng-deep .erp-report .master .ui-table-scrollable-body{
+    max-height: calc(100vh - 345px)!important;
+  }
+  
