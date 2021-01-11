@@ -212,7 +212,11 @@ export class OtherItemsComponent implements OnInit {
         this.globalService.fileSelected(formData, 'order/excel-upload').then((res:any) => { 
           this.apihitting = false;
           if(res && res.sc==1){
-            if(res.result && res.result && !res.result.length){
+            if(res.result && res.result.err){
+              this.propertyAttachments=[];
+              return this.toasterService.showToaster('error',res.result.err);
+            }
+            if(res.result && !res.result.length){
               this.toasterService.showToaster('success','File uploaded successfully');
               this.propertyAttachments=[];
               this.getTableData();
@@ -227,12 +231,12 @@ export class OtherItemsComponent implements OnInit {
           }
           else{
             this.toasterService.showToaster('error','Please upload file with correct data');
-                  this.propertyAttachments=[];
+            this.propertyAttachments=[];
           }
         }).catch((err) => {
           this.apihitting = false;
           this.toasterService.showToaster('error','Please upload file with correct data');
-                  this.propertyAttachments=[];
+          this.propertyAttachments=[];
 
         });
 
