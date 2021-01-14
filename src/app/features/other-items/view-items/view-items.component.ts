@@ -153,7 +153,8 @@ export class ViewItemsComponent implements OnInit {
               let userOuProjectObj={
                 Emp:item.username,
                 OU:item.category_name,
-                Project:item.project
+                Project:item.project,
+                "FB-ID":item.fb_id
               }            
               this.userOuProjectArr.push(userOuProjectObj);
             });
@@ -162,6 +163,7 @@ export class ViewItemsComponent implements OnInit {
           _.each(response.result[0],item =>{  
             let userOuRoleObj={
               Emp:item.username,
+              "Ramco ID":item.ramco_id,
               OU:item.category_name,
               Role:item.subcategory_name
             }            
