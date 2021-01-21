@@ -187,7 +187,7 @@
           <div class="upload-inn-section" >
             <div class="fileUpload">
               <span><i class="fas fa-plus"></i></span>
-              <input type="file" class="upload" multiple (change)="onSelectFile($event)" onclick="this.value=null;">
+              <input type="file" class="upload" (change)="onSelectFile($event)" onclick="this.value=null;">
                <p><!--{{fileDetails}}--> 
                 <!-- Drag files here or <b>Browse</b> for attachments  -->
                 Browse/click on plus button for attachment
