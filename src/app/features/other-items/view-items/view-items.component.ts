@@ -312,6 +312,7 @@ showImageStationaryCarousel(imageArray, index) {
   }
 
   onSelectFile(event){
+    this.propertyAttachments=[];
     if (event.target.files && event.target.files[0]) {
       _.each(event.target.files, eventList => {
         if (this.allowedFormats.indexOf(eventList.name.split('.')[eventList.name.split('.').length - 1].toLowerCase()) > -1) {
