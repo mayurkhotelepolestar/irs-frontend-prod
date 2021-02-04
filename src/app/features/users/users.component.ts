@@ -207,7 +207,7 @@ export class UsersComponent implements OnInit {
       //   inputType: 'input',
       //   initial_value: null,
       //   validations: [Validators.required, Validators.maxLength(100)],
-      //   field_width: 'col-md-6'
+      //   field_width: 'col-md-3'
       // },
       {
         label: 'Name',
@@ -354,11 +354,11 @@ export class UsersComponent implements OnInit {
 
   onOperationClick(event){
     
-    let costAdmin1Obj=_.findWhere(this.userList,{name:"Vishal Johari"});
+    let costAdmin1Obj=_.findWhere(this.userList,{email:"johari-vishal@dlf.in"});
 
-    let costAdmin2Obj=_.findWhere(this.userList,{name:"Gyan Tripathy"});
+    let costAdmin2Obj=_.findWhere(this.userList,{email:"tripathy-gyan@dlf.in"});
 
-    let itHead3Obj=_.findWhere(this.userList,{name:"Deepankar Srivastava"});
+    let itHead3Obj=_.findWhere(this.userList,{email:"s-deepankar@dlf.in"});
 
     if(!(_.isEmpty(costAdmin1Obj))){
       this.form.newForm.controls["cost_admin1_id"].patchValue(costAdmin1Obj.value);
@@ -501,7 +501,7 @@ export class UsersComponent implements OnInit {
           item.rolename = item.role==1?'Admin':'User';
           item.status==1?item.isColorBlocked = 0:item.isColorBlocked=1;
           item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Deactivate',color:'#e89da2'}, { icon: 'fas fa-edit', label: 'Edit' ,color:'#72b5b7'}] : [{ icon: 'fa fa-check-circle', label: 'Activate',color:'#94d3ac' }];
-          resolve();
+          resolve(this.userList);
         }) 
       }
     },

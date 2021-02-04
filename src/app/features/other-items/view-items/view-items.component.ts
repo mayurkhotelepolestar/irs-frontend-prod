@@ -10,6 +10,12 @@ import * as moment from 'moment';
 import { DomSanitizer } from '@angular/platform-browser';
 import { environment } from 'src/environments/environment';
 
+import * as FileSaver from 'file-saver';
+import * as XLSX from 'xlsx';
+const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
+const EXCEL_EXTENSION = '.xlsx';
+
+
 @Component({
   selector: 'app-view-items',
   templateUrl: './view-items.component.html',
@@ -31,10 +37,11 @@ export class ViewItemsComponent implements OnInit {
   tableColumnItemsStatusArr:any=[];
   propertyAttachments:any=[];
   allowedFormats: any[] = ['pdf','jpeg','png','jpg','doc','docx','xls','xlsx','eml','zip'];
-  itemsActionOptions=[{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}];
+  itemsActionOptions=[{ icon: 'fa fa-times-circle', label: 'Reject',color:'#e89da2'}];
   fileDetails:string="Browse/click on plus button for attachment";
   apihitting:boolean=false;
   apihitting2:boolean=false;
+  apihitting3:boolean=false;
   reasonRequired:boolean=false;
   reviewItems:boolean=false;
   stationaryApprovedAttachments:any=[];
@@ -67,6 +74,7 @@ export class ViewItemsComponent implements OnInit {
     },
     startPosition: 0
   }
+  currentTabindex:any;
 
   constructor(private globalService:GlobalService,private toasterService:ToasterService,private sweetAlert:SweetAlertService,private ngxService: NgxUiLoaderService, private router: Router,private route:ActivatedRoute,public authInfo: AuthService, protected sanitizer: DomSanitizer) {   
 
@@ -79,6 +87,9 @@ export class ViewItemsComponent implements OnInit {
 
            if(params && params['status'])
            this.ispending = +window.atob(params['status']);
+
+           if(params && params['tab'])
+           this.currentTabindex = +window.atob(params['tab']);
       });
 
       this.route.url.subscribe((url: any)=>{
@@ -122,22 +133,45 @@ export class ViewItemsComponent implements OnInit {
     // this.tabledataItems=[{"id":978,"header_id":135,"approver_id":6,"status":1,"seqno":4,"approval_status":7,"orderid":"Stationary","approval_status_name":"Approved","approvar_name":"Shubham Sachdeva","approvar_level":"HOD","approvar_level_id":"1","raised_by":6,"raised_date":"2020-06-04 17:30:31","name":"Pen","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"10"},{"id":900,"header_id":135,"approver_id":6,"status":1,"seqno":2,"approval_status":6,"orderid":"Stationary","approval_status_name":"Approved","approvar_name":"Shubham Sachdeva","approvar_level":"COST ADMIN 2","approvar_level_id":"6","raised_by":6,"raised_date":"2020-05-29 19:29:52","name":"Pencil","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"20"},{"id":900,"header_id":135,"approver_id":6,"status":1,"seqno":2,"approval_status":6,"orderid":"Stationary","approval_status_name":"Approved","approvar_name":"Shubham Sachdeva","approvar_level":"COST ADMIN 2","approvar_level_id":"6","raised_by":6,"raised_date":"2020-05-29 19:29:52","name":"Ruler","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"20"},{"id":900,"header_id":135,"approver_id":6,"status":1,"seqno":2,"approval_status":6,"orderid":"Stationary","approval_status_name":"Approved","approvar_name":"Shubham Sachdeva","approvar_level":"COST ADMIN 2","approvar_level_id":"6","raised_by":6,"raised_date":"2020-05-29 19:29:52","name":"Eraser","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"20"},{"id":900,"header_id":135,"approver_id":6,"status":1,"seqno":2,"approval_status":6,"orderid":"Stationary","approval_status_name":"Approved","approvar_name":"Shubham Sachdeva","approvar_level":"COST ADMIN 2","approvar_level_id":"6","raised_by":6,"raised_date":"2020-05-29 19:29:52","name":"Compass","type":2,"categoryname":"New Recruit","raise_reason":"nnbmnbnmbn","total_amount":"20"}];
 
     // _.each(this.tabledataItems, item => {
-    //   item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}] : [{ icon: 'fa fa-check-circle', label: 'Add Item',color:'#94d3ac' }]
+    //   item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Reject',color:'#e89da2'}] : [{ icon: 'fa fa-check-circle', label: 'Approve',color:'#94d3ac' }]
     // });
 
   }
 
   getTableData(){
+    this.userOuRoleArr=[];
+    this.userOuProjectArr=[];
     let obj={id:this.id};
     return new Promise((resolve,reject)=>{
       this.globalService.postRequest('order/ApprovarDatabyId',obj).subscribe(
       (response:any)=>{ 
         this.raisedByUserHeader=["Order ID","Requested by","Approver","Requested date"];
-        if(response && response.sc==1 && response.result && response.result[0].length  && response.result[1].length){ 
+        if(response && response.sc==1 && response.result && response.result[0].length  && response.result[1].length){
+          
+          if(response.result[2] && response.result[2].length){
+            _.each(response.result[2],item =>{
+              let userOuProjectObj={
+                Emp:item.username,
+                OU:item.category_name,
+                Project:item.project,
+                "FB-ID":item.fb_id
+              }            
+              this.userOuProjectArr.push(userOuProjectObj);
+            });
+          }
+
           _.each(response.result[0],item =>{  
+            let userOuRoleObj={
+              Emp:item.username,
+              "Ramco ID":item.ramco_id,
+              OU:item.category_name,
+              Role:item.subcategory_name
+            }            
+            this.userOuRoleArr.push(userOuRoleObj);
+
             item.approval_status_name=item.status==1?"Approved":"Rejected";
             if(this.approveItems){
-              item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}] : [{ icon: 'fa fa-check-circle', label: 'Add Item',color:'#94d3ac' }];
+              item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Reject',color:'#e89da2'}] : [{ icon: 'fa fa-check-circle', label: 'Approve',color:'#94d3ac' }];
               if(item.status==1){
                 item.isStatusActive=1;  
               }
@@ -205,7 +239,7 @@ this.attachmentFilesStationary.push(obj);
           this.tabledataItems = [];
           this.raisedByUserData=[];
         }
-        resolve();
+        resolve(this.tabledataItems);
       },
       (error:any)=>{
         reject();
@@ -229,14 +263,18 @@ showImageStationaryCarousel(imageArray, index) {
 }
 
   onCancelClick(){
-    if(this.reviewItems)
-    this.router.navigate([`/procurement/approve-request`]);
-    else
-    this.router.navigate([`/other-items`]);
+    if(this.reviewItems){
+      let status=window.btoa(this.currentTabindex.toString());
+      this.router.navigate([`/procurement/approve-request/${status}`]);
+    }
+    else{
+      let tab=window.btoa(this.currentTabindex.toString());
+      this.router.navigate([`/other-items/reports/${tab}`]);
+    }
   }
 
   onItemActionClick(event){
-    if (event && event.action && event.action.label == 'Remove Item') {
+    if (event && event.action && event.action.label == 'Reject') {
       
       event.rowData.status=0;
       event.rowData.approval_status_name="Rejected";
@@ -248,27 +286,20 @@ showImageStationaryCarousel(imageArray, index) {
         //   item.status=0;
         // }
         // item.isStatusDeactive=1
-        item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}] : [{ icon: 'fa fa-check-circle', label: 'Add Item',color:'#94d3ac' }]
+        item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Reject',color:'#e89da2'}] : [{ icon: 'fa fa-check-circle', label: 'Approve',color:'#94d3ac' }]
       });  
       
-      console.log("event.rowData remove iss",event);
-
-
-      console.log("tabledataItems remove iss",this.tabledataItems);
     }
-    else if(event && event.action && event.action.label == 'Add Item'){
+    else if(event && event.action && event.action.label == 'Approve'){
       event.rowData.status=1;
       event.rowData.approval_status_name="Approved";
       event.rowData.isStatusActive=1; 
       event.rowData.isStatusDeactive=0;
       
       _.each(this.tabledataItems, item => {
-        item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}] : [{ icon: 'fa fa-check-circle', label: 'Add Item',color:'#94d3ac' }]
+        item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Reject',color:'#e89da2'}] : [{ icon: 'fa fa-check-circle', label: 'Approve',color:'#94d3ac' }]
       });  
-      console.log("event.rowData add iss",event);
-
-      console.log("tabledataItems add iss",this.tabledataItems);
-      
+           
         
     }
   }
@@ -281,6 +312,7 @@ showImageStationaryCarousel(imageArray, index) {
   }
 
   onSelectFile(event){
+    this.propertyAttachments=[];
     if (event.target.files && event.target.files[0]) {
       _.each(event.target.files, eventList => {
         if (this.allowedFormats.indexOf(eventList.name.split('.')[eventList.name.split('.').length - 1].toLowerCase()) > -1) {
@@ -304,7 +336,7 @@ showImageStationaryCarousel(imageArray, index) {
 
   }
 
-  onApproveRejectClick(status){      
+  onApproveRejectClick(statusId){      
       this.reasonRequired=false; 
     if(!this.approverRemark){
       this.reasonRequired=true; 
@@ -317,15 +349,15 @@ showImageStationaryCarousel(imageArray, index) {
       let formData = new FormData();           
       formData.append('data',JSON.stringify(this.tabledataItems));
       formData.append('id',this.id.toString());
-      formData.append('approval_status',status);
+      formData.append('approval_status',statusId);
       formData.append('remark',this.approverRemark);
       _.each(this.propertyAttachments, item => {
         formData.append('file', item);
       });
       
-      this.sweetAlert.confirm(`Are you sure you want to ${status==1?" submit ":" reject "} this request?`).then((value) => {
+      this.sweetAlert.confirm(`Are you sure you want to ${statusId==1?" submit ":" reject "} this request?`).then((value) => {
                 
-        if(status==1){
+        if(statusId==1){
           this.apihitting = true;
         }
         else{
@@ -334,8 +366,9 @@ showImageStationaryCarousel(imageArray, index) {
         this.globalService.fileSelected(formData, 'order/approve-data').then(() => { 
           this.apihitting = false;
               this.apihitting2 = false;  
-                this.toasterService.showToaster('success',`Request ${status==1?" submitted ":" rejected "} successfully.`);
-                this.router.navigate([`/procurement/approve-request`]);
+                this.toasterService.showToaster('success',`Request ${statusId==1?" submitted ":" rejected "} successfully.`);
+                let status=window.btoa(this.currentTabindex.toString());
+                this.router.navigate([`/procurement/approve-request/${status}`]);
         }).catch((err) => {
           this.apihitting = false;
           console.log('err123', err);
@@ -346,22 +379,37 @@ showImageStationaryCarousel(imageArray, index) {
       });
   }
 
+  userOuRoleArr:any=[];
+  userOuProjectArr:any=[];
+  exportDataToExcel(){
+    //let jsonData1=[{"employeeid":1,"managerid":2,"category":"stationary","sub-category":"pen"}];
+    //let jsonData2=[{"emp":1,"manager":2,"cat":"station","sub-cat":"pen"}];
+    if(this.userOuRoleArr && this.userOuRoleArr.length){
+      this.apihitting3=true;
+      const worksheet1: XLSX.WorkSheet = XLSX.utils.json_to_sheet(this.userOuRoleArr);
+      const worksheet2: XLSX.WorkSheet = XLSX.utils.json_to_sheet(this.userOuProjectArr);
+      const workbook: XLSX.WorkBook = { Sheets: { 'sheet': worksheet1,'sheet2': worksheet2}, SheetNames: ['sheet','sheet2'] };
+      const excelBuffer: any = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });      
+      this.saveAsExcelFile(excelBuffer, 'file');
+      setTimeout(() => {        
+        this.apihitting3=false;
+      }, 100);
+    }
+    else{
+      return this.toasterService.showToaster('error','No record found!');
+    }
+
+  }
+
+  saveAsExcelFile(buffer: any, fileName: string): void {
+    const data: Blob = new Blob([buffer], { type: EXCEL_TYPE });
+    FileSaver.saveAs(data, fileName + '_export_' + new Date().getTime() + EXCEL_EXTENSION);
+  }
+
   getTable(){
-    this.tableColumnItemsArr=[               
+    this.tableColumnItemsArr=[  
       {
-        label: 'Category',
-        columnKeyLabel: 'category_name',
-        filterType: 'input',
-        filterKey: 'searchcategory_name'  
-      },                       
-      {
-        label: 'Sub-Category',
-        columnKeyLabel: 'subcategory_name',
-        filterType: 'input',
-        filterKey: 'searchsubcategory_name'  
-      },                       
-      {
-        label: 'Current Status',
+        label: 'Status',
         columnKeyLabel: 'approval_status_name',
         filterType: 'multi-select',         
         isButton:true,
@@ -369,17 +417,29 @@ showImageStationaryCarousel(imageArray, index) {
         filterKey: 'searchapproval_status_name',
         dropdownArr: [{ value: "Approved", label: 'Approved' }, { value: "Rejected", label: 'Rejected' }]
          
-      },
-    ];
-    this.tableColumnItemsStatusArr=[               
+      },             
       {
-        label: 'Category',
+        label: 'OU',
         columnKeyLabel: 'category_name',
         filterType: 'input',
         filterKey: 'searchcategory_name'  
       },                       
       {
-        label: 'Sub-Category',
+        label: 'Role',
+        columnKeyLabel: 'subcategory_name',
+        filterType: 'input',
+        filterKey: 'searchsubcategory_name'  
+      }, 
+    ];
+    this.tableColumnItemsStatusArr=[               
+      {
+        label: 'OU',
+        columnKeyLabel: 'category_name',
+        filterType: 'input',
+        filterKey: 'searchcategory_name'  
+      },                       
+      {
+        label: 'Role',
         columnKeyLabel: 'subcategory_name',
         filterType: 'input',
         filterKey: 'searchsubcategory_name'  

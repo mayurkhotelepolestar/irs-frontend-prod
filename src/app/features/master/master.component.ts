@@ -941,7 +941,7 @@ export class MasterComponent implements OnInit {
             //   this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: masterType })].options = options;
             // }
           }
-          resolve();
+          // resolve();
         },
         (error: any) => {
           reject();
@@ -971,7 +971,7 @@ export class MasterComponent implements OnInit {
             this.toaster.showToaster('error',"No data available for selected mall");
             return;
           }
-          resolve();
+          // resolve();
         },
         (error: any) => {
           reject();

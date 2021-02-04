@@ -1,4 +1,4 @@
-<div class="popup-master-project-tyu">
+<div class="popup-master-project-tyu erp-report">
     <div class="custom-m-scroll-menu">
     <ul class="nav nav-pills" id="myTab" role="tablist">
         <li class="nav-item">
@@ -43,10 +43,11 @@
                 </div>
             </div>
 
+
     <div class="custom-btn-btm">
-        <button (click)="downloadTemplate()" type="button"
+        <button (click)="apihitting3?'':downloadTemplate()" type="button"
         class="main-btn" style="margin-top:50px;margin-left: 20px;">
-        <i class="fa fa-download" aria-hidden="true"></i>
+        <i *ngIf="!apihitting3" class="fa fa-download" aria-hidden="true"></i><i *ngIf="apihitting3" class="fas fa-circle-notch fa-spin"></i>
         <span>Download Template</span>
       </button>
         <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1));" type="button" (click)="apihitting?'':onFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Upload'}} </button>
@@ -56,7 +57,7 @@
         <div class="tab-pane fade" id="all" role="tabpanel" aria-labelledby="home-tab"
             [ngClass]="{' in active show': tabIndex==1}" >
 
-            <app-dynamic-table class="user" [columns]="tableColumnAllArr" *ngIf="tabIndex==1" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="tabledataAll" [isFilterRow]="true" class="master"></app-dynamic-table>
+            <app-dynamic-table class="user master" [columns]="tableColumnAllArr" *ngIf="tabIndex==1" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="tabledataAll" [isFilterRow]="true" [tableOptions]="apihitting4?tableOptionsReportApihitting:tableOptionsReport" (onOperationClick)="apihitting4?'':exportReportData()"></app-dynamic-table>
 
         </div>
     </div>

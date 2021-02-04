@@ -137,7 +137,7 @@ export class ApproveRequestComponent implements OnInit {
         {
           this.tabledataErp = [];
         }
-        resolve();
+        resolve(this.tabledataErp);
       },
       (error:any)=>{
         reject();
@@ -169,7 +169,7 @@ export class ApproveRequestComponent implements OnInit {
         {
           this.tabledataOrder = [];
         }
-        resolve();
+        resolve(this.tabledataOrder);
       },
       (error:any)=>{
         reject();
@@ -201,7 +201,7 @@ export class ApproveRequestComponent implements OnInit {
           this.tabledataAll = [];
           this.tabledata = []
         }
-        resolve();
+        // resolve();
       },
       (error:any)=>{
         reject();
@@ -224,7 +224,7 @@ export class ApproveRequestComponent implements OnInit {
               "Final Vendor":item.final_vendor_name,
               "Updated by":item.updated_name,
               "Updated on":item.updatedAt,
-              "PO to Vendor Remark":item.vendor_remark
+              "Vendor Update Log":item.vendor_remark
             };    
             this.exportExceptionDataArr.push(obj);
         }); 
@@ -234,7 +234,7 @@ export class ApproveRequestComponent implements OnInit {
         {
           this.tabledataException = [];
         }
-        resolve();
+        resolve(this.tabledataException);
       },
       (error:any)=>{
         reject();
@@ -276,7 +276,7 @@ export class ApproveRequestComponent implements OnInit {
         {
           this.tabledataTrack = [];
         }
-        resolve();
+        resolve(this.tabledataTrack);
       },
       (error:any)=>{
         reject();
@@ -322,7 +322,8 @@ export class ApproveRequestComponent implements OnInit {
     if (event && event.action && event.action.label == 'View Request') {
       if(event.rowData && event.rowData.categoryname=="ERP"){
         let id = window.btoa(event.rowData.id);
-        this.router.navigate([`/other-items/review-items/${id}`]); 
+        let tab=window.btoa(this.tabIndex.toString());
+        this.router.navigate([`/other-items/review-items/${id}/${tab}`]); 
       }
       else{
         let id = window.btoa(event.rowData.header_id);
@@ -366,7 +367,7 @@ export class ApproveRequestComponent implements OnInit {
           this.toasterService.showToaster('error','No vendors available');
         }
         
-        resolve();
+        // resolve();
       },
       (error:any)=>{
         reject();
@@ -377,13 +378,12 @@ export class ApproveRequestComponent implements OnInit {
   }
 
   onErpActionClick(event){
-    console.log("tabledataItems add-remove iss",this.tabledataItems);
     
     if (event && event.action && event.action.label == 'View Request') {      
       // this.itemsDisplay=true;  
       let id = window.btoa(event.rowData.id);
-      this.router.navigate([`/other-items/approve-items/${id}`]); 
-
+      let tab=window.btoa(this.tabIndex.toString());
+      this.router.navigate([`/other-items/approve-items/${id}/${tab}`]); 
     }
   }
 
@@ -677,7 +677,7 @@ export class ApproveRequestComponent implements OnInit {
           columnKeyLabel: 'updatedAt'  
         },         
         {
-          label: 'PO to Vendor Remark',
+          label: 'Vendor Update Log',
           columnKeyLabel: 'vendor_remark',
           filterType: 'input',
           filterKey: 'searchvendor_remark'  

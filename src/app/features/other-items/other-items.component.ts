@@ -1,11 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import { GlobalService } from 'src/app/core/services/global/global.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
 import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
 import * as _ from 'underscore';
 import { ExcelService } from 'src/app/core/services/excel/excel.service';
 import * as moment from 'moment';
+import * as FileSaver from 'file-saver';
+import * as XLSX from 'xlsx';
+const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
+const EXCEL_EXTENSION = '.xlsx';
 
 @Component({
   selector: 'app-other-items',
@@ -32,12 +36,21 @@ export class OtherItemsComponent implements OnInit {
   itemsDisplay:boolean=false;
   actionOptions=[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
 
+  tableOptionsReport = [{icon: 'fa fa-download', label: 'Export to Excel', showSelection: false}];
+  tableOptionsReportApihitting = [{icon: 'fas fa-circle-notch fa-spin', label: 'Export to Excel', showSelection: false}];
 
   constructor(private globalService: GlobalService,
     private router: Router,
     private toasterService: ToasterService,
-    private sweetAlert:SweetAlertService, private excel: ExcelService) {
+    private sweetAlert:SweetAlertService, private excel: ExcelService,private route:ActivatedRoute) {
       this.getTable();
+      this.route.params.subscribe(
+        (params:any)=>{
+          if(params && params['tab']){
+            this.tabIndex = +window.atob(params['tab']);
+            this.getTableData();
+          }
+        });
       // this.getTableData(0);
       // this.getdata();
      }
@@ -78,7 +91,7 @@ export class OtherItemsComponent implements OnInit {
         {
           this.tabledataAll = [];
         }
-        resolve();
+        resolve(this.tabledataAll);
       },
       (error:any)=>{
         reject();
@@ -98,29 +111,29 @@ export class OtherItemsComponent implements OnInit {
       else{
         status=window.btoa("0");
       }
-      this.router.navigate([`/other-items/view-items/${id}/${status}`]); 
+      let tab=window.btoa(this.tabIndex.toString());
+      this.router.navigate([`/other-items/view-items/${id}/${status}/${tab}`]); 
     }
   }
 
+  apihitting3:boolean=false;
   downloadTemplate() {
+    this.apihitting3=true;
     return new Promise((resolve, reject) => {
       this.globalService.getRequest('order/excel-headers', {}).subscribe(
         (response: any) => {
+          this.apihitting3=false;
           if (response && response.sc == 1 && response.result && response.result.length) {
             let obj = Object.assign({},...response.result.map(key => ({[key]: ""})));
-            let jsonData = JSON.parse(JSON.stringify(obj));
-            console.log("obj iss",obj);
-            console.log("jsonData iss",jsonData);
-            let arr=[jsonData]
-
-            
+            let jsonData = JSON.parse(JSON.stringify(obj));            
+            let arr=[jsonData]            
             this.excel.exportAsExcelFile(arr, "File");
           }
           else {
             this.toasterService.showToaster('error',"No data available for selected mall");
             return;
           }
-          resolve();
+          // resolve(response);
         },
         (error: any) => {
           reject();
@@ -129,6 +142,25 @@ export class OtherItemsComponent implements OnInit {
     });
     // let jsonData=[{"employeeid":1,"managerid":2,"category":"stationary","sub-category":"pen"}]
     // this.excel.exportAsExcelFile(jsonData, "File");
+  }
+
+
+  downloadTemplateTest(){
+    let jsonData1=[{"employeeid":1,"managerid":2,"category":"stationary","sub-category":"pen"}];
+    let jsonData2=[{"emp":1,"manager":2,"cat":"station","sub-cat":"pen"}];
+
+    const worksheet1: XLSX.WorkSheet = XLSX.utils.json_to_sheet(jsonData1);
+    const worksheet2: XLSX.WorkSheet = XLSX.utils.json_to_sheet(jsonData2);
+    const workbook: XLSX.WorkBook = { Sheets: { 'sheet1': worksheet1,'sheet2': worksheet2}, SheetNames: ['sheet1','sheet2'] };
+    const excelBuffer: any = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+    
+    this.saveAsExcelFile(excelBuffer, 'file');
+
+  }
+
+  saveAsExcelFile(buffer: any, fileName: string): void {
+    const data: Blob = new Blob([buffer], { type: EXCEL_TYPE });
+    FileSaver.saveAs(data, fileName + '_export_' + new Date().getTime() + EXCEL_EXTENSION);
   }
 
 
@@ -180,7 +212,11 @@ export class OtherItemsComponent implements OnInit {
         this.globalService.fileSelected(formData, 'order/excel-upload').then((res:any) => { 
           this.apihitting = false;
           if(res && res.sc==1){
-            if(res.result && res.result && !res.result.length){
+            if(res.result && res.result.err){
+              this.propertyAttachments=[];
+              return this.toasterService.showToaster('error',res.result.err);
+            }
+            if(res.result && !res.result.length){
               this.toasterService.showToaster('success','File uploaded successfully');
               this.propertyAttachments=[];
               this.getTableData();
@@ -195,18 +231,43 @@ export class OtherItemsComponent implements OnInit {
           }
           else{
             this.toasterService.showToaster('error','Please upload file with correct data');
-                  this.propertyAttachments=[];
+            this.propertyAttachments=[];
           }
         }).catch((err) => {
           this.apihitting = false;
           this.toasterService.showToaster('error','Please upload file with correct data');
-                  this.propertyAttachments=[];
+          this.propertyAttachments=[];
 
         });
 
       }).catch((value) => {
         this.apihitting = false;
       });
+  }
+
+  apihitting4:boolean=false;
+  exportReportData(){
+    this.apihitting4=true;
+    return new Promise((resolve,reject)=>{
+      this.globalService.getRequest('order/order-report',{}).subscribe(
+      (response:any)=>{  
+        this.apihitting4=false;  
+        if(response && response.sc==1 && response.result && response.result.length){
+          this.excel.exportAsExcelFile(response.result, "File");
+        
+        }
+        else{
+          this.toasterService.showToaster('error','No record found');
+        }
+        
+        // resolve();
+      },
+      (error:any)=>{
+        reject();
+      }
+    )
+   });
+
   }
 
   getTable() {      

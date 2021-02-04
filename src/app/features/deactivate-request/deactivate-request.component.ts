@@ -92,7 +92,7 @@ export class DeactivateRequestComponent implements OnInit {
         {
           this.tabledata = [];
         }
-        resolve();
+        // resolve();
       },
       (error:any)=>{
         reject();
