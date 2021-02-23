@@ -10,6 +10,7 @@ import * as FileSaver from 'file-saver';
 import * as XLSX from 'xlsx';
 const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
 const EXCEL_EXTENSION = '.xlsx';
+declare var $: any;
 
 @Component({
   selector: 'app-other-items',
@@ -253,8 +254,16 @@ export class OtherItemsComponent implements OnInit {
       (response:any)=>{  
         this.apihitting4=false;  
         if(response && response.sc==1 && response.result && response.result.length){
-          this.excel.exportAsExcelFile(response.result, "File");
-        
+          // this.excel.exportAsExcelFile(response.result, "File");
+          let ws = XLSX.utils.json_to_sheet(response.result);
+          $.each(ws, function(cell, item) {
+            if (item.v && item.v.toString() && item.v.toString().includes('http')){
+              ws[cell] = {f: '=HYPERLINK("' + item.v.toString() + '","' + item.v.toString() + '")'};
+            }
+          });
+          let wb = XLSX.utils.book_new();
+          XLSX.utils.book_append_sheet(wb, ws, "sheet");
+          XLSX.writeFile(wb, 'File_export_' + new Date().getTime() + '.xlsx');
         }
         else{
           this.toasterService.showToaster('error','No record found');
