@@ -138,7 +138,9 @@ export class ViewItemsComponent implements OnInit {
 
   }
 
+  approvalDataItemsArr:any=[];
   getTableData(){
+    this.approvalDataItemsArr=[]
     this.userOuRoleArr=[];
     this.userOuProjectArr=[];
     let obj={id:this.id};
@@ -181,6 +183,12 @@ export class ViewItemsComponent implements OnInit {
             }
         });  
         this.tabledataItems=response.result[0];
+        _.each(response.result[0],item=>{
+          let obj={};
+          obj["id"]=item.id;
+          obj["status"]=item.status;
+          this.approvalDataItemsArr.push(obj)
+        });
         this.raisedByUserData.push(response.result[1] && response.result[1][0] && response.result[1][0].order_id);
         this.raisedByUserData.push(response.result[1] && response.result[1][0] && response.result[1][0].employee_name);
         this.raisedByUserData.push(response.result[1] && response.result[1][0] && response.result[1][0].approvar_name);
@@ -238,6 +246,7 @@ this.attachmentFilesStationary.push(obj);
         {
           this.tabledataItems = [];
           this.raisedByUserData=[];
+          this.approvalDataItemsArr=[];
         }
         resolve(this.tabledataItems);
       },
@@ -280,6 +289,11 @@ showImageStationaryCarousel(imageArray, index) {
       event.rowData.approval_status_name="Rejected";
       event.rowData.isStatusActive=0; 
       event.rowData.isStatusDeactive=1;
+
+      let rowIndex=_.findIndex(this.approvalDataItemsArr,{id:event.rowData.id});
+      if(rowIndex>-1){
+        this.approvalDataItemsArr[rowIndex].status=0;
+      }
       
       _.each(this.tabledataItems, item => {
         // if(item.id==event.rowData.id){
@@ -295,6 +309,12 @@ showImageStationaryCarousel(imageArray, index) {
       event.rowData.approval_status_name="Approved";
       event.rowData.isStatusActive=1; 
       event.rowData.isStatusDeactive=0;
+
+
+      let rowIndex=_.findIndex(this.approvalDataItemsArr,{id:event.rowData.id});
+      if(rowIndex>-1){
+        this.approvalDataItemsArr[rowIndex].status=1;
+      }
       
       _.each(this.tabledataItems, item => {
         item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Reject',color:'#e89da2'}] : [{ icon: 'fa fa-check-circle', label: 'Approve',color:'#94d3ac' }]
@@ -347,7 +367,7 @@ showImageStationaryCarousel(imageArray, index) {
     // }  
     
       let formData = new FormData();           
-      formData.append('data',JSON.stringify(this.tabledataItems));
+      formData.append('data',JSON.stringify(this.approvalDataItemsArr));
       formData.append('id',this.id.toString());
       formData.append('approval_status',statusId);
       formData.append('remark',this.approverRemark);
