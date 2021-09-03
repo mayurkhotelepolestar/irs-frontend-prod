@@ -63,7 +63,7 @@
         <tbody>
             <tr *ngFor="let item of tableData;let i=index;">
                 <td *ngFor="let itemdata of item | keyvalue;">    
-                        <span *ngIf="itemdata.key!='5Value' && itemdata.key!='7Total Cost' && itemdata.key!='8Vendor' && itemdata.key!='9WVendor'">
+                        <span *ngIf="itemdata.key!='5Value' && itemdata.key!='7Total Cost' && itemdata.key!='8Vendor' && itemdata.key!='9WVendor' && itemdata.key!='expensive'">
                           
                     {{itemdata.value}}
                     
@@ -74,6 +74,12 @@
 
                   <span *ngIf="itemdata.key=='5Value' || itemdata.key=='7Total Cost'">
                     {{itemdata.value | indianCurrency}}                    
+                  </span>
+
+                  <span *ngIf="itemdata.key=='expensive' && (userRole == 'CFO' || userRole == 'GCFO')">
+
+                    <input type="checkbox" (change)="onExpensiveChange(itemdata.value,i, $event.value)"  title="mark item for price review" [(ngModel)]="itemdata.value">
+
                   </span>
 
                   <p-dropdown *ngIf='(itemdata.key=="8Vendor") && displayItemVendor' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" (onChange)="onVendorItemChange($event.value,i)" autoWidth="true" appendTo="body" [disabled]="isdisplayRequest"></p-dropdown>
@@ -412,7 +418,7 @@
                       <td *ngFor="let itemdata of item | keyvalue;">    
                                <span>   
                                 
-                                <label *ngIf='(itemdata.key!="3Value" && itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="84Remarks" && itemdata.key!="7Total Cost" && itemdata.key!="8Vendor" && itemdata.key!="9WVendor")'>
+                                <label *ngIf='(itemdata.key!="3Value" && itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="84Remarks" && itemdata.key!="7Total Cost" && itemdata.key!="8Vendor" && itemdata.key!="9WVendor" && itemdata.key!="expensive" )'>
                                   {{itemdata.value}}
                                 </label>
 
@@ -423,6 +429,12 @@
                                 <label style="max-width: 450px;" *ngIf='(itemdata.key=="84Remarks") && (reviewCompleted || (!isCurrentcostAdmin && !costAdmin2Approval))'>
                                   {{itemdata.value}}
                                 </label>
+
+                                <span *ngIf="itemdata.key=='expensive' && (userRole == 'CFO' || userRole == 'GCFO')">
+
+                                  <input type="checkbox" (change)="onExpensiveChange(itemdata.value,i, $event.value)"  title="mark item for price review" [(ngModel)]="itemdata.value">
+              
+                                </span>
 
                                 <label *ngIf='(itemdata.key=="6Cost Per Unit") && (reviewCompleted || (!isCurrentcostAdmin && !costAdmin2Approval))'>
                                   {{itemdata.value | indianCurrency}}
@@ -757,7 +769,7 @@
         <tbody>
             <tr *ngFor="let item of tableData;let i=index;">
                 <td *ngFor="let itemdata of item | keyvalue;">    
-                        <span *ngIf='itemdata.key!="5Value" && itemdata.key!="7Total Cost"'>
+                        <span *ngIf='itemdata.key!="5Value" && itemdata.key!="7Total Cost" && itemdata.key!="expensive"'>
                           {{itemdata.value}}
                           
                     <b style="padding-left: 5px;">
@@ -769,6 +781,13 @@
 
                   <span *ngIf='itemdata.key=="5Value" || itemdata.key=="7Total Cost"'>
                     {{itemdata.value | indianCurrency}}
+                    </span>
+
+
+                    <span *ngIf="itemdata.key=='expensive' && (userRole == 'CFO' || userRole == 'GCFO')">
+
+                      <input type="checkbox" (change)="onExpensiveChange(itemdata.value,i, $event.value)"  title="mark item for price review" [(ngModel)]="itemdata.value">
+  
                     </span>
                   
 
@@ -1015,7 +1034,7 @@
                       <tr *ngFor="let item of stationaryTableData;let i=index;">
                        
                           <td *ngFor="let itemdata of item | keyvalue;">    
-                                   <span *ngIf='itemdata.key!="6Cost Per Unit" && itemdata.key!="7Total Cost"'>    
+                                   <span *ngIf='itemdata.key!="6Cost Per Unit" && itemdata.key!="7Total Cost" && itemdata.key!="expensive"'>    
                                                                    
                               <label style="max-width: 450px;">
 
@@ -1028,6 +1047,13 @@
                               
                               </b>
                             </span>
+
+
+                    <span *ngIf="itemdata.key=='expensive' && (userRole == 'CFO' || userRole == 'GCFO')">
+
+                      <input type="checkbox" (change)="onExpensiveChange(itemdata.value,i, $event.value)"  title="mark item for price review" [(ngModel)]="itemdata.value">
+  
+                    </span>
 
                             <span *ngIf='itemdata.key=="6Cost Per Unit" || itemdata.key=="7Total Cost"'>
                               {{itemdata.value | indianCurrency}}
