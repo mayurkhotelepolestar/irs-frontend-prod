@@ -819,7 +819,8 @@ onAltVendorItemChange(vendorid,index){
 
 }
 
-onVendorItemChange(vendorid,index){
+onVendorItemChange(vendorid,index){ 
+
 let selOption=this.vendorOptions[index];
 if(selOption && selOption.length){
   this.defaultVendorChecked=false;
@@ -846,17 +847,16 @@ if(selOption && selOption.length){
 
 onExpensiveChange(value,index, tableid) {
 
-  console.log("ttttttttttttttttttttttttttttttttttt",tableid);
-  
-
   let obj = {
     expensive : value ? 1 : 0,
     index : index,
-    // tableid: tableid
+    id: tableid
   }
 
   this.globalService.postRequest("procurement/mark-expensive",obj).subscribe((result:any) => {
-    console.log("rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",result);
+    if(result && result.sc && result.sc == 1) {
+      this.toasterService.showToaster("Updated Successfully.","success");
+    }
     
   })
 
@@ -1201,7 +1201,7 @@ this.apiData=[];
             }
 
             obj['expensive'] = obj['expensive'] ? true : false;
-
+            obj['id'] = item.id || null;
             this.tableData.push(obj);
 
             // let obj2={configuration:item.configuration};
@@ -1483,6 +1483,7 @@ if(this.displayItemVendor)
 // obj3["8Vendor"]="1";
 
 
+obj3['id'] = item.id || null;
 obj3['expensive'] = obj3['expensive'] ? true : false;
 this.stationaryTableData.push(obj3);
 this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
@@ -1612,6 +1613,8 @@ this.stationaryApiData.push(obj2);
 
               obj["9WVendor"]=item.vendor && item.vendor.toString();
             }
+obj['id'] = item.id || null;
+
             obj['expensive'] = obj['expensive'] ? true : false;
             
                   this.stationaryTableData.push(obj);
@@ -2070,6 +2073,7 @@ getRaiseConfigById() {
           obj["6Total Cost"]=item.price?item.price:0; 
 
           obj['expensive'] = obj['expensive'] ? true : false;
+          obj['id'] = item.id || null;
 
           this.tableData.push(obj);
           this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
@@ -2247,6 +2251,7 @@ getRaiseConfigById() {
             obj["7Total Cost"]=item.price?item.price:0; 
 
             obj['expensive'] = obj['expensive'] ? true : false;
+            obj['id'] = item.id || null;
 
             this.tableData.push(obj);
             let obj2={configuration:item.configuration};
@@ -2305,6 +2310,7 @@ getRaiseConfigById() {
             console.log("price iss iss2",item.price);
 
             obj['expensive'] = obj['expensive'] ? true : false;
+            obj['id'] = item.id || null;
             
                   this.stationaryTableData.push(obj);
 
@@ -2588,6 +2594,7 @@ this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat
     
     // console.log("price iss iss3",obj.price);
     obj3['expensive'] = obj3['expensive'] ? true : false;
+obj3['id'] = vendorarr[0].id || null;
     
     this.stationaryTableData.push(obj3);
     this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
@@ -2688,6 +2695,7 @@ else{
 // obj3["8Vendor"]="1";
 // console.log("price iss iss3",obj.price);
 obj3['expensive'] = obj3['expensive'] ? true : false;
+obj3['id'] = vendorarr[0].id || null;
 
 this.stationaryTableData.push(obj3);
 this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
@@ -2967,6 +2975,7 @@ this.stationaryApiData.push(obj2);
       obj["6Total Cost"]=sub_categorySel.price?sub_categorySel.price:0; 
 
       obj['expensive'] = obj['expensive'] ? true : false;
+      obj['id'] = sub_categorySel.id || null;
 
       this.tableData.push(obj);
       this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
