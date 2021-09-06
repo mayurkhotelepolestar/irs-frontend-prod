@@ -849,7 +849,6 @@ onExpensiveChange(value,index, tableid) {
 
   let obj = {
     expensive : value ? 1 : 0,
-    index : index,
     id: tableid
   }
 
