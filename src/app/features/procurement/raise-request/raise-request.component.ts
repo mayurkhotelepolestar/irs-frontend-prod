@@ -1800,8 +1800,8 @@ _.each(attachments,image=>{
   onApproveRejectClick(status){
 
     if(this.totalValue > 10000 && this.userRole == "HOD") {
-      this.sweetAlert.confirm(`Approved value for this Order is ${this.totalValue}. Do you want to proceed`).then((value) => {
-        if(value && value.value) {
+      // this.sweetAlert.confirm(`Approved value for this Order is ${this.totalValue}. Do you want to proceed`).then((value) => {
+      //   if(value && value.value) {
           let obj={};
               let approvar_level_id=_.findWhere(this.approversDataArray, {approver_id:this.userid}).approvar_level_id;
           
@@ -1852,7 +1852,9 @@ _.each(attachments,image=>{
                 obj['company']=this.userDefaultCompanyId;
                 
               }
-                this.sweetAlert.confirm(`Are you sure you want to ${status==1?" approve ":" reject "} this request?`).then((value) => {
+              // Approved value for this Order is ${this.totalValue}. Do you want to proceed;
+              let message = status==1 ? `Approved value for this Order is ${this.totalValue}. Do you want to proceed` : "Are you sure you want to reject this request?";
+                this.sweetAlert.confirm(message).then((value) => {
                   if(value && value.value) {
                     if(status==1){
                       this.apihitting = true;
@@ -1888,8 +1890,8 @@ _.each(attachments,image=>{
           
                 });
 
-        }
-      })
+      //   }
+      // })
     } else {
       let obj={};
       let approvar_level_id=_.findWhere(this.approversDataArray, {approver_id:this.userid}).approvar_level_id;
