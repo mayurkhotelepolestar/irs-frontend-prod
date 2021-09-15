@@ -72,9 +72,15 @@
                     </b>
                   </span>
 
-                  <span *ngIf="itemdata.key=='5Value'">
+                  <span *ngIf="itemdata.key=='5Value'  && (userRole == 'IT HEAD 1' || userRole == 'IT HEAD 2')">
                     
                     <input type="number" (ngModelChange)="changeInCost(itemdata.value, item.id, i, item['5Unit'])" [disabled]="isMarked[i]"  title="value" [(ngModel)]="itemdata.value">
+
+                  </span>
+
+                  <span *ngIf="itemdata.key=='5Value' && userRole == 'IT HEAD 3' ">
+                    
+                    {{itemdata.value | indianCurrency}}
 
                   </span>
 
@@ -98,7 +104,14 @@
 
                   <p-dropdown *ngIf='(itemdata.key=="9WVendor") && isUpdateVendor' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" (onChange)="onAltVendorItemChange($event.value,i)" autoWidth="true" appendTo="body"></p-dropdown>
 
-                  <p-dropdown *ngIf='(itemdata.key=="9Vendor")' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" (onChange)="onVendorChange(itemdata.value,item.id,i)" autoWidth="true" appendTo="body" [disabled]="isMarked[i]" ></p-dropdown>
+                  <p-dropdown *ngIf='(itemdata.key=="9Vendor") && (userRole == "IT HEAD 1" || userRole == "IT HEAD 2")' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" (onChange)="onVendorChange(itemdata.value,item.id,i)" autoWidth="true" appendTo="body" [disabled]="isMarked[i]" ></p-dropdown>
+
+                  <span *ngIf="itemdata.key == '9Vendor' && userRole == 'IT HEAD 3'">
+                          
+                    {{itemdata.value}}
+                    
+                  
+                  </span>
 
                 </td>
             </tr>

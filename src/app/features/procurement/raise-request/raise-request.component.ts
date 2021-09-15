@@ -1179,63 +1179,68 @@ this.apiData=[];
               obj["8Vendor"]=item.vendor && item.vendor.toString();
             }
             else{
-              let option=_.filter(this.vendorOrgOptions,item2=>{
-                return item2.id==item.subcategory_id
-              });
-              let vendorarr=[];
-              if(option && option.length){        
-                if(option[0].vendor1){
-                  let vendorobj={};
-                  vendorobj["id"]=item.id;
-                  vendorobj["label"]=option[0].vendor1name;
-                  vendorobj["value"]=option[0].vendor1 && option[0].vendor1.toString();     
-                  vendorarr.push(vendorobj);     
-                }
-                if(option[0].vendor2){
-                  let vendorobj={};
-                  vendorobj["id"]=item.id;
-                  vendorobj["label"]=option[0].vendor2name;
-                  vendorobj["value"]=option[0].vendor2 && option[0].vendor2.toString();     
-                  vendorarr.push(vendorobj);     
-                }
-                if(option[0].vendor3){
-                  let vendorobj={};
-                  vendorobj["id"]=item.id;
-                  vendorobj["label"]=option[0].vendor3name;
-                  vendorobj["value"]=option[0].vendor3 && option[0].vendor3.toString();     
-                  vendorarr.push(vendorobj);     
-                }
-        
-                this.vendorOptions.push(vendorarr);
-        
-                if(this.vendorOptions && this.vendorOptions.length){
-                  _.each(this.vendorOptions,itemVen=>{
-                    if(itemVen && itemVen.length){
-                      _.each(itemVen,itemdata=>{
-        
-                        if(this.vendorHeaderList && this.vendorHeaderList.length){
-        
-                          let itemobj=_.findWhere(this.vendorHeaderList,{value:itemdata.value});
-                          if(_.isEmpty(itemobj)){
+              if(this.userRole == "IT HEAD 1" || this.userRole == "IT HEAD 2") {
+                let option=_.filter(this.vendorOrgOptions,item2=>{
+                  return item2.id==item.subcategory_id
+                });
+                let vendorarr=[];
+                if(option && option.length){        
+                  if(option[0].vendor1){
+                    let vendorobj={};
+                    vendorobj["id"]=item.id;
+                    vendorobj["label"]=option[0].vendor1name;
+                    vendorobj["value"]=option[0].vendor1 && option[0].vendor1.toString();     
+                    vendorarr.push(vendorobj);     
+                  }
+                  if(option[0].vendor2){
+                    let vendorobj={};
+                    vendorobj["id"]=item.id;
+                    vendorobj["label"]=option[0].vendor2name;
+                    vendorobj["value"]=option[0].vendor2 && option[0].vendor2.toString();     
+                    vendorarr.push(vendorobj);     
+                  }
+                  if(option[0].vendor3){
+                    let vendorobj={};
+                    vendorobj["id"]=item.id;
+                    vendorobj["label"]=option[0].vendor3name;
+                    vendorobj["value"]=option[0].vendor3 && option[0].vendor3.toString();     
+                    vendorarr.push(vendorobj);     
+                  }
+          
+                  this.vendorOptions.push(vendorarr);
+          
+                  if(this.vendorOptions && this.vendorOptions.length){
+                    _.each(this.vendorOptions,itemVen=>{
+                      if(itemVen && itemVen.length){
+                        _.each(itemVen,itemdata=>{
+          
+                          if(this.vendorHeaderList && this.vendorHeaderList.length){
+          
+                            let itemobj=_.findWhere(this.vendorHeaderList,{value:itemdata.value});
+                            if(_.isEmpty(itemobj)){
+                              this.vendorHeaderList.push(itemdata);
+                            }
+          
+                          }
+                          else{
                             this.vendorHeaderList.push(itemdata);
                           }
-        
-                        }
-                        else{
-                          this.vendorHeaderList.push(itemdata);
-                        }
-        
-                      });
-                    }
-        
-                  });
+          
+                        });
+                      }
+          
+                    });
+                  }
                 }
-              }
-              else{
-                this.vendorOptions.push(vendorarr);
-              }
+                else{
+                  this.vendorOptions.push(vendorarr);
+                }
+  
+                obj["9Vendor"]=item.vendor.toString();
 
-              obj["9Vendor"]=item.vendor.toString();
+              } else {
+                obj["9Vendor"]=item.vendor_name;
+              }
             }
 
             if(this.isUpdateVendor)
@@ -2003,11 +2008,6 @@ _.each(attachments,image=>{
 
   onApproveRejectClick(status){
 
-    console.log("ttttttttttttttttttttttttttttttttttttt",this.tableData);
-    console.log("ssssssssssssssssssssssssssssssssssssssssss",this.stationaryTableData);
-    console.log("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",this.approverTableData);
-    
-
     if(this.totalValue > 10000 && this.userRole == "HOD") {
       // this.sweetAlert.confirm(`Approved value for this Order is ${this.totalValue}. Do you want to proceed`).then((value) => {
       //   if(value && value.value) {
@@ -2069,8 +2069,6 @@ _.each(attachments,image=>{
                 obj['changedVendor'] = this.changedVendor;
                 
               }
-              console.log("ooooooooooooooooooooooooooooooooooo11111111111111",obj);
-
               let message = status==1 ? `Approved value for this Order is ${this.totalValue}. Do you want to proceed` : "Are you sure you want to reject this request?";
                 this.sweetAlert.confirm(message).then((value) => {
                   if(value && value.value) {
@@ -2167,8 +2165,6 @@ _.each(attachments,image=>{
         obj['changedVendor'] = this.changedVendor;
         
       }
-      console.log("ooooooooooooooooooooooooooooooooooo222222222222222222",obj);
-      
         this.sweetAlert.confirm(`Are you sure you want to ${status==1?" approve ":" reject "} this request?`).then((value) => {
           if(value && value.value) {
             if(status==1){
