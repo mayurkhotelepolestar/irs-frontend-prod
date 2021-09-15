@@ -330,9 +330,6 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
     this.useridNew = this.authInfo.userInfo.value && this.authInfo.userInfo.value.id;
 
-    console.log("uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",this.userRole);
-    
-
     this.ngxService.start();
     this.route.params.subscribe(
       (params:any)=>{
@@ -871,9 +868,6 @@ onMarkReplacement(value,index,id) {
   this.changedData[`${id}`] = {
     marked: !value
   }
-
-  console.log("xxxxxxxxxxxcccccccccccccccccccccccccccc",this.changedData);
-  
 }
 
 changeInCost(value, id, i,unit) {
@@ -881,18 +875,12 @@ changeInCost(value, id, i,unit) {
     cost : value,
     unitNo: unit
   }
-
-  console.log("eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",this.costPerUnit);
-  
 }
 
 onVendorChange(value,id,i) {
   this.changedVendor[`${id}`] = {
     vendorid : value
   }
-
-  console.log("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",this.changedVendor);
-  
 }
   
   getApproveforRaisedDataById(){
@@ -1607,9 +1595,6 @@ if(this.userRole == "IT HEAD 1" || this.userRole == "IT HEAD 2") {
 
 }
 this.stationaryTableData.push(obj3);
-console.log("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",this.stationaryTableData);
-console.log("mmmmmmmmmmmmmmmmiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",this.isMarked);
-
 this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
 
 let obj2={id:item.id,subcategory:item.subcategory_id.toString(), value: item.value, unit: item.unit,remarks:item.remark,configuration:item.configuration,vendor:item.vendor};
@@ -1709,7 +1694,6 @@ this.stationaryApiData.push(obj2);
 
         this.vendorOptions.push(vendorarr);
         // this.isMarked = [];
-        console.log(";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;",this.vendorOptions);
         
         if(this.vendorOptions && this.vendorOptions.length){
           _.each(this.vendorOptions,itemVen=>{
@@ -1780,7 +1764,6 @@ this.stationaryApiData.push(obj2);
 
         this.vendorOptions.push(vendorarr);
         // this.isMarked = [];
-        console.log(";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;",this.vendorOptions);
         
         if(this.vendorOptions && this.vendorOptions.length){
           _.each(this.vendorOptions,itemVen=>{
@@ -1827,9 +1810,6 @@ obj['expensive'] = obj['expensive'] ? true : false;
                   this.stationaryApiData.push(obj2);
                  
                 });
-                console.log("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",this.stationaryTableData);
-
-                console.log("mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",this.isMarked);
                 
                 this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);                
 
