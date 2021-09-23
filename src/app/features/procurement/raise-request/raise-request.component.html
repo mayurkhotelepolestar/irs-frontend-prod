@@ -79,7 +79,7 @@
                   </span>
 
                   <span *ngIf="itemdata.key=='5Value' && userRole == 'IT HEAD 3' ">
-                    
+  
                     {{itemdata.value | indianCurrency}}
 
                   </span>
@@ -464,7 +464,7 @@
 
 
                   <span *ngIf="itemdata.key=='replacement' && (userRole == 'IT HEAD 1' || userRole == 'IT HEAD 2')">
-                    <input type="checkbox" (ngModelChange)="onMarkReplacement(itemdata.value,i,item.id)"  title="mark item for price review" [(ngModel)]="itemdata.value">
+                    <input type="checkbox" (ngModelChange)="onMarkReplacement(itemdata.value,i,item.id)"  title="mark item for replacement" [(ngModel)]="itemdata.value">
 
                   </span>
 
@@ -830,7 +830,7 @@
 
                   <span *ngIf="itemdata.key=='replacement' && (userRole == 'IT HEAD 1' || userRole == 'IT HEAD 2')">
 
-                    <input type="checkbox" (ngModelChange)="onMarkReplacement(itemdata.value,i,item.id)"  title="mark item for price review" [(ngModel)]="itemdata.value">
+                    <input type="checkbox" (ngModelChange)="onMarkReplacement(itemdata.value,i,item.id)"  title="mark item for replacement" [(ngModel)]="itemdata.value">
 
                   </span>
 
@@ -1101,7 +1101,7 @@
 
                   <span *ngIf="itemdata.key=='replacement' && (userRole == 'IT HEAD 1' || userRole == 'IT HEAD 2')">
 
-                    <input type="checkbox" (ngModelChange)="onMarkReplacement(itemdata.value,i,item.id)"  title="mark item for price review" [(ngModel)]="itemdata.value">
+                    <input type="checkbox" (ngModelChange)="onMarkReplacement(itemdata.value,i,item.id)"  title="mark item for replacement" [(ngModel)]="itemdata.value">
 
                   </span>
 
