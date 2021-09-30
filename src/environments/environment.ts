@@ -4,7 +4,7 @@
 
 export const environment = {
   production: false,
-  apiUrl: 'https://approvalsqa.dlf.in/webapi/dlf-procurement/v1/'
+  apiUrl: 'https://approvals.dlf.in/webapi/dlf-procurement/v1/'
 };
 
 /*
