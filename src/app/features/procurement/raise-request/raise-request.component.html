@@ -470,13 +470,28 @@
 
                                 <label *ngIf='(itemdata.key=="6Cost Per Unit") && (reviewCompleted || (!isCurrentcostAdmin && !costAdmin2Approval))'>
                                   <!-- {{itemdata.value | indianCurrency}} -->
-                                  <input type="number" (ngModelChange)="changeInCost(itemdata.value, item.id, i, item['5Unit'])" [disabled]="isMarked[i]"  title="Cost per Unit" [(ngModel)]="itemdata.value">
+                                  <!-- <input type="number" (ngModelChange)="changeInCost(itemdata.value, item.id, i, item['5Unit'])" [disabled]="isMarked[i]"  title="Cost per Unit" [(ngModel)]="itemdata.value"> -->
+                                  <input type="number" (ngModelChange)="changeInCost(itemdata.value, item.id, i, item['5Unit'])" [disabled]="userRole == 'CFO' || userRole == 'GCFO' || isMarked[i]"  title="Cost per Unit" [(ngModel)]="itemdata.value">
 
                                 </label>
 
                                 <label *ngIf='(itemdata.key=="5Unit") && (reviewCompleted || (!isCurrentcostAdmin && !costAdmin2Approval))'>
                                   {{itemdata.value}}
                                 </label>
+                                <!-- <label *ngIf='(itemdata.key=="9Vendor") && (reviewCompleted || (!isCurrentcostAdmin && !costAdmin2Approval))'>
+                                  {{itemdata.value}}
+                                </label> -->
+                                
+                                
+                                <!-- <label *ngIf='(itemdata.key=="8Vendor") && displayItemVendor'>
+                                  {{itemdata.value}}
+                                </label>
+                                <label *ngIf='(itemdata.key=="9WVendor") && isUpdateVendor'>
+                                  {{itemdata.value}}
+                                </label>
+                                <label *ngIf='(itemdata.key=="9Vendor")' >
+                                  {{itemdata.value}}
+                                </label> -->
                                 
                           <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" *ngIf='(itemdata.key=="84Remarks")&&(isCurrentcostAdmin || costAdmin2Approval) && !reviewCompleted' (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="6Cost Per Unit" && itemdata.key!="84Remarks")||(stationaryApproved && !costAdmin2Approval) || reviewCompleted' value="{{itemdata.value}}" maxlength="200"> 
 
@@ -489,11 +504,26 @@
                           </b>    
                           
 
-                          <p-dropdown *ngIf='(itemdata.key=="8Vendor") && displayItemVendor' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" (onChange)="onVendorNonItemChange($event.value,i)" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" autoWidth="true" appendTo="body"></p-dropdown>
 
-                          <p-dropdown *ngIf='(itemdata.key=="9WVendor") && isUpdateVendor' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" (onChange)="onAltVendorNonItemChange($event.value,i)" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" autoWidth="true" appendTo="body"></p-dropdown>
+                          <span *ngIf="itemdata.key=='replacement' && (userRole == 'IT HEAD 1' || userRole == 'IT HEAD 2')">
+<!-- 
+                            <input type="checkbox" (ngModelChange)="onMarkReplacement(itemdata.value,i,item.id)"  title="mark item for price review" [(ngModel)]="itemdata.value"> -->
+        
+                          </span>
+        
+                          <p-dropdown *ngIf='(itemdata.key=="8Vendor") && displayItemVendor' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" (onChange)="onVendorItemChange($event.value,i)" autoWidth="true" appendTo="body" [disabled]="isdisplayRequest"></p-dropdown>
+        
+                          <p-dropdown *ngIf='(itemdata.key=="9WVendor") && isUpdateVendor' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" (onChange)="onAltVendorItemChange($event.value,i)" autoWidth="true" appendTo="body"></p-dropdown>
+        
+                          <p-dropdown *ngIf='(itemdata.key=="9Vendor") && (userRole == "IT HEAD 1" || userRole == "IT HEAD 2")' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" (onChange)="onVendorChange(itemdata.value,item.id,i)" autoWidth="true" appendTo="body" [disabled]="isMarked[i]" ></p-dropdown>
+
+
+                          <!-- <p-dropdown *ngIf='(itemdata.key=="8Vendor") && displayItemVendor' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" (onChange)="onVendorNonItemChange($event.value,i)" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" autoWidth="true" appendTo="body"></p-dropdown>
+
+                          <p-dropdown *ngIf='(itemdata.key=="9WVendor") && isUpdateVendor' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" (onChange)="onAltVendorNonItemChange($event.value,i)" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" autoWidth="true" appendTo="body"></p-dropdown> -->
                           
-                          <p-dropdown *ngIf='(itemdata.key=="9Vendor")' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" (onChange)="onVendorChange(itemdata.value,item.id,i)" autoWidth="true" appendTo="body" [disabled]="isMarked[i]" ></p-dropdown>
+                          <!-- <p-dropdown *ngIf='(itemdata.key=="9Vendor")' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" (onChange)="onVendorChange(itemdata.value,item.id,i)" autoWidth="true" appendTo="body" [disabled]="userRole == 'CFO' || userRole == 'GCFO' || isMarked[i]" ></p-dropdown> -->
+                          
 
 
                         </span>

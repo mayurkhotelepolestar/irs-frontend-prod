@@ -456,7 +456,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
    }
 
-  ngOnInit(): void {    
+  ngOnInit(): void {   
+    console.log(this.stationaryTableData, "dsverv"); 
   }
 
   getApproveRequestData(){
