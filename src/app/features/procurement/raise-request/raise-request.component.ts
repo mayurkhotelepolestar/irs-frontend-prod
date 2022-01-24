@@ -895,6 +895,7 @@ this.apiData=[];
       this.globalService.putRequest('procurement/getRaiseDataId',{id:this.id}).subscribe(
       (response:any)=>{    
         if(response && response.sc==1){           
+console.log( "getApproveforRaisedDataById");
 
           if(response.result[2] && response.result[2].length){
             if(this.viewType==1)
@@ -1888,6 +1889,9 @@ _.each(attachments,image=>{
   }
 
   stationaryOnApproveRejectClick(status){
+    console.log(status,this.viewType, "stationary" );
+    
+    
     let levelFlag = (this.showLevel && !this.level);
     // let financeFlag = (this.showFinanceLevel && !this.finance_level);
     let projectFlag = (this.showProjectField && !this.project);
@@ -1988,8 +1992,11 @@ _.each(attachments,image=>{
   }
 
   onApproveRejectClick(status){
+console.log(status, "ijhiuj");
 
     if(this.totalValue > 10000 && this.userRole == "HOD") {
+      console.log(this.userid, "getg");
+      
       // this.sweetAlert.confirm(`Approved value for this Order is ${this.totalValue}. Do you want to proceed`).then((value) => {
       //   if(value && value.value) {
           let obj={};
@@ -2090,8 +2097,11 @@ _.each(attachments,image=>{
       //   }
       // })
     } else {
+      console.log(this.userRole, this.totalValue, "get");
+      
       let obj={};
       let approvar_level_id=_.findWhere(this.approversDataArray, {approver_id:this.userid}).approvar_level_id;
+  console.log(approvar_level_id, this.viewType, this.standardReason, this.stationaryReasonOfRequest, "sachit" );
   
       if(this.costAdmin2Approval){
         obj  = {
@@ -2113,6 +2123,8 @@ _.each(attachments,image=>{
       approver_id:this.userid,
       remark: this.stationaryReasonOfRequest?this.stationaryReasonOfRequest:this.standardReason
     }
+    console.log(obj, "nkjnijn");
+    
   }
   
       if(this.viewType == 1 && !this.standardReason ){
@@ -2120,6 +2132,7 @@ _.each(attachments,image=>{
         return
       } 
       else if(this.viewType == 2 && !this.stationaryReasonOfRequest ){
+        console.log(this.standardReasonRequired, "set");
         this.standardReasonRequired = true;
         return
       } 
@@ -2154,6 +2167,7 @@ _.each(attachments,image=>{
             else{
               this.apihitting2 = true;
             }
+console.log(this.apihitting, this.apihitting2, "sajnilj");
 
 
             return new Promise((resolve, reject) => {
@@ -2239,7 +2253,10 @@ getData(){
 getRaiseConfigById() {
   this.globalService.putRequest('procurement/getRaiseDataId', {id:this.id,user:1}).subscribe(
     (response: any) => {
+
       if (response && response.sc==1) {
+        console.log("getRaiseConfigById");
+        
         this.typeRaiseRequest=this.viewType;
         this.isInfraSelected=false;
         this.requestRaised=true;
@@ -2357,6 +2374,8 @@ getRaiseConfigById() {
       this.globalService.putRequest('procurement/getRaiseDataId',{id:this.id,user:1}).subscribe(
       (response:any)=>{    
         if(response && response.sc==1){ 
+          console.log("getRaisedDataById");
+          
 
           if(response.result[2].length){
             if(this.viewType==1)

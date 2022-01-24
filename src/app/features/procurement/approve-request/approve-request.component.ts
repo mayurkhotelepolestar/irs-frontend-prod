@@ -421,6 +421,8 @@ export class ApproveRequestComponent implements OnInit {
 
   onApproveRejectClick(status){
     this.itemsDisplay=false;
+    console.log(status, "satyam");
+    
 
   }
 
