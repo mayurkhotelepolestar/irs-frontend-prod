@@ -182,7 +182,8 @@ export class ApproveRequestComponent implements OnInit {
     let obj={status:status};
     return new Promise((resolve,reject)=>{
       this.globalService.getRequest('procurement/getApproverData',obj).subscribe(
-      (response:any)=>{    
+      (response:any)=>{ 
+        console.log('mayur testing', response)   
         if(response && response.sc==1 && response.result && response.result.length){ 
           _.each(response.result,item =>{
             item["typename"]=item.type==1?"Standard":"Non-Standard";
@@ -481,6 +482,12 @@ export class ApproveRequestComponent implements OnInit {
           filterKey: 'searchname'  
         },
         {
+          label: 'Company',
+          columnKeyLabel: 'company_name',
+          filterType: 'input',
+          filterKey: 'searchname'  
+        },
+        {
           label: 'Type',
           columnKeyLabel: 'typename', 
           filterType: 'input',
@@ -525,6 +532,12 @@ export class ApproveRequestComponent implements OnInit {
           filterKey: 'searchname'  
         },
         {
+          label: 'Company',
+          columnKeyLabel: 'company_name',
+          filterType: 'input',
+          filterKey: 'searchname'  
+        },
+        {
           label: 'Request Type',
           columnKeyLabel: 'typename', 
           filterType: 'input',
@@ -560,6 +573,12 @@ export class ApproveRequestComponent implements OnInit {
         {
           label: 'Requested by',
           columnKeyLabel: 'name',
+          filterType: 'input',
+          filterKey: 'searchname'  
+        },
+        {
+          label: 'Company',
+          columnKeyLabel: 'company_name',
           filterType: 'input',
           filterKey: 'searchname'  
         },
@@ -624,7 +643,13 @@ export class ApproveRequestComponent implements OnInit {
         // {
         //   label: 'Requested date',
         //   columnKeyLabel: 'raised_date',      
-        // },         
+        // }, 
+        {
+          label: 'Company',
+          columnKeyLabel: 'company_name',
+          filterType: 'input',
+          filterKey: 'searchname'  
+        },        
         {
           label: 'Total Amount(Rs.)',
           columnKeyLabel: 'total_amount', 

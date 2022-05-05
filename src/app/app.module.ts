@@ -10,6 +10,13 @@ import { CookieModule } from 'ngx-cookie';
 import {ToastModule} from 'primeng/toast';
 import {MessageService} from 'primeng/api';
 import { CoreModule } from './core/core.module';
+import {MatDialogModule} from '@angular/material/dialog';
+
+import {MatPaginatorModule} from '@angular/material/paginator';
+import { FormsModule ,ReactiveFormsModule } from '@angular/forms';
+
+
+
 
 const ngxUiLoaderConfig: NgxUiLoaderConfig = {
   bgsPosition: POSITION.bottomCenter,
@@ -36,7 +43,11 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
     NgxUiLoaderModule.forRoot(ngxUiLoaderConfig),
     CookieModule.forRoot(),
     ToastModule,
-    CoreModule
+    CoreModule,
+    MatDialogModule,
+    MatPaginatorModule,
+    FormsModule,
+    ReactiveFormsModule,
   ],
   providers: [ { provide: LocationStrategy, useClass: HashLocationStrategy },MessageService],
   bootstrap: [AppComponent]

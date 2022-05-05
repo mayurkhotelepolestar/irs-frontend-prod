@@ -1,10 +1,72 @@
-<app-dynamic-table  class ="user" [columns]="userColumn"  [data]="userList"
+
+ <!-- Modal -->
+ <div id="myModal" class="modal fade" role="dialog">
+   <div class="modal-dialog modal-lg">
+ 
+     <!-- Modal content-->
+     <div class="modal-content">
+       <div class="modal-header">
+         <button type="button" class="close" data-dismiss="modal"   >&times;</button>
+         <h4  style="margin-left: -2px;"></h4>
+       </div>
+       <div class="modal-body">
+       <div class="headerfixed">
+        <table> 
+            <tbody>
+                <tr> 
+                    <!-- <th> <input type="checkbox" ></th> -->
+                    <th scope="col">Requested</th>
+                    <th scope="col">Company</th>
+                    <th scope="col">Order ID</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Requested date</th>
+                    <th scope="col">Updated date</th>
+                    
+                </tr>
+                
+                <tr *ngFor="let item of tabledata ; let i=index">	
+                    
+                    <!-- <td> <input type="checkbox" [checked]="checks" style="text-align: center;" (change)="getProoduct($event,row)"> </td>  -->
+                    
+                    <td>
+                        {{item.requested_by}}</td>
+                       
+                    <td>  {{item.company_name}}</td>
+                    <td>  {{item.tranaction_id}}</td>
+                    <td>  {{item.typename}}</td>
+                    <td>  {{item.raised_date}}</td>
+                    <td>  {{item.updated_at}}</td>
+                    
+                </tr>
+               </tbody>
+        </table>
+    </div>
+       </div>
+       <div class="modal-footer">
+        <app-button class="form-btn" [btnLabel]="'Update'"  
+        >
+        </app-button>
+         <button type="button" class="cancel-btn" data-dismiss="modal">Cancel</button>
+       </div>
+     </div>
+ 
+   </div>
+ </div>
+
+<style>
+table, th, td {
+    border: 1px solid black;
+    border-collapse: collapse;
+  }
+</style>
+
+<app-dynamic-table id="tblNew" class ="users-button" [columns]="userColumn"  [data]="userList"
 [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)"
 (onActionClick)="onActionClick($event)" [isRowWiseActionOptions]="true"  [isFilterRow]="true"></app-dynamic-table>
 
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="display" [header]="edit?'Edit User':'Add User'" [modal]="true" [responsive]="true"
-    [style]="{width: '1000px', minWidth: '200px'}" [contentStyle]="{'max-height':'350px'}" (onHide)="onCancelClick($event)">
-    <app-dynamic-form #form [formField]="formArr" class="form-dynamic users-form" #form>
+    [style]="{width: '1000px', minWidth: '200px'}"  [contentStyle]="{'max-height':'350px'}" (onHide)="onCancelClick($event)">
+    <app-dynamic-form #form [formField]="formArr" class="form-dynamic users-form">
     </app-dynamic-form>
     <div class="custom-btn">
         <app-button class="form-btn" [btnLabel]="'Save'" [apihitting]="apihitting"
@@ -13,3 +75,11 @@
         <button class="cancel-btn" type="button" (click)="onCancelClick($event)">Cancel</button>
     </div>
 </p-dialog>
+
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="displayMayur" header="Mayur" [modal]="true" [responsive]="true"
+    [style]="{width: '1000px', minWidth: '200px'}"  [contentStyle]="{'max-height':'350px'}" (onHide)="displayMayur=false">
+   
+    <app-dynamic-form #formMayur [formField]="formArr" class="form-dynamic users-form">
+    </app-dynamic-form>
+</p-dialog>
+

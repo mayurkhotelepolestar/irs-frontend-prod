@@ -1,6 +1,62 @@
+
+  ::ng-deep.users-button .ui-table .ui-table-caption .float-left{
+    display: flex;
+    margin-left: -10px;
+}
+::ng-deep .btn-group{
+ float: left;
+ margin-left: 10px;
+  
+}
+
 ::ng-deep .users-form .pi-times{
     font-size: 15px !important;
     top: 18px !important;
     right: 20px !important;
     background: #fff !important;
 }
+.modal-body {
+    overflow-x: auto;
+  }
+
+  table {
+    border: 1px solid;
+    width: inherit;
+    
+  }  
+  th{
+      border: 1px solid;
+      text-align: center;
+      background-color: 
+      #1a74d4;
+      color: white;
+      padding-left:5px;
+      padding-right: 5px;
+      font-size: 15px;
+  } 
+  td {
+    //   padding-left: 10px;
+     text-align: center;
+      size: 10px;
+      border: 1px solid;
+    width: inherit;
+    font-size: 15px;
+  }
+  div.sticky{
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    background-color: white;
+    padding: 30px;
+    font-size: 20px;
+    width: 100%;
+  }
+  .headerfixed {
+    overflow-y: auto;
+      height: 300px;
+  }
+  .headerfixed th {
+    position: sticky;
+    overflow-y: auto;
+    top: 0;
+  }

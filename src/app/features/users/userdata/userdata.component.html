@@ -1,0 +1,106 @@
+
+<div class="custom-close">
+    <div class="sticky">
+        <div class="col-md-12">
+                <div class="fileUpload2"  style="overflow: hidden;">
+                  <span><i class="fas fa-plus"></i></span>
+                  <input type="file" class="upload" (change)="onFileChange($event)">
+                   <h6 style="overflow: hidden;">
+                    Browse/click on plus button to upload
+                  </h6>
+                </div>
+        </div>
+    </div>
+    
+<div class="headerfixed" >
+    <table table-responsive *ngIf="this.data.length"> 
+        <tbody>
+            <tr> 
+                <th> <input type="checkbox" (change)="bulk($event ,this.data)"></th>
+                <th>Name</th>
+                <th>Company</th>
+                <th>Contact</th>
+                <th>Email</th>
+                <th>Level</th>
+                <th>Role</th>
+                <th>HOD</th>
+                <th>BU Head</th>
+                <th>CFO</th>
+                <th>GCFO</th>
+                <th>Cost Admin 1</th>
+                <th>Cost Admin 2</th>
+                <th>IT 1</th>
+                <th>IT 2</th>
+                <th>IT 3</th>
+            </tr>
+            
+            <tr *ngFor="let row of data ; let i=index">	
+                
+                <td> <input type="checkbox" [checked]="row.IsSelected" style="text-align: center;" (change)="getProoduct($event,row)"> </td> 
+                
+                <td>
+                    {{row.name}}
+                </td>
+                <td>
+                    {{row.company}
+                </td>
+                <td>
+                    {{row[2]}}
+                </td>
+                <td>
+                    {{row[3]}}
+                </td>
+                <td>
+                    {{row[4]}}
+                </td>
+                <td>
+                    {{row[5]}} 
+                </td>
+                <td>
+                    {{row[6]}}
+                </td>
+                <td>
+                    {{row[7]}}
+                </td>
+                <td>
+                    {{row[8]}}
+                </td>
+                <td>
+                    {{row[9]}}
+                </td>
+                <td>
+                    {{row[10]}}
+                </td>
+                <td>
+                    {{row[11]}}
+                </td>
+                <td>
+                    {{row[12]}}
+                </td>
+                <td>
+                    {{row[13]}}
+                </td>
+                <td>
+                    {{row[14]}}
+                </td>
+              
+            </tr>
+           </tbody>
+    </table>
+</div>
+
+  
+<div class="custom-btn">
+    <app-button *ngIf="this.data.length" class="form-btn" [btnLabel]="'Update'" [class.spinner]="loading" 
+    (click)="onupdateClick($event)">
+    </app-button>
+    <button  class="cancel-btn" type="button" (click)="closeall()" >Cancel</button>
+    
+</div>
+
+    
+
+
+ 
+
+ 

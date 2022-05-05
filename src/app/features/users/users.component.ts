@@ -2,9 +2,17 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { Validators } from '@angular/forms';
 import { GlobalService } from 'src/app/core/services/global/global.service';
 import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
-import * as _ from 'underscore'
+import * as _ from 'underscore';
+import * as moment from 'moment';
 import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
 import { MasterService } from 'src/app/core/services/master/master.service';
+import { ExcelService } from 'src/app/core/services/excel/excel.service';
+import * as XLSX from 'xlsx';
+import {MatDialog, MatDialogRef, MAT_DIALOG_DATA} from '@angular/material/dialog';
+// import { IndianCurrency } from 'src/app/shared/pipe/indianCurrency.pipe';
+import { UserdataComponent } from './userdata/userdata.component';
+
+
 
 @Component({
   selector: 'app-users',
@@ -13,17 +21,36 @@ import { MasterService } from 'src/app/core/services/master/master.service';
 })
 export class UsersComponent implements OnInit {
   userColumn: any[];
-  tableOptions = [{ icon: 'fas fa-plus-circle', label: 'Add', showSelection: false }]
+  tableOptions = [{icon: 'fas fa-plus-circle', label: 'Add', showSelection: false },
+  {icon: 'fas fa-plus-circle', label: 'Export Data', showSelection: false },
+  {icon: 'fas fa-plus-circle', label: 'Bulk Update', showSelection: false },
+  {icon: 'fas fa-plus-circle', label: 'Update Workflow', showSelection: false }
+  ]     
+  
   formArr: any[];
+  dialogRef:any;
   edit: boolean;
+  firstname : any;
   display: boolean;
+  selectedItems:string[];
   apihitting = false
   @ViewChild('form') form:any;
+  @ViewChild('formMayur') formMayur:any;
   userList: any;
   rowData: any;
   levelList: any=[];
   companyOptions:any=[];
-  constructor(private globalService:GlobalService,private toaster:ToasterService,private sweetAlert:SweetAlertService, private masterService: MasterService) { 
+  dropdownForm: any;
+  apihitting2: boolean;
+  excelfile;
+  toasterService: any;
+  apihitting3: boolean;
+  exceltest: any;
+  displayMayur:boolean=false;
+  data: [][];
+  tabledataAll:any=[];
+  tabledata:any=[];
+  constructor(private globalService:GlobalService,private toaster:ToasterService,private sweetAlert:SweetAlertService, private masterService: MasterService,private excel: ExcelService ,   public dialog: MatDialog) { 
     this.getColumns();
     var levelLabel="L";
     _.each(_.range(10),(item,index)=>{
@@ -50,8 +77,11 @@ export class UsersComponent implements OnInit {
  
   }
 
+  
+
   ngOnInit(): void {
     
+    this.selectedItems = new Array<string>();
      
   }
 
@@ -129,7 +159,7 @@ export class UsersComponent implements OnInit {
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name', 
-        
+ 
       },
       {
         label: 'BU Head',
@@ -289,7 +319,7 @@ export class UsersComponent implements OnInit {
         control_name: 'cfo_id',
         inputType: 'single-select',
         options:_.filter(this.userList,item=>item.status==1),
-        validations: [],
+        validations: [Validators.required],
         field_width: 'col-md-3',
         showClear:true
       },
@@ -299,7 +329,7 @@ export class UsersComponent implements OnInit {
         control_name: 'gcfo_id',
         inputType: 'single-select',
         options:_.filter(this.userList,item=>item.status==1),
-        validations: [],
+        validations: [Validators.required],
         field_width: 'col-md-3',
         showClear:true
       },
@@ -318,7 +348,7 @@ export class UsersComponent implements OnInit {
         control_name: 'cost_admin2_id',
         inputType: 'single-select',
         options:_.filter(this.userList,item=>item.status==1),
-        validations: [],
+        validations: [Validators.required],
         field_width: 'col-md-3'
       },
       {
@@ -327,7 +357,7 @@ export class UsersComponent implements OnInit {
         control_name: 'it_l1_id',
         inputType: 'single-select',
         options:_.filter(this.userList,item=>item.status==1),
-        validations: [],
+        validations: [Validators.required],
         field_width: 'col-md-3'
       },
 
@@ -337,7 +367,7 @@ export class UsersComponent implements OnInit {
         control_name: 'it_l2_id',
         inputType: 'single-select',
         options:_.filter(this.userList,item=>item.status==1),
-        validations: [],
+        validations: [Validators.required],
         field_width: 'col-md-3'
       },
       {
@@ -352,6 +382,47 @@ export class UsersComponent implements OnInit {
     ]
   }
 
+
+  getUsersId(e:any){
+      if(e.target.checked){
+        console.log( true + 'Checked');
+      }
+      else{
+        console.log( false + 'unched')
+      }
+  }
+
+ 
+ 
+
+ openDialog(): void {
+   
+  const dialogRef = this.dialog.open(UserdataComponent, {
+    width: '1000px', height: '550px',
+    
+  });
+
+}
+
+
+onFileChange(evt:any){
+  const target: DataTransfer=<DataTransfer>(evt.target);
+if (target.files.length == 3) throw new Error('Cannot Use Multiple Files');
+const reader: FileReader =new FileReader();
+
+reader.onload = (e:any) => {
+ const bstr: string =e.target.result;
+ const wb: XLSX.WorkBook = XLSX.read (bstr, {type: 'binary'});
+ this.display=true
+ const wsname : string =wb.SheetNames[0];
+ const ws : XLSX.WorkSheet = wb.Sheets[wsname];
+ console.log(ws, "wjhdgeyhdejhdcjgdjechbkecj" )
+ this.data = (XLSX.utils.sheet_to_json(ws, {header:1}));
+ console.log (this.data , "jnxdjjdjijjfj");
+};
+reader.readAsBinaryString(target.files[0]);
+}
+ 
   onOperationClick(event){
     
     let costAdmin1Obj=_.findWhere(this.userList,{email:"johari-vishal@dlf.in"});
@@ -376,7 +447,58 @@ export class UsersComponent implements OnInit {
    if (event && event.action == 'Add') {
     this.display = true
   }
+  if (event && event.action == 'Export Data') {
+    
+    this.exportData()
   }
+  if (event && event.action == 'Bulk Update') {
+    
+    this.openDialog()
+  }
+  if (event && event.action == 'Update Workflow') {
+    
+    this.displayMayur=true
+  }
+  }
+ 
+
+
+  
+  getTableData(status){
+    let obj={status:status};
+    return new Promise((resolve,reject)=>{
+      this.globalService.getRequest('procurement/orders-to-be-update',obj).subscribe(
+      (response:any)=>{ 
+        console.log('mayur testing', response)   
+        if(response && response.sc==1 && response.result && response.result.length){ 
+          _.each(response.result,item =>{
+            item["typename"]=item.type==1?"Standard":"Non-Standard";
+            item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
+            item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+                    
+        });  
+        if(status)     
+          this.tabledataAll=response.result;
+          
+        else
+          this.tabledata=response.result;
+
+        }
+        else 
+        {
+          this.tabledataAll = [];
+          this.tabledata = []
+        }
+        // resolve();
+      },
+      (error:any)=>{
+        reject();
+      }
+    )
+   });
+  }
+
+  
 
   onActionClick(event){
     if (event && event.action && event.action.label == 'Edit') {
@@ -432,6 +554,8 @@ export class UsersComponent implements OnInit {
     this.form && this.form.newForm && this.form.newForm.reset();
   }
 
+
+  
   addUser(event){
     if(this.form && this.form.newForm && this.form.newForm.valid){
       this.apihitting = true;
@@ -459,6 +583,56 @@ export class UsersComponent implements OnInit {
     }
   }
 
+  
+  exportData(){
+    this.apihitting=true;
+    let obj= null;
+    
+    return new Promise<void>((resolve,reject)=>{
+      this.globalService.getRequest('master/get-users',obj).subscribe(
+      (response:any)=>{  
+        this.apihitting=false;
+        var exportItemList = [];
+        if(response && response.sc==1 && response.result && response.result.length){ 
+          _.each(response.result,item =>{
+            var tempItem = {
+              name :item.name,
+              company_name: item.company_name,
+              contactno:item.contactno,
+              email : item.email,
+              level: item.level,
+              role:item.role,
+              hod_name:item.hod_email,
+              bu_name :item.bu_email,
+              cfo_name:item.cfo_email,
+              gcfo_name:item.gcfo_email,
+              cost_admin1_name:item.cost_admin1_email,
+              cost_admin2_name: item.cost_admin2_email,
+              it_l1_name:item.it_l1_email,
+              it_l2_name:item.it_l2_email,
+              it_l3_name:item.it_l3_email,
+           
+            }
+            exportItemList.push(tempItem); 
+         });  
+        this.excel.exportAsExcelFile(exportItemList, "File");
+        console.log(response.result)
+        // this.tabledataOrder=response.result;
+        }
+        else{
+          this.toasterService.showToaster('error','No records found');
+          this.apihitting=false;
+        }
+        
+        resolve();
+      },
+      (error:any)=>{
+        reject();
+      }
+    )
+   });    
+    
+  }
   editUser(event){
     if(this.form && this.form.newForm && this.form.newForm.valid){
       this.apihitting = true;
@@ -493,7 +667,9 @@ export class UsersComponent implements OnInit {
    return new Promise((resolve,reject)=>{
     this.globalService.getRequest('master/get-users').subscribe(
       (res:any)=>{
+        console.log('mayur api', res)
         if(res.sc==1){
+          
          this.userList = res.result;
         _.each(this.userList,item=>{
           item.label = item.name + " " + '('+ item.email+')';

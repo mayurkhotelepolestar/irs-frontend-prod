@@ -185,6 +185,7 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
   @Input('rowsPerPageOptions') rowsPerPageOptions: any;
   @Input('rows') rows: any;
   @Input('tableOptions') tableOperations: any;
+ 
   @Input('isRowWiseActionOptions') isRowWiseActionOptions = false;
   @Input('isExport') isExport = true;
   @Input('isColVisibile') isColVisibile = false;
