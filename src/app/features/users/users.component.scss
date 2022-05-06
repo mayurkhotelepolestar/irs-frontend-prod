@@ -1,5 +1,9 @@
+::ng-deep .buttonstyle{
+  margin-left: 800px;
+  margin-bottom: 15px;
+}
 
-  ::ng-deep.users-button .ui-table .ui-table-caption .float-left{
+::ng-deep.users-button .ui-table .ui-table-caption .float-left{
     display: flex;
     margin-left: -10px;
 }

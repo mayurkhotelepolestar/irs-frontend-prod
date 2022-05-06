@@ -63,6 +63,7 @@ table, th, td {
 [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)"
 (onActionClick)="onActionClick($event)" [isRowWiseActionOptions]="true"  [isFilterRow]="true"></app-dynamic-table>
 
+<!-- Dialog box for 'Add' and 'Edit' button -->
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="display" [header]="edit?'Edit User':'Add User'" [modal]="true" [responsive]="true"
     [style]="{width: '1000px', minWidth: '200px'}"  [contentStyle]="{'max-height':'350px'}" (onHide)="onCancelClick($event)">
     <app-dynamic-form #form [formField]="formArr" class="form-dynamic users-form">
@@ -75,10 +76,19 @@ table, th, td {
     </div>
 </p-dialog>
 
-<p-dialog class="custom-close" [blockScroll]=true [(visible)]="displayMayur" header="Mayur" [modal]="true" [responsive]="true"
+<!-- Dialog box for 'Update Workflow' button -->
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="displayMayur" header="Update Workflow" [modal]="true" [responsive]="true"
     [style]="{width: '1000px', minWidth: '200px'}"  [contentStyle]="{'max-height':'350px'}" (onHide)="displayMayur=false">
-   
-    <app-dynamic-form #formMayur [formField]="formArr" class="form-dynamic users-form">
-    </app-dynamic-form>
+    <app-dynamic-table id="tblNew"  [columns]="updateColumn"  [data]="orderupdatelist"
+ (onOperationClick)="onOperationClick($event)"
+(onActionClick)="onActionClick($event)" [isRowWiseActionOptions]="false"  [isFilterRow]="true"></app-dynamic-table>
+<div class="buttonstyle">
+  <app-button class="form-btn" [btnLabel]="'Update'" [apihitting]="apihitting"
+>
+</app-button>
+<button class="cancel-btn" type="button" (click)="onCancelClick($event)">Cancel</button>
+</div>
 </p-dialog>
+
+
 

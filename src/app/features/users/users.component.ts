@@ -21,9 +21,11 @@ import { UserdataComponent } from './userdata/userdata.component';
 })
 export class UsersComponent implements OnInit {
   userColumn: any[];
+  updateColumn: any[];
+  orderupdatelist: any;
   tableOptions = [{ icon: 'fas fa-plus-circle', label: 'Add', showSelection: false },
-  { icon: 'fas fa-plus-circle', label: 'Export Data', showSelection: false },
-  { icon: 'fas fa-plus-circle', label: 'Bulk Update', showSelection: false },
+  { icon: 'fa fa-download', label: 'Export Data', showSelection: false },
+  { icon: 'fa fa-upload', label: 'Bulk Update', showSelection: false },
   { icon: 'fas fa-plus-circle', label: 'Update Workflow', showSelection: false }
   ]
 
@@ -225,6 +227,56 @@ export class UsersComponent implements OnInit {
 
       },
     ]
+
+
+    this.updateColumn=[
+      // {
+      //   label: 'Employee ID',
+      //   columnKeyLabel: 'empid',
+      //   columnKeyId: 'value',
+      //   filterType: 'input',
+      //   filterKey: 'name',        
+      // },
+      {
+        label: 'Order ID',
+        columnKeyLabel: 'tranaction_id',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name',        
+      },
+      {
+        label: 'Requested by',
+        columnKeyLabel: 'requested_by',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name',        
+      },
+      {
+        label: 'Company',
+        columnKeyLabel: 'company_name',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name',        
+      },
+      {
+        label: 'Type',
+        columnKeyLabel: 'typename',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name',
+        
+      },
+      {
+        label: 'Updated date',
+        columnKeyLabel: 'updated_at',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name',
+        
+      },
+    ]
+
+
   }
 
   initializeForm() {
@@ -455,7 +507,7 @@ export class UsersComponent implements OnInit {
       this.openDialog()
     }
     if (event && event.action == 'Update Workflow') {
-
+      this.displayMayur = true;
       this.getTableData()
     }
   }
@@ -469,7 +521,8 @@ export class UsersComponent implements OnInit {
         (response: any) => {
           console.log('mayur testing', response)
           if (response && response.sc == 1 && response.result && response.result.length) {
-            _.each(response.result, item => {
+            this.orderupdatelist = response.result;
+            _.each(this.orderupdatelist, item => {
               item["typename"] = item.type == 1 ? "Standard" : "Non-Standard";
               item.raised_date = item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
               item.updated_at = item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
@@ -537,7 +590,7 @@ export class UsersComponent implements OnInit {
   }
 
   onCancelClick(event) {
-    this.display = false;
+    this.displayMayur = false;
     this.form.isFormInvalid = false;
     this.form && this.form.newForm && this.form.newForm.reset();
   }
