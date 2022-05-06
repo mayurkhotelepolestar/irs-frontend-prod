@@ -8,7 +8,7 @@ import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.s
 import { MasterService } from 'src/app/core/services/master/master.service';
 import { ExcelService } from 'src/app/core/services/excel/excel.service';
 import * as XLSX from 'xlsx';
-import {MatDialog, MatDialogRef, MAT_DIALOG_DATA} from '@angular/material/dialog';
+import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 // import { IndianCurrency } from 'src/app/shared/pipe/indianCurrency.pipe';
 import { UserdataComponent } from './userdata/userdata.component';
 
@@ -21,86 +21,85 @@ import { UserdataComponent } from './userdata/userdata.component';
 })
 export class UsersComponent implements OnInit {
   userColumn: any[];
-  tableOptions = [{icon: 'fas fa-plus-circle', label: 'Add', showSelection: false },
-  {icon: 'fas fa-plus-circle', label: 'Export Data', showSelection: false },
-  {icon: 'fas fa-plus-circle', label: 'Bulk Update', showSelection: false },
-  {icon: 'fas fa-plus-circle', label: 'Update Workflow', showSelection: false }
-  ]     
-  
+  tableOptions = [{ icon: 'fas fa-plus-circle', label: 'Add', showSelection: false },
+  { icon: 'fas fa-plus-circle', label: 'Export Data', showSelection: false },
+  { icon: 'fas fa-plus-circle', label: 'Bulk Update', showSelection: false },
+  { icon: 'fas fa-plus-circle', label: 'Update Workflow', showSelection: false }
+  ]
+
   formArr: any[];
-  dialogRef:any;
+  dialogRef: any;
   edit: boolean;
-  firstname : any;
+  firstname: any;
   display: boolean;
-  selectedItems:string[];
+  selectedItems: string[];
   apihitting = false
-  @ViewChild('form') form:any;
-  @ViewChild('formMayur') formMayur:any;
+  @ViewChild('form') form: any;
+  @ViewChild('formMayur') formMayur: any;
   userList: any;
   rowData: any;
-  levelList: any=[];
-  companyOptions:any=[];
+  levelList: any = [];
+  companyOptions: any = [];
   dropdownForm: any;
   apihitting2: boolean;
   excelfile;
   toasterService: any;
   apihitting3: boolean;
   exceltest: any;
-  displayMayur:boolean=false;
+  displayMayur: boolean = false;
   data: [][];
-  tabledataAll:any=[];
-  tabledata:any=[];
-  constructor(private globalService:GlobalService,private toaster:ToasterService,private sweetAlert:SweetAlertService, private masterService: MasterService,private excel: ExcelService ,   public dialog: MatDialog) { 
+  tableDataAll: any = [];
+  constructor(private globalService: GlobalService, private toaster: ToasterService, private sweetAlert: SweetAlertService, private masterService: MasterService, private excel: ExcelService, public dialog: MatDialog) {
     this.getColumns();
-    var levelLabel="L";
-    _.each(_.range(10),(item,index)=>{
-      if(item){        
-        this.levelList.push({label:levelLabel+item ,value:item && item.toString()})
+    var levelLabel = "L";
+    _.each(_.range(10), (item, index) => {
+      if (item) {
+        this.levelList.push({ label: levelLabel + item, value: item && item.toString() })
       }
     })
     this.levelList
     this.getUserList().then(
-      val=>{
+      val => {
         this.initializeForm();
-        this.getMasterDropdown('company').then(data=>{
-          data=_.filter(data,item=>{
-            return item.status==1
+        this.getMasterDropdown('company').then(data => {
+          data = _.filter(data, item => {
+            return item.status == 1
           });
-          this.companyOptions=data;
+          this.companyOptions = data;
           let indexCompany = _.findIndex(this.formArr, { control_name: 'company' });
           this.formArr[indexCompany]['options'] = data
         })
-        .catch(err=>err)
+          .catch(err => err)
       }
     )
-    .catch(err=>err);
- 
+      .catch(err => err);
+
   }
 
-  
+
 
   ngOnInit(): void {
-    
+
     this.selectedItems = new Array<string>();
-     
+
   }
 
-  getMasterDropdown(master){
-    return new Promise((resolve,reject)=>{
+  getMasterDropdown(master) {
+    return new Promise((resolve, reject) => {
       this.masterService.getMaster(master).then(
-        (res:any)=>{
+        (res: any) => {
           resolve(res)
         }
       ).catch(
-        (err)=>{
+        (err) => {
           reject()
         }
       )
     })
   }
 
-  getColumns(){
-    this.userColumn=[
+  getColumns() {
+    this.userColumn = [
       // {
       //   label: 'Employee ID',
       //   columnKeyLabel: 'empid',
@@ -113,21 +112,21 @@ export class UsersComponent implements OnInit {
         columnKeyLabel: 'name',
         columnKeyId: 'value',
         filterType: 'input',
-        filterKey: 'name',        
+        filterKey: 'name',
       },
       {
         label: 'Company',
         columnKeyLabel: 'company_name',
         columnKeyId: 'value',
         filterType: 'input',
-        filterKey: 'name',        
+        filterKey: 'name',
       },
       {
         label: 'Contact No.',
         columnKeyLabel: 'contactno',
         columnKeyId: 'value',
         filterType: 'input',
-        filterKey: 'name',        
+        filterKey: 'name',
       },
       {
         label: 'Email',
@@ -135,7 +134,7 @@ export class UsersComponent implements OnInit {
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
-        
+
       },
       {
         label: 'Levels',
@@ -143,7 +142,7 @@ export class UsersComponent implements OnInit {
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
-        
+
       },
       {
         label: 'Role',
@@ -151,15 +150,15 @@ export class UsersComponent implements OnInit {
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
-        
+
       },
       {
         label: 'HOD',
         columnKeyLabel: 'hod_name',
         columnKeyId: 'value',
         filterType: 'input',
-        filterKey: 'name', 
- 
+        filterKey: 'name',
+
       },
       {
         label: 'BU Head',
@@ -167,7 +166,7 @@ export class UsersComponent implements OnInit {
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
-        
+
       },
       {
         label: 'CFO',
@@ -175,7 +174,7 @@ export class UsersComponent implements OnInit {
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
-        
+
       },
       {
         label: 'GCFO',
@@ -183,7 +182,7 @@ export class UsersComponent implements OnInit {
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
-        
+
       },
       {
         label: 'Cost Admin 1',
@@ -191,7 +190,7 @@ export class UsersComponent implements OnInit {
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
-        
+
       },
       {
         label: 'Cost Admin 2',
@@ -199,7 +198,7 @@ export class UsersComponent implements OnInit {
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
-        
+
       },
       {
         label: 'IT-1',
@@ -207,7 +206,7 @@ export class UsersComponent implements OnInit {
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
-        
+
       },
       {
         label: 'IT-2',
@@ -215,7 +214,7 @@ export class UsersComponent implements OnInit {
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
-        
+
       },
       {
         label: 'IT-3',
@@ -223,13 +222,13 @@ export class UsersComponent implements OnInit {
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
-        
+
       },
     ]
   }
 
-  initializeForm(){
-    this.formArr=[
+  initializeForm() {
+    this.formArr = [
       // {
       //   label: 'Employee ID',
       //   placeholder: 'Employee ID',
@@ -253,7 +252,7 @@ export class UsersComponent implements OnInit {
         placeholder: 'Company',
         control_name: 'company',
         inputType: 'single-select',
-        options:[],
+        options: [],
         validations: [Validators.required],
         field_width: 'col-md-3'
       },
@@ -264,14 +263,14 @@ export class UsersComponent implements OnInit {
         inputType: 'number',
         initial_value: null,
         validations: [Validators.required, Validators.pattern(this.globalService.phonePattern)],
-        field_width:'col-md-3'  
+        field_width: 'col-md-3'
       },
       {
         label: 'Email',
         placeholder: 'Email',
         control_name: 'email',
         inputType: 'input',
-        initial_value:null,
+        initial_value: null,
         validations: [Validators.required, Validators.pattern(this.globalService.emailPattern)],
         field_width: 'col-md-3'
       },
@@ -280,8 +279,8 @@ export class UsersComponent implements OnInit {
         placeholder: 'Level',
         control_name: 'level',
         inputType: 'single-select',
-        options:this.levelList,
-        validations: [Validators.required,Validators.min(1),Validators.max(10)],
+        options: this.levelList,
+        validations: [Validators.required, Validators.min(1), Validators.max(10)],
         field_width: 'col-md-3'
       },
       {
@@ -290,7 +289,7 @@ export class UsersComponent implements OnInit {
         control_name: 'role',
         inputType: 'single-select',
         initial_value: '1',
-        options:[{label:'User',value:'2'},{label:'Admin',value:'1'}],
+        options: [{ label: 'User', value: '2' }, { label: 'Admin', value: '1' }],
         validations: [Validators.required],
         field_width: 'col-md-3'
       },
@@ -299,7 +298,7 @@ export class UsersComponent implements OnInit {
         placeholder: 'HOD',
         control_name: 'hod_id',
         inputType: 'single-select',
-        options:_.filter(this.userList,item=>item.status==1),
+        options: _.filter(this.userList, item => item.status == 1),
         validations: [Validators.required],
         field_width: 'col-md-3'
       },
@@ -308,7 +307,7 @@ export class UsersComponent implements OnInit {
         placeholder: 'BU Head',
         control_name: 'bu_id',
         inputType: 'single-select',
-        options:_.filter(this.userList,item=>item.status==1),
+        options: _.filter(this.userList, item => item.status == 1),
         validations: [Validators.required],
         field_width: 'col-md-3'
       },
@@ -318,27 +317,27 @@ export class UsersComponent implements OnInit {
         placeholder: 'CFO',
         control_name: 'cfo_id',
         inputType: 'single-select',
-        options:_.filter(this.userList,item=>item.status==1),
+        options: _.filter(this.userList, item => item.status == 1),
         validations: [Validators.required],
         field_width: 'col-md-3',
-        showClear:true
+        showClear: true
       },
       {
         label: 'GCFO',
         placeholder: 'GCFO',
         control_name: 'gcfo_id',
         inputType: 'single-select',
-        options:_.filter(this.userList,item=>item.status==1),
+        options: _.filter(this.userList, item => item.status == 1),
         validations: [Validators.required],
         field_width: 'col-md-3',
-        showClear:true
+        showClear: true
       },
       {
         label: 'Cost Admin 1',
         placeholder: 'Cost Admin 1',
         control_name: 'cost_admin1_id',
         inputType: 'single-select',
-        options:_.filter(this.userList,item=>item.status==1),
+        options: _.filter(this.userList, item => item.status == 1),
         validations: [Validators.required],
         field_width: 'col-md-3'
       },
@@ -347,7 +346,7 @@ export class UsersComponent implements OnInit {
         placeholder: 'Cost Admin 2',
         control_name: 'cost_admin2_id',
         inputType: 'single-select',
-        options:_.filter(this.userList,item=>item.status==1),
+        options: _.filter(this.userList, item => item.status == 1),
         validations: [Validators.required],
         field_width: 'col-md-3'
       },
@@ -356,7 +355,7 @@ export class UsersComponent implements OnInit {
         placeholder: 'IT-1',
         control_name: 'it_l1_id',
         inputType: 'single-select',
-        options:_.filter(this.userList,item=>item.status==1),
+        options: _.filter(this.userList, item => item.status == 1),
         validations: [Validators.required],
         field_width: 'col-md-3'
       },
@@ -366,7 +365,7 @@ export class UsersComponent implements OnInit {
         placeholder: 'IT-2',
         control_name: 'it_l2_id',
         inputType: 'single-select',
-        options:_.filter(this.userList,item=>item.status==1),
+        options: _.filter(this.userList, item => item.status == 1),
         validations: [Validators.required],
         field_width: 'col-md-3'
       },
@@ -375,7 +374,7 @@ export class UsersComponent implements OnInit {
         placeholder: 'IT-3',
         control_name: 'it_l3_id',
         inputType: 'single-select',
-        options:_.filter(this.userList,item=>item.status==1),
+        options: _.filter(this.userList, item => item.status == 1),
         validations: [Validators.required],
         field_width: 'col-md-3'
       }
@@ -383,142 +382,131 @@ export class UsersComponent implements OnInit {
   }
 
 
-  getUsersId(e:any){
-      if(e.target.checked){
-        console.log( true + 'Checked');
-      }
-      else{
-        console.log( false + 'unched')
-      }
+  getUsersId(e: any) {
+    if (e.target.checked) {
+      console.log(true + 'Checked');
+    }
+    else {
+      console.log(false + 'unched')
+    }
   }
 
- 
- 
-
- openDialog(): void {
-   
-  const dialogRef = this.dialog.open(UserdataComponent, {
-    width: '1000px', height: '550px',
-    
-  });
-
-}
 
 
-onFileChange(evt:any){
-  const target: DataTransfer=<DataTransfer>(evt.target);
-if (target.files.length == 3) throw new Error('Cannot Use Multiple Files');
-const reader: FileReader =new FileReader();
 
-reader.onload = (e:any) => {
- const bstr: string =e.target.result;
- const wb: XLSX.WorkBook = XLSX.read (bstr, {type: 'binary'});
- this.display=true
- const wsname : string =wb.SheetNames[0];
- const ws : XLSX.WorkSheet = wb.Sheets[wsname];
- console.log(ws, "wjhdgeyhdejhdcjgdjechbkecj" )
- this.data = (XLSX.utils.sheet_to_json(ws, {header:1}));
- console.log (this.data , "jnxdjjdjijjfj");
-};
-reader.readAsBinaryString(target.files[0]);
-}
- 
-  onOperationClick(event){
-    
-    let costAdmin1Obj=_.findWhere(this.userList,{email:"johari-vishal@dlf.in"});
+  openDialog(): void {
 
-    let costAdmin2Obj=_.findWhere(this.userList,{email:"tripathy-gyan@dlf.in"});
+    const dialogRef = this.dialog.open(UserdataComponent, {
+      width: '1000px', height: '550px',
 
-    let itHead3Obj=_.findWhere(this.userList,{email:"s-deepankar@dlf.in"});
+    });
 
-    if(!(_.isEmpty(costAdmin1Obj))){
+  }
+
+
+  onFileChange(evt: any) {
+    const target: DataTransfer = <DataTransfer>(evt.target);
+    if (target.files.length == 3) throw new Error('Cannot Use Multiple Files');
+    const reader: FileReader = new FileReader();
+
+    reader.onload = (e: any) => {
+      const bstr: string = e.target.result;
+      const wb: XLSX.WorkBook = XLSX.read(bstr, { type: 'binary' });
+      this.display = true
+      const wsname: string = wb.SheetNames[0];
+      const ws: XLSX.WorkSheet = wb.Sheets[wsname];
+      console.log(ws, "wjhdgeyhdejhdcjgdjechbkecj")
+      this.data = (XLSX.utils.sheet_to_json(ws, { header: 1 }));
+      console.log(this.data, "jnxdjjdjijjfj");
+    };
+    reader.readAsBinaryString(target.files[0]);
+  }
+
+  onOperationClick(event) {
+
+    let costAdmin1Obj = _.findWhere(this.userList, { email: "johari-vishal@dlf.in" });
+
+    let costAdmin2Obj = _.findWhere(this.userList, { email: "tripathy-gyan@dlf.in" });
+
+    let itHead3Obj = _.findWhere(this.userList, { email: "s-deepankar@dlf.in" });
+
+    if (!(_.isEmpty(costAdmin1Obj))) {
       this.form.newForm.controls["cost_admin1_id"].patchValue(costAdmin1Obj.value);
       this.form.newForm.controls["it_l1_id"].patchValue(costAdmin1Obj.value);
     }
-    if(!(_.isEmpty(costAdmin2Obj))){
+    if (!(_.isEmpty(costAdmin2Obj))) {
       this.form.newForm.controls["cost_admin2_id"].patchValue(costAdmin2Obj.value);
       this.form.newForm.controls["it_l2_id"].patchValue(costAdmin2Obj.value);
     }
-    if(!(_.isEmpty(itHead3Obj))){
+    if (!(_.isEmpty(itHead3Obj))) {
       this.form.newForm.controls["it_l3_id"].patchValue(itHead3Obj.value);
     }
-    
-   this.edit = false;
-   if (event && event.action == 'Add') {
-    this.display = true
+
+    this.edit = false;
+    if (event && event.action == 'Add') {
+      this.display = true
+    }
+    if (event && event.action == 'Export Data') {
+
+      this.exportData()
+    }
+    if (event && event.action == 'Bulk Update') {
+
+      this.openDialog()
+    }
+    if (event && event.action == 'Update Workflow') {
+
+      this.getTableData()
+    }
   }
-  if (event && event.action == 'Export Data') {
-    
-    this.exportData()
-  }
-  if (event && event.action == 'Bulk Update') {
-    
-    this.openDialog()
-  }
-  if (event && event.action == 'Update Workflow') {
-    
-    this.displayMayur=true
-  }
-  }
- 
 
 
-  
-  getTableData(status){
-    let obj={status:status};
-    return new Promise((resolve,reject)=>{
-      this.globalService.getRequest('procurement/orders-to-be-update',obj).subscribe(
-      (response:any)=>{ 
-        console.log('mayur testing', response)   
-        if(response && response.sc==1 && response.result && response.result.length){ 
-          _.each(response.result,item =>{
-            item["typename"]=item.type==1?"Standard":"Non-Standard";
-            item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
-            item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
-                    
-        });  
-        if(status)     
-          this.tabledataAll=response.result;
-          
-        else
-          this.tabledata=response.result;
 
+
+  getTableData() {
+    return new Promise((resolve, reject) => {
+      this.globalService.getRequest('procurement/orders-to-be-update').subscribe(
+        (response: any) => {
+          console.log('mayur testing', response)
+          if (response && response.sc == 1 && response.result && response.result.length) {
+            _.each(response.result, item => {
+              item["typename"] = item.type == 1 ? "Standard" : "Non-Standard";
+              item.raised_date = item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
+              item.updated_at = item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+
+              this.tableDataAll.push(item)
+
+            });
+          }
+        },
+        (error: any) => {
+          reject();
         }
-        else 
-        {
-          this.tabledataAll = [];
-          this.tabledata = []
-        }
-        // resolve();
-      },
-      (error:any)=>{
-        reject();
-      }
-    )
-   });
+      )
+    });
   }
 
-  
 
-  onActionClick(event){
+
+  onActionClick(event) {
     if (event && event.action && event.action.label == 'Edit') {
       this.edit = true;
       this.display = true;
       this.rowData = event.rowData
-     event.rowData =  _.omit(event.rowData,'createdAt','updatedAt','password')
-      for(var key in event.rowData){
+      event.rowData = _.omit(event.rowData, 'createdAt', 'updatedAt', 'password')
+      for (var key in event.rowData) {
         event.rowData[key] = event.rowData[key] && event.rowData[key].toString();
       }
-      console.log(event.rowData,this.form,"hhhhh");
-      
+      console.log(event.rowData, this.form, "hhhhh");
+
       setTimeout(() => {
         this.form.newForm.patchValue(event.rowData)
       }, 100);
 
     }
 
-    else if(event && event.action && (event.action.label=='Activate' ||  event.action.label=='Deactivate') ){
-      this.changeStatus(event.rowData,event.action.label)
+    else if (event && event.action && (event.action.label == 'Activate' || event.action.label == 'Deactivate')) {
+      this.changeStatus(event.rowData, event.action.label)
     }
   }
 
@@ -526,166 +514,166 @@ reader.readAsBinaryString(target.files[0]);
     let obj = {
       masterType: 'user',
       id: row && row.id && row.id.toString(),
-      status: type=='Activate'?'1':'2'
+      status: type == 'Activate' ? '1' : '2'
     }
-      this.sweetAlert.confirm('Are you sure you want to '+ type + ' this user?').then(
-        val=>{
-          this.globalService.patchRequest('master/update-status', obj).subscribe(
-            (res: any) => {
-              if (res && res.sc == 1) {
-                this.toaster.showToaster("success",'User ' + type + "d " + " Successfully");
-                this.getUserList().then(
-                  val=>{
-                    this.initializeForm();
-                    let indexCompany = _.findIndex(this.formArr, { control_name: 'company' });
-                    this.formArr[indexCompany]['options'] = this.companyOptions
-                  }
-                )
-                .catch(err=>err)
-        }
-      }
-      )
-  })
-}
+    this.sweetAlert.confirm('Are you sure you want to ' + type + ' this user?').then(
+      val => {
+        this.globalService.patchRequest('master/update-status', obj).subscribe(
+          (res: any) => {
+            if (res && res.sc == 1) {
+              this.toaster.showToaster("success", 'User ' + type + "d " + " Successfully");
+              this.getUserList().then(
+                val => {
+                  this.initializeForm();
+                  let indexCompany = _.findIndex(this.formArr, { control_name: 'company' });
+                  this.formArr[indexCompany]['options'] = this.companyOptions
+                }
+              )
+                .catch(err => err)
+            }
+          }
+        )
+      })
+  }
 
-  onCancelClick(event){
+  onCancelClick(event) {
     this.display = false;
     this.form.isFormInvalid = false;
     this.form && this.form.newForm && this.form.newForm.reset();
   }
 
 
-  
-  addUser(event){
-    if(this.form && this.form.newForm && this.form.newForm.valid){
+
+  addUser(event) {
+    if (this.form && this.form.newForm && this.form.newForm.valid) {
       this.apihitting = true;
       this.form.isFormInvalid = false;
-      this.form.newForm ? this.form.newForm.value['level'] = +this.form.newForm.value['level']:'';
-      this.globalService.postRequest('master/create-user',this.form.newForm && this.form.newForm.value).subscribe(
-        (res:any)=>{
+      this.form.newForm ? this.form.newForm.value['level'] = +this.form.newForm.value['level'] : '';
+      this.globalService.postRequest('master/create-user', this.form.newForm && this.form.newForm.value).subscribe(
+        (res: any) => {
           this.apihitting = false;
-          if(res && res.sc==1){
-            this.toaster.showToaster('success',"User added successfully");
+          if (res && res.sc == 1) {
+            this.toaster.showToaster('success', "User added successfully");
             this.display = false;
-            this.getUserList().then(val=>{
+            this.getUserList().then(val => {
               this.initializeForm();
               let indexCompany = _.findIndex(this.formArr, { control_name: 'company' });
-                    this.formArr[indexCompany]['options'] = this.companyOptions
+              this.formArr[indexCompany]['options'] = this.companyOptions
             })
-            .catch(err=>err);
+              .catch(err => err);
           }
         },
-        err=>this.apihitting = false
+        err => this.apihitting = false
       )
     }
-    else{
+    else {
       this.form.isFormInvalid = true;
     }
   }
 
-  
-  exportData(){
-    this.apihitting=true;
-    let obj= null;
-    
-    return new Promise<void>((resolve,reject)=>{
-      this.globalService.getRequest('master/get-users',obj).subscribe(
-      (response:any)=>{  
-        this.apihitting=false;
-        var exportItemList = [];
-        if(response && response.sc==1 && response.result && response.result.length){ 
-          _.each(response.result,item =>{
-            var tempItem = {
-              name :item.name,
-              company_name: item.company_name,
-              contactno:item.contactno,
-              email : item.email,
-              level: item.level,
-              role:item.role,
-              hod_name:item.hod_email,
-              bu_name :item.bu_email,
-              cfo_name:item.cfo_email,
-              gcfo_name:item.gcfo_email,
-              cost_admin1_name:item.cost_admin1_email,
-              cost_admin2_name: item.cost_admin2_email,
-              it_l1_name:item.it_l1_email,
-              it_l2_name:item.it_l2_email,
-              it_l3_name:item.it_l3_email,
-           
-            }
-            exportItemList.push(tempItem); 
-         });  
-        this.excel.exportAsExcelFile(exportItemList, "File");
-        console.log(response.result)
-        // this.tabledataOrder=response.result;
+
+  exportData() {
+    this.apihitting = true;
+    let obj = null;
+
+    return new Promise<void>((resolve, reject) => {
+      this.globalService.getRequest('master/get-users', obj).subscribe(
+        (response: any) => {
+          this.apihitting = false;
+          var exportItemList = [];
+          if (response && response.sc == 1 && response.result && response.result.length) {
+            _.each(response.result, item => {
+              var tempItem = {
+                name: item.name,
+                company_name: item.company_name,
+                contactno: item.contactno,
+                email: item.email,
+                level: item.level,
+                role: item.role,
+                hod_name: item.hod_email,
+                bu_name: item.bu_email,
+                cfo_name: item.cfo_email,
+                gcfo_name: item.gcfo_email,
+                cost_admin1_name: item.cost_admin1_email,
+                cost_admin2_name: item.cost_admin2_email,
+                it_l1_name: item.it_l1_email,
+                it_l2_name: item.it_l2_email,
+                it_l3_name: item.it_l3_email,
+
+              }
+              exportItemList.push(tempItem);
+            });
+            this.excel.exportAsExcelFile(exportItemList, "File");
+            console.log(response.result)
+            // this.tabledataOrder=response.result;
+          }
+          else {
+            this.toasterService.showToaster('error', 'No records found');
+            this.apihitting = false;
+          }
+
+          resolve();
+        },
+        (error: any) => {
+          reject();
         }
-        else{
-          this.toasterService.showToaster('error','No records found');
-          this.apihitting=false;
-        }
-        
-        resolve();
-      },
-      (error:any)=>{
-        reject();
-      }
-    )
-   });    
-    
+      )
+    });
+
   }
-  editUser(event){
-    if(this.form && this.form.newForm && this.form.newForm.valid){
+  editUser(event) {
+    if (this.form && this.form.newForm && this.form.newForm.valid) {
       this.apihitting = true;
       this.form.isFormInvalid = false;
       let obj = this.form.newForm && this.form.newForm.value;
       obj['id'] = this.rowData && this.rowData.id;
       obj['masterType'] = 'user'
-      this.globalService.putRequest('master/update',obj).subscribe(
-        (res:any)=>{
+      this.globalService.putRequest('master/update', obj).subscribe(
+        (res: any) => {
           this.apihitting = false;
-          if(res && res.sc==1){
-            this.toaster.showToaster('success',"User edited successfully");
+          if (res && res.sc == 1) {
+            this.toaster.showToaster('success', "User edited successfully");
             this.display = false;
-            this.getUserList().then(val=>{
+            this.getUserList().then(val => {
               this.initializeForm();
               let indexCompany = _.findIndex(this.formArr, { control_name: 'company' });
-                    this.formArr[indexCompany]['options'] = this.companyOptions
+              this.formArr[indexCompany]['options'] = this.companyOptions
             })
-            .catch(err=>err);
+              .catch(err => err);
           }
         },
-        err=>this.apihitting = false
+        err => this.apihitting = false
       )
     }
-    else{
+    else {
       this.form.isFormInvalid = true;
     }
   }
 
 
-  getUserList(){
-   return new Promise((resolve,reject)=>{
-    this.globalService.getRequest('master/get-users').subscribe(
-      (res:any)=>{
-        console.log('mayur api', res)
-        if(res.sc==1){
-          
-         this.userList = res.result;
-        _.each(this.userList,item=>{
-          item.label = item.name + " " + '('+ item.email+')';
-          item.value = item.id && item.id.toString()
-          item.rolename = item.role==1?'Admin':'User';
-          item.status==1?item.isColorBlocked = 0:item.isColorBlocked=1;
-          item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Deactivate',color:'#e89da2'}, { icon: 'fas fa-edit', label: 'Edit' ,color:'#72b5b7'}] : [{ icon: 'fa fa-check-circle', label: 'Activate',color:'#94d3ac' }];
-          resolve(this.userList);
-        }) 
-      }
-    },
-    err=>{
-      reject()
-    }
-    )
-   })
+  getUserList() {
+    return new Promise((resolve, reject) => {
+      this.globalService.getRequest('master/get-users').subscribe(
+        (res: any) => {
+          console.log('mayur api', res)
+          if (res.sc == 1) {
+
+            this.userList = res.result;
+            _.each(this.userList, item => {
+              item.label = item.name + " " + '(' + item.email + ')';
+              item.value = item.id && item.id.toString()
+              item.rolename = item.role == 1 ? 'Admin' : 'User';
+              item.status == 1 ? item.isColorBlocked = 0 : item.isColorBlocked = 1;
+              item.actionOptions = item.status == 1 ? [{ icon: 'fa fa-times-circle', label: 'Deactivate', color: '#e89da2' }, { icon: 'fas fa-edit', label: 'Edit', color: '#72b5b7' }] : [{ icon: 'fa fa-check-circle', label: 'Activate', color: '#94d3ac' }];
+              resolve(this.userList);
+            })
+          }
+        },
+        err => {
+          reject()
+        }
+      )
+    })
   }
 
 }

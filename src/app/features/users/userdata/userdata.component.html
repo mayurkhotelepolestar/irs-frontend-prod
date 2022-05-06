@@ -1,6 +1,6 @@
 
 <div class="custom-close">
-    <div class="sticky">
+    <div class="sticky" *ngIf="beforeUpdate">
         <div class="col-md-12">
                 <div class="fileUpload2"  style="overflow: hidden;">
                   <span><i class="fas fa-plus"></i></span>
@@ -16,7 +16,7 @@
     <table table-responsive *ngIf="this.data.length"> 
         <tbody>
             <tr> 
-                <th> <input type="checkbox" (change)="bulk($event ,this.data)"></th>
+                <th *ngIf="beforeUpdate" > <input type="checkbox" [checked]="isAllChecked" (change)="bulk($event ,this.data)"></th>
                 <th>Name</th>
                 <th>Company</th>
                 <th>Contact</th>
@@ -36,52 +36,52 @@
             
             <tr *ngFor="let row of data ; let i=index">	
                 
-                <td> <input type="checkbox" [checked]="row.IsSelected" style="text-align: center;" (change)="getProoduct($event,row)"> </td> 
+                <td *ngIf="beforeUpdate"> <input type="checkbox" [checked]="row.isChecked" style="text-align: center;" (change)="toggelCheck($event,row)"> </td> 
                 
                 <td>
                     {{row.name}}
                 </td>
                 <td>
-                    {{row.company}
+                    {{row.company}}
                 </td>
                 <td>
-                    {{row[2]}}
+                    {{row.contact}}
                 </td>
                 <td>
-                    {{row[3]}}
+                    {{row.email}}
                 </td>
                 <td>
-                    {{row[4]}}
+                    {{row.level}}
                 </td>
                 <td>
-                    {{row[5]}} 
+                    {{row.role == 1 ? 'Admin' : 'User'}} 
                 </td>
                 <td>
-                    {{row[6]}}
+                    {{row.hod_email}}
                 </td>
                 <td>
-                    {{row[7]}}
+                    {{row.bu_head_email}}
                 </td>
                 <td>
-                    {{row[8]}}
+                    {{row.cfo_email}}
                 </td>
                 <td>
-                    {{row[9]}}
+                    {{row.gcfo_email}}
                 </td>
                 <td>
-                    {{row[10]}}
+                    {{row.cost_admin1_email}}
                 </td>
                 <td>
-                    {{row[11]}}
+                    {{row.cost_admin2_email}}
                 </td>
                 <td>
-                    {{row[12]}}
+                    {{row.it1_email}}
                 </td>
                 <td>
-                    {{row[13]}}
+                    {{row.it1_email}}
                 </td>
                 <td>
-                    {{row[14]}}
+                    {{row.it1_email}}
                 </td>
               
             </tr>
@@ -91,7 +91,7 @@
 
   
 <div class="custom-btn">
-    <app-button *ngIf="this.data.length" class="form-btn" [btnLabel]="'Update'" [class.spinner]="loading" 
+    <app-button *ngIf="this.data.length && beforeUpdate" class="form-btn" [btnLabel]="'Update'" [class.spinner]="loading" 
     (click)="onupdateClick($event)">
     </app-button>
     <button  class="cancel-btn" type="button" (click)="closeall()" >Cancel</button>
