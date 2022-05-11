@@ -12,9 +12,9 @@
         </div>
     </div>
     
-<div class="headerfixed" >
-    <table table-responsive *ngIf="this.data.length"> 
-        <tbody>
+<div [ngClass]="beforeUpdate ? 'tablesizebefore' : 'tablesizeafter'"  >
+    <table [ngClass]="beforeUpdate ? 'content-table' : 'conten'"  *ngIf="this.data.length"> 
+        <tbody class="myDIV">
             <tr> 
                 <th *ngIf="beforeUpdate" > <input type="checkbox" [checked]="isAllChecked" (change)="bulk($event ,this.data)"></th>
                 <th>Name</th>
@@ -34,14 +34,14 @@
                 <th>IT 3</th>
             </tr>
             
-            <tr *ngFor="let row of data ; let i=index">	
+            <tr   [ngStyle]="{'background-color' : row.hasUpdated == true ? 'Green':'white'}" *ngFor="let row of data ; let i=index">	
                 
-                <td *ngIf="beforeUpdate"> <input type="checkbox" [checked]="row.isChecked" style="text-align: center;" (change)="toggelCheck($event,row)"> </td> 
+                <td   *ngIf="beforeUpdate"> <input type="checkbox" [checked]="row.isChecked" style="text-align: center;" (change)="toggelCheck($event,row)"> </td> 
                 
-                <td>
+                <td >
                     {{row.name}}
                 </td>
-                <td>
+                <td class="company">
                     {{row.company}}
                 </td>
                 <td>
@@ -83,7 +83,7 @@
                 <td>
                     {{row.it1_email}}
                 </td>
-              
+             
             </tr>
            </tbody>
     </table>
@@ -94,13 +94,9 @@
     <app-button *ngIf="this.data.length && beforeUpdate" class="form-btn" [btnLabel]="'Update'" [class.spinner]="loading" 
     (click)="onupdateClick($event)">
     </app-button>
-    <button  class="cancel-btn" type="button" (click)="closeall()" >Cancel</button>
+    <button *ngIf="!beforeUpdate" class="cancel-btn" type="button" (click)="reloadpage();" >Close</button>
+    <button  *ngIf="beforeUpdate"  class="cancel-btn" type="button" (click)="closeall()" >Cancel</button>
+    
     
 </div>
 
-    
-
-
- 
-
- 

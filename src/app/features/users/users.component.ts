@@ -449,7 +449,7 @@ export class UsersComponent implements OnInit {
   openDialog(): void {
 
     const dialogRef = this.dialog.open(UserdataComponent, {
-      width: '1000px', height: '550px',
+      width: '1000px', height: '545px',
 
     });
 
@@ -588,7 +588,9 @@ export class UsersComponent implements OnInit {
         )
       })
   }
-
+  onupdateclick(){
+    
+  }
   onCancelClick(event) {
     this.displayMayur = false;
     this.form.isFormInvalid = false;

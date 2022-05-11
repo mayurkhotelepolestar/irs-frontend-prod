@@ -13,6 +13,7 @@ import * as _ from 'underscore';
 })
 export class UserdataComponent implements OnInit {
   data = Array();
+  apiresponse = Array();
   collection: any;
   loading = false;
   display : boolean;
@@ -104,7 +105,11 @@ onCheckboxChange(e) {
      website.removeAt(index);
   }
 }
-
+  
+reloadpage(){
+  window.location.reload();
+  this.toaster.showToaster('success', "User Updated successfully"); 
+}
 
 
   onFileChange(evt:any){
@@ -144,14 +149,39 @@ onCheckboxChange(e) {
     isChecked: false
  }
  console.log ( tempitem , "jnxdjjdjijjfj");
+
  
+
  this.data.push(tempitem);
     });
 }
     // console.log ( obj , "jnxdjjdjijjfj");
 
  };
+  
  reader.readAsBinaryString(target.files[0]);
+ let apiresponse;
+ this.globalService.getRequest('master/get-users').subscribe(
+  (res: any) => {
+    console.log('response checking' , res)
+     if (res ){
+       apiresponse=res.result
+     }
+    console.log('mayur api',apiresponse) 
+
+  },
+  
+);
+  this.data=this.data.filter(user=>{
+    let userfinal;
+    for(let i=1; i<=apiresponse.length; i++){
+      if(apiresponse[i].email=user.email){
+        userfinal=apiresponse;
+        break
+      }
+    }
+    
+  })
  }
  
 }

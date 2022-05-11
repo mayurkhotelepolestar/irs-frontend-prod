@@ -1,27 +1,41 @@
-table {
-    border: 1px solid;
-    width: inherit;
-    
-  }  
-  th{
-      border: 1px solid;
-      text-align: center;
-      background-color: 
-      #1a74d4;
-      color: white;
-      padding-left:5px;
-      width: 300px;
-      padding-right: 5px;
-      font-size: 15px;
-  } 
-  td {
-      size: 10px;
-      border: 1px solid;
-    width: inherit;
-    font-size: 15px;
-    padding: 2px;
-    text-align: center;
-  }
+// ::ng-deep .content-table {
+//   border: 1px solid;
+//   padding-top: 200px;
+//   border-collapse: collapse;
+
+//   table-layout: auto;
+//   text-indent: initial;
+//   border-spacing: 2px;
+  
+// }   
+::ng-deep .conten {
+  border: 1px solid;
+  padding-top: 200px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-indent: initial;
+  border-spacing: 2px;
+  height:100px;
+}   
+::ng-deep th{
+  border: 1px solid;
+  
+  background-color: 
+  #1a74d4;
+  color: white;
+  padding:5px;
+  width: 300px;
+  font-size: 15px;
+} 
+::ng-deep td {
+  border: 1px solid;
+width: inherit;
+font-size: 13px; 
+padding: 6px 8px !important;
+text-overflow: ellipsis !important;
+white-space: nowrap !important;
+font-family: "Open Sans", "Helvetica Neue", sans-serif;
+}
   div.sticky{
     position: -webkit-sticky;
     position: sticky;
@@ -31,9 +45,13 @@ table {
     font-size: 20px;
     width: 100%;
   }
-  .headerfixed {
+ ::ng-deep .tablesizebefore {
     overflow-y: auto;
       height: 300px;
+  }
+  ::ng-deep .tablesizeafter {
+    overflow-y: auto;
+      height: 400px;
   }
   .headerfixed th {
     position: sticky;
