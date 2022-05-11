@@ -78,12 +78,12 @@ table, th, td {
 
 <!-- Dialog box for 'Update Workflow' button -->
 <p-dialog class="custom-close" [blockScroll]=false [(visible)]="displayMayur" header="Update Workflow" [modal]="true" [responsive]="true"
-    [style]="{width: '1000px', minWidth: '200px'}"  [contentStyle]="{'max-height':'350px'}" (onHide)="displayMayur=false">
+    [style]="{width: '1000px', minWidth: '200px'}"  [contentStyle]="{'max-height':'800px'}" (onHide)="displayMayur=false">
     <app-dynamic-table id="tblNew"  [columns]="updateColumn"  [data]="orderupdatelist"
  (onOperationClick)="onOperationClick($event)"  [isPaginator]="false"
 (onActionClick)="onActionClick($event)" [isRowWiseActionOptions]="false"  [isFilterRow]="false"></app-dynamic-table>
 <div class="buttonstyle">
-  <app-button class="form-btn" [btnLabel]="'Update'" [apihitting]="apihitting"
+  <app-button class="form-btn" [btnLabel]="'Update'" (click)="onupdateworkflow($event)" [apihitting]="apihitting"
 >
 </app-button>
 <button class="cancel-btn" type="button" (click)="onCancelClick($event)">Cancel</button>

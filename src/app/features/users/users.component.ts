@@ -705,7 +705,22 @@ export class UsersComponent implements OnInit {
     }
   }
 
-
+  onupdateworkflow(e:any){
+    let obj=null;
+    this.globalService.putRequest('procurment/update-approver' , obj).subscribe(
+      
+      (res: any) => {
+        console.log('mayur  update api', res)
+        if (res && res.sc == 1) {
+        
+          window.location.reload();
+          this.toaster.showToaster('success', "User Updated successfully");
+         
+          
+        }
+      }
+    )
+  }
   getUserList() {
     return new Promise((resolve, reject) => {
       this.globalService.getRequest('master/get-users').subscribe(
