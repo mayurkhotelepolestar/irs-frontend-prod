@@ -153,11 +153,11 @@ reloadpage(){
  
 
  this.data.push(tempitem);
-    });
+});
 }
-    // console.log ( obj , "jnxdjjdjijjfj");
 
- };
+};
+console.log ( this.data , "jnxdjjdhdbcdbchjedbcfjhbchjijjfj");
   
  reader.readAsBinaryString(target.files[0]);
  let apiresponse;
@@ -172,16 +172,25 @@ reloadpage(){
   },
   
 );
-  this.data=this.data.filter(user=>{
-    let userfinal;
-    for(let i=1; i<=apiresponse.length; i++){
-      if(apiresponse[i].email=user.email){
-        userfinal=apiresponse;
-        break
-      }
-    }
+   this.data=this.data.filter(user=>{
+   let userfinal;
+   for(let i=1; i<=apiresponse.length; i++){
+     if(apiresponse[i].email=user.email){
+       userfinal=apiresponse;
+       console.log('userfinal',userfinal)
+       break
+     }
+   }
     
+ })
+
+  let changed = this.data.filter( function( p, idx ) {
+    return Object.keys(p).some( function( prop ) {
+      return p[prop] !== apiresponse[idx][prop];
+    })
   })
+  
+  console.log(changed)
  }
  
 }
