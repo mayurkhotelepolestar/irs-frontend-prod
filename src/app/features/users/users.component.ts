@@ -707,14 +707,14 @@ export class UsersComponent implements OnInit {
 
   onupdateworkflow(e:any){
     let obj=null;
-    this.globalService.putRequest('procurment/update-approver' , obj).subscribe(
+    this.globalService.putRequest('procurement/update-approver' , obj).subscribe(
       
       (res: any) => {
         console.log('mayur  update api', res)
         if (res && res.sc == 1) {
         
           window.location.reload();
-          this.toaster.showToaster('success', "User Updated successfully");
+          this.toaster.showToaster('success', "Appover Updated successfully");
          
           
         }

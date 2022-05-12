@@ -117,6 +117,7 @@ reloadpage(){
   if (target.files.length == 3) throw new Error('Cannot Use Multiple Files');
   const reader: FileReader =new FileReader();
  this.beforeUpdate = true;
+ const excelData = [];
  reader.onload = (e:any) => {
    const bstr: string =e.target.result;
    const wb: XLSX.WorkBook = XLSX.read (bstr, {type: 'binary'});
@@ -127,7 +128,6 @@ reloadpage(){
    
    const data = (XLSX.utils.sheet_to_json(ws, {header:1, range: 1}));
 
-   console.log(data, 'bdjbcbjbchujddhocfhu')
    if(data){
     _.each(data ,item =>{
     var  tempitem ={
@@ -148,49 +148,61 @@ reloadpage(){
     it3_email:item[14],
     isChecked: false
  }
- console.log ( tempitem , "jnxdjjdjijjfj");
 
- 
-
- this.data.push(tempitem);
+ excelData.push(tempitem);
 });
 }
 
 };
-console.log ( this.data , "jnxdjjdhdbcdbchjedbcfjhbchjijjfj");
   
  reader.readAsBinaryString(target.files[0]);
- let apiresponse;
  this.globalService.getRequest('master/get-users').subscribe(
   (res: any) => {
     console.log('response checking' , res)
      if (res ){
-       apiresponse=res.result
-     }
-    console.log('mayur api',apiresponse) 
-
-  },
-  
-);
-   this.data=this.data.filter(user=>{
-   let userfinal;
-   for(let i=1; i<=apiresponse.length; i++){
-     if(apiresponse[i].email=user.email){
-       userfinal=apiresponse;
-       console.log('userfinal',userfinal)
-       break
-     }
-   }
+       const apiresponse = res.result;
+       this.data = excelData.filter( function( u, idx ) {
+        let index = -1;
+        for(let i = 0; i < apiresponse.length; i++){
+          if(apiresponse[i].email == u.email){
+            index = i;
+            break;
+          }
+        }
     
- })
+        const user = apiresponse[index];
+    
+        if(user){
+          console.log('Checkk---------------',u.name,'---',user.name)
+          return (
+               u.name != user.name
+            || u.company != user.company_name
+            || u.contact != user.contactno
+            || u.email != user.email
+            || u.level != user.level
+            || u.role != user.role
+            || u.hod_email != user.hod_email
+            || u.bu_head_email != user.bu_email
+            || u.cfo_email != user.cfo_email
+            || u.gcfo_email != user.gcfo_email
+            || u.cost_admin1_email !=  user.cost_admin1_email
+            || u.cost_admin2_email !=  user.cost_admin2_email
+            || u.it1_email !=  user.it_l1_email
+            || u.it2_email !=  user.it_l2_email
+            || u.it3_email != user.it_l3_email
+          )
+        }
+    
+        return false;
+      });
+     }
 
-  let changed = this.data.filter( function( p, idx ) {
-    return Object.keys(p).some( function( prop ) {
-      return p[prop] !== apiresponse[idx][prop];
-    })
-  })
+  });
+
   
-  console.log(changed)
+  
+  // this.data = changed;
+  // console.log(changed)
  }
  
 }
