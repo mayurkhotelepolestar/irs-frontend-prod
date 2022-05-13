@@ -8,15 +8,17 @@
                    <h6 style="overflow: hidden;">
                     Browse/click on plus button to upload
                   </h6>
+                  <h4 *ngIf="!data?.length" style="color: red; font-weight:bold ;margin-top: 20px;">No Updates Available</h4>
                 </div>
         </div>
     </div>
     
+    
 <div [ngClass]="beforeUpdate ? 'tablesizebefore' : 'tablesizeafter'"  >
-    <table [ngClass]="beforeUpdate ? 'content-table' : 'conten'"  *ngIf="this.data.length"> 
+    <table [ngClass]="beforeUpdate ? 'content-table' : 'conten'"  *ngIf="data?.length"> 
         <tbody class="myDIV">
             <tr> 
-                <th *ngIf="beforeUpdate" > <input type="checkbox" [checked]="isAllChecked" (change)="bulk($event ,this.data)"></th>
+                <th *ngIf="beforeUpdate" > <input type="checkbox" [checked]="isAllChecked" (change)="bulk($event ,data)"></th>
                 <th>Name</th>
                 <th>Company</th>
                 <th>Contact</th>
@@ -94,9 +96,7 @@
     <app-button *ngIf="this.data.length && beforeUpdate" class="form-btn" [btnLabel]="'Update'" [class.spinner]="loading" 
     (click)="onupdateClick($event)">
     </app-button>
-    <button *ngIf="!beforeUpdate" class="cancel-btn" type="button" (click)="reloadpage();" >Close</button>
-    <button  *ngIf="beforeUpdate"  class="cancel-btn" type="button" (click)="closeall()" >Cancel</button>
-    
-    
+    <button *ngIf="!beforeUpdate"   class="cancel-btn" type="button" (click)="reloadpage();" >Close</button>
+    <button  *ngIf="beforeUpdate"   class="cancel-btn" type="button" (click)="closeall()" >Cancel</button>
 </div>
 

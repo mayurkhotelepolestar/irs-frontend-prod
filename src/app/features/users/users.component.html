@@ -83,10 +83,10 @@ table, th, td {
  (onOperationClick)="onOperationClick($event)"  [isPaginator]="false"
 (onActionClick)="onActionClick($event)" [isRowWiseActionOptions]="false"  [isFilterRow]="false"></app-dynamic-table>
 <div class="buttonstyle">
-  <app-button class="form-btn" [btnLabel]="'Update'" (click)="onupdateworkflow($event)" [apihitting]="apihitting"
+  <app-button class="form-btn" *ngIf="orderupdatelist"  [btnLabel]="'Update'" (click)="onupdateworkflow($event)" [apihitting]="apihitting"
 >
 </app-button>
-<button class="cancel-btn" type="button" (click)="onCancelClick($event)">Cancel</button>
+<button class="cancel-btn" ngClass=""  type="button" (click)="onCancelClick($event)">Cancel</button>
 </div>
 </p-dialog>
 

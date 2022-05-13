@@ -34,6 +34,7 @@ export class UsersComponent implements OnInit {
   edit: boolean;
   firstname: any;
   display: boolean;
+  beforeupdate: boolean;
   selectedItems: string[];
   apihitting = false
   @ViewChild('form') form: any;
@@ -447,12 +448,10 @@ export class UsersComponent implements OnInit {
 
 
   openDialog(): void {
-
     const dialogRef = this.dialog.open(UserdataComponent, {
-      width: '1000px', height: '545px',
+      width: '1000px', height: '550px',
 
     });
-
   }
 
 
@@ -592,6 +591,7 @@ export class UsersComponent implements OnInit {
     
   }
   onCancelClick(event) {
+    console.log('mayur',event)
     this.displayMayur = false;
     this.form.isFormInvalid = false;
     this.form && this.form.newForm && this.form.newForm.reset();
@@ -706,17 +706,16 @@ export class UsersComponent implements OnInit {
   }
 
   onupdateworkflow(e:any){
+    console.log('mayur')
     let obj=null;
     this.globalService.putRequest('procurement/update-approver' , obj).subscribe(
       
       (res: any) => {
         console.log('mayur  update api', res)
         if (res && res.sc == 1) {
-        
+          this.beforeupdate=true;
           window.location.reload();
-          this.toaster.showToaster('success', "Appover Updated successfully");
-         
-          
+          this.toaster.showToaster('success', "Appover Updated successfully");   
         }
       }
     )

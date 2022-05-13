@@ -6,6 +6,7 @@ import { FormBuilder,FormGroup, FormArray, FormControl,Validators } from '@angul
 import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
 import {MatDialogRef} from '@angular/material'
 import * as _ from 'underscore';
+
 @Component({
   selector: 'app-userdata',
   templateUrl: './userdata.component.html',
@@ -191,8 +192,9 @@ reloadpage(){
             || u.it2_email !=  user.it_l2_email
             || u.it3_email != user.it_l3_email
           )
+        }else if (res=0){
+          this.beforeUpdate= true;
         }
-    
         return false;
       });
      }

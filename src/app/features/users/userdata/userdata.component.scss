@@ -1,13 +1,13 @@
-// ::ng-deep .content-table {
-//   border: 1px solid;
-//   padding-top: 200px;
-//   border-collapse: collapse;
-
-//   table-layout: auto;
-//   text-indent: initial;
-//   border-spacing: 2px;
-  
-// }   
+ ::ng-deep .btn-update {
+  margin-top: -200px;
+  position: fixed;
+            left: 1200px;
+            bottom: 3;
+          
+            color: white;
+            text-align: center;
+   color: red;
+ }   
 ::ng-deep .conten {
   border: 1px solid;
   padding-top: 200px;
@@ -25,7 +25,7 @@
   color: white;
   padding:5px;
   width: 300px;
-  font-size: 15px;
+  font-size: 13px;
 } 
 ::ng-deep td {
   border: 1px solid;

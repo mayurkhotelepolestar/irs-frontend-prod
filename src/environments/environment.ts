@@ -5,8 +5,8 @@
 export const environment = {
   production: false,
   // apiUrl: 'https://f21f-59-99-145-160.ngrok.io/dlf-procurement/v1/'
-    // apiUrl: 'https://approvalsqa.dlf.in/webapi/dlf-procurement/v1/'
-  apiUrl: 'http://localhost:3000/dlf-procurement/v1/'
+    //  apiUrl: 'https://approvalsqa.dlf.in/webapi/dlf-procurement/v1/'
+  apiUrl: 'https://20e9-59-99-147-127.ngrok.io/dlf-procurement/v1/'
 
 };
 
