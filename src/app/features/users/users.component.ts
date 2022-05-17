@@ -449,8 +449,7 @@ export class UsersComponent implements OnInit {
 
   openDialog(): void {
     const dialogRef = this.dialog.open(UserdataComponent, {
-      width: '1000px', height: '550px',
-
+      width: '1000px', height: '570px',
     });
   }
 
@@ -618,7 +617,7 @@ export class UsersComponent implements OnInit {
               .catch(err => err);
           }
         },
-        err => this.apihitting = false
+        
       )
     }
     else {
@@ -644,7 +643,7 @@ export class UsersComponent implements OnInit {
                 contactno: item.contactno,
                 email: item.email,
                 level: item.level,
-                role: item.role,
+                role: item.role == 1 ? 'Admin' : 'User',
                 hod_name: item.hod_email,
                 bu_name: item.bu_email,
                 cfo_name: item.cfo_email,

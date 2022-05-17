@@ -8,13 +8,14 @@
                    <h6 style="overflow: hidden;">
                     Browse/click on plus button to upload
                   </h6>
+                  
                   <h4 *ngIf="!data?.length" style="color: red; font-weight:bold ;margin-top: 20px;">No Updates Available</h4>
                 </div>
         </div>
     </div>
     
     
-<div [ngClass]="beforeUpdate ? 'tablesizebefore' : 'tablesizeafter'"  >
+<div [ngClass]="beforeUpdate ? 'tablesizebefore' : 'tablesizeafter'">
     <table [ngClass]="beforeUpdate ? 'content-table' : 'conten'"  *ngIf="data?.length"> 
         <tbody class="myDIV">
             <tr> 
@@ -36,53 +37,53 @@
                 <th>IT 3</th>
             </tr>
             
-            <tr   [ngStyle]="{'background-color' : row.hasUpdated == true ? 'Green':'white'}" *ngFor="let row of data ; let i=index">	
+            <tr   [ngStyle]="{'background-color' : row.hasUpdated == false ? '#ec8e96':'white'}" *ngFor="let row of data ; let i=index">	
                 
-                <td   *ngIf="beforeUpdate"> <input type="checkbox" [checked]="row.isChecked" style="text-align: center;" (change)="toggelCheck($event,row)"> </td> 
+                <td  *ngIf="beforeUpdate"> <input type="checkbox" [checked]="row.isChecked" style="text-align: center;" (change)="toggelCheck($event,row)"> </td> 
                 
-                <td >
-                    {{row.name}}
+                <td  pTooltip="{{row.remark}}"  >
+                    {{row?.name}}
                 </td>
-                <td class="company">
+                <td class="company"  pTooltip="{{row.remark}}">
                     {{row.company}}
                 </td>
-                <td>
+                <td  pTooltip="{{row.remark}}">
                     {{row.contact}}
                 </td>
-                <td>
+                <td  pTooltip="{{row.remark}}">
                     {{row.email}}
                 </td>
-                <td>
+                <td  pTooltip="{{row.remark}}">
                     {{row.level}}
                 </td>
-                <td>
-                    {{row.role == 1 ? 'Admin' : 'User'}} 
+                <td  pTooltip="{{row.remark}}">
+                    {{row.role}} 
                 </td>
-                <td>
+                <td  pTooltip="{{row.remark}}">
                     {{row.hod_email}}
                 </td>
-                <td>
+                <td  pTooltip="{{row.remark}}">
                     {{row.bu_head_email}}
                 </td>
-                <td>
+                <td  pTooltip="{{row.remark}}">
                     {{row.cfo_email}}
                 </td>
-                <td>
+                <td  pTooltip="{{row.remark}}">
                     {{row.gcfo_email}}
                 </td>
-                <td>
+                <td  pTooltip="{{row.remark}}">
                     {{row.cost_admin1_email}}
                 </td>
-                <td>
+                <td  pTooltip="{{row.remark}}">
                     {{row.cost_admin2_email}}
                 </td>
-                <td>
+                <td  pTooltip="{{row.remark}}">
                     {{row.it1_email}}
                 </td>
-                <td>
+                <td  pTooltip="{{row.remark}}">
                     {{row.it1_email}}
                 </td>
-                <td>
+                <td  pTooltip="{{row.remark}}">
                     {{row.it1_email}}
                 </td>
              
@@ -93,10 +94,9 @@
 
   
 <div class="custom-btn">
-    <app-button *ngIf="this.data.length && beforeUpdate" class="form-btn" [btnLabel]="'Update'" [class.spinner]="loading" 
-    (click)="onupdateClick($event)">
+    <app-button *ngIf="this.data.length && beforeUpdate "  [disabled]="clicked" class="form-btn" [btnLabel]="'Update'" [class.spinner]="loading" 
+    (click)="onupdateClick($event);clicked = true;">
     </app-button>
-    <button *ngIf="!beforeUpdate"   class="cancel-btn" type="button" (click)="reloadpage();" >Close</button>
+    <button *ngIf="!beforeUpdate"  class="cancel-btn" type="button" (click)="reloadpage();" >Close</button>
     <button  *ngIf="beforeUpdate"   class="cancel-btn" type="button" (click)="closeall()" >Cancel</button>
 </div>
-

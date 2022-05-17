@@ -7,7 +7,17 @@
             color: white;
             text-align: center;
    color: red;
- }   
+ } 
+ ::ng-deep .content-table {
+  border: 1px solid;
+  padding-top: 200px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-indent: initial;
+  border-spacing: 2px;
+  height:100px;
+} 
+  
 ::ng-deep .conten {
   border: 1px solid;
   padding-top: 200px;
@@ -17,6 +27,14 @@
   border-spacing: 2px;
   height:100px;
 }   
+::ng-deep .conten .content:hover{
+ opacity: 1;
+}
+::ng-deep .conten .content:hover .text {
+  opacity: 100;
+  transform: translateX(250px);
+  -webkit-transform: translateY(20px);
+}
 ::ng-deep th{
   border: 1px solid;
   
@@ -44,22 +62,24 @@ font-family: "Open Sans", "Helvetica Neue", sans-serif;
     padding: 30px;
     font-size: 20px;
     width: 100%;
+    
   }
  ::ng-deep .tablesizebefore {
     overflow-y: auto;
-      height: 300px;
+      height: 277px;
+      
   }
-  ::ng-deep .tablesizeafter {
-    overflow-y: auto;
-      height: 400px;
-  }
-  .headerfixed th {
+ 
+  .tablesizebefore th {
     position: sticky;
     overflow-y: auto;
     top: 0;
   }
   .custom-btn{
     margin-top: 20px;
+  }
+  .tablesizeafter {
+    overflow-y: auto;
   }
   
 .modal-body {

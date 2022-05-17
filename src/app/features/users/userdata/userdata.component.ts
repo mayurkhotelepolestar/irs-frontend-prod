@@ -18,6 +18,9 @@ export class UserdataComponent implements OnInit {
   collection: any;
   loading = false;
   display : boolean;
+  clicked:boolean;
+  disabled:boolean;
+  apihitting = false
   form: FormGroup;
   checks: boolean;
   p : number = 1;
@@ -26,7 +29,7 @@ export class UserdataComponent implements OnInit {
   PartyRoles: any;
   beforeUpdate: boolean;
   isAllChecked: boolean;
-  
+  isExcelFile: boolean;
 
   constructor( private fb:FormBuilder , private globalService:GlobalService ,private dialogRef: MatDialogRef<UserdataComponent>, private toaster:ToasterService) {
     this.beforeUpdate = true;
@@ -69,6 +72,8 @@ export class UserdataComponent implements OnInit {
 
 onupdateClick(event){
    this.loading=true;
+   this.clicked = false;
+   event.target.disabled = true;
    const userlist = this.data.filter(e => e.isChecked);
    if( userlist.length>=1){ 
     let obj = { masterType:'bulk-user-update',data : userlist}
@@ -76,12 +81,15 @@ onupdateClick(event){
     this.globalService.putRequest('master/update',obj).subscribe(
       (res:any)=>{
        console.log('hxbdexbexbehx' , res)  
-       this.loading=false
+       this.loading=false;
+       this.clicked=false;
+      
         if( res.sc==1){
           this.beforeUpdate = false;
+          this.apihitting = false;
           this.data= res.result.message;
-          console.log('enjenckjervr', res)
-          this.toaster.showToaster('success',"User Updated successfully");   
+          this.toaster.showToaster('success',"User Updated successfully");
+           
         }
       }
     )
@@ -109,12 +117,13 @@ onCheckboxChange(e) {
   
 reloadpage(){
   window.location.reload();
-  this.toaster.showToaster('success', "User Updated successfully"); 
 }
 
 
   onFileChange(evt:any){
     const target: DataTransfer=<DataTransfer>(evt.target);
+    this.isExcelFile = !!target.files[0]?.name.match(/(.xls|.xlsx)/);
+  
   if (target.files.length == 3) throw new Error('Cannot Use Multiple Files');
   const reader: FileReader =new FileReader();
  this.beforeUpdate = true;
@@ -170,10 +179,10 @@ reloadpage(){
             break;
           }
         }
-    
         const user = apiresponse[index];
     
         if(user){
+          user.role= user.role==1? 'Admin' : 'User'
           console.log('Checkk---------------',u.name,'---',user.name)
           return (
                u.name != user.name
@@ -192,8 +201,6 @@ reloadpage(){
             || u.it2_email !=  user.it_l2_email
             || u.it3_email != user.it_l3_email
           )
-        }else if (res=0){
-          this.beforeUpdate= true;
         }
         return false;
       });
