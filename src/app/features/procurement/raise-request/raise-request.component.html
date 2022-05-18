@@ -1138,8 +1138,7 @@
                             <span *ngIf="itemdata.key=='6Cost Per Unit' || itemdata.key=='7Total Cost'">
                               <!-- {{itemdata.value | indianCurrency}} -->
 
-                              <input type="number" [disabled]="isMarked[i]"  title="Cost per Unit" [(ngModel)]="itemdata.value">
-
+                              {{itemdata.value}}
                             </span>
                             
                           </td>
