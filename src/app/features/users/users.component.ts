@@ -591,13 +591,11 @@ export class UsersComponent implements OnInit {
   }
   onCancelClick(event) {
     console.log('mayur',event)
-    this.displayMayur = false;
+    this.display = false;
+    this.displayMayur=false
     this.form.isFormInvalid = false;
     this.form && this.form.newForm && this.form.newForm.reset();
   }
-
-
-
   addUser(event) {
     if (this.form && this.form.newForm && this.form.newForm.valid) {
       this.apihitting = true;
