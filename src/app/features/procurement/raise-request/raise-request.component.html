@@ -257,6 +257,12 @@
           <p-dropdown id="companycode" appendTo="body" filter="true"
              placeholder="Choose" [options]="userCompanyOptions" [(ngModel)]="userDefaultCompanyId"></p-dropdown> 
       </div>
+      <div [ngClass]="showLevel && (displayItemVendor || isApproverItHead) && showProjectField?'col-md-3':'col-md-4'" *ngIf=" this.category_name == 'Stationary' && isApproverIt1Head ">
+        <label class="dynamic-label" for="financeLevel">Finance Level
+      <!-- <span class="star" *ngIf="!financeLevelNonMandatory">*</span>-->
+        </label>
+        <p-dropdown [disabled]="reviewCompleted || disablesFinanceLevel" placeholder="Select Finance Level" id="financeLevel" class="fill-timesheet" filter="true" [options]="financeLevelOptions" [(ngModel)]="finance_levelstd" autoWidth="true" appendTo="body"></p-dropdown>
+      </div>
 
       <div class="col-md-4 opmhj" *ngIf="displayItemVendor && !isdisplayRequest">
         <label class="dynamic-label" for="vendorcode">Vendor</label>

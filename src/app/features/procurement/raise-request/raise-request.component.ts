@@ -293,6 +293,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   showFinanceLevel: boolean;
   level: any;
   finance_level: any;
+  finance_levelstd: any;
   showProjectField: boolean;
   project: any;
   headerData: any = [];
@@ -312,6 +313,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   VendorHeaderCode: any;
 
   isApproverItHead: boolean = false;
+  isApproverIt1Head: boolean = false;
   userDefaultCompanyId: any;
   userCompanyOptions: any = [];
   currentTabindex: number;
@@ -938,10 +940,15 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
                 if (item.approvar_level_name == 'IT HEAD 1' && item.approver_id == this.authInfo.userInfo.value.id && item.iscurrent) {
                   this.isApproverItHead = true;
+                  this.isApproverIt1Head=true
+                  this.finance_levelstd = response.result[2] && response.result[2][0] && response.result[2][0].finance_levelstd
+
                 }
 
                 if (item.approvar_level_name == 'IT HEAD 2' && item.approver_id == this.authInfo.userInfo.value.id && item.iscurrent) {
                   this.isApproverItHead = true;
+                  this.finance_levelstd = response.result[2] && response.result[2][0] && response.result[2][0].finance_levelstd
+                  
                 }
 
                 if (item.approvar_level_name == 'COST ADMIN 1' && item.approver_id == this.authInfo.userInfo.value.id && !item.iscurrent)
@@ -953,6 +960,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   this.costAdminGLCode = response.result[2] && response.result[2][0] && response.result[2][0].gl_code;
                   // this.costAdminVendorCode=response.result[2] && response.result[2][0] && response.result[2][0].vendor_id && response.result[2][0].vendor_id.toString();
                   this.project = response.result[2] && response.result[2][0] && response.result[2][0].project;
+                  ;
                 }
 
 
@@ -984,14 +992,19 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
             if (this.isApproverItHead) {
               this.userDefaultCompanyId = response.result[2] && response.result[2][0] && response.result[2][0].company && response.result[2][0].company.toString();
+              // this.finance_levelstd = response.result[2] && response.result[2][0] && response.result[2][0].finance_levelstd
+            }
+            if(this.isApproverIt1Head){
+              this.finance_levelstd = response.result[2] && response.result[2][0] && response.result[2][0].finance_levelstd
             }
 
-
-            this.apiData = response.result[0];
+           
+            this.apiData = response.result[0]; 
             this.reasonOfRequest = response.result[2] && response.result[2][0] && response.result[2][0].remark;
             this.category_name = response.result[2] && response.result[2][0] && response.result[2][0].category_name;
             this.level = response.result[2] && response.result[2][0] && response.result[2][0].level;
             this.finance_level = response.result[2] && response.result[2][0] && response.result[2][0].finance_level;
+    
             this.project = response.result[2] && response.result[2][0] && response.result[2][0].project;
 
             if (response.result[2] && response.result[2][0] && response.result[2][0].filepath) {
@@ -1057,7 +1070,15 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             if (this.viewType == 1) {
 
               this.standardForm = true;
-
+              if (response.result[1] && response.result[1][1] && response.result[1][1].approvar_level_name == "IT HEAD 1" &&  response.result[1][1].approval_status_name == "Pending"  ) {
+                
+                this.disablesFinanceLevel= true;
+                // if(response.result[2][0].category_name=='New Recruit')
+                // this.financeLevelNonMandatory=true;
+              }
+              else {
+                this.disablesFinanceLevel = false;  
+              }
               this.showTotalCostRow = true;
 
               //this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost","Vendor"];
@@ -1482,6 +1503,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
                       }
                       this.isMarked = [];
+                      console.log(response.result ,'cheking response')
                       _.each(response.result[0], item => {
                         this.alreadySelectedItems.push(item.subcategory_id.toString());
 
@@ -1587,6 +1609,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                         this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
 
                         let obj2 = { id: item.id, subcategory: item.subcategory_id.toString(), value: item.value, unit: item.unit, remarks: item.remark, configuration: item.configuration, vendor: item.vendor };
+                        console.log(obj2,'Checkingdataobj2')
                         this.stationaryApiData.push(obj2);
 
                       });
@@ -1933,6 +1956,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     formData.append('remark', this.stationaryReasonOfRequest);
     formData.append('level', (this.level || "1"));
     this.finance_level ? formData.append('finance_level', this.finance_level) : null;
+    this.finance_levelstd ? formData.append('finance_levelstd', this.finance_levelstd) : null;
     formData.append('type', this.viewType.toString());
     this.project ? formData.append('project', this.project) : null;
     formData.append('header_id', this.id.toString());
@@ -2033,6 +2057,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       if (this.isApproverItHead) {
 
         obj['company'] = this.userDefaultCompanyId;
+      
+      
+        
 
       }
       // Approved value for this Order is ${this.totalValue}. Do you want to proceed;
@@ -2041,6 +2068,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         obj['isMarked'] = this.changedData;
         obj['costChanged'] = this.costPerUnit;
         obj['changedVendor'] = this.changedVendor;
+        obj['final_level']= this.finance_levelstd;
+
 
       }
       let message = status == 1 ? `Approved value for this Order is ${this.totalValue}. Do you want to proceed` : "Are you sure you want to reject this request?";
@@ -2086,7 +2115,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       console.log(this.userRole, this.totalValue, "get");
 
       let obj = {};
-      let approvar_level_id = _.findWhere(this.approversDataArray, { approver_id: this.userid }).approvar_level_id;
+      let approvar_level_id = _.findWhere(this.approversDataArray, { approver_id: this.userid })?.approvar_level_id;
       console.log(approvar_level_id, this.viewType, this.standardReason, this.stationaryReasonOfRequest, "sachit");
 
       if (this.costAdmin2Approval) {
@@ -2137,6 +2166,14 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       if (this.isApproverItHead) {
 
         obj['company'] = this.userDefaultCompanyId;
+        // obj['finallevel']= this.finance_levelstd;
+
+      }
+      
+      if (this.isApproverIt1Head) {
+
+       
+        obj['finance_level']= this.finance_levelstd;
 
       }
       if (this.userRole == "IT HEAD 1" || this.userRole == "IT HEAD 2") {
@@ -2670,6 +2707,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           item.value = item.id && item.id.toString();
           item.label = item.name;
         });
+        console.log(this.data, 'dnxcjf  nrcjierncj ren cjrenc r cjr4 c rjcjrec')
         // let options = JSON.parse(JSON.stringify(this.data));
         this.approversSubCategoryOptions = [...this.data];
 
@@ -2768,6 +2806,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
               });
             }
             else {
+              console.log(this.vendorOrgOptions , 'rvtvtv trvtrv trvtrv tvtrv ')
               option = _.filter(this.vendorOrgOptions, item2 => {
                 return item2.id == item
               });
@@ -2784,6 +2823,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 vendorobj["label"] = option[0].vendor1name;
                 vendorobj["value"] = option[0].vendor1 && option[0].vendor1.toString();
                 vendorarr.push(vendorobj);
+                console.log(vendorobj, 'checkingvendorobj')
               }
               if (option[0].vendor2) {
                 let vendorobj = {};
@@ -2842,7 +2882,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
               this.isMarked.push(!obj['replacement']);
 
             }
-            obj3['id'] = vendorarr[0].id || null;
+            obj3['id'] = vendorarr[0]?.id || null;
 
             this.stationaryTableData.push(obj3);
             this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
@@ -2949,7 +2989,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             this.isMarked.push(!obj3['replacement']);
 
           }
-          obj3['id'] = vendorarr[0].id || null;
+          obj3['id'] =  vendorarr[0]?.id || null;
 
           this.stationaryTableData.push(obj3);
           this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
