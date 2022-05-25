@@ -202,6 +202,13 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       value: '4'
     }
   ];
+
+  cfoLevelOptions: any[] = [
+    {
+      label: 'L1-CFO',
+      value: '3'
+    }
+  ];
   editorConfigRemark: AngularEditorConfig = {
     spellcheck: true,
     editable: true,

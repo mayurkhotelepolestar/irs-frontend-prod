@@ -261,7 +261,7 @@
         <label class="dynamic-label" for="financeLevel">Finance Level
       <!-- <span class="star" *ngIf="!financeLevelNonMandatory">*</span>-->
         </label>
-        <p-dropdown [disabled]="reviewCompleted || disablesFinanceLevel" placeholder="Select Finance Level" id="financeLevel" class="fill-timesheet" filter="true" [options]="financeLevelOptions" [(ngModel)]="finance_levelstd" autoWidth="true" appendTo="body"></p-dropdown>
+        <p-dropdown [disabled]="reviewCompleted || disablesFinanceLevel" placeholder="Select Finance Level" id="financeLevel" class="fill-timesheet" filter="true" [options]="cfoLevelOptions" [(ngModel)]="finance_levelstd" autoWidth="true" appendTo="body"></p-dropdown>
       </div>
 
       <div class="col-md-4 opmhj" *ngIf="displayItemVendor && !isdisplayRequest">
