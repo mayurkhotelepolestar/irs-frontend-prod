@@ -2010,7 +2010,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
   onApproveRejectClick(status) {
     console.log(status, "ijhiuj");
-
+    console.log(this.totalValue,this.stationaryTotalValue, 'apicheking')
     if (this.totalValue > 10000 && this.userRole == "HOD") {
       console.log(this.userid, "getg");
 
@@ -2080,6 +2080,114 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
       }
       let message = status == 1 ? `Approved value for this Order is ${this.totalValue}. Do you want to proceed` : "Are you sure you want to reject this request?";
+      this.sweetAlert.confirm(message).then((value) => {
+        if (value && value.value) {
+          if (status == 1) {
+            this.apihitting = true;
+          }
+          else {
+            this.apihitting2 = true;
+          }
+          return new Promise((resolve, reject) => {
+            this.globalService.postRequest('procurement/approveRequest', obj).subscribe(
+              (response: any) => {
+                this.apihitting = false;
+                this.apihitting2 = false;
+                if (response && response.sc == 1) {
+                  this.toasterService.showToaster('success', `Request ${status == 1 ? " approved " : " rejected "} successfully.`);
+                  this.isUserApproval ? this.router.navigate([`/procurement`]) : this.router.navigate([`/procurement/approve-request`]);
+
+                }
+                // resolve();
+              },
+              (error: any) => {
+                this.apihitting = false;
+                this.apihitting2 = false;
+                reject();
+              }
+            )
+          });
+
+        }
+
+      }).catch((value) => {
+        this.apihitting = false;
+        this.apihitting2 = false;
+
+      });
+
+      //   }
+      // })
+    }
+   else if (this.stationaryTotalValue > 10000 && this.userRole == "HOD") {
+      console.log(this.userid, "getg");
+
+      // this.sweetAlert.confirm(`Approved value for this Order is ${this.totalValue}. Do you want to proceed`).then((value) => {
+      //   if(value && value.value) {
+      let obj = {};
+      let approvar_level_id = _.findWhere(this.approversDataArray, { approver_id: this.userid }).approvar_level_id;
+
+      if (this.costAdmin2Approval) {
+        obj = {
+          approval_status: status,
+          header_id: this.id,
+          level: approvar_level_id,
+          approver_id: this.userid,
+          data: JSON.stringify(this.stationaryApiData),
+          isdata: "1",
+          remark: this.stationaryReasonOfRequest ? this.stationaryReasonOfRequest : this.standardReason
+        }
+      }
+      else {
+
+        obj = {
+          approval_status: status,
+          header_id: this.id,
+          level: approvar_level_id,
+          approver_id: this.userid,
+          remark: this.stationaryReasonOfRequest ? this.stationaryReasonOfRequest : this.standardReason
+        }
+      }
+
+      if (this.viewType == 1 && !this.standardReason) {
+        this.standardReasonRequired = true;
+        return
+      }
+      else if (this.viewType == 2 && !this.stationaryReasonOfRequest) {
+        this.standardReasonRequired = true;
+        return
+      }
+      else
+        this.standardReasonRequired = false;
+
+      // this.approversDataArray
+      if (this.isCurrentcostAdmin) {
+        // obj['vendor_id'] = this.costAdminVendorCode;
+        obj['gl_code'] = this.costAdminGLCode;
+        obj['project'] = this.project;
+        if (this.category_name == 'Cartridges')
+          obj['isstandard'] = 1
+      }
+
+      if (this.isApproverItHead) {
+
+        obj['company'] = this.userDefaultCompanyId;
+      
+      
+        
+
+      }
+      // Approved value for this Order is ${this.totalValue}. Do you want to proceed;
+
+      if (this.userRole == "IT HEAD 1" || this.userRole == "IT HEAD 2") {
+        obj['isMarked'] = this.changedData;
+        obj['costChanged'] = this.costPerUnit;
+        obj['changedVendor'] = this.changedVendor;
+        obj['final_level']= this.finance_levelstd;
+
+
+      }
+      let message = status == 1 ? `Approved value for this Order is ${this.stationaryTotalValue}. Do you want to proceed` : "Are you sure you want to reject this request?";
       this.sweetAlert.confirm(message).then((value) => {
         if (value && value.value) {
           if (status == 1) {
@@ -2228,6 +2336,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
       });
     }
+    
 
   }
 
@@ -3284,7 +3393,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           this.isMarked.push(!obj['replacement']);
 
         }
-        obj['id'] = sub_categorySel.id || null;
+       
 
         this.tableData.push(obj);
         this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
