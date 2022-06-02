@@ -477,12 +477,12 @@
                                 <label *ngIf='(itemdata.key=="6Cost Per Unit") && (reviewCompleted || (!isCurrentcostAdmin && !costAdmin2Approval))'>
                                   <!-- {{itemdata.value | indianCurrency}} -->
                                   <!-- <input type="number" (ngModelChange)="changeInCost(itemdata.value, item.id, i, item['5Unit'])" [disabled]="isMarked[i]"  title="Cost per Unit" [(ngModel)]="itemdata.value"> -->
-                                  <input type="number" (ngModelChange)="changeInCost(itemdata.value, item.id, i, item['5Unit'])" [disabled]="userRole == 'CFO' || userRole == 'GCFO' || userRole == 'IT HEAD 3' || userRole == 'BU HEAD' || userRole == 'COST ADMIN 2'|| isMarked[i]"  title="Cost per Unit" [(ngModel)]="itemdata.value">
+                                  <input type="number" (ngModelChange)="changeInCost(itemdata.value, item.id, i, item['5Unit'])" [disabled]="userRole == 'CFO' || reviewCompleted || userRole == 'HOD' || userRole == 'USER' || userRole == 'GCFO' || userRole == 'IT HEAD 3' || userRole == 'BU HEAD' || userRole == 'COST ADMIN 2'|| isMarked[i]"  title="Cost per Unit" [(ngModel)]="itemdata.value">
                                   <!-- <input type="number" (ngModelChange)="changeInCost(itemdata.value, item.id, i, item['5Unit'])" [disabled]="userRole != 'IT HEAD 1' || userRole != 'IT HEAD 2'|| isMarked[i]"  title="Cost per Unit" [(ngModel)]="itemdata.value"> -->
                                 </label>
 
                                 <label *ngIf='(itemdata.key=="5Unit") && (reviewCompleted || (!isCurrentcostAdmin && !costAdmin2Approval))'>
-                                  {{itemdata.value}}
+                                  
                                 </label>
                                 <!-- <label *ngIf='(itemdata.key=="9Vendor") && (reviewCompleted || (!isCurrentcostAdmin && !costAdmin2Approval))'>
                                   {{itemdata.value}}

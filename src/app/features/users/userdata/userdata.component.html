@@ -94,8 +94,8 @@
 
   
 <div class="custom-btn">
-    <app-button *ngIf="this.data.length && beforeUpdate "  [disabled]="clicked" class="form-btn" [btnLabel]="'Update'" [class.spinner]="loading" 
-    (click)="onupdateClick($event);clicked = true;">
+    <app-button  *ngIf="this.data.length && beforeUpdate" [isdisable]="check" class="form-btn" [btnLabel]="'Update'" [class.spinner]="loading" 
+    (click)="onupdateClick($event)">
     </app-button>
     <button *ngIf="!beforeUpdate"  class="cancel-btn" type="button" (click)="reloadpage();" >Close</button>
     <button  *ngIf="beforeUpdate"   class="cancel-btn" type="button" (click)="closeall()" >Cancel</button>

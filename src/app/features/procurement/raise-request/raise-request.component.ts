@@ -897,18 +897,20 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       this.isCurrentcostAdmin = false;
       this.globalService.putRequest('procurement/getRaiseDataId', { id: this.id }).subscribe(
         (response: any) => {
+          console.log(this.getRaisedDataById, 'dataraised')
           if (response && response.sc == 1) {
             console.log("getApproveforRaisedDataById");
 
             if (response.result[2] && response.result[2].length) {
               if (this.viewType == 1)
-                this.raisedByUserHeader = ["Order ID", "Requested by", "Requested on", "Delivery location"];
+                this.raisedByUserHeader = ["Order ID", "Requested by","Company", "Requested on", "Delivery location"];
               else
-                this.raisedByUserHeader = ["Order ID", "Requested by", "Requested on", "Delivery location", "Category"];
+                this.raisedByUserHeader = ["Order ID", "Requested by","Company", "Requested on", "Delivery location", "Category"];
 
               this.raisedByUserData.push(response.result[2][0].orderid);
               this.raisedByUserData.push(response.result[2][0].raised_by_name);
-              this.layout.userNameVal.next(response.result[2][0].raised_by_name);
+              this.raisedByUserData.push(response.result[2][0].company_name);
+              this.layout.userNameVal.next(response.result[2][0].raised_by_);
               let raiseDate = response.result[2][0].raise_time && moment(response.result[2][0].raise_time).format("DD-MM-YYYY HH:mm");
               this.raisedByUserData.push(raiseDate);
               this.raisedByUserData.push(response.result[2][0].location_name);

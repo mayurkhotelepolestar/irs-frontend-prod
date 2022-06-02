@@ -18,7 +18,8 @@ export class UserdataComponent implements OnInit {
   collection: any;
   loading = false;
   display : boolean;
-  clicked:boolean;
+  click : boolean = false;
+  clicked = false;
   disabled:boolean;
   apihitting = false
   form: FormGroup;
@@ -30,6 +31,7 @@ export class UserdataComponent implements OnInit {
   beforeUpdate: boolean;
   isAllChecked: boolean;
   isExcelFile: boolean;
+  check: boolean;
 
   constructor( private fb:FormBuilder , private globalService:GlobalService ,private dialogRef: MatDialogRef<UserdataComponent>, private toaster:ToasterService) {
     this.beforeUpdate = true;
@@ -72,18 +74,16 @@ export class UserdataComponent implements OnInit {
 
 onupdateClick(event){
    this.loading=true;
-   this.clicked = false;
+  this.check=true;
    event.target.disabled = true;
    const userlist = this.data.filter(e => e.isChecked);
    if( userlist.length>=1){ 
-    let obj = { masterType:'bulk-user-update',data : userlist}
+   let obj = { masterType:'bulk-user-update',data : userlist}
    console.log('frrgvtrtgtgytgytgytbytbtyb' , obj)
     this.globalService.putRequest('master/update',obj).subscribe(
       (res:any)=>{
        console.log('hxbdexbexbehx' , res)  
-       this.loading=false;
-       this.clicked=false;
-      
+       this.loading=false;  
         if( res.sc==1){
           this.beforeUpdate = false;
           this.apihitting = false;
@@ -95,6 +95,7 @@ onupdateClick(event){
     )
   }else {
     this.loading=false;
+    event.target.disabled = false;
     this.toaster.showToaster('error',"Please Select atleast one record");  
   }
 }
@@ -141,25 +142,26 @@ reloadpage(){
    if(data){
     _.each(data ,item =>{
     var  tempitem ={
-    name : item[0],
-    company :item[1],
-    contact :item[2],
-    email :item[3],
+    name : item[0]?.trim(),
+    company :item[1]?.trim(),
+    contact :item[2]?.trim(),
+    email :item[3]?.trim(),
     level :item[4],
-    role :item[5],
-    hod_email :item[6],
-    bu_head_email :item[7],
-    cfo_email :item[8],
-    gcfo_email :item[9],
-    cost_admin1_email : item[10],
-    cost_admin2_email : item[11],
-    it1_email: item[12],
-    it2_email: item[13],
-    it3_email:item[14],
+    role :item[5]?.trim(),
+    hod_email :item[6]?.trim(),
+    bu_head_email :item[7]?.trim(),
+    cfo_email :item[8]?.trim(),
+    gcfo_email :item[9]?.trim(),
+    cost_admin1_email : item[10]?.trim(),
+    cost_admin2_email : item[11]?.trim(),
+    it1_email: item[12]?.trim(),
+    it2_email: item[13]?.trim(),
+    it3_email:item[14]?.trim(),
     isChecked: false
  }
 
  excelData.push(tempitem);
+ console.log(excelData,'exceldata')
 });
 }
 
