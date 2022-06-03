@@ -1,4 +1,22 @@
-
+::ng-deep .Content{
+    height: 36px;
+    width: 775px;
+   border-radius: 20px;
+    margin-left: -12px;
+    background-color: white;
+    
+}
+.textmarkquee{
+    color: #ffffff;
+}
+::ng-deep .buttonnew{
+    background-color: red;
+    border: none;
+    height: 50px;
+    outline: none;
+    border-top-left-radius: 25px 25px;
+    border-top-right-radius: 25px 25px;
+    }
 @media(max-width: 800px){
     .custom-lg-auto{
     width: 90%;
