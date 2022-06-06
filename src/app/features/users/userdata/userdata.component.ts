@@ -75,6 +75,7 @@ export class UserdataComponent implements OnInit {
 onupdateClick(event){
    this.loading=true;
   this.check=true;
+  this.apihitting = true;
    event.target.disabled = true;
    const userlist = this.data.filter(e => e.isChecked);
    if( userlist.length>=1){ 
@@ -82,6 +83,7 @@ onupdateClick(event){
    console.log('frrgvtrtgtgytgytgytbytbtyb' , obj)
     this.globalService.putRequest('master/update',obj).subscribe(
       (res:any)=>{
+        this.apihitting = false;
        console.log('hxbdexbexbehx' , res)  
        this.loading=false;  
         if( res.sc==1){
@@ -95,6 +97,7 @@ onupdateClick(event){
     )
   }else {
     this.loading=false;
+    this.apihitting=false;
     event.target.disabled = false;
     this.toaster.showToaster('error',"Please Select atleast one record");  
   }

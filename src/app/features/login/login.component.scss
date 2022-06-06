@@ -10,12 +10,12 @@
     color: #ffffff;
 }
 ::ng-deep .buttonnew{
-    background-color: red;
+    background-color: #FF7D33;
     border: none;
     height: 50px;
     outline: none;
-    border-top-left-radius: 25px 25px;
-    border-top-right-radius: 25px 25px;
+    border-top-left-radius: 15px 20px;
+    border-top-right-radius: 15px 20px;
     }
 @media(max-width: 800px){
     .custom-lg-auto{
