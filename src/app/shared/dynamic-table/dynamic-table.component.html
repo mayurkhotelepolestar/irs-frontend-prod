@@ -156,6 +156,13 @@
                       <span>{{action?.label}}</span>
                     </button>
 
+                    <button (click)="operationTable(action?.label)"
+                    *ngIf="(action?.showSelection) && selectedData && selectedData.length" type="button"
+                    class="btn btn-border-radius bg-blue waves-effect dynamic-button" style="margin: 0;">
+                    <i  class="{{action.icon}}" aria-hidden="true"></i>
+                    <span>{{action?.label}}</span>
+                  </button>
+
 
                   </div>
                 </div>
@@ -203,10 +210,12 @@
           <ng-template pTemplate="frozenheader">
             <tr>
               <th *ngIf="((actionOptions && actionOptions.length) || isRowWiseActionOptions) && !isVariableHeight"
-                style="height: 32px;width: 6em;">{{actionHeaderLabel?actionHeaderLabel:'Action'}}</th>
-              <th style="width: 3em; height: 34px;" *ngIf="isMultipleSelect">
-                <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                style="height: 34px !important;width: 7em;min-width: 7em;">{{actionHeaderLabel?actionHeaderLabel:'Action'}}</th>
+              <th style="width: 4em; height: 34px;" *ngIf="isMultipleSelect">
+               
               </th>
+              
+             
             </tr>
             <tr *ngIf="isFilterRow">
               <th *ngIf="((actionOptions && actionOptions.length) || isRowWiseActionOptions) && !isVariableHeight"
@@ -243,10 +252,11 @@
                 
                 </div>
               </td>
-              <td *ngIf="isMultipleSelect" style="width: 3em;">
-                <p-tableCheckbox [value]="rowData"></p-tableCheckbox>
+              <td *ngIf="isMultipleSelect" style="width: 41px;">
+                <p-tableCheckbox *ngIf="   (rowData.approvar_level_id== 7 || rowData.approvar_level_id== 8 || rowData.approvar_level_id== 9 )" [value]="rowData"  ></p-tableCheckbox>
               </td>
             </tr>
+            
           </ng-template>
 
 
@@ -255,7 +265,7 @@
 
               <!--  If variable height required on action  -->
               <th *ngIf="((actionOptions && actionOptions.length) || isRowWiseActionOptions) && isVariableHeight"
-                style="width: 65px;">Action</th>
+                style="width: 65px;"> Action</th>
 
               <th *ngFor="let col of columns" [pSortableColumn]="col?.columnKeyLabel" pResizableColumn pReorderableColumn
                 [ngStyle]=" {'width': col && col.smallWidth ? '150px' : 'inherit'}">
@@ -288,6 +298,13 @@
                   [style]="{'width':'100%'}"
                   (onChange)="isLazyLoadData ? '' : dt.filter($event.value, col?.columnKeyId, 'in')">
                 </p-multiSelect>
+
+
+               
+           <span *ngIf="" [ngClass]="{'required':showRequired && rowData.is_mandatory && rowData.ischildren && col?.isRequired, 'chipClass' : col?.isChip && rowData.ischildren, 'isRejected': (rowData.approval_status==5),'isApproved' :col.isColorCode && rowData.statusid==3 && col?.isChip,'inProgress':( col.isColorCode && (rowData.statusid==2 || rowData.statusid==4 || rowData.statusid==6 || rowData.statusid==7 || rowData.statusid==9 ) && col?.isChip) ,'isFinal' : col.isColorCode && rowData.statusid==14 && col?.isChip , 'notUploaded': col.isColorCode && (rowData.statusid==1 || rowData.statusid==12) && col?.isChip}"  [innerHTML]="rowData[col?.columnKeyLabel]" ></span>
+                
+
+
                 <p-calendar appendTo="body" *ngIf="col?.filterType == 'datepicker'"
                   (onSelect)="isLazyLoadData ? '' :dateFilter($event,col?.columnKeyId,dt)"
                   (onClearClick)="isLazyLoadData ? '' :dateFilter(null,col?.columnKeyId,dt)"
@@ -327,7 +344,7 @@
 
 
 
-            <tr [pSelectableRow]="rowData" [ngClass]="{'blockedClass':rowData?.isColorBlocked == 1,'successClass':rowData?.isColorSuccess == 1}">
+            <tr [pSelectableRow]="rowData" [ngClass]="{'blockedClass':rowData?.isColorBlocked == 1,'successClass':rowData?.isColorSuccess == 1,'yellowClass':rowData.isColorYellow == 1}">
               <!-- <td *ngIf="isM/ultipleSelect">
                 <p-tableCheckbox [value]="rowData"></p-tableCheckbox>
               </td> -->

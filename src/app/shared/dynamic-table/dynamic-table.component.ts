@@ -73,6 +73,7 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
   firstDateSelectedOp: boolean = true; stateKey: string;
   uniqueKey: any = null;
   isDisableOp: boolean = true;
+  selectedItems: any[];
   @Input('columns') set columnsData(columns) {
     // this.columns = columns;
     _.each(columns, (col) => {
@@ -171,7 +172,7 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
   @Input('isLazyLoadData') isLazyLoadData = false;
   @Input('totalRecords') totalRecords: number;
   @Input('isMultipleSelect') isMultipleSelect = false;
-
+  
   @Input('actionHeaderLabel') actionHeaderLabel :any;
 
   // @Input('isMassUpdate') isMassUpdate = false;
@@ -284,7 +285,9 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
 
   // }
   
-
+  onRowSelect1(event){
+    this.selectedItems = [event.data];
+  }
   ngOnInit() {
     if (this.isEditable) {
       if (this.originalData.length) {
@@ -303,8 +306,6 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
         }, 1000);
       }
     }
-
-
     let ua = navigator.userAgent;
     if (/Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|mobile|CriOS/i.test(ua))
       this.isDesktop = false;
@@ -414,7 +415,13 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
 
   }
 
-
+  selectRow(checkValue) {
+    // if (checkValue) {
+    //   this.selection = this..filter(value => value.year < 2000);
+    // } else {
+    //   this.selection = [];
+    // }
+  }
   initializeJQuery() {
     $(".custom-r-i").click(function () {
 
@@ -593,6 +600,7 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
     this.colspanValue = this.columns && this.columns.length;
     // if (this.isMassUpdate) { this.colspanValue = this.colspanValue + 1; }
     if (this.isMultipleSelect) { this.colspanValue = this.colspanValue + 1; }
+    
     if (this.actionOptions && this.actionOptions.length && this.data && this.data.length) { this.colspanValue = this.colspanValue + 1; }
     // if(this.showSerial){
     //   this.colspanValue = this.colspanValue + 1; 
@@ -877,11 +885,14 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
   // }
 
   onRowSelect(ev){
-    // this.selectionData.emit({ count: this.selection && this.selection.length })
+    console.log(ev,'ev')
+    //  this.selectionData.emit({ count: this.selection && this.selection.length })
+    
   }
 
   onRowUnselect(ev){
-    // this.selectionData.emit({ count: this.selection && this.selection.length })    
+    console.log(ev,'evm')
+    //  this.selectionData.emit({ count: this.selection && this.selection.length })    
   }
 
   

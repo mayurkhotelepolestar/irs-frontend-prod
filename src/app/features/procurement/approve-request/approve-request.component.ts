@@ -17,6 +17,7 @@ import { ExcelService } from 'src/app/core/services/excel/excel.service';
   providers: [ IndianCurrency ]
 })
 export class ApproveRequestComponent implements OnInit {
+ 
   approverRemark:any;
   tableColumnArr:any=[];
   tableColumnAllArr:any=[];
@@ -29,9 +30,13 @@ export class ApproveRequestComponent implements OnInit {
   tableColumnItemsArr:any=[];
   propertyAttachments:any=[];
   itemsDisplay:boolean=false;
+  isMultipleSelect: boolean = true;
   id: number=0; 
+  approved_id=[];
   tabIndex:number=0;
+  
   tabledata: any=[];
+  tabledata1: any;
   tabledataAll:any=[];
   tabledataTrack:any=[];
   tabledataOrder:any=[];
@@ -40,12 +45,15 @@ export class ApproveRequestComponent implements OnInit {
   actionTrackOptions=[{ icon: 'fa fa-redo', label: 'Resend Email',color:'rgb(232, 157, 162)'},{ icon: 'fas fa-edit', label: 'Update Vendor' ,color:'#72b5b7'}];
   allowedFormats: any[] = ['pdf','jpeg','png','jpg','doc','docx'];
   itemsActionOptions=[{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}];
+  tableOperations = [{ icon: 'fa fa-check-circle', label: 'Bulk Approval' ,showSelection: true}]
   fileDetails:string="Browse/click on plus button for attachment";
   apihitting:boolean=false;
   apihitting2:boolean=false;
-
+  displayapproval:boolean=false;
   displayVendorDialog:boolean=false;
+  displaytable:boolean=false;
   apihittingVendor:boolean=false;
+  apihittingBulk:boolean=false
   orderTrackHeaderId:any;
   @ViewChild('formEmail') formEmail:any;
   formEmailArr: any[]=[
@@ -92,9 +100,11 @@ export class ApproveRequestComponent implements OnInit {
                else if(this.tabIndex==5){
                 this.getTableDataException();
                }                                 
-             }             
+             }  
+                        
         });
       this.getTableData(0);
+      
      }
 
   ngOnInit() {
@@ -189,8 +199,9 @@ export class ApproveRequestComponent implements OnInit {
             item["typename"]=item.type==1?"Standard":"Non-Standard";
             item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
             item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
-            item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);          
-        });  
+            item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
+            (item.approvar_level_id ==7 || item.approvar_level_id ==8 || item.approvar_level_id ==9) ? item.isColorYellow = 1 : item.isColorBlocked=0;          
+          });  
         if(status)     
           this.tabledataAll=response.result;
         else
@@ -259,6 +270,8 @@ export class ApproveRequestComponent implements OnInit {
     
   }
 
+
+
   getTableDataTrack(){
     return new Promise((resolve,reject)=>{
       this.globalService.getRequest('procurement/approve-request-data',{}).subscribe(
@@ -285,7 +298,73 @@ export class ApproveRequestComponent implements OnInit {
     )
    });
   }
+  opeartionClick(event) {
 
+    
+    this.displayapproval=true;
+    
+
+    if (event && event.action == 'Bulk Approval') {
+      console.log(event, "eventlike");
+      let selected=[];
+      for(var j=0;j<event.selectedData.length;j++){
+
+        selected.push(event.selectedData[j].header_id )
+  
+      }
+      let obj = {
+        approvar_header_id:(selected)
+      }
+     
+      
+      for (var i = 0; i < obj.approvar_header_id.length; i++) {
+    
+        this.approved_id.push(String(obj.approvar_header_id[i]));
+    
+      }
+      for(var k=0;k<this.approved_id.length ;k++){
+
+        if(this.approved_id[k]!=selected[k]){
+          this.approved_id.splice(k,1);
+          k--;
+        }
+      }
+      
+       }
+      
+      // let obj = {
+      //   fitout_design_approval_id: this.id,
+      //   fitout_design_id: (_.pluck(event && event.selection, 'fitout_design_id')) && (_.pluck(event && event.selection, 'fitout_design_id')).toString()
+      // }
+      // this.sweetAlert.confirm("Are you sure you want to send confirmation for the selected sub-checklist?").then(
+      //   (val: any) => {
+      //     console.log(val);
+      //     console.log(this.tableRef, "thissssssssssssssssssss");
+      //     this.tableRefTree.tt.selection = [];
+      //     if (val && val.value) {
+      //       this.globalService.postRequest('approval-process/send-confirmation', obj).subscribe(
+      //         (res: any) => {
+      //           if (res && res.sc == 1)
+      //             this.tableRefTree.selectedData = []
+      //           this.tableRefTree.tt.selection = [];
+      //           this.toasterService.show(res.result && res.result['message']);
+      //           this.getFmsViewData(this.id)
+
+      //         }
+      //       )
+      //     }
+      //   }
+      // )
+      //   .catch(err => {
+      //     console.log(this.tableRefTree, "thissssssssssssssssssss");
+      //     this.tableRefTree.selectedData = []
+      //     this.tableRefTree.tt.selection = [];
+      //   })
+
+
+     
+
+  }
   onItemActionClick(event){
     if (event && event.action && event.action.label == 'Remove Item') {
       
@@ -377,7 +456,36 @@ export class ApproveRequestComponent implements OnInit {
    });
     
   }
+  onApproveclick(){
+    if(!this.approverRemark){ 
+      return this.toasterService.showToaster('error','Please fill  the required fields!')
+    }
+    let formData = new FormData(); 
+    formData.append('remark',this.approverRemark);
+    formData.append('header_id', this.approved_id.join());
+    
+    this.sweetAlert.confirm(`Are you sure you want to approve this request?`).then((value) => {
+                
+      this.globalService.fileSelected(formData, 'procurement/bulkApprove').then(() => {
+        this.toasterService.showToaster('success',`Request submitted successfully.`);
+     
+        this.apihitting=false;
+this.displayapproval=false;
+window.location.reload();
+this.ngOnInit();
+      })  
+     
 
+    }).catch((err) => {
+      this.apihitting=false;
+    });
+    console.log(formData , 'formdata')
+  }
+  onCancelClick1(){
+    this.displayapproval =false;
+    this.router.navigate([`/procurement/approve-request/`]);
+  }
+ 
   onErpActionClick(event){
     
     if (event && event.action && event.action.label == 'View Request') {      
@@ -768,6 +876,12 @@ export class ApproveRequestComponent implements OnInit {
       //   },
       // ];
     }
-    
+    //  operationTable(event){
+
+    //    this.tableOperations = (event.count>0)?[{ icon: 'fa fa-check-circle', label: ' Send Confirmation' ,showSelection: true }]:[]
+    //    console.log(event.count, this.tableOperations, 'event dgy')
+    //  }   
 
 }
+
+

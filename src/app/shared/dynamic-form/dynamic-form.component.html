@@ -45,16 +45,8 @@
             [value]="item" formControlName="{{field.control_name}}"> {{item.label}}</p-radioButton>
         </div>
 
-        <div *ngIf="field.inputType == 'multi-checkbox' && !field.hideField">
-          <label
-            [ngClass]="{'required': hasValidator(field.control_name, !field.hideField ? field.validations : [])}">{{field.label}}</label>
-          <p-checkbox name="{{field.control_name}}" *ngFor="let item of field.options" [value]="item"
-            formControlName="{{field.control_name}}">{{item.label}}</p-checkbox>
-        </div>
+       
 
-        <div *ngIf="field.inputType == 'single-checkbox' && !field.hideField">
-          <p-checkbox binary="true" label="{{field.label}}" formControlName="{{field.control_name}}"></p-checkbox>
-        </div>
 
         <div *ngIf="field.inputType == 'datepicker' && !field.hideField">
           <label

@@ -1,3 +1,4 @@
+
 <div class="popup-master-project-tyu">
     <div class="custom-m-scroll-menu">
     <ul class="nav nav-pills" id="myTab" role="tablist">
@@ -41,9 +42,10 @@
         <div class="tab-pane fade" id="pending" role="tabpanel" aria-labelledby="home-tab"
             [ngClass]="{' in active show': tabIndex==0}">
 
-            <app-dynamic-table class="user" [columns]="tableColumnArr" *ngIf="tabIndex==0" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="tabledata" class="master" [isFilterRow]="true"></app-dynamic-table>
+            <app-dynamic-table  class="user" [columns]="tableColumnArr" *ngIf="tabIndex==0" [actionOptions]="actionOptions"  [tableOptions]="tableOperations"   (onOperationClick)="opeartionClick($event)" [isMultipleSelect]="isMultipleSelect" (onActionClick)="onActionClick($event)" [data]="tabledata" class="master" [isFilterRow]="true"  [isRowWiseActionOptions] = "true"></app-dynamic-table>
 
         </div>
+        
         <div class="tab-pane fade" id="all" role="tabpanel" aria-labelledby="home-tab"
             [ngClass]="{' in active show': tabIndex==1}" >
 
@@ -84,6 +86,7 @@
 </div>
 
 
+
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="displayVendorDialog" header="Resend Email" [modal]="true" [responsive]="true"
     [style]="{width: '400px', minWidth: '200px'}" [contentStyle]="{'max-height':'350px'}" (onHide)="onCancelClick()">
     <app-dynamic-form #formEmail [formField]="formEmailArr" class="form-dynamic">
@@ -98,9 +101,31 @@
       </button>
     </div>
 
-
 </p-dialog>
 
+
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="displayapproval" header="Bulk Approval" [modal]="true" [responsive]="true"
+    [style]="{width: '600px', minWidth: '200px'}" [contentStyle]="{'max-height':'850px'}" (onHide)="onCancelClick()">
+
+    <div class="col-md-18" style="padding-top: 20px;">
+      <div class="dynamic-common-form">
+        <label class="dynamic-label" style="padding-top:20px"  for="remarks"> Approver's Remark <span class="star">*</span></label>
+        <textarea  id="remarks" rows="6" [(ngModel)]="approverRemark"></textarea>
+        <span *ngIf=" !approverRemark" style="color: #c02f24;font-size: 11px;"> Approver's Remark is mandatory</span>
+
+    </div>
+  </div>
+    
+    <div class="custom-btn-btm">
+      <button type="button" (click)="apihittingBulk?'':onApproveclick();" class="main-btn">
+        <i *ngIf="apihittingVendor" class="fas fa-circle-notch fa-spin"></i> {{apihittingVendor?'':'Approve'}}
+      </button> 
+        
+      <button type="button" class="cancel-btn" (click)="onCancelClick1()" class="cancel-btn"> Cancel
+      </button>
+    </div>
+
+</p-dialog>
 
 <!-- 
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="itemsDisplay" header="Items" [modal]="true" [responsive]="true" [style]="{width: '800px', minWidth: '200px'}">
