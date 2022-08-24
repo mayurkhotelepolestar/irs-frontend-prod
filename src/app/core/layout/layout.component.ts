@@ -121,13 +121,13 @@ export class LayoutComponent implements OnInit, AfterViewInit{
       routerLink: '/master'
     },
     {
-      module_name: 'Procurement Request',
+      module_name: 'Procurement',
       icon: 'far fa-address-book',
       access_roles: ['ADMIN','USER'],
       routerLink: '/procurement'
     },  
     {
-      module_name: 'Review Request',
+      module_name: 'Review',
       icon: 'far fa-thumbs-up',
       access_roles: ['ADMIN','USER'],
       routerLink: '/procurement/approve-request'
@@ -139,7 +139,7 @@ export class LayoutComponent implements OnInit, AfterViewInit{
       routerLink: '/all-request'
     },
     {
-      module_name: 'Deactivate Request',
+      module_name: 'Deactivate',
       icon: 'fa fa-window-close',
       access_roles: ['ADMIN'],
       routerLink: '/deactivate-request'

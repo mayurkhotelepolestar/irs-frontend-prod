@@ -15,11 +15,12 @@ a:hover{
 
 .main-bg{
     background: #1966b8;
-    padding: 14px 0px 0px 0px;
+    padding: 6px 0px 0px 0px;
+    margin-left: -5px !important;
 } 
 
 .left-navbar-section{
-	width: 210px;
+	width: 130px;
 	padding-bottom: 4rem;
     transition: 0.5s;
 }
