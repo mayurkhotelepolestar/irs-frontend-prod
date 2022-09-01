@@ -601,10 +601,7 @@ this.ngOnInit();
           filterType: 'input',
           filterKey: 'searchtypename'        
         },      
-        {
-          label: 'Requested date',
-          columnKeyLabel: 'raised_date',      
-        },         
+            
         {
           label: 'Total Amount(Rs.)',
           columnKeyLabel: 'total_amount', 
@@ -623,6 +620,10 @@ this.ngOnInit();
           filterType: 'input',
           filterKey: 'searchapproval_status_name'        
         }, 
+        {
+          label: 'Requested date',
+          columnKeyLabel: 'raised_date',      
+        },   
       ];
     
       this.tableColumnArrOrder =
