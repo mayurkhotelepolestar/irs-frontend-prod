@@ -150,6 +150,12 @@ export class LayoutComponent implements OnInit, AfterViewInit{
       access_roles: ['ADMIN'],
       routerLink: '/other-items'
     },
+    {
+      module_name: 'Assets',
+      icon: 'fas fa-sitemap',
+      access_roles: ['ADMIN'],
+      routerLink: '/assets'
+    }
   ]
 
   hasAccess(row) {

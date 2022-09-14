@@ -1,0 +1,52 @@
+
+  .ui-fieldset-toggleable .ui-fieldset-legend {
+    padding: 10px 20px !important;
+}
+
+.assetdetails {
+  height: 100px;
+  background-color: #f0feff;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  
+}
+* {
+  box-sizing: border-box;
+}
+
+/* Create three unequal columns that floats next to each other */
+.column {
+  float: left;
+  padding: 10px;
+  height: 100px;
+ /* Should be removed. Only for demonstration */
+}
+
+.left {
+
+  width: 20%;
+  margin-left: 20px;
+  border-radius: 15px;
+}
+.right{
+  border-left: 3px solid green;
+  width: 25%;
+}
+.middle {
+  border-left: 3px solid green;
+  width: 25%;
+  float: left;
+}
+.right1{
+  border-left: 3px solid green;
+  width: 25%;
+  float: left;
+  
+}
+
+/* Clear floats after the columns */
+.row:after {
+  content: "";
+  display: table;
+  clear: both;
+}

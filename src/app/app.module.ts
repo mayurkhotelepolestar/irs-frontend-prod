@@ -18,6 +18,8 @@ import { FormsModule ,ReactiveFormsModule } from '@angular/forms';
 
 
 
+
+
 const ngxUiLoaderConfig: NgxUiLoaderConfig = {
   bgsPosition: POSITION.bottomCenter,
   bgsSize: 40,
@@ -34,6 +36,9 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
 @NgModule({
   declarations: [
     AppComponent,
+    
+   
+    
   ],
   imports: [
     BrowserModule,

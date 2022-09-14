@@ -97,7 +97,6 @@ export class MasterComponent implements OnInit {
         filterKey: 'statusTxt'
       },
     ]
-
     this.subcategoryColumn = [
       {
         label: 'Sub-Category',
@@ -463,6 +462,15 @@ export class MasterComponent implements OnInit {
         options: [],
         validations: [],
         field_width: 'col-md-6'
+      },
+      {
+        label: 'PO required',
+        placeholder: 'Po required',
+        control_name: 'po_required',
+        inputType: 'single-select',
+        options: [{ label: 'Yes', value: '1' }, { label: 'No', value: '2' }],
+        validations: [],
+        field_width: 'col-md-3'
       },
       {
         label: 'Configuration',

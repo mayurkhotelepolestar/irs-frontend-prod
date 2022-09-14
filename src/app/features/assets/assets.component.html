@@ -1,0 +1,188 @@
+<div class="popup-master-project-tyu">
+    <div class="custom-m-scroll-menu">
+    <ul class="nav nav-pills" id="myTab" role="tablist">
+        <li class="nav-item">
+            <a class="nav-link " (click)="tabIndex=0;tabledata=null;getTableData(0)" id="home-tab" 
+                data-toggle="tab" href="#pending" role="tab" aria-controls="home" aria-selected="true"
+                [ngClass]="{'active show': tabIndex==0}">Assets Master</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" (click)="tabIndex=1;tabledataAll=null;getTableData(1)" id="profile-tab"
+                data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
+                [ngClass]="{'active show': tabIndex==1}">Approve Allocation</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" (click)="tabIndex=1;tabledataAll=null;getTableData(1)" id="profile-tab"
+                data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
+                [ngClass]="{'active show': tabIndex==2}">Deallocation</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" (click)="tabIndex=1;tabledataAll=null;getTableData(1)" id="profile-tab"
+                data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
+                [ngClass]="{'active show': tabIndex==3}">Retired Assets</a>
+        </li>
+    </ul>
+</div>
+<app-dynamic-table id="tblNew" class ="users-button" [columns]="userColumn"  [data]=""
+[tableOptions]="tableOptions" (onOperationClick)="raiseRequest($event)"
+ [isRowWiseActionOptions]="true"  [isFilterRow]="true"></app-dynamic-table>
+<!-- <p-fieldset class="wbs-fieldset" legend="Angular Prim" toggleable="true">
+    <app-dynamic-form #form [formField]="formArr1" class="form-dynamic" >
+    </app-dynamic-form>
+  </p-fieldset>
+
+  <p-fieldset legend="Angular Prim" toggleable="true">
+    <app-dynamic-form #form [formField]="formArr1" class="form-dynamic" >
+    </app-dynamic-form>
+  </p-fieldset>
+
+  <p-fieldset legend="Angular Prim" toggleable="true">
+    <app-dynamic-form #form [formField]="formArr1" class="form-dynamic" >
+    </app-dynamic-form>
+  </p-fieldset> -->
+    <div class="tab-content" id="myTabContent" style="margin-top: 8px;">
+        <div class="tab-pane fade" id="pending" *ngIf="tabIndex==0" role="tabpanel" aria-labelledby="home-tab"
+            [ngClass]="{' in active show': tabIndex==0}">
+           
+           <div class="assetdetails" >
+            <div class="row">
+              <div class="column left" style="">
+                <img style="width: 100px ;" src="assets/img/photo-1588872657578-7efd1f1555ed.jpg"  alt="">
+                
+                              
+              </div>
+              <div class="column middle" style="">
+                <h6>Assets Type : Lorem XYZ</h6>
+                <h6>Serial Number: 29039329</h6>
+                <h6>Asset Location : Mumbai</h6>
+                
+              </div>
+              <div class="column right" style="">
+                <h6>Supplier Name: DLF pvt</h6>
+                <h6>PO number:34567896</h6>
+                <h6>PO Date: 31/12/1997</h6>
+              </div>
+              <div class="column right1" style="">
+                <h6>Company Name: DLF Milton </h6>
+                <h6>Employee Id:576865858876 </h6>
+                <h6>Allocation date:4/10/2022</h6>
+              </div>
+            </div> 
+            
+          </div> <br>
+      
+          <div class="assetdetails" >
+            <div class="row">
+              <div class="column left" style="">
+                <img style="width: 100px ;" src="assets/img/photo-1588872657578-7efd1f1555ed.jpg"  alt="">
+              
+              </div>
+              <div class="column middle" style="">
+                <h6>Assets Type : Lorem XYZ</h6>
+                <h6>Serial Number: 29039329</h6>
+                <h6>Asset Location : Mumbai</h6>
+                
+              </div>
+              <div class="column right" style="">
+                <h6>Supplier Name: DLF pvt</h6>
+                <h6>PO number:34567896</h6>
+                <h6>PO Date: 31/12/1997</h6>
+              </div>
+              <div class="column right1" style="">
+                <h6>Company Name: DLF Milton </h6>
+                <h6>Employee Id:576865858876 </h6>
+                <h6>Allocation date:4/10/2022</h6>
+              </div>
+            </div> 
+            
+          </div> <br>
+
+          <div class="assetdetails" >
+            <div class="row">
+              <div class="column left" style="">
+                <img style="width: 100px ;" src="assets/img/photo-1588872657578-7efd1f1555ed.jpg"  alt="">
+                
+              </div>
+              <div class="column middle" style="">
+                <h6>Assets Type : Lorem XYZ</h6>
+                <h6>Serial Number: 29039329</h6>
+                <h6>Asset Location : Mumbai</h6>
+                
+              </div>
+              <div class="column right" style="">
+                <h6>Supplier Name: DLF pvt</h6>
+                <h6>PO number:34567896</h6>
+                <h6>PO Date: 31/12/1997</h6>
+              </div>
+              <div class="column right1" style="">
+                <h6>Company Name: DLF Milton </h6>
+                <h6>Employee Id:576865858876 </h6>
+                <h6>Allocation date:4/10/2022</h6>
+              </div>
+            </div> 
+            
+          </div> <br>
+          <div class="assetdetails" >
+            <div class="row">
+              <div class="column left" style="">
+                <img style="width: 100px ;" src="assets/img/photo-1588872657578-7efd1f1555ed.jpg"  alt="">
+                
+              </div>
+              <div class="column middle" style="">
+                <h6>Assets Type : Lorem XYZ</h6>
+                <h6>Serial Number: 29039329</h6>
+                <h6>Asset Location : Mumbai</h6>
+                
+              </div>
+              <div class="column right" style="">
+                <h6>Supplier Name: DLF pvt</h6>
+                <h6>PO number:34567896</h6>
+                <h6>PO Date: 31/12/1997</h6>
+              </div>
+              <div class="column right1" style="">
+                <h6>Company Name: DLF Milton </h6>
+                <h6>Employee Id:576865858876 </h6>
+                <h6>Allocation date:4/10/2022</h6>
+              </div>
+            </div> 
+            
+          </div> <br>
+    
+
+
+
+
+          
+        </div>
+        <div class="tab-pane fade" id="all" role="tabpanel" aria-labelledby="home-tab"
+            [ngClass]="{' in active show': tabIndex==1}">
+            <app-dynamic-table [columns]="procurementTypeAllArr" *ngIf="tabIndex==1"   class="master" [data]="tabledataAll" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [tableOptions]="tableOptions" (onOperationClick)="raiseProcurementRequest()" [isFilterRow]="true"></app-dynamic-table>
+        </div>
+    </div>
+</div>
+
+
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="display" [positionTop]="90" [maximizable]="true" [modal]="true" [responsive]="true"
+    [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
+ 
+    <p-fieldset  legend="Assets Details" >
+        <app-dynamic-form #form [formField]="formArr1" class="form-dynamic" >
+        </app-dynamic-form>
+      </p-fieldset>
+      <p-fieldset legend="Supplier Related Details">
+        <app-dynamic-form  [formField]="formArr2" class="form-dynamic" >
+        </app-dynamic-form>
+      </p-fieldset>
+      
+      <p-fieldset legend="Allocation Detail">
+        <app-dynamic-form  [formField]="formArr3" class="form-dynamic" >
+        </app-dynamic-form>
+      </p-fieldset>
+    <app-button class="form-btn" style="margin-left: 980px !important;" [btnLabel]="'Add Asset'" (click)="addUser($event)" ></app-button> 
+
+    <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
+    
+
+   
+</p-dialog>
+

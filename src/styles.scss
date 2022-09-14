@@ -1383,7 +1383,30 @@ body .ui-table .ui-table-tbody>tr.ui-state-highlight td span {
 //   height: calc(100vh - 245px) !important;
 //   margin-bottom: 8px;
 // }
-
+.ui-fieldset-toggleable .ui-fieldset-legend{
+  width: auto !important;
+  font-size: 1rem !important
+}
+body .ui-fieldset .ui-fieldset-legend a .ui-fieldset-toggler{
+  color: #0c5460 !important;
+}
+body .ui-fieldset .ui-fieldset-legend {
+  color: #0c5460 !important;
+  background-color: #d1ecf1 !important;
+  border-color: #bee5eb !important;
+  position: relative;
+  padding: .45rem 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid transparent;
+  border-radius: .25rem;
+  font-weight: 600;
+  font-size: 13px !important;
+  /* min-width: 50px; */
+  width: 220px;
+}
+body .ui-fieldset{
+  margin-bottom: 10px !important;
+}
 .custom-search-table {
   // width: 50% !important;
   margin-bottom: 0px !important;
