@@ -43,7 +43,18 @@ export class GlobalService {
     }
     return this.httpClient.get(environment.apiUrl + url, { params })
   }
+  getRequestWithParams(url, data?) {
+    let params;
+    if (data) {
+      params = new HttpParams();
+      Object.keys(data).forEach((key)=>{
+        params = params.append( key, data[key]);
 
+      }) ;
+    }
+    return this.httpClient.get(environment.apiUrl + url, { params })
+  }
+  
   deleteRequest(url, body) {
     return this.httpClient.delete(environment.apiUrl + url, body);
   }

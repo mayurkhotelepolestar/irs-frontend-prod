@@ -422,12 +422,12 @@
                   <div class="row" *ngIf="pendingStationary && approversSubCategoryOptions.length && !reviewCompleted">
                     <div class="col-md-4">
                       <div class="dynamic-common-form" style="margin-bottom: 0px;">
-                        <label class="dynamic-label">Choose Items<span class="star">*</span></label>
+                        <label class="dynamifinanceLevelc-label">Choose Items<span class="star">*</span></label>
                       <p-multiSelect filter="true" [disabled]="reviewCompleted" [options]="approversSubCategoryOptions" (onChange)="onItemSelection($event.value)" [(ngModel)]="alreadySelectedItems" autoWidth="true" appendTo="body" [style]="{'width':'100%'}"></p-multiSelect>      
                     </div>
                     </div>
-                  </div>     
-          
+                  </div>  
+                  
           <div [ngClass]="(pendingStationary && approversSubCategoryOptions.length && !reviewCompleted)?'custome-table one':'custome-table one-one'" *ngIf="pendingStationary">
             <div class="custom-table-scroll tiopkl">
             <table *ngIf="stationaryTableData.length;">
@@ -571,17 +571,19 @@
                   <p-dropdown id="companycode" appendTo="body" filter="true"
                      placeholder="Choose" [options]="userCompanyOptions" [(ngModel)]="userDefaultCompanyId"></p-dropdown> 
               </div>
-
+              
               <div [ngClass]="(displayItemVendor || isApproverItHead) && showFinanceLevel && showProjectField?'col-md-3':'col-md-4'" *ngIf="showLevel && !isUpdateVendor">
                 <label class="dynamic-label" for="businessLevel">Business Level<span class="star">*</span> </label>
                 <p-dropdown [disabled]="reviewCompleted || disablesFinanceLevel" placeholder="Select Business Level" id="businessLevel" class="fill-timesheet" filter="true" [options]="levelOptions" [(ngModel)]="level" autoWidth="true" appendTo="body"></p-dropdown>
               </div>
+             
               <div [ngClass]="showLevel && (displayItemVendor || isApproverItHead) && showProjectField?'col-md-3':'col-md-4'" *ngIf="showFinanceLevel && !isUpdateVendor">
                 <label class="dynamic-label" for="financeLevel">Finance Level
               <!-- <span class="star" *ngIf="!financeLevelNonMandatory">*</span>-->
                 </label>
                 <p-dropdown [disabled]="reviewCompleted || disablesFinanceLevel" placeholder="Select Finance Level" id="financeLevel" class="fill-timesheet" filter="true" [options]="financeLevelOptions" [(ngModel)]="finance_level" autoWidth="true" appendTo="body"></p-dropdown>
               </div>
+              <br>
               <div [ngClass]="showLevel && (displayItemVendor || isApproverItHead) && showFinanceLevel?'col-md-3':'col-md-4'" *ngIf="showProjectField && !isUpdateVendor">
                 <label class="dynamic-label" for="project">Project Name (OU Name # FB ID)<span class="star">*</span> </label>
                 <p-dropdown [disabled]="reviewCompleted || disableInfraProject" placeholder="Select Project" id="project" class="fill-timesheet" filter="true" [options]="projectOptions" [(ngModel)]="project" autoWidth="true" appendTo="body"></p-dropdown>
@@ -986,6 +988,17 @@
         </div>
       </div>
     </div>
+
+    <div class="row" *ngIf="isPoRequest">
+      <div class="col-md-4" style="margin-top: 20px;">
+            
+        <div class="dynamic-common-form">
+            <label class="dynamic-label" for="remarks">Po Number<span class="star">*</span> </label>
+            <textarea id="remarks" rows="6" [(ngModel)]="poNumber"></textarea>
+            <span *ngIf="isSuspensionRemarkRequired && !suspensionRemark" style="color: #c02f24;font-size: 11px;">Suspension Remark is mandatory</span>
+        </div>
+      </div>
+    </div>
   
     
   </div>
@@ -998,6 +1011,10 @@
     <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
    </div>
   
+   <div class="custom-btn-btm">
+    <button type="button" *ngIf="isPoRequest" (click)="apihitting?'':onPoFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Po Submit'}} </button> 
+    <button type="button" (click)="onPoCancelClick();" class="cancel-btn">Cancel </button> 
+   </div>
   </div>
 
 <!--------------------------End of Satndard Form--------------------------->
@@ -1266,6 +1283,7 @@
                   </div>
                 </div>
 
+              
 
               </div> 
               </div>

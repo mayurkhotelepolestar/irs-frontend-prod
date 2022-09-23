@@ -468,9 +468,27 @@ export class MasterComponent implements OnInit {
         placeholder: 'Po required',
         control_name: 'po_required',
         inputType: 'single-select',
-        options: [{ label: 'Yes', value: '1' }, { label: 'No', value: '2' }],
+        options: [{ label: 'Yes', value: 1 }, { label: 'No', value: 2 }],
         validations: [],
-        field_width: 'col-md-3'
+        field_width: 'col-md-6'
+      },
+      {
+        label: 'Dependent Asset',
+        placeholder: 'Dependent Asset',
+        control_name: 'dependent_asset',
+        inputType: 'single-select',
+        options: [{ label: 'Yes', value: 1 }, { label: 'No', value: 2}],
+        validations: [],
+        field_width: 'col-md-6'
+      },
+      {
+        label: 'Asset Tracking',
+        placeholder: 'Asset Traking',
+        control_name: 'asset_tracking_required',
+        inputType: 'single-select',
+        options: [{ label: 'Yes', value: 1 }, { label: 'No', value: 2 }],
+        validations: [],
+        field_width: 'col-md-6'
       },
       {
         label: 'Configuration',

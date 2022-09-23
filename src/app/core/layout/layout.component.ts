@@ -131,7 +131,7 @@ export class LayoutComponent implements OnInit, AfterViewInit{
       icon: 'far fa-thumbs-up',
       access_roles: ['ADMIN','USER'],
       routerLink: '/procurement/approve-request'
-    },  
+    },   
     {
       module_name: 'All Request',
       icon: 'fa fa-tasks',
@@ -149,6 +149,12 @@ export class LayoutComponent implements OnInit, AfterViewInit{
       icon: 'fas fa-sitemap',
       access_roles: ['ADMIN'],
       routerLink: '/other-items'
+    },
+    {
+      module_name: 'PO',
+      icon: 'fa fa-window-close',
+      access_roles: ['ADMIN'],
+      routerLink: '/po'
     },
     {
       module_name: 'Assets',

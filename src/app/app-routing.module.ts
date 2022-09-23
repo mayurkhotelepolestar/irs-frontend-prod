@@ -59,6 +59,13 @@ const routes: Routes = [
           data: {
             access_roles: ['ADMIN'],
           }
+        },
+        {
+          path:'po',
+          loadChildren:()=>import('./features/po/po.module').then(m=>m.PoModule),
+          data: {
+            access_roles: ['ADMIN'],
+          }
         }
         
   ]

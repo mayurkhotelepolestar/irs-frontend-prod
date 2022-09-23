@@ -161,6 +161,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       field_width: 'col-md-4',
       hideField: false
     },
+  
     {
       label: 'BU Head',
       placeholder: 'BU Head',
@@ -200,6 +201,17 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     {
       label: 'L2-GCFO',
       value: '4'
+    }
+  ];
+
+  poRequired: any[] = [
+    {
+      label: 'Yes',
+      value: '1'
+    },
+    {
+      label: 'No',
+      value: '2'
     }
   ];
 
@@ -300,6 +312,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   showFinanceLevel: boolean;
   level: any;
   finance_level: any;
+  po_required: any;
   finance_levelstd: any;
   showProjectField: boolean;
   project: any;
@@ -312,6 +325,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   displayItemVendor: any = false;
   isInfraSubCatVendor: any = false;
   isSuspendRequest: boolean = false;
+  isPoRequest: boolean = false;
   // vendorOptions:any=[[{label:"vendor1",value:"1"},{label:"vendor11",value:"11"}],[{label:"vendor2",value:"1"},{label:"vendor22",value:"22"}],[{label:"vendor3",value:"1"},{label:"vendor33",value:"33"}],[{label:"vendor4",value:"1"},{label:"vendor44",value:"44"}]];
   vendorOptions: any = [];
   vendorOrgOptions: any = [];
@@ -380,11 +394,20 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       }
       else if (url && url[0].path == "view-request") {
         this.showUserView = true;
+        
         console.log("url view iss", url);
         this.showArrowData = true;
         this.getRaisedDataById();
 
       }
+      else if (url && url[0].path == "po-request") {
+        this.showUserView = true;
+        this.isPoRequest = true;
+        
+        console.log("url view iss", url);
+        this.showArrowData = true;
+        this.getRaisedDataById();
+}
       else if (url && url[0].path == "suspend-request") {
         this.isSuspendRequest = true;
         this.showUserView = true;
@@ -1617,7 +1640,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                         this.stationaryTableData.push(obj3);
                         this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
 
-                        let obj2 = { id: item.id, subcategory: item.subcategory_id.toString(), value: item.value, unit: item.unit, remarks: item.remark, configuration: item.configuration, vendor: item.vendor };
+                        let obj2 = { id: item.id, subcategory: item.subcategory_id.toString(), value: item.value, unit: item.unit, remarks: item.remark, configuration: item.configuration, vendor: item.vendor ,  };
                         console.log(obj2,'Checkingdataobj2')
                         this.stationaryApiData.push(obj2);
 
@@ -1983,9 +2006,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     // formData.append('reason',this.stationaryReasonOfRequest);
     _.each(this.stationaryPropertyAttachments, item => {
       formData.append('file', item);
-    });
 
+    });
+      console.log(formData,'formmmmmmmmmmmmmm')
     this.sweetAlert.confirm(`Are you sure you want to ${status == 1 ? " approve " : " reject "} this request?`).then((value) => {
+      
       if (status == 1) {
         this.apihitting = true;
       }
@@ -3112,7 +3137,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           this.stationaryTableData.push(obj3);
           this.stationaryTotalValue = this.stationaryTableData.reduce((s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]), 0);
 
-          let obj2 = { subcategory: obj.id.toString(), value: obj.price, unit: "1", remarks: "", configuration: obj.configuration, vendor: vendorarr && vendorarr[0] && vendorarr[0].value && vendorarr[0].value.toString() };
+          let obj2 = { subcategory: obj.id.toString(), value: obj.price, unit: "1", remarks: "", configuration: obj.configuration, vendor: vendorarr && vendorarr[0] && vendorarr[0].value && vendorarr[0].value.toString() , po_required : obj.po_required };
           this.stationaryApiData.push(obj2);
         }
 
@@ -3400,7 +3425,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         this.tableData.push(obj);
         this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
 
-        let obj2 = { subcategory: this.dropdownForm.newForm.controls['sub_category'].value, category: this.dropdownForm.newForm.controls['category'].value, value: sub_categorySel.price, unit: "1", level: sub_categorySel.level, configuration: sub_categorySel.configuration, initial_approver: categorySel.initial_approver, vendor: sub_categorySel.vendor1 };
+        let obj2 = { subcategory: this.dropdownForm.newForm.controls['sub_category'].value, category: this.dropdownForm.newForm.controls['category'].value, value: sub_categorySel.price, unit: "1", level: sub_categorySel.level, configuration: sub_categorySel.configuration, initial_approver: categorySel.initial_approver, vendor: sub_categorySel.vendor1 , po_required: sub_categorySel.po_required  };
         this.apiData.push(obj2);
 
       }
@@ -3710,9 +3735,45 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     });
   }
 
+  poNumber: any;
+  onPoFormSubmit() {
+    this.isSuspensionRemarkRequired = false;
+        
+    this.sweetAlert.confirm(`Are you sure you want to submit details?`).then((value) => {
+      this.apihitting = true;
+      return new Promise((resolve, reject) => {
+        this.globalService.postRequest('/po/save-detail', { header_id: this.id, number: this.poNumber, date: new Date() , subcategory_id : 17569  }).subscribe(
+          (response: any) => {
+            this.apihitting = false;
+            if (response && response.sc == 1) {
+              this.toasterService.showToaster('success', `Request Suspended successfully.`);
+              this.router.navigate([`/deactivate-request`]);
+            }
+            // resolve();
+          },
+          (error: any) => {
+            this.apihitting = false;
+            reject();
+          }
+        )
+      });
+
+    }).catch((value) => {
+      this.apihitting = false;
+
+    });
+  }
+
   onCancelClick() {
     if (this.isSuspendRequest)
       this.router.navigate([`/deactivate-request`]);
+    else
+      this.router.navigate([`/procurement`]);
+  }
+
+  onPoCancelClick() {
+    if (this.isPoRequest)
+      this.router.navigate([`/po-request`]);
     else
       this.router.navigate([`/procurement`]);
   }
@@ -3764,6 +3825,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     let formData = new FormData();
     formData.append('category', this.dropdownForm.newForm.controls['category'].value);
     formData.append('location', this.dropdownForm.newForm.controls['location'].value)
+    
     if (this.isInfraSelected) {
 
     }
