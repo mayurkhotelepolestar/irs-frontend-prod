@@ -4,12 +4,12 @@
         <li class="nav-item">
             <a class="nav-link " (click)="tabIndex=0;tabledata=null;getTableData($event)" id="home-tab" 
                 data-toggle="tab" href="#pending" role="tab" aria-controls="home" aria-selected="true"
-                [ngClass]="{'active show': tabIndex==0}">PO required</a>
+                [ngClass]="{'active show': tabIndex==0}">Pending PO Detail</a>
         </li>
         <li class="nav-item">
             <a class="nav-link" (click)="tabIndex=1;tabledataAll=null;getTableData1($event)" id="profile-tab"
                 data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
-                [ngClass]="{'active show': tabIndex==1}">Po Save details</a>
+                [ngClass]="{'active show': tabIndex==1}">Submitted PO</a>
         </li>
         
        
@@ -24,8 +24,8 @@
     </div>
     <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
         [ngClass]="{' in active show': tabIndex==1}">
-        <app-dynamic-table [columns]="subcategoryColumn" class="master" [columns]="posaveDetails"  *ngIf="tabIndex==1" [data]="poSavedetails"
-            [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)"
+        <app-dynamic-table [columns]="subcategoryColumn" class="master" [columns]="posaveDetails"  *ngIf="tabIndex==1" [data]="tabledata"
+            [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions"
             (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
     </div>
     <div class="tab-pane fade" id="vendor" role="tabpanel" aria-labelledby="home-tab"
@@ -71,14 +71,7 @@
     </div>
 </div>
 
-<p-dialog class="custom-close" [blockScroll]=true [(visible)]="display" [header]="'Add User'" [modal]="true" [responsive]="true"
-    [style]="{width: '1000px', minWidth: '200px'}"  [contentStyle]="{'max-height':'350px'}" >
-   
-    <div class="custom-btn">
-        <app-dynamic-form #form [formField]="formArr" class="form-dynamic users-form">
-        </app-dynamic-form>
-    </div>
-</p-dialog>
+
 <!-- <p-fieldset class="wbs-fieldset" legend="Angular Prim" toggleable="true">
     <app-dynamic-form #form [formField]="formArr1" class="form-dynamic" >
     </app-dynamic-form>
@@ -94,4 +87,35 @@
     </app-dynamic-form>
   </p-fieldset> -->
  
+
+  <p-dialog class="custom-close" [blockScroll]=true [(visible)]="displayPo" [positionTop]="90" [maximizable]="true" [header]="'Po Details'" [modal]="true" [responsive]="true"
+    [style]="{width: '1000px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}"  (onHide)="onCancelClick($event)">
+    <app-dynamic-form #form [formField]="formArray" class="form-dynamic" >
+    </app-dynamic-form>
+    <div class="row">
+    <div class="col-md-4" style="margin-top: 15px;">
+              
+        <div class="dynamic-common-form">
+            <label class="dynamic-label" for="remarks">Po Number<span class="star">*</span> </label>
+            <textarea id="remarks" rows="4" [(ngModel)]="number"></textarea>
+            <span *ngIf="isPoRemarkRequired && !number" style="color: #c02f24;font-size: 11px;">Po Number is mandatory</span>
+        </div>
+      </div>
+      <div class="col-md-5" style="margin-top: 20px;">
+              
+        <div class="dynamic-common-form " style="padding-bottom: 10px !important;" >
+            <label class="dynamic-label"  for="remarks">Po Date<span class="star">*</span> </label>
+            
+           <p-calendar  style="padding-bottom: 10px !important;"  inputId="basic" [(ngModel)]="date"></p-calendar>
+
+        </div>
+      </div>
+    </div>
+    <div class="custom-btn">
+        <app-button class="form-btn" [btnLabel]="'Send PO'" 
+            (submitEvent)="onsendpodetails($event)">
+        </app-button>
+        <button class="cancel-btn" type="button" (click)="onCancelClick($event)">Cancel</button>
+    </div>
+</p-dialog>
 </div>

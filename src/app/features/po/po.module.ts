@@ -7,6 +7,7 @@ import { MatDialogModule } from '@angular/material';
 
 
 import { FieldsetModule } from "primeng/fieldset";
+import {CalendarModule} from 'primeng/calendar';
 
 import { StepsModule } from "primeng/steps";
 import { PodetailsComponent } from './podetails/podetails.component';
@@ -29,7 +30,7 @@ import { RaiseRequestComponent } from '../procurement/raise-request/raise-reques
         {path: 'po-details', component:PodetailsComponent},
     
         ]),
-        SharedModule
+        SharedModule , CalendarModule
     ],
     providers: [],
     bootstrap: []

@@ -1,21 +1,28 @@
+ 
+ <div class="maindiv">
+    <div class="div1" *ngFor="let item of data"> <div class="d1">Order ID: <h3>{{item.orderid}}</h3></div> <div class="d1">Category:<h3>{{item.categoryname}} </h3></div> <div class="d1">RequestedBy:<h3>{{item.requested_by}} </h3></div></div>
+<div class="div2" *ngFor="let item of data"><div class="d1">SubCategory:<h3>{{item.subcategory_id}} </h3></div> <div class="d1">Company:<h3>{{item.company}} </h3></div><div class="d1">Approved Date:<h3>{{item.update_at}} </h3></div></div>
+    <div class="div3" *ngFor="let item of data"><div class="d1">Raised Date:<h3>{{item.created_at}} </h3></div><div class="d1">Total Amount:<h3>{{item.total_amount}} </h3></div> <div class="d1">Vendor:<h3>{{item.company}} </h3></div></div>
+ </div>
+ <br>
+ <br>
 
  <div class="row" >
-        <div class="col-md-5" style="margin-top: 20px;">
+        <div class="col-md-4" style="margin-top: 15px;">
               
           <div class="dynamic-common-form">
               <label class="dynamic-label" for="remarks">Po Number<span class="star">*</span> </label>
-              <textarea id="remarks" rows="6" [(ngModel)]="number"></textarea>
-
+              <textarea id="remarks" rows="4" [(ngModel)]="number"></textarea>
+              <span *ngIf="isPoRemarkRequired && !number" style="color: #c02f24;font-size: 11px;">Po Number is mandatory</span>
           </div>
         </div>
 
         <div class="col-md-5" style="margin-top: 20px;">
               
-            <div class="dynamic-common-form">
-                <label class="dynamic-label" for="remarks">Po Number<span class="star">*</span> </label>
-                <input type="date" style="padding:10px" id="start" name="trip-start"
-                value="2018-07-22" [(ngModel)]="date"
-                min="2018-01-01" max="2018-12-31">
+            <div class="dynamic-common-form " style="padding-bottom: 10px !important;" >
+                <label class="dynamic-label"  for="remarks">Po Date<span class="star">*</span> </label>
+                
+               <p-calendar  style="padding-bottom: 10px !important;"  inputId="basic" [(ngModel)]="date1"></p-calendar>
   
             </div>
           </div>
@@ -23,17 +30,25 @@
 
 
 <div class="buttonstyle">
-    <app-button class="form-btn"  [btnLabel]="'Send PO'" (click)="onsendpodetails($event)"  >
+    <app-button  class="form-btn"   [btnLabel]="'Send for PO'" (click)="onsendpodetails($event)"  >
   </app-button>
-  </div>
+
+  <button class="btnu" type="button"></button>
+ </div>
  </div>
  
- <div class="row">
-    <div *ngFor="let item of data">
-        <h3> Category Name :{{item.categoryname}}</h3>
-        <h3> Company :{{item.company}}</h3>
-        <h3> Total Amount :{{item.total_amount}}</h3>
-    </div>
- </div>
+
  
+ 
+ -->
+
+ <app-dynamic-form #form [formField]="formArr" class="form-dynamic users-form">
+</app-dynamic-form>
+
+<div class="custom-btn">
+  <app-button class="form-btn" [btnLabel]="'Save'">
+  </app-button>
+  <button class="cancel-btn" type="button" (click)="onCancelClick($event)">Cancel</button>
+</div>
+
 

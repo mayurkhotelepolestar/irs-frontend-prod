@@ -11,7 +11,7 @@ import { MatButtonModule } from '@angular/material';
 import { OwlModule } from 'ngx-owl-carousel';
 import { TooltipModule } from 'primeng/tooltip';
 import { AngularEditorModule } from '@kolkov/angular-editor';
-
+import {CalendarModule} from 'primeng/calendar';
 @NgModule({
     declarations: [
         ProcurementComponent,
@@ -37,7 +37,8 @@ import { AngularEditorModule } from '@kolkov/angular-editor';
         MatButtonModule,
         OwlModule,
         TooltipModule,
-        AngularEditorModule
+        AngularEditorModule,
+        CalendarModule
     ],
     providers: [],
     bootstrap: []

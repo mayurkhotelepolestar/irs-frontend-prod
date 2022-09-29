@@ -469,7 +469,7 @@ export class MasterComponent implements OnInit {
         control_name: 'po_required',
         inputType: 'single-select',
         options: [{ label: 'Yes', value: 1 }, { label: 'No', value: 2 }],
-        validations: [],
+        validations: [Validators.required],
         field_width: 'col-md-6'
       },
       {
@@ -478,7 +478,7 @@ export class MasterComponent implements OnInit {
         control_name: 'dependent_asset',
         inputType: 'single-select',
         options: [{ label: 'Yes', value: 1 }, { label: 'No', value: 2}],
-        validations: [],
+        validations: [Validators.required],
         field_width: 'col-md-6'
       },
       {
@@ -487,7 +487,7 @@ export class MasterComponent implements OnInit {
         control_name: 'asset_tracking_required',
         inputType: 'single-select',
         options: [{ label: 'Yes', value: 1 }, { label: 'No', value: 2 }],
-        validations: [],
+        validations: [Validators.required],
         field_width: 'col-md-6'
       },
       {

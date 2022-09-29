@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit ,ViewChild  } from '@angular/core';
 import { GlobalService } from 'src/app/core/services/global/global.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import * as _ from 'underscore';
@@ -15,9 +15,10 @@ export class PodetailsComponent implements OnInit {
   approverTableData: any = [];
   podetailscolumn: any=[];
   formArr: any[];
-  data :any;
+  @ViewChild('form') form: any;
+  data : any;
   podetails : any;
-  constructor(private globalService: GlobalService ,private sweetAlert :SweetAlertService , private route: ActivatedRoute  ) {
+  constructor(private globalService: GlobalService , private router: Router,private route1:ActivatedRoute ,private sweetAlert :SweetAlertService , private route: ActivatedRoute  ) {
     this.initializeForm()
     this.getUserList()
     this.route.snapshot.paramMap.get('subcategory_id')
@@ -104,42 +105,127 @@ export class PodetailsComponent implements OnInit {
       // },
   
       {
-        label: 'Po Number',
+        label: 'Order ID',
         placeholder: 'Name',
         control_name: 'name',
         inputType: 'input',
         initial_value: null,
        
-        field_width: 'col-md-3'
+        field_width: 'col-md-4'
+      },
+      {
+        label: 'Category',
+        placeholder: 'Name',
+        control_name: 'name',
+        inputType: 'input',
+        initial_value: null,
+       
+        field_width: 'col-md-4'
+      },
+      {
+        label: 'SubCategory',
+        placeholder: 'Name',
+        control_name: 'name',
+        inputType: 'input',
+        initial_value: null,
+       
+        field_width: 'col-md-4'
+      },
+      {
+        label: 'Requested By',
+        placeholder: 'Name',
+        control_name: 'name',
+        inputType: 'input',
+        initial_value: null,
+       
+        field_width: 'col-md-4'
+      },
+      {
+        label: 'Company',
+        placeholder: 'Name',
+        control_name: 'name',
+        inputType: 'input',
+        initial_value: null,
+       
+        field_width: 'col-md-4'
+      },
+      {
+        label: 'Value',
+        placeholder: 'Name',
+        control_name: 'name',
+        inputType: 'input',
+        initial_value: null,
+       
+        field_width: 'col-md-4'
+      },
+      {
+        label: 'Quantity',
+        placeholder: 'Name',
+        control_name: 'name',
+        inputType: 'input',
+        initial_value: null,
+       
+        field_width: 'col-md-4'
+      },
+      {
+        label: 'Requested Date',
+        placeholder: 'Name',
+        control_name: 'name',
+        inputType: 'input',
+        initial_value: null,
+       
+        field_width: 'col-md-4'
+      },
+      {
+        label: 'Approved Date',
+        placeholder: 'Name',
+        control_name: 'company',
+        inputType: 'input',
+        initial_value: null,
+       
+        field_width: 'col-md-4'
+      },
+      {
+        label: 'Po Number',
+        placeholder: 'Company',
+        control_name: 'company',
+        inputType: 'input',
+        field_width: 'col-md-4'
       },
       {
         label: 'Po Date',
         placeholder: 'Company',
         control_name: 'company',
         inputType: 'datepicker',
-        field_width: 'col-md-2'
+        field_width: 'col-md-4'
       },
  
     ]
   }
   onCancelClick(event){
-
+  
   }
   number: any;
   date:any;
-  onsendpodetails(event) {
-    
+  date1:any;
+  isPoRemarkRequired: boolean = false;
+  onsendpodetails(event: any) {
+    this.isPoRemarkRequired = false;
+    if (!this.number) {
+      this.isPoRemarkRequired = true;
+      return;
+    }
     this.sweetAlert.confirm(`Are you sure you want to Suspend this request?`).then((value) => {
       
       return new Promise((resolve, reject) => {
         console.log(this.data,'bhduwbdbeudb')
-        this.globalService.putRequest('po/save-detail', { subcategory_id: this.data.subcategory_id , header_id: this.data.id ,
-           number: this.number , date:this.date }).subscribe(
+        this.globalService.putRequest('po/save-detail', { subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
+           number: this.number , date1:this.date1 }).subscribe(
           (response: any) => {
            
             if (response && response.sc == 1) {
-           
-              // this.router.navigate([`/deactivate-request`]);
+              this.router.navigate([`/po/po-details/` ]); 
+              
             }
             // resolve();
           },
@@ -153,16 +239,24 @@ export class PodetailsComponent implements OnInit {
     });
   }
 
-  
+   addUser(event){
+
+   }
   getUserList() {
     return new Promise((resolve, reject) => {
       this.globalService.getRequestWithParams('po/item-detail' , {subcategory_id: this.route.snapshot.paramMap.get('subcategory_id'), header_id: this.route.snapshot.paramMap.get('header_id')},).subscribe(
         (res: any) => {
           console.log('mayur api', res)
           if (res.sc == 1) {
+         
+           this.data = res.result
+           this.getUserList().then(val => {
+            this.initializeForm();
+            let indexCompany = _.findIndex(this.formArr, { control_name: 'company' });
+            this.formArr[indexCompany]['company'] = res.result
+          })
+          console.log(this.data,'this.data' , this.formArr)
           
-           this.data = res.result[0]
-          console.log(this.data,'this.data')
           }
         },
         err => {

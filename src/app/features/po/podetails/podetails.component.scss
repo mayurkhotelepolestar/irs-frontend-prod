@@ -8,6 +8,54 @@
             text-align: center;
    color: red;
  } 
+ .maindiv {
+  display: flex;
+  margin-top: 33px;
+  box-shadow: 0 0 50px #ccc;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: #f1f5f8;
+ }
+ .div1   {
+  
+ }
+  .d1{
+    display: flex;
+    
+  }
+  .div1 h3{
+  font-size: 18.5px;
+  margin-left: 10px;
+  color: #e24273;
+  font-weight: bold;
+ }
+ .div2{
+  border-left: 3px solid green;
+  height: 100px;
+  margin-left: 150px;
+  padding-left: 20px;
+ }
+
+ .div2 h3 {
+  margin-left: 15px;
+  font-size: 18.5px;
+  color: #e24273;
+  font-weight: bold;
+  
+ }
+ .div3{
+  margin-left: 180px;
+  border-left: 3px solid green;
+  height: 100px;
+  padding-left: 20px;
+ }
+
+ .div3 h3 {
+  margin-left: 15px;
+  font-size: 18.5px;
+  color: #e24273;
+  font-weight: bold;
+ }
  ::ng-deep .content-table {
   border: 1px solid;
   padding-top: 200px;
@@ -20,6 +68,25 @@
 ::ng-deep .myDIV {
     padding: 200px !important;
 
+}
+::ng-deep .sendpobtn {
+   
+   background-color: rgb(10, 10, 166);
+   color: #ffffff;
+
+}
+
+::ng-deep .buttonstyle { 
+  margin-top: 24px;
+  margin-left: -310px;
+}
+::ng-deep .custom-btn { 
+  margin-bottom: 500px !important;
+  margin-left: -450px !important;
+}
+::ng-deep dynamic-common-form { 
+  margin-top: 40px;
+  
 }
 ::ng-deep .conten {
   border: 1px solid;
@@ -128,3 +195,6 @@ font-family: "Open Sans", "Helvetica Neue", sans-serif;
     display: table;
     clear: both;
   }
+
+
+  
