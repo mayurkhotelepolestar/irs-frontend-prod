@@ -1,0 +1,26 @@
+<div class="popup-master-project-tyu">
+    <div class="custom-m-scroll-menu">
+    <ul class="nav nav-pills" id="myTab" role="tablist">
+        <li class="nav-item">
+            <a class="nav-link " (click)="tabIndex=0;tabledata=null;getTableData(0)" id="home-tab" 
+                data-toggle="tab" href="#pending" role="tab" aria-controls="home" aria-selected="true"
+                [ngClass]="{'active show': tabIndex==0}">Delivery Pending</a>
+        </li>
+      
+       
+        <li class="nav-item">
+            <a class="nav-link" (click)="tabIndex=1;tabledataAll=null;getTableData(1)" id="profile-tab"
+                data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
+                [ngClass]="{'active show': tabIndex==3}">Completed</a>
+        </li>
+    </ul>
+</div>
+ <app-dynamic-table id="tblNew" class ="users-button" [columns]="userColumn"  [data]=""
+[tableOptions]="tableOptions" (onOperationClick)="raiseRequest($event)"
+ [isRowWiseActionOptions]="true"  [isFilterRow]="true"></app-dynamic-table>
+
+ <app-dynamic-table id="tblNew" class ="users-button" [columns]="userColumn"  [data]=""
+[tableOptions]="tableOptions" (onOperationClick)="raiseRequest($event)"
+ [isRowWiseActionOptions]="true"  [isFilterRow]="true"></app-dynamic-table>
+
+</div> 

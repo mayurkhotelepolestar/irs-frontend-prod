@@ -66,6 +66,13 @@ const routes: Routes = [
           data: {
             access_roles: ['ADMIN'],
           }
+        },
+        {
+          path:'delivery-confirmation',
+          loadChildren:()=>import('./features/deleveryconfirmation/deleveryconfirmation.module').then(m=>m.DeliveryModule),
+          data: {
+            access_roles: ['ADMIN'],
+          }
         }
         
   ]

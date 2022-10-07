@@ -30,7 +30,7 @@ import { RaiseRequestComponent } from '../procurement/raise-request/raise-reques
         {path: 'po-details', component:PodetailsComponent},
     
         ]),
-        SharedModule , CalendarModule
+        SharedModule , CalendarModule 
     ],
     providers: [],
     bootstrap: []

@@ -15,6 +15,8 @@ import {MatDialogModule} from '@angular/material/dialog';
 import {MatPaginatorModule} from '@angular/material/paginator';
 import { FormsModule ,ReactiveFormsModule } from '@angular/forms';
 
+import { DeleveryconfirmationComponent } from './features/deleveryconfirmation/deleveryconfirmation.component';
+
 
 
 
@@ -37,6 +39,8 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
 @NgModule({
   declarations: [
     AppComponent,
+   
+   
 
     
    

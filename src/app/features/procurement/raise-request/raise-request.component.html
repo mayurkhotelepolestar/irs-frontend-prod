@@ -62,14 +62,14 @@
         </thead>
         <tbody>
             <tr *ngFor="let item of tableData;let i=index;">
-                <td *ngFor="let itemdata of item | keyvalue;" [hidden]="itemdata.key == 'id'">    
-                        <span *ngIf="itemdata.key!='5Value' && itemdata.key!='7Total Cost' && itemdata.key!='8Vendor' && itemdata.key!='9WVendor' && itemdata.key!='expensive' && itemdata.key != 'id'  && itemdata.key != 'replacement' && itemdata.key != '9Vendor'">
+                <td *ngFor="let itemdata of item | keyvalue;" [hidden]="itemdata.key == 'id' || itemdata.key == 'Poshow' || itemdata.key ==  'ShowPo1' ">    
+                        <span *ngIf="itemdata.key!='5Value' && itemdata.key!='7Total Cost' && itemdata.key!='8Vendor' && itemdata.key!='9WVendor' && itemdata.key!='expensive' && itemdata.key != 'id'  && itemdata.key != 'replacement' && itemdata.key != '9Vendor' ">
                           
                     {{itemdata.value}}
                     
                     <b style="padding-left:5px;">
                     <i class='fas fa-info-circle' (click)="viewConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="3Sub Category"'></i>
-                    <i class='fas fa-info-circle' (click)="onsendpodetail($event)" title="ViewPo" style="cursor: pointer; margin-left: 5px;" *ngIf='(itemdata.key=="3Sub Category" && item["Poshow"] == 1 )'></i>
+                    <i class='fas fa-info-circle' (click)="onsendpodetail($event)" title="ViewPo" style="cursor: pointer; margin-left: 5px;" *ngIf='(itemdata.key=="3Sub Category" && item["Poshow"] == 1 && isUpdateVendor )'></i>
                     </b>
                   </span>
 
@@ -304,17 +304,20 @@
     
     
     </div>
-
+    <div class="custom-btn-btm" *ngIf="reviewCompleted && !isUserApproval && !pendingStationary">
+      <button type="button" *ngIf="isUpdateVendor" (click)="apihitting?'':onUpdateVendorClick();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Update'}} </button> 
+      <button type="button" (click)="onApproverCancelClick();" class="cancel-btn">Cancel</button> 
+     </div>
    
      <!-- <div *ngIf="!isdisplayRequest"> -->
-       <div class="custom-btn-btm" *ngIf="((!pendingStationary || stationaryApproved) && !pendingCostAdmin2) && (!reviewCompleted || isUserApproval)" style="margin-top: 10px;">
-         <button type="button" (click)="apihitting?'':onApproveRejectClick(1);" class="main-btn">
-           <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}
-         </button> 
-           
-         <button type="button" class="cancel-btn" (click)="apihitting2?'':onApproveRejectClick(2);" class="cancel-btn"> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Reject'}}
-         </button>
-       </div>
+      <div class="custom-btn-btm" *ngIf="((!pendingStationary ) && !pendingCostAdmin2) && (!reviewCompleted || isUserApproval)" style="margin-top: 10px;">
+        <button type="button" (click)="apihitting?'':onApproveRejectClick(1);" class="main-btn">
+          <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Approve'}}
+        </button> 
+          
+        <button type="button" class="cancel-btn" (click)="apihitting2?'':onApproveRejectClick(2);" class="cancel-btn"> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Reject'}}
+        </button>
+      </div>    
      <!-- </div> -->
 
   </div>
@@ -449,7 +452,7 @@
                     <!-- <td *ngIf="!stationaryApproved">
                       <i title="delete this item" style="cursor: pointer;" (click)="stationaryDeleteItem(i)" class="fas fa-trash-alt"></i>
                     </td> -->
-                      <td *ngFor="let itemdata of item | keyvalue;" [hidden]="itemdata.key == 'id'">
+                      <td *ngFor="let itemdata of item | keyvalue;" [hidden]="itemdata.key == 'id' || itemdata.key=='subcategory_id' || itemdata.key=='header_id' || itemdata.key=='ShowPo1' || itemdata.key=='Poshow'">
                                <span>   
                                 
                                 <label *ngIf='(itemdata.key!="3Value" && itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="84Remarks" && itemdata.key!="7Total Cost" && itemdata.key!="8Vendor" && itemdata.key!="9WVendor" && itemdata.key!="expensive" && itemdata.key != "id"   && itemdata.key != "replacement"  && itemdata.key != "9Vendor")'>
@@ -471,7 +474,7 @@
                                 </span>
                                 <span *ngIf="isUpdateVendor">
 
-                                  <i class='fas fa-info-circle' (click)="onsendpodetail1($event)" title="ViewPo" style="cursor: pointer; margin-left: 5px;" *ngIf='(itemdata.key=="22Name"  && item["ShowPo1"] == 1)'></i>
+                                  <i class='fas fa-info-circle' (click)="onsendpodetail1($event)" title="ViewPo" style="cursor: pointer; margin-left: 5px;" *ngIf='(itemdata.key=="22Name"  && item["ShowPo1"] == 1 )'></i>
               
                                 </span>
 
@@ -514,6 +517,7 @@
   
                           <b style="padding-left: 5px;">
                           <i class='fas fa-info-circle' (click)="viewStationaryConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="2Name"'></i>
+                          <i class='fas fa-info-circle' (click)="onsendpodetail1(item)" title="ViewPo" style="cursor: pointer; margin-left: 5px;" *ngIf='((itemdata.key=="2Name" && item["ShowPo1"] == 1 && isUpdateVendor)  )'></i>
                           </b>    
                           
 
@@ -735,9 +739,10 @@
                 </div>
   
 
-                <div class="custom-btn-btm" *ngIf="reviewCompleted && !isUserApproval">
+                <div class="custom-btn-btm">
                   <button type="button" *ngIf="isUpdateVendor" (click)="apihitting?'':onUpdateVendorClick();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Update'}} </button> 
-                  <button type="button" (click)="onApproverCancelClick();" class="cancel-btn">Cancel</button> 
+ 
+                  <button type="button"*ngIf="isUpdateVendor" (click)="onApproverCancelClick();" class="cancel-btn">Cancel</button> 
                  </div>
                 <div class="custom-btn-btm" *ngIf="((!pendingStationary || stationaryApproved) && !pendingCostAdmin2) && (!reviewCompleted || isUserApproval)">
                   <button type="button" (click)="apihitting?'':onApproveRejectClick(1);" class="main-btn">
@@ -849,9 +854,10 @@
         </thead>
         <tbody>
             <tr *ngFor="let item of tableData;let i=index;">
-                <td *ngFor="let itemdata of item | keyvalue;" [hidden]="itemdata.key == 'id'">    
+              <input type="checkbox" id="vehicle1" name="vehicle1" value="Bike">
+                <td *ngFor="let itemdata of item | keyvalue;" [hidden]="itemdata.key == 'id' || itemdata.key == 'Poshow'">    
                         <span *ngIf='itemdata.key!="5Value" && itemdata.key!="7Total Cost" && itemdata.key!="expensive" && itemdata.key != "id"   && itemdata.key != "replacement"'>
-                          {{itemdata.value}}
+                         {{itemdata.value}} 
                           
                     <b style="padding-left: 5px;">
   
@@ -1013,14 +1019,11 @@
 
 
   <div class="custom-btn-btm">
-    <button type="button" *ngIf="isSuspendRequest" (click)="apihitting?'':onSuspendFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Suspend'}} </button> 
+    <button type="button" *ngIf="isSuspendRequest " (click)="apihitting?'':onSuspendFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Suspend'}} </button> 
     <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
    </div>
   
-   <div class="custom-btn-btm">
-    <button type="button" *ngIf="isPoRequest" (click)="apihitting?'':onPoFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Po Submit'}} </button> 
-    <button type="button" (click)="onPoCancelClick();" class="cancel-btn">Cancel </button> 
-   </div>
+ 
   </div>
 
 <!--------------------------End of Satndard Form--------------------------->
@@ -1135,7 +1138,7 @@
                     <tbody>
                       <tr *ngFor="let item of stationaryTableData;let i=index;">
                        
-                          <td *ngFor="let itemdata of item | keyvalue;" [hidden]="itemdata.key == 'id'">    
+                          <td *ngFor="let itemdata of item | keyvalue;" [hidden]="itemdata.key == 'id' || itemdata.key == 'Poshow'">    
                                    <span *ngIf='itemdata.key!="6Cost Per Unit" && itemdata.key!="7Total Cost" && itemdata.key!="expensive" && itemdata.key != "id"   && itemdata.key != "replacement"'>    
                                                                    
                               <label style="max-width: 450px;">
@@ -1146,7 +1149,7 @@
                               <b style="padding-left: 5px;;">
   
                               <i class='fas fa-info-circle' (click)="viewStationaryConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="2Name"'></i>
-                              <i class='fas fa-info-circle' (click)="onsendpodetail($event)" title="ViewPo" style="cursor: pointer; margin-left: 5px;" *ngIf='(itemdata.key=="22Name")'></i>
+                              <i class='fas fa-info-circle' (click)="onsendpodetail($event)" title="ViewPo" style="cursor: pointer; margin-left: 5px;" *ngIf='((itemdata.key=="22Name" && item["Poshow"] == 1 )  )'></i>
                               </b>
                             </span>
 

@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import * as _ from 'underscore';
 import * as moment from 'moment'
 import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
+import { AngularEditorConfig } from "@kolkov/angular-editor";
 @Component({
   selector: 'app-po',
   templateUrl: './po.component.html',
@@ -14,20 +15,26 @@ export class PoComponent implements OnInit {
   tabledata: any;
   poLiistdetails:any;
   poListdetails:any;
+  displayPobtn:boolean;
   tabledataAll:any;
   id: number=0; 
+  orderdetail:any;
+  
   poList: any=[];
   rowData: any;
+  rowData1: any;
   @ViewChild('form') form: any;
+  @ViewChild('form1') form1: any;
   posaveDetails: any=[];
   displayPo: boolean;
+  displayPo1: boolean;
   formArray: any[];
   formArray1: any[];
-  actionOptions=[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
-
+  Poshow:boolean;
   constructor(private globalService: GlobalService , private route:ActivatedRoute,private router: Router , private sweetAlert :SweetAlertService) {
     this.getColumns();
     this.initializeForm();
+    
     this.route.params.subscribe(
       (params:any)=>{          
            if(params && params['status']){
@@ -183,7 +190,48 @@ export class PoComponent implements OnInit {
      
     ]
   }
-
+  editorConfig: AngularEditorConfig = {
+    spellcheck: true,
+    editable: false,
+    height: "auto",
+    minHeight: "0",
+    maxHeight: "auto",
+    width: "auto",
+    minWidth: "0",
+    translate: "yes",
+    enableToolbar: false,
+    showToolbar: false,
+    placeholder: "Enter Po Number",
+    defaultParagraphSeparator: "",
+    defaultFontName: "",
+    defaultFontSize: "",
+    fonts: [
+      { class: "arial", name: "Arial" },
+      { class: "times-new-roman", name: "Times New Roman" },
+      { class: "calibri", name: "Calibri" },
+      { class: "comic-sans-ms", name: "Comic Sans MS" },
+    ],
+    customClasses: [
+      {
+        name: "quote",
+        class: "quote",
+      },
+      {
+        name: "redText",
+        class: "redText",
+      },
+      {
+        name: "titleText",
+        class: "titleText",
+        tag: "h1",
+      },
+    ],
+    uploadUrl: "v1/image",
+    uploadWithCredentials: false,
+    sanitize: true,
+    toolbarPosition: "top",
+    toolbarHiddenButtons: [],
+  };
   initializeForm() {
     this.formArray = [
       // {
@@ -200,25 +248,23 @@ export class PoComponent implements OnInit {
         label: 'Order ID',
         placeholder: 'Name',
         control_name: 'orderid',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
-        editable:false,
         field_width: 'col-md-4'
       },
       {
         label: 'Category',
         placeholder: 'Name',
         control_name: 'categoryname',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
-       
         field_width: 'col-md-4'
       },
       {
         label: 'SubCategory',
         placeholder: 'Name',
         control_name: 'subcategory',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -227,7 +273,7 @@ export class PoComponent implements OnInit {
         label: 'Requested By',
         placeholder: 'Name',
         control_name: 'requested_by',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -236,7 +282,7 @@ export class PoComponent implements OnInit {
         label: 'Company',
         placeholder: 'Name',
         control_name: 'company',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -245,7 +291,7 @@ export class PoComponent implements OnInit {
         label: 'Value',
         placeholder: 'Name',
         control_name: 'value',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -254,7 +300,7 @@ export class PoComponent implements OnInit {
         label: 'Quantity',
         placeholder: 'Name',
         control_name: 'unit',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -263,7 +309,7 @@ export class PoComponent implements OnInit {
         label: 'Requested Date',
         placeholder: 'Name',
         control_name: 'created_at',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -272,7 +318,7 @@ export class PoComponent implements OnInit {
         label: 'Approved Date',
         placeholder: 'Name',
         control_name: 'updated_at',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -281,14 +327,38 @@ export class PoComponent implements OnInit {
         label: 'Vendor',
         placeholder: 'Company',
         control_name: 'vendor',
-        inputType: 'input',
+        inputType: 'editor',
         field_width: 'col-md-4'
       },
       {
         label: 'Total Amount',
         placeholder: 'Company',
         control_name: 'total_amount',
+        inputType: 'editor',
+        field_width: 'col-md-4'
+      },
+      {
+        label: 'Typename',
+        placeholder: 'Company',
+        control_name: 'typename',
+        inputType: 'editor',
+        field_width: 'col-md-4'
+      },
+        {
+        label: 'Po Number',
+         placeholder: 'Name',
+         control_name: 'number',
         inputType: 'input',
+         initial_value: null,
+         
+        field_width: 'col-md-4'
+       },
+      {
+        label: 'Po Date',
+        placeholder: 'Date',
+        control_name: 'date',
+        inputType: 'datepicker',
+        initial_value: null,
         field_width: 'col-md-4'
       },
  
@@ -299,7 +369,7 @@ export class PoComponent implements OnInit {
         label: 'Order ID',
         placeholder: 'Name',
         control_name: 'orderid',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
         
         field_width: 'col-md-4'
@@ -308,7 +378,7 @@ export class PoComponent implements OnInit {
         label: 'Category',
         placeholder: 'Name',
         control_name: 'categoryname',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -317,7 +387,7 @@ export class PoComponent implements OnInit {
         label: 'SubCategory',
         placeholder: 'Name',
         control_name: 'subcategory',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -326,7 +396,7 @@ export class PoComponent implements OnInit {
         label: 'Requested By',
         placeholder: 'Name',
         control_name: 'requested_by',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -335,7 +405,7 @@ export class PoComponent implements OnInit {
         label: 'Company',
         placeholder: 'Name',
         control_name: 'company',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -344,7 +414,7 @@ export class PoComponent implements OnInit {
         label: 'Value',
         placeholder: 'Name',
         control_name: 'value',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -353,7 +423,7 @@ export class PoComponent implements OnInit {
         label: 'Quantity',
         placeholder: 'Name',
         control_name: 'unit',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -362,16 +432,16 @@ export class PoComponent implements OnInit {
         label: 'Requested Date',
         placeholder: 'Name',
         control_name: 'created_at',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
-       
+        
         field_width: 'col-md-4'
       },
       {
         label: 'Approved Date',
         placeholder: 'Name',
         control_name: 'updated_at',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -380,14 +450,15 @@ export class PoComponent implements OnInit {
         label: 'Vendor',
         placeholder: 'Company',
         control_name: 'vendor',
-        inputType: 'input',
+        inputType: 'editor',
         field_width: 'col-md-4'
+        
       },
       {
         label: 'Total Amount',
         placeholder: 'Company',
         control_name: 'total_amount',
-        inputType: 'input',
+        inputType: 'editor',
         field_width: 'col-md-4'
       },
 
@@ -395,16 +466,16 @@ export class PoComponent implements OnInit {
         label: 'Po Number',
         placeholder: 'Name',
         control_name: 'number',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
-       
+         rows: 10 ,
         field_width: 'col-md-4'
       },
       {
-        label: 'Po Date',
+        label: 'Po',
         placeholder: 'Name',
         control_name: 'date',
-        inputType: 'datepicker',
+        inputType: 'editor',
         initial_value: null,
         field_width: 'col-md-4'
       },
@@ -445,7 +516,8 @@ export class PoComponent implements OnInit {
             // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
             // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
             // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
-            (item.approvar_level_id ==7 || item.approvar_level_id ==8 || item.approvar_level_id ==9) ? item.isColorYellow = 1 : item.isColorBlocked=0;          
+            (item.approvar_level_id ==7 || item.approvar_level_id ==8 || item.approvar_level_id ==9) ? item.isColorYellow = 1 : item.isColorBlocked=0;     
+            item.actionOptions= [{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}]     
           });  
             
           
@@ -477,7 +549,9 @@ export class PoComponent implements OnInit {
             // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
             // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
             // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
-            (item.approvar_level_id ==7 || item.approvar_level_id ==8 || item.approvar_level_id ==9) ? item.isColorYellow = 1 : item.isColorBlocked=0;          
+            (item.approvar_level_id ==7 || item.approvar_level_id ==8 || item.approvar_level_id ==9) ? item.isColorYellow = 1 : item.isColorBlocked=0;       
+            
+            item.actionOptions= [{ icon: 'far fa-eye', label: 'View PO',color:'rgb(121, 172, 228)'}]
           });  
             
           
@@ -496,7 +570,7 @@ export class PoComponent implements OnInit {
   
   onCancelClick(event){
   this.displayPo= false
-
+  this.displayPo1 = false
   }
 
 
@@ -505,22 +579,21 @@ export class PoComponent implements OnInit {
   date:any;
   isPoRemarkRequired: boolean = false;
   onsendpodetails(event: any) {
-    this.isPoRemarkRequired = false;
-    if (!this.number) {
-      this.isPoRemarkRequired = true;
-      return;
-    }
+    let obj = this.form.newForm && this.form.newForm.value;
+       console.log(this.rowData, 'roeowowowowowowow')
+    console.log(this.orderdetail, 'ietdgd' , event , obj)
     this.sweetAlert.confirm(`Are you sure you want to Send this request?`).then((value) => {
       // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
       
        
-        this.globalService.putRequest('po/save-detail', {  subcategory_id: this.poListdetails[0].subcategory_id.toString() , header_id: this.poListdetails[0].id.toString() ,
-           number: this.number , date:this.date }).subscribe(
+        this.globalService.putRequest('po/save-detail', {  subcategory_id: this.rowData.subcategory_id.toString() , header_id: this.rowData.id.toString() ,
+           number: obj.number , date:obj.date }).subscribe(
           (response: any) => {
               
               this.displayPo=false
-              this.router.navigate([`/po/`]); 
-              window.location.reload();
+              this.form.isFormInvalid = true;
+              //  this.router.navigate([`/po/`]); 
+              //  window.location.reload();
             
             // resolve();
           },
@@ -534,63 +607,77 @@ export class PoComponent implements OnInit {
     });
   }
 
-  editMaster(event){
-    
-      if (this.form && this.form.newForm && this.form.newForm.valid) {
-        this.form.isFormInvalid = false;
-       
-        this.globalService.putRequest('po/save-detail',  this.form.newForm && this.form.newForm.value).subscribe(
-          (res: any) => {
-           
-            if (res && res.sc == 1) {
-              // this.toaster.showToaster('success', "User added successfully");
-              // this.display = false;
-            
-          }
-          }  
-        )
-      
-      }
-      else {
-        this.form.isFormInvalid = true;
-      }
-    }
+
   
   onActionClick(event){    
-   this.displayPo=true
-   if (event && event.action && event.action.label == 'View Request') {
     
-    this.displayPo=true
+   if ((event && event.action && event.action.label == 'View Request') ) {
+    this.displayPobtn = true;
+    this.displayPo=true  
     this.rowData = event.rowData
+    console.log(event.rowData, 'roeowowowo')
     event.rowData = _.omit(event.rowData)
     for (var key in event.rowData) {
       event.rowData[key] = event.rowData[key] && event.rowData[key].toString();
     }
     console.log(event.rowData, this.form, "hhhhh");
-
+        
     setTimeout(() => {
       this.form.newForm.patchValue(event.rowData)
+      
     }, 100);
+  } else if ((event && event.action && event.action.label == 'View PO') ) {
+    this.displayPobtn = true;
+    this.displayPo1=true 
 
+    
+    this.rowData = event.rowData
+    console.log(event.rowData, 'roeowowowo')
+    event.rowData = _.omit(event.rowData)
+    for (var key in event.rowData) {
+      event.rowData[key] = event.rowData[key] && event.rowData[key].toString();
+    }
+    console.log(event.rowData, this.form, "hhhhh");
+         
+    setTimeout(() => {
+      this.form1.newForm.patchValue(event.rowData)
+      console.log()
+    }, 100);
   }
+  } 
+    
+  
+
+  // if (event && event.action && event.action.label == 'View PO') {
+     
+  //   this.displayPo1=true
+  //   this.rowData = event.rowData
+  //   console.log(this.rowData,'rowdatataata')
+  //   event.rowData = _.omit(event.rowData)
+  //   for (var key in event.rowData) {
+  //     event.rowData[key] = event.rowData[key] && event.rowData[key].toString();
+  //   }
+  //   console.log(event.rowData, "hhhhh");
+
+  //   setTimeout(() => {
+  //     this.form.newForm.patchValue(event.rowData)
+  //   }, 100);
+
+  // }
         // this.router.navigate([`/po/po-details/` ,event.rowData ]); 
         // console.log(event.rowData,'rowwwwwwdata')
 
 
-        if (event && event.action && event.action.label == 'View Podetail') {
-    
-          this.displayPo=true
-          this.rowData = event.rowData
-          event.rowData = _.omit(event.rowData)
-          for (var key in event.rowData) {
-            event.rowData[key] = event.rowData[key] && event.rowData[key].toString();
-          }
-          console.log(event.rowData, this.form, "hhhhh");
-      
-          setTimeout(() => {
-            this.form.newForm.patchValue(event.rowData)
-          }, 100);
-      
-        }
+        
   }
-}
+    
+   
+  
+         // this.router.navigate([`/po/po-details/` ,event.rowData ]); 
+         // console.log(event.rowData,'rowwwwwwdata')
+ 
+ 
+        
+   
+
+  

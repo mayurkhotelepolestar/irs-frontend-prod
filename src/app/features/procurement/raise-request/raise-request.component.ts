@@ -236,7 +236,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       label: 'Order ID',
       placeholder: 'Name',
       control_name: 'orderid',
-      inputType: 'input',
+      inputType: 'editor',
       initial_value: null,
      
       field_width: 'col-md-4'
@@ -245,7 +245,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       label: 'Category',
       placeholder: 'Name',
       control_name: 'categoryname',
-      inputType: 'input',
+      inputType: 'editor',
       initial_value: null,
      
       field_width: 'col-md-4'
@@ -254,7 +254,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       label: 'SubCategory',
       placeholder: 'Name',
       control_name: 'subcategory',
-      inputType: 'input',
+      inputType: 'editor',
       initial_value: null,
      
       field_width: 'col-md-4'
@@ -263,7 +263,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       label: 'Requested By',
       placeholder: 'Name',
       control_name: 'requested_by',
-      inputType: 'input',
+      inputType: 'editor',
       initial_value: null,
      
       field_width: 'col-md-4'
@@ -272,7 +272,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       label: 'Company',
       placeholder: 'Name',
       control_name: 'company',
-      inputType: 'input',
+      inputType: 'editor',
       initial_value: null,
      
       field_width: 'col-md-4'
@@ -281,7 +281,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       label: 'Value',
       placeholder: 'Name',
       control_name: 'value',
-      inputType: 'input',
+      inputType: 'editor',
       initial_value: null,
      
       field_width: 'col-md-4'
@@ -290,7 +290,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       label: 'Quantity',
       placeholder: 'Name',
       control_name: 'unit',
-      inputType: 'input',
+      inputType: 'editor',
       initial_value: null,
      
       field_width: 'col-md-4'
@@ -299,7 +299,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       label: 'Requested Date',
       placeholder: 'Name',
       control_name: 'created_at',
-      inputType: 'input',
+      inputType: 'editor',
       initial_value: null,
      
       field_width: 'col-md-4'
@@ -308,7 +308,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       label: 'Approved Date',
       placeholder: 'Name',
       control_name: 'updated_at',
-      inputType: 'input',
+      inputType: 'editor',
       initial_value: null,
      
       field_width: 'col-md-4'
@@ -317,14 +317,21 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       label: 'Vendor',
       placeholder: 'Company',
       control_name: 'vendor',
-      inputType: 'input',
+      inputType: 'editor',
       field_width: 'col-md-4'
     },
     {
       label: 'Total Amount',
       placeholder: 'Company',
       control_name: 'total_amount',
-      inputType: 'input',
+      inputType: 'editor',
+      field_width: 'col-md-4'
+    },
+     {
+      label: 'Total Amount',
+      placeholder: 'Company',
+      control_name: 'total_amount',
+      inputType: 'editor',
       field_width: 'col-md-4'
     },
 
@@ -1508,7 +1515,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   
                   else obj["33Sub Category"] = item.subcategory_name ;
                   // obj["4Location"]=item.location_name;
-                  obj["Poshow"] = item.po_required
+                   obj["Poshow"]= item.po_required
                   obj["5Value"] = item.value;
                   obj["6Unit"] = item.unit;
                   
@@ -2007,8 +2014,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                           // obj3["2Name"]=item.subcategory_name;
                           if (item.configuration)
                             obj3["2Name"] = item.subcategory_name ;
-                          else obj3["22Name"] = item.subcategory_name ;
                             
+                          else obj3["22Name"] = item.subcategory_name ;
+                               obj3["ShowPo1"] = item.po_required
+                               
                           // obj3["33Configuration"]=item.configuration;
                           obj3["3Value"] = item.value;
                           obj3["84Remarks"] = item.remark;
@@ -2132,6 +2141,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                             remarks: item.remark,
                             configuration: item.configuration,
                             vendor: item.vendor,
+                            po_required: item.po_required,
                           };
                           console.log(obj2, "Checkingdataobj2");
                           this.stationaryApiData.push(obj2);
@@ -2241,9 +2251,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                             obj["2Name"] = item.subcategory_name ;
                           else obj["22Name"] = item.subcategory_name;
                           // obj["3Value"]=item.value;
-                          obj["subcategory"] = item.subcategory_id
                           obj["ShowPo1"] = item.po_required
-                          obj["headerid"] = item.header_id
+                          obj["subcategory_id"] = item.subcategory_id
+                          obj["header_id"] =  item.header_id
                           obj["84Remarks"] = item.remark;
                           obj["5Unit"] = item.unit;
                           obj["6Cost Per Unit"] = item.value;
@@ -3136,6 +3146,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   
                 else obj["33Sub Category"] = item.subcategory_name;
                 // obj["44Config"]=item.configuration || "";
+                obj["Poshow"]= item.po_required
                 obj["4Value"] = item.value;
                 obj["5Unit"] = item.unit;
                 obj["6Total Cost"] = item.price ? item.price : 0;
@@ -3374,6 +3385,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   ];
                 } else {
                   this.tableHeader = [
+                    "Delivery",
                     "S.No.",
                     "Sub Category",
                     "Value",
@@ -3390,6 +3402,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   if (item.configuration)
                     obj["3Sub Category"] = item.subcategory_name ;
                   else obj["33Sub Category"] = item.subcategory_name ;
+                  obj["Poshow"]= item.po_required
                   // obj["4Location"]=item.location_name;
                   obj["5Value"] = item.value;
                   obj["6Unit"] = item.unit;
@@ -3498,6 +3511,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                           obj["2Name"] = item.subcategory_name;
                         else obj["22Name"] = item.subcategory_name ;
                         // obj["3Value"]=item.value;
+                       
+                        
                         obj["84Remarks"] = item.remark;
                         obj["5Unit"] = item.unit;
                         obj["6Cost Per Unit"] = item.value;
@@ -3772,7 +3787,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             // obj3["2Name"]=obj.name;
             if (obj.configuration) obj3["2Name"] = obj.name;
             else obj3["22Name"] = obj.name;
+            
             // obj3["33Configuration"]=obj.configuration;
+            obj3["ShowPo1"] = item.po_required
             obj3["3Value"] = obj.price;
             obj3["84Remarks"] = "";
             obj3["5Unit"] = "1";
@@ -3898,8 +3915,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           else obj3["22Name"] = obj.name;
           // obj3["33Configuration"]=obj.configuration;
           obj3["3Value"] = obj.price;
+          
+          obj3["ShowPo1"]= obj.po_required
           obj3["84Remarks"] = "";
           obj3["5Unit"] = "1";
+        
           obj3["6Cost Per Unit"] = obj.price;
           obj3["7Total Cost"] = obj.price ? obj.price : 0;
 
@@ -4354,6 +4374,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         if (sub_categorySel.configuration)
           obj["3Sub Category"] = sub_categorySel.label;
         else obj["33Sub Category"] = sub_categorySel.label;
+           
         // obj["44Config"]=sub_categorySel.configuration;
         obj["4Value"] = sub_categorySel.price;
         obj["5Unit"] = "1";
@@ -4429,7 +4450,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
  
   
   onsendpodetail(event){
-    
+    console.log(event)
     this.globalService.getRequestWithParams('po/item-detail' , {subcategory_id: this.apiData[0].subcategory_id, header_id: this.apiData[0].header_id},).subscribe(
       (res: any) => {
         console.log(res, 'poooooooooo')
@@ -4454,8 +4475,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
      }
 
      onsendpodetail1(event){
-       console.log(this.stationaryTableData,'statatatataatataat')
-      this.globalService.getRequestWithParams('po/item-detail' , {subcategory_id: this.stationaryTableData[0].subcategory, header_id: this.stationaryTableData[0].headerid
+       console.log(this.stationaryTableData,'statatatataatataat', event)
+      this.globalService.getRequestWithParams('po/item-detail' , {subcategory_id: event.subcategory_id, header_id: event.header_id
       },).subscribe(
         (res: any) => {
           console.log(res, 'poooooooooo')
@@ -4501,11 +4522,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                         // resolve();
                     },
                   
-                  )
-             
-          
-            
-             
+                  )   
            }
   
   onInputChangeName(event, value, index, key) {

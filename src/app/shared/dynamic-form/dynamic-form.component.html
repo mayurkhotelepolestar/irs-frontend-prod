@@ -12,13 +12,13 @@
           <input type="number" *ngIf="field.inputType == 'number'" formControlName="{{field.control_name}}">
           <input type="{{field.inputType == 'input' ? 'text' : field.inputType}}"
             formControlName="{{field.control_name}}" mask="{{field?.mask}}" [dropSpecialCharacters]="field?.dropSpecialChar"
-            [patterns]="field?.patterns"  *ngIf="field?.patterns" 
+            [patterns]="field?.patterns"  *ngIf="field?.patterns"   
             onfocus="this.removeAttribute('readonly');" readonly 
             (keydown.space)="field.inputType == 'password' ? $event.preventDefault() : ''">
 
           <input type="{{field.inputType == 'input' ? 'text' : field.inputType}}"
             formControlName="{{field.control_name}}" 
-            onfocus="this.removeAttribute('readonly');" readonly
+            onfocus="this.removeAttribute('readonly');" readonly [disabled]="disabled" 
             (keydown.space)="field.inputType == 'password' ? $event.preventDefault() : ''" mask="{{field?.mask}}"
             [dropSpecialCharacters]="field?.dropSpecialChar"
             *ngIf="!field?.patterns && (field.inputType == 'password' || field.inputType == 'input')" [placeholder]="field?.control_name=='emailid'?field?.placeholder:''">
@@ -54,9 +54,9 @@
           [ngClass]="{'required': hasValidator(field.control_name, !field.hideField ? field.validations : [])}" class="dynamic-label">{{field?.label}}</label>
           <!-- <label
             [ngClass]="{'required': hasValidator(field.control_name, !field.hideField ? field.validations : [])}">{{field.label}}</label> -->
-          <p-calendar placeholder="Select" [readonlyInput]="true" showButtonBar="true" class="custom-cal-icon"
-            formControlName="{{field.control_name}}" appendTo="body" dateFormat="dd/mm/yy" [minDate]="field.min"
-            [maxDate]="field.max" [showIcon]="true"></p-calendar>
+          <p-calendar placeholder="Select" showButtonBar="true" class="custom-cal-icon"
+            formControlName="{{field.control_name}}" appendTo="body" dateFormat="dd-mm-yy" timeFormat="HH:mm" [utc]="false"  [minDate]="field.min"
+            [maxDate]="field.max"   [showTime]="false" [showIcon]="false"></p-calendar>
         </div>
         <div *ngIf="field.inputType == 'yearpicker' && !field.hideField">
           <label
@@ -72,8 +72,8 @@
           <label
             [ngClass]="{'required': hasValidator(field.control_name, !field.hideField ? field.validations : [])}">{{field.label}}</label>
           <p-calendar placeholder="Select" [readonlyInput]="true" appendTo="body" class="custom-cal-icon"
-            formControlName="{{field.control_name}}" dateFormat="dd/mm/yy" [showTime]="true" [minDate]="field.min"
-            [maxDate]="field.max" [showIcon]="true" #datetime>
+            formControlName="{{field.control_name}}" dateFormat="dd-mm-yy" [showTime]="false" [minDate]="field.min"
+            [maxDate]="field.max" [showIcon]="false" #datetime>
             <p-footer>
               <button type="button" class="btn btn-secondary waves-effect pull-right"
                 (click)="clearDate(field.control_name)">Clear</button>
@@ -109,6 +109,9 @@
         <div *ngIf="field.inputType == 'editor' && !field.hideField">
           <angular-editor formControlName="{{field.control_name}}" [config]="editorConfig" ></angular-editor>
           <!-- <editor formControlName="{{field.control_name}}" [init]="tinyInitObj" [disabled]="field.disable"></editor> -->
+        </div>
+        <div *ngIf="field.inputType == 'edito' && !field.hideField">
+          <angular-editor formControlName="{{field.control_name}}" [config]="editorConfig1" ></angular-editor>
         </div>
 
         <div *ngIf="field.inputType == 'textarea' && !field.hideField" class="dynamic-label">

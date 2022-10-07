@@ -102,6 +102,47 @@ export class DynamicFormComponent implements OnInit, AfterViewInit{
   };
   editorConfig :AngularEditorConfig= {
     spellcheck: true,
+    height: '45px',
+    minHeight: '0',
+    maxHeight: '45px',
+    width: '',
+    minWidth: '0',
+    translate: 'yes',
+    enableToolbar: false,
+    showToolbar: false,
+    placeholder: 'Enter text here...',
+    defaultParagraphSeparator: '',
+    defaultFontName: '',
+    defaultFontSize: '',
+    fonts: [
+      { class: 'arial', name: 'Arial' },
+      { class: 'times-new-roman', name: 'Times New Roman' },
+      { class: 'calibri', name: 'Calibri' },
+      { class: 'comic-sans-ms', name: 'Comic Sans MS' }
+    ],
+    customClasses: [
+      {
+        name: 'quote',
+        class: 'quote',
+      },
+      {
+        name: 'redText',
+        class: 'redText'
+      },
+      {
+        name: 'titleText',
+        class: 'titleText',
+        tag: 'h1',
+      },
+    ],
+    uploadUrl: 'v1/image',
+    uploadWithCredentials: false,
+   
+   
+    
+  };
+   editorConfig1 :AngularEditorConfig= {
+    spellcheck: true,
     height: 'auto',
     minHeight: '0',
     maxHeight: 'auto',
@@ -162,6 +203,21 @@ export class DynamicFormComponent implements OnInit, AfterViewInit{
           }
           
         })
+        
+        _.each(arr, item => {
+          if (item.inputType == 'edito' && !item.editable){
+            this.editorConfig['editable'] = false;
+            console.log("first iff");
+            
+          }
+            if(item.inputType == 'edito' && item.editable)
+            {
+            this.editorConfig['editable'] = true;
+            console.log("second iff");
+            
+            }
+            
+          })
 
       this.formField = arr;
       console.log(arr, "arr in formFields",this.editorConfig);

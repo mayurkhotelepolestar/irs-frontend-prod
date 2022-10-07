@@ -157,6 +157,12 @@ export class LayoutComponent implements OnInit, AfterViewInit{
       routerLink: '/po'
     },
     {
+      module_name: 'Delivery Confirmation',
+      icon: 'fa fa-thumbs-up',
+      access_roles: ['ADMIN'],
+      routerLink: '/delivery-confirmation'
+    },
+    {
       module_name: 'Assets',
       icon: 'fas fa-sitemap',
       access_roles: ['ADMIN'],
