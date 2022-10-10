@@ -328,12 +328,29 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       field_width: 'col-md-4'
     },
      {
-      label: 'Total Amount',
+      label: 'Type',
       placeholder: 'Company',
-      control_name: 'total_amount',
+      control_name: 'typename',
       inputType: 'editor',
       field_width: 'col-md-4'
     },
+    {
+      label: 'PO Number',
+      placeholder: 'Company',
+      control_name: 'number',
+      inputType: 'input',
+      validations: [Validators.required],
+      field_width: 'col-md-4'
+    },
+    {
+      label: 'PO Date',
+      placeholder: 'Company',
+      control_name: 'date',
+      inputType: 'datepicker',
+      validations: [Validators.required],
+      field_width: 'col-md-4'
+    },
+    
 
   ]
 
@@ -4450,12 +4467,17 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
  
   
   onsendpodetail(event){
-    console.log(event)
+    console.log(event , 'evevevevevev')
     this.globalService.getRequestWithParams('po/item-detail' , {subcategory_id: this.apiData[0].subcategory_id, header_id: this.apiData[0].header_id},).subscribe(
-      (res: any) => {
+      (res: any ) => {
         console.log(res, 'poooooooooo')
       
-       
+        if(res && res.sc==1 && res.result && res.result.length){ 
+          _.each(res.result,item =>{
+            item["typename"]=item.type==1?"Standard":"Non-Standard";
+          })
+        }
+        
        this.displayPo=true
        this.poData = res.result[0]
        console.log(this.rowData,'rowdatanew')
@@ -4470,7 +4492,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
        }, 100);
       })
 
-
+    
   
      }
 
@@ -4510,19 +4532,31 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             date:any;
             isPoRemarkRequired: boolean = false;
             onSendpodetailpo(event) {
-            
+              if (this.form && this.form.newForm && this.form.newForm.valid) {
+              let obj = this.form.newForm && this.form.newForm.value;
+              console.log(obj, 'objbjbn', this.poData)
+          
+             
+                this.sweetAlert.confirm(`Are you sure you want to Send this request?`).then((value) => {
                 console.log(this.poData,'podatatatat')
                   this.globalService.putRequest('po/save-detail', {  subcategory_id: this.poData.subcategory_id.toString() , header_id: this.poData.id.toString() ,
-                     number: this.number , date:this.date }).subscribe(
+                     number: obj.number , date:obj.date }).subscribe(
                     (response: any) => {
-                        
+                      if (response && response.sc == 1){
+                     
                         this.displayPo=false
+                        this.toasterService.showToaster('success', "PO added successfully");
                         // this.router.navigate([`/po/`]); 
                         // window.location.reload();
                         // resolve();
+                      }
                     },
                   
-                  )   
+                  ) 
+              })}
+              else {
+                this.form.isFormInvalid = true;
+              }
            }
   
   onInputChangeName(event, value, index, key) {
@@ -4876,6 +4910,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   }
   onCancelClick1(){
     this.displayPo= false;
+    this.form && this.form.newForm && this.form.newForm.reset();
   }
 
   onPoCancelClick() {

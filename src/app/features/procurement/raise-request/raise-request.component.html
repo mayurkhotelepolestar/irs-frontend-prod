@@ -1535,28 +1535,28 @@
   
     <app-dynamic-form #form [formField]="formPoArray" class="form-dynamic" >
     </app-dynamic-form>
-    <div class="row">
-      <div class="col-md-4" style="margin-top: 15px;">
+    <!-- <div class="row" style="margin-top: -5px !important; ">
+      <div class="col-md-4" style="margin-top: 5px ;">
                 
           <div class="dynamic-common-form">
               <label class="dynamic-label" for="remarks">Po Number<span class="star">*</span> </label>
-              <textarea id="remarks" rows="4" [(ngModel)]="number"></textarea>
-   
+              <textarea id="remarks" style="height: 50px !important;" rows="4" [(ngModel)]="number"></textarea>
+              <span *ngIf="isSuspensionRemarkRequired && !number" style="color: #c02f24;font-size: 11px;">Suspension Remark is mandatory</span>
           </div>
         </div>
-        <div class="col-md-5" style="margin-top: 20px;">
+        <div class="col-md-5" style="margin-top: 5px !important; width: 100px !important;">
                 
-          <div class="dynamic-common-form " style="padding-bottom: 10px !important;" >
+          <div class="dynamic-common-form " style="padding-bottom: 10px !important; width: 900px !important;" >
               <label class="dynamic-label"  for="remarks">Po Date<span class="star">*</span> </label>
               
-             <p-calendar  style="padding-bottom: 10px !important;"  inputId="basic" [(ngModel)]="date"></p-calendar>
+             <p-calendar  style="padding-bottom: 10px !important; height: 500px !important;"  inputId="basic" [(ngModel)]="date"></p-calendar>
   
           </div>
         </div>
-      </div>
+      </div> -->
       <div class="custom-btn">
           <app-button class="form-btn" [btnLabel]="'Send PO'" 
-              (submitEvent)="onSendpodetailpo($event)">
+              (submitEvent)="onSendpodetailpo($event)"  >
           </app-button>
           <button class="cancel-btn" type="button" (click)="onCancelClick1()">Cancel</button>
       </div>
