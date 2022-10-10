@@ -11,16 +11,23 @@
         <li class="nav-item">
             <a class="nav-link" (click)="tabIndex=1;tabledataAll=null;getTableData(1)" id="profile-tab"
                 data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
-                [ngClass]="{'active show': tabIndex==3}">Completed</a>
+                [ngClass]="{'active show': tabIndex==1}">Completed</a>
         </li>
     </ul>
 </div>
- <app-dynamic-table id="tblNew" class ="users-button" [columns]="userColumn"  [data]=""
-[tableOptions]="tableOptions" (onOperationClick)="raiseRequest($event)"
+<div class="tab-content" id="myTabContent" style="margin-top: 8px;">
+    <div class="tab-pane fade" id="category" *ngIf="tabIndex==0" role="tabpanel" aria-labelledby="home-tab"
+        [ngClass]="{' in active show': tabIndex==0}">
+        <app-dynamic-table id="tblNew" class ="users-button" [columns]="deliveryColumn" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="deliverydetails"
+ (onOperationClick)="onOperationClick($event)" [tableOptions]="tableOptions"
  [isRowWiseActionOptions]="true"  [isFilterRow]="true"></app-dynamic-table>
-
- <app-dynamic-table id="tblNew" class ="users-button" [columns]="userColumn"  [data]=""
-[tableOptions]="tableOptions" (onOperationClick)="raiseRequest($event)"
- [isRowWiseActionOptions]="true"  [isFilterRow]="true"></app-dynamic-table>
+    </div>
+    <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
+        [ngClass]="{' in active show': tabIndex==1}">
+        <app-dynamic-table  class="master" [columns]="deliveryColumn1"  *ngIf="tabIndex==1" [data]="deliverycompleted"
+            [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions"
+            (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
+    </div>  
+</div>
 
 </div> 

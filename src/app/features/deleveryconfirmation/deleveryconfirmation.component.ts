@@ -7,7 +7,8 @@ import { Router } from '@angular/router';
   styleUrls: ['./deleveryconfirmation.component.scss']
 })
 export class DeleveryconfirmationComponent implements OnInit {
-  userColumn: any[];
+  deliveryColumn: any[];
+  deliveryColumn1: any[];
   tabIndex:number=0;
   tabledata: any;
   tabledataAll:any;
@@ -22,7 +23,7 @@ export class DeleveryconfirmationComponent implements OnInit {
   }
  
   getColumns() {
-    this.userColumn = [
+    this.deliveryColumn = [
       // {
       //   label: 'Employee ID',
       //   columnKeyLabel: 'empid',
@@ -83,23 +84,59 @@ export class DeleveryconfirmationComponent implements OnInit {
         filterKey: 'name',
 
       },
-      {
-        label: 'Employee ID',
-        columnKeyLabel: 'bu_name',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'name',
-
-      },
-      {
-        label: 'Username',
-        columnKeyLabel: 'cfo_name',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'name',
-
-      },
+      
      
+    ]
+    this.deliveryColumn1 = [
+      {
+        label: 'Order ID',
+        columnKeyLabel: 'name',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name',
+      },
+      {
+        label: 'Requested By',
+        columnKeyLabel: 'name',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name',
+      },
+      {
+        label: 'Company',
+        columnKeyLabel: 'name',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name',
+      },
+      {
+        label: 'Type',
+        columnKeyLabel: 'name',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name',
+      },
+      {
+        label: 'Total Amount',
+        columnKeyLabel: 'name',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name',
+      },
+      {
+        label: 'Status',
+        columnKeyLabel: 'name',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name',
+      },
+      {
+        label: 'Requested Date',
+        columnKeyLabel: 'name',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name',
+      },
     ]
   }
 

@@ -177,6 +177,28 @@ export class MasterComponent implements OnInit {
         filterType: 'input',
         filterKey: 'name'
       },
+      {
+        label: 'PO Required',
+        columnKeyLabel: 'po_required',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name'
+      },
+      {
+        label: 'Dependent Asset',
+        columnKeyLabel: 'dependent_asset',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name'
+      },
+      {
+        label: 'Asset Tracking',
+        columnKeyLabel: 'asset_tracking_required',
+        columnKeyId: 'value',
+
+        filterType: 'input',
+        filterKey: 'name'
+      },
     ],
       this.vendorColumn = [
         {
@@ -311,6 +333,28 @@ export class MasterComponent implements OnInit {
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'vendor3name'
+      },
+      {
+        label: 'PO Required',
+        columnKeyLabel: 'po_required',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name'
+      },
+      {
+        label: 'Dependent Asset',
+        columnKeyLabel: 'dependent_asset',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name'
+      },
+      {
+        label: 'Asset Tracking',
+        columnKeyLabel: 'asset_tracking_required',
+        columnKeyId: 'value',
+
+        filterType: 'input',
+        filterKey: 'name'
       },
      ]
 
@@ -660,6 +704,33 @@ export class MasterComponent implements OnInit {
         validations: [],
         field_width: 'col-md-6'
       },
+      {
+        label: 'PO required',
+        placeholder: 'Po required',
+        control_name: 'po_required',
+        inputType: 'single-select',
+        options: [{ label: 'Yes', value: 1 }, { label: 'No', value: 2 }],
+        validations: [Validators.required],
+        field_width: 'col-md-6'
+      },
+      {
+        label: 'Dependent Asset',
+        placeholder: 'Dependent Asset',
+        control_name: 'dependent_asset',
+        inputType: 'single-select',
+        options: [{ label: 'Yes', value: 1 }, { label: 'No', value: 2}],
+        validations: [Validators.required],
+        field_width: 'col-md-6'
+      },
+      {
+        label: 'Asset Tracking',
+        placeholder: 'Asset Traking',
+        control_name: 'asset_tracking_required',
+        inputType: 'single-select',
+        options: [{ label: 'Yes', value: 1 }, { label: 'No', value: 2 }],
+        validations: [Validators.required],
+        field_width: 'col-md-6'
+      },
     ]
 
     this.companyFormArr=[
@@ -853,6 +924,14 @@ export class MasterComponent implements OnInit {
           
           if(master=='sub_category'){
             item.approval_level=item.level==1?'1-HOD':item.level==2?'2-BU Head':'';
+            item.po_required = item.po_required == 1 ? 'Yes' : 'No'
+            item.dependent_asset = item.dependent_asset == 1 ? 'Yes' : 'No'
+            item.asset_tracking_required = item.asset_tracking_required == 1 ? 'Yes' : 'No'
+          } 
+          if (master=='infra'){
+            item.po_required = item.po_required == 1 ? 'Yes' : 'No'
+            item.dependent_asset = item.dependent_asset == 1 ? 'Yes' : 'No'
+            item.asset_tracking_required = item.asset_tracking_required == 1 ? 'Yes' : 'No'
           }
           if (item.type)
           item.typeText = item.type == 1 ? 'Standard' : 'Non-Standard'

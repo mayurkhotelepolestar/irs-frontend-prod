@@ -506,7 +506,7 @@ export class PoComponent implements OnInit {
   getTableData(event){
 
     return new Promise((resolve,reject)=>{
-      this.globalService.getRequest('/po/order-list').subscribe(
+      this.globalService.getRequest('po/order-list').subscribe(
       (response:any)=>{    
         console.log(response,'mayur')
         if(response && response.sc==1 && response.result && response.result.length){ 
@@ -539,7 +539,7 @@ export class PoComponent implements OnInit {
   getTableData1(event){
 
     return new Promise((resolve,reject)=>{
-      this.globalService.getRequest('/po/detail-submitted').subscribe(
+      this.globalService.getRequest('po/detail-submitted').subscribe(
       (response:any)=>{    
         console.log(response,'mayur')
         if(response && response.sc==1 && response.result && response.result.length){ 
