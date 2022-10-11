@@ -876,12 +876,16 @@ export class MasterComponent implements OnInit {
       this.edit = true;
       this.display = true;
       this.rowData = event.rowData
+      console.log(this.rowData , 'rowdata for po')
       event.rowData.type = event.rowData.type && event.rowData.type.toString();
       event.rowData.initial_approver  = event.rowData && event.rowData.initial_approver && event.rowData.initial_approver.toString();
       event.rowData.category_id = event.rowData.category_id && event.rowData.category_id.toString();
       event.rowData.vendor1 = event.rowData.vendor1 && event.rowData.vendor1.toString();
       event.rowData.vendor2 = event.rowData.vendor2 && event.rowData.vendor2.toString();
       event.rowData.vendor3 = event.rowData.vendor3 && event.rowData.vendor3.toString();
+      event.rowData.po_required = event.rowData.po_required == 'Yes' ? 1 : 2;
+      event.rowData.asset_tracking_required = event.rowData.asset_tracking_required   == 'Yes' ? 1 : 2;
+      event.rowData.dependent_asset = event.rowData.dependent_asset == 'Yes' ? 1 : 2;
       setTimeout(() => {
         
         this.form.newForm.patchValue(event.rowData)
