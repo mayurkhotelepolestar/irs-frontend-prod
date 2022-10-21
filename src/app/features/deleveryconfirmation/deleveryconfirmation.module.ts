@@ -32,8 +32,10 @@ import { DeleveryconfirmationComponent } from './deleveryconfirmation.component'
     imports: [
         CommonModule,
         RouterModule.forChild([
-        {path: '', component: DeleveryconfirmationComponent}
-    
+        {path: '', component: DeleveryconfirmationComponent},
+        {path: 'delivery-request/:id/:type/:userid', component: RaiseRequestComponent},
+        {path: 'delivery-view/:id/:type/:userid', component: RaiseRequestComponent},
+        {path: 'partialdelivery-view/:id/:type/:userid', component: RaiseRequestComponent},
         ]),
         SharedModule , CalendarModule 
     ],

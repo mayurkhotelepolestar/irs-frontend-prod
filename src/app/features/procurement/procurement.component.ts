@@ -16,10 +16,12 @@ import { IndianCurrency } from 'src/app/shared/pipe/indianCurrency.pipe';
 export class ProcurementComponent implements OnInit {
   procurementTypeArr:any=[];
   procurementTypeAllArr:any=[];
+  deliveredArr:any=[];
   id: number=0; 
   tabIndex:number=0;
   tabledata: any;
   tabledataAll:any;
+  deliverydataAll:any;
   tableOptions = [{icon: 'fas fa-plus-circle', label: 'Raise A New Request', showSelection: false}];
   actionOptions=[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
 
@@ -55,14 +57,23 @@ export class ProcurementComponent implements OnInit {
             }
             if(!status){
               item.actionOptions= item.isedit==1? [{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}, { icon: 'fas fa-edit', label: 'Edit Request' ,color:'#72b5b7'}] : item.isselfpending==1?[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}, { icon: 'far fa-thumbs-up', label: 'Approve/Reject' ,color:'rgb(146, 210, 148)'}]:[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
-       
             }
-            item.total_amount=item.total_amount && this.indCur.transform(item.total_amount)          
-       
+            // } else if (status==2){
+            // //  this.actionOptions = [{ icon: 'far fa-eye', label: 'Delivery',color:'rgb(121, 172, 228)'}]
+            // }
+
+           if (status==2){
+            item.actionOptions=item.delivery_status==2? [{ icon: 'far fa-eye', label: 'View',color:'rgb(121, 172, 228)'}] : [{ icon: 'far fa-eye', label: 'Confirm',color:'rgb(121, 172, 228)'}]
+           }
+            item.total_amount=item.total_amount && this.indCur.transform(item.total_amount)  ;
+            item["delivery_status"]=item.delivery_status==0?"Pending" : (item.delivery_status==1 ? "Partial Delivered" : (item.delivery_status==2 ? "Delivered" : ""));        
+           console.log(status, )
         });                     
         if(status)     
           this.tabledataAll=response.result;
-        else
+        else if (status==2){
+          this.deliverydataAll=response.result;
+        }
           this.tabledata=response.result;
           
         }
@@ -93,6 +104,16 @@ export class ProcurementComponent implements OnInit {
       let id = window.btoa(event.rowData.id);
       let type=window.btoa(event.rowData.type);
       this.router.navigate([`/procurement/edit-request/${id}/${type}`]);  
+    }
+    else if(event && event.action && event.action.label == 'Confirm'){
+      let id = window.btoa(event.rowData.id);
+      let type=window.btoa(event.rowData.type);
+      this.router.navigate([`/procurement/delivery/${id}/${type}`]);  
+    }
+    else if(event && event.action && event.action.label == 'View'){
+      let id = window.btoa(event.rowData.id);
+      let type=window.btoa(event.rowData.type);
+      this.router.navigate([`/procurement/userdelivery/${id}/${type}`]);  
     }
     else if(event && event.action && event.action.label == 'Approve/Reject'){
       let id = window.btoa(event.rowData.id);
@@ -190,6 +211,54 @@ export class ProcurementComponent implements OnInit {
           columnKeyId:'isapproval_status',
           filterKey: 'searchisapproval_status',
           dropdownArr: [{ value: "Approved", label: 'Approved' }, { value: "Rejected", label: 'Rejected' }]
+         
+        },  
+      ];
+
+      this.deliveredArr =
+      [  
+        {
+          label: 'Order ID',
+          columnKeyLabel: 'orderid',
+          filterType: 'input',
+          filterKey: 'searchorderid'  
+        },
+        {
+          label: 'Requested By',
+          columnKeyLabel: 'typename', 
+          filterType: 'input',
+          filterKey: 'searchtypename'        
+        },   
+        {
+          label: 'Company',
+          columnKeyLabel: 'categoryname', 
+          filterType: 'input',
+          filterKey: 'searchcategoryname'        
+        },   
+        {
+          label: 'Type',
+          columnKeyLabel: 'created_at',      
+        },         
+        {
+          label: 'Total Amount (Rs.)',
+          columnKeyLabel: 'total_amount', 
+          filterType: 'input',
+          filterKey: 'searchtotal_amount'        
+        },           
+         {
+          label: 'Requested Date',
+           columnKeyLabel: 'raise_reason', 
+           filterType: 'input',
+          filterKey: 'searchraise_reason'        
+         },
+        {
+          label: 'Delivery Status',
+          columnKeyLabel: 'delivery_status',   
+          isButton:true,
+          filterType: 'multi-select',
+          columnKeyId:'delivery_status',
+          filterKey: 'searchdelivery_status',
+          dropdownArr: [{ value: "Pending", label: 'Pending' }, { value: "Delivered", label: 'Delivered' }, { value: "Partial Delivered", label: 'Partial Delivered' }]
          
         },  
       ];

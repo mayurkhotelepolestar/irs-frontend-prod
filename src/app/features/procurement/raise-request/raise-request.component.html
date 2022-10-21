@@ -75,7 +75,7 @@
 
                   <span *ngIf="itemdata.key=='5Value'  && (userRole == 'IT HEAD 1' || userRole == 'IT HEAD 2')">
                     
-                    <input type="number" (ngModelChange)="changeInCost(itemdata.value, item.id, i, item['5Unit'])" [disabled]="isMarked[i]"  title="value" [(ngModel)]="itemdata.value">
+                    <!-- <input type="number" (ngModelChange)="changeInCost(itemdata.value, item.id, i, item['5Unit'])" [disabled]="isMarked[i]"  title="value" [(ngModel)]="itemdata.value"> -->
 
                   </span>
 
@@ -94,6 +94,7 @@
                     <input type="checkbox" (ngModelChange)="onExpensiveChange(itemdata.value,item.id)"  title="mark item for price review" [(ngModel)]="itemdata.value">
 
                   </span>
+                  
 
                   <span *ngIf="itemdata.key=='replacement' && (userRole == 'IT HEAD 1' || userRole == 'IT HEAD 2')">
 
@@ -516,6 +517,7 @@
                           <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;" *ngIf='(itemdata.key=="5Unit")&&(isCurrentcostAdmin || costAdmin2Approval) && !reviewCompleted' (change)="onStationaryInputChangeName($event,$event.target.value,i,itemdata.key)" [disabled]='(itemdata.key!="5Unit")||(stationaryApproved && !costAdmin2Approval) || reviewCompleted' value="{{itemdata.value}}" maxlength="4" (input)="onKeyPress($event,$event.target.value,i,itemdata.key)"> 
   
                           <b style="padding-left: 5px;">
+                     
                           <i class='fas fa-info-circle' (click)="viewStationaryConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="2Name"'></i>
                           <i class='fas fa-info-circle' (click)="onsendpodetail1(item)" title="ViewPo" style="cursor: pointer; margin-left: 5px;" *ngIf='((itemdata.key=="2Name" && item["ShowPo1"] == 1 && isUpdateVendor)  )'></i>
                           </b>    
@@ -854,13 +856,14 @@
         </thead>
         <tbody>
             <tr *ngFor="let item of tableData;let i=index;">
-              <input type="checkbox" id="vehicle1" name="vehicle1" value="Bike">
+
                 <td *ngFor="let itemdata of item | keyvalue;" [hidden]="itemdata.key == 'id' || itemdata.key == 'Poshow'">    
                         <span *ngIf='itemdata.key!="5Value" && itemdata.key!="7Total Cost" && itemdata.key!="expensive" && itemdata.key != "id"   && itemdata.key != "replacement"'>
                          {{itemdata.value}} 
                           
                     <b style="padding-left: 5px;">
-  
+                      <!-- <p-calendar  *ngIf='itemdata.key=="Deliverydate"' (click)="ondeliverySubmit(itemdata.value,item.id)" style="padding-bottom: 10px !important; height: 500px !important;"  inputId="basic" [(ngModel)]="date"></p-calendar> -->
+                      <input *ngIf='(itemdata.key=="Deliverydate" && isDeliveryRequest)'   type="date" id="myDate" value="itemData.value" >
                     <i class='fas fa-info-circle' (click)="viewConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="3Sub Category"'></i>
   
                     </b>
@@ -899,6 +902,7 @@
                 </td>
             </tr>
         </tbody>
+
     </table>
   </div>
     <div class="row r-m-0">
@@ -1019,7 +1023,9 @@
 
 
   <div class="custom-btn-btm">
-    <button type="button" *ngIf="isSuspendRequest " (click)="apihitting?'':onSuspendFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Suspend'}} </button> 
+    <button type="button" *ngIf="isSuspendRequest " (click)="apihitting?'':onSuspendFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Suspend'}} </button>
+    <button type="button" *ngIf="isDeliveryRequest" style="margin-left: 950px !important ; margin-top: 20px;" (click)="onVendorDeliverySubmit(itemdata)" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Send for Delivery'}} </button>  
+    <button type="button" *ngIf="isUserDelivery" style="margin-left: 950px !important ; margin-top: 20px;" (click)="ondeliverySubmit(itemdata)" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Send fo'}} </button> 
     <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
    </div>
   
@@ -1138,34 +1144,48 @@
                     <tbody>
                       <tr *ngFor="let item of stationaryTableData;let i=index;">
                        
-                          <td *ngFor="let itemdata of item | keyvalue;" [hidden]="itemdata.key == 'id' || itemdata.key == 'Poshow'">    
+                          <td *ngFor="let itemdata of item | keyvalue;" [hidden]="itemdata.key == 'id' || itemdata.key == 'Poshow' || ( itemdata.key == 'eckbox' && isUserDeliveryView) || ( itemdata.key == 'eckbox' && isDeliveryRequest) || (itemdata.key == 'eckbox' && isDeliveryView) ">    
                                    <span *ngIf='itemdata.key!="6Cost Per Unit" && itemdata.key!="7Total Cost" && itemdata.key!="expensive" && itemdata.key != "id"   && itemdata.key != "replacement"'>    
-                                                                   
-                              <label style="max-width: 450px;">
+                                                                    
+                              <label style="max-width: 450px;" *ngIf="!(isDeliveryRequest   && (itemdata.key == 'delivery_remark' || itemdata.key=='delivered_at') || (isUserDelivery && itemdata.key == 'eckbox')) ">
 
                                 {{itemdata.value}}
+                                <!-- <input *ngIf='itemdata.key=="2Name"' (click)="ondeliverySubmit(itemdata.value,i,item.id)"   type="checkbox"  [(ngModel)]="itemdata.value"  >    -->
+                                <!-- <p-calendar  *ngIf='itemdata.key=="2Name"' (click)="ondeliverySubmit(itemdata.value,item.id)" style="padding-bottom: 10px !important; height: 500px !important;"  inputId="basic" [(ngModel)]="date"></p-calendar> -->
                               </label>
   
                               <b style="padding-left: 5px;;">
-  
+                                 <!-- <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;"  (change)="ondeliverysubmit($event,$event.target.value,i,itemdata.key)"  value="{{itemdata.value}}" maxlength="200">   -->
+                                     <input *ngIf='(itemdata.key=="eckbox" && isUserDelivery)' type="checkbox" (change)="onUserDeliveryConfirmation(itemdata.value,item.id)"  title="mark item for price review" [(ngModel)]="itemdata.value" [disabled]= 'itemdata.key== "eckbox" && itemdata.value'>
+                                 
+                                <input *ngIf='(itemdata.key=="delivery_remark" && isDeliveryRequest)' type="text"(change)="ondeliverysubmit($event,$event.target.value,i,itemdata.key)" value="{{itemdata.value}}" [disabled]= 'itemdata.key== "delivery_remark" && itemdata.value'>
+                                <!-- <input *ngIf='(itemdata.key=="checkbox" && isDeliveryRequest)' type="checkbox" (ngModelChange)="onMarkReplacement(itemdata.value,i,item.id)"  title="mark item for replacement" [(ngModel)]="itemdata.value"> -->
+                                <input *ngIf='(itemdata.key=="delivered_at" && isDeliveryRequest)'   type="date" (change)="ondeliverysubmit($event,$event.target.value,i,itemdata.key)" value="{{itemdata.value}}" [disabled]= 'itemdata.key== "delivered_at" && itemdata.value'>
+                                 <!-- <input *ngIf='itemdata.key=="84Remarks"' (click)="ondeliverySubmit(item)"   type="date"  [(ngModel)]="date"  >   -->
+                                 <!-- <p-calendar  *ngIf='itemdata.key=="84Remarks"' (click)="ondeliverySubmit(itemdata.value,item.id)" style="padding-bottom: 10px !important; height: 500px !important;"  inputId="dateformat" [(ngModel)]="date"></p-calendar>  -->
                               <i class='fas fa-info-circle' (click)="viewStationaryConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="2Name"'></i>
                               <i class='fas fa-info-circle' (click)="onsendpodetail($event)" title="ViewPo" style="cursor: pointer; margin-left: 5px;" *ngIf='((itemdata.key=="22Name" && item["Poshow"] == 1 )  )'></i>
                               </b>
                             </span>
 
 
+                 
+                    
+
                     <span *ngIf="itemdata.key=='expensive' && (userRole == 'CFO' || userRole == 'GCFO')">
 
                       <input type="checkbox" (change)="onExpensiveChange(itemdata.value,item.id)"  title="mark item for price review" [(ngModel)]="itemdata.value">
   
                     </span>
-
+            
 
                   <span *ngIf="itemdata.key=='replacement' && (userRole == 'IT HEAD 1' || userRole == 'IT HEAD 2')">
 
                     <input type="checkbox" (ngModelChange)="onMarkReplacement(itemdata.value,i,item.id)"  title="mark item for replacement" [(ngModel)]="itemdata.value">
 
                   </span>
+                  
+                 
 
                             <span *ngIf="itemdata.key=='6Cost Per Unit' || itemdata.key=='7Total Cost'">
                               <!-- {{itemdata.value | indianCurrency}} -->
@@ -1300,6 +1320,9 @@
 
   <div class="custom-btn-btm">
     <button type="button" *ngIf="isSuspendRequest" (click)="apihitting?'':onSuspendFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Suspend'}} </button> 
+    <button type="button" *ngIf="isDeliveryRequest"  (click)="onVendorDeliverySubmit(itemdata)" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Send for Delivery'}} </button>
+
+        <button type="button" *ngIf="isUserDelivery" style="margin-left: 950px !important ; margin-top: 20px;" (click)="onUserDeliverySubmit()" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Send Confirmation'}} </button>   
     <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
    </div>
 

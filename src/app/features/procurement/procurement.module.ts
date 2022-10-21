@@ -26,6 +26,8 @@ import {CalendarModule} from 'primeng/calendar';
         {path: 'view-request/:id/:type', component: RaiseRequestComponent},
         {path: 'user-approval/:id/:type', component: RaiseRequestComponent},        
         {path: 'edit-request/:id/:type', component: RaiseRequestComponent},
+        {path: 'delivery/:id/:type', component: RaiseRequestComponent},
+        {path: 'userdelivery/:id/:type', component: RaiseRequestComponent},
         {path: 'approve-request/:id/:type/:status/:userid', component: RaiseRequestComponent},
         {path: 'approve-request', component: ApproveRequestComponent},
         {path: 'approve-request/:status', component: ApproveRequestComponent},

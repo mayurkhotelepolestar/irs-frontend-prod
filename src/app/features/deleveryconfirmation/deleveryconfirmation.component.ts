@@ -1,6 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit , ViewChild} from '@angular/core';
 import { GlobalService } from 'src/app/core/services/global/global.service';
 import { Router } from '@angular/router';
+import * as _ from 'underscore';
+import * as moment from 'moment';
+import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
+import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
 @Component({
   selector: 'app-deleveryconfirmation',
   templateUrl: './deleveryconfirmation.component.html',
@@ -10,12 +14,20 @@ export class DeleveryconfirmationComponent implements OnInit {
   deliveryColumn: any[];
   deliveryColumn1: any[];
   tabIndex:number=0;
-  tabledata: any;
-  tabledataAll:any;
+  formArray: any[];
+  deliverydetails:any;
+  displayPo: boolean;
   tableOptions:any=[];
-  constructor(private globalService: GlobalService ,  private router: Router) { 
+  apihitting: boolean = false;
+  tabledata: any;
+  @ViewChild('form') form: any;
+  rowData: any;
+  constructor(private globalService: GlobalService ,  private router: Router ,  private sweetAlert:SweetAlertService ,private toaster: ToasterService ) { 
    
     this.getColumns()
+    if(this.tabIndex==0){
+      this.getTableData(event);
+     }      
   }
 
   
@@ -33,28 +45,28 @@ export class DeleveryconfirmationComponent implements OnInit {
       // },
       {
         label: 'Order ID',
-        columnKeyLabel: 'name',
+        columnKeyLabel: 'orderid',
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
       },
       {
         label: 'Requested By',
-        columnKeyLabel: 'company_name',
+        columnKeyLabel: 'requested_by',
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
       },
       {
         label: 'Company',
-        columnKeyLabel: 'contactno',
+        columnKeyLabel: 'company',
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
       },
       {
         label: 'Type',
-        columnKeyLabel: 'email',
+        columnKeyLabel: 'type',
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
@@ -62,15 +74,7 @@ export class DeleveryconfirmationComponent implements OnInit {
       },
       {
         label: 'Total Amount',
-        columnKeyLabel: 'level',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'name',
-
-      },
-      {
-        label: 'Status',
-        columnKeyLabel: 'rolename',
+        columnKeyLabel: 'total_amount',
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
@@ -78,12 +82,23 @@ export class DeleveryconfirmationComponent implements OnInit {
       },
       {
         label: 'Requested Date',
-        columnKeyLabel: 'hod_name',
+        columnKeyLabel: 'created_at',
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
 
       },
+      {
+        label: 'Status',
+        columnKeyLabel: 'delivery_status',
+        isButton : true,
+        columnKeyId:'delivery_status',
+        filterType: 'multi-select', 
+        filterKey: 'searchdelivery_status',
+        dropdownArr: [{ value: "Pending", label: 'Pending' }, { value: "Partial Delivered", label: 'Partial Delivered' },  {value: "Delivered", label: 'Delivered' }]
+
+      },
+   
       
      
     ]
@@ -111,7 +126,7 @@ export class DeleveryconfirmationComponent implements OnInit {
       },
       {
         label: 'Type',
-        columnKeyLabel: 'name',
+        columnKeyLabel: 'type',
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
@@ -140,10 +155,70 @@ export class DeleveryconfirmationComponent implements OnInit {
     ]
   }
 
+ 
+
   getTableData(event){
 
+    return new Promise((resolve,reject)=>{
+      this.globalService.getRequest('vendor/order-list').subscribe(
+      (response:any)=>{    
+        console.log(response,'mayur')
+        if(response && response.sc==1 && response.result && response.result.length){ 
+          _.each(response.result,item =>{
+            item["type"]=item.type==1?"Standard":"Non-Standard";
+            item.header_id=item.id;
+            item.created_at =item.created_at && moment(item.created_at).format("DD-MM-YYYY");
+            // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
+            // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+            item["delivery_status"]=item.delivery_status==0?"Pending" : item.delivery_status==1 ? "Partial Delivered" : item.delivery_status==2 ? "Delivered" : "";
+            item.actionOptions=item.delivery_status=="Pending"?  [{ icon: 'far fa-eye', label: 'Delivery',color:'rgb(121, 172, 228)'}] :item.delivery_status== "Delivered" ? [{ icon: 'far fa-eye', label: 'View',color:'rgb(121, 172, 228)'}] : item.delivery_status== "Partial Delivered" ? [{ icon: 'far fa-eye', label: 'Partial Delivery',color:'rgb(121, 172, 228)'}] : ""
+          
+    
+          });  
+            
+          
+       
+          this.deliverydetails=response.result
+          
+        }
+        
+      },
+      (error:any)=>{
+        reject();
+      }
+    )
+   });
   }
 
+
+ 
+  onActionClick(event){    
+    console.log("event iss",event);
+    
+    if (event && event.action && event.action.label == 'Delivery') {
+      
+      
+        let id = window.btoa(event.rowData.header_id);
+        let type=window.btoa(event.rowData.type);
+        let userid=window.btoa(event.rowData.raised_by);
+        this.router.navigate([`/delivery-confirmation/delivery-request/${id}/${type}/${userid}`]);      
+           
+    }
+
+    else if(event && event.action && event.action.label == 'View'){
+        let id = window.btoa(event.rowData.id);
+        let type=window.btoa(event.rowData.type);
+        let userid=window.btoa(event.rowData.raised_by);
+        this.router.navigate([`/delivery-confirmation/delivery-view/${id}/${type}/${userid}`]);  
+      }  
+      else if(event && event.action && event.action.label == 'Partial Delivery'){
+        let id = window.btoa(event.rowData.id);
+        let type=window.btoa(event.rowData.type);
+        let userid=window.btoa(event.rowData.raised_by);
+        this.router.navigate([`/delivery-confirmation/partialdelivery-view/${id}/${type}/${userid}`]);  
+      }  
+    
+  }
   raiseRequest( event){
 
   }

@@ -2,6 +2,7 @@ import { Component, OnInit , ViewChild } from '@angular/core';
 import { GlobalService } from 'src/app/core/services/global/global.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import * as _ from 'underscore';
+import { Validators } from "@angular/forms";
 import * as moment from 'moment'
 import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
 import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
@@ -351,7 +352,7 @@ export class PoComponent implements OnInit {
          control_name: 'number',
         inputType: 'input',
          initial_value: null,
-         
+         validations: [Validators.required],
         field_width: 'col-md-4'
        },
       {
@@ -360,6 +361,7 @@ export class PoComponent implements OnInit {
         control_name: 'date',
         inputType: 'datepicker',
         initial_value: null,
+        validations: [Validators.required],
         field_width: 'col-md-4'
       },
  
@@ -520,7 +522,7 @@ export class PoComponent implements OnInit {
             (item.approvar_level_id ==7 || item.approvar_level_id ==8 || item.approvar_level_id ==9) ? item.isColorYellow = 1 : item.isColorBlocked=0;     
             item.actionOptions= [{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}]     
           });  
-            
+         
           
        
           this.poListdetails=response.result
