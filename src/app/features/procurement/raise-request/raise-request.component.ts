@@ -147,6 +147,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   showArrowData: boolean = false;
   showRaiseRequest: boolean = false;
   showUserView: boolean = false;
+  showProcurementView: boolean = false;
   showApproveRequest: boolean = false;
   apihitting: boolean = false;
   apihitting2: boolean = false;
@@ -565,7 +566,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         this.getData();
       } else if (url && url[0].path == "view-request") {
         this.showUserView = true;
-        
+        this.showProcurementView= true;
         console.log("url view iss", url);
         this.showArrowData = true;
         this.getRaisedDataById();
@@ -590,11 +591,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       this.isDeliveryRequest = true
       this.getRaisedDataById();
     }
-    else if (url && url[0].path == "partialDelivery-view") {
+    else if (url && url[0].path == "partial-view") {
       
       this.showUserView = true;
       console.log("url view iss", url);
-      this.isDeliveryRequest = true
+      this.isDeliveryView = true;
       this.getRaisedDataById();
     }
     else if (url && url[0].path == "delivery-view") {
@@ -3456,7 +3457,31 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                     "Total Cost",
                     "Mark for Replacement",
                   ];
-                } else {
+                } 
+                
+                else if (this.isUserDelivery){
+                  this.tableHeader = [
+                    
+                    "S.No.",
+                    "Sub Category",
+                    "Value",
+                    "Unit",
+                    "Total Cost",
+                    "Delivery Date",
+                    "Delivery Remark",
+                    "Confirm",
+                  ];
+                }
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                else {
                   this.tableHeader = [
                     
                     "S.No.",
@@ -3481,7 +3506,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   obj["5Value"] = item.value;
                   obj["6Unit"] = item.unit;
                   obj["7Total Cost"] = item.price ? item.price : 0;
-                  
+                  obj["delivery_remark"] = item.delivery_remark,
+                  obj["eckbox"]= item.confirmed_at,
+                  obj["delivered_at"] = item.delivered_at
                   if (this.userRole == "CFO" || this.userRole == "GCFO")
                     obj["expensive"] = obj["expensive"] ? true : false;
                   if (
@@ -3609,7 +3636,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                           "Cost per unit",
                           "Total Cost",
                           "Remarks",
-                          "Select",
+                         
                           "Delivery Date",
                           
                           "Delivery Remark",
@@ -3983,7 +4010,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             // obj3["33Configuration"]=obj.configuration;
             obj3["ShowPo1"] = item.po_required
             obj3["3Value"] = obj.price;
-            obj3["12Remakrs"] = item.remark;
+            obj3["84Remarks"] = ""
             obj3["5Unit"] = "1";
             obj3["6Cost Per Unit"] = obj.price;
             obj3["7Total Cost"] = obj.price ? obj.price : 0;
@@ -4076,6 +4103,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             obj3["id"] = vendorarr[0]?.id || null;
 
             this.stationaryTableData.push(obj3);
+            console.log(this.stationaryTableData, 'tabledatat')
             this.stationaryTotalValue = this.stationaryTableData.reduce(
               (s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]),
               0
@@ -4109,8 +4137,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           obj3["3Value"] = obj.price;
           
           obj3["ShowPo1"]= obj.po_required
-          
-          obj3["5Unit"] = "1";
+         
+          obj3["84Remarks"] = ""
           obj3["5Unit"] = "1";
           obj3["6Cost Per Unit"] = obj.price;
           obj3["7Total Cost"] = obj.price ? obj.price : 0;
@@ -4197,6 +4225,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           obj3["id"] = vendorarr[0]?.id || null;
 
           this.stationaryTableData.push(obj3);
+          console.log(this.stationaryTableData, 'tabledatatyatatat')
           this.stationaryTotalValue = this.stationaryTableData.reduce(
             (s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]),
             0

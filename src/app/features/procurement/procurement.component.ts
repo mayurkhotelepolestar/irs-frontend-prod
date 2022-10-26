@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import * as _ from 'underscore';
 import * as moment from 'moment';
 import { IndianCurrency } from 'src/app/shared/pipe/indianCurrency.pipe';
+import { S_IFREG } from 'constants';
 
 @Component({
   selector: 'app-procurement',
@@ -55,6 +56,17 @@ export class ProcurementComponent implements OnInit {
               item.isapproval_status="Rejected";
               item.approval_status="Rejected";
             }
+            if (item.delivery_status==1 && status==2 )  {
+              item.delivery_status="Partial Delivered"
+              item.isStatusPartial=1
+              console.log('partial' , item.delivery_status)
+            }
+            else if (  status ==2 ) {
+              item.delivery_status="Delivered"
+              item.isStatusActive=1
+            }
+            
+         
             if(!status){
               item.actionOptions= item.isedit==1? [{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}, { icon: 'fas fa-edit', label: 'Edit Request' ,color:'#72b5b7'}] : item.isselfpending==1?[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}, { icon: 'far fa-thumbs-up', label: 'Approve/Reject' ,color:'rgb(146, 210, 148)'}]:[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
             }
@@ -66,7 +78,7 @@ export class ProcurementComponent implements OnInit {
             item.actionOptions=item.delivery_status==2? [{ icon: 'far fa-eye', label: 'View',color:'rgb(121, 172, 228)'}] : [{ icon: 'far fa-eye', label: 'Confirm',color:'rgb(121, 172, 228)'}]
            }
             item.total_amount=item.total_amount && this.indCur.transform(item.total_amount)  ;
-            item["delivery_status"]=item.delivery_status==0?"Pending" : (item.delivery_status==1 ? "Partial Delivered" : (item.delivery_status==2 ? "Delivered" : ""));        
+            // item["delivery_status"]=item.delivery_status==0?"Pending" : (item.delivery_status==1 ? "Partial Delivered" : (item.delivery_status==2 ? "Delivered" : ""));        
            console.log(status, )
         });                     
         if(status)     

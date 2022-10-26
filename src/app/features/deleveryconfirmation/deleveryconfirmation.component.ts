@@ -170,7 +170,20 @@ export class DeleveryconfirmationComponent implements OnInit {
             item.created_at =item.created_at && moment(item.created_at).format("DD-MM-YYYY");
             // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
             // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
-            item["delivery_status"]=item.delivery_status==0?"Pending" : item.delivery_status==1 ? "Partial Delivered" : item.delivery_status==2 ? "Delivered" : "";
+            // item["delivery_status"]=item.delivery_status==0?"Pending" : item.delivery_status==1 ? "Partial Delivered" : item.delivery_status==2 ? "Delivered" : "";
+            if (item.delivery_status==1  )  {
+              item.delivery_status="Partial Delivered"
+              item.isStatusPartial=1
+              console.log('partial' , item.delivery_status)
+            }
+            else if (item.delivery_status==2) {
+              item.delivery_status="Delivered"
+              item.isStatusActive=1
+            }
+            else if (item.delivery_status==0) {
+              item.delivery_status="Pending"
+              item.isStatusDeactive=1
+            }
             item.actionOptions=item.delivery_status=="Pending"?  [{ icon: 'far fa-eye', label: 'Delivery',color:'rgb(121, 172, 228)'}] :item.delivery_status== "Delivered" ? [{ icon: 'far fa-eye', label: 'View',color:'rgb(121, 172, 228)'}] : item.delivery_status== "Partial Delivered" ? [{ icon: 'far fa-eye', label: 'Partial Delivery',color:'rgb(121, 172, 228)'}] : ""
           
     
@@ -215,11 +228,9 @@ export class DeleveryconfirmationComponent implements OnInit {
         let id = window.btoa(event.rowData.id);
         let type=window.btoa(event.rowData.type);
         let userid=window.btoa(event.rowData.raised_by);
-        this.router.navigate([`/delivery-confirmation/partialdelivery-view/${id}/${type}/${userid}`]);  
+        this.router.navigate([`/delivery-confirmation/partial-view/${id}/${type}/${userid}`]);  
       }  
     
   }
-  raiseRequest( event){
-
-  }
+  
 }

@@ -62,7 +62,7 @@
         </thead>
         <tbody>
             <tr *ngFor="let item of tableData;let i=index;">
-                <td *ngFor="let itemdata of item | keyvalue;" [hidden]="itemdata.key == 'id' || itemdata.key == 'Poshow' || itemdata.key ==  'ShowPo1' ">    
+                <td *ngFor="let itemdata of item | keyvalue;" [hidden]="itemdata.key == 'id' || itemdata.key == 'Poshow' || itemdata.key ==  'ShowPo1' || ( itemdata.key == 'eckbox' && isUserDeliveryView) || ( itemdata.key == 'eckbox' && isSuspendRequest)   || ( itemdata.key == 'eckbox' && isDeliveryRequest) || (itemdata.key == 'eckbox' && isDeliveryView) || (itemdata.key == 'eckbox' && showProcurementView) || (itemdata.key == 'delivery_remark' && showProcurementView) || (itemdata.key == 'delivery_remark' && isSuspendRequest) || (itemdata.key == 'delivered_at' && showProcurementView)|| (itemdata.key == 'delivered_at' && isSuspendRequest)">    
                         <span *ngIf="itemdata.key!='5Value' && itemdata.key!='7Total Cost' && itemdata.key!='8Vendor' && itemdata.key!='9WVendor' && itemdata.key!='expensive' && itemdata.key != 'id'  && itemdata.key != 'replacement' && itemdata.key != '9Vendor' ">
                           
                     {{itemdata.value}}
@@ -456,7 +456,7 @@
                       <td *ngFor="let itemdata of item | keyvalue;" [hidden]="itemdata.key == 'id' || itemdata.key=='subcategory_id' || itemdata.key=='header_id' || itemdata.key=='ShowPo1' || itemdata.key=='Poshow'">
                                <span>   
                                 
-                                <label *ngIf='(itemdata.key!="3Value" && itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="84Remarks" && itemdata.key!="7Total Cost" && itemdata.key!="8Vendor" && itemdata.key!="9WVendor" && itemdata.key!="expensive" && itemdata.key != "id"   && itemdata.key != "replacement"  && itemdata.key != "9Vendor")'>
+                                <label *ngIf='(itemdata.key!="3Value"  && itemdata.key!="5Unit" && itemdata.key!="6Cost Per Unit" && itemdata.key!="84Remarks" && itemdata.key!="7Total Cost" && itemdata.key!="8Vendor" && itemdata.key!="9WVendor" && itemdata.key!="expensive" && itemdata.key != "id"   && itemdata.key != "replacement"  && itemdata.key != "9Vendor")'>
                                   {{itemdata.value}}
                                 </label>
 
@@ -857,7 +857,7 @@
         <tbody>
             <tr *ngFor="let item of tableData;let i=index;">
 
-                <td *ngFor="let itemdata of item | keyvalue;" [hidden]="itemdata.key == 'id' || itemdata.key == 'Poshow'">    
+                <td *ngFor="let itemdata of item | keyvalue;" [hidden]="itemdata.key == 'id' || itemdata.key == 'Poshow' || ( itemdata.key == 'eckbox' && isSuspendRequest) || (itemdata.key == 'eckbox' && showProcurementView) || (itemdata.key == 'delivered_at' && showProcurementView) || (itemdata.key == 'delivery_remark' && showProcurementView) || ( itemdata.key == 'delivered_at'&& isSuspendRequest) || ( itemdata.key == 'delivery_remark' && isSuspendRequest)">    
                         <span *ngIf='itemdata.key!="5Value" && itemdata.key!="7Total Cost" && itemdata.key!="expensive" && itemdata.key != "id"   && itemdata.key != "replacement"'>
                          {{itemdata.value}} 
                           
@@ -872,7 +872,7 @@
                   <span *ngIf='itemdata.key=="5Value" || itemdata.key=="7Total Cost"'>
                     {{itemdata.value | indianCurrency}}
                     </span>
-
+                    <input *ngIf='(itemdata.key=="eckbox" && isUserDelivery)' type="checkbox" (change)="onUserDeliveryConfirmation(itemdata.value,item.id)"  title="mark item for price review" [(ngModel)]="itemdata.value" [disabled]= 'itemdata.key== "eckbox" && itemdata.value'>
 
                     <span *ngIf="itemdata.key=='expensive' && (userRole == 'CFO' || userRole == 'GCFO')">
 
@@ -1025,7 +1025,7 @@
   <div class="custom-btn-btm">
     <button type="button" *ngIf="isSuspendRequest " (click)="apihitting?'':onSuspendFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Suspend'}} </button>
     <button type="button" *ngIf="isDeliveryRequest" style="margin-left: 950px !important ; margin-top: 20px;" (click)="onVendorDeliverySubmit(itemdata)" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Send for Delivery'}} </button>  
-    <button type="button" *ngIf="isUserDelivery" style="margin-left: 950px !important ; margin-top: 20px;" (click)="ondeliverySubmit(itemdata)" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Send fo'}} </button> 
+    <button type="button" *ngIf="isUserDelivery" style="margin-left: 950px !important ; margin-top: 20px;" (click)="onUserDeliverySubmit()" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Send Confirmation'}} </button> 
     <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
    </div>
   
@@ -1144,13 +1144,13 @@
                     <tbody>
                       <tr *ngFor="let item of stationaryTableData;let i=index;">
                        
-                          <td *ngFor="let itemdata of item | keyvalue;" [hidden]="itemdata.key == 'id' || itemdata.key == 'Poshow' || ( itemdata.key == 'eckbox' && isUserDeliveryView) || ( itemdata.key == 'eckbox' && isDeliveryRequest) || (itemdata.key == 'eckbox' && isDeliveryView) ">    
+                          <td *ngFor="let itemdata of item | keyvalue;" [hidden]="itemdata.key == 'id' || itemdata.key == 'Poshow' || ( itemdata.key == 'eckbox' && isUserDeliveryView)|| ( itemdata.key == 'eckbox' && isSuspendRequest) || ( itemdata.key == 'eckbox' && isDeliveryRequest) || (itemdata.key == 'eckbox' && isDeliveryView) || (itemdata.key == 'eckbox' && showProcurementView) || (itemdata.key == 'delivery_remark' && showProcurementView) || (itemdata.key == 'delivery_remark' && isSuspendRequest) || (itemdata.key == 'delivered_at' && showProcurementView)|| (itemdata.key == 'delivered_at' && isSuspendRequest)  ">    
                                    <span *ngIf='itemdata.key!="6Cost Per Unit" && itemdata.key!="7Total Cost" && itemdata.key!="expensive" && itemdata.key != "id"   && itemdata.key != "replacement"'>    
                                                                     
                               <label style="max-width: 450px;" *ngIf="!(isDeliveryRequest   && (itemdata.key == 'delivery_remark' || itemdata.key=='delivered_at') || (isUserDelivery && itemdata.key == 'eckbox')) ">
 
                                 {{itemdata.value}}
-                                <!-- <input *ngIf='itemdata.key=="2Name"' (click)="ondeliverySubmit(itemdata.value,i,item.id)"   type="checkbox"  [(ngModel)]="itemdata.value"  >    -->
+                                <!-- <input *ngIf='itemdata.key=="2Name"' (clicondeliverySubmitk)="ondeliverySubmit(itemdata.value,i,item.id)"   type="checkbox"  [(ngModel)]="itemdata.value"  >    -->
                                 <!-- <p-calendar  *ngIf='itemdata.key=="2Name"' (click)="ondeliverySubmit(itemdata.value,item.id)" style="padding-bottom: 10px !important; height: 500px !important;"  inputId="basic" [(ngModel)]="date"></p-calendar> -->
                               </label>
   

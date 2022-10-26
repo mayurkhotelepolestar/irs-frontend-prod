@@ -398,7 +398,7 @@
                       <i class='fas fa-info-circle'></i>
                   </span>
 
-                  <label *ngIf="col?.isButton" [ngClass]="{'blockedBtnClass':rowData?.isStatusDeactive == 1,'successBtnClass':rowData?.isStatusActive == 1}">
+                  <label *ngIf="col?.isButton" [ngClass]="{'blockedBtnClass':rowData?.isStatusDeactive == 1, 'partialBtnClass':rowData?.isStatusPartial == 1,'successBtnClass':rowData?.isStatusDelivered== 1 , 'successBtnClass':rowData?.isStatusDelivered== 1,'successBtnClass':rowData?.isStatusActive == 1 }">
                     {{rowData[col?.columnKeyLabel]}}
                   </label>
 

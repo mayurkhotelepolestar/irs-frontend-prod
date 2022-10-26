@@ -35,7 +35,7 @@ import { DeleveryconfirmationComponent } from './deleveryconfirmation.component'
         {path: '', component: DeleveryconfirmationComponent},
         {path: 'delivery-request/:id/:type/:userid', component: RaiseRequestComponent},
         {path: 'delivery-view/:id/:type/:userid', component: RaiseRequestComponent},
-        {path: 'partialdelivery-view/:id/:type/:userid', component: RaiseRequestComponent},
+        {path: 'partial-view/:id/:type/:userid', component: RaiseRequestComponent},
         ]),
         SharedModule , CalendarModule 
     ],
