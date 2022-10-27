@@ -21,6 +21,7 @@ import { DomSanitizer } from "@angular/platform-browser";
 import { NgxUiLoaderService } from "ngx-ui-loader";
 import { AngularEditorConfig } from "@kolkov/angular-editor";
 import { LayoutComponent } from "src/app/core/layout/layout.component";
+import { InputMask } from "primeng";
 
 @Component({
   selector: "app-raise-request",
@@ -65,6 +66,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   tabIndex: number = 0;
   currentArrow: number = 0;
   displayPo: boolean;
+  isUserDeliveryBtn: boolean;
   id: number = 0;
   userid: number = 0;
   uuId: number = 0;
@@ -3223,6 +3225,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 obj["Poshow"]= item.po_required
                 obj["4Value"] = item.value;
                 obj["5Unit"] = item.unit;
+                
                 obj["6Total Cost"] = item.price ? item.price : 0;
 
                 if (this.userRole == "CFO" || this.userRole == "GCFO")
@@ -3518,6 +3521,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                     obj["replacement"] = obj["replacement"] ? true : false;
                     this.isMarked.push(!obj["replacement"]);
                   }
+                   if(item.confirmed_at !==  null) {
+                    this.isUserDeliveryBtn= true;
+                    console.log(this.isUserDeliveryBtn,'userdelivery')
+                   }
                   obj["id"] = item.id || null;
 
                   this.tableData.push(obj);
@@ -3806,7 +3813,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         
         this.apihitting = false;
         this.toasterService.showToaster('success', "Delivery date added successfully");
-        
+        this.router.navigate([`/delivery-confirmation`]);
       
       // resolve();
     }
@@ -3823,7 +3830,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         
         this.apihitting = false;
         this.toasterService.showToaster('success', "Delivery Confirmed Successfully");
-        
+        this.router.navigate([`/procurement`]);
       
       // resolve();
     }

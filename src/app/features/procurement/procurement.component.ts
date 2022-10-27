@@ -236,20 +236,20 @@ export class ProcurementComponent implements OnInit {
           filterKey: 'searchorderid'  
         },
         {
-          label: 'Requested By',
-          columnKeyLabel: 'typename', 
+          label: 'Category',
+          columnKeyLabel: 'categoryname', 
           filterType: 'input',
           filterKey: 'searchtypename'        
         },   
         {
           label: 'Company',
-          columnKeyLabel: 'categoryname', 
+          columnKeyLabel: 'company', 
           filterType: 'input',
           filterKey: 'searchcategoryname'        
         },   
         {
           label: 'Type',
-          columnKeyLabel: 'created_at',      
+          columnKeyLabel: 'typename',      
         },         
         {
           label: 'Total Amount (Rs.)',
@@ -259,7 +259,7 @@ export class ProcurementComponent implements OnInit {
         },           
          {
           label: 'Requested Date',
-           columnKeyLabel: 'raise_reason', 
+           columnKeyLabel: 'created_at', 
            filterType: 'input',
           filterKey: 'searchraise_reason'        
          },
