@@ -20,6 +20,7 @@ export class AuthService {
     return new Promise((resolve, reject) => {
       this.httpClient.get(environment.apiUrl + 'user/get-user-details').subscribe(
         (res:any) => {
+          console.log(res, 'USER')
            if(res && res.sc==1){
             let roles = [
              'ADMIN',

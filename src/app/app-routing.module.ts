@@ -73,6 +73,13 @@ const routes: Routes = [
           data: {
             access_roles: ['ADMIN'],
           }
+        },
+        {
+          path:'store-operation',
+          loadChildren:()=>import('./features/store-operation/store-operation.module').then(m=>m.StoreOperationModule),
+          data: {
+            access_roles: ['ADMIN',],
+          }
         }
         
   ]

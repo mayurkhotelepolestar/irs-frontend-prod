@@ -23,6 +23,7 @@ import { DeleveryconfirmationComponent } from './features/deleveryconfirmation/d
 
 
 
+
 const ngxUiLoaderConfig: NgxUiLoaderConfig = {
   bgsPosition: POSITION.bottomCenter,
   bgsSize: 40,
@@ -38,14 +39,8 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
 
 @NgModule({
   declarations: [
-    AppComponent,
-   
-   
-
-    
-   
-    
-  ],
+    AppComponent
+    ],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,

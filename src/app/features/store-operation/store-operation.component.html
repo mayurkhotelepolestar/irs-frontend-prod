@@ -1,0 +1,55 @@
+<div class="popup-master-project-tyu">
+    <div class="custom-m-scroll-menu">
+    <ul class="nav nav-pills" id="myTab" role="tablist">
+        <li class="nav-item">
+            <a class="nav-link " (click)="tabIndex=0;tabledata=null;getTableData($event)" id="home-tab" 
+                data-toggle="tab" href="#pending" role="tab" aria-controls="home" aria-selected="true"
+                [ngClass]="{'active show': tabIndex==0}">New Asset</a>
+        </li>
+       <li class="nav-item">
+            <a class="nav-link" (click)="tabIndex=1;tabledataAll=null;getTableData1($event)" id="profile-tab"
+                data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
+                [ngClass]="{'active show': tabIndex==1}">Inventory</a>
+        </li> 
+        
+       
+    </ul>
+</div>
+<div class="tab-content" id="myTabContent" style="margin-top: 8px;">
+    <div class="tab-pane fade" id="category" *ngIf="tabIndex==0" role="tabpanel" aria-labelledby="home-tab"
+        [ngClass]="{' in active show': tabIndex==0}">
+        <app-dynamic-table id="tblNew" class ="users-button" [columns]="poList" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="poListdetails"
+ (onOperationClick)="onOperationClick($event)" [tableOptions]="tableOptions"
+ [isRowWiseActionOptions]="true"  [isFilterRow]="true"></app-dynamic-table>
+    </div>
+     <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
+        [ngClass]="{' in active show': tabIndex==1}">
+        <app-dynamic-table  class="master" [columns]="posaveDetails"  *ngIf="tabIndex==1" [data]="tabledata"
+            [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions"
+            (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
+    </div>
+</div>
+
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="display" [positionTop]="90" [maximizable]="true" [modal]="true" [responsive]="true"
+    [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
+ 
+    <p-fieldset  legend="Assets Details" >
+        <app-dynamic-form #form [formField]="formArr1" class="form-dynamic" >
+        </app-dynamic-form>
+      </p-fieldset>
+       <p-fieldset legend="Supplier Related Details">
+        <app-dynamic-form  [formField]="formArr2" class="form-dynamic" >
+        </app-dynamic-form>
+      </p-fieldset> 
+      
+      <p-fieldset legend="Allocation Detail">
+        <app-dynamic-form  [formField]="formArr3" class="form-dynamic" >
+        </app-dynamic-form>
+      </p-fieldset>
+    <app-button class="form-btn" style="margin-left: 980px !important;" [btnLabel]="'Add Asset'" (click)="addAsset($event)" ></app-button> 
+
+    <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
+    
+
+   
+</p-dialog>
