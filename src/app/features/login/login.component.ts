@@ -264,10 +264,10 @@ export class LoginComponent implements OnInit, AfterViewInit {
                 this.route.navigate(['/store-operation']);
                 break;
               }
-              // case 5:{
-              //   this.route.navigate(['/delivery-coonfirmation']);
-              //   break;
-              // }
+              case 5:{
+                 this.route.navigate(['/delivery-confirmation']);
+                 break;
+               }
             }
           }
 
