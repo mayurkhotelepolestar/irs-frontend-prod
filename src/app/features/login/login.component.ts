@@ -256,6 +256,18 @@ export class LoginComponent implements OnInit, AfterViewInit {
                 this.route.navigate(['/procurement/approve-request']);
                 break;
               }
+              case 3:{
+                this.route.navigate(['/procurement/approve-request']);
+                break;
+              }
+              case 4:{
+                this.route.navigate(['/store-operation']);
+                break;
+              }
+              // case 5:{
+              //   this.route.navigate(['/delivery-coonfirmation']);
+              //   break;
+              // }
             }
           }
 

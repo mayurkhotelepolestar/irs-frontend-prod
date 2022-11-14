@@ -123,19 +123,19 @@ export class LayoutComponent implements OnInit, AfterViewInit{
     {
       module_name: 'Procurement',
       icon: 'far fa-address-book',
-      access_roles: ['ADMIN','USER'],
+      access_roles: ['ADMIN','USER','IT_PROCUREMENT'],
       routerLink: '/procurement'
     },  
     {
       module_name: 'Review',
       icon: 'far fa-thumbs-up',
-      access_roles: ['ADMIN','USER'],
+      access_roles: ['ADMIN','USER','IT_PROCUREMENT'],
       routerLink: '/procurement/approve-request'
     },   
     {
       module_name: 'All Request',
       icon: 'fa fa-tasks',
-      access_roles: ['ADMIN'],
+      access_roles: ['ADMIN','IT_PROCUREMENT'],
       routerLink: '/all-request'
     },
     {
@@ -153,19 +153,19 @@ export class LayoutComponent implements OnInit, AfterViewInit{
     {
       module_name: 'PO',
       icon: 'fa fa-window-close',
-      access_roles: ['ADMIN'],
+      access_roles: ['ADMIN','IT_PROCUREMENT'],
       routerLink: '/po'
     },
     {
       module_name: 'Delivery',
       icon: 'fa fa-thumbs-up',
-      access_roles: ['ADMIN'],
+      access_roles: ['ADMIN','VENDOR'],
       routerLink: '/delivery-confirmation'
     },
     {
       module_name: 'Store',
       icon: 'fa fa-sitemap',
-      access_roles: ['ADMIN'],
+      access_roles: ['ADMIN','IT_HELPDESK'],
       routerLink: '/store-operation'
     },
     {

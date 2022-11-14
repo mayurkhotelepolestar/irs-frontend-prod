@@ -29,7 +29,7 @@ const routes: Routes = [
           path:'procurement',
           loadChildren:()=>import('./features/procurement/procurement.module').then(m=>m.ProcurementModule),
           data: {
-            access_roles: ['ADMIN','USER'],
+            access_roles: ['ADMIN','USER','IT_PROCUREMENT'],
           }
         },
         {
@@ -43,7 +43,7 @@ const routes: Routes = [
           path:'all-request',
           loadChildren:()=>import('./features/all-request/all-request.module').then(m=>m.AllRequestModule),
           data: {
-            access_roles: ['ADMIN'],
+            access_roles: ['ADMIN','IT_PROCUREMENT'],
           }
         },
         {
@@ -64,21 +64,21 @@ const routes: Routes = [
           path:'po',
           loadChildren:()=>import('./features/po/po.module').then(m=>m.PoModule),
           data: {
-            access_roles: ['ADMIN'],
+            access_roles: ['ADMIN','IT_PROCUREMENT'],
           }
         },
         {
           path:'delivery-confirmation',
           loadChildren:()=>import('./features/deleveryconfirmation/deleveryconfirmation.module').then(m=>m.DeliveryModule),
           data: {
-            access_roles: ['ADMIN'],
+            access_roles: ['ADMIN','VENDOR'],
           }
         },
         {
           path:'store-operation',
           loadChildren:()=>import('./features/store-operation/store-operation.module').then(m=>m.StoreOperationModule),
           data: {
-            access_roles: ['ADMIN',],
+            access_roles: ['ADMIN','IT_HELPDESK'],
           }
         }
         

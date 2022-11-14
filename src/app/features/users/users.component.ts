@@ -342,7 +342,7 @@ export class UsersComponent implements OnInit {
         control_name: 'role',
         inputType: 'single-select',
         initial_value: '1',
-        options: [{ label: 'User', value: '2' }, { label: 'Admin', value: '1' }],
+        options: [{ label: 'User', value: '2' }, { label: 'Admin', value: '1' },{ label: 'IT_PROCUREMENT', value: '3' },{ label: 'IT_HELPDESK', value: '4' }],
         validations: [Validators.required],
         field_width: 'col-md-3'
       },
@@ -728,7 +728,7 @@ export class UsersComponent implements OnInit {
             _.each(this.userList, item => {
               item.label = item.name + " " + '(' + item.email + ')';
               item.value = item.id && item.id.toString()
-              item.rolename = item.role == 1 ? 'Admin' : 'User';
+              item.rolename = item.role == 1 ? 'Admin' : item.role == 2 ? 'User' : item.role == 3 ? 'IT Procurement': item.role == 4 ? 'IT Helpdesk': item.role == 5 ? 'Vendor':'';
               item.status == 1 ? item.isColorBlocked = 0 : item.isColorBlocked = 1;
               item.actionOptions = item.status == 1 ? [{ icon: 'fa fa-times-circle', label: 'Deactivate', color: '#e89da2' }, { icon: 'fas fa-edit', label: 'Edit', color: '#72b5b7' }] : [{ icon: 'fa fa-check-circle', label: 'Activate', color: '#94d3ac' }];
               resolve(this.userList);

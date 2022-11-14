@@ -1,8 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit ,ViewChild} from '@angular/core';
 import * as moment from 'moment';
 import { GlobalService } from 'src/app/core/services/global/global.service';
 import * as _ from 'underscore';
 import { Validators } from "@angular/forms";
+import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
+import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
 @Component({
   selector: 'app-store-operation',
   templateUrl: './store-operation.component.html',
@@ -18,8 +20,10 @@ export class StoreOperationComponent implements OnInit {
   formArr2: any=[];
   formArr3: any=[];
   poList: any=[];
+  @ViewChild('form') form: any;
   poListdetails: any;
-  constructor(private globalService: GlobalService ) {
+  apihitting: boolean;
+  constructor(private globalService: GlobalService,private toaster: ToasterService,private sweetAlert :SweetAlertService ) {
     this.getColumns()
     this.initializeForm()
    }
@@ -481,7 +485,36 @@ export class StoreOperationComponent implements OnInit {
 
   }
   addAsset(e){
-
+    if (this.form && this.form.newForm && this.form.newForm.valid) {
+      let obj = this.form.newForm && this.form.newForm.value;
+         console.log( 'roeowowowowowowow' ,this.form.newForm.value)
+     
+      // this.apihitting = true;
+      this.sweetAlert.confirm(`Are you sure you want to Send this request?`).then((value) => {
+        // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
+        
+         
+          this.globalService.putRequest('po/save-detail', {  
+              }).subscribe(
+            (response: any) => {
+              if (response && response.sc == 1){
+                
+                this.apihitting = false;
+                this.toaster.showToaster('success', "PO added successfully");
+                //  this.router.navigate([`/po/`]); 
+                 window.location.reload();
+              
+              // resolve();
+            }
+            }
+          )
+        
+  
+      }).catch((value) => {
+      
+  
+      });
+    }
   }
   onActionClick(event){    
     console.log("event iss",event);
