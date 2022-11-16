@@ -3,8 +3,10 @@ import { GlobalService } from 'src/app/core/services/global/global.service';
 import { Router } from '@angular/router';
 import * as _ from 'underscore';
 import * as moment from 'moment';
+import { AuthService } from "src/app/core/services/auth/auth.service";
 import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
 import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
+import { OtherItemsModule } from '../other-items/other-items.module';
 @Component({
   selector: 'app-deleveryconfirmation',
   templateUrl: './deleveryconfirmation.component.html',
@@ -22,7 +24,9 @@ export class DeleveryconfirmationComponent implements OnInit {
   tabledata: any;
   @ViewChild('form') form: any;
   rowData: any;
-  constructor(private globalService: GlobalService ,  private router: Router ,  private sweetAlert:SweetAlertService ,private toaster: ToasterService ) { 
+  
+  role: any;
+  constructor(private globalService: GlobalService ,public authInfo: AuthService,  private router: Router ,  private sweetAlert:SweetAlertService ,private toaster: ToasterService ) { 
    
     this.getColumns()
     if(this.tabIndex==0){
@@ -158,13 +162,16 @@ export class DeleveryconfirmationComponent implements OnInit {
  
 
   getTableData(event){
-
+    this.role =
+    this.authInfo.userInfo.value && this.authInfo.userInfo.value.role;
+    console.log(this.role, 'useridnew')
     return new Promise((resolve,reject)=>{
       this.globalService.getRequest('vendor/order-list').subscribe(
       (response:any)=>{    
         console.log(response,'mayur')
         if(response && response.sc==1 && response.result && response.result.length){ 
           _.each(response.result,item =>{
+            
             item["type"]=item.type==1?"Standard":"Non-Standard";
             item.header_id=item.id;
             item.created_at =item.created_at && moment(item.created_at).format("DD-MM-YYYY");
@@ -184,8 +191,11 @@ export class DeleveryconfirmationComponent implements OnInit {
               item.delivery_status="Pending"
               item.isStatusDeactive=1
             }
-            item.actionOptions=item.delivery_status=="Pending"?  [{ icon: 'far fa-eye', label: 'Delivery',color:'rgb(121, 172, 228)'}] :item.delivery_status== "Delivered" ? [{ icon: 'far fa-eye', label: 'View',color:'rgb(121, 172, 228)'}] : item.delivery_status== "Partial Delivered" ? [{ icon: 'far fa-eye', label: 'Partial Delivery',color:'rgb(121, 172, 228)'}] : ""
-          
+            if ( this.role != 1){
+            item.actionOptions=  item.delivery_status=="Pending" ?  [{ icon: 'far fa-eye', label: 'Delivery',color:'rgb(121, 172, 228)'}] :item.delivery_status== "Delivered" ? [{ icon: 'far fa-eye', label: 'View',color:'rgb(121, 172, 228)'}] : item.delivery_status== "Partial Delivered" ? [{ icon: 'far fa-eye', label: 'Partial Delivery',color:'rgb(121, 172, 228)'}] : ""
+            } else {
+              item.actionOptions = [{ icon: 'far fa-eye', label: 'View',color:'rgb(121, 172, 228)'}]
+            }
     
           });  
             

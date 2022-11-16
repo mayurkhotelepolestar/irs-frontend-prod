@@ -246,6 +246,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
             else{              
             this.storeCookieData();
             this.cookieService.put("authToken", res.result && res.result.token);
+            console.log(res.result.token , 'role', res.result)
             this.toaster.showToaster('success',"Logged in successfully")
             switch(res.result && res.result['role']){
               case 1:{
