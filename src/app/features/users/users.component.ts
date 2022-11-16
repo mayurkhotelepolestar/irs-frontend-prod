@@ -11,6 +11,7 @@ import * as XLSX from 'xlsx';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 // import { IndianCurrency } from 'src/app/shared/pipe/indianCurrency.pipe';
 import { UserdataComponent } from './userdata/userdata.component';
+import { OtherItemsModule } from '../other-items/other-items.module';
 
 
 
@@ -730,7 +731,7 @@ export class UsersComponent implements OnInit {
               item.value = item.id && item.id.toString()
               item.rolename = item.role == 1 ? 'Admin' : item.role == 2 ? 'User' : item.role == 3 ? 'IT Procurement': item.role == 4 ? 'IT Helpdesk': item.role == 5 ? 'Vendor':'';
               item.status == 1 ? item.isColorBlocked = 0 : item.isColorBlocked = 1;
-              item.actionOptions = item.status == 1 ? [{ icon: 'fa fa-times-circle', label: 'Deactivate', color: '#e89da2' }, { icon: 'fas fa-edit', label: 'Edit', color: '#72b5b7' }] : [{ icon: 'fa fa-check-circle', label: 'Activate', color: '#94d3ac' }];
+              item.actionOptions = (item.status == 1 && item.role != 5) ? [{ icon: 'fa fa-times-circle', label: 'Deactivate', color: '#e89da2' }, { icon: 'fas fa-edit', label: 'Edit', color: '#72b5b7' }] : (item.role==5 && item.status==1) ?[{ icon: 'fa fa-times-circle', label: 'Deactivate', color: '#e89da2' }] : [{ icon: 'fa fa-check-circle', label: 'Activate', color: '#94d3ac' }];
               resolve(this.userList);
             })
           }
