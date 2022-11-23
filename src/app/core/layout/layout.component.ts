@@ -156,24 +156,24 @@ export class LayoutComponent implements OnInit, AfterViewInit{
       access_roles: ['ADMIN','IT_PROCUREMENT'],
       routerLink: '/po'
     },
-    {
-      module_name: 'Delivery',
-      icon: 'fa fa-thumbs-up',
-      access_roles: ['ADMIN','VENDOR'],
-      routerLink: '/delivery-confirmation'
-    },
-    {
-      module_name: 'Store',
-      icon: 'fa fa-sitemap',
-      access_roles: ['ADMIN','IT_HELPDESK'],
-      routerLink: '/store-operation'
-    },
-    {
-      module_name: 'Assets',
-      icon: 'fas fa-sitemap',
-      access_roles: ['ADMIN'],
-      routerLink: '/assets'
-    }
+    // {
+    //   module_name: 'Delivery',
+    //   icon: 'fa fa-thumbs-up',
+    //   access_roles: ['ADMIN','VENDOR'],
+    //   routerLink: '/delivery-confirmation'
+    // },
+    // {
+    //   module_name: 'Store',
+    //   icon: 'fa fa-sitemap',
+    //   access_roles: ['ADMIN','IT_HELPDESK'],
+    //   routerLink: '/store-operation'
+    // },
+    // {
+    //   module_name: 'Assets',
+    //   icon: 'fas fa-sitemap',
+    //   access_roles: ['ADMIN'],
+    //   routerLink: '/assets'
+    // }
   ]
 
   hasAccess(row) {
