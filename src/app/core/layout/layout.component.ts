@@ -152,7 +152,7 @@ export class LayoutComponent implements OnInit, AfterViewInit{
     // },
     {
       module_name: 'PO',
-      icon: 'fa fa-window-close',
+      icon: 'fa fa-key fa-fw',
       access_roles: ['ADMIN','IT_PROCUREMENT'],
       routerLink: '/po'
     },
