@@ -35,27 +35,9 @@
     [style]="{width: '1000px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}"  (onHide)="onCancelClick($event)">
     <app-dynamic-form #form [formField]="formArray" class="form-dynamic" >
     </app-dynamic-form>
-    <!-- <div class="row">
-        <div class="col-md-4" style="margin-top: 15px;">
-                  
-            <div class="dynamic-common-form">
-                <label class="dynamic-label" for="remarks">Po Number<span class="star">*</span> </label>
-                <textarea style="height: 55px !important;" id="remarks" rows="2" cols="10" [(ngModel)]="number"></textarea>
-                <span *ngIf="isPoRemarkRequired && !number" style="color: #c02f24;font-size: 11px;">Po Number is mandatory</span>
-            </div>
-          </div>
-          <div class="col-md-5" style="margin-top: 20px;">
-                  
-            <div class="dynamic-common-form " style="padding-bottom: 10px !important;" >
-                <label class="dynamic-label"  for="remarks">Po Date<span class="star">*</span> </label>
-                
-               <p-calendar  style="padding-bottom: 10px !important;"  inputId="basic" [(ngModel)]="date"></p-calendar>
-    
-            </div>
-          </div>
-        </div> -->
+   
     <div class="custom-btn">
-        <app-button *ngIf="displayPobtn"  class="form-btn" [btnLabel]="'Send PO'" 
+        <app-button *ngIf="displayPobtn"  class="form-btn" [btnLabel]="'Save'" 
             (submitEvent)="onsendpodetails($event)">
         </app-button>
         <button class="cancel-btn" type="button" (click)="onCancelClick($event)">Cancel</button>

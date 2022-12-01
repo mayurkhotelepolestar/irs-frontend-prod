@@ -43,6 +43,15 @@ export class GlobalService {
     }
     return this.httpClient.get(environment.apiUrl + url, { params })
   }
+  getRequestdelivery(url, data?) {
+    let params;
+    
+      let encryptedobj = (JSON.stringify(data));
+      params = new HttpParams();
+      params = params.append('delivery_status' , encryptedobj);
+  
+    return this.httpClient.get(environment.apiUrl + url, {params} )
+  }
   getRequestWithParams(url, data?) {
     let params;
     if (data) {

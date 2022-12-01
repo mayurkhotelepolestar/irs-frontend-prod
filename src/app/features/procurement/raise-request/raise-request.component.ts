@@ -127,6 +127,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   totalValue: number = 0;
   reasonOfRequest: string = "";
   approverTableData: any = [];
+  approverDate: any ;
   // financeLevelNonMandatory:boolean=false;
   standardForm: boolean = false;
   nonStandardForm: boolean = false;
@@ -517,6 +518,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   changedVendor: any = {};
   changedData: any = {};
   deliverobj: any;
+  role: any;
 
   constructor(
     private globalService: GlobalService,
@@ -532,7 +534,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   ) {
     this.useridNew =
       this.authInfo.userInfo.value && this.authInfo.userInfo.value.id;
-
+      this.role =  this.authInfo.userInfo.value && this.authInfo.userInfo.value.role;
+      console.log(this.role , 'role1234')
     this.ngxService.start();
     this.route.params.subscribe((params: any) => {
       if (params && params["id"]) this.id = +window.atob(params["id"]);
@@ -1192,7 +1195,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           (response: any) => {
             console.log(this.getRaisedDataById, "dataraised");
             if (response && response.sc == 1) {
-              console.log("getApproveforRaisedDataById");
+              console.log("getApproveforRaisedDataById" , response);
 
               if (response.result[2] && response.result[2].length) {
                 if (this.viewType == 1)
@@ -3156,7 +3159,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       .subscribe(
         (response: any) => {
           if (response && response.sc == 1) {
-            console.log("getRaiseConfigById");
+            console.log("getRaiseConfigById" , response);
 
             this.typeRaiseRequest = this.viewType;
             this.isInfraSelected = false;
@@ -3312,8 +3315,16 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         .subscribe(
           (response: any) => {
             if (response && response.sc == 1) {
-              console.log("getRaisedDataById");
-
+            
+              if (response.result[1].length) {
+                _.each(response.result[1], (item, index) => {
+                    if ( item.iscurrent == 1){
+                     
+                      this.approverDate = moment(item.approvalDate).format('YYYY-MM-DD');
+                      console.log( this.approverDate , index , 'delivery')
+                     }
+                
+                })}
               if (response.result[2].length) {
                 if (this.viewType == 1)
                   this.raisedByUserHeader = [
@@ -3475,6 +3486,19 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                     "Confirm",
                   ];
                 }
+                else if (this.isUserDeliveryView){
+                  this.tableHeader = [
+                    
+                    "S.No.",
+                    "Sub Category",
+                    "Value",
+                    "Unit",
+                    "Total Cost",
+                    "Delivery Date",
+                    "Delivery Remark",
+                    "Confirm",
+                  ];
+                }
                 
                 
                 
@@ -3521,7 +3545,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                     obj["replacement"] = obj["replacement"] ? true : false;
                     this.isMarked.push(!obj["replacement"]);
                   }
-                   if(item.confirmed_at !==  null) {
+                   if(item.confirmed_at ==  null) {
                     this.isUserDeliveryBtn= true;
                     console.log(this.isUserDeliveryBtn,'userdelivery')
                    }
@@ -3530,6 +3554,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   this.tableData.push(obj);
                   let obj2 = { configuration: item.configuration };
                   this.apiData.push(obj2);
+                  this.apiData.push(this.approverDate)
                 });
                 this.raisedTableData = this.tableData;
                 this.totalValue = this.tableData.reduce(
@@ -3696,6 +3721,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                             : false;
                           this.isMarked.push(!obj["replacement"]);
                         }
+                        if(item.confirmed_at ==  null) {
+                          this.isUserDeliveryBtn= true;
+                          console.log(this.isUserDeliveryBtn,'userdelivery')
+                         }
                         obj["id"] = item.id || null;
 
                         this.stationaryTableData.push(obj);
@@ -4617,6 +4646,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         }
 
         this.tableData.push(obj);
+        console.log(this.tableData , 'tabledata')
         this.totalValue = this.tableData.reduce(
           (s, f) => s + f["6Total Cost"],
           0
@@ -5139,7 +5169,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   onCancelClick() {
-    if (this.isSuspendRequest) this.router.navigate([`/deactivate-request`]);
+    if (this.isSuspendRequest) {this.router.navigate([`/deactivate-request`]);}
+    else if (this.isDeliveryView) {
+      this.router.navigate([`/delivery-confirmation`]);
+    }
     else this.router.navigate([`/procurement`]);
   }
   onCancelClick1(){

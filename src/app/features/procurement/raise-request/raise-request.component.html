@@ -28,7 +28,7 @@
     </div>
     <div class="col-lg-2 col-md-3" *ngIf="approverTableData && approverTableData.length">
       <div class="view-history approval-histroy-btn">
-      <button type="button" (click)="viewHistory();" class="main-btn">
+      <button type="button" *ngIf="role != 5" (click)="viewHistory();" class="main-btn">
         Approval History
       </button>
     </div>
@@ -819,9 +819,9 @@
         </div>
         </div>
       </div>
-    <div class="col-lg-2 col-md-3" *ngIf="approverTableData && approverTableData.length">
+    <div class="col-lg-2 col-md-3" *ngIf="approverTableData && approverTableData.length ">
       <div class="view-history-tyopvb text-right approval-histroy-btn">
-      <button type="button" (click)="viewHistory();" class="main-btn">
+      <button type="button" *ngIf="role != 5" (click)="viewHistory();" class="main-btn">
         Approval History 
       </button>
     </div>
@@ -868,7 +868,7 @@
                           
                     <b style="padding-left: 5px;">
                       <!-- <p-calendar  *ngIf='itemdata.key=="Deliverydate"' (click)="ondeliverySubmit(itemdata.value,item.id)" style="padding-bottom: 10px !important; height: 500px !important;"  inputId="basic" [(ngModel)]="date"></p-calendar> -->
-                      <input *ngIf='(itemdata.key=="Deliverydate" && isDeliveryRequest)'   type="date" id="myDate" value="itemData.value" >
+                      <input *ngIf='(itemdata.key=="Deliverydate" && isDeliveryRequest)'   type="date" id="myDate" value="itemData.value" min="21-12-11">
                     <i class='fas fa-info-circle' (click)="viewConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="3Sub Category"'></i>
   
                     </b>
@@ -1030,7 +1030,7 @@
   <div class="custom-btn-btm">
     <button type="button" *ngIf="isSuspendRequest " (click)="apihitting?'':onSuspendFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Suspend'}} </button>
     <button type="button" *ngIf="isDeliveryRequest" style="margin-left: 950px !important ; margin-top: 20px;" (click)="onVendorDeliverySubmit(itemdata)" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Send for Delivery'}} </button>  
-    <button type="button" *ngIf="isUserDelivery  " style="margin-left: 950px !important ; margin-top: 20px;" (click)="onUserDeliverySubmit()" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Send Confirmation'}} </button> 
+    <button type="button" *ngIf="isUserDelivery && isUserDeliveryBtn" style="margin-left: 950px !important ; margin-top: 20px;" (click)="onUserDeliverySubmit()" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Send Confirmation'}} </button> 
     <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
    </div>
   
@@ -1049,7 +1049,7 @@
   <div class="row r-m-0">
     <!-- <div class="col-md-7 c-p-0"> -->
       <div [ngClass]="attachmentFiles.length?'col-md-7 c-p-0':'col-md-12 c-p-0'">
-      <div class="dynamic-common-form">
+      <div class="dynamic-common-form"  *ngIf="role != 5">
         <label class="dynamic-label" for="remarks">Requirement Description
           <!-- <span class="star">*</span> -->
          </label>
@@ -1161,11 +1161,11 @@
   
                               <b style="padding-left: 5px;;">
                                  <!-- <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;"  (change)="ondeliverysubmit($event,$event.target.value,i,itemdata.key)"  value="{{itemdata.value}}" maxlength="200">   -->
-                                     <input *ngIf='(itemdata.key=="eckbox" && isUserDelivery)' type="checkbox" (change)="onUserDeliveryConfirmation(itemdata.value,item.id)"  title="mark item for price review" [(ngModel)]="itemdata.value" [disabled]= 'itemdata.key== "eckbox"'>
+                                     <input *ngIf='(itemdata.key=="eckbox" && isUserDelivery)' type="checkbox" (change)="onUserDeliveryConfirmation(itemdata.value,item.id)"  title="mark item for price review" [(ngModel)]="itemdata.value" [disabled]= 'itemdata.key== "eckbox" && itemdata.value'>
                                  
                                 <input *ngIf='(itemdata.key=="delivery_remark" && isDeliveryRequest)' type="text"(change)="ondeliverysubmit($event,$event.target.value,i,itemdata.key)" value="{{itemdata.value}}" [disabled]= 'itemdata.key== "delivery_remark" && itemdata.value'>
                                 <!-- <input *ngIf='(itemdata.key=="checkbox" && isDeliveryRequest)' type="checkbox" (ngModelChange)="onMarkReplacement(itemdata.value,i,item.id)"  title="mark item for replacement" [(ngModel)]="itemdata.value"> -->
-                                <input *ngIf='(itemdata.key=="delivered_at" && isDeliveryRequest)'   type="date" (change)="ondeliverysubmit($event,$event.target.value,i,itemdata.key)" value="{{itemdata.value}}" [disabled]= 'itemdata.key== "delivered_at" && itemdata.value'>
+                                <input *ngIf='(itemdata.key=="delivered_at" && isDeliveryRequest)'   type="date" (change)="ondeliverysubmit($event,$event.target.value,i,itemdata.key)" value="{{itemdata.value}}" [disabled]= 'itemdata.key== "delivered_at" && itemdata.value' min={{approverDate}} >
                                  <!-- <input *ngIf='itemdata.key=="84Remarks"' (click)="ondeliverySubmit(item)"   type="date"  [(ngModel)]="date"  >   -->
                                  <!-- <p-calendar  *ngIf='itemdata.key=="84Remarks"' (click)="ondeliverySubmit(itemdata.value,item.id)" style="padding-bottom: 10px !important; height: 500px !important;"  inputId="dateformat" [(ngModel)]="date"></p-calendar>  -->
                               <i class='fas fa-info-circle' (click)="viewStationaryConfiguration(i)" title="View Configuration" style="cursor: pointer;" *ngIf='itemdata.key=="2Name"'></i>
@@ -1224,7 +1224,7 @@
                 <div class="row r-m-0" style="margin-top: 20px;">
                     <!-- <div class="col-md-6 c-p-0"> -->
                       <div [ngClass]="attachmentFilesStationary.length && stationaryApproved?'col-md-7 c-p-0':'col-md-12 c-p-0'">
-                      <div class="dynamic-common-form" *ngIf="stationaryReasonOfRequest">
+                      <div class="dynamic-common-form" *ngIf="stationaryReasonOfRequest && role != 5">
                         <label class="dynamic-label" for="remarks">Approver's Remark </label>
                         <textarea id="remarks" rows="6" cols="30" disabled [(ngModel)]="stationaryReasonOfRequest" style="height: auto;"></textarea>
                       </div>
@@ -1327,7 +1327,7 @@
     <button type="button" *ngIf="isSuspendRequest" (click)="apihitting?'':onSuspendFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Suspend'}} </button> 
     <button type="button" *ngIf="isDeliveryRequest"  (click)="onVendorDeliverySubmit(itemdata)" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Send for Delivery'}} </button>
 
-        <button type="button" *ngIf="isUserDelivery" style="margin-left: 950px !important ; margin-top: 20px;" (click)="onUserDeliverySubmit()" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Send Confirmation'}} </button>   
+        <button type="button" *ngIf="isUserDelivery && isUserDeliveryBtn" style="margin-left: 950px !important ; margin-top: 20px;" (click)="onUserDeliverySubmit()" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Send Confirmation'}} </button>   
     <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
    </div>
 

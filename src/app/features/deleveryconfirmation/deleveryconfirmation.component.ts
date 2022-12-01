@@ -161,12 +161,13 @@ export class DeleveryconfirmationComponent implements OnInit {
 
  
 
-  getTableData(event){
+  getTableData(status){
+    let obj  =  status;
     this.role =
     this.authInfo.userInfo.value && this.authInfo.userInfo.value.role;
     console.log(this.role, 'useridnew')
     return new Promise((resolve,reject)=>{
-      this.globalService.getRequest('vendor/order-list').subscribe(
+      this.globalService.getRequestdelivery('vendor/order-list', obj).subscribe(
       (response:any)=>{    
         console.log(response,'mayur')
         if(response && response.sc==1 && response.result && response.result.length){ 
@@ -191,8 +192,8 @@ export class DeleveryconfirmationComponent implements OnInit {
               item.delivery_status="Pending"
               item.isStatusDeactive=1
             }
-            if ( this.role != 1){
-            item.actionOptions=  item.delivery_status=="Pending" ?  [{ icon: 'far fa-eye', label: 'Delivery',color:'rgb(121, 172, 228)'}] :item.delivery_status== "Delivered" ? [{ icon: 'far fa-eye', label: 'View',color:'rgb(121, 172, 228)'}] : item.delivery_status== "Partial Delivered" ? [{ icon: 'far fa-eye', label: 'Partial Delivery',color:'rgb(121, 172, 228)'}] : ""
+            if ( this.role != 1 && (item.delivery_status == "Partial Delivered" || item.delivery_status == "Pending" ) ){
+            item.actionOptions=  item.delivery_status=="Pending" ?  [{ icon: 'fas fa-edit', label: 'Delivery',color:'rgb(121, 172, 228)'}]  : item.delivery_status== "Partial Delivered" ? [{ icon: 'fas fa-edit', label: 'Partial Delivery',color:'rgb(121, 172, 228)'}] : ""
             } else {
               item.actionOptions = [{ icon: 'far fa-eye', label: 'View',color:'rgb(121, 172, 228)'}]
             }

@@ -56,15 +56,20 @@ export class ProcurementComponent implements OnInit {
               item.isapproval_status="Rejected";
               item.approval_status="Rejected";
             }
-            if (item.delivery_status==1 && status==2 )  {
+            if (item.delivery_status==1 && status==2 && !( item.confirmed_item == item.total_item) )  {
               item.delivery_status="Partial Delivered"
               item.isStatusPartial=1
               console.log('partial' , item.delivery_status)
             }
-            else if (  status ==2 ) {
+            else if (item.delivery_status == 2 &&  status ==2 && !( item.confirmed_item == item.total_item)) {
               item.delivery_status="Delivered"
               item.isStatusActive=1
             }
+            else if ( item.confirmed_item == item.total_item) {
+              item.delivery_status="Confirmed"
+              item.isStatusActive=1
+            }              
+            console.log(response.result, 'delivery')
             
          
             if(!status){
@@ -75,11 +80,11 @@ export class ProcurementComponent implements OnInit {
             // }
 
            if (status==2){
-            item.actionOptions=item.delivery_status==2? [{ icon: 'far fa-eye', label: 'View',color:'rgb(121, 172, 228)'}] : [{ icon: 'far fa-eye', label: 'Confirm',color:'rgb(121, 172, 228)'}]
+            item.actionOptions=(item.delivery_status=='Delivered' || item.delivery_status=='Partial Delivered')? [{ icon: 'fas fa-edit', label: 'Confirm',color:'rgb(121, 172, 228)'}] : [{ icon: 'far fa-eye', label: 'View',color:'rgb(121, 172, 228)'}]
            }
             item.total_amount=item.total_amount && this.indCur.transform(item.total_amount)  ;
             // item["delivery_status"]=item.delivery_status==0?"Pending" : (item.delivery_status==1 ? "Partial Delivered" : (item.delivery_status==2 ? "Delivered" : ""));        
-           console.log(status, )
+           console.log(status, item.delivery_status, 'status')
         });                     
         if(status)     
           this.tabledataAll=response.result;
@@ -241,16 +246,7 @@ export class ProcurementComponent implements OnInit {
           filterType: 'input',
           filterKey: 'searchtypename'        
         },   
-        {
-          label: 'Company',
-          columnKeyLabel: 'company', 
-          filterType: 'input',
-          filterKey: 'searchcategoryname'        
-        },   
-        {
-          label: 'Type',
-          columnKeyLabel: 'typename',      
-        },         
+       
         {
           label: 'Total Amount (Rs.)',
           columnKeyLabel: 'total_amount', 
@@ -263,6 +259,18 @@ export class ProcurementComponent implements OnInit {
            filterType: 'input',
           filterKey: 'searchraise_reason'        
          },
+         {
+          label: 'Delivered On',
+          columnKeyLabel: 'updated_at', 
+          filterType: 'input',
+          filterKey: 'searchtypename'        
+        },   
+        {
+          label: 'Confirmed On',
+          columnKeyLabel: 'company', 
+          filterType: 'input',
+          filterKey: 'searchcategoryname'        
+        },
         {
           label: 'Delivery Status',
           columnKeyLabel: 'delivery_status',   

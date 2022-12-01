@@ -7,6 +7,7 @@ import * as moment from 'moment'
 import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
 import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
 import { AngularEditorConfig } from "@kolkov/angular-editor";
+import { MasterService } from 'src/app/core/services/master/master.service';
 @Component({
   selector: 'app-po',
   templateUrl: './po.component.html',
@@ -25,6 +26,7 @@ export class PoComponent implements OnInit {
   poList: any=[];
   rowData: any;
   rowData1: any;
+  companyOptions: any = [];
   @ViewChild('form') form: any;
   @ViewChild('form1') form1: any;
   posaveDetails: any=[];
@@ -33,7 +35,7 @@ export class PoComponent implements OnInit {
   formArray: any[];
   formArray1: any[];
   Poshow:boolean;
-  constructor(private globalService: GlobalService ,private toaster: ToasterService, private route:ActivatedRoute,private router: Router , private sweetAlert :SweetAlertService) {
+  constructor(private globalService: GlobalService ,private masterService: MasterService ,private toaster: ToasterService, private route:ActivatedRoute,private router: Router , private sweetAlert :SweetAlertService) {
     this.getColumns();
     this.initializeForm();
     
@@ -56,6 +58,20 @@ export class PoComponent implements OnInit {
   ngOnInit(): void {
   }
 
+
+  getMasterDropdown(master) {
+    return new Promise((resolve, reject) => {
+      this.masterService.getMaster(master).then(
+        (res: any) => {
+          resolve(res)
+        }
+      ).catch(
+        (err) => {
+          reject()
+        }
+      )
+    })
+  }
 
   getColumns() {
     this.poList = [
@@ -280,15 +296,7 @@ export class PoComponent implements OnInit {
        
         field_width: 'col-md-4'
       },
-      {
-        label: 'Company',
-        placeholder: 'Name',
-        control_name: 'company',
-        inputType: 'editor',
-        initial_value: null,
-       
-        field_width: 'col-md-4'
-      },
+     
       {
         label: 'Value',
         placeholder: 'Name',
@@ -340,12 +348,29 @@ export class PoComponent implements OnInit {
         field_width: 'col-md-4'
       },
       {
+        label: 'Raised Reason',
+        placeholder: 'reason',
+        control_name: 'raise_reason',
+        inputType: 'editor',
+        field_width: 'col-md-4'
+      },
+      {
         label: 'Typename',
         placeholder: 'Company',
         control_name: 'typename',
         inputType: 'editor',
         field_width: 'col-md-4'
       },
+      {
+        label: 'Company',
+        placeholder: 'Company',
+        control_name: 'company_id',
+        inputType: 'single-select',
+        options: [],
+        validations: [Validators.required],
+        field_width: 'col-md-4'
+      },
+     
         {
         label: 'Po Number',
          placeholder: 'Name',
@@ -520,7 +545,15 @@ export class PoComponent implements OnInit {
             // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
             // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
             (item.approvar_level_id ==7 || item.approvar_level_id ==8 || item.approvar_level_id ==9) ? item.isColorYellow = 1 : item.isColorBlocked=0;     
-            item.actionOptions= [{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}]     
+            item.actionOptions= [{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}]  
+            this.getMasterDropdown('company').then(data => {
+              data = _.filter(data, item => {
+                return item.status == 1
+              });
+              this.companyOptions = data;
+              let indexCompany = _.findIndex(this.formArray, { control_name: 'company_id' });
+              this.formArray[indexCompany]['options'] = data
+            })   
           });  
          
           
@@ -555,6 +588,8 @@ export class PoComponent implements OnInit {
             (item.approvar_level_id ==7 || item.approvar_level_id ==8 || item.approvar_level_id ==9) ? item.isColorYellow = 1 : item.isColorBlocked=0;       
             
             item.actionOptions= [{ icon: 'far fa-eye', label: 'View PO',color:'rgb(121, 172, 228)'}]
+
+           
           });  
             
           
@@ -593,7 +628,7 @@ export class PoComponent implements OnInit {
       
        
         this.globalService.putRequest('po/save-detail', {  subcategory_id: this.rowData.subcategory_id.toString() , header_id: this.rowData.id.toString() ,
-           number: obj.number , date:obj.date }).subscribe(
+           number: obj.number , date:obj.date  , company_id : obj.company_id}).subscribe(
           (response: any) => {
             if (response && response.sc == 1){
               this.displayPo=false
