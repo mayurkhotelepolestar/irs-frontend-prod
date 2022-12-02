@@ -23,7 +23,7 @@
 
     <div class="tab-pane fade" id="category" *ngIf="tabIndex==1" role="tabpanel" aria-labelledby="home-tab"
     [ngClass]="{' in active show': tabIndex==1}">
-    <app-dynamic-table id="tblNew" class ="users-button" [columns]="deliveryColumn" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="deliverydetails"
+    <app-dynamic-table id="tblNew" class ="users-button" [columns]="deliveryColumn1" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="deliverydetails"
 (onOperationClick)="onOperationClick($event)" [tableOptions]="tableOptions"
 [isRowWiseActionOptions]="true"  [isFilterRow]="true"></app-dynamic-table>
 </div>

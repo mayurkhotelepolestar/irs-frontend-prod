@@ -61,21 +61,7 @@ export class DeleveryconfirmationComponent implements OnInit {
         filterType: 'input',
         filterKey: 'name',
       },
-      {
-        label: 'Company',
-        columnKeyLabel: 'company',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'name',
-      },
-      {
-        label: 'Type',
-        columnKeyLabel: 'type',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'name',
-
-      },
+     
       {
         label: 'Total Amount',
         columnKeyLabel: 'total_amount',
@@ -99,7 +85,7 @@ export class DeleveryconfirmationComponent implements OnInit {
         columnKeyId:'delivery_status',
         filterType: 'multi-select', 
         filterKey: 'searchdelivery_status',
-        dropdownArr: [{ value: "Pending", label: 'Pending' }, { value: "Partial Delivered", label: 'Partial Delivered' },  {value: "Delivered", label: 'Delivered' }]
+        dropdownArr: [{ value: "Pending", label: 'Pending' }, { value: "Partial Delivered", label: 'Partial Delivered' }]
 
       },
    
@@ -107,55 +93,57 @@ export class DeleveryconfirmationComponent implements OnInit {
      
     ]
     this.deliveryColumn1 = [
+      // {
+      //   label: 'Employee ID',
+      //   columnKeyLabel: 'empid',
+      //   columnKeyId: 'value',
+      //   filterType: 'input',
+      //   filterKey: 'name',        
+      // },
       {
         label: 'Order ID',
-        columnKeyLabel: 'name',
+        columnKeyLabel: 'orderid',
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
       },
       {
         label: 'Requested By',
-        columnKeyLabel: 'name',
+        columnKeyLabel: 'requested_by',
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
       },
-      {
-        label: 'Company',
-        columnKeyLabel: 'name',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'name',
-      },
-      {
-        label: 'Type',
-        columnKeyLabel: 'type',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'name',
-      },
+     
       {
         label: 'Total Amount',
-        columnKeyLabel: 'name',
+        columnKeyLabel: 'total_amount',
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
-      },
-      {
-        label: 'Status',
-        columnKeyLabel: 'name',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'name',
+
       },
       {
         label: 'Requested Date',
-        columnKeyLabel: 'name',
+        columnKeyLabel: 'created_at',
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
+
       },
+      {
+        label: 'Status',
+        columnKeyLabel: 'delivery_status',
+        isButton : true,
+        columnKeyId:'delivery_status',
+        filterKey: 'searchdelivery_status',
+        filterType: 'input',
+        
+
+      },
+   
+      
+     
     ]
   }
 

@@ -267,7 +267,7 @@ export class ProcurementComponent implements OnInit {
         },   
         {
           label: 'Confirmed On',
-          columnKeyLabel: 'company', 
+          columnKeyLabel: 'confirmed_on', 
           filterType: 'input',
           filterKey: 'searchcategoryname'        
         },
