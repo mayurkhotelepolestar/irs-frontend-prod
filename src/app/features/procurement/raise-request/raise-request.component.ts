@@ -50,6 +50,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   raisedByUserHeader: any = [];
   raisedByUserData: any = [];
   stationaryTableHeader: any = [];
+  firstTimeEntry: boolean = true ;
   stationaryTableData: any = [];
   DeliveryData: any = [];
   stationaryApiData: any = [];
@@ -595,14 +596,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       console.log("url view iss", url);
       this.isDeliveryRequest = true
       this.getRaisedDataById();
-    }
-    else if (url && url[0].path == "partial-view") {
       
-      this.showUserView = true;
-      console.log("url view iss", url);
-      this.isDeliveryView = true;
-      this.getRaisedDataById();
     }
+   
     else if (url && url[0].path == "delivery-view") {
       this.isDeliveryView = true;
       this.showUserView = true;
@@ -2521,7 +2517,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                             id: item.id,
                             vendor: item.vendor,
                           };
-                          this.stationaryApiData.push(obj2);
+                    
+
+                            this.stationaryApiData.push(obj2);
+                          
+                          
                         });
 
                         this.stationaryTotalValue =
@@ -3317,6 +3317,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             if (response && response.sc == 1) {
             
               if (response.result[1].length) {
+                // this.isDeliveryRequest = true
+            
                 _.each(response.result[1], (item, index) => {
                     if ( item.iscurrent == 1){
                      
@@ -3830,10 +3832,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   onVendorDeliverySubmit(value ){
     let formData = new FormData();
   this.apihitting= true
-    var result = this.stationaryTableData.map(item =>({id : item.id , delivery_remark: item.delivery_remark, delivered_at:item.delivered_at }))
+    var result = this.stationaryApiData.map(item =>({id : item.id , delivery_remark: item.delivery_remark, delivered_at:item.delivered_at }))
     this.sweetAlert.confirm(`Are you sure you want to Send this request?`).then((value) => {
 
-    console.log(this.stationaryTableData, 'mayurt')
+    console.log(this.stationaryTableData, 'mayurt', this.stationaryApiData)
     formData.append("data" ,JSON.stringify(result));
     this.globalService
     .putRequest( "vendor/delivery-ack" ,result )
@@ -4863,22 +4865,30 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ondeliverysubmit(event, value , index , key){
+    
+    // if(this.isDeliveryRequest && this.firstTimeEntry){
+      
+    //   this.stationaryApiData= this.stationaryTableData.map(e => {
+    //     return {...e}
+    //   })
+    // }
+    console.log(this.stationaryApiData , 'api data')
     if (key == "delivery_remark") {
       this.stationaryApiData[index].remarks = value;
-      this.stationaryTableData[index][key] = value;
+      // this.stationaryTableData[index][key] = value;
       
       console.log(this.stationaryApiData, 'stationafry', this.stationaryTableData , event  , index )}
       else if ( key== "delivered_at"){
-        this.stationaryApiData[index].date = value;
-      this.stationaryTableData[index][key] = value;
+         this.stationaryApiData[index].date = value;
+      // this.stationaryTableData[index][key] = value;
       }
       else if (key == "checkbox") {
 
          this.stationaryApiData[index].checkbox = value;
-      this.stationaryTableData[index][key] = value;
+      // this.stationaryTableData[index][key] = value;
       }
         
-
+  console.log(this.stationaryApiData , 'api data 1')
       // console.log(this.stationaryApiData, 'stationafry', this.stationaryTableData , event  , value )
   }
   toggelCheck(e, data){

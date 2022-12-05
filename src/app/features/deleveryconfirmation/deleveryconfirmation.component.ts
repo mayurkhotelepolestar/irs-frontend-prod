@@ -181,7 +181,7 @@ export class DeleveryconfirmationComponent implements OnInit {
               item.isStatusDeactive=1
             }
             if ( this.role != 1 && (item.delivery_status == "Partial Delivered" || item.delivery_status == "Pending" ) ){
-            item.actionOptions=  item.delivery_status=="Pending" ?  [{ icon: 'fas fa-edit', label: 'Delivery',color:'rgb(121, 172, 228)'}]  : item.delivery_status== "Partial Delivered" ? [{ icon: 'fas fa-edit', label: 'Partial Delivery',color:'rgb(121, 172, 228)'}] : ""
+            item.actionOptions=  item.delivery_status=="Pending" ?  [{ icon: 'fas fa-edit', label: 'Delivery',color:'rgb(121, 172, 228)'}]  : item.delivery_status== "Partial Delivered" ? [{ icon: 'fas fa-edit', label: 'Delivery',color:'rgb(121, 172, 228)'}] : ""
             } else {
               item.actionOptions = [{ icon: 'far fa-eye', label: 'View',color:'rgb(121, 172, 228)'}]
             }
