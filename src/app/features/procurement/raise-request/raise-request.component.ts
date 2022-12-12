@@ -22,6 +22,7 @@ import { NgxUiLoaderService } from "ngx-ui-loader";
 import { AngularEditorConfig } from "@kolkov/angular-editor";
 import { LayoutComponent } from "src/app/core/layout/layout.component";
 import { InputMask } from "primeng";
+import { isNgTemplate } from "@angular/compiler";
 
 @Component({
   selector: "app-raise-request",
@@ -616,7 +617,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       this.isUserDeliveryView= true
       this.showUserView = true;
       console.log("url view iss", url);
-      
+      this.isUserDeliveryBtn= false;
       this.getRaisedDataById();
     }
     
@@ -3834,11 +3835,14 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   this.apihitting= true
     var result = this.stationaryApiData.map(item =>({id : item.id , delivery_remark: item.delivery_remark, delivered_at:item.delivered_at }))
     this.sweetAlert.confirm(`Are you sure you want to Send this request?`).then((value) => {
-
-    console.log(this.stationaryTableData, 'mayurt', this.stationaryApiData)
+    
+    console.log(this.stationaryTableData, 'mayurt', this.stationaryApiData , result)
     formData.append("data" ,JSON.stringify(result));
+    var filterValue = result.filter((selectedValue) => {
+      return selectedValue.delivered_at != null
+    })
     this.globalService
-    .putRequest( "vendor/delivery-ack" ,result )
+    .putRequest( "vendor/delivery-ack" , filterValue )
     .subscribe((response: any) => {
       if (response && response.sc == 1){
         
@@ -4865,22 +4869,24 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ondeliverysubmit(event, value , index , key){
-    
-    // if(this.isDeliveryRequest && this.firstTimeEntry){
+    console.log(this.isDeliveryRequest, 'api data345' , this.firstTimeEntry)
+    if(this.isDeliveryRequest && this.firstTimeEntry){
+      this.firstTimeEntry = false;
+      this.stationaryApiData= this.stationaryTableData.map(e => {
+        return {...e}
+      })
       
-    //   this.stationaryApiData= this.stationaryTableData.map(e => {
-    //     return {...e}
-    //   })
-    // }
-    console.log(this.stationaryApiData , 'api data')
-    if (key == "delivery_remark") {
-      this.stationaryApiData[index].remarks = value;
+    }
+    console.log(this.isDeliveryRequest, 'api data3456789' , this.firstTimeEntry)
+     if (key == "delivery_remark") {
+       this.stationaryApiData[index].delivery_remark = value;
       // this.stationaryTableData[index][key] = value;
       
       console.log(this.stationaryApiData, 'stationafry', this.stationaryTableData , event  , index )}
       else if ( key== "delivered_at"){
-         this.stationaryApiData[index].date = value;
+         this.stationaryApiData[index].delivered_at = value;
       // this.stationaryTableData[index][key] = value;
+      console.log(index , this.stationaryApiData , 'date', value)
       }
       else if (key == "checkbox") {
 

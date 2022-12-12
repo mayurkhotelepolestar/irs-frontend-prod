@@ -278,7 +278,7 @@ export class ProcurementComponent implements OnInit {
           filterType: 'multi-select',
           columnKeyId:'delivery_status',
           filterKey: 'searchdelivery_status',
-          dropdownArr: [{ value: "Pending", label: 'Pending' }, { value: "Delivered", label: 'Delivered' }, { value: "Partial Delivered", label: 'Partial Delivered' }]
+          dropdownArr: [{ value: "Pending", label: 'Pending' }, { value: "Delivered", label: 'Delivered' }, { value: "Partial Delivered", label: 'Partial Delivered' }, { value: "Confirmed", label: 'Confirmed' }]
          
         },  
       ];
