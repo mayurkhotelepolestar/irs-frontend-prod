@@ -102,15 +102,15 @@ export class DynamicFormComponent implements OnInit, AfterViewInit{
   };
   editorConfig :AngularEditorConfig= {
     spellcheck: true,
-    height: '45px',
+    height: '40px',
     minHeight: '0',
-    maxHeight: '45px',
+    maxHeight: '44px',
     width: '',
     minWidth: '0',
     translate: 'yes',
     enableToolbar: false,
     showToolbar: false,
-    placeholder: 'Enter text here...',
+    placeholder: '',
     defaultParagraphSeparator: '',
     defaultFontName: '',
     defaultFontSize: '',
@@ -120,21 +120,7 @@ export class DynamicFormComponent implements OnInit, AfterViewInit{
       { class: 'calibri', name: 'Calibri' },
       { class: 'comic-sans-ms', name: 'Comic Sans MS' }
     ],
-    customClasses: [
-      {
-        name: 'quote',
-        class: 'quote',
-      },
-      {
-        name: 'redText',
-        class: 'redText'
-      },
-      {
-        name: 'titleText',
-        class: 'titleText',
-        tag: 'h1',
-      },
-    ],
+   
     uploadUrl: 'v1/image',
     uploadWithCredentials: false,
    

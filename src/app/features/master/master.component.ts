@@ -1014,7 +1014,7 @@ export class MasterComponent implements OnInit {
     return new Promise((resolve, reject) => {
       this.globalservice.getRequest('procurement/getDropdownData', obj).subscribe(
         (response: any) => {
-
+    console.log(response , 'response1234')
           if (response && response.sc == 1) {
 
             _.each(response.result, item => {
@@ -1031,6 +1031,7 @@ export class MasterComponent implements OnInit {
               this.subcategoryFormArr[_.findIndex(this.subcategoryFormArr, { control_name: 'vendor2' })].options = options;
               this.subcategoryFormArr[_.findIndex(this.subcategoryFormArr, { control_name: 'vendor3' })].options = options;
               this.vendorOptions=[...options];
+              console.log(this.vendorOptions , 'vendor Options')
             }
             else if(masterType=="vendor" && this.tabIndex==6){
               this.infraFromArr[_.findIndex(this.infraFromArr, { control_name: 'vendor1' })].options = options;

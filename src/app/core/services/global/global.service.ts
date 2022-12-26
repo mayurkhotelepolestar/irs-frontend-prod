@@ -54,6 +54,7 @@ export class GlobalService {
   }
   getRequestWithParams(url, data?) {
     let params;
+    console.log('data65432', data)
     if (data) {
       params = new HttpParams();
       Object.keys(data).forEach((key)=>{

@@ -155,7 +155,7 @@ export class DeleveryconfirmationComponent implements OnInit {
     this.authInfo.userInfo.value && this.authInfo.userInfo.value.role;
     console.log(this.role, 'useridnew')
     return new Promise((resolve,reject)=>{
-      this.globalService.getRequestdelivery('vendor/order-list', obj).subscribe(
+      this.globalService.getRequestdelivery('vendor/order-list',obj).subscribe(
       (response:any)=>{    
         console.log(response,'mayur')
         if(response && response.sc==1 && response.result && response.result.length){ 

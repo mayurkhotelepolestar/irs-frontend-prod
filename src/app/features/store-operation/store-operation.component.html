@@ -11,26 +11,36 @@
                 data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
                 [ngClass]="{'active show': tabIndex==1}">Inventory</a>
         </li> 
-        
+        <li class="nav-item">
+            <a class="nav-link" (click)="tabIndex=2;tabledataAll=null;getTableData2($event)" id="profile-tab"
+                data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
+                [ngClass]="{'active show': tabIndex==2}">Deallocation</a>
+        </li> 
        
     </ul>
 </div>
 <div class="tab-content" id="myTabContent" style="margin-top: 8px;">
     <div class="tab-pane fade" id="category" *ngIf="tabIndex==0" role="tabpanel" aria-labelledby="home-tab"
         [ngClass]="{' in active show': tabIndex==0}">
-        <app-dynamic-table id="tblNew" class ="users-button" [columns]="poList" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="poListdetails"
- (onOperationClick)="onOperationClick($event)" [tableOptions]="tableOptions"
+        <app-dynamic-table id="tblNew" class ="users-button" [columns]="assetList" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="assetListdetails"
+ (onOperationClick)="onOperationClick($event)" 
  [isRowWiseActionOptions]="true"  [isFilterRow]="true"></app-dynamic-table>
     </div>
      <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
         [ngClass]="{' in active show': tabIndex==1}">
-        <app-dynamic-table  class="master" [columns]="posaveDetails"  *ngIf="tabIndex==1" [data]="tabledata"
+        <app-dynamic-table  class="master"   *ngIf="tabIndex==1" [columns]="inventaryList" [data]="inventaryListdetails"
             [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions"
+            (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
+    </div>
+    <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
+        [ngClass]="{' in active show': tabIndex==2}">
+        <app-dynamic-table  class="master" [columns]="posaveDetails" [columns]="deallocationColumn"  *ngIf="tabIndex==2" [data]="deallocationListdetails"
+             (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions"
             (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
     </div>
 </div>
 
-<p-dialog class="custom-close" [blockScroll]=true [(visible)]="display" [positionTop]="90" [maximizable]="true" [modal]="true" [responsive]="true"
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="display" [positionTop]="90" [header]="edit?'Edit Asset':'Add Asset'" [maximizable]="true" [modal]="true" [responsive]="true"
     [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
  
     <p-fieldset  legend="Assets Details" >
@@ -38,18 +48,49 @@
         </app-dynamic-form>
       </p-fieldset>
        <p-fieldset legend="Supplier Related Details">
-        <app-dynamic-form  [formField]="formArr2" class="form-dynamic" >
+        <app-dynamic-form #form1 [formField]="formArr2" class="form-dynamic" >
         </app-dynamic-form>
       </p-fieldset> 
       
       <p-fieldset legend="Allocation Detail">
-        <app-dynamic-form  [formField]="formArr3" class="form-dynamic" >
+        <app-dynamic-form #form2  [formField]="formArrayPO" class="form-dynamic" >
         </app-dynamic-form>
       </p-fieldset>
-    <app-button class="form-btn" style="margin-left: 980px !important;" [btnLabel]="'Add Asset'" (click)="addAsset($event)" ></app-button> 
+    <app-button class="form-btn" style="margin-left: 980px !important;" [btnLabel]="'Save'" (click)="addAsset($event)" ></app-button> 
 
     <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
     
+  
+</p-dialog>
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="deallocation" [positionTop]="90" [header]="edit?'Edit Asset':'Add Asset'" [maximizable]="true" [modal]="true" [responsive]="true"
+    [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
+ 
+    <p-fieldset  legend="Assets Details" >
+        <app-dynamic-form #form [formField]="formArr1" class="form-dynamic" >
+        </app-dynamic-form>
+      </p-fieldset>
+       <p-fieldset legend="Supplier Related Details">
+        <app-dynamic-form #form1 [formField]="formArr2" class="form-dynamic" >
+        </app-dynamic-form>
+      </p-fieldset> 
+      
+      <p-fieldset legend="Allocation Detail">
+        <app-dynamic-form #form2  [formField]="formArrayPO" class="form-dynamic" >
+        </app-dynamic-form>
+      </p-fieldset>
+    <app-button class="form-btn" style="margin-left: 950px !important;" [btnLabel]="'De Allocate'" (click)="Deallocate($event)" ></app-button> 
 
-   
+    <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
+    
+  
+</p-dialog>
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="allocationForm" [positionTop]="90" [header]="'Asset Allocation'" [maximizable]="true" [modal]="true" [responsive]="true"
+    [style]="{width: '1000px', minWidth: '100px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
+
+        <app-dynamic-form #form3  [formField]="formArrAllocation" class="form-dynamic" >
+        </app-dynamic-form>
+     
+    <app-button class="form-btn" style="margin-left: 800px !important;" [btnLabel]="'Allocate'" (click)="allocateAsset($event)" ></app-button> 
+
+    <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
 </p-dialog>

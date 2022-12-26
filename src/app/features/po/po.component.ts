@@ -188,7 +188,7 @@ export class PoComponent implements OnInit {
           
       {
         label: 'Total Amount(Rs.)',
-        columnKeyLabel: 'total_amount', 
+        columnKeyLabel: 'price', 
         filterType: 'input',
         filterKey: 'searchtotal_amount'        
       },           

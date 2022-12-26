@@ -42,16 +42,18 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   tableHeader: any = [];
   tableData: any = [];
   apiData: any = [];
-  Userdeliverydata: any=[];
-  actionOptions=[{ icon: 'far fa-eye', label: 'View PO',color:'rgb(121, 172, 228)'}];
+  Userdeliverydata: any = [];
+  actionOptions = [
+    { icon: "far fa-eye", label: "View PO", color: "rgb(121, 172, 228)" },
+  ];
   rowData: any;
-  poData:any;
-  poData1:any;
-  @ViewChild('form') form: any;
+  poData: any;
+  poData1: any;
+  @ViewChild("form") form: any;
   raisedByUserHeader: any = [];
   raisedByUserData: any = [];
   stationaryTableHeader: any = [];
-  firstTimeEntry: boolean = true ;
+  firstTimeEntry: boolean = true;
   stationaryTableData: any = [];
   DeliveryData: any = [];
   stationaryApiData: any = [];
@@ -129,7 +131,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   totalValue: number = 0;
   reasonOfRequest: string = "";
   approverTableData: any = [];
-  approverDate: any ;
+  approverDate: any;
   // financeLevelNonMandatory:boolean=false;
   standardForm: boolean = false;
   nonStandardForm: boolean = false;
@@ -228,8 +230,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     },
   ];
 
-
-  formPoArray : any [] = [
+  formPoArray: any[] = [
     // {
     //   label: 'Employee ID',
     //   placeholder: 'Employee ID',
@@ -241,126 +242,124 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     // },
 
     {
-      label: 'Order ID',
-      placeholder: 'Name',
-      control_name: 'orderid',
-      inputType: 'editor',
+      label: "Order ID",
+      placeholder: "Name",
+      control_name: "orderid",
+      inputType: "editor",
       initial_value: null,
-     
-      field_width: 'col-md-4'
-    },
-    {
-      label: 'Category',
-      placeholder: 'Name',
-      control_name: 'categoryname',
-      inputType: 'editor',
-      initial_value: null,
-     
-      field_width: 'col-md-4'
-    },
-    {
-      label: 'SubCategory',
-      placeholder: 'Name',
-      control_name: 'subcategory',
-      inputType: 'editor',
-      initial_value: null,
-     
-      field_width: 'col-md-4'
-    },
-    {
-      label: 'Requested By',
-      placeholder: 'Name',
-      control_name: 'requested_by',
-      inputType: 'editor',
-      initial_value: null,
-     
-      field_width: 'col-md-4'
-    },
-    {
-      label: 'Company',
-      placeholder: 'Name',
-      control_name: 'company',
-      inputType: 'editor',
-      initial_value: null,
-     
-      field_width: 'col-md-4'
-    },
-    {
-      label: 'Value',
-      placeholder: 'Name',
-      control_name: 'value',
-      inputType: 'editor',
-      initial_value: null,
-     
-      field_width: 'col-md-4'
-    },
-    {
-      label: 'Quantity',
-      placeholder: 'Name',
-      control_name: 'unit',
-      inputType: 'editor',
-      initial_value: null,
-     
-      field_width: 'col-md-4'
-    },
-    {
-      label: 'Requested Date',
-      placeholder: 'Name',
-      control_name: 'created_at',
-      inputType: 'editor',
-      initial_value: null,
-     
-      field_width: 'col-md-4'
-    },
-    {
-      label: 'Approved Date',
-      placeholder: 'Name',
-      control_name: 'updated_at',
-      inputType: 'editor',
-      initial_value: null,
-     
-      field_width: 'col-md-4'
-    },
-    {
-      label: 'Vendor',
-      placeholder: 'Company',
-      control_name: 'vendor',
-      inputType: 'editor',
-      field_width: 'col-md-4'
-    },
-    {
-      label: 'Total Amount',
-      placeholder: 'Company',
-      control_name: 'total_amount',
-      inputType: 'editor',
-      field_width: 'col-md-4'
-    },
-     {
-      label: 'Type',
-      placeholder: 'Company',
-      control_name: 'typename',
-      inputType: 'editor',
-      field_width: 'col-md-4'
-    },
-    {
-      label: 'PO Number',
-      placeholder: 'Company',
-      control_name: 'number',
-      inputType: 'input',
-      validations: [Validators.required],
-      field_width: 'col-md-4'
-    },
-    {
-      label: 'PO Date',
-      placeholder: 'Company',
-      control_name: 'date',
-      inputType: 'datepicker',
-      validations: [Validators.required],
-      field_width: 'col-md-4'
-    },
-    
 
-  ]
+      field_width: "col-md-4",
+    },
+    {
+      label: "Category",
+      placeholder: "Name",
+      control_name: "categoryname",
+      inputType: "editor",
+      initial_value: null,
+
+      field_width: "col-md-4",
+    },
+    {
+      label: "SubCategory",
+      placeholder: "Name",
+      control_name: "subcategory",
+      inputType: "editor",
+      initial_value: null,
+
+      field_width: "col-md-4",
+    },
+    {
+      label: "Requested By",
+      placeholder: "Name",
+      control_name: "requested_by",
+      inputType: "editor",
+      initial_value: null,
+
+      field_width: "col-md-4",
+    },
+    {
+      label: "Company",
+      placeholder: "Name",
+      control_name: "company",
+      inputType: "editor",
+      initial_value: null,
+
+      field_width: "col-md-4",
+    },
+    {
+      label: "Value",
+      placeholder: "Name",
+      control_name: "value",
+      inputType: "editor",
+      initial_value: null,
+
+      field_width: "col-md-4",
+    },
+    {
+      label: "Quantity",
+      placeholder: "Name",
+      control_name: "unit",
+      inputType: "editor",
+      initial_value: null,
+
+      field_width: "col-md-4",
+    },
+    {
+      label: "Requested Date",
+      placeholder: "Name",
+      control_name: "created_at",
+      inputType: "editor",
+      initial_value: null,
+
+      field_width: "col-md-4",
+    },
+    {
+      label: "Approved Date",
+      placeholder: "Name",
+      control_name: "updated_at",
+      inputType: "editor",
+      initial_value: null,
+
+      field_width: "col-md-4",
+    },
+    {
+      label: "Vendor",
+      placeholder: "Company",
+      control_name: "vendor",
+      inputType: "editor",
+      field_width: "col-md-4",
+    },
+    {
+      label: "Total Amount",
+      placeholder: "Company",
+      control_name: "total_amount",
+      inputType: "editor",
+      field_width: "col-md-4",
+    },
+    {
+      label: "Type",
+      placeholder: "Company",
+      control_name: "typename",
+      inputType: "editor",
+      field_width: "col-md-4",
+    },
+    {
+      label: "PO Number",
+      placeholder: "Company",
+      control_name: "number",
+      inputType: "input",
+      validations: [Validators.required],
+      field_width: "col-md-4",
+    },
+    {
+      label: "PO Date",
+      placeholder: "Company",
+      control_name: "date",
+      inputType: "datepicker",
+      validations: [Validators.required],
+      field_width: "col-md-4",
+    },
+  ];
 
   financeLevelOptions: any[] = [
     {
@@ -536,8 +535,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   ) {
     this.useridNew =
       this.authInfo.userInfo.value && this.authInfo.userInfo.value.id;
-      this.role =  this.authInfo.userInfo.value && this.authInfo.userInfo.value.role;
-      console.log(this.role , 'role1234')
+    this.role =
+      this.authInfo.userInfo.value && this.authInfo.userInfo.value.role;
+    console.log(this.role, "role1234");
     this.ngxService.start();
     this.route.params.subscribe((params: any) => {
       if (params && params["id"]) this.id = +window.atob(params["id"]);
@@ -573,7 +573,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         this.getData();
       } else if (url && url[0].path == "view-request") {
         this.showUserView = true;
-        this.showProcurementView= true;
+        this.showProcurementView = true;
         console.log("url view iss", url);
         this.showArrowData = true;
         this.getRaisedDataById();
@@ -590,38 +590,30 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         console.log("url view iss", url);
         this.showArrowData = true;
         this.getRaisedDataById();
-      }
-     else if (url && url[0].path == "delivery-request") {
-      
-      this.showUserView = true;
-      console.log("url view iss", url);
-      this.isDeliveryRequest = true
-      this.getRaisedDataById();
-      
-    }
-   
-    else if (url && url[0].path == "delivery-view") {
-      this.isDeliveryView = true;
-      this.showUserView = true;
-      console.log("url view iss", url);
-      
-      this.getRaisedDataById();
-    } else if (url && url[0].path == "delivery") {
-      this.isUserDelivery= true
-      this.showUserView = true;
-      console.log("url view iss", url);
-      
-      this.getRaisedDataById();
-    }
-    else if (url && url[0].path == "userdelivery") {
-      this.isUserDeliveryView= true
-      this.showUserView = true;
-      console.log("url view iss", url);
-      this.isUserDeliveryBtn= false;
-      this.getRaisedDataById();
-    }
-    
-     else if (url && url[0].path == "user-approval") {
+      } else if (url && url[0].path == "delivery-request") {
+        this.showUserView = true;
+        console.log("url view iss", url);
+        this.isDeliveryRequest = true;
+        this.getRaisedDataById();
+      } else if (url && url[0].path == "delivery-view") {
+        this.isDeliveryView = true;
+        this.showUserView = true;
+        console.log("url view iss", url);
+
+        this.getRaisedDataById();
+      } else if (url && url[0].path == "delivery") {
+        this.isUserDelivery = true;
+        this.showUserView = true;
+        console.log("url view iss", url);
+
+        this.getRaisedDataById();
+      } else if (url && url[0].path == "userdelivery") {
+        this.isUserDeliveryView = true;
+        this.showUserView = true;
+        console.log("url view iss", url);
+        this.isUserDeliveryBtn = false;
+        this.getRaisedDataById();
+      } else if (url && url[0].path == "user-approval") {
         this.userid =
           this.authInfo.userInfo.value && this.authInfo.userInfo.value.id;
         this.showApproveRequest = true;
@@ -1147,14 +1139,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       });
   }
 
-
   onUserDeliveryConfirmation(value, tableId) {
-    this.Userdeliverydata.push(tableId)
-    
-      console.log(this.Userdeliverydata, 'userdeliverydata')
-    
+    this.Userdeliverydata.push(tableId);
 
-   
+    console.log(this.Userdeliverydata, "userdeliverydata");
   }
 
   onMarkReplacement(value, index, id) {
@@ -1192,7 +1180,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           (response: any) => {
             console.log(this.getRaisedDataById, "dataraised");
             if (response && response.sc == 1) {
-              console.log("getApproveforRaisedDataById" , response);
+              console.log("getApproveforRaisedDataById", response);
 
               if (response.result[2] && response.result[2].length) {
                 if (this.viewType == 1)
@@ -1535,7 +1523,6 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                       "Total Cost",
                       "Vendor",
                       "Alternate Vendor",
-                      
                     ];
                   }
                 } else {
@@ -1580,18 +1567,16 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 _.each(this.apiData, (item) => {
                   let obj = {};
                   obj["1S.No."] = this.tableData.length + 1;
-                  obj["2Category"] = item.category_name  ;
+                  obj["2Category"] = item.category_name;
                   // obj["3Sub Category"]=item.subcategory_name;
                   if (item.configuration)
-                    obj["3Sub Category"] = item.subcategory_name ;
-                    
-                  
-                  else obj["33Sub Category"] = item.subcategory_name ;
+                    obj["3Sub Category"] = item.subcategory_name;
+                  else obj["33Sub Category"] = item.subcategory_name;
                   // obj["4Location"]=item.location_name;
-                   obj["Poshow"]= item.po_required
+                  obj["Poshow"] = item.po_required;
                   obj["5Value"] = item.value;
                   obj["6Unit"] = item.unit;
-                  
+
                   obj["7Total Cost"] = item.price ? item.price : 0;
                   if (this.displayItemVendor) {
                     let option = _.filter(this.vendorOrgOptions, (item2) => {
@@ -1794,9 +1779,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                     this.isMarked.push(!obj["replacement"]);
                   }
                   obj["id"] = item.id || null;
-                  
+
                   this.tableData.push(obj);
-                 console.log(this.tableData,'tabbbbbbbbbbbbbbbbbbbbbb')
+                  console.log(this.tableData, "tabbbbbbbbbbbbbbbbbbbbbb");
                   // let obj2={configuration:item.configuration};
                   // this.apiData.push(obj2);
                 });
@@ -2071,8 +2056,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                               "Cost per unit",
                               "Total Cost",
                               "Remarks",
-                              "Delivery 1"
-                              
+                              "Delivery 1",
                             ];
                           }
                         }
@@ -2088,11 +2072,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                           obj3["1S.No."] = this.stationaryTableData.length + 1;
                           // obj3["2Name"]=item.subcategory_name;
                           if (item.configuration)
-                            obj3["2Name"] = item.subcategory_name ;
-                            
-                          else obj3["22Name"] = item.subcategory_name ;
-                               obj3["ShowPo1"] = item.po_required
-                               
+                            obj3["2Name"] = item.subcategory_name;
+                          else obj3["22Name"] = item.subcategory_name;
+                          obj3["ShowPo1"] = item.po_required;
+
                           // obj3["33Configuration"]=item.configuration;
                           obj3["3Value"] = item.value;
                           obj3["84Remarks"] = item.remark;
@@ -2323,12 +2306,12 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                           obj["1S.No."] = index + 1;
                           // obj["2Name"]=item.subcategory_name;
                           if (item.configuration)
-                            obj["2Name"] = item.subcategory_name ;
+                            obj["2Name"] = item.subcategory_name;
                           else obj["22Name"] = item.subcategory_name;
                           // obj["3Value"]=item.value;
-                          obj["ShowPo1"] = item.po_required
-                          obj["subcategory_id"] = item.subcategory_id
-                          obj["header_id"] =  item.header_id
+                          obj["ShowPo1"] = item.po_required;
+                          obj["subcategory_id"] = item.subcategory_id;
+                          obj["header_id"] = item.header_id;
                           obj["84Remarks"] = item.remark;
                           obj["5Unit"] = item.unit;
                           obj["6Cost Per Unit"] = item.value;
@@ -2518,11 +2501,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                             id: item.id,
                             vendor: item.vendor,
                           };
-                    
 
-                            this.stationaryApiData.push(obj2);
-                          
-                          
+                          this.stationaryApiData.push(obj2);
                         });
 
                         this.stationaryTotalValue =
@@ -2746,10 +2726,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         this.apihitting = false;
       });
   }
- 
-  onSendpodetails(event){
-   
-  }
+
+  onSendpodetails(event) {}
   onApproveRejectClick(status) {
     console.log(status, "ijhiuj");
     console.log(this.totalValue, this.stationaryTotalValue, "apicheking");
@@ -3160,7 +3138,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       .subscribe(
         (response: any) => {
           if (response && response.sc == 1) {
-            console.log("getRaiseConfigById" , response);
+            console.log("getRaiseConfigById", response);
 
             this.typeRaiseRequest = this.viewType;
             this.isInfraSelected = false;
@@ -3208,7 +3186,6 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                     "Value",
                     "Unit",
                     "Total Cost",
-                    
                   ];
                 }
               }
@@ -3222,14 +3199,13 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 obj["2Category"] = item.category_name || "";
                 // obj["3Sub Category"]=item.subcategory_name;
                 if (item.configuration)
-                  obj["3Sub Category"] = item.subcategory_name ;
-                  
+                  obj["3Sub Category"] = item.subcategory_name;
                 else obj["33Sub Category"] = item.subcategory_name;
                 // obj["44Config"]=item.configuration || "";
-                obj["Poshow"]= item.po_required
+                obj["Poshow"] = item.po_required;
                 obj["4Value"] = item.value;
                 obj["5Unit"] = item.unit;
-                
+
                 obj["6Total Cost"] = item.price ? item.price : 0;
 
                 if (this.userRole == "CFO" || this.userRole == "GCFO")
@@ -3316,18 +3292,18 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         .subscribe(
           (response: any) => {
             if (response && response.sc == 1) {
-            
               if (response.result[1].length) {
                 // this.isDeliveryRequest = true
-            
+
                 _.each(response.result[1], (item, index) => {
-                    if ( item.iscurrent == 1){
-                     
-                      this.approverDate = moment(item.approvalDate).format('YYYY-MM-DD');
-                      console.log( this.approverDate , index , 'delivery')
-                     }
-                
-                })}
+                  if (item.iscurrent == 1) {
+                    this.approverDate = moment(item.approvalDate).format(
+                      "YYYY-MM-DD"
+                    );
+                    console.log(this.approverDate, index, "delivery");
+                  }
+                });
+              }
               if (response.result[2].length) {
                 if (this.viewType == 1)
                   this.raisedByUserHeader = [
@@ -3474,11 +3450,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                     "Total Cost",
                     "Mark for Replacement",
                   ];
-                } 
-                
-                else if (this.isUserDelivery){
+                } else if (this.isUserDelivery) {
                   this.tableHeader = [
-                    
                     "S.No.",
                     "Sub Category",
                     "Value",
@@ -3488,10 +3461,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                     "Delivery Remark",
                     "Confirm",
                   ];
-                }
-                else if (this.isUserDeliveryView){
+                } else if (this.isUserDeliveryView) {
                   this.tableHeader = [
-                    
                     "S.No.",
                     "Sub Category",
                     "Value",
@@ -3501,25 +3472,13 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                     "Delivery Remark",
                     "Confirm",
                   ];
-                }
-                
-                
-                
-                
-                
-                
-                
-                
-                
-                else {
+                } else {
                   this.tableHeader = [
-                    
                     "S.No.",
                     "Sub Category",
                     "Value",
                     "Unit",
                     "Total Cost",
-                    
                   ];
                 }
                 // this.isMarked = [];
@@ -3529,16 +3488,16 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   // obj["2Category"]=item.category_name;
                   // obj["3Sub Category"]=item.subcategory_name;
                   if (item.configuration)
-                    obj["3Sub Category"] = item.subcategory_name ;
-                  else obj["33Sub Category"] = item.subcategory_name ;
-                  obj["Poshow"]= item.po_required
+                    obj["3Sub Category"] = item.subcategory_name;
+                  else obj["33Sub Category"] = item.subcategory_name;
+                  obj["Poshow"] = item.po_required;
                   // obj["4Location"]=item.location_name;
                   obj["5Value"] = item.value;
                   obj["6Unit"] = item.unit;
                   obj["7Total Cost"] = item.price ? item.price : 0;
-                  obj["delivery_remark"] = item.delivery_remark,
-                  obj["eckbox"]= item.confirmed_at,
-                  obj["delivered_at"] = item.delivered_at
+                  (obj["delivery_remark"] = item.delivery_remark),
+                    (obj["eckbox"] = item.confirmed_at),
+                    (obj["delivered_at"] = item.delivered_at);
                   if (this.userRole == "CFO" || this.userRole == "GCFO")
                     obj["expensive"] = obj["expensive"] ? true : false;
                   if (
@@ -3548,16 +3507,16 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                     obj["replacement"] = obj["replacement"] ? true : false;
                     this.isMarked.push(!obj["replacement"]);
                   }
-                   if(item.confirmed_at ==  null) {
-                    this.isUserDeliveryBtn= true;
-                    console.log(this.isUserDeliveryBtn,'userdelivery')
-                   }
+                  if (item.confirmed_at == null) {
+                    this.isUserDeliveryBtn = true;
+                    console.log(this.isUserDeliveryBtn, "userdelivery");
+                  }
                   obj["id"] = item.id || null;
 
                   this.tableData.push(obj);
                   let obj2 = { configuration: item.configuration };
                   this.apiData.push(obj2);
-                  this.apiData.push(this.approverDate)
+                  this.apiData.push(this.approverDate);
                 });
                 this.raisedTableData = this.tableData;
                 this.totalValue = this.tableData.reduce(
@@ -3628,91 +3587,79 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                           "Remarks",
                           "Mark for Replacement",
                         ];
-                      } else if ( this.isDeliveryRequest || this.isDeliveryView) {
+                      } else if (
+                        this.isDeliveryRequest ||
+                        this.isDeliveryView
+                      ) {
                         this.stationaryTableHeader = [
-                          
                           "S.No.",
                           "Name",
                           "Unit",
                           "Cost per unit",
                           "Total Cost",
                           "Remarks",
-                          
+
                           "Delivery Date",
-                          
+
                           "Delivery Remark",
-                         
-                          
                         ];
-                      }
-                      else if ( this.isUserDelivery) {
+                      } else if (this.isUserDelivery) {
                         this.stationaryTableHeader = [
-                          
                           "S.No.",
                           "Name",
                           "Unit",
                           "Cost per unit",
                           "Total Cost",
                           "Remarks",
-                         
+
                           "Delivery Date",
-                          
+
                           "Delivery Remark",
                           "Confirm",
-                         
-                          
                         ];
-                      }else if ( this.isUserDeliveryView) {
+                      } else if (this.isUserDeliveryView) {
                         this.stationaryTableHeader = [
-                          
                           "S.No.",
                           "Name",
                           "Unit",
                           "Cost per unit",
                           "Total Cost",
                           "Remarks",
-                         
+
                           "Delivery Date",
-                          
+
                           "Delivery Remark",
-                         
-                          
                         ];
-                      }
-                      else   {
+                      } else {
                         this.stationaryTableHeader = [
-                          
                           "S.No.",
                           "Name",
                           "Unit",
                           "Cost per unit",
                           "Total Cost",
                           "Remarks",
-                          
                         ];
                       }
 
                       _.each(response.result[0], (item, index) => {
                         let obj = {};
-                       
+
                         obj["1S.No."] = index + 1;
                         // obj["2Name"]=item.subcategory_name;
                         if (item.configuration)
                           obj["2Name"] = item.subcategory_name;
-                        else obj["22Name"] = item.subcategory_name ;
+                        else obj["22Name"] = item.subcategory_name;
                         // obj["3Value"]=item.value;
-                         
-                        
+
                         obj["84Remarks"] = item.remark;
                         obj["5Unit"] = item.unit;
                         obj["6Cost Per Unit"] = item.value;
                         obj["7Total Cost"] = item.price ? item.price : 0;
-                        obj["delivery_remark"] = item.delivery_remark,
-                        obj["eckbox"]= item.confirmed_at,
-                        obj["delivered_at"] = item.delivered_at,
-                      
-                        console.log("price iss iss2", item.price);
-                       
+                        (obj["delivery_remark"] = item.delivery_remark),
+                          (obj["eckbox"] = item.confirmed_at),
+                          (obj["delivered_at"] = item.delivered_at),
+                          console.log("price iss iss2", item.price);
+
                         if (this.userRole == "CFO" || this.userRole == "GCFO")
                           obj["expensive"] = obj["expensive"] ? true : false;
                         if (
@@ -3724,10 +3671,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                             : false;
                           this.isMarked.push(!obj["replacement"]);
                         }
-                        if(item.confirmed_at ==  null) {
-                          this.isUserDeliveryBtn= true;
-                          console.log(this.isUserDeliveryBtn,'userdelivery')
-                         }
+                        if (item.confirmed_at == null) {
+                          this.isUserDeliveryBtn = true;
+                          console.log(this.isUserDeliveryBtn, "userdelivery");
+                        }
                         obj["id"] = item.id || null;
 
                         this.stationaryTableData.push(obj);
@@ -3829,70 +3776,83 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       this.globalService.downloadFile(file);
     }
   }
-  date:any;
-  onVendorDeliverySubmit(value ){
+  date: any;
+  onVendorDeliverySubmit(value) {
     let formData = new FormData();
-  this.apihitting= true
-    var result = this.stationaryApiData.map(item =>({id : item.id , delivery_remark: item.delivery_remark, delivered_at:item.delivered_at }))
-    this.sweetAlert.confirm(`Are you sure you want to Send this request?`).then((value) => {
-    
-    console.log(this.stationaryTableData, 'mayurt', this.stationaryApiData , result)
-    formData.append("data" ,JSON.stringify(result));
-    var filterValue = result.filter((selectedValue) => {
-      return selectedValue.delivered_at != null
-    })
-    this.globalService
-    .putRequest( "vendor/delivery-ack" , filterValue )
-    .subscribe((response: any) => {
-      if (response && response.sc == 1){
-        
-        this.apihitting = false;
-        this.toasterService.showToaster('success', "Delivery date added successfully");
-        this.router.navigate([`/delivery-confirmation`]);
-      
-      // resolve();
-    }
-    })
-  })
+    this.apihitting = true;
+    var result = this.stationaryApiData.map((item) => ({
+      id: item.id,
+      delivery_remark: item.delivery_remark,
+      delivered_at: item.delivered_at,
+    }));
+    this.sweetAlert
+      .confirm(`Are you sure you want to Send this request?`)
+      .then((value) => {
+        console.log(
+          this.stationaryTableData,
+          "mayurt",
+          this.stationaryApiData,
+          result
+        );
+        formData.append("data", JSON.stringify(result));
+        var filterValue = result.filter((selectedValue) => {
+          return selectedValue.delivered_at != null;
+        });
+        this.globalService
+          .putRequest("vendor/delivery-ack", filterValue)
+          .subscribe((response: any) => {
+            if (response && response.sc == 1) {
+              this.apihitting = false;
+              this.toasterService.showToaster(
+                "success",
+                "Delivery date added successfully"
+              );
+              this.router.navigate([`/delivery-confirmation`]);
+
+              // resolve();
+            }
+          });
+      });
   }
 
-  onUserDeliverySubmit(value ){
-    this.sweetAlert.confirm(`Are you sure you want to Send this request?`).then((value) => {
-    this.globalService
-    .putRequest( "procurement/confirm-delivery", this.Userdeliverydata)
-    .subscribe( (response: any) => {
-      if (response && response.sc == 1){
-        
-        this.apihitting = false;
-        this.toasterService.showToaster('success', "Delivery Confirmed Successfully");
-        this.router.navigate([`/procurement`]);
-      
-      // resolve();
-    }
-    }
-      
-    );
-    });
+  onUserDeliverySubmit(value) {
+    this.sweetAlert
+      .confirm(`Are you sure you want to Send this request?`)
+      .then((value) => {
+        this.globalService
+          .putRequest("procurement/confirm-delivery", this.Userdeliverydata)
+          .subscribe((response: any) => {
+            if (response && response.sc == 1) {
+              this.apihitting = false;
+              this.toasterService.showToaster(
+                "success",
+                "Delivery Confirmed Successfully"
+              );
+              this.router.navigate([`/procurement`]);
+
+              // resolve();
+            }
+          });
+      });
   }
 
-  
-// onVendorDeliverySubmit(){
-//   let formData = new FormData();
-//     // formData.append('category',this.dropdownForm.newForm.controls['category'].value);
-//     // formData.append('location',this.dropdownForm.newForm.controls['location'].value)
-//     // if(this.isInfraSelected){
+  // onVendorDeliverySubmit(){
+  //   let formData = new FormData();
+  //     // formData.append('category',this.dropdownForm.newForm.controls['category'].value);
+  //     // formData.append('location',this.dropdownForm.newForm.controls['location'].value)
+  //     // if(this.isInfraSelected){
 
-//     // }
-//     // else{
-//     // }
-//     console.log(this.stationaryTableData, 'mayurt')
-//     formData.append("data", JSON.stringify(this.stationaryTableData));
-//     this.globalService
-//     .fileSelected(formData, "procurement/approveRequest")
-//     .then(() => {
-      
-//     })
-// }
+  //     // }
+  //     // else{
+  //     // }
+  //     console.log(this.stationaryTableData, 'mayurt')
+  //     formData.append("data", JSON.stringify(this.stationaryTableData));
+  //     this.globalService
+  //     .fileSelected(formData, "procurement/approveRequest")
+  //     .then(() => {
+
+  //     })
+  // }
   getMasterData(master, categoryId?) {
     this.masterService
       .getMaster(master)
@@ -4048,11 +4008,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             // obj3["2Name"]=obj.name;
             if (obj.configuration) obj3["2Name"] = obj.name;
             else obj3["22Name"] = obj.name;
-            
+
             // obj3["33Configuration"]=obj.configuration;
-            obj3["ShowPo1"] = item.po_required
+            obj3["ShowPo1"] = item.po_required;
             obj3["3Value"] = obj.price;
-            obj3["84Remarks"] = ""
+            obj3["84Remarks"] = "";
             obj3["5Unit"] = "1";
             obj3["6Cost Per Unit"] = obj.price;
             obj3["7Total Cost"] = obj.price ? obj.price : 0;
@@ -4145,7 +4105,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             obj3["id"] = vendorarr[0]?.id || null;
 
             this.stationaryTableData.push(obj3);
-            console.log(this.stationaryTableData, 'tabledatat')
+            console.log(this.stationaryTableData, "tabledatat");
             this.stationaryTotalValue = this.stationaryTableData.reduce(
               (s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]),
               0
@@ -4177,10 +4137,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           else obj3["22Name"] = obj.name;
           // obj3["33Configuration"]=obj.configuration;
           obj3["3Value"] = obj.price;
-          
-          obj3["ShowPo1"]= obj.po_required
-         
-          obj3["84Remarks"] = ""
+
+          obj3["ShowPo1"] = obj.po_required;
+
+          obj3["84Remarks"] = "";
           obj3["5Unit"] = "1";
           obj3["6Cost Per Unit"] = obj.price;
           obj3["7Total Cost"] = obj.price ? obj.price : 0;
@@ -4267,7 +4227,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           obj3["id"] = vendorarr[0]?.id || null;
 
           this.stationaryTableData.push(obj3);
-          console.log(this.stationaryTableData, 'tabledatatyatatat')
+          console.log(this.stationaryTableData, "tabledatatyatatat");
           this.stationaryTotalValue = this.stationaryTableData.reduce(
             (s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]),
             0
@@ -4458,6 +4418,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
               if (masterType == "vendor") {
                 this.vendorList = JSON.parse(JSON.stringify(response.result));
+                console.log(this.vendorList , 'vendorlist')
                 return;
               }
 
@@ -4637,7 +4598,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         if (sub_categorySel.configuration)
           obj["3Sub Category"] = sub_categorySel.label;
         else obj["33Sub Category"] = sub_categorySel.label;
-           
+
         // obj["44Config"]=sub_categorySel.configuration;
         obj["4Value"] = sub_categorySel.price;
         obj["5Unit"] = "1";
@@ -4652,7 +4613,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         }
 
         this.tableData.push(obj);
-        console.log(this.tableData , 'tabledata')
+        console.log(this.tableData, "tabledata");
         this.totalValue = this.tableData.reduce(
           (s, f) => s + f["6Total Cost"],
           0
@@ -4711,101 +4672,103 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         "No configuration available"
       );
   }
- 
-  
-  onsendpodetail(event){
-    console.log(event , 'evevevevevev')
-    this.globalService.getRequestWithParams('po/item-detail' , {subcategory_id: this.apiData[0].subcategory_id, header_id: this.apiData[0].header_id},).subscribe(
-      (res: any ) => {
-        console.log(res, 'poooooooooo')
-      
-        if(res && res.sc==1 && res.result && res.result.length){ 
-          _.each(res.result,item =>{
-            item["typename"]=item.type==1?"Standard":"Non-Standard";
-          })
-        }
-        
-       this.displayPo=true
-       this.poData = res.result[0]
-       console.log(this.rowData,'rowdatanew')
-       this.poData = _.omit(this.poData)
-       for (var key in this.poData) {
-         this.poData[key] = this.poData[key] && this.poData[key].toString();
-       }
-       console.log(event.rowData, this.form, "hhhhh");
-   
-       setTimeout(() => {
-         this.form.newForm.patchValue(this.poData)
-       }, 100);
+
+  onsendpodetail(event) {
+    console.log(event, "evevevevevev");
+    this.globalService
+      .getRequestWithParams("po/item-detail", {
+        subcategory_id: this.apiData[0].subcategory_id,
+        header_id: this.apiData[0].header_id,
       })
+      .subscribe((res: any) => {
+        console.log(res, "poooooooooo");
 
-    
-  
-     }
+        if (res && res.sc == 1 && res.result && res.result.length) {
+          _.each(res.result, (item) => {
+            item["typename"] = item.type == 1 ? "Standard" : "Non-Standard";
+          });
+        }
 
-     onsendpodetail1(event){
-       console.log(this.stationaryTableData,'statatatataatataat', event)
-      this.globalService.getRequestWithParams('po/item-detail' , {subcategory_id: event.subcategory_id, header_id: event.header_id
-      },).subscribe(
-        (res: any) => {
-          console.log(res, 'poooooooooo')
-        
-         
-         this.displayPo=true
-         this.poData = res.result[0]
-         console.log(this.rowData,'rowdatanew')
-         this.poData = _.omit(this.poData)
-         for (var key in this.poData1) {
-           this.poData[key] = this.poData[key] && this.poData[key].toString();
-         }
-         console.log(event.rowData, this.form, "hhhhh");
-     
-         setTimeout(() => {
-           this.form.newForm.patchValue(this.poData)
-         }, 100);
-        })
-  
-  
-    
-       }
+        this.displayPo = true;
+        this.poData = res.result[0];
+        console.log(this.rowData, "rowdatanew");
+        this.poData = _.omit(this.poData);
+        for (var key in this.poData) {
+          this.poData[key] = this.poData[key] && this.poData[key].toString();
+        }
+        console.log(event.rowData, this.form, "hhhhh");
 
-    
-           // this.router.navigate([`/po/po-details/` ,event.rowData ]); 
-           // console.log(event.rowData,'rowwwwwwdata')
-     
-           
-            number: any;
-  
-            
-            isPoRemarkRequired: boolean = false;
-            onSendpodetailpo(event) {
-              if (this.form && this.form.newForm && this.form.newForm.valid) {
-              let obj = this.form.newForm && this.form.newForm.value;
-              console.log(obj, 'objbjbn', this.poData)
-          
-             
-                this.sweetAlert.confirm(`Are you sure you want to Send this request?`).then((value) => {
-                console.log(this.poData,'podatatatat')
-                  this.globalService.putRequest('po/save-detail', {  subcategory_id: this.poData.subcategory_id.toString() , header_id: this.poData.id.toString() ,
-                     number: obj.number , date:obj.date }).subscribe(
-                    (response: any) => {
-                      if (response && response.sc == 1){
-                     
-                        this.displayPo=false
-                        this.toasterService.showToaster('success', "PO added successfully");
-                        // this.router.navigate([`/po/`]); 
-                        // window.location.reload();
-                        // resolve();
-                      }
-                    },
-                  
-                  ) 
-              })}
-              else {
-                this.form.isFormInvalid = true;
+        setTimeout(() => {
+          this.form.newForm.patchValue(this.poData);
+        }, 100);
+      });
+  }
+
+  onsendpodetail1(event) {
+    console.log(this.stationaryTableData, "statatatataatataat", event);
+    this.globalService
+      .getRequestWithParams("po/item-detail", {
+        subcategory_id: event.subcategory_id,
+        header_id: event.header_id,
+      })
+      .subscribe((res: any) => {
+        console.log(res, "poooooooooo");
+
+        this.displayPo = true;
+        this.poData = res.result[0];
+        console.log(this.rowData, "rowdatanew");
+        this.poData = _.omit(this.poData);
+        for (var key in this.poData1) {
+          this.poData[key] = this.poData[key] && this.poData[key].toString();
+        }
+        console.log(event.rowData, this.form, "hhhhh");
+
+        setTimeout(() => {
+          this.form.newForm.patchValue(this.poData);
+        }, 100);
+      });
+  }
+
+  // this.router.navigate([`/po/po-details/` ,event.rowData ]);
+  // console.log(event.rowData,'rowwwwwwdata')
+
+  number: any;
+
+  isPoRemarkRequired: boolean = false;
+  onSendpodetailpo(event) {
+    if (this.form && this.form.newForm && this.form.newForm.valid) {
+      let obj = this.form.newForm && this.form.newForm.value;
+      console.log(obj, "objbjbn", this.poData);
+
+      this.sweetAlert
+        .confirm(`Are you sure you want to Send this request?`)
+        .then((value) => {
+          console.log(this.poData, "podatatatat");
+          this.globalService
+            .putRequest("po/save-detail", {
+              subcategory_id: this.poData.subcategory_id.toString(),
+              header_id: this.poData.id.toString(),
+              number: obj.number,
+              date: obj.date,
+            })
+            .subscribe((response: any) => {
+              if (response && response.sc == 1) {
+                this.displayPo = false;
+                this.toasterService.showToaster(
+                  "success",
+                  "PO added successfully"
+                );
+                // this.router.navigate([`/po/`]);
+                // window.location.reload();
+                // resolve();
               }
-           }
-  
+            });
+        });
+    } else {
+      this.form.isFormInvalid = true;
+    }
+  }
+
   onInputChangeName(event, value, index, key) {
     this.tableData[index][key] = value;
     // this.apiData[index].description=value;
@@ -4868,38 +4831,39 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     }
   }
 
-  ondeliverysubmit(event, value , index , key){
-    console.log(this.isDeliveryRequest, 'api data345' , this.firstTimeEntry)
-    if(this.isDeliveryRequest && this.firstTimeEntry){
+  ondeliverysubmit(event, value, index, key) {
+    console.log(this.isDeliveryRequest, "api data345", this.firstTimeEntry);
+    if (this.isDeliveryRequest && this.firstTimeEntry) {
       this.firstTimeEntry = false;
-      this.stationaryApiData= this.stationaryTableData.map(e => {
-        return {...e}
-      })
-      
+      this.stationaryApiData = this.stationaryTableData.map((e) => {
+        return { ...e };
+      });
     }
-    console.log(this.isDeliveryRequest, 'api data3456789' , this.firstTimeEntry)
-     if (key == "delivery_remark") {
-       this.stationaryApiData[index].delivery_remark = value;
+    console.log(this.isDeliveryRequest, "api data3456789", this.firstTimeEntry);
+    if (key == "delivery_remark") {
+      this.stationaryApiData[index].delivery_remark = value;
       // this.stationaryTableData[index][key] = value;
-      
-      console.log(this.stationaryApiData, 'stationafry', this.stationaryTableData , event  , index )}
-      else if ( key== "delivered_at"){
-         this.stationaryApiData[index].delivered_at = value;
-      // this.stationaryTableData[index][key] = value;
-      console.log(index , this.stationaryApiData , 'date', value)
-      }
-      else if (key == "checkbox") {
 
-         this.stationaryApiData[index].checkbox = value;
+      console.log(
+        this.stationaryApiData,
+        "stationafry",
+        this.stationaryTableData,
+        event,
+        index
+      );
+    } else if (key == "delivered_at") {
+      this.stationaryApiData[index].delivered_at = value;
       // this.stationaryTableData[index][key] = value;
-      }
-        
-  console.log(this.stationaryApiData , 'api data 1')
-      // console.log(this.stationaryApiData, 'stationafry', this.stationaryTableData , event  , value )
+      console.log(index, this.stationaryApiData, "date", value);
+    } else if (key == "checkbox") {
+      this.stationaryApiData[index].checkbox = value;
+      // this.stationaryTableData[index][key] = value;
+    }
+
+    console.log(this.stationaryApiData, "api data 1");
+    // console.log(this.stationaryApiData, 'stationafry', this.stationaryTableData , event  , value )
   }
-  toggelCheck(e, data){
- 
-  }
+  toggelCheck(e, data) {}
 
   onStationaryInputChange(event, value, index, key) {
     // itemdata.key!="4Unit" && itemdata.key!="5Cost Per Unit" && itemdata.key!="7Remarks"
@@ -5185,14 +5149,14 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   onCancelClick() {
-    if (this.isSuspendRequest) {this.router.navigate([`/deactivate-request`]);}
-    else if (this.isDeliveryView) {
+    if (this.isSuspendRequest) {
+      this.router.navigate([`/deactivate-request`]);
+    } else if (this.isDeliveryView) {
       this.router.navigate([`/delivery-confirmation`]);
-    }
-    else this.router.navigate([`/procurement`]);
+    } else this.router.navigate([`/procurement`]);
   }
-  onCancelClick1(){
-    this.displayPo= false;
+  onCancelClick1() {
+    this.displayPo = false;
     this.form && this.form.newForm && this.form.newForm.reset();
   }
 
@@ -5269,7 +5233,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
     let categorySel = _.findWhere(this.categoryOptions, {
       value: this.dropdownForm.newForm.controls["category"].value,
-    }).label;
+    }).label;categorySel == "New Recruit"
 
     if (this.typeRaiseRequest != 1 && categorySel != "New Recruit") {
       formData.append(
@@ -5341,7 +5305,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       });
     }
   }
-  podate:any;
+  podate: any;
   onUpdateVendorClick() {
     // let updatedVendorList=_.intersection(this.updateVendorArr,this.vendorHeaderList,function(item1,item2){
     //   return item1.vendor==item2.value
@@ -5385,7 +5349,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             this.globalService
               .postRequest("procurement/update-multiple-vendor", {
                 data: this.updateVendorArr,
-                number: this.poNumber, date: this.podate
+                number: this.poNumber,
+                date: this.podate,
               })
               .subscribe(
                 (response: any) => {
