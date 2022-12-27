@@ -22,6 +22,7 @@ export class StoreOperationComponent implements OnInit {
   showFormdetails : any ;
   formArray: any[];
   formArrayPO: any[];
+  hideField : any
   formArr1: any [];
   formArr2: any = [];
   formArr3: any = [];
@@ -44,6 +45,7 @@ export class StoreOperationComponent implements OnInit {
   inventaryListdetails: any;
   deallocationListdetails: any;
   apihitting: boolean;
+  id: any;
   constructor(
     private globalService: GlobalService,
     private toaster: ToasterService,private masterService: MasterService,
@@ -120,6 +122,46 @@ export class StoreOperationComponent implements OnInit {
         }
       )
     });
+  }
+
+  ngAfterViewInit() {
+    console.log( 'value123')
+    this.form1.newForm.controls["warranty_type"].valueChanges.subscribe(
+
+      (val) => {
+        console.log( val, 'value1234')
+    if ( val == 2 ) {
+      this.formArr2[
+        _.findIndex(this.formArr2, {
+          control_name: "amc_vendor",
+        })
+      ].hideField = true;
+     } else {
+      this.formArr2[
+        _.findIndex(this.formArr2, {
+          control_name: "amc_vendor",
+        })
+      ].hideField = false;
+     }
+      // else  {
+      //   this.form1.newForm.controls["amc_vendor"].setValidators([
+      //     Validators.required,
+      //   ]);
+      //   this.form1.newForm.controls[
+      //     "amc_vendor"
+      //   ].updateValueAndValidity();
+
+      //   this.formArr2[
+      //     _.findIndex(this.formArr2, {
+      //       control_name: "amc_vendor",
+      //     })
+      //   ].hideField = false;
+  
+  
+      // }
+      }
+    )
+
   }
   getColumns() {
     this.assetList = [
@@ -328,7 +370,7 @@ export class StoreOperationComponent implements OnInit {
       {
         label: "Asset Type",
         placeholder: "Asset Type",
-        control_name: "category_name",
+        control_name: "type",
         inputType: "input",
         validations: [Validators.required],
         field_width: "col-md-3",
@@ -451,11 +493,11 @@ export class StoreOperationComponent implements OnInit {
         {
           label: "Supplier Name",
           placeholder: "Name",
-          control_name: "vendor1",
+          control_name: "subcategory_name",
           inputType: "input",
         
        
-          validations: [Validators.required, Validators.maxLength(100)],
+          // validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
         },
         {
@@ -468,7 +510,7 @@ export class StoreOperationComponent implements OnInit {
             { label: "AMC", value: "1" },
             { label: "Manufacture", value: "2" },
           ],
-          validations: [Validators.required, Validators.maxLength(100)],
+          // validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
         },
         {
@@ -477,34 +519,26 @@ export class StoreOperationComponent implements OnInit {
           control_name: "amc_vendor",
           inputType: "input",
            hideField : false ,
-          validations: [Validators.required, Validators.maxLength(100)],
+          // validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
         },
         {
           label: "AMC Expiry date",
           placeholder: "Name",
           control_name: "warranty_expiry_date",
-          inputType: "datepicker",
-          hideField : false,
-          validations: [Validators.required, Validators.maxLength(100)],
+          inputType:"datepicker",
+          
+          // validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
         },
-        {
-          label: "Order ID",
-          placeholder: "Name",
-          control_name: "order_id",
-          inputType: "input",
-          hideField : true,
-          validations: [Validators.required, Validators.maxLength(100)],
-          field_width: "col-md-3",
-        },
+    
         {
           label: "Order ID",
           placeholder: "Name",
           control_name: "order_id",
           inputType: "input",
 
-          validations: [Validators.required, Validators.maxLength(100)],
+          // validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
         },
         {
@@ -513,7 +547,7 @@ export class StoreOperationComponent implements OnInit {
           control_name: "po_number",
           inputType: "input",
 
-          validations: [Validators.required, Validators.maxLength(100)],
+          // validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
         },
         {
@@ -522,7 +556,7 @@ export class StoreOperationComponent implements OnInit {
           control_name: "po_date",
           inputType: "datepicker",
 
-          validations: [Validators.required, Validators.maxLength(100)],
+          // validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
         },
       ]),
@@ -877,11 +911,7 @@ export class StoreOperationComponent implements OnInit {
                   label: "Add",
                   color: "rgb(121, 172, 228)",
                 },
-                {
-                  icon: "fas fa-edit",
-                  label: "Edit",
-                  color: "rgb(121, 172, 228)",
-                },
+               
               ];
               this.getMasterDropdown('company').then(data => {
                 data = _.filter(data, item => {
@@ -893,35 +923,8 @@ export class StoreOperationComponent implements OnInit {
                 this.formArrayPO[indexCompany]['options'] = data
               })  
 
-          //  if () {
-          //   this.formArr2[
-          //     _.findIndex(this.formArr2, {
-          //       control_name: "amc_vendor",
-          //     })
-          //   ].hideField = true;
-
-          //   this.formArr2[
-          //     _.findIndex(this.formArr2, {
-          //       control_name: "warranty_expiry_date",
-          //     })
-          //   ].hideField = true;
-          //   this.form1.newForm.controls["bu_id"].setValidators([
-          //     Validators.required,
-          //   ]);
-          //   this.form1.newForm.controls[
-          //     "bu_id"
-          //   ].updateValueAndValidity();
-
-          //   this.formArr1[
-          //     _.findIndex(this.formArr1, {
-          //       control_name: "bu_id",
-          //     })
-          //   ].hideField = false;
-          //   // this.formArr1.newForm.controls["order_id"].enable();
-
-          //  }
-
-            });
+        
+          });
 
             this.assetListdetails = response.result;
           }
@@ -934,7 +937,7 @@ export class StoreOperationComponent implements OnInit {
   }
   getTableData1(event) {
     return new Promise((resolve, reject) => {
-      this.globalService.getRequestWithParams("asset" , {type : 'approve_allocation' }).subscribe(
+      this.globalService.getRequestWithParams("asset" , {type : 'inventory' }).subscribe(
         (response: any) => {
           console.log(response, "mayur");
           if (
@@ -981,7 +984,7 @@ export class StoreOperationComponent implements OnInit {
   }
   getTableData2(event) {
     return new Promise((resolve, reject) => {
-      this.globalService.getRequestWithParams("asset" , {type : 'approve_allocation' }).subscribe(
+      this.globalService.getRequestWithParams("asset" , {type : 'approve_deallocation' }).subscribe(
         (response: any) => {
           console.log(response, "mayur");
           if (
@@ -1024,9 +1027,44 @@ export class StoreOperationComponent implements OnInit {
   }
 
   onCancelClick(e) {}
-  Deallocate (e) {
+  Deallocate(e) {
+    if (this.form && this.form.newForm ) {
+      this.assetDetails = this.form.newForm && this.form.newForm.value;
+      const asset1 = this.form.newForm.value;
+      const asset2 = this.form1.newForm.value;
+      const asset3 = this.form2.newForm.value;
 
-  }  addAsset(e) {
+      let obj = {
+        ...asset1,
+        ...asset2,
+        ...asset3,
+      };
+      this.apihitting = true;
+      this.sweetAlert
+        .confirm(`Are you sure you want to Send this request?`)
+        .then((value) => {
+          // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
+          this.globalService
+            .putRequest("asset/" + this.id + '/deallocate' , obj)
+            .subscribe((response: any) => {
+              if (response && response.sc == 1) {
+                this.apihitting = false;
+                this.toaster.showToaster(
+                  "success",
+                  " DeAllocate asset successfully"
+                );
+                //  this.router.navigate([`/po/`]);
+                window.location.reload();
+
+                // resolve();
+              }
+            });
+        })
+        .catch((value) => {});
+    }
+  }
+  
+  addAsset(e) {
     if (this.form && this.form.newForm && this.form.newForm.valid) {
       this.assetDetails = this.form.newForm && this.form.newForm.value;
       
@@ -1035,7 +1073,7 @@ export class StoreOperationComponent implements OnInit {
       const asset3 = this.form2.newForm.value;
       
       console.log( asset2, 'formvalue' ,this.form1.newForm.value )
-      return
+     this.hideField = this.form1.newForm.value 
       let obj = {
         ...asset1,
         ...asset2,
@@ -1075,7 +1113,7 @@ export class StoreOperationComponent implements OnInit {
       .then((value) => {
         // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
         this.globalService
-          .postRequest("asset", this.assetDetails)
+          .postRequest("asset/" + this.id + '/allocate', this.assetDetails)
           .subscribe((response: any) => {
             if (response && response.sc == 1) {
               this.apihitting = false;
@@ -1094,11 +1132,63 @@ export class StoreOperationComponent implements OnInit {
 
   editAsset(e) {}
   onActionClick(event) {
+    this.id = event.rowData.id
     if (event && event.action && event.action.label == "Add") {
       this.display = true;
-      this.globalService.getRequest("asset/new/" +  event.rowData.id ).subscribe(
-         (response: any) => {
-          console.log(response, "mayur123456");
+      this.globalService.getRequest("asset/new/1" ).subscribe(
+        (response: any) => {
+          
+          console.log(event.rowData, "roeowowowo");
+          console.log(response, "mayur1234567" , response.result[0]);
+          response.result[0] = _.omit(response.result[0]);
+          for (let key in response.result[0]) {
+            response.result[0][key] =
+           response.result[0][key]  && response.result[0][key].toString();
+          }
+          console.log(event.rowData, this.form, "hhhhh");
+          console.log(response, "mayur1234567" , response.result[0]);
+    
+          setTimeout(() => {
+            console.log(response.result[0].order_id , 'dlf')
+            this.form.newForm.patchValue(response.result[0] , {manufacturer : 'DLF'});
+            this.form1.newForm.patchValue(response.result[0]);
+            this.form2.newForm.patchValue(response.result[0]);
+          }, 20);
+
+           
+  
+        },
+       
+      );
+      } else if (event && event.action && event.action.label == "Edit") {
+      this.display = true;
+      this.edit = true;
+    
+      this.globalService.getRequestWithParams("asset/" + event.rowData.id ).subscribe(
+        (response: any) => {
+          console.log(response, "mayur");
+          
+          console.log(event.rowData, "roeowowowo" , response
+          .result[0]);
+          response.result[0] = _.omit(response.result[0]);
+          for (var key in response.result[0]) {
+            response.result[0][key] =
+            response.result[0][key] && response.result[0][key].toString();
+          }
+          console.log(event.rowData, this.form, "hhhhh");
+    
+          setTimeout(() => {
+            this.form.newForm.patchValue(response.result[0]);
+            this.form1.newForm.patchValue(response.result[0]);
+            this.form2.newForm.patchValue(response.result[0]);
+          }, 20);
+       } )
+    } 
+    else if (event && event.action && event.action.label == "Deallocate") {
+      this.deallocation = true;
+      this.edit = true;
+      this.globalService.getRequestWithParams("asset/" + event.rowData.id ).subscribe(
+        (response: any) => {
           
           console.log(event.rowData, "roeowowowo");
           response.result[0] = _.omit(response.result[0]);
@@ -1107,49 +1197,19 @@ export class StoreOperationComponent implements OnInit {
             response.result[0][key] && response.result[0][key].toString();
           }
           console.log(event.rowData, this.form, "hhhhh");
-          
+          console.log(response, "mayur1234567" , response.result[0]);
+    
           setTimeout(() => {
             this.form.newForm.patchValue(response.result[0]);
             this.form1.newForm.patchValue(response.result[0]);
             this.form2.newForm.patchValue(response.result[0]);
-          }, 100);
-          
-       }
-        
-        );
-      } else if (event && event.action && event.action.label == "Edit") {
-      this.display = true;
-      this.edit = true;
-      console.log(event.rowData, "roeowowowo");
-      event.rowData = _.omit(event.rowData);
-      for (var key in event.rowData) {
-        event.rowData[key] =
-          event.rowData[key] && event.rowData[key].toString();
-      }
-      console.log(event.rowData, this.form, "hhhhh");
+          }, 20);
 
-      setTimeout(() => {
-        this.form.newForm.patchValue(event.rowData);
-        this.form1.newForm.patchValue(event.rowData);
-        this.form2.newForm.patchValue(event.rowData);
-      }, 100);
-    } 
-    else if (event && event.action && event.action.label == "Deallocate") {
-      this.deallocation = true;
-      this.edit = true;
-      console.log(event.rowData, "roeowowowo");
-      event.rowData = _.omit(event.rowData);
-      for (var key in event.rowData) {
-        event.rowData[key] =
-          event.rowData[key] && event.rowData[key].toString();
-      }
-      console.log(event.rowData, this.form, "hhhhh");
-
-      setTimeout(() => {
-        this.form.newForm.patchValue(event.rowData);
-        this.form1.newForm.patchValue(event.rowData);
-        this.form2.newForm.patchValue(event.rowData);
-      }, 100);
+           
+  
+        },
+       
+      );
     }else if (event && event.action && event.action.label == "Allocate") {
       this.allocationForm = true;
       console.log(event.rowData, "roeowowowo");

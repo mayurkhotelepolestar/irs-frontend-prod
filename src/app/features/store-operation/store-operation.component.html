@@ -40,7 +40,7 @@
     </div>
 </div>
 
-<p-dialog class="custom-close" [blockScroll]=true [(visible)]="display" [positionTop]="90" [header]="edit?'Edit Asset':'Add Asset'" [maximizable]="true" [modal]="true" [responsive]="true"
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="display" *ngIf="display" [positionTop]="90" [header]="edit?'Edit Asset':'Add Asset'" [maximizable]="true" [modal]="true" [responsive]="true"
     [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
  
     <p-fieldset  legend="Assets Details" >
@@ -62,7 +62,7 @@
     
   
 </p-dialog>
-<p-dialog class="custom-close" [blockScroll]=true [(visible)]="deallocation" [positionTop]="90" [header]="edit?'Edit Asset':'Add Asset'" [maximizable]="true" [modal]="true" [responsive]="true"
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="deallocation" *ngIf="deallocation" [positionTop]="90" [header]="edit?'Edit Asset':'Add Asset'" [maximizable]="true" [modal]="true" [responsive]="true"
     [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
  
     <p-fieldset  legend="Assets Details" >
@@ -84,7 +84,7 @@
     
   
 </p-dialog>
-<p-dialog class="custom-close" [blockScroll]=true [(visible)]="allocationForm" [positionTop]="90" [header]="'Asset Allocation'" [maximizable]="true" [modal]="true" [responsive]="true"
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="allocationForm"  [positionTop]="90" [header]="'Asset Allocation'" [maximizable]="true" [modal]="true" [responsive]="true"
     [style]="{width: '1000px', minWidth: '100px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
 
         <app-dynamic-form #form3  [formField]="formArrAllocation" class="form-dynamic" >

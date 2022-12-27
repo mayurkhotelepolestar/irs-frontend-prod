@@ -889,7 +889,7 @@ export class AssetsComponent implements OnInit {
   }
   getTableData1(event) {
     return new Promise((resolve, reject) => {
-      this.globalService.getRequestWithParams("asset" , { type : 'approve_allocation'}).subscribe(
+      this.globalService.getRequestWithParams("asset" , { type : 'approve_deallocation'}).subscribe(
         (response: any) => {
           console.log(response, "mayur");
           if (
@@ -932,7 +932,7 @@ export class AssetsComponent implements OnInit {
   }
   getTableData3(event) {
     return new Promise((resolve, reject) => {
-      this.globalService.getRequestWithParams("asset" , { type : 'approve_allocation'}).subscribe(
+      this.globalService.getRequestWithParams("asset" , { type : 'asset_master'}).subscribe(
         (response: any) => {
           console.log(response, "mayur");
           if (
@@ -975,7 +975,7 @@ export class AssetsComponent implements OnInit {
   }
   getTableData2(event) {
     return new Promise((resolve, reject) => {
-      this.globalService.getRequestWithParams("asset" , { type : 'approve_allocation'}).subscribe(
+      this.globalService.getRequestWithParams("asset" , { type : 'retired'}).subscribe(
         (response: any) => {
           console.log(response, "mayur");
           if (
@@ -1105,7 +1105,7 @@ export class AssetsComponent implements OnInit {
         .then((value) => {
           // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
           this.globalService
-            .postRequest("asset", obj)
+            .putRequest("asset/" + this.id + '/deallocate' , obj)
             .subscribe((response: any) => {
               if (response && response.sc == 1) {
                 this.apihitting = false;
@@ -1145,7 +1145,7 @@ export class AssetsComponent implements OnInit {
               this.form.newForm.patchValue(response.result[0]);
               this.form1.newForm.patchValue(response.result[0]);
               this.form2.newForm.patchValue(response.result[0]);
-            }, 100);
+            }, 20);
   
              
     
@@ -1155,38 +1155,57 @@ export class AssetsComponent implements OnInit {
       
     }
     
-    else if (event && event.action && event.action.label == "deAllocate") {
+    if (event && event.action && event.action.label == "deAllocate") {
       this.deAllocation = true;
-      console.log(event.rowData, "roeowowowo");
-      event.rowData = _.omit(event.rowData);
-      for (var key in event.rowData) {
-        event.rowData[key] =
-          event.rowData[key] && event.rowData[key].toString();
-      }
-      console.log(event.rowData, this.form, "hhhhh");
 
-      setTimeout(() => {
-        this.form.newForm.patchValue(event.rowData);
-        this.form1.newForm.patchValue(event.rowData);
-        this.form2.newForm.patchValue(event.rowData);
-      }, 100);
+        this.globalService.getRequestWithParams("asset/" + event.rowData.id ).subscribe(
+          (response: any) => {
+            console.log(response, "mayur");
+            
+            console.log(event.rowData, "roeowowowo" , response
+            .result[0]);
+            response.result[0] = _.omit(response.result[0]);
+            for (var key in response.result[0]) {
+              response.result[0][key] =
+              response.result[0][key] && response.result[0][key].toString();
+            }
+            console.log(event.rowData, this.form, "hhhhh");
+      
+            setTimeout(() => {
+              this.form.newForm.patchValue(response.result[0]);
+              this.form1.newForm.patchValue(response.result[0]);
+              this.form2.newForm.patchValue(response.result[0]);
+            }, 20);
+  
+             
+    
+          },
+         
+        );
+      
     }
     else if (event && event.action && event.action.label == "View") {
       this.retired = true;
       console.log(event.rowData, "roeowowowo");
-      event.rowData = _.omit(event.rowData);
-      for (var key in event.rowData) {
-        event.rowData[key] =
-          event.rowData[key] && event.rowData[key].toString();
-      }
-      console.log(event.rowData, this.form, "hhhhh");
-
-      setTimeout(() => {
-        this.form.newForm.patchValue(event.rowData);
-        this.form1.newForm.patchValue(event.rowData);
-        this.form2.newForm.patchValue(event.rowData);
-      }, 100);
-    }
+      this.globalService.getRequestWithParams("asset/" + event.rowData.id ).subscribe(
+        (response: any) => {
+          console.log(response, "mayur");
+          
+          console.log(event.rowData, "roeowowowo" , response
+          .result[0]);
+          response.result[0] = _.omit(response.result[0]);
+          for (var key in response.result[0]) {
+            response.result[0][key] =
+            response.result[0][key] && response.result[0][key].toString();
+          }
+          console.log(event.rowData, this.form, "hhhhh");
+    
+          setTimeout(() => {
+            this.form.newForm.patchValue(response.result[0]);
+            this.form1.newForm.patchValue(response.result[0]);
+            this.form2.newForm.patchValue(response.result[0]);
+          }, 20);
+        } ) }
   }
   raiseRequest(event) {
     if (event && event.action == "Add Asset") {
