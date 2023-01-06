@@ -6,6 +6,7 @@ import { Validators } from "@angular/forms";
 import { SweetAlertService } from "src/app/core/services/sweetalert/sweetalert.service";
 import { ToasterService } from "src/app/core/services/toaster/toaster.service";
 import { Console } from "console";
+import { FormField } from 'src/app/shared/dynamic-form/interface/form-field.interface';
 import { MasterService } from 'src/app/core/services/master/master.service';
 @Component({
   selector: "app-store-operation",
@@ -34,13 +35,14 @@ export class StoreOperationComponent implements OnInit {
   assetDetails: any = [];
   edit: boolean;
   assetDetailsone: any = [];
+  unit : any;
   companyOptions: any = [];
   vendorOptions: any = [];
-  @ViewChild("form") form: any;
-  @ViewChild("form1") form1: any;
-  @ViewChild("form2") form2: any;
-  @ViewChild("form3") form3: any;
-
+  @ViewChild("form") form;
+  @ViewChild("form1") form1;
+  @ViewChild("form2") form2;
+  @ViewChild("form3") form3;
+  @ViewChild("dropdownForm") dropdownForm;
   assetListdetails: any;
   inventaryListdetails: any;
   deallocationListdetails: any;
@@ -49,8 +51,9 @@ export class StoreOperationComponent implements OnInit {
   constructor(
     private globalService: GlobalService,
     private toaster: ToasterService,private masterService: MasterService,
-    private sweetAlert: SweetAlertService
+    private sweetAlert: SweetAlertService 
   ) {
+   
     this.getColumns();
     if (this.tabIndex == 0) {
       this.getTableData(event);
@@ -59,7 +62,10 @@ export class StoreOperationComponent implements OnInit {
     this.initializeForm();
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    console.log('mayur')
+  }
+ 
   getMasterDropdown(master) {
     return new Promise((resolve, reject) => {
       this.masterService.getMaster(master).then(
@@ -74,7 +80,52 @@ export class StoreOperationComponent implements OnInit {
       )
     })
   }
-
+  formFieldDropdownArray = [    
+    
+    {
+      label: 'Serial no',
+      placeholder: 'Request ID',
+      control_name: 'serial_number',
+      inputType: 'input',
+      validations: [],
+      field_width: 'col-md-3'
+    },   
+    {
+      label: 'Employee Email',
+      placeholder: 'Request ID',
+      control_name: 'employee_email',
+      inputType: 'input',
+      validations: [],
+      field_width: 'col-md-3'
+    },   
+   
+   
+    {
+      label: 'Name',
+      placeholder: 'Request ID',
+      control_name: 'name',
+      inputType: 'input',
+      validations: [],
+      field_width: 'col-md-3'
+    },    
+    {
+      label: 'Model Number',
+      placeholder: 'Request ID',
+      control_name: 'model_number',
+      inputType: 'input',
+      validations: [],
+      field_width: 'col-md-3'
+    }, 
+    // {
+    //   label: 'Approved by',
+    //   placeholder: 'Approved by',
+    //   control_name: 'approvedby',
+    //   inputType: 'multi-select',
+    //   options: [],
+    //   validations: [],
+    //   field_width: 'col-md-2'
+    // },
+  ];
   getDropdownData(masterType,type?){    
     let obj={};
     if(masterType=="sub_category"){
@@ -125,9 +176,9 @@ export class StoreOperationComponent implements OnInit {
   }
 
   ngAfterViewInit() {
-    console.log( 'value123')
-    this.form1.newForm.controls["warranty_type"].valueChanges.subscribe(
+    console.log( 'valueDLF')
 
+    this.form1.newForm.controls["warranty_type"].valueChanges.subscribe(
       (val) => {
         console.log( val, 'value1234')
     if ( val == 2 ) {
@@ -161,7 +212,6 @@ export class StoreOperationComponent implements OnInit {
       // }
       }
     )
-
   }
   getColumns() {
     this.assetList = [
@@ -493,7 +543,7 @@ export class StoreOperationComponent implements OnInit {
         {
           label: "Supplier Name",
           placeholder: "Name",
-          control_name: "subcategory_name",
+          control_name: "vendor_name",
           inputType: "input",
         
        
@@ -927,6 +977,7 @@ export class StoreOperationComponent implements OnInit {
           });
 
             this.assetListdetails = response.result;
+            console.log(this.assetDetails , 'details')
           }
         },
         (error: any) => {
@@ -1025,7 +1076,38 @@ export class StoreOperationComponent implements OnInit {
       );
     });
   }
-
+  getTableDataOrder(){
+    this.apihitting=true;
+    let obj=this.dropdownForm.newForm.value;
+    return new Promise((resolve,reject)=>{
+      this.globalService.getRequest('procurement/order-review',obj).subscribe(
+      (response:any)=>{  
+        this.apihitting=false;  
+        if(response && response.sc==1 && response.result && response.result.length){ 
+          _.each(response.result,item =>{
+            item.header_id=item.id;
+            item.approver_id=item.created_by;
+            item.approval_status_name=item.status;
+            item["typename"]=item.type==1?"Standard":"Non-Standard";
+            item.raised_date =item.created_at && moment(item.created_at).format("DD-MMM-YYYY HH:mm:ss");
+            //item.total_amount=item.price && this.indCur.transform(item.price)          
+        });  
+        
+          this.deallocationListdetails=response.result;
+          
+        }
+        else 
+        {
+           this.deallocationListdetails = [];
+        }
+        resolve();
+      },
+      (error:any)=>{
+        reject();
+      }
+    )
+   });
+  }
   onCancelClick(e) {}
   Deallocate(e) {
     if (this.form && this.form.newForm ) {
@@ -1149,8 +1231,10 @@ export class StoreOperationComponent implements OnInit {
           console.log(response, "mayur1234567" , response.result[0]);
     
           setTimeout(() => {
-            console.log(response.result[0].order_id , 'dlf')
-            this.form.newForm.patchValue(response.result[0] , {manufacturer : 'DLF'});
+            console.log(response.result[0] , 'dlf')
+           this.unit = response.result[0].unit
+           console.log('unit' ,response.result[0].unit )
+            this.form.newForm.patchValue(response.result[0]);
             this.form1.newForm.patchValue(response.result[0]);
             this.form2.newForm.patchValue(response.result[0]);
           }, 20);

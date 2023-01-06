@@ -32,12 +32,19 @@
             [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions"
             (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
     </div>
-    <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
-        [ngClass]="{' in active show': tabIndex==2}">
-        <app-dynamic-table  class="master" [columns]="posaveDetails" [columns]="deallocationColumn"  *ngIf="tabIndex==2" [data]="deallocationListdetails"
-             (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions"
-            (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
-    </div>
+    <div class="view-items" *ngIf="tabIndex==2"> 
+        <app-dynamic-form #dropdownForm [formField]="formFieldDropdownArray" class="form-dynamic">
+        </app-dynamic-form>
+        
+        
+        <div class="custom-btn-btm" style="text-align: left;margin-bottom: 1%; margin-top: -20px;">
+            <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1));" type="button" (click)="apihitting?'':getTableDataOrder();" class="main-btn">  <i *ngIf="!apihitting" class="far fa-eye" aria-hidden="true"></i> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'View'}} </button>
+         
+          </div>
+        
+            <app-dynamic-table class="user" (onActionClick)="onActionClick($event)" [columns]="deallocationColumn" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="deallocationListdetails" [isFilterRow]="true" class="master" [isRowWiseActionOptions]="true"></app-dynamic-table>
+         
+      </div>
 </div>
 
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="display" *ngIf="display" [positionTop]="90" [header]="edit?'Edit Asset':'Add Asset'" [maximizable]="true" [modal]="true" [responsive]="true"

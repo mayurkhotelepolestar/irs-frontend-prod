@@ -4268,6 +4268,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit() {
+    
     this.dropdownForm.newForm.controls["category"].valueChanges.subscribe(
       (val) => {
         if (val) {
