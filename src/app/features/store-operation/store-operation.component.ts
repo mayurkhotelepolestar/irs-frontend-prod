@@ -1226,7 +1226,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
                   "Allocate asset successfully"
                 );
                 //  this.router.navigate([`/po/`]);
-                // window.location.reload();
+                window.location.reload();
 
                 // resolve();
               }
