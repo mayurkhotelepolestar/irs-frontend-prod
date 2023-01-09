@@ -199,7 +199,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
 
   ngAfterViewInit(){
     this.showCookieData();
-
+    console.log('showCookie')
   }
 
     checkcaptcha() {

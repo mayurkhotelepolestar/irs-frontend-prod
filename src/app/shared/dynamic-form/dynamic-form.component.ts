@@ -244,6 +244,7 @@ export class DynamicFormComponent implements OnInit, AfterViewInit{
 
 ngAfterViewInit(){
   console.log("in afterview initttttt")
+  
   // $('.inputText').each(function(){
   //   console.log("in afterview initttttt",$(this))
    

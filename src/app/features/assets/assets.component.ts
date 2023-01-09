@@ -1130,9 +1130,16 @@ export class AssetsComponent implements OnInit {
       this.display = true;
 
         this.globalService.getRequestWithParams("asset/" + event.rowData.id ).subscribe(
-          (response: any) => {
+          (response: any ,) => {
             console.log(response, "mayur");
+            if(response && response.sc==1 && response.result && response.result.length){ 
+              _.each(response.result,item =>{
+                item["working_status"]=item.type==1?"Working":"Non Working";
+                item["warranty_type"]=item.type==1?"AMC":"Manufacture";
+               });  
             
+            
+            }
             console.log(event.rowData, "roeowowowo");
             response.result[0] = _.omit(response.result[0]);
             for (var key in response.result[0]) {

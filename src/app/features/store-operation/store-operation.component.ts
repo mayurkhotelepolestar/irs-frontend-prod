@@ -1,4 +1,5 @@
-import { Component, OnInit, ViewChild } from "@angular/core";
+import { Component, OnInit, ViewChild , AfterViewInit,OnChanges,
+  SimpleChanges,} from "@angular/core";
 import * as moment from "moment";
 import { GlobalService } from "src/app/core/services/global/global.service";
 import * as _ from "underscore";
@@ -13,7 +14,7 @@ import { MasterService } from 'src/app/core/services/master/master.service';
   templateUrl: "./store-operation.component.html",
   styleUrls: ["./store-operation.component.scss"],
 })
-export class StoreOperationComponent implements OnInit {
+export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChanges {
   tabIndex: number = 0;
   tabledata: any;
   tabledataAll: any;
@@ -61,10 +62,54 @@ export class StoreOperationComponent implements OnInit {
    
     this.initializeForm();
   }
-
+ 
   ngOnInit(): void {
-    console.log('mayur')
+
+
   }
+
+  ngAfterViewInit(){
+    console.log("in afterview ")
+   console.log('65432')
+   this.form1.newForm.controls["working_status"].valueChanges.subscribe(
+    (val) => {
+      console.log( val, 'value1234')
+  if ( val == 2 ) {
+    this.formArr2[
+      _.findIndex(this.formArr2, {
+        control_name: "amc_vendor",
+      })
+    ].hideField = true;
+   } else {
+    this.formArr2[
+      _.findIndex(this.formArr2, {
+        control_name: "amc_vendor",
+      })
+    ].hideField = false;
+   }
+    // else  {
+    //   this.form1.newForm.controls["amc_vendor"].setValidators([
+    //     Validators.required,
+    //   ]);
+    //   this.form1.newForm.controls[
+    //     "amc_vendor"
+    //   ].updateValueAndValidity();
+
+    //   this.formArr2[
+    //     _.findIndex(this.formArr2, {
+    //       control_name: "amc_vendor",
+    //     })
+    //   ].hideField = false;
+
+
+    // }
+    }
+  )
+  }
+  ngOnChanges(changes: SimpleChanges) {
+    console.log(changes , 'changes');
+  }
+
  
   getMasterDropdown(master) {
     return new Promise((resolve, reject) => {
@@ -175,44 +220,44 @@ export class StoreOperationComponent implements OnInit {
     });
   }
 
-  ngAfterViewInit() {
-    console.log( 'valueDLF')
+  // ngOnChanges() {
+  //   console.log( 'valueDLF')
 
-    this.form1.newForm.controls["warranty_type"].valueChanges.subscribe(
-      (val) => {
-        console.log( val, 'value1234')
-    if ( val == 2 ) {
-      this.formArr2[
-        _.findIndex(this.formArr2, {
-          control_name: "amc_vendor",
-        })
-      ].hideField = true;
-     } else {
-      this.formArr2[
-        _.findIndex(this.formArr2, {
-          control_name: "amc_vendor",
-        })
-      ].hideField = false;
-     }
-      // else  {
-      //   this.form1.newForm.controls["amc_vendor"].setValidators([
-      //     Validators.required,
-      //   ]);
-      //   this.form1.newForm.controls[
-      //     "amc_vendor"
-      //   ].updateValueAndValidity();
+  //   this.form1.newForm.controls["warranty_type"].valueChanges.subscribe(
+  //     (val) => {
+  //       console.log( val, 'value1234')
+  //   if ( val == 2 ) {
+  //     this.formArr2[
+  //       _.findIndex(this.formArr2, {
+  //         control_name: "amc_vendor",
+  //       })
+  //     ].hideField = true;
+  //    } else {
+  //     this.formArr2[
+  //       _.findIndex(this.formArr2, {
+  //         control_name: "amc_vendor",
+  //       })
+  //     ].hideField = false;
+  //    }
+  //     // else  {
+  //     //   this.form1.newForm.controls["amc_vendor"].setValidators([
+  //     //     Validators.required,
+  //     //   ]);
+  //     //   this.form1.newForm.controls[
+  //     //     "amc_vendor"
+  //     //   ].updateValueAndValidity();
 
-      //   this.formArr2[
-      //     _.findIndex(this.formArr2, {
-      //       control_name: "amc_vendor",
-      //     })
-      //   ].hideField = false;
+  //     //   this.formArr2[
+  //     //     _.findIndex(this.formArr2, {
+  //     //       control_name: "amc_vendor",
+  //     //     })
+  //     //   ].hideField = false;
   
   
-      // }
-      }
-    )
-  }
+  //     // }
+  //     }
+  //   )
+  // }
   getColumns() {
     this.assetList = [
       {
@@ -1108,7 +1153,12 @@ export class StoreOperationComponent implements OnInit {
     )
    });
   }
-  onCancelClick(e) {}
+  onCancelClick(e) {
+    this.display= false;
+    this.deallocation = false ;
+    this.allocationForm = false
+
+  }
   Deallocate(e) {
     if (this.form && this.form.newForm ) {
       this.assetDetails = this.form.newForm && this.form.newForm.value;
@@ -1176,7 +1226,7 @@ export class StoreOperationComponent implements OnInit {
                   "Allocate asset successfully"
                 );
                 //  this.router.navigate([`/po/`]);
-                window.location.reload();
+                // window.location.reload();
 
                 // resolve();
               }
@@ -1217,6 +1267,8 @@ export class StoreOperationComponent implements OnInit {
     this.id = event.rowData.id
     if (event && event.action && event.action.label == "Add") {
       this.display = true;
+      console.log(this.form, 'ABCD')
+    
       this.globalService.getRequest("asset/new/1" ).subscribe(
         (response: any) => {
           
@@ -1237,7 +1289,26 @@ export class StoreOperationComponent implements OnInit {
             this.form.newForm.patchValue(response.result[0]);
             this.form1.newForm.patchValue(response.result[0]);
             this.form2.newForm.patchValue(response.result[0]);
-          }, 20);
+            this.form1.newForm.controls["warranty_type"].valueChanges.subscribe(
+              (val) => {
+                console.log( val, 'value1234')
+            if ( val == 2 ) {
+              this.formArr2[
+                _.findIndex(this.formArr2, {
+                  control_name: "amc_vendor",
+                })
+              ].hideField = true;
+             } else {
+              this.formArr2[
+                _.findIndex(this.formArr2, {
+                  control_name: "amc_vendor",
+                })
+              ].hideField = false;
+             }
+             
+              }
+            )
+          }, 10);
 
            
   
