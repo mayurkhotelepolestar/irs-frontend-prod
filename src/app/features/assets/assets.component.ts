@@ -499,25 +499,7 @@ export class AssetsComponent implements OnInit {
 
         validations: [Validators.required, Validators.maxLength(100)],
         field_width: "col-md-3",
-      },
-      {
-        label: "PO Number",
-        placeholder: "Name",
-        control_name: "po_number",
-        inputType: "editor",
-
-        validations: [Validators.required, Validators.maxLength(100)],
-        field_width: "col-md-3",
-      },
-      {
-        label: "PO Date",
-        placeholder: "Name",
-        control_name: "po_date",
-        inputType: "editor",
-
-        validations: [Validators.required, Validators.maxLength(100)],
-        field_width: "col-md-3",
-      },
+      }
     ]),
     (this.formArr3 = [
       // {
@@ -587,7 +569,7 @@ export class AssetsComponent implements OnInit {
       {
         label: "Deparment",
         placeholder: "Level",
-        control_name: "deparment",
+        control_name: "department",
         inputType: "editor",
 
         validations: [
@@ -871,7 +853,7 @@ export class AssetsComponent implements OnInit {
               item.actionOptions = [
                 {
                   icon: "fa fa-plus-circle",
-                  label: "Allocate",
+                  label: "Approve Allocation",
                   color: "rgb(121, 172, 228)",
                 },
                
@@ -1069,7 +1051,7 @@ export class AssetsComponent implements OnInit {
         .then((value) => {
           // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
           this.globalService
-            .postRequest("asset/" + this.id + '/allocate' , obj ,)
+            .putRequest("asset/" + this.id + '/approve-allocation' , obj )
             .subscribe((response: any) => {
               if (response && response.sc == 1) {
                 this.apihitting = false;
@@ -1105,7 +1087,7 @@ export class AssetsComponent implements OnInit {
         .then((value) => {
           // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
           this.globalService
-            .putRequest("asset/" + this.id + '/deallocate' , obj)
+            .putRequest("asset/" + this.id + '/approve-deallocation' , obj)
             .subscribe((response: any) => {
               if (response && response.sc == 1) {
                 this.apihitting = false;
@@ -1114,7 +1096,7 @@ export class AssetsComponent implements OnInit {
                   " DeAllocate asset successfully"
                 );
                 //  this.router.navigate([`/po/`]);
-                window.location.reload();
+                // window.location.reload();
 
                 // resolve();
               }
@@ -1126,7 +1108,7 @@ export class AssetsComponent implements OnInit {
   onActionClick(event) {
     console.log("event iss", event.rowData);
          this.id = event.rowData.id
-    if (event && event.action && event.action.label == "Allocate") {
+    if (event && event.action && event.action.label == "Approve Allocation") {
       this.display = true;
 
         this.globalService.getRequestWithParams("asset/" + event.rowData.id ).subscribe(
@@ -1136,6 +1118,7 @@ export class AssetsComponent implements OnInit {
               _.each(response.result,item =>{
                 item["working_status"]=item.type==1?"Working":"Non Working";
                 item["warranty_type"]=item.type==1?"AMC":"Manufacture";
+                item["purchase_type"]=item.type==1?"Owned": item.type == 2? "Lease" : item.type == 3? "Rental" : "Subscription"
                });  
             
             

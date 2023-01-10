@@ -28,11 +28,15 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
   formArr1: any [];
   formArr2: any = [];
   formArr3: any = [];
+  formArr4: any = [];
+  formArr5: any = [];
+  formArr6: any = [];
   formArrAllocation: any = [];
   assetList: any = [];
   inventaryList: any = [];
   deallocationColumn : any = [];
   deallocationList: any = [];
+  actionOptions=[{ icon: 'far fa-eye', label: 'Deallocate',color:'rgb(121, 172, 228)'}];
   assetDetails: any = [];
   edit: boolean;
   assetDetailsone: any = [];
@@ -43,6 +47,9 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
   @ViewChild("form1") form1;
   @ViewChild("form2") form2;
   @ViewChild("form3") form3;
+  @ViewChild("form4") form4;
+  @ViewChild("form5") form5;
+  @ViewChild("form6") form6;
   @ViewChild("dropdownForm") dropdownForm;
   assetListdetails: any;
   inventaryListdetails: any;
@@ -59,6 +66,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
     if (this.tabIndex == 0) {
       this.getTableData(event);
     }
+    
    
     this.initializeForm();
   }
@@ -268,7 +276,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
       },
       {
         label: "Asset Type",
-        columnKeyLabel: "category_name",
+        columnKeyLabel: "type",
         filterType: "input",
         filterKey: "searchorderid",
       },
@@ -507,7 +515,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
         label: "Date of Purchase",
         placeholder: "End of life date",
         control_name: "purchase_date",
-        inputType: "datepicker",
+        inputType: "input",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -635,25 +643,8 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
 
           // validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
-        },
-        {
-          label: "PO Number",
-          placeholder: "Name",
-          control_name: "po_number",
-          inputType: "input",
-
-          // validations: [Validators.required, Validators.maxLength(100)],
-          field_width: "col-md-3",
-        },
-        {
-          label: "PO Date",
-          placeholder: "Name",
-          control_name: "po_date",
-          inputType: "datepicker",
-
-          // validations: [Validators.required, Validators.maxLength(100)],
-          field_width: "col-md-3",
-        },
+        }
+        
       ]),
       (this.formArrayPO = [
         // {
@@ -668,7 +659,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
         {
           label: "Status",
           placeholder: "Name",
-          control_name: "use_status",
+          control_name: "status",
           inputType: "single-select",
           options: [
             { label: "In Stock", value: "1" },
@@ -717,7 +708,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
         {
           label: "Deparment",
           placeholder: "Level",
-          control_name: "deparment",
+          control_name: "department",
           inputType: "input",
 
           validations: [
@@ -750,11 +741,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
           placeholder: "Level",
           control_name: "outsourced_resource",
           inputType: "input",
-          validations: [
-            Validators.required,
-            Validators.min(1),
-            Validators.max(10),
-          ],
+      
           field_width: "col-md-3",
         },
 
@@ -825,7 +812,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
       {
         label: "Status",
         placeholder: "Name",
-        control_name: "use_status",
+        control_name: "status",
         inputType: "single-select",
         options: [
           { label: "In Stock", value: "1" },
@@ -876,9 +863,9 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
       },
 
       {
-        label: "Deparment",
+        label: "Department",
         placeholder: "Level",
-        control_name: "deparment",
+        control_name: "department",
         inputType: "input",
 
         validations: [
@@ -973,6 +960,357 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
         field_width: "col-md-3",
       },
     ];
+
+
+  
+
+    (this.formArr4 = [
+      // {
+      //   label: 'Employee ID',
+      //   placeholder: 'Employee ID',
+      //   control_name: 'empid',
+      //   inputType: 'input',
+      //   initial_value: null,
+      //   validations: [Validators.required, Validators.maxLength(100)],
+      //   field_width: 'col-md-3'
+      // },
+      {
+        label: "Asset Type",
+        placeholder: "Asset Type",
+        control_name: "category_name",
+        inputType: "editor",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Manufacturer",
+        placeholder: "Manufacturer",
+        control_name: "manufacturer",
+        inputType: "editor",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Model Number",
+        placeholder: "Model Number",
+        control_name: "model_number",
+        inputType: "editor",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Serial No",
+        placeholder: "Serial Number",
+        control_name: "serial_number",
+        inputType: "editor",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Key Confuguration",
+        placeholder: "Key Configuration",
+        control_name: "configs",
+        inputType: "editor",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "Date of Purchase",
+        placeholder: "End of life date",
+        control_name: "purchase_date",
+        inputType: "editor",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "Working Status",
+        placeholder: "Level",
+        control_name: "working_status",
+        inputType: "editor",
+        options: [
+          { label: "Working", value: "1" },
+          { label: "Not Working", value: "2" },
+        ],
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "End of Life Date",
+        placeholder: "End of life date",
+        control_name: "eol_date",
+        inputType: "editor",
+        validations: [Validators.required],
+
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "Residue Value",
+        placeholder: "Level",
+        control_name: "residue_value",
+        inputType: "editor",
+
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "Purchase Type",
+        placeholder: "Level",
+        control_name: "purchase_type",
+        inputType: "editor",
+        options: [
+          { label: "Owned", value: "1" },
+          { label: "Lease", value: "2" },
+          { label: "Rental", value: "3" },
+          { label: "Subscription", value: "4" },
+        ],
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Insured By",
+        placeholder: "Level",
+        control_name: "insured_by",
+        inputType: "editor",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Insured From",
+        placeholder: "Role",
+        control_name: "insured_from",
+        inputType: "editor",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "PO Date",
+        placeholder: "Name",
+        control_name: "insured_to",
+        inputType: "editor",
+
+        validations: [Validators.required, Validators.maxLength(100)],
+        field_width: "col-md-3",
+      },
+    ]),
+    (this.formArr5 = [
+      {
+        label: "Supplier Name",
+        placeholder: "Name",
+        control_name: "vendor_name",
+        inputType: "editor",
+      
+        validations: [Validators.required, Validators.maxLength(100)],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Waranty Type",
+        placeholder: "Name",
+        control_name: "warranty_type",
+        inputType: "editor",
+
+        options: [
+          { label: "AMC", value: "1" },
+          { label: "Manufacture", value: "2" },
+        ],
+        validations: [Validators.required, Validators.maxLength(100)],
+        field_width: "col-md-3",
+      },
+      {
+        label: "AMC vendor",
+        placeholder: "Name",
+        control_name: "amc_vendor",
+        inputType: "editor",
+
+        validations: [Validators.required, Validators.maxLength(100)],
+        field_width: "col-md-3",
+      },
+      {
+        label: "AMC Expiry date",
+        placeholder: "Name",
+        control_name: "warranty_expiry_date",
+        inputType: "editor",
+
+        validations: [Validators.required, Validators.maxLength(100)],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Order ID",
+        placeholder: "Name",
+        control_name: "order_id",
+        inputType: "editor",
+
+        validations: [Validators.required, Validators.maxLength(100)],
+        field_width: "col-md-3",
+      }
+    ]),
+    (this.formArr6 = [
+      // {
+      //   label: 'Employee ID',
+      //   placeholder: 'Employee ID',
+      //   control_name: 'empid',
+      //   inputType: 'input',
+      //   initial_value: null,
+      //   validations: [Validators.required, Validators.maxLength(100)],
+      //   field_width: 'col-md-3'
+      // },
+      {
+        label: "Status",
+        placeholder: "Name",
+        control_name: "use_status",
+        inputType: "editor",
+        options: [
+          { label: "In Stock", value: "1" },
+          { label: "In Use", value: "2" },
+        ],
+        validations: [Validators.required, Validators.maxLength(100)],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Allocated to",
+        placeholder: "Email",
+        control_name: "allocated_to",
+        inputType: "editor",
+
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Employee Id",
+        placeholder: "Employee ID",
+        control_name: "employee_id",
+        inputType: "editor",
+
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "User email Id",
+        placeholder: "Email",
+        control_name: "employee_email",
+        inputType: "editor",
+
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Company name",
+        placeholder: "Level",
+        control_name: 'company_id',
+      inputType: 'editor',
+      options: [],
+      
+
+        validations: [
+          Validators.required,
+          Validators.min(1),
+          Validators.max(10),
+        ],
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "Deparment",
+        placeholder: "Level",
+        control_name: "department",
+        inputType: "editor",
+
+        validations: [
+          Validators.required,
+          Validators.min(1),
+          Validators.max(10),
+        ],
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "Allocation type",
+        placeholder: "Level",
+        control_name: "type",
+        inputType: "editor",
+        options: [
+          { label: "Self", value: "1" },
+          { label: "Outsourced", value: "2" },
+        ],
+        validations: [
+          Validators.required,
+          Validators.min(1),
+          Validators.max(10),
+        ],
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "Outsourced Resourse",
+        placeholder: "Level",
+        control_name: "outsourced_resource",
+        inputType: "editor",
+        validations: [
+          Validators.required,
+          Validators.min(1),
+          Validators.max(10),
+        ],
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "Allocation",
+        placeholder: "Level",
+        control_name: "date",
+        inputType: "editor",
+        validations: [
+          Validators.required,
+          Validators.min(1),
+          Validators.max(10),
+        ],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Asset Location",
+        placeholder: "Level",
+        control_name: "asset_location",
+        inputType: "editor",
+
+        validations: [
+          Validators.required,
+          Validators.min(1),
+          Validators.max(50),
+        ],
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "Main location",
+        placeholder: "Level",
+        control_name: "main_location",
+        inputType: "editor",
+
+        validations: [
+          Validators.required,
+          Validators.min(1),
+          Validators.max(50),
+        ],
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "Sub Location",
+        placeholder: "Level",
+        control_name: "sub_location",
+        inputType: "editor",
+
+        validations: [
+          Validators.required,
+          Validators.min(1),
+          Validators.max(50),
+        ],
+        field_width: "col-md-3",
+      },
+    ]);
   }
 
   showValueChanges(e) {}
@@ -1061,11 +1399,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
                   label: "Allocate",
                   color: "rgb(121, 172, 228)",
                 },
-                {
-                  icon: "fas fa-edit",
-                  label: "View Inventory",
-                  color: "rgb(121, 172, 228)",
-                },
+               
               ];
             });
 
@@ -1102,14 +1436,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
               item.approvar_level_id == 9
                 ? (item.isColorYellow = 1)
                 : (item.isColorBlocked = 0);
-              item.actionOptions = [
-                {
-                  icon: "fa fa-plus-circle",
-                  label: "Deallocate",
-                  color: "rgb(121, 172, 228)",
-                },
-               
-              ];
+              
             });
 
             this.deallocationListdetails = response.result;
@@ -1167,11 +1494,11 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
 
   }
   Deallocate(e) {
-    if (this.form && this.form.newForm ) {
-      this.assetDetails = this.form.newForm && this.form.newForm.value;
-      const asset1 = this.form.newForm.value;
-      const asset2 = this.form1.newForm.value;
-      const asset3 = this.form2.newForm.value;
+
+      // this.assetDetails = this.form.newForm && this.form.newForm.value;
+      const asset1 = this.form4.newForm.value;
+      const asset2 = this.form5.newForm.value;
+      const asset3 = this.form6.newForm.value;
 
       let obj = {
         ...asset1,
@@ -1193,14 +1520,14 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
                   " DeAllocate asset successfully"
                 );
                 //  this.router.navigate([`/po/`]);
-                window.location.reload();
+                // window.location.reload();
 
                 // resolve();
               }
             });
         })
         .catch((value) => {});
-    }
+    
   }
   
   addAsset(e) {
@@ -1233,7 +1560,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
                   "Allocate asset successfully"
                 );
                 //  this.router.navigate([`/po/`]);
-                window.location.reload();
+                // window.location.reload();
 
                 // resolve();
               }
@@ -1276,11 +1603,11 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
       this.display = true;
       console.log(this.form, 'ABCD')
     
-      this.globalService.getRequest("asset/new/1" ).subscribe(
+      this.globalService.getRequestWithParams("asset/new/" + event.rowData.id  ).subscribe(
         (response: any) => {
           
           console.log(event.rowData, "roeowowowo");
-          console.log(response, "mayur1234567" , response.result[0]);
+          console.log(response.result, "mayur1234567" , response.result[0]);
           response.result[0] = _.omit(response.result[0]);
           for (let key in response.result[0]) {
             response.result[0][key] =
@@ -1291,8 +1618,6 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
     
           setTimeout(() => {
             console.log(response.result[0] , 'dlf')
-           this.unit = response.result[0].unit
-           console.log('unit' ,response.result[0].unit )
             this.form.newForm.patchValue(response.result[0]);
             this.form1.newForm.patchValue(response.result[0]);
             this.form2.newForm.patchValue(response.result[0]);
@@ -1315,7 +1640,26 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
              
               }
             )
-          }, 10);
+            this.form2.newForm.controls["type"].valueChanges.subscribe(
+              (val) => {
+                console.log( val, 'value1234')
+            if ( val == 1 ) {
+              this.formArrayPO[
+                _.findIndex(this.formArrayPO, {
+                  control_name: "outsourced_resource",
+                })
+              ].hideField = true;
+             } else {
+              this.formArrayPO[
+                _.findIndex(this.formArrayPO, {
+                  control_name: "outsourced_resource",
+                })
+              ].hideField = false;
+             }
+             
+              }
+            )
+          }, 20);
 
            
   
@@ -1362,9 +1706,9 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
           console.log(response, "mayur1234567" , response.result[0]);
     
           setTimeout(() => {
-            this.form.newForm.patchValue(response.result[0]);
-            this.form1.newForm.patchValue(response.result[0]);
-            this.form2.newForm.patchValue(response.result[0]);
+            this.form4.newForm.patchValue(response.result[0]);
+            this.form5.newForm.patchValue(response.result[0]);
+            this.form6.newForm.patchValue(response.result[0]);
           }, 20);
 
            
