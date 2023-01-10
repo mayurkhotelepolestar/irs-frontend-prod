@@ -128,9 +128,9 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
   formFieldDropdownArray = [    
     
     {
-      label: 'Serial no',
+      label: 'Asset Type',
       placeholder: 'Request ID',
-      control_name: 'serial_number',
+      control_name: 'asset_type',
       inputType: 'input',
       validations: [],
       field_width: 'col-md-3'
@@ -143,24 +143,24 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
       validations: [],
       field_width: 'col-md-3'
     },   
-   
-   
     {
-      label: 'Name',
+      label: 'Employee Id',
       placeholder: 'Request ID',
-      control_name: 'name',
-      inputType: 'input',
-      validations: [],
-      field_width: 'col-md-3'
-    },    
-    {
-      label: 'Model Number',
-      placeholder: 'Request ID',
-      control_name: 'model_number',
+      control_name: 'employee_id',
       inputType: 'input',
       validations: [],
       field_width: 'col-md-3'
     }, 
+   
+    {
+      label: 'Allocated to',
+      placeholder: 'Request ID',
+      control_name: 'allocated_to',
+      inputType: 'input',
+      validations: [],
+      field_width: 'col-md-3'
+    },    
+   
     // {
     //   label: 'Approved by',
     //   placeholder: 'Approved by',
@@ -1080,7 +1080,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
   }
   getTableData2(event) {
     return new Promise((resolve, reject) => {
-      this.globalService.getRequestWithParams("asset" , {type : 'approve_deallocation' }).subscribe(
+      this.globalService.getRequestWithParams("asset" , {type : 'approve_deallocation' }  ).subscribe(
         (response: any) => {
           console.log(response, "mayur");
           if (
@@ -1123,9 +1123,16 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
   }
   getTableDataOrder(){
     this.apihitting=true;
-    let obj=this.dropdownForm.newForm.value;
+    const obj=this.dropdownForm.newForm.value;
+    const filtereddata = {}
+    for (const [key, value] of Object.entries(obj)) {
+      if ( value != null) {
+        filtereddata[key] = value;
+      }
+     }
+    filtereddata['type'] = 'deallocate'
     return new Promise((resolve,reject)=>{
-      this.globalService.getRequest('procurement/order-review',obj).subscribe(
+      this.globalService.getRequestWithParams("asset" , filtereddata ).subscribe(
       (response:any)=>{  
         this.apihitting=false;  
         if(response && response.sc==1 && response.result && response.result.length){ 
