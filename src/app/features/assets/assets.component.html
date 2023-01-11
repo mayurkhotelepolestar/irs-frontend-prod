@@ -105,13 +105,13 @@
         <app-dynamic-form #form2 [formField]="formArr3" class="form-dynamic" >
         </app-dynamic-form>
       </p-fieldset>
-    <app-button class="form-btn" style="margin-left: 950px !important;" [btnLabel]="'Approve Deallocation'" (click)="deAllocate($event)" ></app-button> 
+    <app-button class="form-btn" style="margin-left: 900px !important;" [btnLabel]="'Approve Deallocation'" (click)="deAllocate($event)" ></app-button> 
 
     <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
        
 </p-dialog>
 
-<p-dialog class="custom-close" [blockScroll]=true [(visible)]="retired" *ngIf="retired" [positionTop]="90" [header]="'Asset Allocation'" [maximizable]="true" [modal]="true" [responsive]="true"
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="retired" *ngIf="retired" [positionTop]="90" [header]="'Asset Details'" [maximizable]="true" [modal]="true" [responsive]="true"
     [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
 
     <p-fieldset  legend="Assets Details" >

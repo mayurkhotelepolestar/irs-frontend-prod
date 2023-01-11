@@ -21,6 +21,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
   display: boolean;
   deallocation: boolean;
   allocationForm: boolean;
+  view : boolean;
   showFormdetails : any ;
   formArray: any[];
   formArrayPO: any[];
@@ -698,7 +699,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
         {
           label: 'Company',
           placeholder: 'Company',
-          control_name: 'company_id',
+          control_name: 'company',
           inputType: 'single-select',
           options: [],
           validations: [Validators.required],
@@ -722,7 +723,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
         {
           label: "Allocation type",
           placeholder: "Level",
-          control_name: "type",
+          control_name: "allocation_type",
           inputType: "single-select",
           options: [
             { label: "Self", value: "1" },
@@ -852,13 +853,9 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
         label: "Company name",
         placeholder: "Level",
         control_name: "company",
-        inputType: "input",
-
-        validations: [
-          Validators.required,
-          Validators.min(1),
-          Validators.max(10),
-        ],
+        inputType: "single-select",
+        options: [],
+        
         field_width: "col-md-3",
       },
 
@@ -879,17 +876,13 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
       {
         label: "Allocation type",
         placeholder: "Level",
-        control_name: "type",
+        control_name: "allocation_type",
         inputType: "single-select",
         options: [
           { label: "Self", value: "1" },
           { label: "Outsourced", value: "2" },
         ],
-        validations: [
-          Validators.required,
-          Validators.min(1),
-          Validators.max(10),
-        ],
+     
         field_width: "col-md-3",
       },
 
@@ -898,11 +891,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
         placeholder: "Level",
         control_name: "outsourced_resource",
         inputType: "input",
-        validations: [
-          Validators.required,
-          Validators.min(1),
-          Validators.max(10),
-        ],
+       
         field_width: "col-md-3",
       },
 
@@ -1200,9 +1189,9 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
       {
         label: "Company name",
         placeholder: "Level",
-        control_name: 'company_id',
+        control_name: 'company',
       inputType: 'editor',
-      options: [],
+      
       
 
         validations: [
@@ -1230,7 +1219,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
       {
         label: "Allocation type",
         placeholder: "Level",
-        control_name: "type",
+        control_name: "allocation_type",
         inputType: "editor",
         options: [
           { label: "Self", value: "1" },
@@ -1352,9 +1341,18 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
                 });
                 this.companyOptions = data;
                 console.log(this.companyOptions , 'company')
-                let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'company_id' });
+                let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'company' });
                 this.formArrayPO[indexCompany]['options'] = data
               })  
+              this.getMasterDropdown('company').then(data => {
+                data = _.filter(data, item => {
+                  return item.status == 1
+                });
+                this.companyOptions = data;
+                console.log(this.companyOptions , 'company')
+                let indexCompany = _.findIndex(this.formArrAllocation, { control_name: 'company' });
+                this.formArrAllocation[indexCompany]['options'] = data
+              }) 
 
         
           });
@@ -1382,6 +1380,13 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
           ) {
             _.each(response.result, (item) => {
               item["typename"] = item.type == 1 ? "Standard" : "Non-Standard";
+              
+                item["working_status"]=item.type==1?"Working":"Non Working";
+                item["warranty_type"]=item.type==1?"AMC":"Manufacture";
+                item["purchase_type"]=item.type==1?"Owned": item.type == 2? "Lease" : item.type == 3? "Rental" : "Subscription";
+                item["status"]=item.type==1?"In Stock":"In Use";
+                item["type"]=item.type==1?"Self":"Outsourced";
+               
               item.header_id = item.id;
               item.created_at =
                 item.created_at && moment(item.created_at).format("DD-MM-YYYY");
@@ -1399,7 +1404,11 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
                   label: "Allocate",
                   color: "rgb(121, 172, 228)",
                 },
-               
+                {
+                  icon: "far fa-eye",
+                  label: "view",
+                  color: "rgb(121, 172, 228)",
+                },
               ];
             });
 
@@ -1436,7 +1445,9 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
               item.approvar_level_id == 9
                 ? (item.isColorYellow = 1)
                 : (item.isColorBlocked = 0);
-              
+               if (this.tabIndex == 2) {
+                item.actionOptions=[{ icon: 'far fa-eye', label: 'Deallocate',color:'rgb(121, 172, 228)'}];
+               }
             });
 
             this.deallocationListdetails = response.result;
@@ -1538,13 +1549,18 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
       const asset2 = this.form1.newForm.value;
       const asset3 = this.form2.newForm.value;
       
-      console.log( asset2, 'formvalue' ,this.form1.newForm.value )
-     this.hideField = this.form1.newForm.value 
+      console.log( asset2, 'formvalue' ,asset1  , asset3)
+    
+    
       let obj = {
         ...asset1,
         ...asset2,
         ...asset3,
       };
+    
+    console.log(obj , 'objmayur')
+  
+    
       this.apihitting = true;
       this.sweetAlert
         .confirm(`Are you sure you want to Send this request?`)
@@ -1588,7 +1604,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
                 "Allocate asset successfully"
               );
               //  this.router.navigate([`/po/`]);
-
+              window.location.reload();
               // resolve();
             }
           });
@@ -1596,7 +1612,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
       .catch((value) => {});
   }
 
-  editAsset(e) {}
+
   onActionClick(event) {
     this.id = event.rowData.id
     if (event && event.action && event.action.label == "Add") {
@@ -1640,7 +1656,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
              
               }
             )
-            this.form2.newForm.controls["type"].valueChanges.subscribe(
+            this.form2.newForm.controls["allocation_type"].valueChanges.subscribe(
               (val) => {
                 console.log( val, 'value1234')
             if ( val == 1 ) {
@@ -1659,6 +1675,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
              
               }
             )
+           
           }, 20);
 
            
@@ -1728,6 +1745,25 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
 
       setTimeout(() => {
         this.form3.newForm.patchValue(event.rowData);
+        this.form3.newForm.controls["allocation_type"].valueChanges.subscribe(
+          (val) => {
+            console.log( val, 'value1234')
+        if ( val == 2 ) {
+          this.formArrAllocation[
+            _.findIndex(this.formArrAllocation, {
+              control_name: "outsourced_resource",
+            })
+          ].hideField = true;
+         } else {
+          this.formArrAllocation[
+            _.findIndex(this.formArrAllocation, {
+              control_name: "outsourced_resource",
+            })
+          ].hideField = false;
+         }
+         
+          }
+        )
       }, 100);
     }
     else if (event && event.action && event.action.label == "View Inventory") {
@@ -1742,6 +1778,26 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
 
       setTimeout(() => {
         this.form3.newForm.patchValue(event.rowData);
+       
+      }, 100);
+    }
+    else if (event && event.action && event.action.label == "view") {
+      this.view = true;
+      
+      console.log(event.rowData, "roeowowowo");
+      event.rowData = _.omit(event.rowData);
+      for (var key in event.rowData) {
+        event.rowData[key] =
+          event.rowData[key] && event.rowData[key].toString();
+      }
+     
+      console.log(event.rowData, this.form, "hhhhh");
+
+      setTimeout(() => {
+        this.form.newForm.patchValue(event.rowData);
+        this.form1.newForm.patchValue(event.rowData);
+        
+       
       }, 100);
     }
   }
