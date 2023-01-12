@@ -330,7 +330,7 @@ export class AssetsComponent implements OnInit {
       {
         label: "Asset Type",
         placeholder: "Asset Type",
-        control_name: "category_name",
+        control_name: "type",
         inputType: "editor",
         
         field_width: "col-md-3",

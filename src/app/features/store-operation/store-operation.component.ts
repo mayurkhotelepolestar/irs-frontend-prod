@@ -38,7 +38,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
   inventaryList: any = [];
   deallocationColumn : any = [];
   deallocationList: any = [];
-  actionOptions=[{ icon: 'far fa-eye', label: 'Deallocate',color:'rgb(121, 172, 228)'}];
+  // actionOptions=[{ icon: 'far fa-eye', label: 'Deallocate',color:'rgb(121, 172, 228)'}];
   assetDetails: any = [];
   edit: boolean;
   assetDetailsone: any = [];
@@ -968,7 +968,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
       {
         label: "Asset Type",
         placeholder: "Asset Type",
-        control_name: "category_name",
+        control_name: "type",
         inputType: "editor",
         validations: [Validators.required],
         field_width: "col-md-3",
@@ -1152,7 +1152,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
       {
         label: "Status",
         placeholder: "Name",
-        control_name: "use_status",
+        control_name: "status",
         inputType: "editor",
         options: [
           { label: "In Stock", value: "1" },
@@ -1191,7 +1191,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
       {
         label: "Company name",
         placeholder: "Level",
-        control_name: 'company',
+        control_name: 'company_name',
       inputType: 'editor',
       
       
@@ -1383,11 +1383,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
             _.each(response.result, (item) => {
               item["typename"] = item.type == 1 ? "Standard" : "Non-Standard";
               
-                item["working_status"]=item.type==1?"Working":"Non Working";
-                item["warranty_type"]=item.type==1?"AMC":"Manufacture";
-                item["purchase_type"]=item.type==1?"Owned": item.type == 2? "Lease" : item.type == 3? "Rental" : "Subscription";
-                item["status"]=item.type==1?"In Stock":"In Use";
-                item["type"]=item.type==1?"Self":"Outsourced";
+            
                
               item.header_id = item.id;
               item.created_at =
@@ -1412,6 +1408,20 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
                   color: "rgb(121, 172, 228)",
                 },
               ];
+              item["working_status"]=item.type==1?"Working":"Non Working";
+              item["warranty_type"]=item.type==1?"AMC":"Manufacture";
+              item["purchase_type"]=item.type==1?"Owned": item.type == 2? "Lease" : item.type == 3? "Rental" : "Subscription";
+              item["status"]=item.type==1?"In Stock":"In Use";
+              item["type"]=item.type==1?"Self":"Outsourced";
+              this.getMasterDropdown('company').then(data => {
+                data = _.filter(data, item => {
+                  return item.status == 1
+                });
+                this.companyOptions = data;
+                console.log(this.companyOptions , 'company')
+                let indexCompany = _.findIndex(this.formArrAllocation, { control_name: 'company' });
+                this.formArrAllocation[indexCompany]['options'] = data
+              }) 
             });
 
             this.inventaryListdetails = response.result;
@@ -1425,6 +1435,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
   }
   getTableData2(event) {
     return new Promise((resolve, reject) => {
+      return
       this.globalService.getRequestWithParams("asset" , {type : 'approve_deallocation' }  ).subscribe(
         (response: any) => {
           console.log(response, "mayur");
@@ -1436,6 +1447,13 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
           ) {
             _.each(response.result, (item) => {
               item["typename"] = item.type == 1 ? "Standard" : "Non-Standard";
+            
+              
+              item["working_status"]=item.type==1?"Working":"Non Working";
+              item["warranty_type"]=item.type==1?"AMC":"Manufacture";
+              item["purchase_type"]=item.type==1?"Owned": item.type == 2? "Lease" : item.type == 3? "Rental" : "Subscription";
+              item["status"]=item.type==1?"In Stock":"In Use";
+              item["type"]=item.type==1?"Self":"Outsourced";
               item.header_id = item.id;
               item.created_at =
                 item.created_at && moment(item.created_at).format("DD-MM-YYYY");
@@ -1447,9 +1465,9 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
               item.approvar_level_id == 9
                 ? (item.isColorYellow = 1)
                 : (item.isColorBlocked = 0);
-               if (this.tabIndex == 2) {
-                item.actionOptions=[{ icon: 'far fa-eye', label: 'Deallocate',color:'rgb(121, 172, 228)'}];
-               }
+            
+            item.actionOptions=[{ icon: 'far fa-eye', label: 'Deallocate',color:'rgb(121, 172, 228)'}];
+             
             });
 
             this.deallocationListdetails = response.result;
@@ -1482,6 +1500,8 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
             item.approval_status_name=item.status;
             item["typename"]=item.type==1?"Standard":"Non-Standard";
             item.raised_date =item.created_at && moment(item.created_at).format("DD-MMM-YYYY HH:mm:ss");
+
+            item.actionOptions=[{ icon: 'far fa-eye', label: 'Deallocate',color:'rgb(121, 172, 228)'}];
             //item.total_amount=item.price && this.indCur.transform(item.price)          
         });  
         
@@ -1503,7 +1523,8 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
   onCancelClick(e) {
     this.display= false;
     this.deallocation = false ;
-    this.allocationForm = false
+    this.allocationForm = false;
+    this.view= false;
 
   }
   Deallocate(e) {
@@ -1533,7 +1554,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
                   " DeAllocate asset successfully"
                 );
                 //  this.router.navigate([`/po/`]);
-                // window.location.reload();
+                 window.location.reload();
 
                 // resolve();
               }
@@ -1579,7 +1600,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
                   "Allocate asset successfully"
                 );
                 //  this.router.navigate([`/po/`]);
-                // window.location.reload();
+                 window.location.reload();
 
                 // resolve();
               }
@@ -1720,7 +1741,13 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
       this.edit = true;
       this.globalService.getRequestWithParams("asset/" + event.rowData.id ).subscribe(
         (response: any) => {
-          
+          _.each(response.result,item =>{
+            item["working_status"]=item.type==1?"Working":"Non Working";
+            item["warranty_type"]=item.type==1?"AMC":"Manufacture";
+            item["purchase_type"]=item.type==1?"Owned": item.type == 2? "Lease" : item.type == 3? "Rental" : "Subscription";
+            item["status"]=item.type==1?"In Stock":"In Use";
+            item["allocation_type"]=item.type==1?"Self":"Outsourced";
+           }); 
           console.log(event.rowData, "roeowowowo");
           response.result[0] = _.omit(response.result[0]);
           for (var key in response.result[0]) {
@@ -1756,7 +1783,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
         this.form3.newForm.controls["allocation_type"].valueChanges.subscribe(
           (val) => {
             console.log( val, 'value1234')
-        if ( val == 2 ) {
+        if ( val == 1 ) {
           this.formArrAllocation[
             _.findIndex(this.formArrAllocation, {
               control_name: "outsourced_resource",
@@ -1791,23 +1818,33 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
     }
     else if (event && event.action && event.action.label == "view") {
       this.view = true;
-      
-      console.log(event.rowData, "roeowowowo");
-      event.rowData = _.omit(event.rowData);
-      for (var key in event.rowData) {
-        event.rowData[key] =
-          event.rowData[key] && event.rowData[key].toString();
-      }
-     
-      console.log(event.rowData, this.form, "hhhhh");
-
-      setTimeout(() => {
-        this.form.newForm.patchValue(event.rowData);
-        this.form1.newForm.patchValue(event.rowData);
+      this.globalService.getRequestWithParams("asset" , {type : 'inventory' }).subscribe(
+        (response: any) => {
+          _.each(response.result,item =>{
+            item["working_status"]=item.type==1?"Working":"Non Working";
+            item["warranty_type"]=item.type==1?"AMC":"Manufacture";
+            item["purchase_type"]=item.type==1?"Owned": item.type == 2? "Lease" : item.type == 3? "Rental" : "Subscription";
+            item["status"]=item.type==1?"In Stock":"In Use";
+            item["allocation_type"]=item.type==1?"Self":"Outsourced";
+           }); 
+          console.log(event.rowData, "roeowowowo" ,response);
+          event.rowData = _.omit(response.result[0]);
+          for (var key in response.result[0]) {
+            response.result[0][key] =
+            response.result[0][key] && response.result[0][key].toString();
+          }
+         
+          console.log(event.rowData, this.form, "hhhhh");
+    
+          setTimeout(() => {
+            this.form.newForm.patchValue(response.result[0]);
+            this.form1.newForm.patchValue(response.result[0]);
+            
+           
+          }, 100);
         
-       
-      }, 100);
-    }
-  }
+
+        });
+  }}
   onOperationClick(event) {}
 }
