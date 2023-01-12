@@ -32,6 +32,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
   formArr4: any = [];
   formArr5: any = [];
   formArr6: any = [];
+  venderData : any;
   formArrAllocation: any = [];
   assetList: any = [];
   inventaryList: any = [];
@@ -479,6 +480,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
         validations: [Validators.required],
         field_width: "col-md-3",
       },
+     
       {
         label: "Manufacturer",
         placeholder: "Manufacturer",
@@ -1553,13 +1555,14 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
     
     
       let obj = {
+        ...this.venderData,
         ...asset1,
         ...asset2,
         ...asset3,
       };
-    
-    console.log(obj , 'objmayur')
-  
+     
+    console.log(obj , 'objmayur' , this.venderData)
+   
     
       this.apihitting = true;
       this.sweetAlert
@@ -1621,8 +1624,13 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
     
       this.globalService.getRequestWithParams("asset/new/" + event.rowData.id  ).subscribe(
         (response: any) => {
+          var key = "vendor";
+          var obj = {}
+          obj[key] = response.result[0].vendor.toString();
+          this.venderData = obj
+          //  this.venderData = 'vendor' + ':' + response.result[0].vendor
           
-          console.log(event.rowData, "roeowowowo");
+          console.log(event.rowData, "roeowowowo" , this.venderData);
           console.log(response.result, "mayur1234567" , response.result[0]);
           response.result[0] = _.omit(response.result[0]);
           for (let key in response.result[0]) {
@@ -1630,8 +1638,8 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
            response.result[0][key]  && response.result[0][key].toString();
           }
           console.log(event.rowData, this.form, "hhhhh");
-          console.log(response, "mayur1234567" , response.result[0]);
-    
+          console.log(response, "mayur1234567" , response.result[0] , this.form.newform);
+              
           setTimeout(() => {
             console.log(response.result[0] , 'dlf')
             this.form.newForm.patchValue(response.result[0]);
