@@ -164,13 +164,13 @@ export class LayoutComponent implements OnInit, AfterViewInit{
     },
     {
       module_name: 'Store',
-      icon: 'fa fa-sitemap',
+      icon: 'fa fa-suitcase',
       access_roles: ['ADMIN','IT_HELPDESK'],
       routerLink: '/store-operation'
     },
     {
       module_name: 'Assets',
-       icon: 'fas fa-sitemap',
+       icon: 'fa fa-folder-open',
      access_roles: ['ADMIN'],
        routerLink: '/assets'
      }
