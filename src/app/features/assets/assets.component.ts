@@ -903,7 +903,7 @@ export class AssetsComponent implements OnInit {
                 : (item.isColorBlocked = 0);
               item.actionOptions = [
                 {
-                  icon: "fa fa-plus-circle",
+                  icon: "far fa-eye",
                   label: "View",
                   color: "rgb(121, 172, 228)",
                 },
@@ -946,7 +946,7 @@ export class AssetsComponent implements OnInit {
                 : (item.isColorBlocked = 0);
               item.actionOptions = [
                 {
-                  icon: "fa fa-plus-circle",
+                  icon: "far fa-eye",
                   label: "View",
                   color: "rgb(121, 172, 228)",
                 },
@@ -1178,7 +1178,7 @@ export class AssetsComponent implements OnInit {
             this.form.newForm.patchValue(response.result[0]);
             this.form1.newForm.patchValue(response.result[0]);
             this.form2.newForm.patchValue(response.result[0]);
-          }, 20);
+          }, 2);
         } ) }
   }
   raiseRequest(event) {
