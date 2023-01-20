@@ -44,7 +44,11 @@ export class AssetsComponent implements OnInit {
   formArr2: any = [];
   id : any;
   formArr3: any = [];
+  formArr4: any = [];
+  formArr5: any = [];
+  formArr6: any = [];
   assetDetails: any = [];
+  companyOptions: any = [];
   allocationDetails: any;
   deallocationData: any;
   assetMaster: any;
@@ -92,7 +96,20 @@ export class AssetsComponent implements OnInit {
       },
     ];
   }
-
+  getMasterDropdown(master) {
+    return new Promise((resolve, reject) => {
+      this.masterService.getMaster(master).then(
+        (res: any) => {
+          resolve(res)
+          console.log(res , 'ressssssssssssss')
+        }
+      ).catch(
+        (err) => {
+          reject()
+        }
+      )
+    })
+  }
   getColumns() {
     this.allocationColumn = [
       // {
@@ -103,8 +120,29 @@ export class AssetsComponent implements OnInit {
       //   filterKey: 'name',
       // },
       {
+        label: "Asset Name",
+        columnKeyLabel: "name",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Type",
+        columnKeyLabel: "type",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
         label: "Order Id",
         columnKeyLabel: "order_id",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Allocated to",
+        columnKeyLabel: "allocated_to",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
@@ -119,6 +157,13 @@ export class AssetsComponent implements OnInit {
       {
         label: "Model Number",
         columnKeyLabel: "model_number",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Purchase Date",
+        columnKeyLabel: "purchase_date",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
@@ -169,8 +214,29 @@ export class AssetsComponent implements OnInit {
       //   filterKey: 'name',
       // },
       {
+        label: "Asset Name",
+        columnKeyLabel: "name",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Type",
+        columnKeyLabel: "type",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
         label: "Order Id",
         columnKeyLabel: "order_id",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Insured By",
+        columnKeyLabel: "insured_by",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
@@ -183,19 +249,20 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
       {
+        label: "Purchase Date",
+        columnKeyLabel: "purchase_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
         label: "Model Number",
         columnKeyLabel: "model_number",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
       },
-      {
-        label: "Insured By",
-        columnKeyLabel: "insured_by",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
+     
       {
         label: "Insured From",
         columnKeyLabel: "insured_from",
@@ -235,6 +302,20 @@ export class AssetsComponent implements OnInit {
       //   filterKey: 'name',
       // },
       {
+        label: "Asset Name",
+        columnKeyLabel: "name",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Type",
+        columnKeyLabel: "type",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
         label: "Order Id",
         columnKeyLabel: "order_id",
         columnKeyId: "value",
@@ -251,6 +332,13 @@ export class AssetsComponent implements OnInit {
       {
         label: "Model Number",
         columnKeyLabel: "model_number",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Purchase Date",
+        columnKeyLabel: "purchase_date",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
@@ -328,11 +416,359 @@ export class AssetsComponent implements OnInit {
       //   field_width: 'col-md-3'
       // },
       {
+        label: "Asset Name",
+        placeholder: "Asset Name",
+        control_name: "name",
+        inputType: "input",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Asset Type",
+        placeholder: "Asset Type",
+        control_name: "type",
+        inputType: "input",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+     
+      {
+        label: "Manufacturer",
+        placeholder: "Manufacturer",
+        control_name: "manufacturer",
+        inputType: "input",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Model Number",
+        placeholder: "Model Number",
+        control_name: "model_number",
+        inputType: "input",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Serial No",
+        placeholder: "Serial Number",
+        control_name: "serial_number",
+        inputType: "input",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Key Confuguration",
+        placeholder: "Key Configuration",
+        control_name: "configs",
+        inputType: "input",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "Date of Purchase",
+        placeholder: "End of life date",
+        control_name: "purchase_date",
+        inputType: "datepicker",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "Working Status",
+        placeholder: "Level",
+        control_name: "working_status",
+        inputType: "single-select",
+        options: [
+          { label: "Working", value: "1" },
+          { label: "Not Working", value: "2" },
+        ],
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "End of Life Date",
+        placeholder: "End of life date",
+        control_name: "eol_date",
+        inputType: "datepicker",
+        validations: [Validators.required],
+
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "Residue Value",
+        placeholder: "Level",
+        control_name: "residue_value",
+        inputType: "input",
+
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "Purchase Type",
+        placeholder: "Level",
+        control_name: "purchase_type",
+        inputType: "single-select",
+        options: [
+          { label: "Owned", value: "1" },
+          { label: "Lease", value: "2" },
+          { label: "Rental", value: "3" },
+          { label: "Subscription", value: "4" },
+        ],
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Insured By",
+        placeholder: "Level",
+        control_name: "insured_by",
+        inputType: "input",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Insured From",
+        placeholder: "Role",
+        control_name: "insured_from",
+        inputType: "datepicker",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Insured to",
+        placeholder: "Level",
+        control_name: "insured_to",
+        inputType: "datepicker",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+    ]),
+    (this.formArr2 = [
+      {
+        label: "Supplier Name",
+        placeholder: "Name",
+        control_name: "vendor_name",
+        inputType: "input",
+      
+     
+        // validations: [Validators.required, Validators.maxLength(100)],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Waranty Type",
+        placeholder: "Name",
+        control_name: "warranty_type",
+        inputType: "single-select",
+
+        options: [
+          { label: "AMC", value: "1" },
+          { label: "Manufacture", value: "2" },
+        ],
+        // validations: [Validators.required, Validators.maxLength(100)],
+        field_width: "col-md-3",
+      },
+      {
+        label: "AMC vendor",
+        placeholder: "Name",
+        control_name: "amc_vendor",
+        inputType: "input",
+         hideField : false ,
+        // validations: [Validators.required, Validators.maxLength(100)],
+        field_width: "col-md-3",
+      },
+      {
+        label: "AMC Expiry date",
+        placeholder: "Name",
+        control_name: "warranty_expiry_date",
+        inputType:"datepicker",
+        
+        // validations: [Validators.required, Validators.maxLength(100)],
+        field_width: "col-md-3",
+      },
+  
+      {
+        label: "Order ID",
+        placeholder: "Name",
+        control_name: "order_id",
+        inputType: "input",
+
+        // validations: [Validators.required, Validators.maxLength(100)],
+        field_width: "col-md-3",
+      }
+      
+    ]),
+    (this.formArr3 = [
+      // {
+      //   label: 'Employee ID',
+      //   placeholder: 'Employee ID',
+      //   control_name: 'empid',
+      //   inputType: 'input',
+      //   initial_value: null,
+      //   validations: [Validators.required, Validators.maxLength(100)],
+      //   field_width: 'col-md-3'
+      // },
+      {
+        label: "Status",
+        placeholder: "Name",
+        control_name: "status",
+        inputType: "single-select",
+        options: [
+          { label: "In Stock", value: "1" },
+          { label: "In Use", value: "2" },
+        ],
+        validations: [Validators.required, Validators.maxLength(100)],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Allocated to",
+        placeholder: "Email",
+        control_name: "allocated_to",
+        inputType: "input",
+
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Employee Id",
+        placeholder: "Employee ID",
+        control_name: "employee_id",
+        inputType: "number",
+
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "User email Id",
+        placeholder: "Email",
+        control_name: "employee_email",
+        inputType: "input",
+
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: 'Company',
+        placeholder: 'Company',
+        control_name: 'company',
+        inputType: 'single-select',
+        options: [],
+        validations: [Validators.required],
+        field_width: 'col-md-3'
+      },
+
+      {
+        label: "Deparment",
+        placeholder: "Level",
+        control_name: "department",
+        inputType: "input",
+
+        validations: [
+          Validators.required,
+          Validators.min(1),
+          Validators.max(10),
+        ],
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "Allocation type",
+        placeholder: "Level",
+        control_name: "allocation_type",
+        inputType: "single-select",
+        options: [
+          { label: "Self", value: "1" },
+          { label: "Outsourced", value: "2" },
+        ],
+        validations: [
+          Validators.required,
+          Validators.min(1),
+          Validators.max(10),
+        ],
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "Outsourced Resourse",
+        placeholder: "Level",
+        control_name: "outsourced_resource",
+        inputType: "input",
+    
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "Allocation",
+        placeholder: "Level",
+        control_name: "date",
+        inputType: "datepicker",
+        validations: [
+          Validators.required,
+          Validators.min(1),
+          Validators.max(10),
+        ],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Asset Location",
+        placeholder: "Level",
+        control_name: "asset_location",
+        inputType: "input",
+
+        validations: [
+          Validators.required,
+          Validators.min(1),
+          Validators.max(50),
+        ],
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "Main location",
+        placeholder: "Level",
+        control_name: "main_location",
+        inputType: "input",
+
+        validations: [
+          Validators.required,
+          Validators.min(1),
+          Validators.max(50),
+        ],
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "Sub Location",
+        placeholder: "Level",
+        control_name: "sub_location",
+        inputType: "input",
+
+        validations: [
+          Validators.required,
+          Validators.min(1),
+          Validators.max(50),
+        ],
+        field_width: "col-md-3",
+      },
+    ]);
+    (this.formArr4 = [
+      // {
+      //   label: 'Employee ID',
+      //   placeholder: 'Employee ID',
+      //   control_name: 'empid',
+      //   inputType: 'input',
+      //   initial_value: null,
+      //   validations: [Validators.required, Validators.maxLength(100)],
+      //   field_width: 'col-md-3'
+      // },
+      {
         label: "Asset Type",
         placeholder: "Asset Type",
         control_name: "type",
         inputType: "editor",
-        
+        validations: [Validators.required],
         field_width: "col-md-3",
       },
       {
@@ -340,7 +776,7 @@ export class AssetsComponent implements OnInit {
         placeholder: "Manufacturer",
         control_name: "manufacturer",
         inputType: "editor",
-    
+        validations: [Validators.required],
         field_width: "col-md-3",
       },
       {
@@ -348,7 +784,7 @@ export class AssetsComponent implements OnInit {
         placeholder: "Model Number",
         control_name: "model_number",
         inputType: "editor",
-       
+        validations: [Validators.required],
         field_width: "col-md-3",
       },
       {
@@ -356,7 +792,7 @@ export class AssetsComponent implements OnInit {
         placeholder: "Serial Number",
         control_name: "serial_number",
         inputType: "editor",
-       
+        validations: [Validators.required],
         field_width: "col-md-3",
       },
       {
@@ -364,7 +800,7 @@ export class AssetsComponent implements OnInit {
         placeholder: "Key Configuration",
         control_name: "configs",
         inputType: "editor",
-     
+        validations: [Validators.required],
         field_width: "col-md-3",
       },
 
@@ -373,7 +809,7 @@ export class AssetsComponent implements OnInit {
         placeholder: "End of life date",
         control_name: "purchase_date",
         inputType: "editor",
-       
+        validations: [Validators.required],
         field_width: "col-md-3",
       },
 
@@ -386,7 +822,7 @@ export class AssetsComponent implements OnInit {
           { label: "Working", value: "1" },
           { label: "Not Working", value: "2" },
         ],
-    
+        validations: [Validators.required],
         field_width: "col-md-3",
       },
 
@@ -395,7 +831,7 @@ export class AssetsComponent implements OnInit {
         placeholder: "End of life date",
         control_name: "eol_date",
         inputType: "editor",
-       
+        validations: [Validators.required],
 
         field_width: "col-md-3",
       },
@@ -406,7 +842,7 @@ export class AssetsComponent implements OnInit {
         control_name: "residue_value",
         inputType: "editor",
 
-      
+        validations: [Validators.required],
         field_width: "col-md-3",
       },
 
@@ -421,7 +857,7 @@ export class AssetsComponent implements OnInit {
           { label: "Rental", value: "3" },
           { label: "Subscription", value: "4" },
         ],
-       
+        validations: [Validators.required],
         field_width: "col-md-3",
       },
       {
@@ -429,7 +865,7 @@ export class AssetsComponent implements OnInit {
         placeholder: "Level",
         control_name: "insured_by",
         inputType: "editor",
-       
+        validations: [Validators.required],
         field_width: "col-md-3",
       },
       {
@@ -437,7 +873,7 @@ export class AssetsComponent implements OnInit {
         placeholder: "Role",
         control_name: "insured_from",
         inputType: "editor",
-   
+        validations: [Validators.required],
         field_width: "col-md-3",
       },
       {
@@ -446,18 +882,18 @@ export class AssetsComponent implements OnInit {
         control_name: "insured_to",
         inputType: "editor",
 
-     
+        validations: [Validators.required, Validators.maxLength(100)],
         field_width: "col-md-3",
       },
     ]),
-    (this.formArr2 = [
+    (this.formArr5 = [
       {
         label: "Supplier Name",
         placeholder: "Name",
         control_name: "vendor_name",
         inputType: "editor",
       
-       
+        validations: [Validators.required, Validators.maxLength(100)],
         field_width: "col-md-3",
       },
       {
@@ -470,7 +906,7 @@ export class AssetsComponent implements OnInit {
           { label: "AMC", value: "1" },
           { label: "Manufacture", value: "2" },
         ],
-   
+        validations: [Validators.required, Validators.maxLength(100)],
         field_width: "col-md-3",
       },
       {
@@ -479,7 +915,7 @@ export class AssetsComponent implements OnInit {
         control_name: "amc_vendor",
         inputType: "editor",
 
-     
+        validations: [Validators.required, Validators.maxLength(100)],
         field_width: "col-md-3",
       },
       {
@@ -488,7 +924,7 @@ export class AssetsComponent implements OnInit {
         control_name: "warranty_expiry_date",
         inputType: "editor",
 
-       
+        validations: [Validators.required, Validators.maxLength(100)],
         field_width: "col-md-3",
       },
       {
@@ -497,11 +933,11 @@ export class AssetsComponent implements OnInit {
         control_name: "order_id",
         inputType: "editor",
 
-        
+        validations: [Validators.required, Validators.maxLength(100)],
         field_width: "col-md-3",
       }
     ]),
-    (this.formArr3 = [
+    (this.formArr6 = [
       // {
       //   label: 'Employee ID',
       //   placeholder: 'Employee ID',
@@ -520,7 +956,7 @@ export class AssetsComponent implements OnInit {
           { label: "In Stock", value: "1" },
           { label: "In Use", value: "2" },
         ],
-        
+        validations: [Validators.required, Validators.maxLength(100)],
         field_width: "col-md-3",
       },
       {
@@ -529,7 +965,7 @@ export class AssetsComponent implements OnInit {
         control_name: "allocated_to",
         inputType: "editor",
 
-       
+        validations: [Validators.required],
         field_width: "col-md-3",
       },
       {
@@ -538,7 +974,7 @@ export class AssetsComponent implements OnInit {
         control_name: "employee_id",
         inputType: "editor",
 
-        
+        validations: [Validators.required],
         field_width: "col-md-3",
       },
       {
@@ -547,7 +983,7 @@ export class AssetsComponent implements OnInit {
         control_name: "employee_email",
         inputType: "editor",
 
-        
+        validations: [Validators.required],
         field_width: "col-md-3",
       },
       {
@@ -555,7 +991,14 @@ export class AssetsComponent implements OnInit {
         placeholder: "Level",
         control_name: 'company_name',
       inputType: 'editor',
-     
+      
+      
+
+        validations: [
+          Validators.required,
+          Validators.min(1),
+          Validators.max(10),
+        ],
         field_width: "col-md-3",
       },
 
@@ -565,7 +1008,11 @@ export class AssetsComponent implements OnInit {
         control_name: "department",
         inputType: "editor",
 
-       
+        validations: [
+          Validators.required,
+          Validators.min(1),
+          Validators.max(10),
+        ],
         field_width: "col-md-3",
       },
 
@@ -578,7 +1025,11 @@ export class AssetsComponent implements OnInit {
           { label: "Self", value: "1" },
           { label: "Outsourced", value: "2" },
         ],
-   
+        validations: [
+          Validators.required,
+          Validators.min(1),
+          Validators.max(10),
+        ],
         field_width: "col-md-3",
       },
 
@@ -587,7 +1038,11 @@ export class AssetsComponent implements OnInit {
         placeholder: "Level",
         control_name: "outsourced_resource",
         inputType: "editor",
-     
+        validations: [
+          Validators.required,
+          Validators.min(1),
+          Validators.max(10),
+        ],
         field_width: "col-md-3",
       },
 
@@ -596,7 +1051,11 @@ export class AssetsComponent implements OnInit {
         placeholder: "Level",
         control_name: "date",
         inputType: "editor",
-      
+        validations: [
+          Validators.required,
+          Validators.min(1),
+          Validators.max(10),
+        ],
         field_width: "col-md-3",
       },
       {
@@ -605,7 +1064,11 @@ export class AssetsComponent implements OnInit {
         control_name: "asset_location",
         inputType: "editor",
 
-      
+        validations: [
+          Validators.required,
+          Validators.min(1),
+          Validators.max(50),
+        ],
         field_width: "col-md-3",
       },
 
@@ -615,7 +1078,11 @@ export class AssetsComponent implements OnInit {
         control_name: "main_location",
         inputType: "editor",
 
-      
+        validations: [
+          Validators.required,
+          Validators.min(1),
+          Validators.max(50),
+        ],
         field_width: "col-md-3",
       },
 
@@ -625,7 +1092,11 @@ export class AssetsComponent implements OnInit {
         control_name: "sub_location",
         inputType: "editor",
 
-       
+        validations: [
+          Validators.required,
+          Validators.min(1),
+          Validators.max(50),
+        ],
         field_width: "col-md-3",
       },
     ]);
@@ -823,6 +1294,15 @@ export class AssetsComponent implements OnInit {
                 },
                
               ];
+              this.getMasterDropdown('company').then(data => {
+                data = _.filter(data, item => {
+                  return item.status == 1
+                });
+                this.companyOptions = data;
+                console.log(this.companyOptions , 'company')
+                let indexCompany = _.findIndex(this.formArr3, { control_name: 'company' });
+                this.formArr3[indexCompany]['options'] = data
+              })
             });
 
             this.allocationDetails = response.result;
@@ -1081,11 +1561,11 @@ export class AssetsComponent implements OnInit {
             console.log(response, "mayur");
             if(response && response.sc==1 && response.result && response.result.length){ 
               _.each(response.result,item =>{
-                item["working_status"]=item.type==1?"Working":"Non Working";
-                item["warranty_type"]=item.type==1?"AMC":"Manufacture";
-                item["purchase_type"]=item.type==1?"Owned": item.type == 2? "Lease" : item.type == 3? "Rental" : "Subscription";
-                item["status"]=item.type==1?"In Stock":"In Use";
-                item["allocation_type"]=item.type==1?"Self":"Outsourced";
+                // item["working_status"]=item.type==1?"Working":"Non Working";
+                // item["warranty_type"]=item.type==1?"AMC":"Manufacture";
+                // item["purchase_type"]=item.type==1?"Owned": item.type == 2? "Lease" : item.type == 3? "Rental" : "Subscription";
+                // item["status"]=item.type==1?"In Stock":"In Use";
+                // item["allocation_type"]=item.type==1?"Self":"Outsourced";
                });  
             
             
@@ -1102,6 +1582,44 @@ export class AssetsComponent implements OnInit {
               this.form.newForm.patchValue(response.result[0]);
               this.form1.newForm.patchValue(response.result[0]);
               this.form2.newForm.patchValue(response.result[0]);
+              this.form1.newForm.controls["warranty_type"].valueChanges.subscribe(
+                (val) => {
+                  console.log( val, 'value1234')
+              if ( val == 2 ) {
+                this.formArr2[
+                  _.findIndex(this.formArr2, {
+                    control_name: "amc_vendor",
+                  })
+                ].hideField = true;
+               } else {
+                this.formArr2[
+                  _.findIndex(this.formArr2, {
+                    control_name: "amc_vendor",
+                  })
+                ].hideField = false;
+               }
+               
+                }
+              )
+              this.form2.newForm.controls["allocation_type"].valueChanges.subscribe(
+                (val) => {
+                  console.log( val, 'value1234')
+              if ( val == 1 ) {
+                this.formArr3[
+                  _.findIndex(this.formArr3, {
+                    control_name: "outsourced_resource",
+                  })
+                ].hideField = true;
+               } else {
+                this.formArr3[
+                  _.findIndex(this.formArr3, {
+                    control_name: "outsourced_resource",
+                  })
+                ].hideField = false;
+               }
+               
+                }
+              )
             }, 20);
   
         },

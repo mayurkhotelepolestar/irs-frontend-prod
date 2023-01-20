@@ -135,33 +135,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
       )
     })
   }
-  formFieldDropdownArray = [    
-    
-    {
-      label: 'Asset Type',
-      placeholder: 'Request ID',
-      control_name: 'asset_type',
-      inputType: 'input',
-      validations: [],
-      field_width: 'col-md-3'
-    },   
-    {
-      label: 'Employee Email',
-      placeholder: 'Request ID',
-      control_name: 'employee_email',
-      inputType: 'input',
-      validations: [],
-      field_width: 'col-md-3'
-    },   
-    {
-      label: 'Employee Id',
-      placeholder: 'Request ID',
-      control_name: 'employee_id',
-      inputType: 'input',
-      validations: [],
-      field_width: 'col-md-3'
-    }, 
-   
+  formFieldDropdownArray = [  
     {
       label: 'Allocated to',
       placeholder: 'Request ID',
@@ -170,6 +144,34 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
       validations: [],
       field_width: 'col-md-3'
     },    
+    
+    {
+      label: 'Asset Type',
+      placeholder: 'Request ID',
+      control_name: 'asset_type',
+      inputType: 'input',
+      validations: [],
+      field_width: 'col-md-3'
+    },  
+    {
+      label: 'Employee Id',
+      placeholder: 'Request ID',
+      control_name: 'employee_id',
+      inputType: 'input',
+      validations: [],
+      field_width: 'col-md-3'
+    },  
+    {
+      label: 'Employee Email',
+      placeholder: 'Request ID',
+      control_name: 'employee_email',
+      inputType: 'input',
+      validations: [],
+      field_width: 'col-md-3'
+    },   
+    
+   
+    
    
     // {
     //   label: 'Approved by',
@@ -336,6 +338,20 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
       //   filterKey: 'name',
       // },
       {
+        label: "Asset Name",
+        columnKeyLabel: "name",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Asset Type",
+        columnKeyLabel: "type",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
         label: "Order Id",
         columnKeyLabel: "order_id",
         columnKeyId: "value",
@@ -472,6 +488,14 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
       //   validations: [Validators.required, Validators.maxLength(100)],
       //   field_width: 'col-md-3'
       // },
+      {
+        label: "Asset Name",
+        placeholder: "Asset Name",
+        control_name: "name",
+        inputType: "input",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
       {
         label: "Asset Type",
         placeholder: "Asset Type",
@@ -1484,7 +1508,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
     const obj=this.dropdownForm.newForm.value;
     const filtereddata = {}
     for (const [key, value] of Object.entries(obj)) {
-      if ( value != null) {
+      if ( value != null && value != '') {
         filtereddata[key] = value;
       }
      }
@@ -1770,36 +1794,36 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
       );
     }else if (event && event.action && event.action.label == "Allocate") {
       this.allocationForm = true;
-      console.log(event.rowData, "roeowowowo");
-      event.rowData = _.omit(event.rowData);
-      for (var key in event.rowData) {
-        event.rowData[key] =
-          event.rowData[key] && event.rowData[key].toString();
-      }
-      console.log(event.rowData, this.form, "hhhhh");
+      // console.log(event.rowData, "roeowowowo");
+      // event.rowData = _.omit(event.rowData);
+      // for (var key in event.rowData) {
+      //   event.rowData[key] =
+      //     event.rowData[key] && event.rowData[key].toString();
+      // }
+      // console.log(event.rowData, this.form, "hhhhh");
 
-      setTimeout(() => {
-        this.form3.newForm.patchValue(event.rowData);
-        this.form3.newForm.controls["allocation_type"].valueChanges.subscribe(
-          (val) => {
-            console.log( val, 'value1234')
-        if ( val == 1 ) {
-          this.formArrAllocation[
-            _.findIndex(this.formArrAllocation, {
-              control_name: "outsourced_resource",
-            })
-          ].hideField = true;
-         } else {
-          this.formArrAllocation[
-            _.findIndex(this.formArrAllocation, {
-              control_name: "outsourced_resource",
-            })
-          ].hideField = false;
-         }
+      // setTimeout(() => {
+      //   this.form3.newForm.patchValue(event.rowData);
+      //   this.form3.newForm.controls["allocation_type"].valueChanges.subscribe(
+      //     (val) => {
+      //       console.log( val, 'value1234')
+      //   if ( val == 1 ) {
+      //     this.formArrAllocation[
+      //       _.findIndex(this.formArrAllocation, {
+      //         control_name: "outsourced_resource",
+      //       })
+      //     ].hideField = true;
+      //    } else {
+      //     this.formArrAllocation[
+      //       _.findIndex(this.formArrAllocation, {
+      //         control_name: "outsourced_resource",
+      //       })
+      //     ].hideField = false;
+      //    }
          
-          }
-        )
-      }, 100);
+      //     }
+      //   )
+      // }, 100);
     }
     else if (event && event.action && event.action.label == "View Inventory") {
       this.allocationForm = true;
