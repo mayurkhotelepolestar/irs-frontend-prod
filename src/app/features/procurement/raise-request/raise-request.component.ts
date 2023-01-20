@@ -3657,7 +3657,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                         obj["7Total Cost"] = item.price ? item.price : 0;
                         (obj["delivery_remark"] = item.delivery_remark),
                           (obj["eckbox"] = item.confirmed_at),
-                          (obj["delivered_at"] = item.delivered_at),
+                          obj["delivered_at"] = item.delivered_at && moment(item.delivered_at).format("DD-MM-YYYY"),
                           console.log("price iss iss2", item.price);
 
                         if (this.userRole == "CFO" || this.userRole == "GCFO")
@@ -5153,7 +5153,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.isSuspendRequest) {
       this.router.navigate([`/deactivate-request`]);
     } else if (this.isDeliveryView) {
-      this.router.navigate([`/delivery-confirmation`]);
+      this.router.navigate([`/delivery-confirmation`]); }
+      else if (this.isDeliveryRequest) {
+        this.router.navigate([`/delivery-confirmation`]);
     } else this.router.navigate([`/procurement`]);
   }
   onCancelClick1() {
