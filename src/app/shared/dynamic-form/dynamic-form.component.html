@@ -13,12 +13,12 @@
           <input type="{{field.inputType == 'input' ? 'text' : field.inputType}}"
             formControlName="{{field.control_name}}" mask="{{field?.mask}}" [dropSpecialCharacters]="field?.dropSpecialChar"
             [patterns]="field?.patterns"  *ngIf="field?.patterns"   
-            onfocus="this.removeAttribute('readonly');" readonly 
+            onfocus="this.removeAttribute('readonly');" 
             (keydown.space)="field.inputType == 'password' ? $event.preventDefault() : ''">
 
           <input type="{{field.inputType == 'input' ? 'text' : field.inputType}}"
             formControlName="{{field.control_name}}" 
-            onfocus="this.removeAttribute('readonly');" readonly [disabled]="disabled" 
+            onfocus="this.removeAttribute('readonly');"  
             (keydown.space)="field.inputType == 'password' ? $event.preventDefault() : ''" mask="{{field?.mask}}"
             [dropSpecialCharacters]="field?.dropSpecialChar"
             *ngIf="!field?.patterns && (field.inputType == 'password' || field.inputType == 'input')" [placeholder]="field?.control_name=='emailid'?field?.placeholder:''">

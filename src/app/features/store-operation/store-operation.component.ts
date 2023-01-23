@@ -273,10 +273,11 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
   getColumns() {
     this.assetList = [
       {
-        label: "Order ID",
-        columnKeyLabel: "order_id",
+        label: "Asset Name",
+        columnKeyLabel: "name",
+        columnKeyId: "value",
         filterType: "input",
-        filterKey: "searchorderid",
+        filterKey: "name",
       },
       {
         label: "Asset Type",
@@ -285,11 +286,13 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
         filterKey: "searchorderid",
       },
       {
-        label: "Subcategory",
-        columnKeyLabel: "subcategory_name",
+        label: "Order ID",
+        columnKeyLabel: "order_id",
         filterType: "input",
-        filterKey: "searchname",
+        filterKey: "searchorderid",
       },
+      
+    
       {
         label: "Vendor",
         columnKeyLabel: "vendor_name",
@@ -417,6 +420,27 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
       //   filterType: 'input',
       //   filterKey: 'name',
       // },
+      {
+        label: "Asset Name",
+        columnKeyLabel: "name",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Asset Type",
+        columnKeyLabel: "type",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Allocated to",
+        columnKeyLabel: "allocated_to",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
       {
         label: "Order Id",
         columnKeyLabel: "order_id",

@@ -37,6 +37,8 @@ export class AssetsComponent implements OnInit {
   @ViewChild("form2") form2: any;
   formArrAllocation: any = [];
   display: boolean;
+  assetAllocation: boolean;
+  deallocation: boolean;
   deAllocation: boolean;
   retired: boolean;
   tabledataAll: any;
@@ -1383,10 +1385,20 @@ export class AssetsComponent implements OnInit {
                 : (item.isColorBlocked = 0);
               item.actionOptions = [
                 {
-                  icon: "far fa-eye",
-                  label: "View",
-                  color: "rgb(121, 172, 228)",
+                  icon: "fa fa-check-circle",
+                  label: "Allocate",
+                  color: "#94d3ac",
                 },
+                {
+                  icon: "fa fa-times-circle",
+                  label: "Deallocate",
+                  color: "#e89da2",
+                },
+                // {
+                //   icon: "far fa-eye",
+                //   label: "View",
+                //   color: "rgb(121, 172, 228)",
+                // },
                
               ];
             });
@@ -1490,6 +1502,7 @@ export class AssetsComponent implements OnInit {
         ...asset2,
         ...asset3,
       };
+      
       this.apihitting = true;
       this.sweetAlert
         .confirm(`Are you sure you want to Send this request?`)
@@ -1550,6 +1563,78 @@ export class AssetsComponent implements OnInit {
         .catch((value) => {});
     }
   }
+  Deallocate(e) {
+
+    // this.assetDetails = this.form.newForm && this.form.newForm.value;
+    const asset1 = this.form.newForm.value;
+    const asset2 = this.form1.newForm.value;
+    const asset3 = this.form2.newForm.value;
+
+    let obj = {
+      ...asset1,
+      ...asset2,
+      ...asset3,
+    };
+    this.apihitting = true;
+    this.sweetAlert
+      .confirm(`Are you sure you want to Send this request?`)
+      .then((value) => {
+        // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
+        this.globalService
+          .putRequest("asset/" + this.id + '/deallocate' , obj)
+          .subscribe((response: any) => {
+            if (response && response.sc == 1) {
+              this.apihitting = false;
+              this.toaster.showToaster(
+                "success",
+                " DeAllocate asset successfully"
+              );
+              //  this.router.navigate([`/po/`]);
+               window.location.reload();
+
+              // resolve();
+            }
+          });
+      })
+      .catch((value) => {});
+  
+}
+
+allocateAssetMaster(e) {
+  this.assetDetails = this.form.newForm && this.form.newForm.value;
+  const asset1 = this.form.newForm.value;
+  const asset2 = this.form1.newForm.value;
+  const asset3 = this.form2.newForm.value;
+
+  let obj = {
+    ...asset1,
+    ...asset2,
+    ...asset3,
+  };
+    console.log(obj , 'objectcheck')
+    
+  this.apihitting = true;
+  this.sweetAlert
+    .confirm(`Are you sure you want to Send this request?`)
+    .then((value) => {
+      // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
+      this.globalService
+        .postRequest("asset/" + this.id + '/allocate', obj)
+        .subscribe((response: any) => {
+          if (response && response.sc == 1) {
+            this.apihitting = false;
+            this.toaster.showToaster(
+              "success",
+              "Allocate asset successfully"
+            );
+            //  this.router.navigate([`/po/`]);
+            window.location.reload();
+            // resolve();
+          }
+        });
+    })
+    .catch((value) => {});
+}
   onActionClick(event) {
     console.log("event iss", event.rowData);
          this.id = event.rowData.id
@@ -1627,7 +1712,113 @@ export class AssetsComponent implements OnInit {
         );
       
     }
+    if (event && event.action && event.action.label == "Allocate") {
+      this.assetAllocation = true;
+
+        this.globalService.getRequestWithParams("asset/" + event.rowData.id ).subscribe(
+          (response: any ,) => {
+            console.log(response, "mayur");
+            if(response && response.sc==1 && response.result && response.result.length){ 
+              _.each(response.result,item =>{
+                // item["working_status"]=item.type==1?"Working":"Non Working";
+                // item["warranty_type"]=item.type==1?"AMC":"Manufacture";
+                // item["purchase_type"]=item.type==1?"Owned": item.type == 2? "Lease" : item.type == 3? "Rental" : "Subscription";
+                // item["status"]=item.type==1?"In Stock":"In Use";
+                // item["allocation_type"]=item.type==1?"Self":"Outsourced";
+               });  
+            
+            
+            }
+            console.log(event.rowData, "roeowowowo");
+            response.result[0] = _.omit(response.result[0]);
+            for (var key in response.result[0]) {
+              response.result[0][key] =
+              response.result[0][key] && response.result[0][key].toString();
+            }
+            console.log(event.rowData, this.form, "hhhhh");
+      
+            setTimeout(() => {
+              this.form.newForm.patchValue(response.result[0]);
+              this.form1.newForm.patchValue(response.result[0]);
+              this.form2.newForm.patchValue(response.result[0]);
+              this.form1.newForm.controls["warranty_type"].valueChanges.subscribe(
+                (val) => {
+                  console.log( val, 'value1234')
+              if ( val == 2 ) {
+                this.formArr2[
+                  _.findIndex(this.formArr2, {
+                    control_name: "amc_vendor",
+                  })
+                ].hideField = true;
+               } else {
+                this.formArr2[
+                  _.findIndex(this.formArr2, {
+                    control_name: "amc_vendor",
+                  })
+                ].hideField = false;
+               }
+               
+                }
+              )
+              this.form2.newForm.controls["allocation_type"].valueChanges.subscribe(
+                (val) => {
+                  console.log( val, 'value1234')
+              if ( val == 1 ) {
+                this.formArr3[
+                  _.findIndex(this.formArr3, {
+                    control_name: "outsourced_resource",
+                  })
+                ].hideField = true;
+               } else {
+                this.formArr3[
+                  _.findIndex(this.formArr3, {
+                    control_name: "outsourced_resource",
+                  })
+                ].hideField = false;
+               }
+               
+                }
+              )
+            }, 20);
+  
+        },
+         
+        );
+      
+    }
+    else if (event && event.action && event.action.label == "Deallocate") {
+      this.deallocation = true;
+     
+      this.globalService.getRequestWithParams("asset/" + event.rowData.id ).subscribe(
+        (response: any) => {
+          _.each(response.result,item =>{
+            item["working_status"]=item.type==1?"Working":"Non Working";
+            item["warranty_type"]=item.type==1?"AMC":"Manufacture";
+            item["purchase_type"]=item.type==1?"Owned": item.type == 2? "Lease" : item.type == 3? "Rental" : "Subscription";
+            item["status"]=item.type==1?"In Stock":"In Use";
+            item["allocation_type"]=item.type==1?"Self":"Outsourced";
+           }); 
+          console.log(event.rowData, "roeowowowo");
+          response.result[0] = _.omit(response.result[0]);
+          for (var key in response.result[0]) {
+            response.result[0][key] =
+            response.result[0][key] && response.result[0][key].toString();
+          }
+          console.log(event.rowData, this.form, "hhhhh");
+          console.log(response, "mayur1234567" , response.result[0]);
     
+          setTimeout(() => {
+            this.form.newForm.patchValue(response.result[0]);
+            this.form1.newForm.patchValue(response.result[0]);
+            this.form2.newForm.patchValue(response.result[0]);
+          }, 20);
+
+           
+  
+        },
+       
+      );
+    }
     if (event && event.action && event.action.label == "deAllocate") {
       this.deAllocation = true;
 

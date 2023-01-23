@@ -89,6 +89,28 @@
     <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
        
 </p-dialog>
+
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="assetAllocation" *ngIf="assetAllocation" [positionTop]="90" [maximizable]="true" [modal]="true" [responsive]="true"
+    [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
+ 
+    <p-fieldset  legend="Assets Details" >
+        <app-dynamic-form #form [formField]="formArr1" class="form-dynamic" >
+        </app-dynamic-form>
+      </p-fieldset>
+      <p-fieldset legend="Supplier Related Details">
+        <app-dynamic-form #form1 [formField]="formArr2" class="form-dynamic" >
+        </app-dynamic-form>
+      </p-fieldset>
+      
+      <p-fieldset legend="Allocation Detail">
+        <app-dynamic-form #form2 [formField]="formArr3" class="form-dynamic" >
+        </app-dynamic-form>
+      </p-fieldset>
+    <app-button class="form-btn" style="margin-left: 900px !important;" [btnLabel]="'Approve Allocation'" (click)="allocateAssetMaster($event)" ></app-button> 
+
+    <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
+       
+</p-dialog>
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="deAllocation" *ngIf="deAllocation" [positionTop]="90" [maximizable]="true" [modal]="true" [responsive]="true"
     [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
  
@@ -110,7 +132,28 @@
     <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
        
 </p-dialog>
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="deallocation" *ngIf="deallocation" [positionTop]="90" [header]="edit?'Edit Asset':'Add Asset'" [maximizable]="true" [modal]="true" [responsive]="true"
+    [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
+ 
+    <p-fieldset  legend="Assets Details" >
+        <app-dynamic-form #form [formField]="formArr4" class="form-dynamic" >
+        </app-dynamic-form>
+      </p-fieldset>
+       <p-fieldset legend="Supplier Related Details">
+        <app-dynamic-form #form1 [formField]="formArr5" class="form-dynamic" >
+        </app-dynamic-form>
+      </p-fieldset> 
+      
+      <p-fieldset legend="Allocation Detail">
+        <app-dynamic-form #form2  [formField]="formArr6" class="form-dynamic" >
+        </app-dynamic-form>
+      </p-fieldset>
+    <app-button class="form-btn" style="margin-left: 950px !important;" [btnLabel]="'De Allocate'" (click)="Deallocate($event)" ></app-button> 
 
+    <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
+    
+  
+</p-dialog>
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="retired" *ngIf="retired" [positionTop]="90" [header]="'Asset Details'" [maximizable]="true" [modal]="true" [responsive]="true"
     [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
 
