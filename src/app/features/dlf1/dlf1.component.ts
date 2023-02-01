@@ -64,18 +64,7 @@ export class Dlf1Component implements OnInit {
              }
           }
           }
-          else if (Error) {
-            console.log('hep')
-            Swal.fire({
-              title: hi,
-                     showConfirmButton: true,
-                     showCancelButton: true,
-                     confirmButtonText: "OK",
-                     cancelButtonText: "Cancel",
-                     icon: 'warning'
-              
-           });
-          }
+       
         //   else{              
         //   // this.storeCookieData();
         //   // this.cookieService.put("authToken", res.result && res.result.token);
