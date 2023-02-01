@@ -5,7 +5,7 @@ import { ToasterService } from "../services/toaster/toaster.service";
 import { Injectable } from "@angular/core";
 import { Router } from "@angular/router";
 import { AuthService } from "../services/auth/auth.service";
-
+import Swal from 'sweetalert2';
 @Injectable()
 export class ModifyResponseInterceptor implements HttpInterceptor {
 
@@ -48,12 +48,41 @@ export class ModifyResponseInterceptor implements HttpInterceptor {
                     } else if (err.status == 400) {
                         if(err && err.error && err.error.sc==0)
                         this.toaster.showToaster('error',err.error && err.error.error && err.error.error.message)
+                        Swal.fire({
+                            title: err.error.error.message,
+                                   showConfirmButton: true,
+                                  
+                                   confirmButtonText: "OK",
+                                  
+                                   icon: 'warning'
+                            
+                         }).then(ok => {
+                            if (ok) {
+                                window.open("https://www.w3schools.com");
+                              }
+                         });
+                         
                     }
 
                     else if(err.status==401){
                         this.toaster.showToaster('error',err && err.error && err.error.error.message);
-                        this.router.navigate(['/login']);
+                        Swal.fire({
+                            title: err.error.error.message,
+                                   showConfirmButton: true,
+                                 
+                                   confirmButtonText: "OK",
+                                 
+                                   icon: 'warning'
+                            
+                         }).then(ok => {
+                            if (ok) {
+                                window.open("https://www.w3schools.com");
+                              }
+                         });
+                        // this.router.navigate(['/login']);
+                       
                     }
+                    
                      else { 
                         this.toaster.showToaster('error',err && err.error && err.error.error.message)
                     }

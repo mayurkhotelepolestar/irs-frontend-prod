@@ -224,11 +224,11 @@ $(document).click(function(){
     this.globalService.deleteRequest('user/logout',{}).subscribe(
       (res:any)=>{
         if(res && res.sc==1){
-          if (this.cookieService.get('authToken')) {
-          this.cookieService.remove('authToken');
+        //   if (this.cookieService.get('authToken')) {
+        //   this.cookieService.remove('authToken');
           this.router.navigate(['/login'])
 
-         }
+        //  }
       }
     }
     )
