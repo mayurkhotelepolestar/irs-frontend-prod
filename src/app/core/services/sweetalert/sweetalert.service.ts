@@ -12,7 +12,7 @@ export class SweetAlertService {
   constructor() { }
 
   showAlert(alertData) {
-    // alertData.showCancelbtn  = alertData.showCancelbtn  ? true : false;
+    alertData.showCancelbtn  = alertData.showCancelbtn  ? true : false;
 
     alertData.showConfirmButton = alertData.showConfirmButton ? true : false;
     alertData.showCancelButton = alertData.showCancelButton ? true : false;
@@ -24,19 +24,21 @@ export class SweetAlertService {
         confirmButton: 'btn btn-success',
         cancelButton: 'btn btn-danger'
       },
-      buttonsStyling: true,
-    })
-    swalWithBootstrapButtons.fire({
-      title: alertData.title || 'Are you sure?',
       text: alertData.text || "",
-      type: alertData.type || 'success',
+     
       showCancelButton: alertData.showCancelbtn,
       showConfirmButton: alertData.showConfirmButton,
       confirmButtonText: alertData.confirmButtonText || 'Yes, delete it!',
       cancelButtonText: alertData.cancelButtonText || 'No, cancel!',
       reverseButtons: true,
       allowOutsideClick: alertData.allowOutsideClick,
-      allowEscapeKey: false
+      allowEscapeKey: false,
+      buttonsStyling: true,
+    })
+    swalWithBootstrapButtons.fire({
+      title: alertData.title || 'Are you sure?',
+      //  type: alertData.type || 'success'
+    
     }).then((result) => {
       if (alertData.dontShowMsg) {
         console.log("eeeee");
@@ -88,7 +90,7 @@ export class SweetAlertService {
 
   confirm(title: string, confirmButtonText?: string, cancelButtonText?: string, timer?: number, allowEscapeClose?: boolean): Promise<any> {
     return Swal.fire({
-      // title: 'Are you sure?',
+       
       text: title,
       icon: 'question',
       showCancelButton: true,
@@ -113,19 +115,23 @@ export class SweetAlertService {
   }
 
   async checkboxConfirm(title: string, checkboxText: string, confirmButtonText?: string, cancelButtonText?: string): Promise<any> {
+   const  mixin = Swal.mixin({
+    input: 'checkbox',
+    inputValue: '1',
+    
+    inputPlaceholder: checkboxText,
+    showCancelButton: true,
+    showCloseButton: true,
+    confirmButtonColor: '#3085d6',
+    allowOutsideClick: false,
+    cancelButtonColor: '#d33',
+    cancelButtonText: cancelButtonText || 'Cancel',
+    confirmButtonText: confirmButtonText || 'Yes',
+   })
     return Swal.fire({
       title: title,
-      input: 'checkbox',
-      inputValue: '1',
-      type: 'question',
-      inputPlaceholder: checkboxText,
-      showCancelButton: true,
-      showCloseButton: true,
-      confirmButtonColor: '#3085d6',
-      allowOutsideClick: false,
-      cancelButtonColor: '#d33',
-      cancelButtonText: cancelButtonText || 'Cancel',
-      confirmButtonText: confirmButtonText || 'Yes',
+      //  type: 'question',
+ 
     }).then((result) => {
       console.log('result', result);
       if (result.value == 1 || result.value == 0) {
@@ -173,7 +179,7 @@ export class SweetAlertService {
     .catch(err=>err)
   }
   showAlertDocs(alertData) {
-    // alertData.showCancelbtn  = alertData.showCancelbtn  ? true : false;
+    alertData.showCancelbtn  = alertData.showCancelbtn  ? true : false;
     alertData.showConfirmButton = alertData.showConfirmButton ? true : false;
     const swalWithBootstrapButtons = Swal.mixin({
       customClass: {
@@ -181,17 +187,18 @@ export class SweetAlertService {
         cancelButton: 'btn btn-danger'
       },
       buttonsStyling: true,
-    })
-    swalWithBootstrapButtons.fire({
-      title: alertData.title || 'Are you sure?',
-      text: alertData.text || "",
-      type: alertData.type || 'success',
       showCancelButton: alertData.showCancelbtn || true,
       showConfirmButton: alertData.showConfirmButton,
       confirmButtonText: alertData.confirmButtonText || 'Yes, delete it!',
       cancelButtonText: alertData.cancelButtonText || 'No, cancel!',
       reverseButtons: true
-    }).then((result) => {
+    })
+    swalWithBootstrapButtons.fire(
+       alertData.title  || 'Are you sure?' ,
+     alertData.text || "" ,
+       alertData.type || 'success',
+     
+    ).then((result) => {
       console.log(result.value, "result");
 
       if (result.value) {
@@ -206,7 +213,7 @@ export class SweetAlertService {
   blockAlert(title: string, showConfirmButton: boolean): Promise<any> {
     return Swal.fire({
       title: title,
-      type: 'info',
+      // type: 'info',
       input: null,
       allowOutsideClick: false,
       allowEscapeKey: false,
