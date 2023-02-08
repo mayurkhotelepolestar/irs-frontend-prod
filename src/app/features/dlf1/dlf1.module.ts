@@ -13,7 +13,7 @@ import { Dlf1Component } from './dlf1.component';
     imports: [
         CommonModule,
         RouterModule.forChild([
-            {path: '', redirectTo: 'login/sso', pathMatch: 'full'},
+            // {path: '', redirectTo: 'login/sso', pathMatch: 'full'},
         {path: 'login/sso', component: Dlf1Component}
         ]),
         DynamicFormModule,
