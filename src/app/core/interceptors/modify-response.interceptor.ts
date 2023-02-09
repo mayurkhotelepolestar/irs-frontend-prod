@@ -48,42 +48,14 @@ export class ModifyResponseInterceptor implements HttpInterceptor {
                     } else if (err.status == 400) {
                         if(err && err.error && err.error.sc==0)
                         this.toaster.showToaster('error',err.error && err.error.error && err.error.error.message)
-                       
-                        Swal.fire({
-                            title: err.error.error.message,
-                                   showConfirmButton: true,
-                                  
-                                   confirmButtonText: "OK",
-                                  
-                                   icon: 'warning'
-                            
-                         }).then(ok => {
-                            if (ok) {
-                                window.close();
-                                
-                              }
-                         });
+               
                          
                     }
 
                     else if(err.status==401){
                         this.toaster.showToaster('error',err && err.error && err.error.error.message);
                         
-                        Swal.fire({
-                            title: err.error.error.message,
-                                   showConfirmButton: true,
-                                 
-                                   confirmButtonText: "OK",
-                                 
-                                   icon: 'warning'
-                            
-                         }).then(ok => {
-                            if (ok) {
-                                window.close();
-                                
-                              }
-                         });
-                        // this.router.navigate(['/login']);
+                       
                        
                     }
                     

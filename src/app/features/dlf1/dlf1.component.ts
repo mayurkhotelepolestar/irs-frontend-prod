@@ -3,6 +3,9 @@ import { Router , ActivatedRoute } from '@angular/router';
 import { GlobalService } from 'src/app/core/services/global/global.service';
 import { CookieService } from 'ngx-cookie';
 import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
+import { catchError } from 'rxjs/operators';
+import { throwError } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
 
 import Swal from 'sweetalert2';
 @Component({
@@ -12,7 +15,7 @@ import Swal from 'sweetalert2';
 })
 export class Dlf1Component implements OnInit {
 
-  constructor(private route : ActivatedRoute  , private toaster : ToasterService, private cookieService:CookieService,private router:Router , private globalService :GlobalService ,) { }
+  constructor(private route : ActivatedRoute , private http : HttpClient , private toaster : ToasterService, private cookieService:CookieService,private router:Router , private globalService :GlobalService ,) { }
   apihiting = false;
   dlfOneData : any ;
   ngOnInit(): void {
@@ -26,7 +29,7 @@ export class Dlf1Component implements OnInit {
     }
      let hi = 'Hey How Are you?'
  
-    this.globalService.postRequest('user/single-sign-on' , obj).subscribe(
+ this.globalService.postRequest('user/single-sign-on' , obj).subscribe(
       (res:any)=>{
         console.log(res, 'Mayur123')
         this.apihiting = false;
@@ -94,14 +97,35 @@ export class Dlf1Component implements OnInit {
         //   // }
         // }
 
+        }  ,  (err: any) => {
+          
+         
+          Swal.fire({
+            title: err.error.error.message,
+                   showConfirmButton: true,
+                  
+                   confirmButtonText: "OK",
+                  
+                   icon: 'warning'
+            
+         }).then(ok => {
+            if (ok) {
+                window.close();
+                
+              }
+         });
+         
         }
       ,
       
-      err=>this.apihiting = false
-    )
+      
+    )    
+    }
+   
     
     
-  }
+  
+  
   
 
 }
