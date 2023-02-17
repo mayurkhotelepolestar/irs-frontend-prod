@@ -88,6 +88,10 @@ const routes: Routes = [
     path: '',
     loadChildren: () => import('./features/login/login.module').then(m => m.LoginModule),
   },
+  {
+    path: '',
+    loadChildren: () => import('./features/dlf1/dlf1.module').then(m => m.DlfModule),
+  },
 ];
 
 @NgModule({

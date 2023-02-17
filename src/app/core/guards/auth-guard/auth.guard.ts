@@ -11,13 +11,13 @@ import * as _ from 'underscore';
 export class AuthGuard implements CanActivate {
     
   role:any=[];
-  constructor(private authService: AuthService, private router: Router, private route: ActivatedRoute, private cookieService: CookieService) { }
+  constructor(private authService: AuthService,  private router: Router, private route: ActivatedRoute, private cookieService: CookieService) { }
   
   canActivate(): boolean | Observable<boolean> | Promise<boolean> {
     console.log('hi')
     if (!this.cookieService.get("authToken")) {
-      this.router.navigate(['/login']);
-      
+       this.router.navigate(['/login']);
+      console.log(this.router.url , 'r')
       return false;
     } else {
       let isTokenValid: boolean;
