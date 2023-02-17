@@ -2217,6 +2217,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                             configuration: item.configuration,
                             vendor: item.vendor,
                             po_required: item.po_required,
+                            asset_tracking_required : item.asset_tracking_required
                           };
                           console.log(obj2, "Checkingdataobj2");
                           this.stationaryApiData.push(obj2);
@@ -4254,6 +4255,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
               vendorarr[0].value &&
               vendorarr[0].value.toString(),
             po_required: obj.po_required,
+            asset_tracking_required : obj.asset_tracking_required
           };
           this.stationaryApiData.push(obj2);
         }
@@ -4636,6 +4638,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           initial_approver: categorySel.initial_approver,
           vendor: sub_categorySel.vendor1,
           po_required: sub_categorySel.po_required,
+          asset_tracking_required : sub_categorySel.asset_tracking_required
         };
         this.apiData.push(obj2);
       } else {
