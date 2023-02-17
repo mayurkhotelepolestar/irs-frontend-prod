@@ -80,7 +80,7 @@
 
                   </span>
 
-                  <span *ngIf="itemdata.key=='5Value' && userRole == 'IT HEAD 3' ">
+                  <span *ngIf="itemdata.key=='5Value' && userRole != 'IT HEAD 1' && userRole != 'IT HEAD 2'  ">
   
                     {{itemdata.value | indianCurrency}}
 
@@ -109,7 +109,7 @@
 
                   <p-dropdown *ngIf='(itemdata.key=="9Vendor") && (userRole == "IT HEAD 1" || userRole == "IT HEAD 2")' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" (onChange)="onVendorChange(itemdata.value,item.id,i)" autoWidth="true" appendTo="body" ></p-dropdown>
 
-                  <span *ngIf="itemdata.key == '9Vendor' && userRole == 'IT HEAD 3'">
+                  <span *ngIf="itemdata.key == '9Vendor' && userRole != 'IT HEAD 1'   && userRole != 'IT HEAD 2'">
                           
                     {{itemdata.value}}
                     
@@ -494,11 +494,11 @@
                                 </label>
 
                                 <label *ngIf='(itemdata.key=="5Unit") && (reviewCompleted || (!isCurrentcostAdmin && !costAdmin2Approval))'>
-                                  
-                                </label>
-                                <!-- <label *ngIf='(itemdata.key=="9Vendor") && (reviewCompleted || (!isCurrentcostAdmin && !costAdmin2Approval))'>
                                   {{itemdata.value}}
-                                </label> -->
+                                </label>
+                                 <label *ngIf='(itemdata.key=="9Vendor") && userRole != "IT HEAD 1" && userRole != "IT HEAD 2" && (reviewCompleted || (!isCurrentcostAdmin && !costAdmin2Approval))'>
+                                  {{itemdata.value}}
+                                </label> 
                                 
                                 
                                 <!-- <label *ngIf='(itemdata.key=="8Vendor") && displayItemVendor'>
