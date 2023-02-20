@@ -3530,6 +3530,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 // this.isMarked = [];
                 _.each(this.apiData, (item) => {
                   let obj = {};
+                  if (!item.asset_tracking_required){
+                    return
+                  }
                   obj["1S.No."] = this.tableData.length + 1;
                   // obj["2Category"]=item.category_name;
                   // obj["3Sub Category"]=item.subcategory_name;
