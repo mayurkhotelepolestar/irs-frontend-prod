@@ -1576,7 +1576,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   obj["Poshow"] = item.po_required;
                   obj["5Value"] = item.value;
                   obj["6Unit"] = item.unit;
-
+                
                   obj["7Total Cost"] = item.price ? item.price : 0;
                   if (this.displayItemVendor) {
                     let option = _.filter(this.vendorOrgOptions, (item2) => {
@@ -2200,6 +2200,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                             configuration: item.configuration,
                             vendor: item.vendor,
                             po_required: item.po_required,
+                            asset_tracking_required : item.asset_tracking_required
                           };
                           console.log(obj2, "Checkingdataobj2");
                           this.stationaryApiData.push(obj2);
@@ -2394,10 +2395,14 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                           } else {
                             this.vendorOptions.push(vendorarr);
                           }
-
+                       
+                          if (this.userRole == "IT HEAD 1" || this.userRole == "IT HEAD 2") {
                           obj["9Vendor"] =
                             item.vendor && item.vendor.toString();
-
+                          } else {
+                            obj["9Vendor"] =
+                            item.vendor_name && item.vendor_name.toString();
+                          }
                           if (this.isUpdateVendor) {
                             let option = [];
                             if (this.isInfraSubCatVendor) {
@@ -3484,6 +3489,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 // this.isMarked = [];
                 _.each(this.apiData, (item) => {
                   let obj = {};
+                  console.log(item , 'itemdatatmayur')
+                  if (!item.asset_tracking_required){
+                    return
+                  }
                   obj["1S.No."] = this.tableData.length + 1;
                   // obj["2Category"]=item.category_name;
                   // obj["3Sub Category"]=item.subcategory_name;
@@ -3497,6 +3506,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   obj["7Total Cost"] = item.price ? item.price : 0;
                   (obj["delivery_remark"] = item.delivery_remark),
                     (obj["eckbox"] = item.confirmed_at),
+                    
                     (obj["delivered_at"] = item.delivered_at);
                   if (this.userRole == "CFO" || this.userRole == "GCFO")
                     obj["expensive"] = obj["expensive"] ? true : false;
@@ -3643,7 +3653,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
                       _.each(response.result[0], (item, index) => {
                         let obj = {};
-
+                         console.log(item , 'itemdatatmayur')
                         obj["1S.No."] = index + 1;
                         // obj["2Name"]=item.subcategory_name;
                         if (item.configuration)
@@ -3656,10 +3666,13 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                         obj["6Cost Per Unit"] = item.value;
                         obj["7Total Cost"] = item.price ? item.price : 0;
                         (obj["delivery_remark"] = item.delivery_remark),
-                          (obj["eckbox"] = item.confirmed_at),
-                          obj["delivered_at"] = item.delivered_at && moment(item.delivered_at).format("DD-MM-YYYY"),
-                          console.log("price iss iss2", item.price);
-
+                        
+                        obj["delivered_at"] = item.delivered_at && moment(item.delivered_at).format("DD-MM-YYYY"),
+                        console.log("price iss iss2", item.price);
+                        if (item.delivered_at != null ) {
+                          (obj["eckbox"] = item.confirmed_at)
+                          
+                        }
                         if (this.userRole == "CFO" || this.userRole == "GCFO")
                           obj["expensive"] = obj["expensive"] ? true : false;
                         if (
@@ -4245,6 +4258,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
               vendorarr[0].value &&
               vendorarr[0].value.toString(),
             po_required: obj.po_required,
+            asset_tracking_required : obj.asset_tracking_required
           };
           this.stationaryApiData.push(obj2);
         }
@@ -4630,6 +4644,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           initial_approver: categorySel.initial_approver,
           vendor: sub_categorySel.vendor1,
           po_required: sub_categorySel.po_required,
+          asset_tracking_required : sub_categorySel.asset_tracking_required
         };
         this.apiData.push(obj2);
       } else {

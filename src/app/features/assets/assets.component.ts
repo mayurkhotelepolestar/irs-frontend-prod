@@ -143,6 +143,13 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
       {
+        label: "Requested By",
+        columnKeyLabel: "requested_by",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
         label: "Allocated to",
         columnKeyLabel: "allocated_to",
         columnKeyId: "value",
@@ -237,8 +244,8 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
       {
-        label: "Insured By",
-        columnKeyLabel: "insured_by",
+        label: "Requested By",
+        columnKeyLabel: "requested_by",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
@@ -260,35 +267,6 @@ export class AssetsComponent implements OnInit {
       {
         label: "Model Number",
         columnKeyLabel: "model_number",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
-     
-      {
-        label: "Insured From",
-        columnKeyLabel: "insured_from",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
-      {
-        label: "Insured To",
-        columnKeyLabel: "insured_to",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
-      {
-        label: "Warrany exp date",
-        columnKeyLabel: "warranty_expiry_date",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
-      {
-        label: "End of Life",
-        columnKeyLabel: "eol_date",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",

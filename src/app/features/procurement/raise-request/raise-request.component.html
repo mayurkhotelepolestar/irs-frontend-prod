@@ -63,7 +63,7 @@
         <tbody>
             <tr *ngFor="let item of tableData;let i=index;">
                 <td *ngFor="let itemdata of item | keyvalue;" [hidden]="itemdata.key == 'id' || itemdata.key == 'Poshow' || itemdata.key ==  'ShowPo1' || ( itemdata.key == 'eckbox' && isUserDeliveryView) || ( itemdata.key == 'eckbox' && isSuspendRequest)   || ( itemdata.key == 'eckbox' && isDeliveryRequest) || (itemdata.key == 'eckbox' && isDeliveryView) || (itemdata.key == 'eckbox' && showProcurementView) || (itemdata.key == 'delivery_remark' && showProcurementView) || (itemdata.key == 'delivery_remark' && isSuspendRequest) || (itemdata.key == 'delivered_at' && showProcurementView)|| (itemdata.key == 'delivered_at' && isSuspendRequest)">    
-                        <span *ngIf="itemdata.key!='5Value' && itemdata.key!='7Total Cost' && itemdata.key!='8Vendor' && itemdata.key!='9WVendor' && itemdata.key!='expensive' && itemdata.key != 'id'  && itemdata.key != 'replacement' && itemdata.key != '9Vendor' ">
+                        <span *ngIf=" itemdata.key!='5Value' && itemdata.key!='7Total Cost' && itemdata.key!='8Vendor' && itemdata.key!='9WVendor' && itemdata.key!='expensive' && itemdata.key != 'id'  && itemdata.key != 'replacement' && itemdata.key != '9Vendor' ">
                           
                     {{itemdata.value}}
                     
@@ -76,10 +76,11 @@
                   <span *ngIf="itemdata.key=='5Value'  && (userRole == 'IT HEAD 1' || userRole == 'IT HEAD 2')">
                     
                     <!-- <input type="number" (ngModelChange)="changeInCost(itemdata.value, item.id, i, item['5Unit'])" [disabled]="isMarked[i]"  title="value" [(ngModel)]="itemdata.value"> -->
+                    <input type="number" (ngModelChange)="changeInCost(itemdata.value, item.id, i, item['5Unit'])" [disabled]="userRole == 'CFO' || reviewCompleted || userRole == 'HOD' || userRole == 'USER' || userRole == 'GCFO' || userRole == 'IT HEAD 3' || userRole == 'BU HEAD'"  title="Cost per Unit" [(ngModel)]="itemdata.value">
 
                   </span>
 
-                  <span *ngIf="itemdata.key=='5Value' && userRole == 'IT HEAD 3' ">
+                  <span *ngIf="itemdata.key=='5Value' && userRole != 'IT HEAD 1' && userRole != 'IT HEAD 2'  ">
   
                     {{itemdata.value | indianCurrency}}
 
@@ -106,9 +107,9 @@
 
                   <p-dropdown *ngIf='(itemdata.key=="9WVendor") && isUpdateVendor' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" (onChange)="onAltVendorItemChange($event.value,i)" autoWidth="true" appendTo="body"></p-dropdown>
 
-                  <p-dropdown *ngIf='(itemdata.key=="9Vendor") && (userRole == "IT HEAD 1" || userRole == "IT HEAD 2")' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" (onChange)="onVendorChange(itemdata.value,item.id,i)" autoWidth="true" appendTo="body" [disabled]="isMarked[i]" ></p-dropdown>
+                  <p-dropdown *ngIf='(itemdata.key=="9Vendor") && (userRole == "IT HEAD 1" || userRole == "IT HEAD 2")' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" (onChange)="onVendorChange(itemdata.value,item.id,i)" autoWidth="true" appendTo="body" ></p-dropdown>
 
-                  <span *ngIf="itemdata.key == '9Vendor' && userRole == 'IT HEAD 3'">
+                  <span *ngIf="itemdata.key == '9Vendor' && userRole != 'IT HEAD 1'   && userRole != 'IT HEAD 2'">
                           
                     {{itemdata.value}}
                     
@@ -488,16 +489,16 @@
                                 <label *ngIf='(itemdata.key=="6Cost Per Unit") && (reviewCompleted || (!isCurrentcostAdmin && !costAdmin2Approval))'>
                                   <!-- {{itemdata.value | indianCurrency}} -->
                                   <!-- <input type="number" (ngModelChange)="changeInCost(itemdata.value, item.id, i, item['5Unit'])" [disabled]="isMarked[i]"  title="Cost per Unit" [(ngModel)]="itemdata.value"> -->
-                                  <input type="number" (ngModelChange)="changeInCost(itemdata.value, item.id, i, item['5Unit'])" [disabled]="userRole == 'CFO' || reviewCompleted || userRole == 'HOD' || userRole == 'USER' || userRole == 'GCFO' || userRole == 'IT HEAD 3' || userRole == 'BU HEAD' || isMarked[i]"  title="Cost per Unit" [(ngModel)]="itemdata.value">
+                                  <input type="number" (ngModelChange)="changeInCost(itemdata.value, item.id, i, item['5Unit'])" [disabled]="userRole == 'CFO' || reviewCompleted || userRole == 'HOD' || userRole == 'USER' || userRole == 'GCFO' || userRole == 'IT HEAD 3' || userRole == 'BU HEAD'"  title="Cost per Unit" [(ngModel)]="itemdata.value">
                                   <!-- <input type="number" (ngModelChange)="changeInCost(itemdata.value, item.id, i, item['5Unit'])" [disabled]="userRole != 'IT HEAD 1' || userRole != 'IT HEAD 2'|| isMarked[i]"  title="Cost per Unit" [(ngModel)]="itemdata.value"> -->
                                 </label>
 
                                 <label *ngIf='(itemdata.key=="5Unit") && (reviewCompleted || (!isCurrentcostAdmin && !costAdmin2Approval))'>
-                                  
-                                </label>
-                                <!-- <label *ngIf='(itemdata.key=="9Vendor") && (reviewCompleted || (!isCurrentcostAdmin && !costAdmin2Approval))'>
                                   {{itemdata.value}}
-                                </label> -->
+                                </label>
+                                 <label *ngIf='(itemdata.key=="9Vendor") && userRole != "IT HEAD 1" && userRole != "IT HEAD 2" && (reviewCompleted || (!isCurrentcostAdmin && !costAdmin2Approval))'>
+                                  {{itemdata.value}}
+                                </label> 
                                 
                                 
                                 <!-- <label *ngIf='(itemdata.key=="8Vendor") && displayItemVendor'>
@@ -534,7 +535,7 @@
         
                           <p-dropdown *ngIf='(itemdata.key=="9WVendor") && isUpdateVendor' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" (onChange)="onAltVendorItemChange($event.value,i)" autoWidth="true" appendTo="body"></p-dropdown>
         
-                          <p-dropdown *ngIf='(itemdata.key=="9Vendor") && (userRole == "IT HEAD 1" || userRole == "IT HEAD 2")' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" (onChange)="onVendorChange(itemdata.value,item.id,i)" autoWidth="true" appendTo="body" [disabled]="isMarked[i]" ></p-dropdown>
+                          <p-dropdown *ngIf='(itemdata.key=="9Vendor") && (userRole == "IT HEAD 1" || userRole == "IT HEAD 2")' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" (onChange)="onVendorChange(itemdata.value,item.id,i)" autoWidth="true" appendTo="body"  ></p-dropdown>
 
 
                           <!-- <p-dropdown *ngIf='(itemdata.key=="8Vendor") && displayItemVendor' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" (onChange)="onVendorNonItemChange($event.value,i)" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" autoWidth="true" appendTo="body"></p-dropdown>
@@ -1149,7 +1150,7 @@
                     <tbody>
                       <tr *ngFor="let item of stationaryTableData;let i=index;">
                        
-                          <td *ngFor="let itemdata of item | keyvalue;" [hidden]="itemdata.key == 'id' || itemdata.key == 'Poshow' || ( itemdata.key == 'eckbox' && isUserDeliveryView)|| ( itemdata.key == 'eckbox' && isSuspendRequest) || ( itemdata.key == 'eckbox' && isDeliveryRequest) || (itemdata.key == 'eckbox' && isDeliveryView) || (itemdata.key == 'eckbox' && showProcurementView) || (itemdata.key == 'delivery_remark' && showProcurementView) || (itemdata.key == 'delivery_remark' && isSuspendRequest) || (itemdata.key == 'delivered_at' && showProcurementView)|| (itemdata.key == 'delivered_at' && isSuspendRequest)  ">    
+                          <td *ngFor="let itemdata of item | keyvalue;" [hidden]="itemdata.key == 'id' ||(itemdata.key == 'zsset_tracking') || itemdata.key == 'Poshow' || ( itemdata.key == 'eckbox' && isUserDeliveryView)|| ( itemdata.key == 'eckbox' && isSuspendRequest) || ( itemdata.key == 'eckbox' && isDeliveryRequest) || (itemdata.key == 'eckbox' && isDeliveryView) || (itemdata.key == 'eckbox' && showProcurementView) || (itemdata.key == 'delivery_remark' && showProcurementView) || (itemdata.key == 'delivery_remark' && isSuspendRequest) || (itemdata.key == 'delivered_at' && showProcurementView)|| (itemdata.key == 'delivered_at' && isSuspendRequest)  ">    
                                    <span *ngIf='itemdata.key!="6Cost Per Unit" && itemdata.key!="7Total Cost" && itemdata.key!="expensive" && itemdata.key != "id"   && itemdata.key != "replacement"'>    
                                                                     
                               <label style="max-width: 450px;" *ngIf="!( ((itemdata.key == 'delivery_remark' && !itemdata.value )|| (itemdata.key=='delivered_at' && !itemdata.value)) || (isUserDelivery && itemdata.key == 'eckbox')) ">
@@ -1161,7 +1162,7 @@
   
                               <b style="padding-left: 5px;;">
                                  <!-- <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;"  (change)="ondeliverysubmit($event,$event.target.value,i,itemdata.key)"  value="{{itemdata.value}}" maxlength="200">   -->
-                                     <input *ngIf='(itemdata.key=="eckbox" && isUserDelivery)' type="checkbox" (change)="onUserDeliveryConfirmation(itemdata.value,item.id)"  title="mark item for price review" [(ngModel)]="itemdata.value" [disabled]= 'itemdata.key== "eckbox" && itemdata.value'>
+                                     <input *ngIf='(itemdata.key=="eckbox" && isUserDelivery )' type="checkbox" (change)="onUserDeliveryConfirmation(itemdata.value,item.id)"  title="mark item for deliver confirm" [(ngModel)]="itemdata.value" [disabled]= 'itemdata.key== "eckbox" && itemdata.value'>
                                      <!-- !item[0].delivered_at -->
                                 <input *ngIf='(itemdata.key=="delivery_remark" && !itemdata.value && !isUserDelivery && !isDeliveryView )' type="text"(change)="ondeliverysubmit($event,$event.target.value,i,itemdata.key)" value="{{itemdata.value}}" [disabled]= 'itemdata.key== "delivery_remark" && itemdata.value'>
                                 <!-- <input *ngIf='(itemdata.key=="checkbox" && isDeliveryRequest)' type="checkbox" (ngModelChange)="onMarkReplacement(itemdata.value,i,item.id)"  title="mark item for replacement" [(ngModel)]="itemdata.value"> -->

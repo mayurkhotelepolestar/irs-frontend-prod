@@ -144,15 +144,14 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
       validations: [],
       field_width: 'col-md-3'
     },    
-    
     {
-      label: 'Asset Type',
+      label: 'Employee Email',
       placeholder: 'Request ID',
-      control_name: 'asset_type',
+      control_name: 'employee_email',
       inputType: 'input',
       validations: [],
       field_width: 'col-md-3'
-    },  
+    },   
     {
       label: 'Employee Id',
       placeholder: 'Request ID',
@@ -162,26 +161,13 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
       field_width: 'col-md-3'
     },  
     {
-      label: 'Employee Email',
+      label: 'Asset Type',
       placeholder: 'Request ID',
-      control_name: 'employee_email',
+      control_name: 'asset_type',
       inputType: 'input',
       validations: [],
       field_width: 'col-md-3'
-    },   
-    
-   
-    
-   
-    // {
-    //   label: 'Approved by',
-    //   placeholder: 'Approved by',
-    //   control_name: 'approvedby',
-    //   inputType: 'multi-select',
-    //   options: [],
-    //   validations: [],
-    //   field_width: 'col-md-2'
-    // },
+    },  
   ];
   getDropdownData(masterType,type?){    
     let obj={};
@@ -292,25 +278,20 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
         filterKey: "searchorderid",
       },
       
-    
+      {
+        label: "Requested By",
+        columnKeyLabel: "value",
+        filterType: "input",
+        filterKey: "searchname",
+      },
       {
         label: "Vendor",
         columnKeyLabel: "vendor_name",
         filterType: "input",
         filterKey: "searchname",
       },
-      {
-        label: "Value",
-        columnKeyLabel: "value",
-        filterType: "input",
-        filterKey: "searchname",
-      },
-      {
-        label: "Unit",
-        columnKeyLabel: "unit",
-        filterType: "input",
-        filterKey: "searchname",
-      },
+     
+     
 
       {
         label: "Delivered at",
@@ -355,7 +336,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
         filterKey: "name",
       },
       {
-        label: "Order Id",
+        label: "Requested By",
         columnKeyLabel: "order_id",
         columnKeyId: "value",
         filterType: "input",
@@ -371,6 +352,20 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
       {
         label: "Model Number",
         columnKeyLabel: "model_number",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Key Config",
+        columnKeyLabel: "configs",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Asset Main Location",
+        columnKeyLabel: "asset_location",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
@@ -413,13 +408,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
      
     ];
     this.deallocationColumn = [
-      // {
-      //   label: 'Employee ID',
-      //   columnKeyLabel: 'empid',
-      //   columnKeyId: 'value',
-      //   filterType: 'input',
-      //   filterKey: 'name',
-      // },
+      
       {
         label: "Asset Name",
         columnKeyLabel: "name",
@@ -435,19 +424,20 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
         filterKey: "name",
       },
       {
+        label: "Requested By",
+        columnKeyLabel: "type",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
         label: "Allocated to",
         columnKeyLabel: "allocated_to",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
       },
-      {
-        label: "Order Id",
-        columnKeyLabel: "order_id",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
+      
       {
         label: "Manufacturer",
         columnKeyLabel: "manufacturer",
@@ -462,41 +452,8 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
         filterType: "input",
         filterKey: "name",
       },
-      {
-        label: "Insured By",
-        columnKeyLabel: "insured_by",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
-      {
-        label: "Insured From",
-        columnKeyLabel: "insured_from",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
-      {
-        label: "Insured To",
-        columnKeyLabel: "insured_to",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
-      {
-        label: "Warrany exp date",
-        columnKeyLabel: "warranty_expiry_date",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
-      {
-        label: "End of Life",
-        columnKeyLabel: "eol_date",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
+    
+   
      
     ];
   }
@@ -1537,7 +1494,7 @@ export class StoreOperationComponent implements OnInit ,AfterViewInit ,  OnChang
       }
      }
     filtereddata['type'] = 'deallocate'
-    return new Promise((resolve,reject)=>{
+    return new Promise<void>((resolve,reject)=>{
       this.globalService.getRequestWithParams("asset" , filtereddata ).subscribe(
       (response:any)=>{  
         this.apihitting=false;  
