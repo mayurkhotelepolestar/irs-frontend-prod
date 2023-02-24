@@ -3489,6 +3489,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 // this.isMarked = [];
                 _.each(this.apiData, (item) => {
                   let obj = {};
+                  console.log('rosh12345' ,item)
                   console.log(item , 'itemdatatmayur')
                   if (!item.asset_tracking_required){
                     return
@@ -3669,9 +3670,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                         
                         obj["delivered_at"] = item.delivered_at && moment(item.delivered_at).format("DD-MM-YYYY"),
                         console.log("price iss iss2", item.price);
-                        if (item.delivered_at != null ) {
+                        if (item.asset_tracking_required == 1 ) {
                           (obj["eckbox"] = item.confirmed_at)
-                          
+                          }
+                        else {
+                          (obj["eckbox"] = "N/A")
                         }
                         if (this.userRole == "CFO" || this.userRole == "GCFO")
                           obj["expensive"] = obj["expensive"] ? true : false;

@@ -1162,8 +1162,9 @@
   
                               <b style="padding-left: 5px;;">
                                  <!-- <input style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd;"  (change)="ondeliverysubmit($event,$event.target.value,i,itemdata.key)"  value="{{itemdata.value}}" maxlength="200">   -->
-                                     <input *ngIf='(itemdata.key=="eckbox" && isUserDelivery )' type="checkbox" (change)="onUserDeliveryConfirmation(itemdata.value,item.id)"  title="mark item for deliver confirm" [(ngModel)]="itemdata.value" [disabled]= 'itemdata.key== "eckbox" && itemdata.value'>
-                                     <!-- !item[0].delivered_at -->
+                                    <span *ngIf='(itemdata.key=="eckbox" && isUserDelivery )'>
+                                 <input style=" position: relative;"  *ngIf='(itemdata.value!="N/A")' type="checkbox" (change)="onUserDeliveryConfirmation(itemdata.value,item.id)"  title="mark item for deliver confirm" [(ngModel)]="itemdata.value" [disabled]= 'itemdata.key== "eckbox" && itemdata.value'>
+                                </span>  <!-- !item[0].delivered_at -->
                                 <input *ngIf='(itemdata.key=="delivery_remark" && !itemdata.value && !isUserDelivery && !isDeliveryView )' type="text"(change)="ondeliverysubmit($event,$event.target.value,i,itemdata.key)" value="{{itemdata.value}}" [disabled]= 'itemdata.key== "delivery_remark" && itemdata.value'>
                                 <!-- <input *ngIf='(itemdata.key=="checkbox" && isDeliveryRequest)' type="checkbox" (ngModelChange)="onMarkReplacement(itemdata.value,i,item.id)"  title="mark item for replacement" [(ngModel)]="itemdata.value"> -->
                                 <input *ngIf='(itemdata.key=="delivered_at" && !itemdata.value && !isUserDelivery && !isDeliveryView)'   type="date" (change)="ondeliverysubmit($event,$event.target.value,i,itemdata.key)" value="{{itemdata.value}}" [disabled]= 'itemdata.key== "delivered_at" && itemdata.value' min={{approverDate}} >

@@ -30,6 +30,7 @@ export class AssetsComponent implements OnInit {
   formArr: any[];
   allocationColumn: any[];
   deallocationColumn: any[];
+  assetMasterColumn: any[];
   retiredColumn: any[];
   apihitting: boolean;
   @ViewChild("form") form: any;
@@ -56,6 +57,7 @@ export class AssetsComponent implements OnInit {
   assetMaster: any;
   retiredData: any;
   allocationForm: boolean;
+  approvalsHistory: boolean;
   showBtn : boolean;
 
   constructor(
@@ -267,6 +269,240 @@ export class AssetsComponent implements OnInit {
       {
         label: "Model Number",
         columnKeyLabel: "model_number",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+     
+    ];
+    this.assetMasterColumn = [
+      // {
+      //   label: 'Employee ID',
+      //   columnKeyLabel: 'empid',
+      //   columnKeyId: 'value',
+      //   filterType: 'input',
+      //   filterKey: 'name',
+      // },
+      {
+        label: "Asset Id",
+        columnKeyLabel: "asset_id",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: " Asset Type",
+        columnKeyLabel: "type",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Asset Name",
+        columnKeyLabel: "name",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Manufacturer",
+        columnKeyLabel: "manufacturer",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Model Number",
+        columnKeyLabel: "model_number",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Serial Number",
+        columnKeyLabel: "serial_number",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Key Configuration",
+        columnKeyLabel: "configs",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Date of Purchase",
+        columnKeyLabel: "purchase_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Working Status",
+        columnKeyLabel: "working_status",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "EOL Date",
+        columnKeyLabel: "eol_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Residue Value",
+        columnKeyLabel: "residue_value",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Purchase Type",
+        columnKeyLabel: "purchase_type",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Insured By",
+        columnKeyLabel: "insured_by",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Insured From",
+        columnKeyLabel: "insured_from",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Insured To",
+        columnKeyLabel: "insured_to",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Supplier Name",
+        columnKeyLabel: "order_id",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Warranty Type",
+        columnKeyLabel: "warranty_type",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "AMC Vendor",
+        columnKeyLabel: "amc_vendor",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "AMC Expiry Date",
+        columnKeyLabel: "order_id",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Order Id",
+        columnKeyLabel: "order_id",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Status",
+        columnKeyLabel: "status",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Allocated to",
+        columnKeyLabel: "allocated_to",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Employee Id",
+        columnKeyLabel: "employee_id",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "User email id",
+        columnKeyLabel: "email",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Company",
+        columnKeyLabel: "company_name",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Allocation Type",
+        columnKeyLabel: "allocation_type",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Department",
+        columnKeyLabel: "department",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Outsourced",
+        columnKeyLabel: "outsourced_resource",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Allocation",
+        columnKeyLabel: "allocation_approved_at",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Asset Location",
+        columnKeyLabel: "asset_location",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Main Location",
+        columnKeyLabel: "main_location",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Sub Location",
+        columnKeyLabel: "sub_location",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
@@ -1350,6 +1586,10 @@ export class AssetsComponent implements OnInit {
           ) {
             _.each(response.result, (item) => {
               item["typename"] = item.type == 1 ? "Standard" : "Non-Standard";
+              item["working_status"] = item.working_status == 1 ? "Working" : "Not Working";
+              item["purchase_type"]=item.type==1?"Owned": item.type == 2? "Lease" : item.type == 3? "Rental" : "Subscription";
+              item["status"]=item.type==1?"In Stock":"In Use";
+              item["warranty_type"]=item.type==1?"AMC":"Manufacturer";
               item.header_id = item.id;
               item.created_at =
                 item.created_at && moment(item.created_at).format("DD-MM-YYYY");
@@ -1370,6 +1610,11 @@ export class AssetsComponent implements OnInit {
                 {
                   icon: "fa fa-times-circle",
                   label: "Deallocate",
+                  color: "#e89da2",
+                },
+                {
+                  icon: "fa fa-times-circle",
+                  label: "Approvals",
                   color: "#e89da2",
                 },
                 // {
@@ -1835,6 +2080,13 @@ allocateAssetMaster(e) {
           },
          
         );
+      
+    }
+
+    if (event && event.action && event.action.label == "Approvals") {
+      this.approvalsHistory = true;
+
+   
       
     }
     else if (event && event.action && event.action.label == "View") {
