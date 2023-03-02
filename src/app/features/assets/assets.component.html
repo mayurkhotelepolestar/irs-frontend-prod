@@ -40,7 +40,7 @@
   <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
       [ngClass]="{' in active show': tabIndex==2}">
       <app-dynamic-table  class="master"   *ngIf="tabIndex==2" [columns]="assetMasterColumn" [data]="assetMaster"
-          [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions"
+          [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions" (onclickableItemClicked)= "onClickingCell($event)"
           (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
   </div>
   <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
@@ -177,51 +177,62 @@
 </p-dialog>
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="approvalsHistory" header="Approval History" [modal]="true" [responsive]="true" [style]="{width: '1000px', minWidth: '200px'}">
   <div class="custome-table seven" style="height: auto;">
+    
     <div class="custom-table-scroll tiopkl">
     <table>
       <thead>
           <tr>
               <th>
-                 Approver Name
+                 Allocated To
               </th>
               <th>
-                Approval Date
+                Allocation Date
              </th>
              <th>
-              Approver Level
+              Deallocated At
            </th>
            <th>
-            Remark
+            Deallocated By
          </th>
          <th>
-          Status
+          Asset Location
        </th>
           </tr>
       </thead>
       <tbody>
-        <!-- <tr *ngFor="let item of approverTableData;">
+         <tr *ngFor="let item of ApprovalData;">
             <td>                       
-              {{item.name}}
+              {{item.allocated_to}}
             </td>
             <td>                       
-              {{item.date}}
+              {{item.allocation_approved_at}}
             </td>
             <td>                       
-              {{item.level}}
+              {{item.deallocated_at}}
             </td>
             <td>
-              {{item.remark}}
+              {{item.deallocated_by}}
             </td>
             <td>
-              {{item.status}}
+              {{item.asset_location}}
             </td>
-        </tr> -->
+        </tr> 
        
     </tbody>
      
     
   </table>
 </div>
-</div>
+
+
+ <br>
+
+
+</div> 
+
+   <div class="custome-table seven" style="height: auto;">
+    
+  
+</div> 
 </p-dialog>
 

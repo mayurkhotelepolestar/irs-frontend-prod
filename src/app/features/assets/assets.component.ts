@@ -32,6 +32,8 @@ export class AssetsComponent implements OnInit {
   deallocationColumn: any[];
   assetMasterColumn: any[];
   retiredColumn: any[];
+  appHistoryColumn: any[];
+  tableData: any ;
   apihitting: boolean;
   @ViewChild("form") form: any;
   @ViewChild("form1") form1: any;
@@ -43,6 +45,7 @@ export class AssetsComponent implements OnInit {
   deAllocation: boolean;
   retired: boolean;
   tabledataAll: any;
+  asset_id : any;
   formArr1: any = [];
   formArr2: any = [];
   id : any;
@@ -53,6 +56,8 @@ export class AssetsComponent implements OnInit {
   assetDetails: any = [];
   companyOptions: any = [];
   allocationDetails: any;
+  ApprovalData = [];
+  headerData = [];
   deallocationData: any;
   assetMaster: any;
   retiredData: any;
@@ -289,6 +294,7 @@ export class AssetsComponent implements OnInit {
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
+        isClickable: true 
       },
       {
         label: " Asset Type",
@@ -296,6 +302,7 @@ export class AssetsComponent implements OnInit {
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
+        
       },
       {
         label: "Asset Name",
@@ -445,8 +452,8 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
       {
-        label: "User email id",
-        columnKeyLabel: "email",
+        label: "Employee email",
+        columnKeyLabel: "employee_email",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
@@ -595,6 +602,50 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
      
+    ];
+    this.appHistoryColumn = [
+      // {
+      //   label: 'Employee ID',
+      //   columnKeyLabel: 'empid',
+      //   columnKeyId: 'value',
+      //   filterType: 'input',
+      //   filterKey: 'name',
+      // },
+      {
+        label: "Asset Name",
+        columnKeyLabel: "id",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Type",
+        columnKeyLabel: "type",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Order Id",
+        columnKeyLabel: "order_id",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Manufacturer",
+        columnKeyLabel: "manufacturer",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      }, 
+      {
+        label: "Manufacturer",
+        columnKeyLabel: "manufacturer",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      }, 
     ];
   }
   editorConfig: AngularEditorConfig = {
@@ -1573,6 +1624,40 @@ export class AssetsComponent implements OnInit {
       );
     });
   }
+
+  onClickingCell(event){
+    if(event && event.column && event.column.columnKeyLabel == 'asset_id'){
+     
+      
+      this.approvalsHistory = true;
+      
+      this.globalService.getRequestWithParams("asset/" + this.asset_id + "/allocation-history").subscribe(
+        (response: any) => {
+          console.log(response, "mayur");
+          
+
+            this.ApprovalData = response.result.asset_allocations;
+         
+        
+        },
+    
+      );
+      this.globalService.getRequestWithParams("asset/" + this.asset_id + "/allocation-history").subscribe(
+        (response: any) => {
+          console.log(response, "mayur");
+          
+
+            this.headerData = response.result;
+         
+        
+        },
+    
+      );
+      // this.router.navigate([`/procurement/approve-request/${id}/${type}/${status}/${userid}`]);
+    }
+  
+  }
+  
   getTableData3(event) {
     return new Promise((resolve, reject) => {
       this.globalService.getRequestWithParams("asset" , { type : 'asset_master'}).subscribe(
@@ -1584,14 +1669,19 @@ export class AssetsComponent implements OnInit {
             response.result &&
             response.result.length
           ) {
+            
+            console.log(response.result.asset_id , 'art')
             _.each(response.result, (item) => {
               item["typename"] = item.type == 1 ? "Standard" : "Non-Standard";
               item["working_status"] = item.working_status == 1 ? "Working" : "Not Working";
               item["purchase_type"]=item.type==1?"Owned": item.type == 2? "Lease" : item.type == 3? "Rental" : "Subscription";
               item["status"]=item.type==1?"In Stock":"In Use";
               item["warranty_type"]=item.type==1?"AMC":"Manufacturer";
+              item["allocation_type"]=item.type==1?"Self":"Outsourced";
               item.header_id = item.id;
               item.created_at =
+              this.asset_id = item.asset_id;
+              console.log(item.asset_id , 'assetIDMayur')
                 item.created_at && moment(item.created_at).format("DD-MM-YYYY");
               // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
               // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
@@ -1612,16 +1702,6 @@ export class AssetsComponent implements OnInit {
                   label: "Deallocate",
                   color: "#e89da2",
                 },
-                {
-                  icon: "fa fa-times-circle",
-                  label: "Approvals",
-                  color: "#e89da2",
-                },
-                // {
-                //   icon: "far fa-eye",
-                //   label: "View",
-                //   color: "rgb(121, 172, 228)",
-                // },
                
               ];
             });
@@ -1678,6 +1758,8 @@ export class AssetsComponent implements OnInit {
       );
     });
   }
+
+  
   allocateAsset(e) {
     this.assetDetails = this.form.newForm && this.form.newForm.value;
 
