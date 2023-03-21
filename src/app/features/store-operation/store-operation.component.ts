@@ -39,13 +39,17 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   hideField: any
   progress: number;
   formArr1: any[];
+  user : {
+    name : 'mayur'
+  }
   formArr2: any = [];
   formArr3: any = [];
   formArr4: any = [];
   formArr5: any = [];
   formArr6: any = [];
   venderData: any;
-  
+  excelDataNew = [];
+  singleAddAsset = [];
   formArrAllocation: any = [];
   assetList: any = [];
   inventaryList: any = [];
@@ -70,10 +74,12 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   @ViewChild("dropdownForm") dropdownForm;
   assetListdetails: any;
   inventaryListdetails: any;
-  deallocationListdetails: any;
+  deallocationListdetails: {};
   apihitting: boolean;
   uploadProgress = 0;
   id: any;
+  fileData: {};
+  searchData: [];
  
   constructor(
     private globalService: GlobalService,
@@ -196,31 +202,89 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   // cancelUpload() {
   //   this.cancel = true;
   // }
-  upload(file) {
-    this.progress = 1;
-    const formData = new FormData();
-    formData.append("file", file);
-
-    this.http
-      .post("https://approvalsqa.dlf.in/webapi/dlf-procurement/v1/order/ApprovarDatabyId", formData, {
-        reportProgress: true,
-        observe: "events"
-      })
-      .pipe(
-        map((event: any) => {
-          if (event.type == HttpEventType.UploadProgress) {
-            this.progress = Math.round((100 / event.total) * event.loaded);
-          } else if (event.type == HttpEventType.Response) {
-            this.progress = null;
-          }
-        }),
-        catchError((err: any) => {
-          this.progress = null;
-          alert(err.message);
-          return throwError(err.message);
-        })
-      )
-      .toPromise();
+  upload(event) {
+    
+    const file = event.target.files[0];
+    const reader = new FileReader();
+    reader.readAsArrayBuffer(file);
+    reader.onload = () => {
+      const data = new Uint8Array(reader.result as ArrayBuffer);
+      const workbook = XLSX.read(data, { type: 'array' });
+      const sheetName = workbook.SheetNames[0];
+      const worksheet = workbook.Sheets[sheetName];
+      const excelData = XLSX.utils.sheet_to_json(worksheet, { raw: true });
+      console.log(excelData, 'excelData')
+      
+        // _.each(excelData, item => {
+        //   var tempitem = {
+        //     asset_id: item[0],
+        //     asset_type: item[1],
+        //     asset_name: item[2],
+        //     manufacturer: item[3],
+        //     model_number: item[4],
+        //     serial_number: item[5],
+        //     processer: item[6],
+        //     ram: item[7],
+        //     key_config: item[8],
+        //     purchase_date: item[9],
+        //     working_status: item[11],
+        //     eol_date: item[12],
+        //     residue_value: item[13],
+        //     purchase_type: item[14],
+        //     insured_by: item[15],
+        //     insured_from: item[16],
+        //     insured_to: item[17],
+        //     supplier_name: item[18],
+        //     warranty_type: item[19],
+        //     amc_vendor: item[20],
+        //     amc_expiry_date: item[21],
+        //     orderid: item[22],
+        //     allocated_to: item[23],
+        //     employee_id: item[24],
+        //     email: item[25],
+        //     company: item[26],
+        //     department: item[27],
+        //     allocation_type: item[28],
+        //     outsourced_resource: item[29],
+        //     allocated_since: item[30],
+        //     allocated_till: item[31],
+        //     asset_location: item[32],
+        //     main_location: item[33],
+        //     sub_location: item[34],
+    
+            
+        //   }
+  
+        //  this.excelDataNew.push(tempitem)
+        // console.log(tempitem , 'tempitem2')
+        // });
+        
+        
+        this.progress = 1;
+ 
+        this.http
+          .post("https://approvalsqa.dlf.in/webapi/dlf-procurement/v1/asset", excelData, {
+            reportProgress: true,
+            observe: "events"
+          })
+          .pipe(
+            map((event: any) => {
+              if (event.type == HttpEventType.UploadProgress) {
+                this.progress = Math.round((100 / event.total) * event.loaded);
+              } else if (event.type == HttpEventType.Response) {
+                this.progress = null;
+              }
+            }),
+            catchError((err: any) => {
+              this.progress = null;
+              alert(err.message);
+              return throwError(err.message);
+            })
+          )
+          .toPromise();
+      
+    };
+ 
   }
 
   getMasterDropdown(master) {
@@ -241,7 +305,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
     {
       label: 'Serial Number',
       placeholder: 'Request ID',
-      control_name: 'allocated_to',
+      control_name: 'serial_number',
       inputType: 'input',
       validations: [],
       field_width: 'col-md-6'
@@ -550,6 +614,14 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
       //   field_width: 'col-md-3'
       // },
       {
+        label: "Serial Number",
+        placeholder: "Serial Number",
+        control_name: "serial_number",
+        inputType: "input",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
         label: "Asset Name",
         placeholder: "Asset Name",
         control_name: "name",
@@ -583,11 +655,19 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
         field_width: "col-md-3",
       },
       {
-        label: "Serial No",
-        placeholder: "Serial Number",
-        control_name: "serial_number",
+        label: "Processor",
+        placeholder: "Processer",
+        control_name: "processor_printer",
         inputType: "input",
         validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Ram",
+        placeholder: "Ram",
+        control_name: "ram",
+        inputType: "input",
+       
         field_width: "col-md-3",
       },
       {
@@ -601,9 +681,9 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
 
       {
         label: "Date of Purchase",
-        placeholder: "End of life date",
+        placeholder: "Purchase date",
         control_name: "purchase_date",
-        inputType: "input",
+        inputType: "datepicker",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -614,8 +694,8 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
         control_name: "working_status",
         inputType: "single-select",
         options: [
-          { label: "Working", value: "1" },
-          { label: "Not Working", value: "2" },
+          { label: "Working", value: "Working" },
+          { label: "Not Working", value: "Not Working" },
         ],
         validations: [Validators.required],
         field_width: "col-md-3",
@@ -626,7 +706,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
         placeholder: "End of life date",
         control_name: "eol_date",
         inputType: "datepicker",
-        validations: [Validators.required],
+      
 
         field_width: "col-md-3",
       },
@@ -637,7 +717,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
         control_name: "residue_value",
         inputType: "input",
 
-        validations: [Validators.required],
+       
         field_width: "col-md-3",
       },
 
@@ -647,10 +727,10 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
         control_name: "purchase_type",
         inputType: "single-select",
         options: [
-          { label: "Owned", value: "1" },
-          { label: "Lease", value: "2" },
-          { label: "Rental", value: "3" },
-          { label: "Subscription", value: "4" },
+          { label: "Owned", value: "Owned" },
+          { label: "Lease", value: "Leased" },
+          { label: "Rental", value: "Rental" },
+          { label: "Subscription", value: "Subscription" },
         ],
         validations: [Validators.required],
         field_width: "col-md-3",
@@ -660,7 +740,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
         placeholder: "Level",
         control_name: "insured_by",
         inputType: "input",
-        validations: [Validators.required],
+       
         field_width: "col-md-3",
       },
       {
@@ -668,7 +748,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
         placeholder: "Role",
         control_name: "insured_from",
         inputType: "datepicker",
-        validations: [Validators.required],
+      
         field_width: "col-md-3",
       },
       {
@@ -676,7 +756,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
         placeholder: "Level",
         control_name: "insured_to",
         inputType: "datepicker",
-        validations: [Validators.required],
+       
         field_width: "col-md-3",
       },
     ]),
@@ -684,11 +764,11 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
         {
           label: "Supplier Name",
           placeholder: "Name",
-          control_name: "vendor_name",
+          control_name: "supplier_name",
           inputType: "input",
 
 
-          // validations: [Validators.required, Validators.maxLength(100)],
+          validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
         },
         {
@@ -698,10 +778,10 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
           inputType: "single-select",
 
           options: [
-            { label: "AMC", value: "1" },
-            { label: "Manufacture", value: "2" },
+            { label: "AMC", value: "Amc" },
+            { label: "Manufacture", value: "Manufacture" },
           ],
-          // validations: [Validators.required, Validators.maxLength(100)],
+           validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
         },
         {
@@ -744,18 +824,18 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
         //   validations: [Validators.required, Validators.maxLength(100)],
         //   field_width: 'col-md-3'
         // },
-        {
-          label: "Status",
-          placeholder: "Name",
-          control_name: "status",
-          inputType: "single-select",
-          options: [
-            { label: "In Stock", value: "1" },
-            { label: "In Use", value: "2" },
-          ],
-          validations: [Validators.required, Validators.maxLength(100)],
-          field_width: "col-md-3",
-        },
+        // {
+        //   label: "Status",
+        //   placeholder: "Name",
+        //   control_name: "status",
+        //   inputType: "single-select",
+        //   options: [
+        //     { label: "In Stock", value: "1" },
+        //     { label: "In Use", value: "2" },
+        //   ],
+        //   validations: [Validators.required, Validators.maxLength(100)],
+        //   field_width: "col-md-3",
+        // },
         {
           label: "Allocated to",
           placeholder: "Email",
@@ -813,8 +893,8 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
           control_name: "allocation_type",
           inputType: "single-select",
           options: [
-            { label: "Self", value: "1" },
-            { label: "Outsourced", value: "2" },
+            { label: "Self", value: "Self" },
+            { label: "Outsourced", value: "Outsourced" },
           ],
           validations: [
             Validators.required,
@@ -834,15 +914,19 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
         },
 
         {
-          label: "Allocation",
-          placeholder: "Level",
-          control_name: "date",
+          label: "Allocated Since",
+          placeholder: "Role",
+          control_name: "allocated_since",
           inputType: "datepicker",
-          validations: [
-            Validators.required,
-            Validators.min(1),
-            Validators.max(10),
-          ],
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Allocated till",
+          placeholder: "Level",
+          control_name: "allocated_till",
+          inputType: "datepicker",
+          
           field_width: "col-md-3",
         },
         {
@@ -865,11 +949,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
           control_name: "main_location",
           inputType: "input",
 
-          validations: [
-            Validators.required,
-            Validators.min(1),
-            Validators.max(50),
-          ],
+       
           field_width: "col-md-3",
         },
 
@@ -879,11 +959,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
           control_name: "sub_location",
           inputType: "input",
 
-          validations: [
-            Validators.required,
-            Validators.min(1),
-            Validators.max(50),
-          ],
+      
           field_width: "col-md-3",
         },
       ]);
@@ -897,18 +973,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
       //   validations: [Validators.required, Validators.maxLength(100)],
       //   field_width: 'col-md-3'
       // },
-      {
-        label: "Status",
-        placeholder: "Name",
-        control_name: "status",
-        inputType: "single-select",
-        options: [
-          { label: "In Stock", value: "1" },
-          { label: "In Use", value: "2" },
-        ],
-        validations: [Validators.required, Validators.maxLength(100)],
-        field_width: "col-md-3",
-      },
+      
       {
         label: "Allocated to",
         placeholder: "Email",
@@ -981,19 +1046,23 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
 
         field_width: "col-md-3",
       },
-
       {
-        label: "Allocation",
-        placeholder: "Level",
-        control_name: "date",
+        label: "Allocated Since",
+        placeholder: "Role",
+        control_name: "allocated_since",
         inputType: "datepicker",
-        validations: [
-          Validators.required,
-          Validators.min(1),
-          Validators.max(10),
-        ],
+        validations: [Validators.required],
         field_width: "col-md-3",
       },
+      {
+        label: "Allocated till",
+        placeholder: "Level",
+        control_name: "allocated_till",
+        inputType: "datepicker",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      
       {
         label: "Asset Location",
         placeholder: "Level",
@@ -1432,7 +1501,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
                   return item.status == 1
                 });
                 this.companyOptions = data;
-                console.log(this.companyOptions, 'company')
+                console.log(this.companyOptions, 'company1')
                 let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'company' });
                 this.formArrayPO[indexCompany]['options'] = data
               })
@@ -1607,6 +1676,14 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
     const file = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
     saveAs(new Blob([file]), fileName);
   }
+
+  getAllocation() {
+    this.allocationForm = true;
+  }
+
+  getDeallocation(){
+    this.deallocation = true;
+  }
   getTableData2(event) {
     return new Promise((resolve, reject) => {
       return
@@ -1662,7 +1739,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
         filtereddata[key] = value;
       }
     }
-    filtereddata['type'] = 'deallocate'
+   
     return new Promise<void>((resolve, reject) => {
       this.globalService.getRequestWithParams("asset", filtereddata).subscribe(
         (response: any) => {
@@ -1675,22 +1752,14 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
               item["typename"] = item.type == 1 ? "Standard" : "Non-Standard";
               item.raised_date = item.created_at && moment(item.created_at).format("DD-MMM-YYYY HH:mm:ss");
 
-              item.actionOptions = [{
-                icon: "fa fa-check-circle",
-                label: "Allocate",
-                color: "#94d3ac",
-              },
-              {
-                icon: "fa fa-times-circle",
-                label: "Deallocate",
-                color: "#e89da2",
-              }];
+            
 
               //item.total_amount=item.price && this.indCur.transform(item.price)          
             });
 
-            this.deallocationListdetails = response.result;
-
+           
+           this.searchData = response.result
+             console.log(this.searchData , 'responseresult')
           }
           else {
             this.deallocationListdetails = [];
@@ -1764,7 +1833,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
         ...asset2,
         ...asset3,
       };
-
+      this.singleAddAsset.push(obj)
       console.log(obj, 'objmayur', this.venderData)
 
 
@@ -1774,7 +1843,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
         .then((value) => {
           // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
           this.globalService
-            .postRequest("asset", obj)
+            .postRequest("asset", this.singleAddAsset)
             .subscribe((response: any) => {
               if (response && response.sc == 1) {
                 this.apihitting = false;
@@ -1783,7 +1852,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
                   "Allocate asset successfully"
                 );
                 //  this.router.navigate([`/po/`]);
-                window.location.reload();
+                // window.location.reload();
 
                 // resolve();
               }
@@ -1819,7 +1888,69 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
       .catch((value) => { });
   }
 
+ addNewAsset(event){
+  this.display = true;
+  console.log(this.form, 'ABCD')
+  this.getMasterDropdown('company').then(data => {
+    data = _.filter(data, item => {
+      return item.status == 1
+    });
+    this.companyOptions = data;
+    console.log(this.companyOptions, 'company1')
+    let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'company' });
+    this.formArrayPO[indexCompany]['options'] = data
+  })
+  this.form1.newForm.controls["warranty_type"].valueChanges.subscribe(
+    (val) => {
+      console.log(val, 'value1234')
+      if (val == 2) {
+        this.formArr2[
+          _.findIndex(this.formArr2, {
+            control_name: "amc_vendor",
+          })
+        ].hideField = true;
+      } else {
+        this.formArr2[
+          _.findIndex(this.formArr2, {
+            control_name: "amc_vendor",
+          })
+        ].hideField = false;
+      }
 
+    }
+  )
+  this.form2.newForm.controls["allocation_type"].valueChanges.subscribe(
+    (val) => {
+      console.log(val, 'value1234')
+      if (val == 1) {
+        this.formArrayPO[
+          _.findIndex(this.formArrayPO, {
+            control_name: "outsourced_resource",
+          })
+        ].hideField = true;
+      } else {
+        this.formArrayPO[
+          _.findIndex(this.formArrayPO, {
+            control_name: "outsourced_resource",
+          })
+        ].hideField = false;
+      }
+
+    }
+  )
+  
+  
+
+    
+
+     
+
+
+
+    
+
+ 
+ }
   onActionClick(event) {
     this.id = event.rowData.id
     if (event && event.action && event.action.label == "Add") {

@@ -15,6 +15,14 @@
   background: #e2e8f0;
   border-radius: 5px;
 }
+::ng-deep.sectionTab {
+  width: 1000px;
+  height: 380px;
+  display: flex;
+  margin: 30px auto;
+  background: #1b3e6c;
+  border-radius: 5px;
+}
 .downloadbtn {
   background-color: #008CBA;
   color: #fff;
@@ -138,13 +146,13 @@
   border-radius: 5px;
 }
 ::ng-deep.pr progress{
-  width: 100%;
+  width: 100px;
   height: 30px;
   -webkit-appearance: none;
   border-radius: 5px;
 }
 ::ng-deep.pr progress ::-webkit-progress-bar{
-  width: 100%;
+  width: 100px;
   height: 200px;
   background: whitesmoke;
 }
@@ -209,7 +217,7 @@
   }
 
   .container {
-    
+      margin-left: 30px;
       display: flex;
       align-items: center;
   
@@ -263,8 +271,14 @@
 
 .right {
   flex: 1;
- 
+  border: 4px dotted rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
   padding-left: 20px;
+  width: 10px;
+  height: 260px;
+  margin-left: 40px;
+  margin-right: 40px;
+  margin-top: 80px;
 }
 
 
@@ -272,10 +286,11 @@
 	display: inline-block;
 	position: relative;
 	padding: 5px 10px;
-  margin-top: 10px;
+  margin-top: 20px;
+  padding-right: 25px;
 	background-color: #007ad9;
 	color: white;
-  margin-left: 150px;
+  margin-left: 155px;
 	font-family: sans-serif;
 	text-decoration: none;
 	font-size: 0.9em;
@@ -290,11 +305,12 @@
 }
 
 .buttonDownload:before, .buttonDownload:after {
-	content: ' ';
+	
 	display: block;
 	position: absolute;
 	left: 15px;
 	top: 52%;
+  margin-right: 10px;
 }
 
 /* Download box shape  */
@@ -303,6 +319,7 @@
 	height: 2px;
 	border-style: solid;
 	border-width: 0 2px 2px;
+  
 }
 
 /* Download arrow shape */
@@ -316,7 +333,7 @@
 	border-width: 4px 4px 0 4px;
 	border-color: transparent;
 	border-top-color: inherit;
-	
+	margin-right: 3px;
 	animation: downloadArrow 2s linear infinite;
 	animation-play-state: paused;
 }
@@ -330,6 +347,134 @@
 	animation-play-state: running;
 }
 
+.buttonAddAsset {
+	display: inline-block;
+	position: relative;
+	padding: 10px 20px;
+  margin-top: 40px;
+  padding-right: 25px;
+	background-color: #007ad9;
+	color: white;
+  margin-left: 120px;
+	font-family: sans-serif;
+	text-decoration: none;
+	font-size: 0.9em;
+	text-align: center;
+	text-indent: 15px;
+  border-radius: 5px;
+}
+
+.buttonAddAsset:hover {
+	background-color: #333;
+	color: white;
+}
+
+.buttonAddAsset:before, .buttonAddAsset:after {
+	
+	display: block;
+	position: absolute;
+	left: 15px;
+	top: 52%;
+  margin-right: 10px;
+}
+
+/* Download box shape  */
+.buttonAddAsset:before {
+	width: 10px;
+	height: 2px;
+	border-style: solid;
+	border-width: 0 2px 2px;
+  
+}
+
+/* Download arrow shape */
+.buttonAddAsset:after {
+	width: 0;
+	height: 0;
+	margin-left: 3px;
+	margin-top: -7px;
+  
+	border-style: solid;
+	border-width: 4px 4px 0 4px;
+	border-color: transparent;
+	border-top-color: inherit;
+	margin-right: 3px;
+
+}
+
+.buttonAddAsset:hover:before {
+	border-color: #4CC713;
+}
+
+.buttonAddAsset:hover:after {
+	border-top-color: #4CC713;
+	
+}
+.buttonTemp {
+	display: inline-block;
+	position: relative;
+	padding: 10px 20px;
+  padding-right: 25px;
+  margin-top: 30px;
+  
+	background-color: #007ad9;
+	color: white;
+  margin-left: 90px;
+	font-family: sans-serif;
+	text-decoration: none;
+	font-size: 0.9em;
+	text-align: center;
+	text-indent: 15px;
+  border-radius: 5px;
+}
+
+.buttonTemp:hover {
+	background-color: #333;
+	color: white;
+}
+
+.buttonTemp:before, .buttonTemp:after {
+	
+	display: block;
+	position: absolute;
+	left: 15px;
+	top: 52%;
+  margin-right: 10px;
+}
+
+/* Download box shape  */
+.buttonTemp:before {
+	width: 10px;
+	height: 2px;
+	border-style: solid;
+	border-width: 0 2px 2px;
+  
+}
+
+/* Download arrow shape */
+.buttonTemp:after {
+	width: 0;
+	height: 0;
+	margin-left: 3px;
+	margin-top: -7px;
+  
+	border-style: solid;
+	border-width: 4px 4px 0 4px;
+	border-color: transparent;
+	border-top-color: inherit;
+	margin-right: 3px;
+	animation: downloadArrow 2s linear infinite;
+	animation-play-state: paused;
+}
+
+.buttonTemp:hover:before {
+	border-color: #4CC713;
+}
+
+.buttonTemp:hover:after {
+	border-top-color: #4CC713;
+	animation-play-state: running;
+}
 /* keyframes for the download icon anim */
 @keyframes downloadArrow {
 	/* 0% and 0.001% keyframes used as a hackish way of having the button frozen on a nice looking frame by default */
@@ -356,7 +501,11 @@
 
 
 
-
+input[type="file"]::-webkit-file-upload-button {
+  
+  margin-right: 50px;
+  display: none;
+}
 
 .custom-file-upload {
   border: 1px solid #ccc;
@@ -367,14 +516,13 @@
   font-size: 16px;
   background-color:#007ad9;
   margin-top: -10px;
-  margin-left: 70px;
-  content: "No ";
+  margin-left: 110px;
+  width: 170px;
 }
 
 .custom-file-upload:hover {
   background-color: #904475;
 }
-
 
 hr.vertical {
   border-left: 7px solid rgb(125, 115, 115); /* set the border to be a 1px solid black line on the left side */
@@ -385,3 +533,25 @@ hr.vertical {
   border-start-end-radius: 5px;
 }
 
+/* Tab 2 CSS Starts Here */
+
+ ::ng-deep  .container {
+  display: flex;
+}
+
+::ng-deep .section {
+  flex: 1;
+}
+
+::ng-deep.item {
+  
+padding-left : 5px;
+padding-top: 8px;
+padding-bottom: 10px;
+font-family: Georgia, 'Times New Roman', Times, serif;
+font-size: 15px;
+}
+
+::ng-deep .btnAllocation {
+  color: red;
+}
