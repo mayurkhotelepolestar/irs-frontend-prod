@@ -8,12 +8,13 @@
   color: #222;
 }
 ::ng-deep.sectionexcel {
-  width: 1000px;
-  height: 380px;
+  width: 600px;
+  height: 300px;
   display: flex;
   margin: 30px auto;
   background: #e2e8f0;
   border-radius: 5px;
+  margin-top: 50px;
 }
 ::ng-deep.sectionTab {
   width: 1000px;
@@ -43,11 +44,11 @@
   flex: 1;
   border: 4px dotted rgba(0, 0, 0, 0.3);
   border-radius: 10px;
-  width: 10px;
+  width: 5px;
   height: 260px;
   margin-left: 40px;
   margin-right: 40px;
-  margin-top: 80px;
+  margin-top: 19px;
 }
 
 ::ng-deep.form{
@@ -278,7 +279,7 @@
   height: 260px;
   margin-left: 40px;
   margin-right: 40px;
-  margin-top: 80px;
+  margin-top: 65px;
 }
 
 
@@ -290,13 +291,14 @@
   padding-right: 25px;
 	background-color: #007ad9;
 	color: white;
-  margin-left: 155px;
+  margin-left: 20px;
 	font-family: sans-serif;
 	text-decoration: none;
 	font-size: 0.9em;
 	text-align: center;
 	text-indent: 15px;
   border-radius: 5px;
+  height: 40px;
 }
 
 .buttonDownload:hover {
@@ -351,17 +353,18 @@
 	display: inline-block;
 	position: relative;
 	padding: 10px 20px;
-  margin-top: 40px;
+  margin-top: 2px;
   padding-right: 25px;
 	background-color: #007ad9;
 	color: white;
-  margin-left: 120px;
+  margin-left: 20px;
 	font-family: sans-serif;
 	text-decoration: none;
 	font-size: 0.9em;
 	text-align: center;
 	text-indent: 15px;
   border-radius: 5px;
+  height: 40px;
 }
 
 .buttonAddAsset:hover {
@@ -415,17 +418,18 @@
 	position: relative;
 	padding: 10px 20px;
   padding-right: 25px;
-  margin-top: 30px;
+  margin-top: -30px;
   
 	background-color: #007ad9;
 	color: white;
-  margin-left: 90px;
+  margin-left: 20px;
 	font-family: sans-serif;
 	text-decoration: none;
 	font-size: 0.9em;
 	text-align: center;
 	text-indent: 15px;
   border-radius: 5px;
+  height: 40px;
 }
 
 .buttonTemp:hover {
@@ -514,9 +518,9 @@ input[type="file"]::-webkit-file-upload-button {
   padding: 6px 12px;
   cursor: pointer;
   font-size: 16px;
-  background-color:#007ad9;
+  background-color:#05b041;
   margin-top: -10px;
-  margin-left: 110px;
+  margin-left: 173px;
   width: 170px;
 }
 
@@ -540,18 +544,31 @@ hr.vertical {
 }
 
 ::ng-deep .section {
-  flex: 1;
+  margin-left: 10px;
+  display: flex;
+  align-items: center;
 }
 
-::ng-deep.item {
-  
-padding-left : 5px;
-padding-top: 8px;
-padding-bottom: 10px;
-font-family: Georgia, 'Times New Roman', Times, serif;
-font-size: 15px;
+.section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.item {
+  margin-left: 10px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  font-weight: bold;
+  font-family: 'Times New Roman', Times, serif;
 }
 
 ::ng-deep .btnAllocation {
-  color: red;
+  color: rgb(251, 247, 247);
+  width: 22%;
+  height: 35px;
+  margin-right: 10px;
+  background-color: #0ab42f;
+  border-radius: 3px;
+  font-size: 15px;
 }

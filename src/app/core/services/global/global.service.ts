@@ -152,7 +152,32 @@ export class GlobalService {
       xhttp.send(formData);
     })
   }
+  selectFileSelected(formData: FormData, url, data?, type?) {
+    // console.log("infileselected",files,url,data)
+    return new Promise((resolve, reject) => {
+      var that = this;
+      var xhttp = new XMLHttpRequest();
+      xhttp.onreadystatechange = function () {
+        if (this.readyState == 4 && this.status == 200) {
+          let res = JSON.parse(xhttp.response)
+          if (res['state'] == -1) {
+            // that.toaster.show(res['message'], 'error')
+            reject(res);
+          }
+          resolve(res);
+        }
+        else if (this.readyState == 4 && this.status != 200) {
+          // that.toaster.show(xhttp.response || 'Something went wrong!', 'error')
+          reject();
+        }
+      };
 
+      xhttp.open("POST", environment.apiUrl + url );
+      // xhttp.setRequestHeader('x-access-token', (this.authService.isVendor.value || this.authService.isBgv.value )?localStorage.getItem('authTokenVendor'):localStorage.getItem('authToken'));
+      xhttp.setRequestHeader('Authorization', this.cookieService.get('authToken'));
+      xhttp.send(formData);
+    })
+  }
   allowedFormats(formatsAllowed: any, files: any): boolean {
     if (files && files.file && files.file.name) {
       let filename = files.file.name;

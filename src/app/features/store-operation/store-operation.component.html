@@ -2,7 +2,7 @@
     <div class="custom-m-scroll-menu">
     <ul class="nav nav-pills" id="myTab" role="tablist">
         <li class="nav-item">
-            <a class="nav-link " (click)="tabIndex=0;tabledata=null;getTableData($event)" id="home-tab" 
+            <a class="nav-link " (click)="tabIndex=0;tabledata=null;" id="home-tab" 
                 data-toggle="tab" href="#pending" role="tab" aria-controls="home" aria-selected="true"
                 [ngClass]="{'active show': tabIndex==0}">New Asset</a>
         </li>
@@ -28,27 +28,27 @@
    <progress class="progressbar" value="{{progress}}" max="100"></progress>
    <span>{{progress}}%</span>
  </div> -->
+ <button class="buttonAddAsset" (click)="addNewAsset()">Add Asset</button>
+ <button class="buttonTemp" (click)="downloadTemplate()">Download Template</button>
+ <button class="buttonDownload" >Bulk Asset Upload</button>
  <section class="sectionexcel">
  <!-- <h2 style="text-align: center;">File Upload With Progress Bar</h2> -->
  <div class="left">
-  <h1 style="font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif; font-size: 20px;text-align: center;margin-top: 40px;">Select File here</h1>
+  <!-- <h1 style="font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif; font-size: 20px;text-align: center;margin-top: 40px;">Select File here</h1> -->
   <h1 style=" font-size: 1rem;
-  margin-bottom: 1.8rem; font-weight: bold; margin-top: 10px; text-align: center; opacity: 0.5;">Files Supported: XLSX </h1>
+  margin-bottom: 1.8rem; font-weight: bold; margin-top: 70px; text-align: center; opacity: 0.5;">Files Supported: XLSX </h1>
 <input type="file"  class="custom-file-upload" (change)="upload($event)" >
-<button class="buttonDownload" >Import</button>
+
 <div class="progress"  *ngIf="progress">
 	<div class="progress-bar" [style.width]="progress + '%'">{{progress}}%</div>
 </div>
 </div>
-<hr class="vertical">
-<div class="right">
 
-  <button class="buttonAddAsset" (click)="addNewAsset()">Add Asset</button>
-  <h1 style="font-weight: bold; opacity: 0.5; margin-top: 25px;font-size: 25px; text-align: center;">OR</h1>
 
-  <button class="buttonTemp" (click)="downloadTemplate()">Download Template</button>
+
+
   
-</div>
+
 </section>
  <!-- <button (click)="downloadTemplate()">Download Template</button> -->
 
@@ -94,54 +94,64 @@
          <div class="custom-btn-btm" style="text-align: left;margin-bottom: 1%; margin-top: -2px; margin-left: 50px;">
               <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1));" type="button" (click)="apihitting?'':getTableDataOrder();" class="main-btn" >  <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Search'}} </button>
           </div> 
-          <button class="btnAllocation"  type="button" (click)="getAllocation();" class="main-btn" > Allocation </button>
-          <button class="deAllocation" type="button" (click)="getDeallocation();" class="main-btn" > DeAllocation  </button>
+          <button class="btnAllocation" *ngIf="showData" type="button" (click)="getApprovalHistory();" > Approval History </button>
+          <button class="btnAllocation" *ngIf="showBtn"  type="button" (click)="getAllocation();" class="main-btn" > Allocation </button>
+          <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getDeallocation();" class="cancel-btn" > DeAllocation  </button>
         </div> 
              <!-- <app-dynamic-table class="user" (onActionClick)="onActionClick($event)" [columns]="deallocationColumn" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="deallocationListdetails" [isFilterRow]="true" class="master" [isRowWiseActionOptions]="true"></app-dynamic-table>  -->
            
-             <div class="container" >
-              <div class="section" *ngFor="let item of searchData" >
-                <div class="item">Serial No. :  {{item.serial_number}}  </div>
-                <div class="item">Asset Name : {{item.serial_name}} </div>
-                <div class="item">Asset Type : {{item.type}} </div>
-                <div class="item">Manufacturer :  {{item.manufacturer}}  </div>
-                <div class="item">Model Number : {{item.model_number}}</div>
-                <div class="item">Processor : {{item.processor_printer}}</div>
-                <div class="item">Ram : {{item.ram}} </div>
-                <div class="item">Configs : {{item.configs}}  </div>
+             <div  *ngIf="searchData" >
+              <p-fieldset legend="Allocation Detail">
+              
+                <div class="section"   >
+                  <div class="item">Serial No. :  {{searchData.serial_number}}  </div>
+                  <div class="item">Asset Name : {{searchData.serial_name}} </div>
+                  <div class="item">Asset Type : {{searchData.type}} </div>
+                  <div class="item">Manufacturer :  {{searchData.manufacturer}}  </div>
+                  
+                  <div class="item">Model Number : {{searchData.model_number}}</div>
+                  <div class="item">Processor : {{searchData.processor_printer}}</div>
+                  <div class="item">Ram : {{searchData.ram}} </div>
+                  <div class="item">Configs : {{searchData.configs}}  </div>
+                 
+                </div>
+              </p-fieldset>
+              <p-fieldset legend="Allocation Detail">
+               
+                <div class="section" >
+                  <div class="item">Purchase Date :  {{searchData.purchase_date}} </div>
+                  <div class="item">Working Status:  {{searchData.working_status}} </div>
+                  <div class="item">End of Life :  {{searchData.eol_date}} </div>
+                  <div class="item">Residue value :  {{searchData.residue_value}}  </div>
+                  <div class="item">Purchase Type :  {{searchData.purchase_type}} </div>
+                  <div class="item">Insured By :  {{searchData.insured_by}} </div>
+                  <div class="item">Insured From :  {{searchData.insured_from}} </div>
+                  <div class="item">Insured To : {{searchData.insured_to}}  </div>
+                   
+                </div>
+              </p-fieldset>
+              <p-fieldset legend="Allocation Detail">
+              <div class="section" >
+                <div class="item">Supplier Name :  {{searchData.supplier_name}} </div>
+                <div class="item">Waranty type:  {{searchData.warranty_name}} </div>
+                <div class="item">Amc Vendor:  {{searchData.amc_vendor}} </div>
+                <div class="item">Waranty Expiry Date : {{searchData.warranty_expiry_date}}  </div>
+                <div class="item">Order Id :  {{searchData.order_id}} </div>
+                <div class="item">Allocated to :  {{searchData.allocated_to}} </div>
+                <div class="item">Employee ID :  {{searchData.employee_id}} </div>
+                <div class="item">Employee Name :  {{searchData.employee_email}}  </div>
                
               </div>
-              <div class="section" *ngFor="let item of searchData">
-                <div class="item">Purchase Date :  {{item.purchase_date}} </div>
-                <div class="item">Working Status:  {{item.working_status}} </div>
-                <div class="item">End of Life :  {{item.eol_date}} </div>
-                <div class="item">Residue value :  {{item.residue_value}}  </div>
-                <div class="item">Purchase Type :  {{item.purchase_type}} </div>
-                <div class="item">Insured By :  {{item.insured_by}} </div>
-                <div class="item">Insured From :  {{item.insured_from}} </div>
-                <div class="item">Insured To : {{item.insured_to}}  </div>
-        
-              </div>
-              <div class="section" *ngFor="let item of searchData">
-                <div class="item">Supplier Name :  {{item.supplier_name}} </div>
-                <div class="item">Waranty type:  {{item.warranty_name}} </div>
-                <div class="item">Amc Vendor:  {{item.amc_vendor}} </div>
-                <div class="item">Waranty Expiry Date : {{item.warranty_expiry_date}}  </div>
-                <div class="item">Order Id :  {{item.order_id}} </div>
-                <div class="item">Allocated to :  {{item.allocated_to}} </div>
-                <div class="item">Employee ID :  {{item.employee_id}} </div>
-                <div class="item">Employee Name :  {{item.employee_email}}  </div>
-               
-              </div>
-              <div class="section" *ngFor="let item of searchData">
-                <div class="item">Company: {{item.company}} </div>
-                <div class="item">Department :  {{item.department}} </div>
-                <div class="item">Allocation Type : {{item.allocation_type}} </div>
-                <div class="item">Outsourced Resource :  {{item.outsourced_resource}}  </div>
-                <div class="item">Allocated Since :  {{item.allocated_since}} </div>
-                <div class="item">Allocated Till :  {{item.allocated_till}} </div>
-                <div class="item">Asset Location: {{item.asset_location}} </div>
-                <div class="item">Main Location :  {{item.main_location}} </div>
+            </p-fieldset>
+              <div class="section" >
+                <div class="item">Company: {{searchData.company}} </div>
+                <div class="item">Department :  {{searchData.department}} </div>
+                <div class="item">Allocation Type : {{searchData.allocation_type}} </div>
+                <div class="item">Outsourced Resource :  {{searchData.outsourced_resource}}  </div>
+                <div class="item">Allocated Since :  {{searchData.allocated_since}} </div>
+                <div class="item">Allocated Till :  {{searchData.allocated_till}} </div>
+                <div class="item">Asset Location: {{searchData.asset_location}} </div>
+                <div class="item">Main Location :  {{searchData.main_location}} </div>
                 
               </div>
               
@@ -211,13 +221,83 @@
   
 </p-dialog>
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="allocationForm"  [positionTop]="90" [header]="'Asset Allocation'" [maximizable]="true" [modal]="true" [responsive]="true"
-    [style]="{width: '1000px', minWidth: '100px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
+    [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
 
-        <app-dynamic-form #form3  [formField]="formArrAllocation" class="form-dynamic" >
-        </app-dynamic-form>
+    <p-fieldset  legend="Assets Details" >
+      <app-dynamic-form #form4 [formField]="formArr4" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset>
+     <p-fieldset legend="Supplier Related Details">
+      <app-dynamic-form #form5 [formField]="formArr5" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset> 
+    
+    <p-fieldset legend="Allocation Detail">
+      <app-dynamic-form #form6  [formField]="formArr6" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset>
      
-    <app-button class="form-btn" style="margin-left: 800px !important;" [btnLabel]="'Allocate'" (click)="allocateAsset($event)" ></app-button> 
+    <app-button class="form-btn" style="margin-left: 965px !important;" [btnLabel]="'Allocate'" (click)="allocateAsset($event)" ></app-button> 
 
     <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
 </p-dialog>
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="approvalsHistory" header="Approval History" [modal]="true" [responsive]="true" [style]="{width: '1000px', minWidth: '200px'}">
+  <div class="custome-table seven" style="height: auto;">
+    
+    <div class="custom-table-scroll tiopkl">
+    <table>
+      <thead>
+          <tr>
+              <th>
+                 Allocated To
+              </th>
+              <th>
+                Allocation Date
+             </th>
+             <th>
+              Deallocated At
+           </th>
+           <th>
+            Deallocated By
+         </th>
+         <th>
+          Asset Location
+       </th>
+          </tr>
+      </thead>
+      <tbody>
+         <tr *ngFor="let item of ApprovalData;">
+            <td>                       
+              {{item.insured_to}}
+            </td>
+            <td>                       
+              {{item.department}}
+            </td>
+            <td>                       
+              {{item.order_id}}
+            </td>
+            <td>
+              {{item.serial_number}}
+            </td>
+            <td>
+              {{item.asset_location}}
+            </td>
+        </tr> 
+       
+    </tbody>
+     
+    
+  </table>
+</div>
 
+
+ <br>
+
+
+</div> 
+
+   <div class="custome-table seven" style="height: auto;">
+    
+  
+</div> 
+</p-dialog>
