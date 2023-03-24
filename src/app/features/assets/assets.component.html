@@ -106,7 +106,8 @@
         <app-dynamic-form #form2 [formField]="formArr3" class="form-dynamic" >
         </app-dynamic-form>
       </p-fieldset>
-    <app-button class="form-btn" style="margin-left: 900px !important;" [btnLabel]="'Approve Allocation'" (click)="allocateAssetMaster($event)" ></app-button> 
+    <app-button class="form-btn" *ngIf="allocationBtn" style="margin-left: 900px !important;" [btnLabel]="'Approve Allocation'" (click)="allocateAssetMaster($event)" ></app-button> 
+    <app-button class="form-btn" *ngIf="deAllocationBtn" style="margin-left: 950px !important;" [btnLabel]="'De Allocate'" (click)="Deallocate($event)" ></app-button> 
 
     <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
        
@@ -186,13 +187,13 @@
                  Allocated To
               </th>
               <th>
-                Allocation Date
+                Allocation Since
              </th>
              <th>
-              Deallocated At
+              Allocated till
            </th>
            <th>
-            Deallocated By
+            Allocate Approval Date
          </th>
          <th>
           Asset Location
@@ -202,16 +203,16 @@
       <tbody>
          <tr *ngFor="let item of ApprovalData;">
             <td>                       
-              {{item.insured_to}}
+              {{item.allocated_to}}
             </td>
             <td>                       
-              {{item.department}}
+              {{item.allocated_since}}
             </td>
             <td>                       
-              {{item.order_id}}
+              {{item.allocated_till}}
             </td>
             <td>
-              {{item.serial_number}}
+              {{item.allocation_approved_at}}
             </td>
             <td>
               {{item.asset_location}}

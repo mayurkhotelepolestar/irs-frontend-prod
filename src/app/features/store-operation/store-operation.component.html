@@ -30,18 +30,20 @@
  </div> -->
  <button class="buttonAddAsset" (click)="addNewAsset()">Add Asset</button>
  <button class="buttonTemp" (click)="downloadTemplate()">Download Template</button>
- <button class="buttonDownload" >Bulk Asset Upload</button>
+ <button class="buttonDownload"  (click)="bulkImport()">Create Bulk Asset</button>
  <section class="sectionexcel">
  <!-- <h2 style="text-align: center;">File Upload With Progress Bar</h2> -->
  <div class="left">
   <!-- <h1 style="font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif; font-size: 20px;text-align: center;margin-top: 40px;">Select File here</h1> -->
+  <h1 style="font-size: 23px; font-weight: bold;font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; text-align: center; margin-top: 60px; color: rgb(28, 82, 3);" >Asset Import From Excel</h1>
   <h1 style=" font-size: 1rem;
-  margin-bottom: 1.8rem; font-weight: bold; margin-top: 70px; text-align: center; opacity: 0.5;">Files Supported: XLSX </h1>
-<input type="file"  class="custom-file-upload" (change)="upload($event)" >
+  margin-bottom: 1.8rem; font-weight: bold; margin-top: 20px; text-align: center; opacity: 0.5;">Files Supported: XLSX </h1>
+<input type="file"  class="custom-file-upload" (change)="upload($event)"  >
 
-<div class="progress"  *ngIf="progress">
+
+<!-- <div class="progress"  *ngIf="progress">
 	<div class="progress-bar" [style.width]="progress + '%'">{{progress}}%</div>
-</div>
+</div> -->
 </div>
 
 
@@ -95,67 +97,72 @@
               <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1));" type="button" (click)="apihitting?'':getTableDataOrder();" class="main-btn" >  <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Search'}} </button>
           </div> 
           <button class="btnAllocation" *ngIf="showData" type="button" (click)="getApprovalHistory();" > Approval History </button>
-          <button class="btnAllocation" *ngIf="showBtn"  type="button" (click)="getAllocation();" class="main-btn" > Allocation </button>
-          <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getDeallocation();" class="cancel-btn" > DeAllocation  </button>
+          <button class="btnAllocationAsset" *ngIf="showBtn"  type="button" (click)="getAllocation();"  > Allocate Asset </button>
+          <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getDeallocation();" class="cancel-btn" > DeAllocate  </button>
         </div> 
              <!-- <app-dynamic-table class="user" (onActionClick)="onActionClick($event)" [columns]="deallocationColumn" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="deallocationListdetails" [isFilterRow]="true" class="master" [isRowWiseActionOptions]="true"></app-dynamic-table>  -->
-           
-             <div  *ngIf="searchData" >
-              <p-fieldset legend="Allocation Detail">
-              
-                <div class="section"   >
-                  <div class="item">Serial No. :  {{searchData.serial_number}}  </div>
-                  <div class="item">Asset Name : {{searchData.serial_name}} </div>
-                  <div class="item">Asset Type : {{searchData.type}} </div>
-                  <div class="item">Manufacturer :  {{searchData.manufacturer}}  </div>
-                  
-                  <div class="item">Model Number : {{searchData.model_number}}</div>
-                  <div class="item">Processor : {{searchData.processor_printer}}</div>
-                  <div class="item">Ram : {{searchData.ram}} </div>
-                  <div class="item">Configs : {{searchData.configs}}  </div>
-                 
-                </div>
-              </p-fieldset>
-              <p-fieldset legend="Allocation Detail">
-               
-                <div class="section" >
-                  <div class="item">Purchase Date :  {{searchData.purchase_date}} </div>
-                  <div class="item">Working Status:  {{searchData.working_status}} </div>
-                  <div class="item">End of Life :  {{searchData.eol_date}} </div>
-                  <div class="item">Residue value :  {{searchData.residue_value}}  </div>
-                  <div class="item">Purchase Type :  {{searchData.purchase_type}} </div>
-                  <div class="item">Insured By :  {{searchData.insured_by}} </div>
-                  <div class="item">Insured From :  {{searchData.insured_from}} </div>
-                  <div class="item">Insured To : {{searchData.insured_to}}  </div>
-                   
-                </div>
-              </p-fieldset>
-              <p-fieldset legend="Allocation Detail">
-              <div class="section" >
-                <div class="item">Supplier Name :  {{searchData.supplier_name}} </div>
-                <div class="item">Waranty type:  {{searchData.warranty_name}} </div>
-                <div class="item">Amc Vendor:  {{searchData.amc_vendor}} </div>
-                <div class="item">Waranty Expiry Date : {{searchData.warranty_expiry_date}}  </div>
-                <div class="item">Order Id :  {{searchData.order_id}} </div>
-                <div class="item">Allocated to :  {{searchData.allocated_to}} </div>
-                <div class="item">Employee ID :  {{searchData.employee_id}} </div>
-                <div class="item">Employee Name :  {{searchData.employee_email}}  </div>
-               
-              </div>
-            </p-fieldset>
-              <div class="section" >
-                <div class="item">Company: {{searchData.company}} </div>
-                <div class="item">Department :  {{searchData.department}} </div>
-                <div class="item">Allocation Type : {{searchData.allocation_type}} </div>
-                <div class="item">Outsourced Resource :  {{searchData.outsourced_resource}}  </div>
-                <div class="item">Allocated Since :  {{searchData.allocated_since}} </div>
-                <div class="item">Allocated Till :  {{searchData.allocated_till}} </div>
-                <div class="item">Asset Location: {{searchData.asset_location}} </div>
-                <div class="item">Main Location :  {{searchData.main_location}} </div>
-                
-              </div>
-              
-            </div>
+           <section class="scrollable-section">
+  <!-- content goes here -->
+  <div  *ngIf="searchData" >
+   <p-fieldset legend="Asset & Supplier Detail">
+   
+     <div class="section1"   >
+      <div class="item"><span class="asset">Serial No. </span> : <span class="laptop"> &nbsp;{{searchData.serial_number}}</span></div>
+      <div class="item"><span class="asset">Asset Name  </span> : <span class="laptop">&nbsp;{{searchData.serial_name}}</span></div>
+      <div class="item"><span class="asset">Asset Type   </span> : <span class="laptop">&nbsp;{{searchData.type}} </span></div>       
+      <div class="item"><span class="asset">Manufacturer   </span> : <span class="laptop">&nbsp;{{searchData.manufacturer}}  </span></div> 
+      <div class="item"><span class="asset">Model Number   </span> : <span class="laptop">&nbsp;{{searchData.model_number}}  </span></div> 
+      <div class="item"><span class="asset">Processor   </span> : <span class="laptop">&nbsp;{{searchData.processor_printer}}  </span></div> 
+      <div class="item"><span class="asset">RAM   </span> : <span class="laptop">&nbsp;{{searchData.ram}}  </span></div> 
+      <div class="item"><span class="asset">Configs  </span> : <span class="laptop">&nbsp;{{searchData.configs}} </span></div>
+      <div class="item"><span class="asset">Purchase Date  </span> : <span class="laptop">&nbsp; {{searchData.purchase_date}}  </span></div>
+      <div class="item"><span class="asset">Working Status  </span> : <span class="laptop">&nbsp; {{searchData.working_status}}  </span></div>
+      <div class="item"><span class="asset">End of Life  </span> : <span class="laptop">&nbsp; {{searchData.eol_date}}  </span></div>
+       <div class="item"><span class="asset">Residue value  </span> : <span class="laptop">&nbsp;{{searchData.residue_value}}   </span></div>
+       <div class="item"><span class="asset">Purchase Type   </span> : <span class="laptop">&nbsp;{{searchData.purchase_type}}</span></div>
+       <div class="item"><span class="asset">Insured By   </span> : <span class="laptop">&nbsp;{{searchData.insured_by}}</span></div>
+       <div class="item"><span class="asset">Insured From  </span> : <span class="laptop">&nbsp;{{searchData.insured_from}} </span></div>
+       <div class="item"><span class="asset">Insured To  </span> : <span class="laptop">&nbsp;{{searchData.insured_to}}  </span></div>
+       <div class="item"><span class="asset">Supplier Name  </span> : <span class="laptop">&nbsp;{{searchData.supplier_name}} </span></div>
+       <div class="item"><span class="asset">Waranty type  </span> : <span class="laptop">&nbsp;{{searchData.warranty_name}} </span></div>
+       <div class="item"><span class="asset">Amc Vendor  </span> : <span class="laptop"> &nbsp;{{searchData.amc_vendor}} </span></div>
+       <div class="item"><span class="asset">Order Id   </span> : <span class="laptop">&nbsp;{{searchData.order_id}} </span></div>
+      </div>
+      <div class="item"><span class="asset">Waranty Expiry Date   </span> : <span class="laptop">{{searchData.warranty_expiry_date}} </span></div>
+   </p-fieldset>
+   <!-- <p-fieldset legend="Supplier Related Details">
+     <div class="section2" >
+       <div class="item">Supplier Name :  {{searchData.supplier_name}} </div>
+       <div class="item">Waranty type:  {{searchData.warranty_name}} </div>
+       <div class="item">Amc Vendor:  {{searchData.amc_vendor}} </div>
+       <div class="item">Waranty Expiry Date : {{searchData.warranty_expiry_date}}  </div>
+       <div class="item">Order Id :  {{searchData.order_id}} </div>
+
+      
+     </div>
+   </p-fieldset> -->
+   <p-fieldset legend="Allocation Detail">
+     <div class="section3" >
+      <div class="item"><span class="asset">Allocated to   </span> : <span class="laptop">&nbsp;{{searchData.allocated_to}} </span></div>
+      <div class="item"><span class="asset">Employee ID   </span> : <span class="laptop"> &nbsp;{{searchData.employee_id}}</span></div>
+      <div class="item"><span class="asset">Main Location </span> : <span class="laptop">&nbsp;{{searchData.main_location}}  </span></div>
+      <div class="item"><span class="asset">Company  </span> : <span class="laptop">&nbsp;{{searchData.company}} </span></div>
+      <div class="item"><span class="asset">Department  </span> : <span class="laptop">&nbsp;{{searchData.department}} </span></div>
+      <div class="item"><span class="asset">Allocation Type  </span> : <span class="laptop">&nbsp;{{searchData.allocation_type}} </span></div>
+      <div class="item"><span class="asset">Outsourced   </span> : <span class="laptop">&nbsp;{{searchData.outsourced_resource}}</span></div>
+      <div class="item"><span class="asset">Allocated Since  </span> : <span class="laptop">&nbsp;{{searchData.allocated_since}} </span></div>
+      <div class="item"><span class="asset">Allocated Till  </span> : <span class="laptop">&nbsp;{{searchData.allocated_till}} </span></div>
+      <div class="item"><span class="asset">Asset Location  </span> : <span class="laptop">&nbsp;{{searchData.asset_location}} </span></div>
+
+       
+     </div>
+     
+     <div class="item"><span class="asset">Employee Email   </span> : <span class="laptop">{{searchData.employee_email}} </span></div>
+ </p-fieldset>
+ 
+   
+ </div>
+</section>
       </div>
 </div>
 
@@ -247,42 +254,42 @@
     <div class="custom-table-scroll tiopkl">
     <table>
       <thead>
-          <tr>
-              <th>
-                 Allocated To
-              </th>
-              <th>
-                Allocation Date
-             </th>
-             <th>
-              Deallocated At
-           </th>
-           <th>
-            Deallocated By
+        <tr>
+          <th>
+             Allocated To
+          </th>
+          <th>
+            Allocation Since
          </th>
          <th>
-          Asset Location
+          Allocated till
        </th>
-          </tr>
+       <th>
+        Allocate Approval Date
+     </th>
+     <th>
+      Asset Location
+   </th>
+      </tr>
       </thead>
       <tbody>
-         <tr *ngFor="let item of ApprovalData;">
-            <td>                       
-              {{item.insured_to}}
-            </td>
-            <td>                       
-              {{item.department}}
-            </td>
-            <td>                       
-              {{item.order_id}}
-            </td>
-            <td>
-              {{item.serial_number}}
-            </td>
-            <td>
-              {{item.asset_location}}
-            </td>
-        </tr> 
+        <tr *ngFor="let item of ApprovalData;">
+          <td>                       
+            {{item.allocated_to}}
+          </td>
+          <td>                       
+            {{item.allocated_since}}
+          </td>
+          <td>                       
+            {{item.allocated_till}}
+          </td>
+          <td>
+            {{item.allocation_approved_at}}
+          </td>
+          <td>
+            {{item.asset_location}}
+          </td>
+      </tr> 
        
     </tbody>
      

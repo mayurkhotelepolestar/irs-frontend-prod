@@ -294,33 +294,36 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
 
 
 
-        this.sweetAlert.confirm(`Are you sure you want to approve this request?`).then((value) => {
-                
-          this.globalService
-          .postRequest("asset", this.bulkExcelData)
-          .subscribe((response: any) => {
-            if (response && response.sc == 1) {
-              this.apihitting = false;
-              this.toaster.showToaster(
-                "success",
-                "Allocate asset successfully"
-              );
-              //  this.router.navigate([`/po/`]);
-              // window.location.reload();
-
-              // resolve();
-            }
-          }); 
-         
-    
-        }).catch((err) => {
-          this.apihitting=false;
-        });
+   
       
     };
  
   }
+  bulkImport(){
+    this.sweetAlert.confirm(`Are you sure you want to approve this request?`).then((value) => {
+                
+      this.globalService
+      .postRequest("asset", this.bulkExcelData)
+      .subscribe((response: any) => {
+        if (response && response.sc == 1) {
+          this.apihitting = false;
+          this.toaster.showToaster(
+            "success",
+            "Allocate asset successfully"
+          );
+          //  this.router.navigate([`/po/`]);
+          // window.location.reload();
 
+          // resolve();
+        }
+      }); 
+     
+
+    }).catch((err) => {
+      this.apihitting=false;
+    });
+  }
+  
   getMasterDropdown(master) {
     return new Promise((resolve, reject) => {
       this.masterService.getMaster(master).then(
@@ -1699,7 +1702,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   }
 
   downloadTemplate() {
-    const headers = ['Asset Id', 'Asset Type', 'Asset Name', 'Manufacturer', 'Model Number', 'Serial Number', 'Processor/Printer', 'RAM', 'Key Config', 'Date of Purchase', 'Working Status', 'End of Life Date', 'Residue Value', 'Purchase Type', 'Insured By', 'Insured From', 'Insured To', 'Supplier Name', 'Warranty Type', 'AMC Vendor', 'Warranty Expiry Date', 'AMC Expiry Date', 'Order ID', 'Allocated to', 'Employee ID', 'User email id', 'Company', 'Department', 'Allocation Type', 'Outsourced Resource', 'Allocated Since', 'Allocated till', 'Asset Location', 'Main Location', 'Sub Location'];
+    const headers = ['Serial Number', 'Asset Type', 'Asset Name', 'Manufacturer', 'Model Number', 'Processor/Printer', 'RAM', 'Key Config', 'Date of Purchase', 'Working Status', 'End of Life Date', 'Residue Value', 'Purchase Type', 'Insured By', 'Insured From', 'Insured To', 'Supplier Name', 'Warranty Type', 'AMC Vendor', 'Warranty Expiry Date', 'AMC Expiry Date', 'Order ID', 'Allocated to', 'Employee ID', 'User email id', 'Company', 'Department', 'Allocation Type', 'Outsourced Resource', 'Allocated Since', 'Allocated till', 'Asset Location', 'Main Location', 'Sub Location'];
     const data = [[]];
     const worksheetName = 'Sheet1';
     const fileName = 'template.xlsx';
@@ -1784,6 +1787,22 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
     return new Promise<void>((resolve, reject) => {
       this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
         (response: any) => {
+        
+            
+           console.log(response.result.purchase_date , 'puri' ,)
+           response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY");
+           response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY");
+           response.result.insured_from =response.result.insured_from && moment(response.result.insured_from).format("DD-MM-YYYY");
+           response.result.insured_to =response.result.insured_to && moment(response.result.insured_to).format("DD-MM-YYYY");
+           response.result.warranty_expiry_date =response.result.warranty_expiry_date  && moment(response.result.warranty_expiry_date ).format("DD-MM-YYYY");
+           response.result.allocated_since  =response.result.allocated_since  && moment(response.result.allocated_since   ).format("DD-MM-YYYY");
+           response.result.allocated_till  =response.result.allocated_till  && moment(response.result.allocated_till   ).format("DD-MM-YYYY");
+            // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
+            // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+            // item["delivery_status"]=item.delivery_status==0?"Pending" : item.delivery_status==1 ? "Partial Delivered" : item.delivery_status==2 ? "Delivered" : "";
+           
+    
+        
           this.apihitting = false;
           console.log(response.result , 'resdpl')
           this.showData = true
@@ -1795,7 +1814,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
           else {
             this.deallocated = true
           }
-           
+          moment(response.result.purchase_date).format("DD-MM-YYYY");
            this.serialNumber = response.result.serial_number
            this.viewData = response.result
             this.searchData = response.result;

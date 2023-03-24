@@ -221,7 +221,8 @@
       margin-left: 30px;
       display: flex;
       align-items: center;
-  
+      margin-right: 30px;
+      flex-direction: row;
   }
   .custome-table table tbody tr td span label{
     margin-bottom: 0px;
@@ -506,26 +507,32 @@
 
 
 input[type="file"]::-webkit-file-upload-button {
-  
+  visibility: hidden;
   margin-right: 50px;
   display: none;
 }
+
+
 
 .custom-file-upload {
   border: 1px solid #ccc;
   display: inline-block;
   color: white;
-  padding: 6px 12px;
+  padding-left: 32px;
+  padding-top: 7px;
   cursor: pointer;
   font-size: 16px;
   background-color:#05b041;
   margin-top: -10px;
   margin-left: 173px;
   width: 170px;
+  border-radius: 20px;
+  height: 40px;
+  
 }
 
 .custom-file-upload:hover {
-  background-color: #904475;
+  background-color: #070707;
 }
 
 hr.vertical {
@@ -539,36 +546,81 @@ hr.vertical {
 
 /* Tab 2 CSS Starts Here */
 
- ::ng-deep  .container {
-  display: flex;
-}
 
-::ng-deep .section {
-  margin-left: 10px;
-  display: flex;
-  align-items: center;
-}
-
-.section {
+::ng-deep .section1 {
+  font-size: 17px;
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+ 
+}
+
+.section2 {
+  
+  display: flex;
+  flex-wrap: wrap;
+}
+::ng-deep .section3 {
+  display: flex;
+  font-size: 17px;
+  flex-wrap: wrap;
+ 
 }
 
 .item {
-  margin-left: 10px;
-  margin-bottom: 20px;
-  font-size: 13px;
-  font-weight: bold;
-  font-family: 'Times New Roman', Times, serif;
+  font-weight: 500;
+  font-size: 16px;
+  flex-basis: 20%;
+ padding: 3px ; 
+ padding-left: 3px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+.innerItem {
+  color: red;
 }
 
 ::ng-deep .btnAllocation {
   color: rgb(251, 247, 247);
-  width: 22%;
+  width: 20%;
   height: 35px;
-  margin-right: 10px;
+  margin-right: 15px;
+  margin-left: 40px;
   background-color: #0ab42f;
-  border-radius: 3px;
+  border-radius: 5px;
   font-size: 15px;
+  text-align: left;
+  padding-left: 8px;
+}
+::ng-deep .btnAllocationAsset {
+  color: rgb(251, 247, 247);
+  width: 20%;
+  height: 35px;
+  background-color: #007ad9;
+  border-radius: 5px;
+  font-size: 15px;
+ 
+  padding-left: 6px;
+}
+::ng-deep .btnDeAllocation {
+  color: rgb(251, 247, 247);
+  width: 20%;
+  height: 35px;
+  background-color: #f34263;
+  border-radius: 5px;
+  font-size: 15px;
+ 
+  padding-left: 6px;
+}
+.scrollable-section {
+  overflow: auto;
+  height: 420px; /* set the height to your desired size */
+}
+.laptop {
+  
+  font-weight: 450;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.asset {
+  
+  font-weight: bold;
 }

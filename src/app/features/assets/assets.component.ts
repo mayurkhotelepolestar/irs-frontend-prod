@@ -63,6 +63,8 @@ export class AssetsComponent implements OnInit {
   retiredData: any;
   allocationForm: boolean;
   approvalsHistory: boolean;
+  allocationBtn : boolean ;
+  deAllocationBtn : boolean ;
   showBtn : boolean;
   serialData: any;
   deSerialNumber: any;
@@ -943,8 +945,8 @@ export class AssetsComponent implements OnInit {
       {
         label: 'Company',
         placeholder: 'Company',
-        control_name: 'input',
-        inputType: 'single-select',
+        control_name: 'company',
+        inputType: 'input',
         
         validations: [Validators.required],
         field_width: 'col-md-3'
@@ -1581,15 +1583,15 @@ export class AssetsComponent implements OnInit {
                 },
                
               ];
-              this.getMasterDropdown('company').then(data => {
-                data = _.filter(data, item => {
-                  return item.status == 1
-                });
-                this.companyOptions = data;
-                console.log(this.companyOptions , 'company')
-                let indexCompany = _.findIndex(this.formArr3, { control_name: 'company' });
-                this.formArr3[indexCompany]['options'] = data
-              })
+              // this.getMasterDropdown('company').then(data => {
+              //   data = _.filter(data, item => {
+              //     return item.status == 1
+              //   });
+              //   this.companyOptions = data;
+              //   console.log(this.companyOptions , 'company')
+              //   let indexCompany = _.findIndex(this.formArr3, { control_name: 'company' });
+              //   this.formArr3[indexCompany]['options'] = data
+              // })
             });
 
             this.allocationDetails = response.result;
@@ -1709,11 +1711,7 @@ export class AssetsComponent implements OnInit {
                   label: "Allocate",
                   color: "#94d3ac",
                 },
-                {
-                  icon: "fa fa-times-circle",
-                  label: "Deallocate",
-                  color: "#e89da2",
-                },
+               
                
               ];
             });
@@ -2023,7 +2021,14 @@ allocateAssetMaster(e) {
           (response: any ,) => {
             console.log(response, "mayur23432");
          
-         
+         if (response.result.employee_email == 'ithelpdesk@dlf.in' && response.result.allocation_approved_at != null) {
+          this.allocationBtn = true ;
+         }else if (response.result.allocation_approved_at == null) {
+          this.allocationBtn = false ;
+          this.deallocation = false ;
+         }else {
+          this.deAllocationBtn = true
+         }
             console.log(event.rowData, this.form, "hhhhh");
       
             setTimeout(() => {
