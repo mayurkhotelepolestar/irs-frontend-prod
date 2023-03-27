@@ -68,9 +68,9 @@
   </p-fieldset> -->
 
 
-<p-dialog class="custom-close" [blockScroll]=true [(visible)]="display" *ngIf="display" [positionTop]="90" [maximizable]="true" [modal]="true" [responsive]="true"
+<p-dialog  #content class="custom-close" [blockScroll]=true [(visible)]="display" *ngIf="display" [positionTop]="90"  [maximizable]="true" [modal]="true" [responsive]="true"
     [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
- 
+   
     <p-fieldset  legend="Assets Details" >
         <app-dynamic-form #form [formField]="formArr1" class="form-dynamic" >
         </app-dynamic-form>
@@ -106,10 +106,10 @@
         <app-dynamic-form #form2 [formField]="formArr3" class="form-dynamic" >
         </app-dynamic-form>
       </p-fieldset>
-    <app-button class="form-btn" *ngIf="allocationBtn" style="margin-left: 900px !important;" [btnLabel]="'Approve Allocation'" (click)="allocateAssetMaster($event)" ></app-button> 
-    <app-button class="form-btn" *ngIf="deAllocationBtn" style="margin-left: 950px !important;" [btnLabel]="'De Allocate'" (click)="Deallocate($event)" ></app-button> 
+    <!-- <app-button class="form-btn" *ngIf="allocationBtn" style="margin-left: 900px !important;" [btnLabel]="'Approve Allocation'" (click)="allocateAssetMaster($event)" ></app-button> 
+    <app-button class="form-btn" *ngIf="deAllocationBtn" style="margin-left: 950px !important;" [btnLabel]="'De Allocate'" (click)="Deallocate($event)" ></app-button>  -->
 
-    <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
+    <button class="cancel-btn" style="margin-left:1070px" type="button" (click)="onCancelClick($event)">Cancel</button>
        
 </p-dialog>
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="deAllocation" *ngIf="deAllocation" [positionTop]="90" [maximizable]="true" [modal]="true" [responsive]="true"
@@ -176,7 +176,7 @@
 
     <button class="cancel-btn" style="margin-left:1070px" type="button" (click)="onCancelClick($event)">Cancel</button>
 </p-dialog>
-<p-dialog class="custom-close" [blockScroll]=true [(visible)]="approvalsHistory" header="Approval History" [modal]="true" [responsive]="true" [style]="{width: '1000px', minWidth: '200px'}">
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="approvalsHistory" header="Allocation History" [modal]="true" [responsive]="true" [style]="{width: '1000px', minWidth: '200px'}">
   <div class="custome-table seven" style="height: auto;">
     
     <div class="custom-table-scroll tiopkl">

@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from "@angular/core";
+import { Component, ElementRef, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 
 import { Validators } from "@angular/forms";
 import { GlobalService } from "src/app/core/services/global/global.service";
@@ -38,6 +38,7 @@ export class AssetsComponent implements OnInit {
   @ViewChild("form") form: any;
   @ViewChild("form1") form1: any;
   @ViewChild("form2") form2: any;
+  @ViewChildren('.ui-dialog-content') dialogContents: QueryList<ElementRef>;
   formArrAllocation: any = [];
   display: boolean;
   assetAllocation: boolean;
@@ -69,7 +70,7 @@ export class AssetsComponent implements OnInit {
   serialData: any;
   deSerialNumber: any;
   assetSerialNumber: any;
-
+  @ViewChild('content') content: ElementRef;
   constructor(
     private globalService: GlobalService,
     private router: Router,
@@ -88,8 +89,15 @@ export class AssetsComponent implements OnInit {
       this.showBtn = false
     }
   }
-   
+  ngAfterViewInit(){
+    const dialogContent = document.querySelector('.ui-dialog-content');
+    console.log('scrollTop')
+    if (dialogContent) {
+      dialogContent.scrollTop = 0;
+    }
+  }
   ngOnInit(): void {
+    console.log('viewInit')
     this.initializeForm();
     this.getColumns();
     this.items = [
@@ -708,7 +716,7 @@ export class AssetsComponent implements OnInit {
         label: "Serial Number",
         placeholder: "Serial Number",
         control_name: "serial_number",
-        inputType: "input",
+        inputType: "editor",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -716,7 +724,7 @@ export class AssetsComponent implements OnInit {
         label: "Asset Name",
         placeholder: "Asset Name",
         control_name: "name",
-        inputType: "input",
+        inputType: "editor",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -724,7 +732,7 @@ export class AssetsComponent implements OnInit {
         label: "Asset Type",
         placeholder: "Asset Type",
         control_name: "type",
-        inputType: "input",
+        inputType: "editor",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -733,7 +741,7 @@ export class AssetsComponent implements OnInit {
         label: "Manufacturer",
         placeholder: "Manufacturer",
         control_name: "manufacturer",
-        inputType: "input",
+        inputType: "editor",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -741,7 +749,7 @@ export class AssetsComponent implements OnInit {
         label: "Model Number",
         placeholder: "Model Number",
         control_name: "model_number",
-        inputType: "input",
+        inputType: "editor",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -749,15 +757,15 @@ export class AssetsComponent implements OnInit {
         label: "Processor",
         placeholder: "Processer",
         control_name: "processor_printer",
-        inputType: "input",
+        inputType: "editor",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
       {
-        label: "Ram",
+        label: "RAM",
         placeholder: "Ram",
         control_name: "ram",
-        inputType: "input",
+        inputType: "editor",
        
         field_width: "col-md-3",
       },
@@ -765,7 +773,7 @@ export class AssetsComponent implements OnInit {
         label: "Key Confuguration",
         placeholder: "Key Configuration",
         control_name: "configs",
-        inputType: "input",
+        inputType: "editor",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -774,7 +782,7 @@ export class AssetsComponent implements OnInit {
         label: "Date of Purchase",
         placeholder: "Purchase date",
         control_name: "purchase_date",
-        inputType: "datepicker",
+        inputType: "editor",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -783,7 +791,7 @@ export class AssetsComponent implements OnInit {
         label: "Working Status",
         placeholder: "Level",
         control_name: "working_status",
-        inputType: "single-select",
+        inputType: "editor",
         options: [
           { label: "Working", value: "Working" },
           { label: "Not Working", value: "Not Working" },
@@ -796,7 +804,7 @@ export class AssetsComponent implements OnInit {
         label: "End of Life Date",
         placeholder: "End of life date",
         control_name: "eol_date",
-        inputType: "datepicker",
+        inputType: "editor",
       
 
         field_width: "col-md-3",
@@ -806,7 +814,7 @@ export class AssetsComponent implements OnInit {
         label: "Residue Value",
         placeholder: "Level",
         control_name: "residue_value",
-        inputType: "input",
+        inputType: "editor",
 
        
         field_width: "col-md-3",
@@ -816,7 +824,7 @@ export class AssetsComponent implements OnInit {
         label: "Purchase Type",
         placeholder: "Level",
         control_name: "purchase_type",
-        inputType: "single-select",
+        inputType: "editor",
         options: [
           { label: "Owned", value: "Owned" },
           { label: "Lease", value: "Leased" },
@@ -830,7 +838,7 @@ export class AssetsComponent implements OnInit {
         label: "Insured By",
         placeholder: "Level",
         control_name: "insured_by",
-        inputType: "input",
+        inputType: "editor",
        
         field_width: "col-md-3",
       },
@@ -838,7 +846,7 @@ export class AssetsComponent implements OnInit {
         label: "Insured From",
         placeholder: "Role",
         control_name: "insured_from",
-        inputType: "datepicker",
+        inputType: "editor",
       
         field_width: "col-md-3",
       },
@@ -846,7 +854,7 @@ export class AssetsComponent implements OnInit {
         label: "Insured to",
         placeholder: "Level",
         control_name: "insured_to",
-        inputType: "datepicker",
+        inputType: "editor",
        
         field_width: "col-md-3",
       },
@@ -856,7 +864,7 @@ export class AssetsComponent implements OnInit {
         label: "Supplier Name",
         placeholder: "Name",
         control_name: "supplier_name",
-        inputType: "input",
+        inputType: "editor",
 
 
         validations: [Validators.required, Validators.maxLength(100)],
@@ -866,7 +874,7 @@ export class AssetsComponent implements OnInit {
         label: "Waranty Type",
         placeholder: "Name",
         control_name: "warranty_type",
-        inputType: "single-select",
+        inputType: "editor",
 
         options: [
           { label: "AMC", value: "Amc" },
@@ -879,16 +887,16 @@ export class AssetsComponent implements OnInit {
         label: "AMC vendor",
         placeholder: "Name",
         control_name: "amc_vendor",
-        inputType: "input",
+        inputType: "editor",
         hideField: false,
         // validations: [Validators.required, Validators.maxLength(100)],
         field_width: "col-md-3",
       },
       {
-        label: "AMC Expiry date",
+        label: "Warranty Expiry date",
         placeholder: "Name",
         control_name: "warranty_expiry_date",
-        inputType: "datepicker",
+        inputType: "editor",
 
         // validations: [Validators.required, Validators.maxLength(100)],
         field_width: "col-md-3",
@@ -898,7 +906,7 @@ export class AssetsComponent implements OnInit {
         label: "Order ID",
         placeholder: "Name",
         control_name: "order_id",
-        inputType: "input",
+        inputType: "editor",
 
         // validations: [Validators.required, Validators.maxLength(100)],
         field_width: "col-md-3",
@@ -919,7 +927,7 @@ export class AssetsComponent implements OnInit {
         label: "Allocated to",
         placeholder: "Email",
         control_name: "allocated_to",
-        inputType: "input",
+        inputType: "editor",
 
         validations: [Validators.required],
         field_width: "col-md-3",
@@ -928,8 +936,8 @@ export class AssetsComponent implements OnInit {
         label: "Employee Id",
         placeholder: "Employee ID",
         control_name: "employee_id",
-        inputType: "number",
-
+        inputType: "editor",
+       
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -937,7 +945,7 @@ export class AssetsComponent implements OnInit {
         label: "User email Id",
         placeholder: "Email",
         control_name: "employee_email",
-        inputType: "input",
+        inputType: "editor",
 
         validations: [Validators.required],
         field_width: "col-md-3",
@@ -946,7 +954,7 @@ export class AssetsComponent implements OnInit {
         label: 'Company',
         placeholder: 'Company',
         control_name: 'company',
-        inputType: 'input',
+        inputType: 'editor',
         
         validations: [Validators.required],
         field_width: 'col-md-3'
@@ -956,7 +964,7 @@ export class AssetsComponent implements OnInit {
         label: "Deparment",
         placeholder: "Level",
         control_name: "department",
-        inputType: "input",
+        inputType: "editor",
 
         validations: [
           Validators.required,
@@ -970,7 +978,7 @@ export class AssetsComponent implements OnInit {
         label: "Allocation type",
         placeholder: "Level",
         control_name: "allocation_type",
-        inputType: "single-select",
+        inputType: "editor",
         options: [
           { label: "Self", value: "Self" },
           { label: "Outsourced", value: "Outsourced" },
@@ -987,7 +995,7 @@ export class AssetsComponent implements OnInit {
         label: "Outsourced Resourse",
         placeholder: "Level",
         control_name: "outsourced_resource",
-        inputType: "input",
+        inputType: "editor",
 
         field_width: "col-md-3",
       },
@@ -996,7 +1004,7 @@ export class AssetsComponent implements OnInit {
         label: "Allocated Since",
         placeholder: "Role",
         control_name: "allocated_since",
-        inputType: "datepicker",
+        inputType: "editor",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1004,7 +1012,7 @@ export class AssetsComponent implements OnInit {
         label: "Allocated till",
         placeholder: "Level",
         control_name: "allocated_till",
-        inputType: "datepicker",
+        inputType: "editor",
         
         field_width: "col-md-3",
       },
@@ -1012,7 +1020,7 @@ export class AssetsComponent implements OnInit {
         label: "Asset Location",
         placeholder: "Level",
         control_name: "asset_location",
-        inputType: "input",
+        inputType: "editor",
 
         validations: [
           Validators.required,
@@ -1026,7 +1034,7 @@ export class AssetsComponent implements OnInit {
         label: "Main location",
         placeholder: "Level",
         control_name: "main_location",
-        inputType: "input",
+        inputType: "editor",
 
      
         field_width: "col-md-3",
@@ -1036,7 +1044,7 @@ export class AssetsComponent implements OnInit {
         label: "Sub Location",
         placeholder: "Level",
         control_name: "sub_location",
-        inputType: "input",
+        inputType: "editor",
 
     
         field_width: "col-md-3",
@@ -1804,7 +1812,15 @@ export class AssetsComponent implements OnInit {
   this.deallocation = false;
   }
 
-  showValueChanges(event) {}
+  showValueChanges(event) {
+    console.log('showChanges')
+    setTimeout(() => {
+      const dialogContent = document.querySelector('.ui-dialog-content');
+      if (dialogContent) {
+        dialogContent.scrollTop = 0;
+      }
+    });
+  }
   addasset(event) {}
   addAllocate(event) {
     console.log(event.rowData , 'eventrow')
@@ -1955,6 +1971,7 @@ allocateAssetMaster(e) {
   onActionClick(event) {
     console.log("event iss", event.rowData);
          this.id = event.rowData.id
+         this.serialData = event.rowData.serial_number;
     if (event && event.action && event.action.label == "Approve Allocation") {
       this.display = true;
             
@@ -1972,7 +1989,8 @@ allocateAssetMaster(e) {
               this.form1.newForm.controls["warranty_type"].valueChanges.subscribe(
                 (val) => {
                   console.log( val, 'value1234')
-              if ( val == 2 ) {
+              
+                if ( val == 'Manufacture' ) {
                 this.formArr2[
                   _.findIndex(this.formArr2, {
                     control_name: "amc_vendor",
@@ -1991,7 +2009,7 @@ allocateAssetMaster(e) {
               this.form2.newForm.controls["allocation_type"].valueChanges.subscribe(
                 (val) => {
                   console.log( val, 'value1234')
-              if ( val == 1 ) {
+              if ( val == 'Self' ) {
                 this.formArr3[
                   _.findIndex(this.formArr3, {
                     control_name: "outsourced_resource",
@@ -2016,8 +2034,8 @@ allocateAssetMaster(e) {
     }
     if (event && event.action && event.action.label == "Allocate") {
       this.assetAllocation = true;
-         
-        this.globalService.getRequestWithParams("asset/" + this.assetSerialNumber ).subscribe(
+        
+        this.globalService.getRequestWithParams("asset/" + this.serialData ).subscribe(
           (response: any ,) => {
             console.log(response, "mayur23432");
          
@@ -2083,7 +2101,7 @@ allocateAssetMaster(e) {
     else if (event && event.action && event.action.label == "Deallocate") {
       this.deallocation = true;
      
-      this.globalService.getRequestWithParams("asset/" + this.assetSerialNumber ).subscribe(
+      this.globalService.getRequestWithParams("asset/" + this.serialData ).subscribe(
         (response: any) => {
        
       
@@ -2108,7 +2126,7 @@ allocateAssetMaster(e) {
       this.deAllocation = true;
  
       this.globalService
-        .getRequestWithParams("asset/" + this.deSerialNumber).subscribe(
+        .getRequestWithParams("asset/" + this.serialData).subscribe(
           (response: any) => {
             
            

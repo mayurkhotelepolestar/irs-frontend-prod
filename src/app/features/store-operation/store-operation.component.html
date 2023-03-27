@@ -96,14 +96,14 @@
          <div class="custom-btn-btm" style="text-align: left;margin-bottom: 1%; margin-top: -2px; margin-left: 50px;">
               <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1));" type="button" (click)="apihitting?'':getTableDataOrder();" class="main-btn" >  <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Search'}} </button>
           </div> 
-          <button class="btnAllocation" *ngIf="showData" type="button" (click)="getApprovalHistory();" > Approval History </button>
+          <button class="btnAllocation" *ngIf="showData" type="button" (click)="getApprovalHistory();" > Allocation History </button>
           <button class="btnAllocationAsset" *ngIf="showBtn"  type="button" (click)="getAllocation();"  > Allocate Asset </button>
           <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getDeallocation();" class="cancel-btn" > DeAllocate  </button>
         </div> 
              <!-- <app-dynamic-table class="user" (onActionClick)="onActionClick($event)" [columns]="deallocationColumn" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="deallocationListdetails" [isFilterRow]="true" class="master" [isRowWiseActionOptions]="true"></app-dynamic-table>  -->
            <section class="scrollable-section">
   <!-- content goes here -->
-  <div  *ngIf="searchData" >
+  <div  *ngIf="searchData && showSearchData" >
    <p-fieldset legend="Asset & Supplier Detail">
    
      <div class="section1"   >
@@ -166,9 +166,9 @@
       </div>
 </div>
 
-<p-dialog class="custom-close" [blockScroll]=true [(visible)]="display" *ngIf="display" [positionTop]="90" [header]="edit?'Edit Asset':'Add Asset'" [maximizable]="true" [modal]="true" [responsive]="true"
+<p-dialog class="custom-close" #myDialog [blockScroll]=true [(visible)]="display" *ngIf="display"  [position]="top" [header]="'Add Asset'" [maximizable]="true" [modal]="true" [responsive]="true" 
     [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
- 
+    <div #myDialog class="dialog-content">
     <p-fieldset  legend="Assets Details" >
         <app-dynamic-form #form [formField]="formArr1" class="form-dynamic" >
         </app-dynamic-form>
@@ -182,10 +182,12 @@
         <app-dynamic-form #form2  [formField]="formArrayPO" class="form-dynamic" >
         </app-dynamic-form>
       </p-fieldset>
-    <app-button class="form-btn" style="margin-left: 980px !important;" [btnLabel]="'Save'" (click)="addAsset($event)" ></app-button> 
+    </div>
+    <p>
+     <app-button class="form-btn" style="margin-left: 980px !important;" [btnLabel]="'Save'" (click)="addAsset($event)" ></app-button> 
 
     <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
-    
+    </p>
   
 </p-dialog>
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="deallocation" *ngIf="deallocation" [positionTop]="90" [header]="edit?'Edit Asset':'Add Asset'" [maximizable]="true" [modal]="true" [responsive]="true"
@@ -248,7 +250,7 @@
 
     <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
 </p-dialog>
-<p-dialog class="custom-close" [blockScroll]=true [(visible)]="approvalsHistory" header="Approval History" [modal]="true" [responsive]="true" [style]="{width: '1000px', minWidth: '200px'}">
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="approvalsHistory" header="Allocation History" [modal]="true" [responsive]="true" [style]="{width: '1000px', minWidth: '200px'}">
   <div class="custome-table seven" style="height: auto;">
     
     <div class="custom-table-scroll tiopkl">
@@ -298,12 +300,9 @@
 </div>
 
 
- <br>
 
 
-</div> 
 
-   <div class="custome-table seven" style="height: auto;">
     
   
 </div> 
