@@ -83,9 +83,9 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   @ViewChild("form4") form4;
   @ViewChild("form5") form5;
   @ViewChild("form6") form6;
-  @ViewChild("form6") form7;
-  @ViewChild("form6") form8;
-  @ViewChild("form6") form9;
+  @ViewChild("form7") form7;
+  @ViewChild("form8") form8;
+  @ViewChild("form9") form9;
   @ViewChild('myDialog', { static: false }) dialog: Dialog;
   @ViewChild("dropdownForm") dropdownForm;
   assetListdetails: any;
@@ -2197,7 +2197,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
        console.log(response.result , 'resdpl')
        this.showData = true
        const newObj = Object.setPrototypeOf(response.result, null);
-       if (response.result.employee_email='ithelpdesk@dlf.in') {
+       if (response.result.employee_email == 'ithelpdesk@dlf.in') {
          this.showBtn = true
          this.deallocated = false
        }
@@ -2699,7 +2699,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   onOperationClick(event) { }
   getDeallocation(){
     this.deallocation = true;
-   
+   console.log(this.viewData , 'viewData')
 
     setTimeout(() => {
       this.form7.newForm.patchValue( this.viewData);

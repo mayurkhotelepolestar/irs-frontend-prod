@@ -23,11 +23,7 @@
     <div class="tab-pane fade" id="category" *ngIf="tabIndex==0" role="tabpanel" aria-labelledby="home-tab"
         [ngClass]="{' in active show': tabIndex==0}">
  
- <!-- <input type="file" accept=".xlsx" (change)="onFileChangeExcel($event)" />
- <div *ngIf="progress > 0">
-   <progress class="progressbar" value="{{progress}}" max="100"></progress>
-   <span>{{progress}}%</span>
- </div> -->
+
  <button class="buttonAddAsset" (click)="addNewAsset()">Add Asset</button>
  <button class="buttonTemp" (click)="downloadTemplate()">Download Template</button>
  <button class="buttonDownload"  (click)="bulkImport()">Create Bulk Asset</button>
@@ -52,29 +48,10 @@
   
 
 </section>
- <!-- <button (click)="downloadTemplate()">Download Template</button> -->
+ 
 
  
-<!-- <section class="sectionexcel">
-  <form class="form" action=""  autocomplete="off" enctype="multipart/form-data">
-  <p>Upload File</p>
-  <div>
-    <input type="file" id="upload" style="display:none">
-    <label for="upload">Select Files</label>
-  </div>
-  <button><span>&#8682; Upload</span><span class="uploading">Uploading.......</span></button>
-  <button class="cancle">Cancle Upload</button>
-  <div class="pr">
-    <strong>
-      <h4 class="ex">Excel</h4>
-    </strong>
-    <progress min="0"  max="100" value="20" ></progress>
-    <span class="progress-indicator">
 
-    </span>
-  </div>
-</form>
-</section> -->
 
 
     </div>
@@ -103,7 +80,7 @@
              <!-- <app-dynamic-table class="user" (onActionClick)="onActionClick($event)" [columns]="deallocationColumn" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="deallocationListdetails" [isFilterRow]="true" class="master" [isRowWiseActionOptions]="true"></app-dynamic-table>  -->
            <section class="scrollable-section">
   <!-- content goes here -->
-  <div  *ngIf="searchData && showSearchData" >
+  <div  *ngIf="searchData && showSearchData "  >
    <p-fieldset legend="Asset & Supplier Detail">
    
      <div class="section1"   >
@@ -155,9 +132,9 @@
       <div class="item"><span class="asset">Asset Location  </span> : <span class="laptop">&nbsp;{{searchData.asset_location}} </span></div>
 
        
-     </div>
+    </div>
+    <div class="item"><span class="asset">Employee Email   </span> : <span class="laptop">{{searchData.employee_email}} </span></div>
      
-     <div class="item"><span class="asset">Employee Email   </span> : <span class="laptop">{{searchData.employee_email}} </span></div>
  </p-fieldset>
  
    
@@ -194,16 +171,16 @@
     [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
  
     <p-fieldset  legend="Assets Details" >
-        <app-dynamic-form #form4 [formField]="formArr7" class="form-dynamic" >
+        <app-dynamic-form #form7 [formField]="formArr7" class="form-dynamic" >
         </app-dynamic-form>
       </p-fieldset>
        <p-fieldset legend="Supplier Related Details">
-        <app-dynamic-form #form5 [formField]="formArr8" class="form-dynamic" >
+        <app-dynamic-form #form8 [formField]="formArr8" class="form-dynamic" >
         </app-dynamic-form>
       </p-fieldset> 
       
       <p-fieldset legend="Allocation Detail">
-        <app-dynamic-form #form6  [formField]="formArr9" class="form-dynamic" >
+        <app-dynamic-form #form9  [formField]="formArr9" class="form-dynamic" >
         </app-dynamic-form>
       </p-fieldset>
     <app-button class="form-btn" style="margin-left: 950px !important;" [btnLabel]="'De Allocate'" (click)="Deallocate($event)" ></app-button> 
