@@ -176,7 +176,7 @@
 
     <button class="cancel-btn" style="margin-left:1070px" type="button" (click)="onCancelClick($event)">Cancel</button>
 </p-dialog>
-<p-dialog class="custom-close" [blockScroll]=true [(visible)]="approvalsHistory" header="Allocation History" [modal]="true" [responsive]="true" [style]="{width: '1000px', minWidth: '200px'}">
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="approvalsHistory" header="Allocation History" [modal]="true" [responsive]="true" (onHide)="onCancelClick($event)" [style]="{width: '1000px', minWidth: '200px'}">
   <div class="custome-table seven" style="height: auto;">
     
     <div class="custom-table-scroll tiopkl">

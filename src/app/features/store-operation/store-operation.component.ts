@@ -1,6 +1,6 @@
 import {
   Component, OnInit, ViewChild, AfterViewInit, OnChanges,
-  SimpleChanges,
+  ApplicationRef , ChangeDetectorRef
 } from "@angular/core";
 import * as moment from "moment";
 import { Dialog } from "primeng/dialog";
@@ -99,6 +99,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   ApprovalData : [] ;
   viewData: any;
   patchData : any ;
+  deAllocateData : any ;
   serialNumber: any;
   bulkExcelData: any = [] ;
   searchData: any ;
@@ -106,12 +107,13 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   constructor(
     private globalService: GlobalService,
     private toaster: ToasterService, private masterService: MasterService,
-    private sweetAlert: SweetAlertService , private http : HttpClient 
+    private sweetAlert: SweetAlertService , private http : HttpClient  , private appRef: ApplicationRef ,private cdr: ChangeDetectorRef
   ) {
 
     this.getColumns();
-    if (this.tabIndex == 0) {
-     
+    if (this.tabIndex == 2) {
+    
+        this.cdr.detectChanges();
     }
 
 
@@ -122,48 +124,15 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
 
 
   }
-
+ 
   ngAfterViewInit() {
-    console.log("in afterview ")
-    console.log('65432')
-    this.form1.newForm.controls["working_status"].valueChanges.subscribe(
-      (val) => {
-        console.log(val, 'value1234')
-        if (val == 2) {
-          this.formArr2[
-            _.findIndex(this.formArr2, {
-              control_name: "amc_vendor",
-            })
-          ].hideField = true;
-        } else {
-          this.formArr2[
-            _.findIndex(this.formArr2, {
-              control_name: "amc_vendor",
-            })
-          ].hideField = false;
-        }
-        // else  {
-        //   this.form1.newForm.controls["amc_vendor"].setValidators([
-        //     Validators.required,
-        //   ]);
-        //   this.form1.newForm.controls[
-        //     "amc_vendor"
-        //   ].updateValueAndValidity();
-
-        //   this.formArr2[
-        //     _.findIndex(this.formArr2, {
-        //       control_name: "amc_vendor",
-        //     })
-        //   ].hideField = false;
-
-
-        // }
-      }
-    )
+   
+ 
   }
   ngOnChanges() {
     console.log( 'changes');
-    this.searchData = []
+   
+   
 
   }
   // upload(file) {
@@ -736,7 +705,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
         field_width: "col-md-3",
       },
       {
-        label: "Ram",
+        label: "RAM",
         placeholder: "Ram",
         control_name: "ram",
         inputType: "input",
@@ -2167,6 +2136,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   
     );
   }
+  
   getTableDataOrder() {
     this.apihitting = true;
     const serialNumber = this.dropdownForm.newForm.value;
@@ -2201,14 +2171,20 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
          this.showBtn = true
          this.deallocated = false
        }
-       else {
+       else if (response.result.allocation_approved_at == null) {
+          this.showBtn = false;
+          this.deallocated = false
+       }
+       else  {
          this.deallocated = true
        }
         
         this.serialNumber = response.result.serial_number
         this.viewData = response.result
-         this.searchData = response.result;
-        
+       
+          this.searchData = response.result ;
+          
+       
         
 
    
@@ -2327,7 +2303,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
     const asset1 = this.form4.newForm.value;
     const asset2 = this.form5.newForm.value;
     const asset3 = this.form6.newForm.value;
-
+    asset3.allocated_to = asset3.allocated_to.split('(')[0].trim();
     let obj = {
       ...asset1,
       ...asset2,
@@ -2391,7 +2367,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
         });
      
         
-           this.form2.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , company : myObject.company , department : myObject.department});
+           this.form2.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , company : myObject.company , department : myObject.department });
        
       }
     )
@@ -2699,13 +2675,23 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   onOperationClick(event) { }
   getDeallocation(){
     this.deallocation = true;
+    const serialNumber = this.dropdownForm.newForm.value;
+    let obj = serialNumber.serial_number
+    console.log(obj , 'hi')
+ 
+      this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
+        (response: any) => { 
+        this.deAllocateData = response.result
+        setTimeout(() => {
+          this.form7.newForm.patchValue( this.deAllocateData);
+          this.form8.newForm.patchValue(this.deAllocateData);
+          this.form9.newForm.patchValue(this.deAllocateData);
+        }, 20);
+        } ) ;
+
    console.log(this.viewData , 'viewData')
 
-    setTimeout(() => {
-      this.form7.newForm.patchValue( this.viewData);
-      this.form8.newForm.patchValue(this.viewData);
-      this.form9.newForm.patchValue(this.viewData);
-    }, 20);
+  
 
 
    

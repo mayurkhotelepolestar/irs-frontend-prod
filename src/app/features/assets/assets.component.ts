@@ -1658,12 +1658,14 @@ export class AssetsComponent implements OnInit {
   }
 
   onClickingCell(event){
+   const allocationSerial = event.rowData.serial_number
+   console.log(event.rowData , 'eventRowdata' , allocationSerial)
     if(event && event.column && event.column.columnKeyLabel == 'serial_number'){
      
       
       this.approvalsHistory = true;
       
-      this.globalService.getRequestWithParams("asset/" + this.assetSerialNumber + "/allocation-history").subscribe(
+      this.globalService.getRequestWithParams("asset/" + allocationSerial + "/allocation-history").subscribe(
         (response: any) => {
           console.log(response, "mayur");
           
@@ -1810,6 +1812,7 @@ export class AssetsComponent implements OnInit {
     this.retired = false
   this.assetAllocation = false
   this.deallocation = false;
+  this.ApprovalData = [] ;
   }
 
   showValueChanges(event) {
@@ -1878,7 +1881,7 @@ export class AssetsComponent implements OnInit {
         .then((value) => {
           // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
           this.globalService
-            .putRequest("asset/" + this.deSerialNumber + '/approve-deallocation' , obj)
+            .putRequest("asset/" + this.deSerialNumber + '/approve-allocation' , obj)
             .subscribe((response: any) => {
               if (response && response.sc == 1) {
                 this.apihitting = false;

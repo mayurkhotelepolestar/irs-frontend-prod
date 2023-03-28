@@ -343,7 +343,7 @@ export class UsersComponent implements OnInit {
         control_name: 'role',
         inputType: 'single-select',
         initial_value: '1',
-        options: [{ label: 'User', value: '2' }, { label: 'Admin', value: '1' },{ label: 'IT_PROCUREMENT', value: '3' }],
+        options: [{ label: 'User', value: '2' }, { label: 'Admin', value: '1' },{ label: 'IT_PROCUREMENT', value: '3' },{ label: 'IT_HELPDESK', value: '4' }],
         validations: [Validators.required],
         field_width: 'col-md-3'
       },

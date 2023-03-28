@@ -68,6 +68,7 @@ table, th, td {
     [style]="{width: '1000px', minWidth: '200px'}"  [contentStyle]="{'max-height':'350px'}" (onHide)="onCancelClick($event)">
     <app-dynamic-form #form [formField]="formArr" class="form-dynamic users-form">
     </app-dynamic-form>
+    
     <div class="custom-btn">
         <app-button class="form-btn" [btnLabel]="'Save'" [apihitting]="apihitting"
             (submitEvent)="edit?editUser($event):addUser($event)">
