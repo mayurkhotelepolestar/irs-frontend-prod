@@ -53,6 +53,9 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   formArr4: any = [];
   formArr5: any = [];
   formArr6: any = [];
+  formArr7: any = [];
+  formArr8: any = [];
+  formArr9: any = [];
   venderData: any;
 
   excelDataNew = [];
@@ -80,6 +83,9 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   @ViewChild("form4") form4;
   @ViewChild("form5") form5;
   @ViewChild("form6") form6;
+  @ViewChild("form6") form7;
+  @ViewChild("form6") form8;
+  @ViewChild("form6") form9;
   @ViewChild('myDialog', { static: false }) dialog: Dialog;
   @ViewChild("dropdownForm") dropdownForm;
   assetListdetails: any;
@@ -92,6 +98,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   
   ApprovalData : [] ;
   viewData: any;
+  patchData : any ;
   serialNumber: any;
   bulkExcelData: any = [] ;
   searchData: any ;
@@ -334,7 +341,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
     else {
       this.toaster.showToaster(
         "error",
-        "You dont have to upload data"
+        "Select file to Upload Asset"
       );
     }
   }
@@ -1278,7 +1285,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
         label: "End of Life Date",
         placeholder: "End of life date",
         control_name: "eol_date",
-        inputType: "input",
+        inputType: "datepicker",
       
 
         field_width: "col-md-3",
@@ -1320,7 +1327,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
         label: "Insured From",
         placeholder: "Role",
         control_name: "insured_from",
-        inputType: "input",
+        inputType: "datepicker",
       
         field_width: "col-md-3",
       },
@@ -1328,7 +1335,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
         label: "Insured to",
         placeholder: "Level",
         control_name: "insured_to",
-        inputType: "input",
+        inputType: "datepicker",
        
         field_width: "col-md-3",
       },
@@ -1367,10 +1374,10 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
           field_width: "col-md-3",
         },
         {
-          label: "AMC Expiry date",
+          label: "Warranty Expiry date",
           placeholder: "Name",
           control_name: "warranty_expiry_date",
-          inputType: "input",
+          inputType: "datepicker",
 
           // validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
@@ -1477,7 +1484,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
           label: "Allocated Since",
           placeholder: "Role",
           control_name: "allocated_since",
-          inputType: "input",
+          inputType: "datepicker",
           initial_value:new Date(moment().format('YYYY-MM-DD hh:mm')),
           validations: [Validators.required],
           field_width: "col-md-3",
@@ -1486,7 +1493,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
           label: "Allocated till",
           placeholder: "Level",
           control_name: "allocated_till",
-          inputType: "input",
+          inputType: "datepicker",
           
           field_width: "col-md-3",
         },
@@ -1524,10 +1531,358 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
           field_width: "col-md-3",
         },
       ]);
+
+      (this.formArr7 = [
+        // {
+        //   label: 'Employee ID',
+        //   placeholder: 'Employee ID',
+        //   control_name: 'empid',
+        //   inputType: 'input',
+        //   initial_value: null,
+        //   validations: [Validators.required, Validators.maxLength(100)],
+        //   field_width: 'col-md-3'
+        // },
+        {
+          label: "Serial Number",
+          placeholder: "Serial Number",
+          control_name: "serial_number",
+          inputType: "editor",
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Asset Name",
+          placeholder: "Asset Name",
+          control_name: "name",
+          inputType: "editor",
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Asset Type",
+          placeholder: "Asset Type",
+          control_name: "type",
+          inputType: "editor",
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+  
+        {
+          label: "Manufacturer",
+          placeholder: "Manufacturer",
+          control_name: "manufacturer",
+          inputType: "editor",
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Model Number",
+          placeholder: "Model Number",
+          control_name: "model_number",
+          inputType: "editor",
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Processor",
+          placeholder: "Processer",
+          control_name: "processor_printer",
+          inputType: "editor",
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Ram",
+          placeholder: "Ram",
+          control_name: "ram",
+          inputType: "editor",
+         
+          field_width: "col-md-3",
+        },
+        {
+          label: "Key Confuguration",
+          placeholder: "Key Configuration",
+          control_name: "configs",
+          inputType: "editor",
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+  
+        {
+          label: "Date of Purchase",
+          placeholder: "Purchase date",
+          control_name: "purchase_date",
+          inputType: "editor",
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+  
+        {
+          label: "Working Status",
+          placeholder: "Level",
+          control_name: "working_status",
+          inputType: "editor",
+          options: [
+            { label: "Working", value: "Working" },
+            { label: "Not Working", value: "Not Working" },
+          ],
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+  
+        {
+          label: "End of Life Date",
+          placeholder: "End of life date",
+          control_name: "eol_date",
+          inputType: "editor",
+        
+  
+          field_width: "col-md-3",
+        },
+  
+        {
+          label: "Residue Value",
+          placeholder: "Level",
+          control_name: "residue_value",
+          inputType: "editor",
+  
+         
+          field_width: "col-md-3",
+        },
+  
+        {
+          label: "Purchase Type",
+          placeholder: "Level",
+          control_name: "purchase_type",
+          inputType: "editor",
+          options: [
+            { label: "Owned", value: "Owned" },
+            { label: "Lease", value: "Leased" },
+            { label: "Rental", value: "Rental" },
+            { label: "Subscription", value: "Subscription" },
+          ],
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Insured By",
+          placeholder: "Level",
+          control_name: "insured_by",
+          inputType: "editor",
+         
+          field_width: "col-md-3",
+        },
+        {
+          label: "Insured From",
+          placeholder: "Role",
+          control_name: "insured_from",
+          inputType: "editor",
+        
+          field_width: "col-md-3",
+        },
+        {
+          label: "Insured to",
+          placeholder: "Level",
+          control_name: "insured_to",
+          inputType: "editor",
+         
+          field_width: "col-md-3",
+        },
+      ]),
+      (this.formArr8 = [
+        {
+          label: "Supplier Name",
+          placeholder: "Name",
+          control_name: "supplier_name",
+          inputType: "editor",
+  
+  
+          validations: [Validators.required, Validators.maxLength(100)],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Waranty Type",
+          placeholder: "Name",
+          control_name: "warranty_type",
+          inputType: "editor",
+  
+          options: [
+            { label: "AMC", value: "Amc" },
+            { label: "Manufacture", value: "Manufacture" },
+          ],
+           validations: [Validators.required, Validators.maxLength(100)],
+          field_width: "col-md-3",
+        },
+        {
+          label: "AMC vendor",
+          placeholder: "Name",
+          control_name: "amc_vendor",
+          inputType: "editor",
+          hideField: false,
+          // validations: [Validators.required, Validators.maxLength(100)],
+          field_width: "col-md-3",
+        },
+        {
+          label: "AMC Expiry date",
+          placeholder: "Name",
+          control_name: "warranty_expiry_date",
+          inputType: "editor",
+  
+          // validations: [Validators.required, Validators.maxLength(100)],
+          field_width: "col-md-3",
+        },
+  
+        {
+          label: "Order ID",
+          placeholder: "Name",
+          control_name: "order_id",
+          inputType: "editor",
+  
+          // validations: [Validators.required, Validators.maxLength(100)],
+          field_width: "col-md-3",
+        }
+      ]),
+      (this.formArr9 = [
+        // {
+        //   label: 'Employee ID',
+        //   placeholder: 'Employee ID',
+        //   control_name: 'empid',
+        //   inputType: 'input',
+        //   initial_value: null,
+        //   validations: [Validators.required, Validators.maxLength(100)],
+        //   field_width: 'col-md-3'
+        // },
+        {
+          label: "Allocated to",
+          placeholder: "Email",
+          control_name: "allocated_to",
+          inputType: "editor",
+  
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Employee Id",
+          placeholder: "Employee ID",
+          control_name: "employee_id",
+          inputType: "editor",
+  
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "User email Id",
+          placeholder: "Email",
+          control_name: "employee_email",
+          inputType: "editor",
+  
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: 'Company',
+          placeholder: 'Company',
+          control_name: 'company',
+          inputType: 'editor',
+          
+          validations: [Validators.required],
+          field_width: 'col-md-3'
+        },
+  
+        {
+          label: "Deparment",
+          placeholder: "Level",
+          control_name: "department",
+          inputType: "editor",
+  
+          validations: [
+            Validators.required,
+            Validators.min(1),
+            Validators.max(10),
+          ],
+          field_width: "col-md-3",
+        },
+  
+        {
+          label: "Allocation type",
+          placeholder: "Level",
+          control_name: "allocation_type",
+          inputType: "editor",
+          options: [
+            { label: "Self", value: "Self" },
+            { label: "Outsourced", value: "Outsourced" },
+          ],
+          validations: [
+            Validators.required,
+            Validators.min(1),
+            Validators.max(10),
+          ],
+          field_width: "col-md-3",
+        },
+  
+        {
+          label: "Outsourced Resourse",
+          placeholder: "Level",
+          control_name: "outsourced_resource",
+          inputType: "editor",
+  
+          field_width: "col-md-3",
+        },
+  
+        {
+          label: "Allocated Since",
+          placeholder: "Role",
+          control_name: "allocated_since",
+          inputType: "editor",
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Allocated till",
+          placeholder: "Level",
+          control_name: "allocated_till",
+          inputType: "editor",
+          
+          field_width: "col-md-3",
+        },
+        {
+          label: "Asset Location",
+          placeholder: "Level",
+          control_name: "asset_location",
+          inputType: "editor",
+  
+          validations: [
+            Validators.required,
+            Validators.min(1),
+            Validators.max(50),
+          ],
+          field_width: "col-md-3",
+        },
+  
+        {
+          label: "Main location",
+          placeholder: "Level",
+          control_name: "main_location",
+          inputType: "editor",
+  
+       
+          field_width: "col-md-3",
+        },
+  
+        {
+          label: "Sub Location",
+          placeholder: "Level",
+          control_name: "sub_location",
+          inputType: "editor",
+  
+      
+          field_width: "col-md-3",
+        },
+      ]);
   }
 
   showValueChanges(e) {
-    const dialogContent = this.dialog.contentViewChild.nativeElement.querySelector('.dialog-content');     dialogContent.scrollTop = 0;   
+  
    }
    
   
@@ -1820,6 +2175,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
 
       this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
         (response: any) => {
+       
         
        if (response.result != null ) {
         this.showSearchData = true ;
@@ -1848,14 +2204,14 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
        else {
          this.deallocated = true
        }
-       moment(response.result.purchase_date).format("DD-MM-YYYY");
+        
         this.serialNumber = response.result.serial_number
         this.viewData = response.result
          this.searchData = response.result;
         
         
 
-      console.log(this.searchData , 'searchData' , this.viewData)
+   
           
      
       
@@ -1886,9 +2242,9 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   Deallocate(e) {
 
     // this.assetDetails = this.form.newForm && this.form.newForm.value;
-    const asset1 = this.form4.newForm.value;
-    const asset2 = this.form5.newForm.value;
-    const asset3 = this.form6.newForm.value;
+    const asset1 = this.form7.newForm.value;
+    const asset2 = this.form8.newForm.value;
+    const asset3 = this.form9.newForm.value;
 
     let obj = {
       ...asset1,
@@ -2346,9 +2702,9 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
    
 
     setTimeout(() => {
-      this.form4.newForm.patchValue( this.viewData);
-      this.form5.newForm.patchValue(this.viewData);
-      this.form6.newForm.patchValue(this.viewData);
+      this.form7.newForm.patchValue( this.viewData);
+      this.form8.newForm.patchValue(this.viewData);
+      this.form9.newForm.patchValue(this.viewData);
     }, 20);
 
 
@@ -2361,14 +2717,72 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
     
   }
   getAllocation() {
-    console.log(this.viewData , 'viewData')
-    this.allocationForm = true;
+     this.allocationForm = true
+    const serialNumber = this.dropdownForm.newForm.value;
+    let obj = serialNumber.serial_number
+    console.log(obj , 'hi')
+ 
+      this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
+        (response: any) => { 
+          console.log(response, 'hiom')
+          this.patchData = response.result
+          setTimeout(() => {
+            this.form6.newForm.controls["allocation_type"].valueChanges.subscribe(
+              (val) => {
+                console.log(val, 'value1234')
+                if (val == 'Self') {
+                  this.formArr6[
+                    _.findIndex(this.formArr6, {
+                      control_name: "outsourced_resource",
+                    })
+                  ].hideField = true;
+                } else {
+                  this.formArr6[
+                    _.findIndex(this.formArr6, {
+                      control_name: "outsourced_resource",
+                    })
+                  ].hideField = false;
+                }
+        
+              }
+            )
+            this.form5.newForm.controls["warranty_type"].valueChanges.subscribe(
+              (val) => {
+                console.log(val, 'value1234')
+                if (val == 'Manufacture') {
+                  this.formArr5[
+                    _.findIndex(this.formArr5, {
+                      control_name: "amc_vendor",
+                    })
+                  ].hideField = true;
+                } else {
+                  this.formArr5[
+                    _.findIndex(this.formArr5, {
+                      control_name: "amc_vendor",
+                    })
+                  ].hideField = false;
+                }
+          
+              }
+            )
+            this.form4.newForm.patchValue( this.patchData);
+            this.form5.newForm.patchValue(this.patchData);
+            this.form6.newForm.patchValue(this.patchData);
+          
+       
+          }, 20);
+         
+        } )
+        console.log(this.patchData , 'hiop')
+      
+
     this.getMasterDropdown('employee').then(data => {
       data = _.filter(data, item => {
         return item.status == 1
       });
-  
+      
       this.employeeOptions = data;
+      console.log(this.employeeOptions , 'employee')
       _.each(this.employeeOptions,item=>{
        
         item.value = item.label= item.allocated_to = item.name + " " + '('+ item.email+')';
@@ -2394,55 +2808,12 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
           });
        
           
-             this.form6.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , company : myObject.company , department : myObject.department});
+        this.form6.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , company : myObject.company , department : myObject.department});
+           
          
         }
       )
     })
-    setTimeout(() => {
-      this.form6.newForm.controls["allocation_type"].valueChanges.subscribe(
-        (val) => {
-          console.log(val, 'value1234')
-          if (val == 'Self') {
-            this.formArr6[
-              _.findIndex(this.formArr6, {
-                control_name: "outsourced_resource",
-              })
-            ].hideField = true;
-          } else {
-            this.formArr6[
-              _.findIndex(this.formArr6, {
-                control_name: "outsourced_resource",
-              })
-            ].hideField = false;
-          }
-  
-        }
-      )
-      this.form5.newForm.controls["warranty_type"].valueChanges.subscribe(
-        (val) => {
-          console.log(val, 'value1234')
-          if (val == 'Manufacture') {
-            this.formArr5[
-              _.findIndex(this.formArr5, {
-                control_name: "amc_vendor",
-              })
-            ].hideField = true;
-          } else {
-            this.formArr5[
-              _.findIndex(this.formArr5, {
-                control_name: "amc_vendor",
-              })
-            ].hideField = false;
-          }
-    
-        }
-      )
-    
-    
-      this.form4.newForm.patchValue( this.viewData);
-      this.form5.newForm.patchValue(this.viewData);
-      this.form6.newForm.patchValue(this.viewData);
-    }, 20);
+
   }
 }

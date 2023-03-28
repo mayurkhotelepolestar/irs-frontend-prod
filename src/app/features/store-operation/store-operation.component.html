@@ -194,16 +194,16 @@
     [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
  
     <p-fieldset  legend="Assets Details" >
-        <app-dynamic-form #form4 [formField]="formArr4" class="form-dynamic" >
+        <app-dynamic-form #form4 [formField]="formArr7" class="form-dynamic" >
         </app-dynamic-form>
       </p-fieldset>
        <p-fieldset legend="Supplier Related Details">
-        <app-dynamic-form #form5 [formField]="formArr5" class="form-dynamic" >
+        <app-dynamic-form #form5 [formField]="formArr8" class="form-dynamic" >
         </app-dynamic-form>
       </p-fieldset> 
       
       <p-fieldset legend="Allocation Detail">
-        <app-dynamic-form #form6  [formField]="formArr6" class="form-dynamic" >
+        <app-dynamic-form #form6  [formField]="formArr9" class="form-dynamic" >
         </app-dynamic-form>
       </p-fieldset>
     <app-button class="form-btn" style="margin-left: 950px !important;" [btnLabel]="'De Allocate'" (click)="Deallocate($event)" ></app-button> 
