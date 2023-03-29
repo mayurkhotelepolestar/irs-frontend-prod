@@ -3,11 +3,14 @@ import {
   ApplicationRef , ChangeDetectorRef
 } from "@angular/core";
 import * as moment from "moment";
+import { CompleterData, CompleterService } from 'ng2-completer';
 import { Dialog } from "primeng/dialog";
 import { GlobalService } from "src/app/core/services/global/global.service";
 import * as _ from "underscore";
 import { Validators } from "@angular/forms";
 import { saveAs } from 'file-saver';
+import { FormControl } from '@angular/forms';
+import { Observable } from 'rxjs';
 import * as XLSX from 'xlsx';
 import { SweetAlertService } from "src/app/core/services/sweetalert/sweetalert.service";
 import { ToasterService } from "src/app/core/services/toaster/toaster.service";
@@ -18,7 +21,7 @@ import { HttpClient,HttpEventType,
   HttpErrorResponse } from '@angular/common/http';
 import { map, catchError } from "rxjs/operators";
 import { throwError } from "rxjs";
-
+import {  startWith } from 'rxjs/operators';
 
 @Component({
   selector: "app-store-operation",
@@ -42,7 +45,8 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   showFormdetails: any;
   formArray: any[];
   formArrayPO: any[];
-  hideField: any
+  hideField: any;
+  isFilterApplied = false;
   progress: number;
   formArr1: any[];
   user : {
@@ -57,7 +61,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   formArr8: any = [];
   formArr9: any = [];
   venderData: any;
-
+  suggestions: any[] = [];
   excelDataNew = [];
   singleAddAsset = [];
   formArrAllocation: any = [];
@@ -69,7 +73,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   assetDetails: any = [];
   edit: boolean;
   assetDetailsone: any = [];
-  
+  showSuggestions = false;
   cancel: boolean = false;
   unit: any;
   companyOptions: any = [];
@@ -95,7 +99,10 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   uploadProgress = 0;
   id: any;
   fileData: {};
-  
+  myControl = new FormControl();
+  options: string[] = ['Sugg', 'Mauggestion 2', 'Psdggestion 3' , 'crfcrf' , 'edederd' , 'gvfds', 'bvcxz','hgfds','hgfds','uytredsz'];
+  filteredOptions: Observable<string[]>;
+  selectedOption: string;
   ApprovalData : [] ;
   viewData: any;
   patchData : any ;
@@ -103,13 +110,47 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   serialNumber: any;
   bulkExcelData: any = [] ;
   searchData: any ;
- 
+  items = [];
+  selectedSuggestion: any;
+  searchSerialData: HTMLInputElement;
   constructor(
     private globalService: GlobalService,
     private toaster: ToasterService, private masterService: MasterService,
-    private sweetAlert: SweetAlertService , private http : HttpClient  , private appRef: ApplicationRef ,private cdr: ChangeDetectorRef
+    private sweetAlert: SweetAlertService , private http : HttpClient  , private appRef: ApplicationRef ,private cdr: ChangeDetectorRef ,private completerService: CompleterService
   ) {
-
+    this.filteredOptions = this.myControl.valueChanges.pipe(
+      startWith(''),
+      map((value) => this._filter(value))
+    );
+     this.items = [
+      { name: 'Apple' },
+      { name: 'Banana' },
+      { name: 'Cherry' },
+      { name: 'Durian' },
+      { name: 'Elderberry' },
+      { name: 'Fig' },
+      { name: 'Grape' },
+      { name: 'Honeydew' },
+      { name: 'Ivy gourd' },
+      { name: 'Jackfruit' },
+      { name: 'Kiwi' },
+      { name: 'Lemon' },
+      { name: 'Mango' },
+      { name: 'Nectarine' },
+      { name: 'Orange' },
+      { name: 'Papaya' },
+      { name: 'Quince' },
+      { name: 'Raspberry' },
+      { name: 'Strawberry' },
+      { name: 'Tangerine' },
+      { name: 'Ugli fruit' },
+      { name: 'Vanilla bean' },
+      { name: 'Watermelon' },
+      { name: 'Xigua (Chinese watermelon)' },
+      { name: 'Yellow passionfruit' },
+      { name: 'Zucchini' }
+    ];
+    
     this.getColumns();
     if (this.tabIndex == 2) {
     
@@ -120,6 +161,9 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
     this.initializeForm();
   }
 
+
+
+  
   ngOnInit(): void {
 
 
@@ -195,6 +239,61 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   // cancelUpload() {
   //   this.cancel = true;
   // }
+
+  private _filter(value: string): string[] {
+    const filterValue = value.toLowerCase();
+    return this.options.filter((option) =>
+      option.toLowerCase().includes(filterValue)
+    );
+  }
+  onOptionSelected(event: any) {
+    this.selectedOption = event.option.value;
+  }
+
+  saveOption() {
+    console.log('Selected option:', this.selectedOption);
+    // You can save this value to a database or use it for other purposes.
+  }
+  filteredItems = this.items;
+  // filtredSearchData() {
+  //   this.globalService.getRequest('asset/suggestions').subscribe(
+  //     (response: any) => { 
+  //       console.log(response)
+  //     } )
+  // }
+  
+ 
+  // filterItems(filterValue: string) {
+  //   if (filterValue !== '') {
+  //     this.filteredItems = this.items.filter(item => item.name.toLowerCase().includes(filterValue.toLowerCase())).slice(0, 8);
+  //     this.isFilterApplied = true;
+  //   } else {
+  //     this.filteredItems = this.items.slice(0, 8);
+  //     this.isFilterApplied = false;
+  //   }
+  // }
+  getSuggestions(input: string) {
+      this.selectedSuggestion = input
+    this.globalService.getRequest(`asset?startsWith=${input} `).subscribe( (response: any) => {
+      this.showSuggestions = true;
+      this.suggestions = response.result;
+      console.log(this.suggestions , 'suggestion')
+    });
+  }
+  onSuggestionSelected(suggestion: any) {
+    this.selectedSuggestion = suggestion;
+
+    const input = document.getElementById('search') as HTMLInputElement;
+    input.value = suggestion;
+    
+    this.showSuggestions = false;
+    
+    console.log('Selected suggestion', suggestion);
+  }
+  onSaveClick() {
+    // do something with the selected suggestion (e.g. submit a form)
+    
+  }
   upload(event) {
     
     const file = event.target.files[0];
@@ -349,6 +448,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
       placeholder: 'Request ID',
       control_name: 'serial_number',
       inputType: 'input',
+      options : [] ,
       validations: [],
       field_width: 'col-md-6'
     },
@@ -2138,9 +2238,18 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   }
   
   getTableDataOrder() {
+    const input = document.getElementById('search') as HTMLInputElement;
+  const value = input.value.trim();
+   console.log(value , 'value12345')
+  
     this.apihitting = true;
-    const serialNumber = this.dropdownForm.newForm.value;
-    let obj = serialNumber.serial_number
+    const serialNumber = this.selectedSuggestion;
+    if (value) {
+      let obj = value
+    }
+    
+     let obj = serialNumber
+   
     console.log(obj , 'hi')
 
       this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
@@ -2170,6 +2279,10 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
        if (response.result.employee_email == 'ithelpdesk@dlf.in') {
          this.showBtn = true
          this.deallocated = false
+       }
+       else if (response.result.employee_email != 'ithelpdesk@dlf.in'){
+         this.showBtn = false 
+         this.deallocated = true
        }
        else if (response.result.allocation_approved_at == null) {
           this.showBtn = false;
@@ -2675,8 +2788,8 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   onOperationClick(event) { }
   getDeallocation(){
     this.deallocation = true;
-    const serialNumber = this.dropdownForm.newForm.value;
-    let obj = serialNumber.serial_number
+   
+    let obj = this.selectedSuggestion
     console.log(obj , 'hi')
  
       this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
@@ -2704,8 +2817,8 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   }
   getAllocation() {
      this.allocationForm = true
-    const serialNumber = this.dropdownForm.newForm.value;
-    let obj = serialNumber.serial_number
+    
+    let obj = this.selectedSuggestion
     console.log(obj , 'hi')
  
       this.globalService.getRequestWithParams("asset/" +  obj).subscribe(

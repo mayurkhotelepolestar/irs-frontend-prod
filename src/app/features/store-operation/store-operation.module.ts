@@ -11,11 +11,12 @@ import { FormsModule } from "@angular/forms";
 import {CalendarModule} from 'primeng/calendar';
 
 import { StepsModule } from "primeng/steps";
-
-
+import { Ng2CompleterModule } from 'ng2-completer';
+import { AutoCompleteModule } from 'primeng/autocomplete';
 import { StoreOperationComponent } from './store-operation.component';
 
-
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatInputModule } from '@angular/material/input';
 
 @NgModule({
     declarations: [
@@ -27,6 +28,11 @@ import { StoreOperationComponent } from './store-operation.component';
         ReactiveFormsModule,
         HttpClientModule,
         FormsModule,
+        MatAutocompleteModule,
+        MatInputModule,
+        
+        AutoCompleteModule,
+        Ng2CompleterModule ,
         RouterModule.forChild([
         {path: '', component: StoreOperationComponent},
        
