@@ -274,11 +274,13 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   // }
   getSuggestions(input: string) {
       this.selectedSuggestion = input
+      if (input.length >= 1) {
     this.globalService.getRequest(`asset?startsWith=${input} `).subscribe( (response: any) => {
       this.showSuggestions = true;
       this.suggestions = response.result;
       console.log(this.suggestions , 'suggestion')
     });
+  }
   }
   onSuggestionSelected(suggestion: any) {
     this.selectedSuggestion = suggestion;
