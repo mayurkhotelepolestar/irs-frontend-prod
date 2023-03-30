@@ -122,34 +122,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
       startWith(''),
       map((value) => this._filter(value))
     );
-     this.items = [
-      { name: 'Apple' },
-      { name: 'Banana' },
-      { name: 'Cherry' },
-      { name: 'Durian' },
-      { name: 'Elderberry' },
-      { name: 'Fig' },
-      { name: 'Grape' },
-      { name: 'Honeydew' },
-      { name: 'Ivy gourd' },
-      { name: 'Jackfruit' },
-      { name: 'Kiwi' },
-      { name: 'Lemon' },
-      { name: 'Mango' },
-      { name: 'Nectarine' },
-      { name: 'Orange' },
-      { name: 'Papaya' },
-      { name: 'Quince' },
-      { name: 'Raspberry' },
-      { name: 'Strawberry' },
-      { name: 'Tangerine' },
-      { name: 'Ugli fruit' },
-      { name: 'Vanilla bean' },
-      { name: 'Watermelon' },
-      { name: 'Xigua (Chinese watermelon)' },
-      { name: 'Yellow passionfruit' },
-      { name: 'Zucchini' }
-    ];
+  
     
     this.getColumns();
     if (this.tabIndex == 2) {
@@ -315,11 +288,11 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
             type: item['Asset Type'],
             name: item['Asset Name'],
             manufacturer: item['Manufacturer'],
-            model_number: item['Model Number'],
-            serial_number: item['Serial Number'],
+            model_number: item['Model Number'].toString(),
+            serial_number: item['Serial Number'].toString(),
             processor_printer: item['Processor/Printer'],
             ram: item['RAM'],
-            key_config: item['Key Config'],
+            configs: item['Key Config'],
             purchase_date: item['Date of Purchase'],
             working_status: item['Working Status'],
             eol_date: item['End of Life Date'],
@@ -334,7 +307,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
             warranty_expiry_date: item['AMC Expiry Date'],
             order_id: item['Order ID'],
             allocated_to: item['Allocated to'],
-            employee_id: item['Employee ID'],
+            employee_id: item['Employee ID'].toString(),
             employee_email: item['User email id'],
             company: item['Company'],
             department: item['Department'],
@@ -925,7 +898,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
 
           options: [
             { label: "AMC", value: "Amc" },
-            { label: "Manufacture", value: "Manufacture" },
+            { label: "Manufacturer", value: "Manufacturer" },
           ],
            validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
@@ -940,7 +913,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
           field_width: "col-md-3",
         },
         {
-          label: "AMC Expiry date",
+          label: "Warranty Expiry date",
           placeholder: "Name",
           control_name: "warranty_expiry_date",
           inputType: "datepicker",
@@ -1432,7 +1405,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
 
           options: [
             { label: "AMC", value: "Amc" },
-            { label: "Manufacture", value: "Manufacture" },
+            { label: "Manufacturer", value: "Manufacturer" },
           ],
            validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
@@ -1781,7 +1754,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   
           options: [
             { label: "AMC", value: "Amc" },
-            { label: "Manufacture", value: "Manufacture" },
+            { label: "Manufacturer", value: "Manufacturer" },
           ],
            validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
@@ -2066,7 +2039,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
                 },
               ];
               item["working_status"] = item.type == 1 ? "Working" : "Non Working";
-              item["warranty_type"] = item.type == 1 ? "AMC" : "Manufacture";
+              item["warranty_type"] = item.type == 1 ? "AMC" : "Manufacturer";
               item["purchase_type"] = item.type == 1 ? "Owned" : item.type == 2 ? "Lease" : item.type == 3 ? "Rental" : "Subscription";
               item["status"] = item.type == 1 ? "In Stock" : "In Use";
               item["type"] = item.type == 1 ? "Self" : "Outsourced";
@@ -2522,7 +2495,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
     this.form1.newForm.controls["warranty_type"].valueChanges.subscribe(
       (val) => {
         console.log(val, 'value1234')
-        if (val == 'Manufacture') {
+        if (val == 'Manufacturer') {
           this.formArr2[
             _.findIndex(this.formArr2, {
               control_name: "amc_vendor",
@@ -2682,7 +2655,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
         (response: any) => {
           _.each(response.result, item => {
             item["working_status"] = item.type == 1 ? "Working" : "Non Working";
-            item["warranty_type"] = item.type == 1 ? "AMC" : "Manufacture";
+            item["warranty_type"] = item.type == 1 ? "AMC" : "Manufacturer";
             item["purchase_type"] = item.type == 1 ? "Owned" : item.type == 2 ? "Lease" : item.type == 3 ? "Rental" : "Subscription";
             item["status"] = item.type == 1 ? "In Stock" : "In Use";
             item["allocation_type"] = item.type == 1 ? "Self" : "Outsourced";
@@ -2761,7 +2734,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
         (response: any) => {
           _.each(response.result, item => {
             item["working_status"] = item.type == 1 ? "Working" : "Non Working";
-            item["warranty_type"] = item.type == 1 ? "AMC" : "Manufacture";
+            item["warranty_type"] = item.type == 1 ? "AMC" : "Manufacturer";
             item["purchase_type"] = item.type == 1 ? "Owned" : item.type == 2 ? "Lease" : item.type == 3 ? "Rental" : "Subscription";
             item["status"] = item.type == 1 ? "In Stock" : "In Use";
             item["allocation_type"] = item.type == 1 ? "Self" : "Outsourced";
@@ -2849,7 +2822,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
             this.form5.newForm.controls["warranty_type"].valueChanges.subscribe(
               (val) => {
                 console.log(val, 'value1234')
-                if (val == 'Manufacture') {
+                if (val == 'Manufacturer') {
                   this.formArr5[
                     _.findIndex(this.formArr5, {
                       control_name: "amc_vendor",

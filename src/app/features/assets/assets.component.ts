@@ -355,13 +355,7 @@ export class AssetsComponent implements OnInit {
         filterType: "input",
         filterKey: "name",
       },
-      {
-        label: "Serial Number",
-        columnKeyLabel: "serial_number",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
+     
       {
         label: "Key Configuration",
         columnKeyLabel: "configs",
@@ -490,7 +484,7 @@ export class AssetsComponent implements OnInit {
       },
       {
         label: "Company",
-        columnKeyLabel: "company_name",
+        columnKeyLabel: "company",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
