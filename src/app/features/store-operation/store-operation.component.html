@@ -64,23 +64,14 @@
     <div class="view-items" *ngIf="tabIndex==2">
       <div class="container">
 
-        <div class="input-wrapper">    <!-- app.component.html -->
-<!-- <mat-form-field style="width: 250px;">
-  <input type="text" matInput [formControl]="myControl" [matAutocomplete]="auto">
-  <mat-autocomplete #auto="matAutocomplete" [panelHeight]="'192px'"  (optionSelected)="onOptionSelected($event)">
-    <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
-      {{ option }}
-    </mat-option>
-  </mat-autocomplete>
-</mat-form-field> -->
-        </div>
+       
 <!-- <button mat-raised-button style="background-color: #28a745; width: 150px;" (click)="saveOption()" [disabled]="!selectedOption">Search</button> -->
 
 
 <div class="container">
-  <input style="width: 300px; margin-left: -60px;" type="text" id="search" name="search" class="form-control" (keyup)="getSuggestions($event.target.value)">
+  <input style="width: 300px; margin-left: -60px;" type="text" id="search" name="search" class="form-control" autocomplete="off" (keyup)="getSuggestions($event.target.value)">
   <div class="custom-btn-btm" style="text-align: left;margin-bottom: 1%; margin-top: -2px; margin-left: 50px;">
-  <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: -30px; margin-top: 3px;" type="button"  [disabled]="!selectedSuggestion" (click)="apihitting?'':getTableDataOrder();" class="main-btn" >  <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Search'}} </button>
+  <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: -30px; margin-top: 10px;" type="button"  [disabled]="!selectedSuggestion" (click)="apihitting?'':getTableDataOrder();" class="main-btn" >  <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Search'}} </button>
 
 </div>
 
@@ -93,16 +84,8 @@
 </div>
 </div>
 
-        <!-- <input type="text" [(ngModel)]="filterValue" (input)="filterItems(filterValue)">
-        <ul *ngIf="isFilterApplied">
-          <li *ngFor="let item of filteredItems" (click)="selectItem(item)">{{item.name}}</li>
-        </ul> -->
-        
-        
-         <!-- <app-dynamic-form style="margin-left: 80px;" #dropdownForm [formField]="formFieldDropdownArray" class="form-dynamic">
-        </app-dynamic-form> -->
-        <!-- <label for="name">Serial No.</label>
-<input type="text" id="name" placeholder="Enter your name"> -->
+     
+
         
 
        

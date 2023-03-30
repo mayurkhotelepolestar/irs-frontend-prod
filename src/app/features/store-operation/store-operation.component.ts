@@ -33,8 +33,8 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   tabledata: any;
   tabledataAll: any;
   display: boolean;
-  showBtn : boolean ;
-  deallocated : boolean;
+  showBtn : boolean  = false;
+  deallocated : boolean = false;
   showData : boolean ;
   deallocation: boolean;
   approvalsHistory : boolean ;
@@ -407,12 +407,14 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
 
     }).catch((err) => {
       this.apihitting=false;
+      this.bulkExcelData = [] ;
     });}
     else {
       this.toaster.showToaster(
         "error",
         "Select file to Upload Asset"
       );
+      this.bulkExcelData = [] ;
     }
   }
   
@@ -2290,10 +2292,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
           this.showBtn = false;
           this.deallocated = false
        }
-       else  {
-         this.deallocated = true
-       }
-        
+      
         this.serialNumber = response.result.serial_number
         this.viewData = response.result
        
@@ -2866,6 +2865,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
           
               }
             )
+            console.log(this.patchData , 'pathchData')
             this.form4.newForm.patchValue( this.patchData);
             this.form5.newForm.patchValue(this.patchData);
             this.form6.newForm.patchValue(this.patchData);
@@ -2886,8 +2886,8 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
       console.log(this.employeeOptions , 'employee')
       _.each(this.employeeOptions,item=>{
        
-        item.value = item.label= item.allocated_to = item.name + " " + '('+ item.email+')';
-      
+        item.label = item.name + " " + '('+ item.email+')';
+        item.value = item.allocated_to = item.name
        
        });
          console.log( this.employeeOptions , 'formArray')
@@ -2898,7 +2898,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
       this.form6.newForm.controls["allocated_to"].valueChanges.subscribe(
         (val ) => {
      
-          console.log(val, 'value1234' , )
+          console.log(val, 'value1234' , this.employeeOptions)
           
           const myObject = this.employeeOptions.find(item =>{
             console.log(val, 'value123' , item.name )
@@ -2908,7 +2908,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
           
           });
        
-          
+          console.log(myObject , 'myObject')
         this.form6.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , company : myObject.company , department : myObject.department});
            
          
