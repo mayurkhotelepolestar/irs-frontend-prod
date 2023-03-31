@@ -2429,12 +2429,16 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
     });
 
     this.employeeOptions = data;
+    console.log(this.employeeOptions , 'employyeOptions')
     _.each(this.employeeOptions,item=>{
      
       item.value = item.label= item.allocated_to = item.name + " " + '('+ item.email+')';
     
      
      });
+     const itHelpdesk = this.employeeOptions.find(obj => obj.email === 'ithelpdesk@dlf.in');
+     this.form2.newForm.patchValue({ allocated_to : itHelpdesk.name + " " + '('+ itHelpdesk.email+')', employee_id : itHelpdesk.id , employee_email : itHelpdesk.email , company : itHelpdesk.company , department : itHelpdesk.department })
+     console.log(itHelpdesk , 'itHelpdesk')
        console.log( this.employeeOptions , 'formArray')
     let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'allocated_to' });
     
