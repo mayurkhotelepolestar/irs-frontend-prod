@@ -2445,55 +2445,7 @@ maxDate: Date;
      
      });
      const itHelpdesk = this.employeeOptions.find(obj => obj.email === 'ithelpdesk@dlf.in');
-     this.form2.newForm.controls["allocated_till"].valueChanges.subscribe(
-      (value ) => {
-        this.allocatedtillDate = value
-        
-        if (this.allocatedtillDate > this.eolDate) {
-          this.form2.newForm.controls["allocated_till"].setErrors({minDate: true});
-        } else {
-          this.form2.newForm.controls["allocated_till"].setValidators(null);
-        }
-      } )
-      this.form.newForm.controls["purchase_date"].valueChanges.subscribe(
-        (value ) => {
-          this.purchaseDate = value
-       console.log(value , 'valuep')
-        } )
-      this.form.newForm.controls["eol_date"].valueChanges.subscribe(
-        (value ) => {
-            this.eolDate = value
-        
-          console.log(value , 'valuem')
-          if (this.purchaseDate > value) {
-            this.form.newForm.controls["eol_date"].setErrors({minDate: true});
-          } else {
-            this.form.newForm.controls["eol_date"].setValidators(null);
-          }
-        } )
-        this.form.newForm.controls["insured_from"].valueChanges.subscribe(
-          (value ) => {
-              this.insuredFromDate = value
-          
-            console.log(value , 'valuem' , this.eolDate , this.insuredFromDate)
-            if ((this.insuredFromDate <= this.purchaseDate) && (this.insuredFromDate < this.eolDate) ) {
-              this.form.newForm.controls["insured_from"].setErrors({minDate: true});
-              console.log('mayurio')
-            } else {
-              this.form.newForm.controls["insured_from"].setValidators(null);
-            }
-          } )
-          this.form.newForm.controls["insured_to"].valueChanges.subscribe(
-            (value ) => {
-                this.insuredbyDate = value
-            
-              console.log(value , 'valuem')
-              if (this.insuredbyDate >= this.eolDate && this.insuredFromDate < value ) {
-                this.form.newForm.controls["insured_to"].setErrors({minDate: true});
-              } else {
-                this.form.newForm.controls["insured_to"].setValidators(null);
-              }
-            } )
+  
      this.form2.newForm.controls["employee_id"].disable();
      this.form2.newForm.controls["employee_email"].disable();
      this.form2.newForm.controls["company"].disable();
