@@ -2347,7 +2347,7 @@ maxDate: Date;
   }
 
   addAsset(e) {
-    if (this.form && this.form.newForm && this.form.newForm.valid) {
+   
       this.assetDetails = this.form.newForm && this.form.newForm.value;
 
       const asset1 = this.form.newForm.value;
@@ -2355,7 +2355,7 @@ maxDate: Date;
       const asset3 = this.form2.newForm.value;
        asset3.allocated_to = asset3.allocated_to.split('(')[0].trim();
     
-
+       console.log(asset3 , 'checkemail')
 
       let obj = {
         ...this.venderData,
@@ -2389,8 +2389,10 @@ maxDate: Date;
               }
             });
         })
-        .catch((value) => { });
-    }
+        .catch((value) => { 
+
+        });
+    
   }
 
   allocateAsset(e) {
@@ -2428,8 +2430,7 @@ maxDate: Date;
 
  addNewAsset(event){
   this.display = true;
-  console.log(this.form, 'ABCD')
-   console.log(this.formArr1 , 'dc' )
+  
    
   this.getMasterDropdown('employee').then(data => {
     data = _.filter(data, item => {
@@ -2446,10 +2447,10 @@ maxDate: Date;
      });
      const itHelpdesk = this.employeeOptions.find(obj => obj.email === 'ithelpdesk@dlf.in');
   
-     this.form2.newForm.controls["employee_id"].disable();
-     this.form2.newForm.controls["employee_email"].disable();
-     this.form2.newForm.controls["company"].disable();
-     this.form2.newForm.controls["department"].disable();
+    //  this.form2.newForm.controls["employee_id"].disable();
+    //  this.form2.newForm.controls["employee_email"].disable();
+    //  this.form2.newForm.controls["company"].disable();
+    //  this.form2.newForm.controls["department"].disable();
     //  this.form2.newForm.controls["allocated_till"].setValidators([
     //   Validators.min(new Date('2023-04-01').getTime())
       
@@ -2812,10 +2813,10 @@ maxDate: Date;
         (response: any) => { 
           console.log(response, 'hiom')
           this.patchData = response.result
-          this.form6.newForm.controls["employee_id"].disable();
-          this.form6.newForm.controls["employee_email"].disable();
-          this.form6.newForm.controls["company"].disable();
-          this.form6.newForm.controls["department"].disable();
+          // this.form6.newForm.controls["employee_id"].disable();
+          // this.form6.newForm.controls["employee_email"].disable();
+          // this.form6.newForm.controls["company"].disable();
+          // this.form6.newForm.controls["department"].disable();
           setTimeout(() => {
             this.form6.newForm.controls["allocation_type"].valueChanges.subscribe(
               (val) => {

@@ -1885,7 +1885,7 @@ export class AssetsComponent implements OnInit {
                 );
                 //  this.router.navigate([`/po/`]);
                  window.location.reload();
-
+                  
                 // resolve();
               }
             });
