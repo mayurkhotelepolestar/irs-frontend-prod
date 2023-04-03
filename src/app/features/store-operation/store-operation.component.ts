@@ -61,6 +61,8 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   formArr8: any = [];
   formArr9: any = [];
   venderData: any;
+  minDate: Date;
+maxDate: Date;
   suggestions: any[] = [];
   excelDataNew = [];
   singleAddAsset = [];
@@ -76,6 +78,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   showSuggestions = false;
   cancel: boolean = false;
   unit: any;
+  today: Date = new Date();
   companyOptions: any = [];
   employeeOptions: any = [];
   employeeId: any = [];
@@ -113,6 +116,11 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   items = [];
   selectedSuggestion: any;
   searchSerialData: HTMLInputElement;
+  purchaseDate: any;
+  eolDate: any;
+  insuredFromDate: any;
+  insuredbyDate: any;
+  allocatedtillDate: any;
   constructor(
     private globalService: GlobalService,
     private toaster: ToasterService, private masterService: MasterService,
@@ -968,7 +976,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
           label: "Employee Id",
           placeholder: "Employee ID",
           control_name: "employee_id",
-          inputType: "input",
+          inputType: "number",
         
           validations: [Validators.required],
           field_width: "col-md-3",
@@ -987,7 +995,6 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
           placeholder: 'Company',
           control_name: 'company',
           inputType: 'input',
-          
           validations: [Validators.required],
           field_width: 'col-md-3'
         },
@@ -1046,8 +1053,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
           placeholder: "Level",
           control_name: "allocated_till",
           inputType: "datepicker",
-          
-          field_width: "col-md-3",
+           field_width: "col-md-3",
         },
         {
           label: "Asset Location",
@@ -2253,11 +2259,11 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
        console.log(response.result , 'resdpl')
        this.showData = true
        const newObj = Object.setPrototypeOf(response.result, null);
-       if (response.result.employee_email == 'ithelpdesk@dlf.in') {
+       if (response.result.employee_email == 'ithelpdesk@dlf.in' && response.result.allocation_approved_at != null) {
          this.showBtn = true
          this.deallocated = false
        }
-       else if (response.result.employee_email != 'ithelpdesk@dlf.in'){
+       else if (response.result.employee_email != 'ithelpdesk@dlf.in' && response.result.allocation_approved_at != null ){
          this.showBtn = false 
          this.deallocated = true
        }
@@ -2280,7 +2286,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
       
         
        }
-    
+      
         
          
         },
@@ -2290,6 +2296,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
           this.showSearchData = false ;
           this.showData = false;
           this.showBtn = false
+          this.deallocated = false
           // this.toaster.showToaster('success','Password Updated Successfully');
         }
       )
@@ -2422,7 +2429,8 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
  addNewAsset(event){
   this.display = true;
   console.log(this.form, 'ABCD')
-
+   console.log(this.formArr1 , 'dc' )
+   
   this.getMasterDropdown('employee').then(data => {
     data = _.filter(data, item => {
       return item.status == 1
@@ -2437,6 +2445,65 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
      
      });
      const itHelpdesk = this.employeeOptions.find(obj => obj.email === 'ithelpdesk@dlf.in');
+     this.form2.newForm.controls["allocated_till"].valueChanges.subscribe(
+      (value ) => {
+        this.allocatedtillDate = value
+        
+        if (this.allocatedtillDate > this.eolDate) {
+          this.form2.newForm.controls["allocated_till"].setErrors({minDate: true});
+        } else {
+          this.form2.newForm.controls["allocated_till"].setValidators(null);
+        }
+      } )
+      this.form.newForm.controls["purchase_date"].valueChanges.subscribe(
+        (value ) => {
+          this.purchaseDate = value
+       console.log(value , 'valuep')
+        } )
+      this.form.newForm.controls["eol_date"].valueChanges.subscribe(
+        (value ) => {
+            this.eolDate = value
+        
+          console.log(value , 'valuem')
+          if (this.purchaseDate > value) {
+            this.form.newForm.controls["eol_date"].setErrors({minDate: true});
+          } else {
+            this.form.newForm.controls["eol_date"].setValidators(null);
+          }
+        } )
+        this.form.newForm.controls["insured_from"].valueChanges.subscribe(
+          (value ) => {
+              this.insuredFromDate = value
+          
+            console.log(value , 'valuem' , this.eolDate , this.insuredFromDate)
+            if ((this.insuredFromDate <= this.purchaseDate) && (this.insuredFromDate < this.eolDate) ) {
+              this.form.newForm.controls["insured_from"].setErrors({minDate: true});
+              console.log('mayurio')
+            } else {
+              this.form.newForm.controls["insured_from"].setValidators(null);
+            }
+          } )
+          this.form.newForm.controls["insured_to"].valueChanges.subscribe(
+            (value ) => {
+                this.insuredbyDate = value
+            
+              console.log(value , 'valuem')
+              if (this.insuredbyDate >= this.eolDate && this.insuredFromDate < value ) {
+                this.form.newForm.controls["insured_to"].setErrors({minDate: true});
+              } else {
+                this.form.newForm.controls["insured_to"].setValidators(null);
+              }
+            } )
+     this.form2.newForm.controls["employee_id"].disable();
+     this.form2.newForm.controls["employee_email"].disable();
+     this.form2.newForm.controls["company"].disable();
+     this.form2.newForm.controls["department"].disable();
+    //  this.form2.newForm.controls["allocated_till"].setValidators([
+    //   Validators.min(new Date('2023-04-01').getTime())
+      
+    // ]);
+    
+    
      this.form2.newForm.patchValue({ allocated_to : itHelpdesk.name + " " + '('+ itHelpdesk.email+')', employee_id : itHelpdesk.id , employee_email : itHelpdesk.email , company : itHelpdesk.company , department : itHelpdesk.department })
      console.log(itHelpdesk , 'itHelpdesk')
        console.log( this.employeeOptions , 'formArray')
@@ -2536,22 +2603,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
       }
     )
 
-  }, 20);
-
-
- 
-  
-  
-
-    
-
-     
-
-
-
-    
-
- 
+  }, 20); 
  }
   onActionClick(event) {
     this.id = event.rowData.id
@@ -2773,6 +2825,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
       this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
         (response: any) => { 
         this.deAllocateData = response.result
+        response.result.allocated_since = response.result.allocated_since && moment(response.result.allocated_since).format("YYYY-MM-DD");
         setTimeout(() => {
           this.form7.newForm.patchValue( this.deAllocateData);
           this.form8.newForm.patchValue(this.deAllocateData);
@@ -2793,6 +2846,10 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   
     
   }
+  onDateSelect(event: any) { 
+    console.log(event , 'evano')
+  }
+
   getAllocation() {
      this.allocationForm = true
     
@@ -2803,6 +2860,10 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
         (response: any) => { 
           console.log(response, 'hiom')
           this.patchData = response.result
+          this.form6.newForm.controls["employee_id"].disable();
+          this.form6.newForm.controls["employee_email"].disable();
+          this.form6.newForm.controls["company"].disable();
+          this.form6.newForm.controls["department"].disable();
           setTimeout(() => {
             this.form6.newForm.controls["allocation_type"].valueChanges.subscribe(
               (val) => {
@@ -2842,6 +2903,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
           
               }
             )
+       
             console.log(this.patchData , 'pathchData')
             this.form4.newForm.patchValue( this.patchData);
             this.form5.newForm.patchValue(this.patchData);
@@ -2894,4 +2956,36 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
     })
 
   }
+  disabledDates(date: Date){
+    // Disable dates outside min date and max date
+    const today = new Date();
+    const maxDate = today;
+    let minDate = today;
+    const someCondition = true;
+
+    if (someCondition) {
+      minDate.setDate(today.getDate() - 7); // set minimum date to 7 days ago
+    } else {
+      minDate = null; // set minimum date to null
+    }
+    
+  }
+  setMinMaxDates(selectedDate: Date): void {
+    
+    // Set the minimum and maximum dates based on the selected date and your conditions
+    if (selectedDate > new Date('2024-01-01') ) {
+      // Set the minimum date to a specific date
+      this.minDate = new Date('2023-04-05');
+      this.maxDate = new Date('2024-12-31');
+    } else if (selectedDate) {
+      // Set the minimum date to a specific date
+      this.minDate = new Date('2023-01-01');
+      this.maxDate = new Date('2023-12-31');
+    } else {
+      // Set default minimum and maximum dates
+      this.minDate = new Date();
+      this.maxDate = new Date(new Date().getFullYear() + 1, 11, 31); // One year from today's date
+    }
+  }
+  
 }

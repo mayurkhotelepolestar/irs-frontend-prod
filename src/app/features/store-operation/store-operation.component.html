@@ -174,7 +174,15 @@
       <p-fieldset legend="Allocation Detail">
         <app-dynamic-form #form2  [formField]="formArrayPO" class="form-dynamic" >
         </app-dynamic-form>
+
+   
       </p-fieldset>
+
+
+      <!-- <p-calendar [(ngModel)]="selectedDate" [maxDate]="today" readonlyInput="true"></p-calendar> -->
+
+
+
     </div>
     <p>
      <app-button class="form-btn" style="margin-left: 980px !important;" [btnLabel]="'Save'" (click)="addAsset($event)" ></app-button> 
@@ -254,7 +262,7 @@
              Allocated To
           </th>
           <th>
-            Allocation Since
+            Allocated Since
          </th>
          <th>
           Allocated till

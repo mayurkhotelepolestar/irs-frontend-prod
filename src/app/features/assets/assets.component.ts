@@ -872,7 +872,7 @@ export class AssetsComponent implements OnInit {
 
         options: [
           { label: "AMC", value: "Amc" },
-          { label: "Manufacture", value: "Manufacture" },
+          { label: "Manufacture", value: "Manufacturer" },
         ],
          validations: [Validators.required, Validators.maxLength(100)],
         field_width: "col-md-3",
@@ -1235,7 +1235,7 @@ export class AssetsComponent implements OnInit {
         field_width: "col-md-3",
       },
       {
-        label: "AMC Expiry date",
+        label: "Warranty Expiry date",
         placeholder: "Name",
         control_name: "warranty_expiry_date",
         inputType: "editor",
@@ -1337,7 +1337,7 @@ export class AssetsComponent implements OnInit {
         placeholder: "Level",
         control_name: "outsourced_resource",
         inputType: "editor",
-
+        hideField: false,
         field_width: "col-md-3",
       },
 
@@ -1555,7 +1555,7 @@ export class AssetsComponent implements OnInit {
   }
   getTableData(event) {
     return new Promise((resolve, reject) => {
-      this.globalService.getRequestWithParams("/asset" , { type : 'approve_allocation'}).subscribe(
+      this.globalService.getRequestWithParams("asset" , { type : 'approve_allocation'}).subscribe(
         (response: any) => {
           console.log(response, "mayur");
           if (
@@ -1712,7 +1712,7 @@ export class AssetsComponent implements OnInit {
               item.actionOptions = [
                 {
                   icon: "fa fa-check-circle",
-                  label: "Allocate",
+                  label: "View Asset",
                   color: "#94d3ac",
                 },
                
@@ -1977,13 +1977,19 @@ allocateAssetMaster(e) {
             console.log(response, "mayur");
          
             console.log(response.result , 'responseData');
-          
+            if ( response.result.warranty_type == 'Manufacturer' ) {
+              this.formArr2[
+                _.findIndex(this.formArr2, {
+                  control_name: "amc_vendor",
+                })
+              ].hideField = true;
+             }
       
             setTimeout(() => {
               this.form.newForm.patchValue(response.result);
               this.form1.newForm.patchValue(response.result);
               this.form2.newForm.patchValue(response.result);
-              this.form1.newForm.controls["warranty_type"].valueChanges.subscribe(
+              this.form1.newForm.controls["warranty_type"].subscribe(
                 (val) => {
                   console.log( val, 'value1234')
               
@@ -2029,12 +2035,26 @@ allocateAssetMaster(e) {
         );
       
     }
-    if (event && event.action && event.action.label == "Allocate") {
+    if (event && event.action && event.action.label == "View Asset") {
       this.assetAllocation = true;
         
         this.globalService.getRequestWithParams("asset/" + this.serialData ).subscribe(
           (response: any ,) => {
             console.log(response, "mayur23432");
+            if(response.result.warranty_type == "Manufacturer") {
+              console.log('vendorio')
+              this.formArr2[
+                _.findIndex(this.formArr2, {
+                  control_name: "amc_vendor",
+                })
+              ].hideField = true; }
+              if(response.result.allocation_type == "Self") {
+                console.log('vendorio')
+                this.formArr3[
+                  _.findIndex(this.formArr3, {
+                    control_name: "outsourced_resource",
+                  })
+                ].hideField = true; }
          
          if (response.result.employee_email == 'ithelpdesk@dlf.in' && response.result.allocation_approved_at != null) {
           this.allocationBtn = true ;
@@ -2045,7 +2065,7 @@ allocateAssetMaster(e) {
           this.deAllocationBtn = true
          }
             console.log(event.rowData, this.form, "hhhhh");
-      
+            response.result.allocated_since = response.result.allocated_since && moment(response.result.allocated_since).format("YYYY-MM-DD");
             setTimeout(() => {
               this.form.newForm.patchValue(response.result);
               this.form1.newForm.patchValue(response.result);
@@ -2125,19 +2145,34 @@ allocateAssetMaster(e) {
       this.globalService
         .getRequestWithParams("asset/" + this.serialData).subscribe(
           (response: any) => {
-            
+            console.log(response.result , 'prachi')
+           if(response.result.warranty_type == "Manufacturer") {
+            console.log('vendorio')
+            this.formArr5[
+              _.findIndex(this.formArr5, {
+                control_name: "amc_vendor",
+              })
+            ].hideField = true; }
+            if(response.result.allocation_type == "Self") {
+              console.log('vendorio')
+              this.formArr6[
+                _.findIndex(this.formArr6, {
+                  control_name: "outsourced_resource",
+                })
+              ].hideField = true; }
+          response.result.allocated_since = response.result.allocated_since && moment(response.result.allocated_since).format("YYYY-MM-DD");
            
            
-      
+           
             setTimeout(() => {
               this.form.newForm.patchValue(response.result);
               this.form1.newForm.patchValue(response.result);
               this.form2.newForm.patchValue(response.result);
             }, 20);
   
-             
+           }   
     
-          },
+         
          
         );
       
