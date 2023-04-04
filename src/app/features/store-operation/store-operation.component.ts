@@ -273,6 +273,9 @@ maxDate: Date;
     
     console.log('Selected suggestion', suggestion);
   }
+  hideSuggestions() {
+    this.showSuggestions = false;
+  }
   onSaveClick() {
     // do something with the selected suggestion (e.g. submit a form)
     
@@ -798,7 +801,7 @@ maxDate: Date;
         field_width: "col-md-3",
       },
       {
-        label: "Key Confuguration",
+        label: "Key Configuration",
         placeholder: "Key Configuration",
         control_name: "configs",
         inputType: "input",
@@ -1652,7 +1655,7 @@ maxDate: Date;
           field_width: "col-md-3",
         },
         {
-          label: "Key Confuguration",
+          label: "Key Configuration",
           placeholder: "Key Configuration",
           control_name: "configs",
           inputType: "editor",
@@ -2210,8 +2213,15 @@ maxDate: Date;
     this.globalService.getRequestWithParams("asset/" + this.serialNumber + "/allocation-history").subscribe(
       (response: any) => {
         console.log(response, "mayur");
-        
+       
+        _.each(response.result,item =>{ 
 
+         item.allocated_since = item.allocated_since && moment(item.allocated_since).format("YYYY-MM-DD");
+         item.allocated_till = item.allocated_till && moment(item.allocated_till).format("YYYY-MM-DD");
+         item.allocation_approved_at = item.allocation_approved_at && moment(item.allocation_approved_at ).format("YYYY-MM-DD");
+       
+
+        } )
           this.ApprovalData = response.result;
        
       
@@ -2389,8 +2399,8 @@ maxDate: Date;
               }
             });
         })
-        .catch((value) => { 
-
+        .catch((err) => { 
+          this.singleAddAsset = []
         });
     
   }
@@ -2447,14 +2457,14 @@ maxDate: Date;
      });
      const itHelpdesk = this.employeeOptions.find(obj => obj.email === 'ithelpdesk@dlf.in');
   
-    //  this.form2.newForm.controls["employee_id"].disable();
-    //  this.form2.newForm.controls["employee_email"].disable();
-    //  this.form2.newForm.controls["company"].disable();
-    //  this.form2.newForm.controls["department"].disable();
-    //  this.form2.newForm.controls["allocated_till"].setValidators([
-    //   Validators.min(new Date('2023-04-01').getTime())
+    //  this.form2.newForm.controls["employee_id"].readOnly = true;;
+    //  this.form2.newForm.controls["employee_email"].readOnly = true;;
+    //  this.form2.newForm.controls["company"].readOnly = true;;
+    //  this.form2.newForm.controls["department"].readOnly = true;;
+     this.form2.newForm.controls["allocated_till"].setValidators([
+      Validators.min(new Date('2023-04-01').getTime())
       
-    // ]);
+   ]);
     
     
      this.form2.newForm.patchValue({ allocated_to : itHelpdesk.name + " " + '('+ itHelpdesk.email+')', employee_id : itHelpdesk.id , employee_email : itHelpdesk.email , company : itHelpdesk.company , department : itHelpdesk.department })
