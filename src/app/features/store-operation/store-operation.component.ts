@@ -160,66 +160,7 @@ maxDate: Date;
    
 
   }
-  // upload(file) {
-  //   this.progress = 1;
-  //   const formData = new FormData();
-  //   formData.append("file", file);
 
-  //   this.http
-  //     .post("yout-url-here", formData, {
-  //       reportProgress: true,
-  //       observe: "events"
-  //     })
-  //     .pipe(
-  //       map((event: any) => {
-  //         if (event.type == HttpEventType.UploadProgress) {
-  //           this.progress = Math.round((100 / event.total) * event.loaded);
-  //         } else if (event.type == HttpEventType.Response) {
-  //           this.progress = null;
-  //         }
-  //       }),
-  //       catchError((err: any) => {
-  //         this.progress = null;
-  //         alert(err.message);
-  //         return throwError(err.message);
-  //       })
-  //     )
-  //     .toPromise();
-  // }
-
-  // onFileChangeExcel(event: any) {
-  //   this.cancel = false;
-  //   const file = event.target.files[0];
-  //   const reader = new FileReader();
-  //   reader.onload = (e: any) => {
-  //     const data = new Uint8Array(e.target.result);
-  //     const workbook = XLSX.read(data, { type: 'array' });
-  //     const sheetName = workbook.SheetNames[0];
-  //     const worksheet = workbook.Sheets[sheetName];
-  //     const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
-  //     if (!this.cancel) {
-  //       this.processData(jsonData);
-  //     }
-  //   };
-  //   reader.readAsArrayBuffer(file);
-  // }
-  // processData(jsonData: any) {
-  //   const totalRows = jsonData.length;
-  //   let processedRows = 0;
-  //   for (let i = 0; i < totalRows; i++) {
-  //     if (this.cancel) {
-  //       this.progress = 0;
-  //       return;
-  //     }
-  //     // process each row of data here
-  //     processedRows++;
-  //     this.progress = Math.round((processedRows / totalRows) * 100);
-  //   }
-  // }
-  
-  // cancelUpload() {
-  //   this.cancel = true;
-  // }
 
   private _filter(value: string): string[] {
     const filterValue = value.toLowerCase();
@@ -303,6 +244,7 @@ maxDate: Date;
             serial_number: item['Serial Number'].toString(),
             processor_printer: item['Processor/Printer'],
             ram: item['RAM'],
+            hard_disk : item['Hard Disk'] ,
             configs: item['Key Config'],
             purchase_date: item['Date of Purchase'],
             working_status: item['Working Status'],
@@ -325,7 +267,6 @@ maxDate: Date;
             allocation_type: item['Allocation Type'],
             outsourced_resource: item['Outsourced Resource'],
             allocated_since: item['Allocated Since'],
-            allocated_till: item['Allocated till'],
             asset_location: item['Asset Location'],
             main_location: item['Main Location'],
             sub_location: item['Sub Location'],
@@ -801,6 +742,14 @@ maxDate: Date;
         field_width: "col-md-3",
       },
       {
+        label: "Hard Disk",
+        placeholder: "Ram",
+        control_name: "hard_disk",
+        inputType: "input",
+       
+        field_width: "col-md-3",
+      },
+      {
         label: "Key Configuration",
         placeholder: "Key Configuration",
         control_name: "configs",
@@ -1051,13 +1000,7 @@ maxDate: Date;
           validations: [Validators.required],
           field_width: "col-md-3",
         },
-        {
-          label: "Allocated till",
-          placeholder: "Level",
-          control_name: "allocated_till",
-          inputType: "datepicker",
-           field_width: "col-md-3",
-        },
+
         {
           label: "Asset Location",
           placeholder: "Level",
@@ -1087,8 +1030,6 @@ maxDate: Date;
           placeholder: "Level",
           control_name: "sub_location",
           inputType: "input",
-
-      
           field_width: "col-md-3",
         },
       ]);
@@ -1301,6 +1242,14 @@ maxDate: Date;
         label: "RAM",
         placeholder: "Ram",
         control_name: "ram",
+        inputType: "input",
+       
+        field_width: "col-md-3",
+      },
+      {
+        label: "Hard Disk",
+        placeholder: "Ram",
+        control_name: "hard_disk",
         inputType: "input",
        
         field_width: "col-md-3",
@@ -1544,14 +1493,7 @@ maxDate: Date;
           validations: [Validators.required],
           field_width: "col-md-3",
         },
-        {
-          label: "Allocated till",
-          placeholder: "Level",
-          control_name: "allocated_till",
-          inputType: "datepicker",
-          
-          field_width: "col-md-3",
-        },
+       
         {
           label: "Asset Location",
           placeholder: "Level",
@@ -1650,6 +1592,14 @@ maxDate: Date;
           label: "Ram",
           placeholder: "Ram",
           control_name: "ram",
+          inputType: "editor",
+         
+          field_width: "col-md-3",
+        },
+        {
+          label: "Hard Disk",
+          placeholder: "Ram",
+          control_name: "hard_disk",
           inputType: "editor",
          
           field_width: "col-md-3",
@@ -2082,7 +2032,7 @@ maxDate: Date;
   }
 
   downloadTemplate() {
-    const headers = ['Serial Number', 'Asset Type', 'Asset Name', 'Manufacturer', 'Model Number', 'Processor/Printer', 'RAM', 'Key Config', 'Date of Purchase', 'Working Status', 'End of Life Date', 'Residue Value', 'Purchase Type', 'Insured By', 'Insured From', 'Insured To', 'Supplier Name', 'Warranty Type', 'AMC Vendor',  'AMC Expiry Date', 'Order ID', 'Allocated to', 'Employee ID', 'User email id', 'Company', 'Department', 'Allocation Type', 'Outsourced Resource', 'Allocated Since', 'Allocated till', 'Asset Location', 'Main Location', 'Sub Location'];
+    const headers = ['Serial Number', 'Asset Type', 'Asset Name', 'Manufacturer', 'Model Number', 'Processor/Printer', 'RAM', 'Hard Disk' , 'Key Config', 'Date of Purchase', 'Working Status', 'End of Life Date', 'Residue Value', 'Purchase Type', 'Insured By', 'Insured From', 'Insured To', 'Supplier Name', 'Warranty Type', 'AMC Vendor',  'AMC Expiry Date', 'Order ID', 'Allocated to', 'Employee ID', 'User email id', 'Company', 'Department', 'Allocation Type', 'Outsourced Resource', 'Allocated Since', 'Asset Location', 'Main Location', 'Sub Location'];
     const data = [[]];
     const worksheetName = 'Sheet1';
     const fileName = 'template.xlsx';
@@ -2199,7 +2149,12 @@ maxDate: Date;
          // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
          // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
          // item["delivery_status"]=item.delivery_status==0?"Pending" : item.delivery_status==1 ? "Partial Delivered" : item.delivery_status==2 ? "Delivered" : "";
-        
+        if ( response.result.allocated_till != null ) {
+          response.result.allocated_till = response.result.allocated_till
+        }
+        else {
+          response.result.allocated_till = 'N/A'
+        }
  
      
        this.apihitting = false;
@@ -2377,9 +2332,7 @@ maxDate: Date;
 
  addNewAsset(event){
   this.display = true;
-  
-   
-  this.getMasterDropdown('employee').then(data => {
+   this.getMasterDropdown('employee').then(data => {
     data = _.filter(data, item => {
       return item.status == 1
     });
@@ -2398,10 +2351,9 @@ maxDate: Date;
     //  this.form2.newForm.controls["employee_email"].readOnly = true;;
     //  this.form2.newForm.controls["company"].readOnly = true;;
     //  this.form2.newForm.controls["department"].readOnly = true;;
-     this.form2.newForm.controls["allocated_till"].setValidators([
-      Validators.min(new Date('2023-04-01').getTime())
+   
       
-   ]);
+   
     
     
      this.form2.newForm.patchValue({ allocated_to : itHelpdesk.name + " " + '('+ itHelpdesk.email+')', employee_id : itHelpdesk.id , employee_email : itHelpdesk.email , company : itHelpdesk.company , department : itHelpdesk.department })

@@ -23,6 +23,7 @@ import {
   styleUrls: ["./assets.component.scss"],
 })
 export class AssetsComponent implements OnInit {
+  
   tabIndex: number = 0;
   collapsed = false;
   items: MenuItem[];
@@ -764,6 +765,14 @@ export class AssetsComponent implements OnInit {
         field_width: "col-md-3",
       },
       {
+        label: "Hard Disk",
+        placeholder: "Ram",
+        control_name: "hard_disk",
+        inputType: "editor",
+       
+        field_width: "col-md-3",
+      },
+      {
         label: "Key Configuration",
         placeholder: "Key Configuration",
         control_name: "configs",
@@ -1107,6 +1116,14 @@ export class AssetsComponent implements OnInit {
         label: "Ram",
         placeholder: "Ram",
         control_name: "ram",
+        inputType: "editor",
+       
+        field_width: "col-md-3",
+      },
+      {
+        label: "Hard Disk",
+        placeholder: "Ram",
+        control_name: "hard_disk",
         inputType: "editor",
        
         field_width: "col-md-3",
@@ -1864,6 +1881,7 @@ export class AssetsComponent implements OnInit {
         .catch((value) => {});
     }
   }
+ 
   deAllocate(e) {
     if (this.form && this.form.newForm ) {
       this.assetDetails = this.form.newForm && this.form.newForm.value;
@@ -1890,9 +1908,11 @@ export class AssetsComponent implements OnInit {
                   "success",
                   " DeAllocate asset successfully"
                 );
-                //  this.router.navigate([`/po/`]);
-                 window.location.reload();
-                  
+                this.deAllocation = false ;
+               
+                this.router.navigate([`/assets/`]);
+                //  window.location.reload();
+               
                 // resolve();
               }
             });
@@ -1984,13 +2004,20 @@ allocateAssetMaster(e) {
             console.log(response, "mayur");
          
             console.log(response.result , 'responseData');
-            if ( response.result.warranty_type == 'Manufacturer' ) {
+            if(response.result.warranty_type == "Manufacturer") {
+              console.log('vendorio')
               this.formArr2[
                 _.findIndex(this.formArr2, {
                   control_name: "amc_vendor",
                 })
-              ].hideField = true;
-             }
+              ].hideField = true; }
+              if(response.result.allocation_type == "Self") {
+                console.log('vendorio')
+                this.formArr3[
+                  _.findIndex(this.formArr3, {
+                    control_name: "outsourced_resource",
+                  })
+                ].hideField = true; }
       
             setTimeout(() => {
               this.form.newForm.patchValue(response.result);
