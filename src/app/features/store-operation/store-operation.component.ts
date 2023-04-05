@@ -1896,7 +1896,7 @@ maxDate: Date;
           label: "Allocated till",
           placeholder: "Level",
           control_name: "allocated_till",
-          inputType: "editor",
+          inputType: "datepicker",
           
           field_width: "col-md-3",
         },
@@ -1904,7 +1904,7 @@ maxDate: Date;
           label: "Asset Location",
           placeholder: "Level",
           control_name: "asset_location",
-          inputType: "editor",
+          inputType: "input",
   
           validations: [
             Validators.required,
@@ -1918,7 +1918,7 @@ maxDate: Date;
           label: "Main location",
           placeholder: "Level",
           control_name: "main_location",
-          inputType: "editor",
+          inputType: "input",
   
        
           field_width: "col-md-3",
@@ -1928,7 +1928,7 @@ maxDate: Date;
           label: "Sub Location",
           placeholder: "Level",
           control_name: "sub_location",
-          inputType: "editor",
+          inputType: "input",
   
       
           field_width: "col-md-3",
@@ -1944,70 +1944,7 @@ maxDate: Date;
 
 
 
-  // getTableData(event) {
-  //   return new Promise((resolve, reject) => {
-  //     this.globalService.getRequest("asset/new/").subscribe(
-  //       (response: any) => {
-  //         console.log(response, "mayur");
-  //         if (
-  //           response &&
-  //           response.sc == 1 &&
-  //           response.result &&
-  //           response.result.length
-  //         ) {
-  //           _.each(response.result, (item) => {
-  //             item["typename"] = item.type == 1 ? "Standard" : "Non-Standard";
-  //             item.header_id = item.id;
-  //             item.created_at =
-  //               item.created_at && moment(item.created_at).format("DD-MM-YYYY");
-  //             // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
-  //             // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
-  //             // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
-  //             item.approvar_level_id == 7 ||
-  //               item.approvar_level_id == 8 ||
-  //               item.approvar_level_id == 9
-  //               ? (item.isColorYellow = 1)
-  //               : (item.isColorBlocked = 0);
-  //             item.actionOptions = [
-  //               {
-  //                 icon: "fa fa-plus-circle",
-  //                 label: "Add",
-  //                 color: "rgb(121, 172, 228)",
-  //               },
 
-  //             ];
-  //             this.getMasterDropdown('company').then(data => {
-  //               data = _.filter(data, item => {
-  //                 return item.status == 1
-  //               });
-  //               this.companyOptions = data;
-  //               console.log(this.companyOptions, 'company1')
-  //               let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'company' });
-  //               this.formArrayPO[indexCompany]['options'] = data
-  //             })
-  //             this.getMasterDropdown('company').then(data => {
-  //               data = _.filter(data, item => {
-  //                 return item.status == 1
-  //               });
-  //               this.companyOptions = data;
-  //               console.log(this.companyOptions, 'company')
-  //               let indexCompany = _.findIndex(this.formArrAllocation, { control_name: 'company' });
-  //               this.formArrAllocation[indexCompany]['options'] = data
-  //             })
-
-
-  //           });
-
-  //           this.assetListdetails = response.result;
-  //           console.log(this.assetDetails, 'details')
-  //         }
-  //       },
-  //       (error: any) => {
-  //         reject();
-  //       }
-  //     );
-  //   });
-  // }
   getTableData1(event) {
     return new Promise((resolve, reject) => {
       this.globalService.getRequestWithParams("asset", { type: 'inventory' }).subscribe(
