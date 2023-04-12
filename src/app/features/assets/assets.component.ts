@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { ChangeDetectorRef, Component, ElementRef, NgZone, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 
 import { Validators } from "@angular/forms";
 import { GlobalService } from "src/app/core/services/global/global.service";
@@ -79,8 +79,11 @@ export class AssetsComponent implements OnInit {
     private sweetAlert: SweetAlertService,
     private masterService: MasterService,
     private excel: ExcelService,
-    public dialog: MatDialog
+    public dialog: MatDialog,
+    private cdr: ChangeDetectorRef,
+    private ngZone: NgZone
   ) {
+  
     this.initializeForm();
     this.getColumns();
     if (this.tabIndex == 0) {
@@ -119,6 +122,7 @@ export class AssetsComponent implements OnInit {
       },
     ];
   }
+  
   getMasterDropdown(master) {
     return new Promise((resolve, reject) => {
       this.masterService.getMaster(master).then(
@@ -1637,6 +1641,7 @@ export class AssetsComponent implements OnInit {
       );
     });
   }
+ 
   getTableData1(event) {
     return new Promise((resolve, reject) => {
       this.globalService.getRequestWithParams("asset" , { type : 'approve_deallocation'}).subscribe(
@@ -1681,7 +1686,7 @@ export class AssetsComponent implements OnInit {
       );
     });
   }
-
+ 
   onClickingCell(event){
    const allocationSerial = event.rowData.serial_number
    console.log(event.rowData , 'eventRowdata' , allocationSerial)
@@ -1845,6 +1850,7 @@ export class AssetsComponent implements OnInit {
   this.assetAllocation = false
   this.deallocation = false;
   this.ApprovalData = [] ;
+  
   }
 
   showValueChanges(event) {
@@ -1924,7 +1930,7 @@ export class AssetsComponent implements OnInit {
                 );
                 this.deAllocation = false ;
                
-                this.router.navigate([`/assets/`]);
+                // this.router.navigate([`/assets/`]);
                 //  window.location.reload();
                
                 // resolve();
@@ -1960,8 +1966,9 @@ export class AssetsComponent implements OnInit {
                 "success",
                 " DeAllocate asset successfully"
               );
+             
               //  this.router.navigate([`/po/`]);
-               window.location.reload();
+                window.location.reload();
 
               // resolve();
             }

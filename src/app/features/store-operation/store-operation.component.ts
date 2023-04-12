@@ -35,6 +35,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   display: boolean;
   showBtn : boolean  = false;
   deallocated : boolean = false;
+  showMessage : boolean = false;
   showData : boolean ;
   deallocation: boolean;
   approvalsHistory : boolean ;
@@ -222,7 +223,7 @@ maxDate: Date;
     
   }
   upload(event) {
-    
+    this.bulkExcelData = [];
     const file = event.target.files[0];
     const reader = new FileReader();
     reader.readAsArrayBuffer(file);
@@ -260,7 +261,7 @@ maxDate: Date;
             warranty_expiry_date: item['AMC Expiry Date'],
             order_id: item['Order ID'],
             allocated_to: item['Allocated to'],
-            employee_id: item['Employee ID'].toString(),
+            employee_id: item['Employee ID'].toString() ,
             employee_email: item['User email id'],
             company: item['Company'],
             department: item['Department'],
@@ -2162,16 +2163,19 @@ maxDate: Date;
        this.showData = true
        const newObj = Object.setPrototypeOf(response.result, null);
        if (response.result.employee_email == 'ithelpdesk@dlf.in' && response.result.allocation_approved_at != null) {
-         this.showBtn = true
-         this.deallocated = false
+         this.showBtn = true ;
+         this.deallocated = false ;
+         this.showMessage = false ;
        }
        else if (response.result.employee_email != 'ithelpdesk@dlf.in' && response.result.allocation_approved_at != null ){
-         this.showBtn = false 
-         this.deallocated = true
+         this.showBtn = false ;
+         this.deallocated = true ; 
+         this.showMessage = false ;
        }
        else if (response.result.allocation_approved_at == null) {
           this.showBtn = false;
           this.deallocated = false
+          this.showMessage = true
        }
       
         this.serialNumber = response.result.serial_number

@@ -90,6 +90,9 @@
 
        
           <button class="btnAllocation" *ngIf="showData" type="button" (click)="getApprovalHistory();" > Allocation History </button>
+          <div class="danger" *ngIf="showMessage">
+            <strong> Under Approval</strong>
+          </div>
           <button class="btnAllocationAsset" *ngIf="showBtn"  type="button" (click)="getAllocation();"  > Allocate Asset </button>
           <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getDeallocation();" class="cancel-btn" > DeAllocate  </button>
         </div> 
