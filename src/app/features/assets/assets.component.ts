@@ -1920,7 +1920,7 @@ export class AssetsComponent implements OnInit {
         .then((value) => {
           // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
           this.globalService
-            .putRequest("asset/" + this.deSerialNumber + '/approve-allocation' , obj)
+            .putRequest("asset/" + this.deSerialNumber + '/approve-deallocation' , obj)
             .subscribe((response: any) => {
               if (response && response.sc == 1) {
                 this.apihitting = false;
@@ -1931,7 +1931,7 @@ export class AssetsComponent implements OnInit {
                 this.deAllocation = false ;
                
                 // this.router.navigate([`/assets/`]);
-                //  window.location.reload();
+                 window.location.reload();
                
                 // resolve();
               }

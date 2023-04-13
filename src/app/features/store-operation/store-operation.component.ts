@@ -2167,12 +2167,12 @@ maxDate: Date;
          this.deallocated = false ;
          this.showMessage = false ;
        }
-       else if (response.result.employee_email != 'ithelpdesk@dlf.in' && response.result.allocation_approved_at != null ){
+       else if (response.result.employee_email != 'ithelpdesk@dlf.in' && response.result.allocated_till ==  null  ){
          this.showBtn = false ;
          this.deallocated = true ; 
          this.showMessage = false ;
        }
-       else if (response.result.allocation_approved_at == null) {
+       else if (response.result.allocation_approved_at == null || (response.result.allocated_till != null && response.result.deallocation_approved_at == null)) {
           this.showBtn = false;
           this.deallocated = false
           this.showMessage = true
