@@ -14,7 +14,7 @@ import { Observable } from 'rxjs';
 import * as XLSX from 'xlsx';
 import { SweetAlertService } from "src/app/core/services/sweetalert/sweetalert.service";
 import { ToasterService } from "src/app/core/services/toaster/toaster.service";
-import { Console } from "console";
+import { Console, error } from "console";
 import { FormField } from 'src/app/shared/dynamic-form/interface/form-field.interface';
 import { MasterService } from 'src/app/core/services/master/master.service';
 import { HttpClient,HttpEventType,
@@ -61,7 +61,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   formArr7: any = [];
   formArr8: any = [];
   formArr9: any = [];
-  venderData: any;
+
   minDate: Date;
 maxDate: Date;
   suggestions: any[] = [];
@@ -2150,12 +2150,12 @@ maxDate: Date;
          // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
          // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
          // item["delivery_status"]=item.delivery_status==0?"Pending" : item.delivery_status==1 ? "Partial Delivered" : item.delivery_status==2 ? "Delivered" : "";
-        if ( response.result.allocated_till != null ) {
-          response.result.allocated_till = response.result.allocated_till
-        }
-        else {
-          response.result.allocated_till = 'N/A'
-        }
+        // if ( response.result.allocated_till != null ) {
+        //   response.result.allocated_till = response.result.allocated_till
+        // }
+        // else {
+        //   response.result.allocated_till = 'N/A'
+        // }
  
      
        this.apihitting = false;
@@ -2167,12 +2167,12 @@ maxDate: Date;
          this.deallocated = false ;
          this.showMessage = false ;
        }
-       else if (response.result.employee_email != 'ithelpdesk@dlf.in' && response.result.allocated_till ==  null  ){
+       else if (response.result.employee_email != 'ithelpdesk@dlf.in' && response.result.allocated_till ===  null  ){
          this.showBtn = false ;
          this.deallocated = true ; 
          this.showMessage = false ;
        }
-       else if (response.result.allocation_approved_at == null || (response.result.allocated_till != null && response.result.deallocation_approved_at == null)) {
+       else if (response.result.allocation_approved_at == null || response.result.allocated_till != null) {
           this.showBtn = false;
           this.deallocated = false
           this.showMessage = true
@@ -2255,7 +2255,7 @@ maxDate: Date;
   addAsset(e) {
    
       this.assetDetails = this.form.newForm && this.form.newForm.value;
-
+     
       const asset1 = this.form.newForm.value;
       const asset2 = this.form1.newForm.value;
       const asset3 = this.form2.newForm.value;
@@ -2264,7 +2264,7 @@ maxDate: Date;
        console.log(asset3 , 'checkemail')
 
       let obj = {
-        ...this.venderData,
+       
         ...asset1,
         ...asset2,
         ...asset3,
@@ -2290,14 +2290,15 @@ maxDate: Date;
                 this.display = false
                 //  this.router.navigate([`/po/`]);
                 // window.location.reload();
-
+          this.singleAddAsset = []
                 // resolve();
-              }
+              }  } ,(error: any) => {
+                // handle error
+                console.log(error, 'mayurasset');
+                this.singleAddAsset = []
             });
         })
-        .catch((err) => { 
-          this.singleAddAsset = []
-        });
+      
     
   }
 
@@ -2472,18 +2473,16 @@ maxDate: Date;
           var key = "vendor";
           var obj = {}
           obj[key] = response.result[0].vendor.toString();
-          this.venderData = obj
+      
           //  this.venderData = 'vendor' + ':' + response.result[0].vendor
 
-          console.log(event.rowData, "roeowowowo", this.venderData);
-          console.log(response.result, "mayur1234567", response.result[0]);
+        
           response.result[0] = _.omit(response.result[0]);
           for (let key in response.result[0]) {
             response.result[0][key] =
               response.result[0][key] && response.result[0][key].toString();
           }
-          console.log(event.rowData, this.form, "hhhhh");
-          console.log(response, "mayur1234567", response.result[0], this.form.newform);
+         
 
           setTimeout(() => {
             console.log(response.result[0], 'dlf')
