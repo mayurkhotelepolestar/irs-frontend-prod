@@ -101,7 +101,7 @@ export class PoComponent implements OnInit {
       },
       {
         label: 'Company',
-        columnKeyLabel: '',
+        columnKeyLabel: 'company',
         filterType: 'input',
         filterKey: 'searchname'  
       },
@@ -163,7 +163,7 @@ export class PoComponent implements OnInit {
       },
       {
         label: 'Company',
-        columnKeyLabel: '',
+        columnKeyLabel: 'company',
         filterType: 'input',
         filterKey: 'searchname'  
       },
@@ -364,7 +364,7 @@ export class PoComponent implements OnInit {
       {
         label: 'Company',
         placeholder: 'Company',
-        control_name: 'company_id',
+        control_name: 'company',
         inputType: 'single-select',
         options: [],
         validations: [Validators.required],
@@ -397,7 +397,7 @@ export class PoComponent implements OnInit {
         label: 'Order ID',
         placeholder: 'Name',
         control_name: 'orderid',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
         
         field_width: 'col-md-4'
@@ -406,7 +406,7 @@ export class PoComponent implements OnInit {
         label: 'Category',
         placeholder: 'Name',
         control_name: 'categoryname',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -415,7 +415,7 @@ export class PoComponent implements OnInit {
         label: 'SubCategory',
         placeholder: 'Name',
         control_name: 'subcategory',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -424,7 +424,7 @@ export class PoComponent implements OnInit {
         label: 'Requested By',
         placeholder: 'Name',
         control_name: 'requested_by',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -433,7 +433,7 @@ export class PoComponent implements OnInit {
         label: 'Company',
         placeholder: 'Name',
         control_name: 'company',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -442,7 +442,7 @@ export class PoComponent implements OnInit {
         label: 'Value',
         placeholder: 'Name',
         control_name: 'value',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -451,7 +451,7 @@ export class PoComponent implements OnInit {
         label: 'Quantity',
         placeholder: 'Name',
         control_name: 'unit',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -460,7 +460,7 @@ export class PoComponent implements OnInit {
         label: 'Requested Date',
         placeholder: 'Name',
         control_name: 'created_at',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
         
         field_width: 'col-md-4'
@@ -469,7 +469,7 @@ export class PoComponent implements OnInit {
         label: 'Approved Date',
         placeholder: 'Name',
         control_name: 'updated_at',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -478,7 +478,7 @@ export class PoComponent implements OnInit {
         label: 'Vendor',
         placeholder: 'Company',
         control_name: 'vendor',
-        inputType: 'input',
+        inputType: 'editor',
         field_width: 'col-md-4'
         
       },
@@ -486,7 +486,7 @@ export class PoComponent implements OnInit {
         label: 'Total Amount',
         placeholder: 'Company',
         control_name: 'total_amount',
-        inputType: 'input',
+        inputType: 'editor',
         field_width: 'col-md-4'
       },
 
@@ -494,7 +494,7 @@ export class PoComponent implements OnInit {
         label: 'Po Number',
         placeholder: 'Name',
         control_name: 'number',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
          rows: 10 ,
         field_width: 'col-md-4'
@@ -503,7 +503,7 @@ export class PoComponent implements OnInit {
         label: 'Po Date',
         placeholder: 'Name',
         control_name: 'date',
-        inputType: 'input',
+        inputType: 'editor',
         initial_value: null,
         field_width: 'col-md-4'
       },
@@ -546,12 +546,12 @@ export class PoComponent implements OnInit {
             // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
             (item.approvar_level_id ==7 || item.approvar_level_id ==8 || item.approvar_level_id ==9) ? item.isColorYellow = 1 : item.isColorBlocked=0;     
             item.actionOptions= [{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}]  
-            this.getMasterDropdown('').then(data => {
+            this.getMasterDropdown('company').then(data => {
               data = _.filter(data, item => {
                 return item.status == 1
               });
               this.companyOptions = data;
-              let indexCompany = _.findIndex(this.formArray, { control_name: 'company_id' });
+              let indexCompany = _.findIndex(this.formArray, { control_name: 'company' });
               this.formArray[indexCompany]['options'] = data
             })   
           });  
@@ -675,19 +675,7 @@ export class PoComponent implements OnInit {
   } else if ((event && event.action && event.action.label == 'View PO') ) {
     this.displayPobtn = true;
     this.displayPo1=true 
-      this.form1.newForm.controls["company"].disable();
-      this.form1.newForm.controls["requested_by"].disable();
-      this.form1.newForm.controls["orderid"].disable();
-      this.form1.newForm.controls["unit"].disable();
-      this.form1.newForm.controls["created_at"].disable();
-      this.form1.newForm.controls["value"].disable();
-      this.form1.newForm.controls["updated_at"].disable();      
-      this.form1.newForm.controls["subcategory"].disable();
-      this.form1.newForm.controls["vendor"].disable();
-      this.form1.newForm.controls["number"].disable();
-      this.form1.newForm.controls["date"].disable();
-      this.form1.newForm.controls["categoryname"].disable();
-      this.form1.newForm.controls["total_amount"].disable();
+  
     this.rowData = event.rowData
     console.log(event.rowData, 'roeowowowo')
     event.rowData = _.omit(event.rowData)

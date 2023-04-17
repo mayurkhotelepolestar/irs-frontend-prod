@@ -930,8 +930,6 @@ maxDate: Date;
           placeholder: "Employee ID",
           control_name: "employee_id",
           inputType: "number",
-        
-          validations: [Validators.required],
           field_width: "col-md-3",
         },
         {
@@ -939,15 +937,15 @@ maxDate: Date;
           placeholder: "Email",
           control_name: "employee_email",
           inputType: 'input',
-          
-          validations: [Validators.required],
+         validations: [Validators.required],
           field_width: "col-md-3",
         },
         {
           label: 'Company',
           placeholder: 'Company',
           control_name: 'company',
-          inputType: 'input',
+          inputType: 'single-select',
+          options : [] ,
           validations: [Validators.required],
           field_width: 'col-md-3'
         },
@@ -1423,7 +1421,7 @@ maxDate: Date;
           control_name: "employee_id",
           inputType: "input",
         
-          validations: [Validators.required],
+       
           field_width: "col-md-3",
         },
         {
@@ -1439,8 +1437,8 @@ maxDate: Date;
           label: 'Company',
           placeholder: 'Company',
           control_name: 'company',
-          inputType: 'input',
-          
+          inputType: 'single-select',
+          options : [] ,
           validations: [Validators.required],
           field_width: 'col-md-3'
         },
@@ -2346,7 +2344,14 @@ maxDate: Date;
     data = _.filter(data, item => {
       return item.status == 1
     });
-
+    this.getMasterDropdown('company').then(data => {
+      data = _.filter(data, item => {
+        return item.status == 1
+      });
+      this.companyOptions = data;
+      let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'company' });
+      this.formArrayPO[indexCompany]['options'] = data
+    })  
     this.employeeOptions = data;
     console.log(this.employeeOptions , 'employyeOptions')
     _.each(this.employeeOptions,item=>{
@@ -2763,7 +2768,15 @@ maxDate: Date;
           
               }
             )
-       
+            this.getMasterDropdown('company').then(data => {
+              data = _.filter(data, item => {
+                return item.status == 1
+              });
+              this.companyOptions = data;
+              
+              let indexCompany = _.findIndex(this.formArr6, { control_name: 'company' });
+              this.formArr6[indexCompany]['options'] = data
+            })
             console.log(this.patchData , 'pathchData')
             this.form4.newForm.patchValue( this.patchData);
             this.form5.newForm.patchValue(this.patchData);
