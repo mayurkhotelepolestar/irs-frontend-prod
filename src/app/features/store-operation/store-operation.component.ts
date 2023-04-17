@@ -1194,7 +1194,7 @@ maxDate: Date;
         label: "Serial Number",
         placeholder: "Serial Number",
         control_name: "serial_number",
-        inputType: "input",
+        inputType: "editor",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1202,7 +1202,7 @@ maxDate: Date;
         label: "Asset Name",
         placeholder: "Asset Name",
         control_name: "name",
-        inputType: "input",
+        inputType: "editor",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1210,7 +1210,7 @@ maxDate: Date;
         label: "Asset Type",
         placeholder: "Asset Type",
         control_name: "type",
-        inputType: "input",
+        inputType: "editor",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1219,7 +1219,7 @@ maxDate: Date;
         label: "Manufacturer",
         placeholder: "Manufacturer",
         control_name: "manufacturer",
-        inputType: "input",
+        inputType: "editor",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1227,7 +1227,7 @@ maxDate: Date;
         label: "Model Number",
         placeholder: "Model Number",
         control_name: "model_number",
-        inputType: "input",
+        inputType: "editor",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1235,7 +1235,7 @@ maxDate: Date;
         label: "Processor",
         placeholder: "Processer",
         control_name: "processor_printer",
-        inputType: "input",
+        inputType: "editor",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1243,7 +1243,7 @@ maxDate: Date;
         label: "RAM",
         placeholder: "Ram",
         control_name: "ram",
-        inputType: "input",
+        inputType: "editor",
        
         field_width: "col-md-3",
       },
@@ -1251,7 +1251,7 @@ maxDate: Date;
         label: "Hard Disk",
         placeholder: "Ram",
         control_name: "hard_disk",
-        inputType: "input",
+        inputType: "editor",
        
         field_width: "col-md-3",
       },
@@ -1259,7 +1259,7 @@ maxDate: Date;
         label: "Key Confuguration",
         placeholder: "Key Configuration",
         control_name: "configs",
-        inputType: "input",
+        inputType: "editor",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1268,7 +1268,7 @@ maxDate: Date;
         label: "Date of Purchase",
         placeholder: "Purchase date",
         control_name: "purchase_date",
-        inputType: "datepicker",
+        inputType: "editor",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1277,7 +1277,7 @@ maxDate: Date;
         label: "Working Status",
         placeholder: "Level",
         control_name: "working_status",
-        inputType: "single-select",
+        inputType: "editor",
         options: [
           { label: "Working", value: "Working" },
           { label: "Not Working", value: "Not Working" },
@@ -1290,7 +1290,7 @@ maxDate: Date;
         label: "End of Life Date",
         placeholder: "End of life date",
         control_name: "eol_date",
-        inputType: "datepicker",
+        inputType: "editor",
       
 
         field_width: "col-md-3",
@@ -1300,7 +1300,7 @@ maxDate: Date;
         label: "Residue Value",
         placeholder: "Level",
         control_name: "residue_value",
-        inputType: "input",
+        inputType: "editor",
 
        
         field_width: "col-md-3",
@@ -1310,7 +1310,7 @@ maxDate: Date;
         label: "Purchase Type",
         placeholder: "Level",
         control_name: "purchase_type",
-        inputType: "single-select",
+        inputType: "editor",
         options: [
           { label: "Owned", value: "Owned" },
           { label: "Lease", value: "Leased" },
@@ -1324,7 +1324,7 @@ maxDate: Date;
         label: "Insured By",
         placeholder: "Level",
         control_name: "insured_by",
-        inputType: "input",
+        inputType: "editor",
        
         field_width: "col-md-3",
       },
@@ -1332,7 +1332,7 @@ maxDate: Date;
         label: "Insured From",
         placeholder: "Role",
         control_name: "insured_from",
-        inputType: "datepicker",
+        inputType: "editor",
       
         field_width: "col-md-3",
       },
@@ -1340,7 +1340,7 @@ maxDate: Date;
         label: "Insured to",
         placeholder: "Level",
         control_name: "insured_to",
-        inputType: "datepicker",
+        inputType: "editor",
        
         field_width: "col-md-3",
       },
@@ -1350,7 +1350,7 @@ maxDate: Date;
           label: "Supplier Name",
           placeholder: "Name",
           control_name: "supplier_name",
-          inputType: "input",
+          inputType: "editor",
 
 
           validations: [Validators.required, Validators.maxLength(100)],
@@ -1360,7 +1360,7 @@ maxDate: Date;
           label: "Waranty Type",
           placeholder: "Name",
           control_name: "warranty_type",
-          inputType: "single-select",
+          inputType: "editor",
 
           options: [
             { label: "AMC", value: "Amc" },
@@ -1373,7 +1373,7 @@ maxDate: Date;
           label: "AMC vendor",
           placeholder: "Name",
           control_name: "amc_vendor",
-          inputType: "input",
+          inputType: "editor",
           hideField: false,
           // validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
@@ -1382,7 +1382,7 @@ maxDate: Date;
           label: "Warranty Expiry date",
           placeholder: "Name",
           control_name: "warranty_expiry_date",
-          inputType: "datepicker",
+          inputType: "editor",
 
           // validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
@@ -1392,7 +1392,7 @@ maxDate: Date;
           label: "Order ID",
           placeholder: "Name",
           control_name: "order_id",
-          inputType: "input",
+          inputType: "editor",
 
           // validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
@@ -2121,7 +2121,7 @@ maxDate: Date;
   getTableDataOrder() {
     const input = document.getElementById('search') as HTMLInputElement;
   const value = input.value.trim();
-   console.log(value , 'value12345')
+   
   
     this.apihitting = true;
     const serialNumber = this.selectedSuggestion;
@@ -2131,15 +2131,12 @@ maxDate: Date;
     
      let obj = serialNumber
    
-    console.log(obj , 'hi')
-
-      this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
+    this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
         (response: any) => {
        
         
        if (response.result != null ) {
         this.showSearchData = true ;
-        console.log(response.result.purchase_date , 'puri' ,)
         response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY");
         response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY");
         response.result.insured_from =response.result.insured_from && moment(response.result.insured_from).format("DD-MM-YYYY");
@@ -2167,7 +2164,7 @@ maxDate: Date;
          this.deallocated = false ;
          this.showMessage = false ;
        }
-       else if (response.result.employee_email != 'ithelpdesk@dlf.in' && response.result.allocated_till ===  null  ){
+       else if (response.result.employee_email != 'ithelpdesk@dlf.in' && response.result.allocated_till ==  null && response.result.allocation_approved_at != null  ){
          this.showBtn = false ;
          this.deallocated = true ; 
          this.showMessage = false ;
@@ -2175,7 +2172,7 @@ maxDate: Date;
        else if (response.result.allocation_approved_at == null || response.result.allocated_till != null) {
           this.showBtn = false;
           this.deallocated = false
-          this.showMessage = true
+          this.showMessage = true ;
        }
       
         this.serialNumber = response.result.serial_number
@@ -2255,7 +2252,7 @@ maxDate: Date;
   addAsset(e) {
    
       this.assetDetails = this.form.newForm && this.form.newForm.value;
-     
+      if ( this.form.newForm.valid && this.form1.newForm.valid && this.form2.newForm.valid ) {
       const asset1 = this.form.newForm.value;
       const asset2 = this.form1.newForm.value;
       const asset3 = this.form2.newForm.value;
@@ -2294,12 +2291,20 @@ maxDate: Date;
                 // resolve();
               }  } ,(error: any) => {
                 // handle error
-                console.log(error, 'mayurasset');
+                this.apihitting = false
                 this.singleAddAsset = []
             });
         })
-      
-    
+      } 
+      else {
+        this.form.isFormInvalid = true;
+        this.form1.isFormInvalid = true;
+        this.form2.isFormInvalid = true ;
+        this.toaster.showToaster(
+          "error",
+          "Please fill mandatory details "
+        );
+      }
   }
 
   allocateAsset(e) {
