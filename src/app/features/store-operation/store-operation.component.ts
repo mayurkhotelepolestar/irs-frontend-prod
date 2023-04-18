@@ -1786,7 +1786,7 @@ maxDate: Date;
         {
           label: 'Company',
           placeholder: 'Company',
-          control_name: 'company',
+          control_name: 'company_name',
           inputType: 'unEditable',
           
           validations: [Validators.required],

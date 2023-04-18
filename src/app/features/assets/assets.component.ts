@@ -974,7 +974,7 @@ export class AssetsComponent implements OnInit {
       {
         label: 'Company',
         placeholder: 'Company',
-        control_name: 'company',
+        control_name: 'company_name',
         inputType: 'unEditable',
         
         validations: [Validators.required],
@@ -1329,7 +1329,7 @@ export class AssetsComponent implements OnInit {
       {
         label: 'Company',
         placeholder: 'Company',
-        control_name: 'company',
+        control_name: 'company_name',
         inputType: 'unEditable',
         
         validations: [Validators.required],
