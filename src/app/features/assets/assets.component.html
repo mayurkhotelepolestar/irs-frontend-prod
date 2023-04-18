@@ -68,10 +68,10 @@
   </p-fieldset> -->
 
 
-<p-dialog  #content class="custom-close" [blockScroll]=true [(visible)]="display" *ngIf="display" [positionTop]="90"  [maximizable]="true" [modal]="true" [responsive]="true"
-    [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
+<p-dialog  #content class="custom-close" [blockScroll]=true [(visible)]="display" *ngIf="display" [positionTop]="90" [header]="'Approve Allocation'"  [maximizable]="true" [modal]="true" [responsive]="true"
+    [style]="{width: '1200px', minWidth: '200px' }" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
    
-    <p-fieldset  legend="Assets Details" >
+    <p-fieldset  legend="Assets Details"  >
         <app-dynamic-form #form [formField]="formArr1" class="form-dynamic" >
         </app-dynamic-form>
       </p-fieldset>
@@ -90,7 +90,7 @@
        
 </p-dialog>
 
-<p-dialog class="custom-close" [blockScroll]=true [(visible)]="assetAllocation" *ngIf="assetAllocation" [positionTop]="90" [maximizable]="true" [modal]="true" [responsive]="true"
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="assetAllocation" *ngIf="assetAllocation" [positionTop]="90" [maximizable]="true" [modal]="true" [responsive]="true" [header]="'Asset Master'"
     [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
  
     <p-fieldset  legend="Assets Details" >
@@ -112,7 +112,7 @@
     <button class="cancel-btn" style="margin-left:1070px" type="button" (click)="onCancelClick($event)">Cancel</button>
        
 </p-dialog>
-<p-dialog class="custom-close" [blockScroll]=true [(visible)]="deAllocation" *ngIf="deAllocation" [positionTop]="90" [maximizable]="true" [modal]="true" [responsive]="true"
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="deAllocation" *ngIf="deAllocation" [positionTop]="90" [header]="'Approve Deallocation'" [maximizable]="true" [modal]="true" [responsive]="true"
     [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
  
     <p-fieldset  legend="Assets Details" >

@@ -5,10 +5,10 @@
         class="{{field?.field_width && !field.hideField? field?.field_width :(!field.hideField ? 'col-md-3' : '')}}">
         <div class="dynamic-common-form">
         <div
-          *ngIf="(field.inputType == 'input' || field.inputType == 'password' || field.inputType == 'number') && !field.hideField">
+          *ngIf="(field.inputType == 'input' || field.inputType == 'password' || field.inputType == 'number'  || field.inputType == 'unEditable') && !field.hideField">
           <label class="dynamic-label"
             [ngClass]="{'required': hasValidator(field.control_name, !field.hideField ? field.validations : [])}">{{field.label}}</label>
-
+            <input type="text" *ngIf="field.inputType == 'unEditable'" formControlName="{{field.control_name}}" readonly>
           <input type="number" *ngIf="field.inputType == 'number'" formControlName="{{field.control_name}}">
           <input type="{{field.inputType == 'input' ? 'text' : field.inputType}}"
             formControlName="{{field.control_name}}" mask="{{field?.mask}}" [dropSpecialCharacters]="field?.dropSpecialChar"

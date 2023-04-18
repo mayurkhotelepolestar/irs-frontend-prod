@@ -1192,7 +1192,7 @@ maxDate: Date;
         label: "Serial Number",
         placeholder: "Serial Number",
         control_name: "serial_number",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1200,7 +1200,7 @@ maxDate: Date;
         label: "Asset Name",
         placeholder: "Asset Name",
         control_name: "name",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1208,7 +1208,7 @@ maxDate: Date;
         label: "Asset Type",
         placeholder: "Asset Type",
         control_name: "type",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1217,7 +1217,7 @@ maxDate: Date;
         label: "Manufacturer",
         placeholder: "Manufacturer",
         control_name: "manufacturer",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1225,7 +1225,7 @@ maxDate: Date;
         label: "Model Number",
         placeholder: "Model Number",
         control_name: "model_number",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1233,7 +1233,7 @@ maxDate: Date;
         label: "Processor",
         placeholder: "Processer",
         control_name: "processor_printer",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1241,7 +1241,7 @@ maxDate: Date;
         label: "RAM",
         placeholder: "Ram",
         control_name: "ram",
-        inputType: "editor",
+        inputType: "unEditable",
        
         field_width: "col-md-3",
       },
@@ -1249,7 +1249,7 @@ maxDate: Date;
         label: "Hard Disk",
         placeholder: "Ram",
         control_name: "hard_disk",
-        inputType: "editor",
+        inputType: "unEditable",
        
         field_width: "col-md-3",
       },
@@ -1257,7 +1257,7 @@ maxDate: Date;
         label: "Key Confuguration",
         placeholder: "Key Configuration",
         control_name: "configs",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1266,7 +1266,7 @@ maxDate: Date;
         label: "Date of Purchase",
         placeholder: "Purchase date",
         control_name: "purchase_date",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1275,7 +1275,7 @@ maxDate: Date;
         label: "Working Status",
         placeholder: "Level",
         control_name: "working_status",
-        inputType: "editor",
+        inputType: "unEditable",
         options: [
           { label: "Working", value: "Working" },
           { label: "Not Working", value: "Not Working" },
@@ -1288,7 +1288,7 @@ maxDate: Date;
         label: "End of Life Date",
         placeholder: "End of life date",
         control_name: "eol_date",
-        inputType: "editor",
+        inputType: "unEditable",
       
 
         field_width: "col-md-3",
@@ -1298,7 +1298,7 @@ maxDate: Date;
         label: "Residue Value",
         placeholder: "Level",
         control_name: "residue_value",
-        inputType: "editor",
+        inputType: "unEditable",
 
        
         field_width: "col-md-3",
@@ -1308,7 +1308,7 @@ maxDate: Date;
         label: "Purchase Type",
         placeholder: "Level",
         control_name: "purchase_type",
-        inputType: "editor",
+        inputType: "unEditable",
         options: [
           { label: "Owned", value: "Owned" },
           { label: "Lease", value: "Leased" },
@@ -1322,7 +1322,7 @@ maxDate: Date;
         label: "Insured By",
         placeholder: "Level",
         control_name: "insured_by",
-        inputType: "editor",
+        inputType: "unEditable",
        
         field_width: "col-md-3",
       },
@@ -1330,7 +1330,7 @@ maxDate: Date;
         label: "Insured From",
         placeholder: "Role",
         control_name: "insured_from",
-        inputType: "editor",
+        inputType: "unEditable",
       
         field_width: "col-md-3",
       },
@@ -1338,7 +1338,7 @@ maxDate: Date;
         label: "Insured to",
         placeholder: "Level",
         control_name: "insured_to",
-        inputType: "editor",
+        inputType: "unEditable",
        
         field_width: "col-md-3",
       },
@@ -1348,7 +1348,7 @@ maxDate: Date;
           label: "Supplier Name",
           placeholder: "Name",
           control_name: "supplier_name",
-          inputType: "editor",
+          inputType: "unEditable",
 
 
           validations: [Validators.required, Validators.maxLength(100)],
@@ -1358,7 +1358,7 @@ maxDate: Date;
           label: "Waranty Type",
           placeholder: "Name",
           control_name: "warranty_type",
-          inputType: "editor",
+          inputType: "unEditable",
 
           options: [
             { label: "AMC", value: "Amc" },
@@ -1371,7 +1371,7 @@ maxDate: Date;
           label: "AMC vendor",
           placeholder: "Name",
           control_name: "amc_vendor",
-          inputType: "editor",
+          inputType: "unEditable",
           hideField: false,
           // validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
@@ -1380,7 +1380,7 @@ maxDate: Date;
           label: "Warranty Expiry date",
           placeholder: "Name",
           control_name: "warranty_expiry_date",
-          inputType: "editor",
+          inputType: "unEditable",
 
           // validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
@@ -1390,7 +1390,7 @@ maxDate: Date;
           label: "Order ID",
           placeholder: "Name",
           control_name: "order_id",
-          inputType: "editor",
+          inputType: "unEditable",
 
           // validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
@@ -1542,7 +1542,7 @@ maxDate: Date;
           label: "Serial Number",
           placeholder: "Serial Number",
           control_name: "serial_number",
-          inputType: "editor",
+          inputType: "unEditable",
           validations: [Validators.required],
           field_width: "col-md-3",
         },
@@ -1550,7 +1550,7 @@ maxDate: Date;
           label: "Asset Name",
           placeholder: "Asset Name",
           control_name: "name",
-          inputType: "editor",
+          inputType: "unEditable",
           validations: [Validators.required],
           field_width: "col-md-3",
         },
@@ -1558,7 +1558,7 @@ maxDate: Date;
           label: "Asset Type",
           placeholder: "Asset Type",
           control_name: "type",
-          inputType: "editor",
+          inputType: "unEditable",
           validations: [Validators.required],
           field_width: "col-md-3",
         },
@@ -1567,7 +1567,7 @@ maxDate: Date;
           label: "Manufacturer",
           placeholder: "Manufacturer",
           control_name: "manufacturer",
-          inputType: "editor",
+          inputType: "unEditable",
           validations: [Validators.required],
           field_width: "col-md-3",
         },
@@ -1575,7 +1575,7 @@ maxDate: Date;
           label: "Model Number",
           placeholder: "Model Number",
           control_name: "model_number",
-          inputType: "editor",
+          inputType: "unEditable",
           validations: [Validators.required],
           field_width: "col-md-3",
         },
@@ -1583,7 +1583,7 @@ maxDate: Date;
           label: "Processor",
           placeholder: "Processer",
           control_name: "processor_printer",
-          inputType: "editor",
+          inputType: "unEditable",
           validations: [Validators.required],
           field_width: "col-md-3",
         },
@@ -1591,7 +1591,7 @@ maxDate: Date;
           label: "Ram",
           placeholder: "Ram",
           control_name: "ram",
-          inputType: "editor",
+          inputType: "unEditable",
          
           field_width: "col-md-3",
         },
@@ -1599,7 +1599,7 @@ maxDate: Date;
           label: "Hard Disk",
           placeholder: "Ram",
           control_name: "hard_disk",
-          inputType: "editor",
+          inputType: "unEditable",
          
           field_width: "col-md-3",
         },
@@ -1607,7 +1607,7 @@ maxDate: Date;
           label: "Key Configuration",
           placeholder: "Key Configuration",
           control_name: "configs",
-          inputType: "editor",
+          inputType: "unEditable",
           validations: [Validators.required],
           field_width: "col-md-3",
         },
@@ -1616,7 +1616,7 @@ maxDate: Date;
           label: "Date of Purchase",
           placeholder: "Purchase date",
           control_name: "purchase_date",
-          inputType: "editor",
+          inputType: "unEditable",
           validations: [Validators.required],
           field_width: "col-md-3",
         },
@@ -1625,7 +1625,7 @@ maxDate: Date;
           label: "Working Status",
           placeholder: "Level",
           control_name: "working_status",
-          inputType: "editor",
+          inputType: "unEditable",
           options: [
             { label: "Working", value: "Working" },
             { label: "Not Working", value: "Not Working" },
@@ -1638,7 +1638,7 @@ maxDate: Date;
           label: "End of Life Date",
           placeholder: "End of life date",
           control_name: "eol_date",
-          inputType: "editor",
+          inputType: "unEditable",
         
   
           field_width: "col-md-3",
@@ -1648,7 +1648,7 @@ maxDate: Date;
           label: "Residue Value",
           placeholder: "Level",
           control_name: "residue_value",
-          inputType: "editor",
+          inputType: "unEditable",
   
          
           field_width: "col-md-3",
@@ -1658,7 +1658,7 @@ maxDate: Date;
           label: "Purchase Type",
           placeholder: "Level",
           control_name: "purchase_type",
-          inputType: "editor",
+          inputType: "unEditable",
           options: [
             { label: "Owned", value: "Owned" },
             { label: "Lease", value: "Leased" },
@@ -1672,7 +1672,7 @@ maxDate: Date;
           label: "Insured By",
           placeholder: "Level",
           control_name: "insured_by",
-          inputType: "editor",
+          inputType: "unEditable",
          
           field_width: "col-md-3",
         },
@@ -1680,7 +1680,7 @@ maxDate: Date;
           label: "Insured From",
           placeholder: "Role",
           control_name: "insured_from",
-          inputType: "editor",
+          inputType: "unEditable",
         
           field_width: "col-md-3",
         },
@@ -1688,7 +1688,7 @@ maxDate: Date;
           label: "Insured to",
           placeholder: "Level",
           control_name: "insured_to",
-          inputType: "editor",
+          inputType: "unEditable",
          
           field_width: "col-md-3",
         },
@@ -1698,7 +1698,7 @@ maxDate: Date;
           label: "Supplier Name",
           placeholder: "Name",
           control_name: "supplier_name",
-          inputType: "editor",
+          inputType: "unEditable",
   
   
           validations: [Validators.required, Validators.maxLength(100)],
@@ -1708,7 +1708,7 @@ maxDate: Date;
           label: "Waranty Type",
           placeholder: "Name",
           control_name: "warranty_type",
-          inputType: "editor",
+          inputType: "unEditable",
   
           options: [
             { label: "AMC", value: "Amc" },
@@ -1721,7 +1721,7 @@ maxDate: Date;
           label: "AMC vendor",
           placeholder: "Name",
           control_name: "amc_vendor",
-          inputType: "editor",
+          inputType: "unEditable",
           hideField: false,
           // validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
@@ -1730,7 +1730,7 @@ maxDate: Date;
           label: "AMC Expiry date",
           placeholder: "Name",
           control_name: "warranty_expiry_date",
-          inputType: "editor",
+          inputType: "unEditable",
   
           // validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
@@ -1740,7 +1740,7 @@ maxDate: Date;
           label: "Order ID",
           placeholder: "Name",
           control_name: "order_id",
-          inputType: "editor",
+          inputType: "unEditable",
   
           // validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
@@ -1760,7 +1760,7 @@ maxDate: Date;
           label: "Allocated to",
           placeholder: "Email",
           control_name: "allocated_to",
-          inputType: "editor",
+          inputType: "unEditable",
   
           validations: [Validators.required],
           field_width: "col-md-3",
@@ -1769,7 +1769,7 @@ maxDate: Date;
           label: "Employee Id",
           placeholder: "Employee ID",
           control_name: "employee_id",
-          inputType: "editor",
+          inputType: "unEditable",
   
           validations: [Validators.required],
           field_width: "col-md-3",
@@ -1778,7 +1778,7 @@ maxDate: Date;
           label: "User email Id",
           placeholder: "Email",
           control_name: "employee_email",
-          inputType: "editor",
+          inputType: "unEditable",
   
           validations: [Validators.required],
           field_width: "col-md-3",
@@ -1787,7 +1787,7 @@ maxDate: Date;
           label: 'Company',
           placeholder: 'Company',
           control_name: 'company',
-          inputType: 'editor',
+          inputType: 'unEditable',
           
           validations: [Validators.required],
           field_width: 'col-md-3'
@@ -1797,7 +1797,7 @@ maxDate: Date;
           label: "Deparment",
           placeholder: "Level",
           control_name: "department",
-          inputType: "editor",
+          inputType: "unEditable",
   
           validations: [
             Validators.required,
@@ -1811,7 +1811,7 @@ maxDate: Date;
           label: "Allocation type",
           placeholder: "Level",
           control_name: "allocation_type",
-          inputType: "editor",
+          inputType: "unEditable",
           options: [
             { label: "Self", value: "Self" },
             { label: "Outsourced", value: "Outsourced" },
@@ -1828,7 +1828,7 @@ maxDate: Date;
           label: "Outsourced Resourse",
           placeholder: "Level",
           control_name: "outsourced_resource",
-          inputType: "editor",
+          inputType: "unEditable",
   
           field_width: "col-md-3",
         },
@@ -1837,7 +1837,7 @@ maxDate: Date;
           label: "Allocated Since",
           placeholder: "Role",
           control_name: "allocated_since",
-          inputType: "editor",
+          inputType: "unEditable",
           validations: [Validators.required],
           field_width: "col-md-3",
         },

@@ -729,7 +729,7 @@ export class AssetsComponent implements OnInit {
         label: "Serial Number",
         placeholder: "Serial Number",
         control_name: "serial_number",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -737,7 +737,7 @@ export class AssetsComponent implements OnInit {
         label: "Asset Name",
         placeholder: "Asset Name",
         control_name: "name",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -745,7 +745,7 @@ export class AssetsComponent implements OnInit {
         label: "Asset Type",
         placeholder: "Asset Type",
         control_name: "type",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -754,7 +754,7 @@ export class AssetsComponent implements OnInit {
         label: "Manufacturer",
         placeholder: "Manufacturer",
         control_name: "manufacturer",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -762,7 +762,7 @@ export class AssetsComponent implements OnInit {
         label: "Model Number",
         placeholder: "Model Number",
         control_name: "model_number",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -770,7 +770,7 @@ export class AssetsComponent implements OnInit {
         label: "Processor",
         placeholder: "Processer",
         control_name: "processor_printer",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -778,7 +778,7 @@ export class AssetsComponent implements OnInit {
         label: "RAM",
         placeholder: "Ram",
         control_name: "ram",
-        inputType: "editor",
+        inputType: "unEditable",
        
         field_width: "col-md-3",
       },
@@ -786,7 +786,7 @@ export class AssetsComponent implements OnInit {
         label: "Hard Disk",
         placeholder: "Ram",
         control_name: "hard_disk",
-        inputType: "editor",
+        inputType: "unEditable",
        
         field_width: "col-md-3",
       },
@@ -794,7 +794,7 @@ export class AssetsComponent implements OnInit {
         label: "Key Configuration",
         placeholder: "Key Configuration",
         control_name: "configs",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -803,7 +803,7 @@ export class AssetsComponent implements OnInit {
         label: "Date of Purchase",
         placeholder: "Purchase date",
         control_name: "purchase_date",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -812,7 +812,7 @@ export class AssetsComponent implements OnInit {
         label: "Working Status",
         placeholder: "Level",
         control_name: "working_status",
-        inputType: "editor",
+        inputType: "unEditable",
         options: [
           { label: "Working", value: "Working" },
           { label: "Not Working", value: "Not Working" },
@@ -825,7 +825,7 @@ export class AssetsComponent implements OnInit {
         label: "End of Life Date",
         placeholder: "End of life date",
         control_name: "eol_date",
-        inputType: "editor",
+        inputType: "unEditable",
       
 
         field_width: "col-md-3",
@@ -835,7 +835,7 @@ export class AssetsComponent implements OnInit {
         label: "Residue Value",
         placeholder: "Level",
         control_name: "residue_value",
-        inputType: "editor",
+        inputType: "unEditable",
 
        
         field_width: "col-md-3",
@@ -845,7 +845,7 @@ export class AssetsComponent implements OnInit {
         label: "Purchase Type",
         placeholder: "Level",
         control_name: "purchase_type",
-        inputType: "editor",
+        inputType: "unEditable",
         options: [
           { label: "Owned", value: "Owned" },
           { label: "Lease", value: "Leased" },
@@ -859,7 +859,7 @@ export class AssetsComponent implements OnInit {
         label: "Insured By",
         placeholder: "Level",
         control_name: "insured_by",
-        inputType: "editor",
+        inputType: "unEditable",
        
         field_width: "col-md-3",
       },
@@ -867,7 +867,7 @@ export class AssetsComponent implements OnInit {
         label: "Insured From",
         placeholder: "Role",
         control_name: "insured_from",
-        inputType: "editor",
+        inputType: "unEditable",
       
         field_width: "col-md-3",
       },
@@ -875,7 +875,7 @@ export class AssetsComponent implements OnInit {
         label: "Insured to",
         placeholder: "Level",
         control_name: "insured_to",
-        inputType: "editor",
+        inputType: "unEditable",
        
         field_width: "col-md-3",
       },
@@ -885,7 +885,7 @@ export class AssetsComponent implements OnInit {
         label: "Supplier Name",
         placeholder: "Name",
         control_name: "supplier_name",
-        inputType: "editor",
+        inputType: "unEditable",
 
 
         validations: [Validators.required, Validators.maxLength(100)],
@@ -895,7 +895,7 @@ export class AssetsComponent implements OnInit {
         label: "Waranty Type",
         placeholder: "Name",
         control_name: "warranty_type",
-        inputType: "editor",
+        inputType: "unEditable",
 
         options: [
           { label: "AMC", value: "Amc" },
@@ -908,7 +908,7 @@ export class AssetsComponent implements OnInit {
         label: "AMC vendor",
         placeholder: "Name",
         control_name: "amc_vendor",
-        inputType: "editor",
+        inputType: "unEditable",
         hideField: false,
         // validations: [Validators.required, Validators.maxLength(100)],
         field_width: "col-md-3",
@@ -917,7 +917,7 @@ export class AssetsComponent implements OnInit {
         label: "Warranty Expiry date",
         placeholder: "Name",
         control_name: "warranty_expiry_date",
-        inputType: "editor",
+        inputType: "unEditable",
 
         // validations: [Validators.required, Validators.maxLength(100)],
         field_width: "col-md-3",
@@ -927,7 +927,7 @@ export class AssetsComponent implements OnInit {
         label: "Order ID",
         placeholder: "Name",
         control_name: "order_id",
-        inputType: "editor",
+        inputType: "unEditable",
 
         // validations: [Validators.required, Validators.maxLength(100)],
         field_width: "col-md-3",
@@ -948,7 +948,7 @@ export class AssetsComponent implements OnInit {
         label: "Allocated to",
         placeholder: "Email",
         control_name: "allocated_to",
-        inputType: "editor",
+        inputType: "unEditable",
 
         validations: [Validators.required],
         field_width: "col-md-3",
@@ -957,7 +957,7 @@ export class AssetsComponent implements OnInit {
         label: "Employee Id",
         placeholder: "Employee ID",
         control_name: "employee_id",
-        inputType: "editor",
+        inputType: "unEditable",
        
         validations: [Validators.required],
         field_width: "col-md-3",
@@ -966,7 +966,7 @@ export class AssetsComponent implements OnInit {
         label: "User email Id",
         placeholder: "Email",
         control_name: "employee_email",
-        inputType: "editor",
+        inputType: "unEditable",
 
         validations: [Validators.required],
         field_width: "col-md-3",
@@ -975,7 +975,7 @@ export class AssetsComponent implements OnInit {
         label: 'Company',
         placeholder: 'Company',
         control_name: 'company',
-        inputType: 'editor',
+        inputType: 'unEditable',
         
         validations: [Validators.required],
         field_width: 'col-md-3'
@@ -985,7 +985,7 @@ export class AssetsComponent implements OnInit {
         label: "Deparment",
         placeholder: "Level",
         control_name: "department",
-        inputType: "editor",
+        inputType: "unEditable",
 
         validations: [
           Validators.required,
@@ -999,7 +999,7 @@ export class AssetsComponent implements OnInit {
         label: "Allocation type",
         placeholder: "Level",
         control_name: "allocation_type",
-        inputType: "editor",
+        inputType: "unEditable",
         options: [
           { label: "Self", value: "Self" },
           { label: "Outsourced", value: "Outsourced" },
@@ -1016,7 +1016,7 @@ export class AssetsComponent implements OnInit {
         label: "Outsourced Resourse",
         placeholder: "Level",
         control_name: "outsourced_resource",
-        inputType: "editor",
+        inputType: "unEditable",
 
         field_width: "col-md-3",
       },
@@ -1025,7 +1025,7 @@ export class AssetsComponent implements OnInit {
         label: "Allocated Since",
         placeholder: "Role",
         control_name: "allocated_since",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1033,7 +1033,7 @@ export class AssetsComponent implements OnInit {
         label: "Allocated till",
         placeholder: "Level",
         control_name: "allocated_till",
-        inputType: "editor",
+        inputType: "unEditable",
         
         field_width: "col-md-3",
       },
@@ -1041,7 +1041,7 @@ export class AssetsComponent implements OnInit {
         label: "Asset Location",
         placeholder: "Level",
         control_name: "asset_location",
-        inputType: "editor",
+        inputType: "unEditable",
 
         validations: [
           Validators.required,
@@ -1055,7 +1055,7 @@ export class AssetsComponent implements OnInit {
         label: "Main location",
         placeholder: "Level",
         control_name: "main_location",
-        inputType: "editor",
+        inputType: "unEditable",
 
      
         field_width: "col-md-3",
@@ -1065,7 +1065,7 @@ export class AssetsComponent implements OnInit {
         label: "Sub Location",
         placeholder: "Level",
         control_name: "sub_location",
-        inputType: "editor",
+        inputType: "unEditable",
 
     
         field_width: "col-md-3",
@@ -1085,7 +1085,7 @@ export class AssetsComponent implements OnInit {
         label: "Serial Number",
         placeholder: "Serial Number",
         control_name: "serial_number",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1093,7 +1093,7 @@ export class AssetsComponent implements OnInit {
         label: "Asset Name",
         placeholder: "Asset Name",
         control_name: "name",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1101,7 +1101,7 @@ export class AssetsComponent implements OnInit {
         label: "Asset Type",
         placeholder: "Asset Type",
         control_name: "type",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1110,7 +1110,7 @@ export class AssetsComponent implements OnInit {
         label: "Manufacturer",
         placeholder: "Manufacturer",
         control_name: "manufacturer",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1118,7 +1118,7 @@ export class AssetsComponent implements OnInit {
         label: "Model Number",
         placeholder: "Model Number",
         control_name: "model_number",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1126,7 +1126,7 @@ export class AssetsComponent implements OnInit {
         label: "Processor",
         placeholder: "Processer",
         control_name: "processor_printer",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1134,7 +1134,7 @@ export class AssetsComponent implements OnInit {
         label: "Ram",
         placeholder: "Ram",
         control_name: "ram",
-        inputType: "editor",
+        inputType: "unEditable",
        
         field_width: "col-md-3",
       },
@@ -1142,7 +1142,7 @@ export class AssetsComponent implements OnInit {
         label: "Hard Disk",
         placeholder: "Ram",
         control_name: "hard_disk",
-        inputType: "editor",
+        inputType: "unEditable",
        
         field_width: "col-md-3",
       },
@@ -1150,7 +1150,7 @@ export class AssetsComponent implements OnInit {
         label: "Key Confuguration",
         placeholder: "Key Configuration",
         control_name: "configs",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1159,7 +1159,7 @@ export class AssetsComponent implements OnInit {
         label: "Date of Purchase",
         placeholder: "Purchase date",
         control_name: "purchase_date",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1168,7 +1168,7 @@ export class AssetsComponent implements OnInit {
         label: "Working Status",
         placeholder: "Level",
         control_name: "working_status",
-        inputType: "editor",
+        inputType: "unEditable",
         options: [
           { label: "Working", value: "Working" },
           { label: "Not Working", value: "Not Working" },
@@ -1181,7 +1181,7 @@ export class AssetsComponent implements OnInit {
         label: "End of Life Date",
         placeholder: "End of life date",
         control_name: "eol_date",
-        inputType: "editor",
+        inputType: "unEditable",
       
 
         field_width: "col-md-3",
@@ -1191,7 +1191,7 @@ export class AssetsComponent implements OnInit {
         label: "Residue Value",
         placeholder: "Level",
         control_name: "residue_value",
-        inputType: "editor",
+        inputType: "unEditable",
 
        
         field_width: "col-md-3",
@@ -1201,7 +1201,7 @@ export class AssetsComponent implements OnInit {
         label: "Purchase Type",
         placeholder: "Level",
         control_name: "purchase_type",
-        inputType: "editor",
+        inputType: "unEditable",
         options: [
           { label: "Owned", value: "Owned" },
           { label: "Lease", value: "Leased" },
@@ -1215,7 +1215,7 @@ export class AssetsComponent implements OnInit {
         label: "Insured By",
         placeholder: "Level",
         control_name: "insured_by",
-        inputType: "editor",
+        inputType: "unEditable",
        
         field_width: "col-md-3",
       },
@@ -1223,7 +1223,7 @@ export class AssetsComponent implements OnInit {
         label: "Insured From",
         placeholder: "Role",
         control_name: "insured_from",
-        inputType: "editor",
+        inputType: "unEditable",
       
         field_width: "col-md-3",
       },
@@ -1231,7 +1231,7 @@ export class AssetsComponent implements OnInit {
         label: "Insured to",
         placeholder: "Level",
         control_name: "insured_to",
-        inputType: "editor",
+        inputType: "unEditable",
        
         field_width: "col-md-3",
       },
@@ -1241,7 +1241,7 @@ export class AssetsComponent implements OnInit {
         label: "Supplier Name",
         placeholder: "Name",
         control_name: "supplier_name",
-        inputType: "editor",
+        inputType: "unEditable",
 
 
         validations: [Validators.required, Validators.maxLength(100)],
@@ -1251,7 +1251,7 @@ export class AssetsComponent implements OnInit {
         label: "Waranty Type",
         placeholder: "Name",
         control_name: "warranty_type",
-        inputType: "editor",
+        inputType: "unEditable",
 
         options: [
           { label: "AMC", value: "Amc" },
@@ -1264,7 +1264,7 @@ export class AssetsComponent implements OnInit {
         label: "AMC vendor",
         placeholder: "Name",
         control_name: "amc_vendor",
-        inputType: "editor",
+        inputType: "unEditable",
         hideField: false,
         // validations: [Validators.required, Validators.maxLength(100)],
         field_width: "col-md-3",
@@ -1273,7 +1273,7 @@ export class AssetsComponent implements OnInit {
         label: "Warranty Expiry date",
         placeholder: "Name",
         control_name: "warranty_expiry_date",
-        inputType: "editor",
+        inputType: "unEditable",
 
         // validations: [Validators.required, Validators.maxLength(100)],
         field_width: "col-md-3",
@@ -1283,7 +1283,7 @@ export class AssetsComponent implements OnInit {
         label: "Order ID",
         placeholder: "Name",
         control_name: "order_id",
-        inputType: "editor",
+        inputType: "unEditable",
 
         // validations: [Validators.required, Validators.maxLength(100)],
         field_width: "col-md-3",
@@ -1303,7 +1303,7 @@ export class AssetsComponent implements OnInit {
         label: "Allocated to",
         placeholder: "Email",
         control_name: "allocated_to",
-        inputType: "editor",
+        inputType: "unEditable",
 
         validations: [Validators.required],
         field_width: "col-md-3",
@@ -1312,7 +1312,7 @@ export class AssetsComponent implements OnInit {
         label: "Employee Id",
         placeholder: "Employee ID",
         control_name: "employee_id",
-        inputType: "editor",
+        inputType: "unEditable",
 
         validations: [Validators.required],
         field_width: "col-md-3",
@@ -1321,7 +1321,7 @@ export class AssetsComponent implements OnInit {
         label: "User email Id",
         placeholder: "Email",
         control_name: "employee_email",
-        inputType: "editor",
+        inputType: "unEditable",
 
         validations: [Validators.required],
         field_width: "col-md-3",
@@ -1330,7 +1330,7 @@ export class AssetsComponent implements OnInit {
         label: 'Company',
         placeholder: 'Company',
         control_name: 'company',
-        inputType: 'editor',
+        inputType: 'unEditable',
         
         validations: [Validators.required],
         field_width: 'col-md-3'
@@ -1340,7 +1340,7 @@ export class AssetsComponent implements OnInit {
         label: "Deparment",
         placeholder: "Level",
         control_name: "department",
-        inputType: "editor",
+        inputType: "unEditable",
 
         validations: [
           Validators.required,
@@ -1354,7 +1354,7 @@ export class AssetsComponent implements OnInit {
         label: "Allocation type",
         placeholder: "Level",
         control_name: "allocation_type",
-        inputType: "editor",
+        inputType: "unEditable",
         options: [
           { label: "Self", value: "Self" },
           { label: "Outsourced", value: "Outsourced" },
@@ -1371,7 +1371,7 @@ export class AssetsComponent implements OnInit {
         label: "Outsourced Resourse",
         placeholder: "Level",
         control_name: "outsourced_resource",
-        inputType: "editor",
+        inputType: "unEditable",
         hideField: false,
         field_width: "col-md-3",
       },
@@ -1380,7 +1380,7 @@ export class AssetsComponent implements OnInit {
         label: "Allocated Since",
         placeholder: "Role",
         control_name: "allocated_since",
-        inputType: "editor",
+        inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1388,7 +1388,7 @@ export class AssetsComponent implements OnInit {
         label: "Allocated till",
         placeholder: "Level",
         control_name: "allocated_till",
-        inputType: "editor",
+        inputType: "unEditable",
         
         field_width: "col-md-3",
       },
@@ -1396,7 +1396,7 @@ export class AssetsComponent implements OnInit {
         label: "Asset Location",
         placeholder: "Level",
         control_name: "asset_location",
-        inputType: "editor",
+        inputType: "unEditable",
 
         validations: [
           Validators.required,
@@ -1410,7 +1410,7 @@ export class AssetsComponent implements OnInit {
         label: "Main location",
         placeholder: "Level",
         control_name: "main_location",
-        inputType: "editor",
+        inputType: "unEditable",
 
      
         field_width: "col-md-3",
@@ -1420,9 +1420,7 @@ export class AssetsComponent implements OnInit {
         label: "Sub Location",
         placeholder: "Level",
         control_name: "sub_location",
-        inputType: "editor",
-
-    
+        inputType: "unEditable",
         field_width: "col-md-3",
       },
     ]);

@@ -266,7 +266,7 @@ export class PoComponent implements OnInit {
         label: 'Order ID',
         placeholder: 'Name',
         control_name: 'orderid',
-        inputType: 'editor',
+        inputType: 'unEditable',
         initial_value: null,
         field_width: 'col-md-4'
       },
@@ -274,7 +274,7 @@ export class PoComponent implements OnInit {
         label: 'Category',
         placeholder: 'Name',
         control_name: 'categoryname',
-        inputType: 'editor',
+        inputType: 'unEditable',
         initial_value: null,
         field_width: 'col-md-4'
       },
@@ -282,7 +282,7 @@ export class PoComponent implements OnInit {
         label: 'SubCategory',
         placeholder: 'Name',
         control_name: 'subcategory',
-        inputType: 'editor',
+        inputType: 'unEditable',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -291,7 +291,7 @@ export class PoComponent implements OnInit {
         label: 'Requested By',
         placeholder: 'Name',
         control_name: 'requested_by',
-        inputType: 'editor',
+        inputType: 'unEditable',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -301,7 +301,7 @@ export class PoComponent implements OnInit {
         label: 'Value',
         placeholder: 'Name',
         control_name: 'value',
-        inputType: 'editor',
+        inputType: 'unEditable',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -310,7 +310,7 @@ export class PoComponent implements OnInit {
         label: 'Quantity',
         placeholder: 'Name',
         control_name: 'unit',
-        inputType: 'editor',
+        inputType: 'unEditable',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -319,7 +319,7 @@ export class PoComponent implements OnInit {
         label: 'Requested Date',
         placeholder: 'Name',
         control_name: 'created_at',
-        inputType: 'editor',
+        inputType: 'unEditable',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -328,7 +328,7 @@ export class PoComponent implements OnInit {
         label: 'Approved Date',
         placeholder: 'Name',
         control_name: 'updated_at',
-        inputType: 'editor',
+        inputType: 'unEditable',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -337,28 +337,28 @@ export class PoComponent implements OnInit {
         label: 'Vendor',
         placeholder: 'Company',
         control_name: 'vendor',
-        inputType: 'editor',
+        inputType: 'unEditable',
         field_width: 'col-md-4'
       },
       {
         label: 'Total Amount',
         placeholder: 'Company',
         control_name: 'total_amount',
-        inputType: 'editor',
+        inputType: 'unEditable',
         field_width: 'col-md-4'
       },
       {
         label: 'Raised Reason',
         placeholder: 'reason',
         control_name: 'raise_reason',
-        inputType: 'editor',
+        inputType: 'unEditable',
         field_width: 'col-md-4'
       },
       {
         label: 'Typename',
         placeholder: 'Company',
         control_name: 'typename',
-        inputType: 'editor',
+        inputType: 'unEditable',
         field_width: 'col-md-4'
       },
       {
@@ -397,7 +397,7 @@ export class PoComponent implements OnInit {
         label: 'Order ID',
         placeholder: 'Name',
         control_name: 'orderid',
-        inputType: 'editor',
+        inputType: 'unEditable',
         initial_value: null,
         
         field_width: 'col-md-4'
@@ -406,7 +406,7 @@ export class PoComponent implements OnInit {
         label: 'Category',
         placeholder: 'Name',
         control_name: 'categoryname',
-        inputType: 'editor',
+        inputType: 'unEditable',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -415,7 +415,7 @@ export class PoComponent implements OnInit {
         label: 'SubCategory',
         placeholder: 'Name',
         control_name: 'subcategory',
-        inputType: 'editor',
+        inputType: 'unEditable',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -424,7 +424,7 @@ export class PoComponent implements OnInit {
         label: 'Requested By',
         placeholder: 'Name',
         control_name: 'requested_by',
-        inputType: 'editor',
+        inputType: 'unEditable',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -433,7 +433,7 @@ export class PoComponent implements OnInit {
         label: 'Company',
         placeholder: 'Name',
         control_name: 'company',
-        inputType: 'editor',
+        inputType: 'unEditable',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -442,7 +442,7 @@ export class PoComponent implements OnInit {
         label: 'Value',
         placeholder: 'Name',
         control_name: 'value',
-        inputType: 'editor',
+        inputType: 'unEditable',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -451,7 +451,7 @@ export class PoComponent implements OnInit {
         label: 'Quantity',
         placeholder: 'Name',
         control_name: 'unit',
-        inputType: 'editor',
+        inputType: 'unEditable',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -460,7 +460,7 @@ export class PoComponent implements OnInit {
         label: 'Requested Date',
         placeholder: 'Name',
         control_name: 'created_at',
-        inputType: 'editor',
+        inputType: 'unEditable',
         initial_value: null,
         
         field_width: 'col-md-4'
@@ -469,7 +469,7 @@ export class PoComponent implements OnInit {
         label: 'Approved Date',
         placeholder: 'Name',
         control_name: 'updated_at',
-        inputType: 'editor',
+        inputType: 'unEditable',
         initial_value: null,
        
         field_width: 'col-md-4'
@@ -478,7 +478,7 @@ export class PoComponent implements OnInit {
         label: 'Vendor',
         placeholder: 'Company',
         control_name: 'vendor',
-        inputType: 'editor',
+        inputType: 'unEditable',
         field_width: 'col-md-4'
         
       },
@@ -486,7 +486,7 @@ export class PoComponent implements OnInit {
         label: 'Total Amount',
         placeholder: 'Company',
         control_name: 'total_amount',
-        inputType: 'editor',
+        inputType: 'unEditable',
         field_width: 'col-md-4'
       },
 
@@ -494,7 +494,7 @@ export class PoComponent implements OnInit {
         label: 'Po Number',
         placeholder: 'Name',
         control_name: 'number',
-        inputType: 'editor',
+        inputType: 'unEditable',
         initial_value: null,
          rows: 10 ,
         field_width: 'col-md-4'
@@ -503,7 +503,7 @@ export class PoComponent implements OnInit {
         label: 'Po Date',
         placeholder: 'Name',
         control_name: 'date',
-        inputType: 'editor',
+        inputType: 'unEditable',
         initial_value: null,
         field_width: 'col-md-4'
       },
