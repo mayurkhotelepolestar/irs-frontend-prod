@@ -67,13 +67,13 @@ const routes: Routes = [
             access_roles: ['ADMIN','IT_PROCUREMENT'],
           }
         },
-        // {
-        //   path:'delivery-confirmation',
-        //   loadChildren:()=>import('./features/deleveryconfirmation/deleveryconfirmation.module').then(m=>m.DeliveryModule),
-        //   data: {
-        //     access_roles: ['ADMIN','VENDOR'],
-        //   }
-        // },
+        {
+          path:'delivery-confirmation',
+          loadChildren:()=>import('./features/deleveryconfirmation/deleveryconfirmation.module').then(m=>m.DeliveryModule),
+          data: {
+            access_roles: ['ADMIN','VENDOR'],
+          }
+        },
         {
           path:'store-operation',
           loadChildren:()=>import('./features/store-operation/store-operation.module').then(m=>m.StoreOperationModule),
