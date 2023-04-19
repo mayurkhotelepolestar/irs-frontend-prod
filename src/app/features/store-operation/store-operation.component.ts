@@ -234,7 +234,7 @@ maxDate: Date;
       const worksheet = workbook.Sheets[sheetName];
       const excelData = XLSX.utils.sheet_to_json(worksheet, { raw: true }, );
       const newObj = Object.setPrototypeOf(excelData, null);
-      console.log(newObj, 'excelData')
+      console.log(newObj, 'excelData' , excelData)
         _.each(excelData, item => {
           var tempitem = {
           
@@ -274,12 +274,28 @@ maxDate: Date;
     
             
           }
+          this.getMasterDropdown('company').then(data => {
+            data = _.filter(data, item => {
+              return item.status == 1
+            });
+            this.companyOptions = data;
+            console.log(this.companyOptions, 'company')
+            // let indexCompany = _.findIndex(this.formArrAllocation, { control_name: 'company' });
+            // this.formArrAllocation[indexCompany]['options'] = data
+          })
+
+          const matchedCompany = this.companyOptions.find((company) => company.name === tempitem.company);
+          
+          if (matchedCompany) {
+            tempitem.company = matchedCompany.id.toString();
+
+          }else {
+            tempitem.company = null
+          }
           this.bulkExcelData.push(tempitem)
         console.log(tempitem , 'tempitem2')
         });
         
-        
-        this.progress = 1;
  
         // this.http
         //   .post("https://approvalsqa.dlf.in/webapi/dlf-procurement/v1/asset", excelData, {
@@ -310,7 +326,7 @@ maxDate: Date;
  
   }
   bulkImport(){
-    console.log(this.bulkExcelData , 'BulkExcelData')
+   
     if (this.bulkExcelData.length != 0) {
     this.sweetAlert.confirm(`Are you sure you want to approve this request?`).then((value) => {
                 
@@ -340,7 +356,7 @@ maxDate: Date;
         "error",
         "Select file to Upload Asset"
       );
-      this.bulkExcelData = [] ;
+     
     }
   }
   
@@ -2135,6 +2151,7 @@ maxDate: Date;
         
        if (response.result != null ) {
         this.showSearchData = true ;
+        response.result.allocated_to = response.result.allocated_to.split('(')[0].trim();
         response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY");
         response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY");
         response.result.insured_from =response.result.insured_from && moment(response.result.insured_from).format("DD-MM-YYYY");
@@ -2237,7 +2254,7 @@ maxDate: Date;
                 " DeAllocate asset successfully"
               );
               //  this.router.navigate([`/po/`]);
-              window.location.reload();
+              // window.location.reload();
 
               // resolve();
             }
@@ -2306,6 +2323,7 @@ maxDate: Date;
   }
 
   allocateAsset(e) {
+    if (this.form6.newForm.valid) {
     const asset1 = this.form4.newForm.value;
     const asset2 = this.form5.newForm.value;
     const asset3 = this.form6.newForm.value;
@@ -2330,13 +2348,21 @@ maxDate: Date;
                 "Allocate asset successfully"
               );
               //  this.router.navigate([`/po/`]);
-              window.location.reload();
+              // window.location.reload();
               // resolve();
-            }
+            } } , (error: any) => {
+              // handle error
+             
+              this.apihitting = false
+              
           });
+         
       })
       .catch((value) => { });
+    } else {
+      this.form6.isFormInvalid = true ;
   }
+}
 
  addNewAsset(event){
   this.display = true;
@@ -2371,7 +2397,7 @@ maxDate: Date;
    
     
     
-     this.form2.newForm.patchValue({ allocated_to : itHelpdesk.name + " " + '('+ itHelpdesk.email+')', employee_id : itHelpdesk.id , employee_email : itHelpdesk.email , company : itHelpdesk.company , department : itHelpdesk.department })
+     this.form2.newForm.patchValue({ allocated_to : itHelpdesk.name + " " + '('+ itHelpdesk.email+')', employee_id : itHelpdesk.id , employee_email : itHelpdesk.email  , department : itHelpdesk.department })
      console.log(itHelpdesk , 'itHelpdesk')
        console.log( this.employeeOptions , 'formArray')
     let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'allocated_to' });
@@ -2392,7 +2418,7 @@ maxDate: Date;
         });
      
         
-           this.form2.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , company : myObject.company , department : myObject.department });
+           this.form2.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email  , department : myObject.department });
        
       }
     )
@@ -2719,11 +2745,11 @@ maxDate: Date;
      this.allocationForm = true
     
     let obj = this.selectedSuggestion
-    console.log(obj , 'hi')
- 
+  
+  
       this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
         (response: any) => { 
-          console.log(response, 'hiom')
+          
           this.patchData = response.result
           // this.form6.newForm.controls["employee_id"].disable();
           // this.form6.newForm.controls["employee_email"].disable();
@@ -2777,7 +2803,11 @@ maxDate: Date;
               let indexCompany = _.findIndex(this.formArr6, { control_name: 'company' });
               this.formArr6[indexCompany]['options'] = data
             })
+            delete this.patchData.company,
+            delete this.patchData.company_name
             console.log(this.patchData , 'pathchData')
+            this.patchData.allocated_to = this.patchData.allocated_to.split('(')[0].trim();
+            
             this.form4.newForm.patchValue( this.patchData);
             this.form5.newForm.patchValue(this.patchData);
             this.form6.newForm.patchValue(this.patchData);
@@ -2786,7 +2816,7 @@ maxDate: Date;
           }, 20);
          
         } )
-        console.log(this.patchData , 'hiop')
+        
       
 
     this.getMasterDropdown('employee').then(data => {
@@ -2815,13 +2845,10 @@ maxDate: Date;
           const myObject = this.employeeOptions.find(item =>{
             console.log(val, 'value123' , item.name )
          return   item.allocated_to == val
-          
-        
-          
-          });
+         });
        
           console.log(myObject , 'myObject')
-        this.form6.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , company : myObject.company , department : myObject.department});
+        this.form6.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , department : myObject.department});
            
          
         }

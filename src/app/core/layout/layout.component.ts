@@ -165,7 +165,7 @@ export class LayoutComponent implements OnInit, AfterViewInit{
     {
       module_name: 'Store',
       icon: 'fa fa-suitcase',
-      access_roles: ['ADMIN','IT_HELPDESK'],
+      access_roles: ['ADMIN','IT_HELPDESK','IT_PROCUREMENT'],
       routerLink: '/store-operation'
     },
     {
