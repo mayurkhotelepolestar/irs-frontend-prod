@@ -89,6 +89,7 @@ export class AssetsComponent implements OnInit {
     if (this.tabIndex == 0) {
       this.getTableData(event);
     }
+ 
     if (this.tabIndex ==2 ){
       this.showBtn = false
     }
@@ -1594,8 +1595,8 @@ export class AssetsComponent implements OnInit {
           if (
             response &&
             response.sc == 1 &&
-            response.result &&
-            response.result.length
+            response.result 
+          
           ) {
             _.each(response.result, (item) => {
               item["typename"] = item.type == 1 ? "Standard" : "Non-Standard";
@@ -1641,15 +1642,15 @@ export class AssetsComponent implements OnInit {
   }
  
   getTableData1(event) {
-    return new Promise((resolve, reject) => {
+   
       this.globalService.getRequestWithParams("asset" , { type : 'approve_deallocation'}).subscribe(
         (response: any) => {
           console.log(response, "mayur");
           if (
             response &&
             response.sc == 1 &&
-            response.result &&
-            response.result.length
+            response.result 
+            // response.result.length
           ) {
             _.each(response.result, (item) => {
               item["typename"] = item.type == 1 ? "Standard" : "Non-Standard";
@@ -1673,16 +1674,16 @@ export class AssetsComponent implements OnInit {
                
               ];
             });
-            this.deSerialNumber = response.result[0].serial_number
-            console.log(this.deSerialNumber , 'deSerialNo')
+            
             this.deallocationData = response.result;
+            console.log(this.deallocationData , 'serailnsjd')
           }
         },
         (error: any) => {
-          reject();
+        
         }
       );
-    });
+    
   }
  
   onClickingCell(event){
@@ -1920,7 +1921,7 @@ export class AssetsComponent implements OnInit {
         .then((value) => {
           // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
           this.globalService
-            .putRequest("asset/" + this.deSerialNumber + '/approve-deallocation' , obj)
+            .putRequest("asset/" + this.serialData + '/approve-deallocation' , obj)
             .subscribe((response: any) => {
               if (response && response.sc == 1) {
                 this.apihitting = false;
@@ -1929,9 +1930,9 @@ export class AssetsComponent implements OnInit {
                   " DeAllocate asset successfully"
                 );
                 this.deAllocation = false ;
-                
+                this.getTableData1(event);
                 // this.router.navigate([`/assets/`]);
-                 window.location.reload();
+                //  window.location.reload();
                
                 // resolve();
               }
@@ -2200,7 +2201,7 @@ allocateAssetMaster(e) {
       this.globalService
         .getRequestWithParams("asset/" + this.serialData).subscribe(
           (response: any) => {
-            console.log(response.result , 'prachi')
+         
            if(response.result.warranty_type == "Manufacturer") {
             console.log('vendorio')
             this.formArr5[
