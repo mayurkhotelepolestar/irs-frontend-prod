@@ -634,8 +634,10 @@ export class PoComponent implements OnInit {
               this.displayPo=false
               this.apihitting = false;
               this.toaster.showToaster('success', "PO added successfully");
-               this.router.navigate([`/po/`]); 
-               window.location.reload();
+              this.displayPo = false;
+              this.getTableData(event);
+              //  this.router.navigate([`/po/`]); 
+               
             
             // resolve();
           }

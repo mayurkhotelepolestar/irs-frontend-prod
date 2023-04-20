@@ -1889,9 +1889,11 @@ export class AssetsComponent implements OnInit {
                   "success",
                   "Allocate asset successfully"
                 );
+                 this.display = false;
+                this.getTableData(event);
                 //  this.router.navigate([`/po/`]);
-                window.location.reload();
-
+                // window.location.reload();
+                  
                 // resolve();
               }
             });
@@ -1900,7 +1902,7 @@ export class AssetsComponent implements OnInit {
     }
   }
  
-  deAllocate(e) {
+  deAllocate(event) {
     if (this.form && this.form.newForm ) {
       this.assetDetails = this.form.newForm && this.form.newForm.value;
       const asset1 = this.form.newForm.value;
@@ -1927,7 +1929,7 @@ export class AssetsComponent implements OnInit {
                   " DeAllocate asset successfully"
                 );
                 this.deAllocation = false ;
-               
+                
                 // this.router.navigate([`/assets/`]);
                  window.location.reload();
                

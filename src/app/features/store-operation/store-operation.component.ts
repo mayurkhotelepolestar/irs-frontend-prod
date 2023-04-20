@@ -279,7 +279,7 @@ maxDate: Date;
               return item.status == 1
             });
             this.companyOptions = data;
-            console.log(this.companyOptions, 'company')
+         
             // let indexCompany = _.findIndex(this.formArrAllocation, { control_name: 'company' });
             // this.formArrAllocation[indexCompany]['options'] = data
           })
@@ -2253,6 +2253,8 @@ maxDate: Date;
                 "success",
                 " DeAllocate asset successfully"
               );
+              this.deallocation = false;
+              this.getTableDataOrder();
               //  this.router.navigate([`/po/`]);
               // window.location.reload();
 
@@ -2347,6 +2349,8 @@ maxDate: Date;
                 "success",
                 "Allocate asset successfully"
               );
+              this.allocationForm = false ;
+              this.getTableDataOrder();
               //  this.router.navigate([`/po/`]);
               // window.location.reload();
               // resolve();
@@ -2724,17 +2728,6 @@ maxDate: Date;
         }, 20);
         } ) ;
 
-   console.log(this.viewData , 'viewData')
-
-  
-
-
-   
-
-
-      
-
-  
     
   }
   onDateSelect(event: any) { 
