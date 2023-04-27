@@ -36,6 +36,8 @@ export class AssetsComponent implements OnInit {
   appHistoryColumn: any[];
   tableData: any ;
   apihitting: boolean;
+  apihitting2:boolean=false;
+  apihitting3:boolean=false;
   @ViewChild("form") form: any;
   @ViewChild("form1") form1: any;
   @ViewChild("form2") form2: any;
@@ -474,13 +476,7 @@ export class AssetsComponent implements OnInit {
         filterType: "input",
         filterKey: "name",
       },
-      {
-        label: "Status",
-        columnKeyLabel: "status",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
+     
       {
         label: "Allocated to",
         columnKeyLabel: "allocated_to",
@@ -1771,6 +1767,41 @@ export class AssetsComponent implements OnInit {
         }
       );
     });
+  }
+
+  exportData(){
+    this.apihitting2=true;
+    
+   
+      this.globalService.getRequestWithParams("asset" , { type : 'asset_master'}).subscribe(
+        (response: any) => {
+        this.apihitting2=false;  
+        if(response && response.sc==1 && response.result && response.result.length){ 
+        //   _.each(response.result,item =>{
+        //     // item.header_id=item.id;
+        //     // item.approver_id=item.created_by;
+        //     // item.approval_status_name=item.status;
+        //     // item["typename"]=item.type==1?"Standard":"Non-Standard";
+        //     item.raised_date =item.created_at && moment(item.created_at).format("DD-MMM-YYYY HH:mm:ss");
+        //     //item.total_amount=item.price && this.indCur.transform(item.price)          
+        // });  
+        this.excel.exportAsExcelFile(response.result, "File");
+        // this.tabledataOrder=response.result;
+          
+        }
+        else{
+          this.toaster.showToaster('error','No records found');
+          this.apihitting3=false;
+        }
+        
+       
+     
+      (error:any)=>{
+       
+      }
+ 
+   });    
+    
   }
   getTableData2(event) {
     return new Promise((resolve, reject) => {
