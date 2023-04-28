@@ -1949,7 +1949,7 @@ maxDate: Date;
                   color: "rgb(121, 172, 228)",
                 },
               ];
-              item["working_status"] = item.type == 1 ? "Working" : "Non Working";
+              item["working_status"] = item.type
               item["warranty_type"] = item.type == 1 ? "AMC" : "Manufacturer";
               item["purchase_type"] = item.type == 1 ? "Owned" : item.type == 2 ? "Lease" : item.type == 3 ? "Rental" : "Subscription";
               item["status"] = item.type == 1 ? "In Stock" : "In Use";
@@ -2078,7 +2078,7 @@ maxDate: Date;
               item["typename"] = item.type == 1 ? "Standard" : "Non-Standard";
 
 
-              item["working_status"] = item.type == 1 ? "Working" : "Non Working";
+              item["working_status"] = item.type ;
               item["warranty_type"] = item.type == 1 ? "AMC" : "Manufacture";
               item["purchase_type"] = item.type == 1 ? "Owned" : item.type == 2 ? "Lease" : item.type == 3 ? "Rental" : "Subscription";
               item["status"] = item.type == 1 ? "In Stock" : "In Use";
@@ -2605,7 +2605,7 @@ maxDate: Date;
       this.globalService.getRequestWithParams("asset/" + event.rowData.id).subscribe(
         (response: any) => {
           _.each(response.result, item => {
-            item["working_status"] = item.type == 1 ? "Working" : "Non Working";
+            item["working_status"] = item.type;
             item["warranty_type"] = item.type == 1 ? "AMC" : "Manufacturer";
             item["purchase_type"] = item.type == 1 ? "Owned" : item.type == 2 ? "Lease" : item.type == 3 ? "Rental" : "Subscription";
             item["status"] = item.type == 1 ? "In Stock" : "In Use";
@@ -2684,7 +2684,7 @@ maxDate: Date;
       this.globalService.getRequestWithParams("asset", { type: 'inventory' }).subscribe(
         (response: any) => {
           _.each(response.result, item => {
-            item["working_status"] = item.type == 1 ? "Working" : "Non Working";
+            item["working_status"] = item.type ;
             item["warranty_type"] = item.type == 1 ? "AMC" : "Manufacturer";
             item["purchase_type"] = item.type == 1 ? "Owned" : item.type == 2 ? "Lease" : item.type == 3 ? "Rental" : "Subscription";
             item["status"] = item.type == 1 ? "In Stock" : "In Use";
