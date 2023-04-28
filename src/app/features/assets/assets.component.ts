@@ -406,13 +406,7 @@ export class AssetsComponent implements OnInit {
         filterType: "input",
         filterKey: "name",
       },
-      {
-        label: "Purchase Type",
-        columnKeyLabel: "purchase_type",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
+   
       {
         label: "Ram",
         columnKeyLabel: "ram",
