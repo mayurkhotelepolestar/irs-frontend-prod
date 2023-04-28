@@ -1949,9 +1949,9 @@ maxDate: Date;
                   color: "rgb(121, 172, 228)",
                 },
               ];
-              item["working_status"] = item.working_status
-              item["warranty_type"] = item.type == 1 ? "AMC" : "Manufacturer";
-              item["purchase_type"] = item.type == 1 ? "Owned" : item.type == 2 ? "Lease" : item.type == 3 ? "Rental" : "Subscription";
+              item["working_status"] = item.working_status;
+              item["warranty_type"] = item.warranty_type;
+              item["purchase_type"] = item.purchase_type;
               item["status"] = item.type == 1 ? "In Stock" : "In Use";
               item["type"] = item.type == 1 ? "Self" : "Outsourced";
               this.getMasterDropdown('company').then(data => {
@@ -2080,7 +2080,7 @@ maxDate: Date;
 
               item["working_status"] = item.working_status ;
               item["warranty_type"] = item.type == 1 ? "AMC" : "Manufacture";
-              item["purchase_type"] = item.type == 1 ? "Owned" : item.type == 2 ? "Lease" : item.type == 3 ? "Rental" : "Subscription";
+              item["purchase_type"] = item.purchase_type;
               item["status"] = item.type == 1 ? "In Stock" : "In Use";
               item["type"] = item.type == 1 ? "Self" : "Outsourced";
               item.header_id = item.id;
@@ -2606,10 +2606,10 @@ maxDate: Date;
         (response: any) => {
           _.each(response.result, item => {
             item["working_status"] = item.working_status;
-            item["warranty_type"] = item.type == 1 ? "AMC" : "Manufacturer";
-            item["purchase_type"] = item.type == 1 ? "Owned" : item.type == 2 ? "Lease" : item.type == 3 ? "Rental" : "Subscription";
+            item["warranty_type"] = item.warranty_type;
+            item["purchase_type"] = item.purchase_type;
             item["status"] = item.type == 1 ? "In Stock" : "In Use";
-            item["allocation_type"] = item.type == 1 ? "Self" : "Outsourced";
+            item["allocation_type"] = item.allocation_type;
           });
           console.log(event.rowData, "roeowowowo");
           response.result[0] = _.omit(response.result[0]);
@@ -2685,10 +2685,10 @@ maxDate: Date;
         (response: any) => {
           _.each(response.result, item => {
             item["working_status"] = item.working_status ;
-            item["warranty_type"] = item.type == 1 ? "AMC" : "Manufacturer";
-            item["purchase_type"] = item.type == 1 ? "Owned" : item.type == 2 ? "Lease" : item.type == 3 ? "Rental" : "Subscription";
+            item["warranty_type"] = item.warranty_type;
+            item["purchase_type"] = item.purchase_type;
             item["status"] = item.type == 1 ? "In Stock" : "In Use";
-            item["allocation_type"] = item.type == 1 ? "Self" : "Outsourced";
+            item["allocation_type"] = item.allocation_type;
           });
           console.log(event.rowData, "roeowowowo", response);
           event.rowData = _.omit(response.result[0]);

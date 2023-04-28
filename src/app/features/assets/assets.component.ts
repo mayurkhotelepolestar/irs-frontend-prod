@@ -1730,9 +1730,9 @@ export class AssetsComponent implements OnInit {
             _.each(response.result, (item) => {
               item["typename"] = item.type == 1 ? "Standard" : "Non-Standard";
               item["working_status"] = item.working_status ;  
-              item["purchase_type"]=item.type==1?"Owned": item.type == 2? "Lease" : item.type == 3? "Rental" : "Subscription";
+              item["purchase_type"]=item.purchase_type;
               
-              item["warranty_type"]=item.type
+              item["warranty_type"]=item.warranty_type
               item["allocation_type"]=item.type==1?"Self":"Outsourced";
               item.header_id = item.id;
               item.created_at =
@@ -2279,11 +2279,11 @@ allocateAssetMaster(e) {
           console.log(response, "mayur");
           if(response && response.sc==1 && response.result && response.result.length){ 
             _.each(response.result,item =>{
-              item["working_status"]=item.type;
-              item["warranty_type"]=item.type==1?"AMC":"Manufacture";
-              item["purchase_type"]=item.type==1?"Owned": item.type == 2? "Lease" : item.type == 3? "Rental" : "Subscription"
+              item["working_status"]=item.working_status;
+              item["warranty_type"]=item.warranty_type;
+              item["purchase_type"]=item.purchase_type;
               item["status"]=item.type==1?"In Stock":"In Use";
-              item["allocation_type"]=item.type==1?"Self":"Outsourced";
+              item["allocation_type"]=item.allocation_type;
              });  
            }
           console.log(event.rowData, "roeowowowo" , response
