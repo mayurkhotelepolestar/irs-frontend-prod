@@ -53,6 +53,7 @@ export class AssetsComponent implements OnInit {
   formArr1: any = [];
   formArr2: any = [];
   id : any;
+  tableOptions:any=[];
   formArr3: any = [];
   formArr4: any = [];
   formArr5: any = [];
@@ -95,6 +96,7 @@ export class AssetsComponent implements OnInit {
     if (this.tabIndex ==2 ){
       this.showBtn = false
     }
+   
   }
   ngAfterViewInit(){
     const dialogContent = document.querySelector('.ui-dialog-content');
@@ -1709,6 +1711,7 @@ export class AssetsComponent implements OnInit {
   }
   
   getTableData3(event) {
+    this.tableOptions = [{ icon: 'fa fa-download', label: 'Export Asset Data', showSelection: false }]
     return new Promise((resolve, reject) => {
       this.globalService.getRequestWithParams("asset" , { type : 'asset_master'}).subscribe(
         (response: any) => {
@@ -1763,10 +1766,9 @@ export class AssetsComponent implements OnInit {
     });
   }
 
-  exportData(){
-    this.apihitting2=true;
+  onOperationClick(event) {
     
-   
+    if (event && event.action == 'Export Asset Data') {
       this.globalService.getRequestWithParams("asset" , { type : 'asset_master'}).subscribe(
         (response: any) => {
         this.apihitting2=false;  
@@ -1796,6 +1798,7 @@ export class AssetsComponent implements OnInit {
  
    });    
     
+    }
   }
   getTableData2(event) {
     return new Promise((resolve, reject) => {
