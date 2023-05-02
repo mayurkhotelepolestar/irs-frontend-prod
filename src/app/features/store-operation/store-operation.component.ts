@@ -1116,8 +1116,8 @@ maxDate: Date;
         control_name: "allocation_type",
         inputType: "single-select",
         options: [
-          { label: "Self", value: "1" },
-          { label: "Outsourced", value: "2" },
+          { label: "Self", value: "Self" },
+          { label: "Outsourced", value: "Outsourced" },
         ],
 
         field_width: "col-md-3",
@@ -1862,7 +1862,7 @@ maxDate: Date;
           placeholder: "Level",
           control_name: "allocated_till",
           inputType: "datepicker",
-          
+          validations: [Validators.required],
           field_width: "col-md-3",
         },
         {
@@ -2230,6 +2230,7 @@ maxDate: Date;
   Deallocate(e) {
 
     // this.assetDetails = this.form.newForm && this.form.newForm.value;
+    if(this.form9.newForm.valid){
     const asset1 = this.form7.newForm.value;
     const asset2 = this.form8.newForm.value;
     const asset3 = this.form9.newForm.value;
@@ -2265,6 +2266,10 @@ maxDate: Date;
       .catch((value) => { });
 
   }
+  else {
+    this.form9.isFormInvalid = true;
+  }}
+ 
 
   addAsset(e) {
    

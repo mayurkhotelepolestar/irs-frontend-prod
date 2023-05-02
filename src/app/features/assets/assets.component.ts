@@ -410,7 +410,7 @@ export class AssetsComponent implements OnInit {
       },
    
       {
-        label: "Ram",
+        label: "RAM",
         columnKeyLabel: "ram",
         columnKeyId: "value",
         filterType: "input",
@@ -439,7 +439,7 @@ export class AssetsComponent implements OnInit {
       },
       {
         label: "Supplier Name",
-        columnKeyLabel: "order_id",
+        columnKeyLabel: "supplier_name",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
@@ -459,8 +459,8 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
       {
-        label: "AMC Expiry Date",
-        columnKeyLabel: "order_id",
+        label: " Warranty Exp Date",
+        columnKeyLabel: "warranty_expiry_date",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
@@ -473,13 +473,6 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
      
-      {
-        label: "Allocated to",
-        columnKeyLabel: "allocated_to",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
       {
         label: "Employee Id",
         columnKeyLabel: "employee_id",
@@ -496,7 +489,7 @@ export class AssetsComponent implements OnInit {
       },
       {
         label: "Company",
-        columnKeyLabel: "company",
+        columnKeyLabel: "company_name",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
@@ -1500,8 +1493,8 @@ export class AssetsComponent implements OnInit {
           control_name: "allocation_type",
           inputType: "single-select",
           options: [
-            { label: "Self", value: "1" },
-            { label: "Outsourced", value: "2" },
+            { label: "Self", value: "Self" },
+            { label: "Outsourced", value: "Outsourced" },
           ],
           validations: [
             Validators.required,
@@ -1725,12 +1718,12 @@ export class AssetsComponent implements OnInit {
             
             console.log(response.result.asset_id , 'art')
             _.each(response.result, (item) => {
-              item["typename"] = item.type == 1 ? "Standard" : "Non-Standard";
+        
               item["working_status"] = item.working_status ;  
               item["purchase_type"]=item.purchase_type;
               
               item["warranty_type"]=item.warranty_type
-              item["allocation_type"]=item.type==1?"Self":"Outsourced";
+              item["allocation_type"]=item.allocation_type
               item.header_id = item.id;
               item.created_at =
               this.asset_id = item.asset_id;
@@ -1781,7 +1774,19 @@ export class AssetsComponent implements OnInit {
         //     item.raised_date =item.created_at && moment(item.created_at).format("DD-MMM-YYYY HH:mm:ss");
         //     //item.total_amount=item.price && this.indCur.transform(item.price)          
         // });  
-        this.excel.exportAsExcelFile(response.result, "File");
+        
+const keysToSelect = ['serial_number','type', 'name','allocated_to','manufacturer' , 'model_number' , 'configs' , 'purchase_date' , 'working_status','eol_date','residue_value','purchase_type','ram','hard_disk','insured_from','insured_to','supplier_name','warranty_type','amc_vendor','warranty_expiry_date','order_id','allocated_to','employee_id','employee_email','company_name','allocation_type','department','outsourced_resource','allocation_approved_at','asset_location','main_location','sub_location'];
+
+// Create a new array of objects with only the desired keys
+const filteredArray = response.result.map(obj => {
+  return keysToSelect.reduce((acc, key) => {
+    acc[key] = obj[key];
+    return acc;
+  }, {});
+});
+
+
+        this.excel.exportAsExcelFile(filteredArray, "File");
         // this.tabledataOrder=response.result;
           
         }
