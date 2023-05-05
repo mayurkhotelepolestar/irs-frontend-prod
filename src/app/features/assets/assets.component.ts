@@ -424,6 +424,13 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
       {
+        label: "Processor/Printer",
+        columnKeyLabel: "processor_printer",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
         label: "Insured From",
         columnKeyLabel: "insured_from",
         columnKeyId: "value",
@@ -1775,7 +1782,7 @@ export class AssetsComponent implements OnInit {
         //     //item.total_amount=item.price && this.indCur.transform(item.price)          
         // });  
         
-const keysToSelect = ['serial_number','type', 'name','allocated_to','manufacturer' , 'model_number' , 'configs' , 'purchase_date' , 'working_status','eol_date','residue_value','purchase_type','ram','hard_disk','insured_from','insured_to','supplier_name','warranty_type','amc_vendor','warranty_expiry_date','order_id','allocated_to','employee_id','employee_email','company_name','allocation_type','department','outsourced_resource','allocation_approved_at','asset_location','main_location','sub_location'];
+const keysToSelect = ['serial_number','type', 'name','allocated_to','manufacturer' , 'model_number' , 'configs' , 'purchase_date' , 'working_status','eol_date','residue_value','purchase_type','ram','hard_disk','processor_printer','insured_from','insured_to','supplier_name','warranty_type','amc_vendor','warranty_expiry_date','order_id','allocated_to','employee_id','employee_email','company_name','allocation_type','department','outsourced_resource','allocation_approved_at','asset_location','main_location','sub_location'];
 
 // Create a new array of objects with only the desired keys
 const filteredArray = response.result.map(obj => {
