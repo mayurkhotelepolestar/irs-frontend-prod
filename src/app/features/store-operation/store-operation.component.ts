@@ -22,6 +22,7 @@ import { HttpClient,HttpEventType,
 import { map, catchError } from "rxjs/operators";
 import { throwError } from "rxjs";
 import {  startWith } from 'rxjs/operators';
+import { OtherItemsModule } from "../other-items/other-items.module";
 
 @Component({
   selector: "app-store-operation",
@@ -33,6 +34,12 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   tabledata: any;
   tabledataAll: any;
   display: boolean;
+  items1: any[];
+
+  selectedItem: any;
+
+  suggestions1: any[];
+
   showBtn : boolean  = false;
   deallocated : boolean = false;
   showMessage : boolean = false;
@@ -65,6 +72,8 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   minDate: Date;
 maxDate: Date;
   suggestions: any[] = [];
+  suggestionsOrder: any[] = [];
+  orderIds: any[] = [];
   excelDataNew = [];
   singleAddAsset = [];
   formArrAllocation: any = [];
@@ -84,6 +93,7 @@ maxDate: Date;
   employeeOptions: any = [];
   employeeId: any = [];
   vendorOptions: any = [];
+  locationOptions: any = [];
   @ViewChild("form") form;
   @ViewChild("form1") form1;
   @ViewChild("form2") form2;
@@ -104,7 +114,7 @@ maxDate: Date;
   id: any;
   fileData: {};
   myControl = new FormControl();
-  options: string[] = ['Sugg', 'Mauggestion 2', 'Psdggestion 3' , 'crfcrf' , 'edederd' , 'gvfds', 'bvcxz','hgfds','hgfds','uytredsz'];
+
   filteredOptions: Observable<string[]>;
   selectedOption: string;
   ApprovalData : [] ;
@@ -127,10 +137,7 @@ maxDate: Date;
     private toaster: ToasterService, private masterService: MasterService,
     private sweetAlert: SweetAlertService , private http : HttpClient  , private appRef: ApplicationRef ,private cdr: ChangeDetectorRef ,private completerService: CompleterService
   ) {
-    this.filteredOptions = this.myControl.valueChanges.pipe(
-      startWith(''),
-      map((value) => this._filter(value))
-    );
+   
   
     
     this.getColumns();
@@ -163,12 +170,7 @@ maxDate: Date;
   }
 
 
-  private _filter(value: string): string[] {
-    const filterValue = value.toLowerCase();
-    return this.options.filter((option) =>
-      option.toLowerCase().includes(filterValue)
-    );
-  }
+  
   onOptionSelected(event: any) {
     this.selectedOption = event.option.value;
   }
@@ -205,6 +207,15 @@ maxDate: Date;
     });
   }
   }
+
+  getSuggestionsOrder(input: string) {
+    this.selectedSuggestion = input
+    if (input.length >= 1) {
+  this.showSuggestions = true ;
+  this.suggestionsOrder = this.orderIds.filter(e => e.includes(input))
+  
+}
+}
   onSuggestionSelected(suggestion: any) {
     this.selectedSuggestion = suggestion;
 
@@ -215,6 +226,19 @@ maxDate: Date;
     
     console.log('Selected suggestion', suggestion);
   }
+  onSuggestionSelectedOrder(suggestion: any) {
+    this.selectedSuggestion = suggestion;
+
+    const input = document.getElementById('search') as HTMLInputElement;
+    input.value = suggestion;
+    
+    this.showSuggestions = false;
+    
+    console.log('Selected suggestion', suggestion);
+  }
+  search(event) {
+    this.suggestions1 = [...Array(10).keys()].map(item => event.query + '-' + item);
+}
   hideSuggestions() {
     this.showSuggestions = false;
   }
@@ -713,7 +737,11 @@ maxDate: Date;
         label: "Asset Name",
         placeholder: "Asset Name",
         control_name: "name",
-        inputType: "input",
+        inputType: "single-select",
+        options: [
+          { label: "Device", value: "Device" },
+          
+        ],
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -721,7 +749,14 @@ maxDate: Date;
         label: "Asset Type",
         placeholder: "Asset Type",
         control_name: "type",
-        inputType: "input",
+        inputType: "single-select",
+        options: [
+        { label: "Laptop", value: "Laptop" },
+        { label: "Desktop", value: "Desktop" },
+        { label: "Printer", value: "Printer" },
+        { label: "Scanner", value: "Scanner" },
+        { label: "Tab", value: "Tab" },
+        ] ,
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -730,7 +765,20 @@ maxDate: Date;
         label: "Manufacturer",
         placeholder: "Manufacturer",
         control_name: "manufacturer",
-        inputType: "input",
+        inputType: "single-select",
+        options: [
+          { label: "IBM", value: "IBM" },
+          { label: "HP", value: "HP" },
+          { label: "DELL", value: "DELL" },
+          { label: "Lenovo", value: "Lenovo" },
+          { label: "Kodak", value: "Kodak" },
+          { label: "HCL", value: "HCL" },
+          { label: "Canon", value: "Canon" },
+          { label: "DJ", value: "DJ" },
+          { label: "SAMSUNG", value: "SAMSUNG" },
+          { label: "Microsoft", value: "Microsoft" },
+          { label: "Assemballed", value: "Assemballed" },
+          ] ,
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -861,9 +909,8 @@ maxDate: Date;
           label: "Supplier Name",
           placeholder: "Name",
           control_name: "supplier_name",
-          inputType: "input",
-
-
+          inputType: "single-select",
+          options: [],
           validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
         },
@@ -899,15 +946,15 @@ maxDate: Date;
           field_width: "col-md-3",
         },
 
-        {
-          label: "Order ID",
-          placeholder: "Name",
-          control_name: "order_id",
-          inputType: "input",
-
-          // validations: [Validators.required, Validators.maxLength(100)],
-          field_width: "col-md-3",
-        }
+        // {
+        //   label: "Order ID",
+        //   placeholder: "Name",
+        //   control_name: "order_id",
+        //   inputType: "autocomplete",
+        //   options : [] ,
+        //   // validations: [Validators.required, Validators.maxLength(100)],
+        //   field_width: "col-md-3",
+        // }
 
       ]),
       (this.formArrayPO = [
@@ -952,7 +999,7 @@ maxDate: Date;
           label: "User email Id",
           placeholder: "Email",
           control_name: "employee_email",
-          inputType: 'input',
+          inputType: 'unEditable',
          validations: [Validators.required],
           field_width: "col-md-3",
         },
@@ -1020,8 +1067,8 @@ maxDate: Date;
           label: "Asset Location",
           placeholder: "Level",
           control_name: "asset_location",
-          inputType: "input",
-
+          inputType: "single-select",
+          options : [] ,
           validations: [
             Validators.required,
             Validators.min(1),
@@ -1513,12 +1560,12 @@ maxDate: Date;
           label: "Asset Location",
           placeholder: "Level",
           control_name: "asset_location",
-          inputType: "input",
-
+          inputType: "single-select",
+          options : [ ] ,
           validations: [
             Validators.required,
             Validators.min(1),
-            Validators.max(50),
+           
           ],
           field_width: "col-md-3",
         },
@@ -1757,7 +1804,7 @@ maxDate: Date;
           placeholder: "Name",
           control_name: "order_id",
           inputType: "unEditable",
-  
+          
           // validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
         }
@@ -1795,7 +1842,7 @@ maxDate: Date;
           placeholder: "Email",
           control_name: "employee_email",
           inputType: "unEditable",
-  
+        
           validations: [Validators.required],
           field_width: "col-md-3",
         },
@@ -1869,12 +1916,12 @@ maxDate: Date;
           label: "Asset Location",
           placeholder: "Level",
           control_name: "asset_location",
-          inputType: "input",
-  
+          inputType: "single-select",
+          options : [] ,
           validations: [
             Validators.required,
             Validators.min(1),
-            Validators.max(50),
+            
           ],
           field_width: "col-md-3",
         },
@@ -2274,6 +2321,7 @@ maxDate: Date;
   addAsset(e) {
    
       this.assetDetails = this.form.newForm && this.form.newForm.value;
+     console.log ( this.selectedSuggestion , 'orderdata' )
       if ( this.form.newForm.valid && this.form1.newForm.valid && this.form2.newForm.valid ) {
       const asset1 = this.form.newForm.value;
       const asset2 = this.form1.newForm.value;
@@ -2287,6 +2335,7 @@ maxDate: Date;
         ...asset1,
         ...asset2,
         ...asset3,
+        order_id : this.selectedSuggestion
       };
       this.singleAddAsset.push(obj)
    
@@ -2385,15 +2434,62 @@ maxDate: Date;
       });
       this.companyOptions = data;
       let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'company' });
+      console.log(indexCompany , 'indexCompan')
       this.formArrayPO[indexCompany]['options'] = data
-    })  
+    }) 
+    this.getMasterDropdown('vendor').then(data => {
+      data = _.filter(data, item => {
+        return item.status == 1
+      });
+    
+      console.log(this.companyOptions, 'supplier_name')
+      let indexCompany = _.findIndex(this.formArr2, { control_name: 'supplier_name' });
+      console.log(indexCompany , 'indexCompan1')
+      this.vendorOptions = data;
+      _.each(this.vendorOptions,item=>{
+     
+        item.value = item.label= item.supplier_name = item.name ;
+        
+       
+       });
+      this.formArr2[indexCompany]['options'] = this.vendorOptions
+     console.log( this.formArr2[indexCompany]['options'] , 'asw')
+    }) 
+    this.getMasterDropdown('location').then(data => {
+      data = _.filter(data, item => {
+        return item.status == 1
+      });
+    
+      
+      let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'asset_location' });
+      console.log(indexCompany , 'indexCompan1')
+      this.locationOptions = data;
+      _.each(this.locationOptions,item=>{
+     
+        item.value = item.label= item.asset_location = item.name;
+        
+       
+       });
+      this.formArrayPO[indexCompany]['options'] = data
+    }) 
+    this.getMasterDropdown('employee').then(data => {
+      data = _.filter(data, item => {
+        return item.status == 1
+      });
+    
+      
+      let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'employee_email' });
+      
+      console.log(indexCompany , 'indexCompan1')
+       console.log(this.formArrayPO[indexCompany]['options'] = data , 'dta2 ')
+    }) 
     this.employeeOptions = data;
     console.log(this.employeeOptions , 'employyeOptions')
     _.each(this.employeeOptions,item=>{
-     
+ 
       item.value = item.label= item.allocated_to = item.name + " " + '('+ item.email+')';
-    
-     
+      
+      
      });
      const itHelpdesk = this.employeeOptions.find(obj => obj.email === 'ithelpdesk@dlf.in');
   
@@ -2432,6 +2528,11 @@ maxDate: Date;
       }
     )
   })
+  this.globalService.getRequest(`procurement/orderid `).subscribe( (response: any) => {
+   
+    this.orderIds = response.result ;
+    console.log(this.suggestions , 'suggestion')
+  });
   // this.getMasterDropdown('employee').then(data => {
   //   data = _.filter(data, item => {
   //     return item.status == 1
@@ -2507,6 +2608,8 @@ maxDate: Date;
 
   }, 20); 
  }
+
+
   onActionClick(event) {
     this.id = event.rowData.id
     if (event && event.action && event.action.label == "Add") {
@@ -2715,6 +2818,9 @@ maxDate: Date;
         });
     }
   }
+  onClickEvent() {
+    
+  }
   onOperationClick(event) { }
   getDeallocation(){
     this.deallocation = true;
@@ -2724,6 +2830,23 @@ maxDate: Date;
  
       this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
         (response: any) => { 
+          this.getMasterDropdown('location').then(data => {
+            data = _.filter(data, item => {
+              return item.status == 1
+            });
+          
+            
+            let indexCompany = _.findIndex(this.formArr9, { control_name: 'asset_location' });
+            console.log(indexCompany , 'indexCompan1')
+            this.locationOptions = data;
+            _.each(this.locationOptions,item=>{
+           
+              item.value = item.label= item.asset_location = item.name;
+              
+             
+             });
+            this.formArr9[indexCompany]['options'] = data
+          }) 
         this.deAllocateData = response.result
         response.result.allocated_since = response.result.allocated_since && moment(response.result.allocated_since).format("YYYY-MM-DD");
         setTimeout(() => {
@@ -2747,7 +2870,23 @@ maxDate: Date;
   
       this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
         (response: any) => { 
+          this.getMasterDropdown('location').then(data => {
+            data = _.filter(data, item => {
+              return item.status == 1
+            });
           
+            
+            let indexCompany = _.findIndex(this.formArr6, { control_name: 'asset_location' });
+            console.log(indexCompany , 'indexCompan1')
+            this.locationOptions = data;
+            _.each(this.locationOptions,item=>{
+           
+              item.value = item.label= item.asset_location = item.name;
+              
+             
+             });
+            this.formArr6[indexCompany]['options'] = data
+          }) 
           this.patchData = response.result
           // this.form6.newForm.controls["employee_id"].disable();
           // this.form6.newForm.controls["employee_email"].disable();

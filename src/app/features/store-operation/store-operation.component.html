@@ -17,7 +17,7 @@
                 [ngClass]="{'active show': tabIndex==2}">Allocation/Deallocation</a>
         </li> 
        
-    </ul>
+    </ul>             
 </div>
 <div class="tab-content" id="myTabContent" style="margin-top: 8px;">
     <div class="tab-pane fade" id="category" *ngIf="tabIndex==0" role="tabpanel" aria-labelledby="home-tab"
@@ -177,10 +177,30 @@
         </app-dynamic-form>
       </p-fieldset>
        <p-fieldset legend="Supplier Related Details">
-        <app-dynamic-form #form1 [formField]="formArr2" class="form-dynamic" >
+        <app-dynamic-form #form1 [formField]="formArr2" class="form-dynamic" (onElementFocus) = onClickEvent($event)  >
+ 
         </app-dynamic-form>
+        <!-- <div class="orderidchanges">
+          <label  for="autocomplete-input">Orderid</label>
+          <p-autoComplete  class="mayur" id="autocomplete-input" [(ngModel)]="selectedItem" [suggestions]="suggestions1" (completeMethod)="search($event)"></p-autoComplete>
+        </div> -->
+        <div class="container">
+          <label class="orderLable" for="html">Order ID</label>
+          <input class="searchorder" style="width: 350px; margin-left: -28px; margin-top: -15px; font-size: 15px; margin-bottom: 15px;" type="text" id="search" name="search" class="form-control" autocomplete="off" (keyup)="getSuggestionsOrder($event.target.value)" (blur)="hideSuggestions()">
+          <div class="custom-btn-btm" style="text-align: left;margin-bottom: 1%; margin-top: -2px; margin-left: 50px;">
+         
+        </div>
+        
+        <div class="suggestions" style="margin-left: -15px;" *ngIf="showSuggestions">
+        
+         
+          <mat-option *ngFor="let suggestion of suggestionsOrder" (mousedown)="onSuggestionSelectedOrder(suggestion)">
+            {{suggestion}}
+          </mat-option>
+        </div>
+        </div>
       </p-fieldset>
-      
+      <!-- <p-autoComplete [(ngModel)]="selectedItem" [suggestions]="suggestions1" (completeMethod)="search($event)"></p-autoComplete> -->
       <p-fieldset legend="Allocation Detail">
         <app-dynamic-form #form2  [formField]="formArrayPO" class="form-dynamic" >
         </app-dynamic-form>

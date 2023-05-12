@@ -732,7 +732,20 @@ button.mat-raised-button ::ng-deep .mat-button-wrapper {
   padding: 0;
   margin: 0;
 }
+.orderidchanges {
+  margin-top: -35px;
+}
 
+
+ .lableautocomplete {
+ color: red;
+ min-width: 200px !important;
+}
+p-fieldset label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
 .suggestions li {
   padding: 4px 8px;
   cursor: pointer;
@@ -742,8 +755,31 @@ button.mat-raised-button ::ng-deep .mat-button-wrapper {
   background-color: #eaeaea;
 }
 
-
-
+.searchorder {
+  font-size: 5px;
+    outline: none;
+    border: 1px solid #cacaca;
+    padding: 17px;
+    border-radius: 5px;
+    height: 38px;
+    margin-left: 40px;
+}
+.orderLable {
+  cursor: pointer;
+  transition: all 300ms ease-in-out;
+  cursor: text;
+  color: #6f6d6d;
+  font-size: 11px;
+  font-weight: 500;
+  background: #fff;
+  position: absolute;
+  padding: 0px 10px;
+  top: -8px;
+  letter-spacing: 1px;
+  left: -20px;
+  font-weight: bold;
+  margin-top: -14px;
+}
 
 
 

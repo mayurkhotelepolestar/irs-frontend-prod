@@ -9,6 +9,7 @@
           <label class="dynamic-label"
             [ngClass]="{'required': hasValidator(field.control_name, !field.hideField ? field.validations : [])}">{{field.label}}</label>
             <input type="text" *ngIf="field.inputType == 'unEditable'" formControlName="{{field.control_name}}" readonly>
+            
           <input type="number" *ngIf="field.inputType == 'number'" formControlName="{{field.control_name}}">
           <input type="{{field.inputType == 'input' ? 'text' : field.inputType}}"
             formControlName="{{field.control_name}}" mask="{{field?.mask}}" [dropSpecialCharacters]="field?.dropSpecialChar"
@@ -25,12 +26,12 @@
         </div>
 
         <label
-          *ngIf="(field.inputType == 'single-select' || field.inputType == 'multi-select' || field.inputType == 'editor' || field.inputType == 'slider' || field.inputType == 'textarea') && !field.hideField"
+          *ngIf="(field.inputType == 'single-select' || field.inputType== 'autocomplete' || field.inputType == 'multi-select' || field.inputType == 'editor' || field.inputType == 'slider' || field.inputType == 'textarea') && !field.hideField"
           [ngClass]="{'required': hasValidator(field.control_name, !field.hideField ? field.validations : [])}" class="dynamic-label">{{field?.label}}</label>
         <p-dropdown appendTo="body" filter="true" *ngIf="field.inputType == 'single-select' && !field.hideField"
           [optionLabel]="label" placeholder="Choose" [options]="field?.options" [virtualScroll]="field.virtual" 
           [formControl]="newForm.controls[field.control_name]" (onFocus)="onelementfocus($event,field)" [showClear]="field.showClear"></p-dropdown>
-
+          <p-autoComplete *ngIf="field.inputType == 'autocomplete' && !field.hideField"  [options]="field?.options" [formControl]="newForm.controls[field.control_name]" (onFocus)="onelementfocus($event,field)"></p-autoComplete>
         <p-multiSelect  appendTo="body" (onPanelHide)="field?.showcustomEvent ? customEventTriggered($event) : ''" *ngIf="field.inputType == 'multi-select' && !field.hideField" [options]="field?.options" filter="true"
           [style]="{'width':'100%'}" formControlName="{{field.control_name}}" [virtualScroll]="field.virtual" maxSelectedLabels	="4"	>
         </p-multiSelect>

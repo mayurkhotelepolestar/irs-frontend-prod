@@ -7,6 +7,7 @@ import { MultiSelectModule } from 'primeng/multiselect';
 import {PaginatorModule} from 'primeng/paginator';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { AutoCompleteModule } from 'primeng/autocomplete';
 import {CalendarModule} from 'primeng/calendar';
 import { TooltipModule } from 'primeng/tooltip';
 import {CheckboxModule} from 'primeng/checkbox';
@@ -22,8 +23,8 @@ import { AngularEditorModule } from '@kolkov/angular-editor';
         ErrorMessageComponent,
         
     ],
-    imports:[OverlayPanelModule,ProgressBarModule, DropdownModule, MultiSelectModule,PaginatorModule,TableModule,FormsModule,ReactiveFormsModule,CommonModule,CalendarModule,TooltipModule,CheckboxModule,AngularEditorModule],
-    exports:[OverlayPanelModule,ProgressBarModule, DropdownModule, MultiSelectModule,PaginatorModule,TooltipModule,CheckboxModule,DynamicFormComponent,ButtonComponent,ErrorMessageComponent,AngularEditorModule],
+    imports:[OverlayPanelModule,ProgressBarModule, DropdownModule,AutoCompleteModule, MultiSelectModule,PaginatorModule,TableModule,FormsModule,ReactiveFormsModule,CommonModule,CalendarModule,TooltipModule,CheckboxModule,AngularEditorModule],
+    exports:[OverlayPanelModule,ProgressBarModule, DropdownModule,AutoCompleteModule , MultiSelectModule,PaginatorModule,TooltipModule,CheckboxModule,DynamicFormComponent,ButtonComponent,ErrorMessageComponent,AngularEditorModule],
     providers: [ 
       
     ],
