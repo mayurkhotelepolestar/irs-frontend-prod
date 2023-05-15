@@ -6,6 +6,33 @@
     top: -9px;
 }
 
+
+
+::ng-deep .custom-cal-icon .ui-inputtext {
+    border-color: rgb(3, 100, 3) !important;
+}
+
+
+
+ ::ng-deep .container .dynamic-common-form .ui-dropdown.dropdown-blue {
+    border-color: red;
+  }
+
+
+  :host ::ng-deep .dynamic-common-form .ui-dropdown.custom-border.dropdown-red {
+    border-bottom: 1px solid #d11414 !important;
+  }
+
+ ::ng-deep .dropdown-white .ui-dropdown{
+    border: 1px solid #cacaca;
+  }
+  
+  ::ng-deep .dropdown-red .ui-dropdown{
+    border: 1px solid rgb(3, 100, 3);
+  }
+ ::ng-deep  .dynamic-common-form .custom-cal-iconold input {
+    width: 160%;
+  }
 /* #time-picker-wrapper{
     z-index: 1500 !important;
 } */

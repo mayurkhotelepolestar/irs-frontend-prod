@@ -1473,7 +1473,7 @@ maxDate: Date;
           label: "Allocated to",
           placeholder: "Allocated to",
           control_name: "allocated_to",
-          inputType: "single-select",
+          inputType: "single-highLight",
           options: [],
           validations: [Validators.required],
           field_width: "col-md-3",
@@ -1482,7 +1482,7 @@ maxDate: Date;
           label: "Employee Id",
           placeholder: "Employee ID",
           control_name: "employee_id",
-          inputType: "input",
+          inputType: "highLight",
         
        
           field_width: "col-md-3",
@@ -1491,7 +1491,7 @@ maxDate: Date;
           label: "User email Id",
           placeholder: "Email",
           control_name: "employee_email",
-          inputType: 'input',
+          inputType: 'highLight',
           
           validations: [Validators.required],
           field_width: "col-md-3",
@@ -1500,7 +1500,7 @@ maxDate: Date;
           label: 'Company',
           placeholder: 'Company',
           control_name: 'company',
-          inputType: 'single-select',
+          inputType: 'single-highLight',
           options : [] ,
           validations: [Validators.required],
           field_width: 'col-md-3'
@@ -1510,7 +1510,7 @@ maxDate: Date;
           label: "Deparment",
           placeholder: "Level",
           control_name: "department",
-          inputType: "input",
+          inputType: "highLight",
 
           validations: [
             Validators.required,
@@ -1524,7 +1524,7 @@ maxDate: Date;
           label: "Allocation type",
           placeholder: "Level",
           control_name: "allocation_type",
-          inputType: "single-select",
+          inputType: "single-highLight",
           options: [
             { label: "Self", value: "Self" },
             { label: "Outsourced", value: "Outsourced" },
@@ -1541,7 +1541,7 @@ maxDate: Date;
           label: "Outsourced Resourse",
           placeholder: "Level",
           control_name: "outsourced_resource",
-          inputType: "input",
+          inputType: "highLight",
 
           field_width: "col-md-3",
         },
@@ -1550,7 +1550,7 @@ maxDate: Date;
           label: "Allocated Since",
           placeholder: "Role",
           control_name: "allocated_since",
-          inputType: "datepicker",
+          inputType: "datehighLight",
           initial_value:new Date(moment().format('YYYY-MM-DD hh:mm')),
           validations: [Validators.required],
           field_width: "col-md-3",
@@ -1560,7 +1560,7 @@ maxDate: Date;
           label: "Asset Location",
           placeholder: "Level",
           control_name: "asset_location",
-          inputType: "single-select",
+          inputType: "single-highLight",
           options : [ ] ,
           validations: [
             Validators.required,
@@ -1574,7 +1574,7 @@ maxDate: Date;
           label: "Main location",
           placeholder: "Level",
           control_name: "main_location",
-          inputType: "input",
+          inputType: "highLight",
 
        
           field_width: "col-md-3",
@@ -1584,7 +1584,7 @@ maxDate: Date;
           label: "Sub Location",
           placeholder: "Level",
           control_name: "sub_location",
-          inputType: "input",
+          inputType: "highLight",
 
       
           field_width: "col-md-3",
@@ -1908,7 +1908,7 @@ maxDate: Date;
           label: "Allocated till",
           placeholder: "Level",
           control_name: "allocated_till",
-          inputType: "datepicker",
+          inputType: "datehighLight",
           validations: [Validators.required],
           field_width: "col-md-3",
         },
@@ -1916,7 +1916,7 @@ maxDate: Date;
           label: "Asset Location",
           placeholder: "Level",
           control_name: "asset_location",
-          inputType: "single-select",
+          inputType: "single-highLight",
           options : [] ,
           validations: [
             Validators.required,
@@ -1930,7 +1930,7 @@ maxDate: Date;
           label: "Main location",
           placeholder: "Level",
           control_name: "main_location",
-          inputType: "input",
+          inputType: "highLight",
   
        
           field_width: "col-md-3",
@@ -1940,7 +1940,7 @@ maxDate: Date;
           label: "Sub Location",
           placeholder: "Level",
           control_name: "sub_location",
-          inputType: "input",
+          inputType: "highLight",
   
       
           field_width: "col-md-3",

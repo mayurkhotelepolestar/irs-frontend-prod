@@ -173,7 +173,7 @@
     [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
     <div #myDialog class="dialog-content">
     <p-fieldset  legend="Assets Details" >
-        <app-dynamic-form #form [formField]="formArr1" class="form-dynamic" >
+        <app-dynamic-form #form [formField]="formArr1" class="form-dynamic">
         </app-dynamic-form>
       </p-fieldset>
        <p-fieldset legend="Supplier Related Details">
@@ -204,8 +204,6 @@
       <p-fieldset legend="Allocation Detail">
         <app-dynamic-form #form2  [formField]="formArrayPO" class="form-dynamic" >
         </app-dynamic-form>
-
-   
       </p-fieldset>
 
 
@@ -272,7 +270,7 @@
       </app-dynamic-form>
     </p-fieldset> 
     
-    <p-fieldset legend="Allocation Detail">
+    <p-fieldset  legend="Allocation Detail">
       <app-dynamic-form #form6  [formField]="formArr6" class="form-dynamic" >
       </app-dynamic-form>
     </p-fieldset>
