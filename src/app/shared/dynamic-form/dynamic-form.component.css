@@ -9,7 +9,8 @@
 
 
 ::ng-deep .custom-cal-icon .ui-inputtext {
-    border-color: rgb(3, 100, 3) !important;
+    border-color: rgb(248, 6, 6) !important;
+    
 }
 
 
@@ -28,7 +29,7 @@
   }
   
   ::ng-deep .dropdown-red .ui-dropdown{
-    border: 1px solid rgb(3, 100, 3);
+    border: 1px solid  rgb(248, 6, 6) !important;;
   }
  ::ng-deep  .dynamic-common-form .custom-cal-iconold input {
     width: 160%;

@@ -9,7 +9,7 @@
           <label class="dynamic-label"
             [ngClass]="{'required': hasValidator(field.control_name, !field.hideField ? field.validations : [])}">{{field.label}}</label>
             <input type="text" *ngIf="field.inputType == 'unEditable'" formControlName="{{field.control_name}}" readonly>
-            <input style="border-color: rgb(3, 100, 3);" type="text" *ngIf="field.inputType == 'highLight'" formControlName="{{field.control_name}}" >
+            <input style="border-color: rgb(248, 6, 6);" type="text" *ngIf="field.inputType == 'highLight'" formControlName="{{field.control_name}}" >
           <input type="number" *ngIf="field.inputType == 'number'" formControlName="{{field.control_name}}">
           <input type="{{field.inputType == 'input' ? 'text' : field.inputType}}"
             formControlName="{{field.control_name}}" mask="{{field?.mask}}" [dropSpecialCharacters]="field?.dropSpecialChar"
