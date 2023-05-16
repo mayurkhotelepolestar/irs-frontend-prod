@@ -755,7 +755,9 @@ maxDate: Date;
         { label: "Desktop", value: "Desktop" },
         { label: "Printer", value: "Printer" },
         { label: "Scanner", value: "Scanner" },
+        { label: "Monitor", value: "Monitor" },
         { label: "Tab", value: "Tab" },
+
         ] ,
         validations: [Validators.required],
         field_width: "col-md-3",
