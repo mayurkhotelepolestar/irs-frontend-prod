@@ -786,7 +786,33 @@ p-fieldset label {
   border: 2px solid red;
 }
 
-
+.attachement {
+  display: flex;
+}
+.file-label {
+  margin-right: -50px;
+  margin-top: -8px;
+ 
+}
+.file-po {
+  border: 1px solid #ccc;
+  padding: 5px;
+  height: 40px;
+  border-radius: 3px;
+  width: 265px;
+  margin-top: 10px;
+  margin-right: 20px;
+  margin-left: -40px;
+}
+.file-invoice {
+  border: 1px solid #ccc;
+  padding: 5px;
+  height: 40px;
+  border-radius: 3px;
+  width: 265px;
+  margin-top: 10px;
+  margin-left: -68px;
+}
 
 
 

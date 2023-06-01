@@ -35,7 +35,8 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   tabledataAll: any;
   display: boolean;
   items1: any[];
-
+  PoFile: File;
+  selectedFile: File;
   selectedItem: any;
 
   suggestions1: any[];
@@ -2318,9 +2319,18 @@ maxDate: Date;
   else {
     this.form9.isFormInvalid = true;
   }}
- 
+  onPofileSelected(event: any) {
+    this.PoFile = event.target.files[0] ;
+  
+    console.log(this.PoFile, 'selectedFile')
+   }
+   async onFileSelected (event : any) {
+    this.selectedFile = event.target.files[0] ;
+    console.log(this.selectedFile , 'selectFile')
+    await this.addAsset(event);
+   }
 
-  addAsset(e) {
+   async addAsset(e) {
    
       this.assetDetails = this.form.newForm && this.form.newForm.value;
      console.log ( this.selectedSuggestion , 'orderdata' )
@@ -2330,26 +2340,27 @@ maxDate: Date;
       const asset3 = this.form2.newForm.value;
        asset3.allocated_to = asset3.allocated_to.split('(')[0].trim();
     
-       console.log(asset3 , 'checkemail')
+    
 
       let obj = {
        
         ...asset1,
         ...asset2,
         ...asset3,
-        order_id : this.selectedSuggestion
-      };
-      this.singleAddAsset.push(obj)
-   
-
-
+        order_id : this.selectedSuggestion,
+       
+        };
+        const formData = new FormData()
+        formData.set('obj' , JSON.stringify(obj) )
+         formData.set('pofile' , this.PoFile )
+        formData.set('invoicefile' , this.selectedFile)
       this.apihitting = true;
       this.sweetAlert
         .confirm(`Are you sure you want to Send this request?`)
         .then((value) => {
           // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
           this.globalService
-            .postRequest("asset", this.singleAddAsset)
+            .postRequest("asset", formData)
             .subscribe((response: any) => {
               if (response && response.sc == 1) {
                 this.apihitting = false;
@@ -2612,6 +2623,8 @@ maxDate: Date;
  }
 
 
+
+ on
   onActionClick(event) {
     this.id = event.rowData.id
     if (event && event.action && event.action.label == "Add") {

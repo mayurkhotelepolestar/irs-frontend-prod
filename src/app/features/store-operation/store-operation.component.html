@@ -36,24 +36,8 @@
   margin-bottom: 1.8rem; font-weight: bold; margin-top: 20px; text-align: center; opacity: 0.5;">Files Supported: XLSX </h1>
 <input type="file"  class="custom-file-upload" (change)="upload($event)"  >
 
-
-<!-- <div class="progress"  *ngIf="progress">
-	<div class="progress-bar" [style.width]="progress + '%'">{{progress}}%</div>
-</div> -->
 </div>
-
-
-
-
-  
-
 </section>
- 
-
- 
-
-
-
     </div>
      <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
         [ngClass]="{' in active show': tabIndex==1}">
@@ -206,7 +190,14 @@
         </app-dynamic-form>
       </p-fieldset>
 
-
+      <p-fieldset legend="Attachment Details">
+        <div class="attachement">
+        <label class="file-label" for="file-upload">PO Attachment</label>
+        <input class="file-po" id="file-upload"  type="file" (change)="onPofileSelected($event)">
+        <label  class="file-label" for="file-upload2">Invoice Attachment</label>
+        <input class="file-invoice" id="file-upload2" type="file" (change)="onFileSelected($event)">
+      </div>
+      </p-fieldset>
       <!-- <p-calendar [(ngModel)]="selectedDate" [maxDate]="today" readonlyInput="true"></p-calendar> -->
 
 
