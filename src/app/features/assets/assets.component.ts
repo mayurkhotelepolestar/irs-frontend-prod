@@ -79,6 +79,7 @@ export class AssetsComponent implements OnInit {
   deSerialNumber: any;
   assetSerialNumber: any;
   @ViewChild('content') content: ElementRef;
+  eventData: any;
   constructor(
     private globalService: GlobalService,
     private router: Router,
@@ -163,7 +164,7 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
       {
-        label: "Invoice File",
+        label: "Invoice",
         columnKeyLabel: "invoicefilename",
         columnKeyId: "value",
         filterType: "input",
@@ -171,7 +172,7 @@ export class AssetsComponent implements OnInit {
         isClickable: true 
       },
       {
-        label: "PO File",
+        label: "PO",
         columnKeyLabel: "pofilename",
         columnKeyId: "value",
         filterType: "input",
@@ -282,7 +283,7 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
       {
-        label: "Invoice File",
+        label: "Invoice",
         columnKeyLabel: "invoicefilename",
         columnKeyId: "value",
         filterType: "input",
@@ -290,7 +291,7 @@ export class AssetsComponent implements OnInit {
         isClickable: true 
       },
       {
-        label: "PO File",
+        label: "PO",
         columnKeyLabel: "pofilename",
         columnKeyId: "value",
         filterType: "input",
@@ -366,7 +367,7 @@ export class AssetsComponent implements OnInit {
         isClickable: true 
       },
       {
-        label: "Invoice File",
+        label: "Invoice",
         columnKeyLabel: "invoicefilename",
         columnKeyId: "value",
         filterType: "input",
@@ -374,7 +375,7 @@ export class AssetsComponent implements OnInit {
         isClickable: true 
       },
       {
-        label: "PO File",
+        label: "PO",
         columnKeyLabel: "pofilename",
         columnKeyId: "value",
         filterType: "input",
@@ -1958,25 +1959,15 @@ const filteredArray = response.result.map(obj => {
     });
   }
   downloadPdf() {
-    this.globalService.getRequestWithParams("asset/" + this.serialData).subscribe(
-      (response: any ,) => {
-       const  pdfFilePath = response.result.pofilepath;
-        const pdfFileName = response.result.pofilename;
-       const typeReq = '';
-
-      this.globalService.viewfile(pdfFilePath, typeReq)
-    .then((fileURL: string) => {
-      console.log(fileURL , 'fileURL')
-      const link = document.createElement('a');
-      link.href = fileURL;
-      link.download = fileURL.split('/').pop(); // Set the downloaded file name
-      link.click();
-     })
-      },
-      (error) => {
-        console.log('Error fetching PDF data:', error);
-      }
-    );
+    // console.log(this.eventData, 'eventdatamayur')
+    // this.globalService.getRequestWithParams("asset/" + this.serialData).subscribe(
+    //   (response: any ,) => {
+    //     this.globalService.downloadFile(this.eventData.pofilename);
+    //   },
+    //   (error) => {
+    //     console.log('Error fetching PDF data:', error);
+    //   }
+    // );
   }
   
   triggerDownload(filePath: string, fileName: string) {
@@ -2160,6 +2151,7 @@ allocateAssetMaster(e) {
 }
   onActionClick(event) {
     console.log("event iss", event.rowData);
+    this.eventData = event.rowData
          this.id = event.rowData.id
          this.serialData = event.rowData.serial_number;
     if (event && event.action && event.action.label == "Approve Allocation") {
