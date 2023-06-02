@@ -23,7 +23,10 @@ import {
   styleUrls: ["./assets.component.scss"],
 })
 export class AssetsComponent implements OnInit {
-  
+  pdfFilePath: string;
+  pdfFileName: string;
+  invoiceFilePath : string ;
+  invoiceFileName : string ;
   tabIndex: number = 0;
   collapsed = false;
   items: MenuItem[];
@@ -1901,7 +1904,55 @@ const filteredArray = response.result.map(obj => {
       }
     });
   }
-  addasset(event) {}
+  downloadPdf() {
+    this.globalService.getRequestWithParams("asset/" + this.serialData).subscribe(
+      (response: any ,) => {
+       const  pdfFilePath = response.result.pofilepath;
+        const pdfFileName = response.result.pofilename;
+       const typeReq = '';
+
+      this.globalService.viewfile(pdfFilePath, typeReq)
+    .then((fileURL: string) => {
+      console.log(fileURL , 'fileURL')
+      const link = document.createElement('a');
+      link.href = fileURL;
+      link.download = fileURL.split('/').pop(); // Set the downloaded file name
+      link.click();
+     })
+      },
+      (error) => {
+        console.log('Error fetching PDF data:', error);
+      }
+    );
+  }
+  
+  triggerDownload(filePath: string, fileName: string) {
+    console.log(filePath , 'filePath')
+    const link = document.createElement('a');
+    link.href = filePath;
+    link.download = fileName;
+    link.target = '_blank';
+    link.click();
+  }
+  downloadInvoice() {
+    this.globalService.getRequestWithParams("asset/" + this.serialData).subscribe(
+      (response: any ,) => {
+        this.invoiceFilePath = response.result.invoicefilepath;
+        this.invoiceFileName = response.result.invoicefilename;
+        this.invoiceDownload(this.invoiceFilePath, this.invoiceFileName);
+      },
+      (error) => {
+        console.log('Error fetching PDF data:', error);
+      }
+    );
+  }
+  invoiceDownload(filePath: string, fileName: string) {
+    const link = document.createElement('a');
+    link.href = filePath;
+    link.download = fileName;
+    link.target = '_blank';
+    link.click();
+  }
   addAllocate(event) {
     console.log(event.rowData , 'eventrow')
     if (this.form && this.form.newForm ) {

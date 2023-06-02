@@ -80,10 +80,19 @@
         <app-dynamic-form #form1 [formField]="formArr2" class="form-dynamic" >
         </app-dynamic-form>
       </p-fieldset>
-      
       <p-fieldset legend="Allocation Detail">
-        <app-dynamic-form #form2 [formField]="formArr3" class="form-dynamic" >
-        </app-dynamic-form>
+      <app-dynamic-form #form2 [formField]="formArr3" class="form-dynamic" >
+      </app-dynamic-form>
+      </p-fieldset>
+      <p-fieldset legend="Attachment Details">
+        <div class="attachement">
+        <button class="download-button" (click)="downloadPdf()">
+          <i class="fas fa-download"></i> PO Attachment
+        </button>
+          <button class="download-button" (click)="downloadInvoice()">
+          <i class="fas fa-download"></i> Invoice Attachment
+        </button>
+      </div>
       </p-fieldset>
     <app-button class="form-btn" style="margin-left: 900px !important;" [btnLabel]="'Approve Allocation'" (click)="addAllocate($event)" ></app-button> 
 
@@ -128,6 +137,20 @@
       <p-fieldset legend="Allocation Detail">
         <app-dynamic-form #form2 [formField]="formArr6" class="form-dynamic" >
         </app-dynamic-form>
+      </p-fieldset>
+      <p-fieldset legend="Attachment Details">
+        <div class="attachement">
+       
+
+        <button class="download-button" (click)="downloadPdf()">
+          <i class="fas fa-download"></i> PO Attachment
+        </button>
+
+     
+        <button class="download-button" (click)="downloadInvoice()">
+          <i class="fas fa-download"></i> Invoice Attachment
+        </button>
+      </div>
       </p-fieldset>
     <app-button class="form-btn" style="margin-left: 900px !important;" [btnLabel]="'Approve Deallocation'" (click)="deAllocate($event)" ></app-button> 
 
@@ -222,8 +245,17 @@
        
     </tbody>
      
+   
     
   </table>
+  <div class="attachement">
+   <button class="AllocationHistoryPo" (click)="downloadPdf()">
+    <i class="fas fa-download"></i> PO Attachment
+  </button>
+  <button class="AllocationHistoryPo" (click)="downloadInvoice()">
+    <i class="fas fa-download"></i> Invoice Attachment
+  </button>
+</div>
 </div>
 
 
