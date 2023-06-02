@@ -535,11 +535,46 @@ input[type="file"]::-webkit-file-upload-button {
   height: 40px;
   
 }
+.custom-file-uploadPO {
+  border: 1px solid #ccc;
+  display: inline-block;
+  color: white;
+  padding-left: 35px;
+  padding-top: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  background-color:#05b041;
+  margin-top: 20px;
+  margin-left: -50px;
+  width: 150px;
+  border-radius: 20px;
+  height: 40px;
 
+}
 .custom-file-upload:hover {
   background-color: #070707;
 }
-
+.custom-file-uploadPO:hover {
+  background-color: #070707;
+}
+ .custom-file-uploadInvoice {
+  border: 1px solid #ccc;
+  display: inline-block;
+  color: white;
+  padding-left: 35px;
+  padding-top: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  background-color:#05b041;
+  margin-top: 20px;
+  margin-left: -70px;
+  width: 150px;
+  border-radius: 20px;
+  height: 40px;
+ }
+ .custom-file-uploadInvoice:hover {
+  background-color: #070707;
+ }
 hr.vertical {
   border-left: 7px solid rgb(125, 115, 115); /* set the border to be a 1px solid black line on the left side */
   height: 280px; /* set the height of the line */
@@ -789,10 +824,17 @@ p-fieldset label {
 .attachement {
   display: flex;
 }
-.file-label {
+.file-labelPo {
   margin-right: -50px;
   margin-top: -8px;
- 
+  margin-left: 20px;
+  font-size: 13px;
+}
+.file-labelInvoice {
+  margin-right: -50px;
+  margin-top: -8px;
+  margin-left: 10px;
+  font-size: 13px;
 }
 .file-po {
   border: 1px solid #ccc;
@@ -802,7 +844,7 @@ p-fieldset label {
   width: 265px;
   margin-top: 10px;
   margin-right: 20px;
-  margin-left: -40px;
+  margin-left: -50px;
 }
 .file-invoice {
   border: 1px solid #ccc;

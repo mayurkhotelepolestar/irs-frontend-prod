@@ -203,10 +203,13 @@
 
       <p-fieldset legend="Attachment Details">
         <div class="attachement">
-        <label class="file-label" for="file-upload">PO Attachment</label>
-        <input class="file-po" id="file-upload"  type="file" (change)="onPofileSelected($event)">
-        <label  class="file-label" for="file-upload2">Invoice Attachment</label>
-        <input class="file-invoice" id="file-upload2" type="file" (change)="onFileSelected($event)">
+        <label class="file-labelPo" for="file-upload">PO Attachment</label>
+        <!-- <input class="file-po" id="file-upload"  type="file" (change)="onPofileSelected($event)"> -->
+        <input type="file"  class="custom-file-uploadPO" (change)="onPofileSelected($event)" >
+        <label  class="file-labelInvoice" for="file-upload2">Invoice Attachment</label>
+        <!-- <input class="file-invoice" id="file-upload2" type="file" (change)="onFileSelected($event)"> -->
+        <input type="file"  class="custom-file-uploadInvoice" (change)="onFileSelected($event)" >
+        
       </div>
       </p-fieldset>
       <!-- <p-calendar [(ngModel)]="selectedDate" [maxDate]="today" readonlyInput="true"></p-calendar> -->
