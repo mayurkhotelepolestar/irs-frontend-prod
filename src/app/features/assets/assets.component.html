@@ -84,12 +84,12 @@
       <app-dynamic-form #form2 [formField]="formArr3" class="form-dynamic" >
       </app-dynamic-form>
       </p-fieldset>
-      <p-fieldset legend="Attachment Details">
+      <p-fieldset legend="Attachment Details" *ngIf="result?.pofilename || result?.invoicefilename">
         <div class="attachement">
-        <button class="download-button" (click)="downloadPdf()">
+          <button class="download-button" *ngIf="result?.pofilename" (click)="downloadFile(result?.pofilename)">
           <i class="fas fa-download"></i> PO Attachment
-        </button>
-          <button class="download-button" (click)="downloadInvoice()">
+          </button>
+          <button class="download-button" *ngIf="result?.invoicefilename" (click)="downloadFile(result?.invoicefilename)">
           <i class="fas fa-download"></i> Invoice Attachment
         </button>
       </div>
@@ -116,6 +116,16 @@
         <app-dynamic-form #form2 [formField]="formArr3" class="form-dynamic" >
         </app-dynamic-form>
       </p-fieldset>
+      <p-fieldset legend="Attachment Details" *ngIf="result?.invoicefilename || result?.pofilename">
+        <div class="attachement">
+        <button class="download-button" *ngIf="result?.pofilename" (click)="downloadFile(result?.pofilename)">
+          <i class="fas fa-download"></i> PO Attachment
+        </button>
+        <button class="download-button" *ngIf="result?.invoicefilename" (click)="downloadFile(result?.invoicefilename)">
+          <i class="fas fa-download"></i> Invoice Attachment
+        </button>
+      </div>
+      </p-fieldset>
     <!-- <app-button class="form-btn" *ngIf="allocationBtn" style="margin-left: 900px !important;" [btnLabel]="'Approve Allocation'" (click)="allocateAssetMaster($event)" ></app-button> 
     <app-button class="form-btn" *ngIf="deAllocationBtn" style="margin-left: 950px !important;" [btnLabel]="'De Allocate'" (click)="Deallocate($event)" ></app-button>  -->
 
@@ -138,16 +148,16 @@
         <app-dynamic-form #form2 [formField]="formArr6" class="form-dynamic" >
         </app-dynamic-form>
       </p-fieldset>
-      <p-fieldset legend="Attachment Details">
+      <p-fieldset legend="Attachment Details" *ngIf="result?.invoicefilename || result?.pofilename">
         <div class="attachement">
        
 
-        <button class="download-button" (click)="downloadPdf()">
+        <button class="download-button" *ngIf="result?.pofilename" (click)="downloadFile(result?.pofilename)">
           <i class="fas fa-download"></i> PO Attachment
         </button>
 
      
-        <button class="download-button" (click)="downloadInvoice()">
+        <button class="download-button" *ngIf="result?.invoicefilename" (click)="downloadFile(result?.invoicefilename)">
           <i class="fas fa-download"></i> Invoice Attachment
         </button>
       </div>
@@ -248,14 +258,14 @@
    
     
   </table>
-  <div class="attachement">
-   <button class="AllocationHistoryPo" (click)="downloadPdf()">
+  <!-- <div class="attachement" *ngIf="result?.pofilename || result?.invoicefilename">
+   <button class="AllocationHistoryPo" *ngIf="result?.pofilename" (click)="downloadFile(result?.pofilename)">
     <i class="fas fa-download"></i> PO Attachment
   </button>
-  <button class="AllocationHistoryPo" (click)="downloadInvoice()">
+  <button class="AllocationHistoryPo" *ngIf="result?.invoicefilename" (click)="downloadFile(result?.invoicefilename)">
     <i class="fas fa-download"></i> Invoice Attachment
   </button>
-</div>
+</div> -->
 </div>
 
 

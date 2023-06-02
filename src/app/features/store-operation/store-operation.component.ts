@@ -3040,4 +3040,9 @@ maxDate: Date;
     }
   }
   
+  downloadFile(filename){
+    this.globalService.downloadFile(filename);
+  }
+
+
 }

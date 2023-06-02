@@ -146,11 +146,22 @@
     <div class="item"><span class="asset">Employee Email   </span> : <span class="laptop">{{searchData.employee_email}} </span></div>
      
  </p-fieldset>
+
+ <p-fieldset legend="Attachment Details" *ngIf="searchData?.invoicefilename || searchData?.pofilename">
+  <div class="attachement">
+  <button class="download-button" *ngIf="searchData?.pofilename" (click)="downloadFile(searchData?.pofilename)">
+    <i class="fas fa-download"></i> PO Attachment
+  </button>
+  <button class="download-button" *ngIf="searchData?.invoicefilename" (click)="downloadFile(searchData?.invoicefilename)">
+    <i class="fas fa-download"></i> Invoice Attachment
+  </button>
+</div>
+</p-fieldset>
  
    
  </div>
 </section>
-      </div>
+</div>
 </div>
 
 <p-dialog class="custom-close" #myDialog [blockScroll]=true [(visible)]="display" *ngIf="display"  [position]="top" [header]="'Add Asset'" [maximizable]="true" [modal]="true" [responsive]="true" 
