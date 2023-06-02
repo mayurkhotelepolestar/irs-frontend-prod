@@ -29,19 +29,19 @@
   <div class="tab-pane fade" id="category" *ngIf="tabIndex==0" role="tabpanel" aria-labelledby="home-tab"
       [ngClass]="{' in active show': tabIndex==0}">
       <app-dynamic-table id="tblNew" class ="users-button" [columns]="allocationColumn" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="allocationDetails"
-(onOperationClick)="onOperationClick($event)" 
+(onOperationClick)="onOperationClick($event)" (onclickableItemClicked)="onClickingCell($event)"
 [isRowWiseActionOptions]="true"  [isFilterRow]="true"></app-dynamic-table>
   </div>
   <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
   [ngClass]="{' in active show': tabIndex==1}">
   <app-dynamic-table  class="master"   *ngIf="tabIndex==1" [columns]="deallocationColumn" [data]="deallocationData"
-       (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions" (onclickableItemClicked)= "onClickingCell($event)"
+       (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions" (onclickableItemClicked)="onClickingCell($event)"
       (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
 </div>
   <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
       [ngClass]="{' in active show': tabIndex==2}">
       <app-dynamic-table  class="master"   *ngIf="tabIndex==2" [columns]="assetMasterColumn" [data]="assetMaster"
-          [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions" (onclickableItemClicked)= "onClickingCell($event)"
+          [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions" (onclickableItemClicked)="onClickingCell($event)"
           (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
   </div>
   <!-- <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"

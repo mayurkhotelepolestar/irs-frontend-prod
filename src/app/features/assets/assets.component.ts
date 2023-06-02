@@ -11,6 +11,7 @@ import { MasterService } from "src/app/core/services/master/master.service";
 import { ExcelService } from "src/app/core/services/excel/excel.service";
 import * as XLSX from "xlsx";
 import { MenuItem } from "primeng/api";
+import { saveAs } from 'file-saver';
 import { AngularEditorConfig } from "@kolkov/angular-editor";
 import {
   MatDialog,
@@ -160,7 +161,24 @@ export class AssetsComponent implements OnInit {
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
-      }, {
+      },
+      {
+        label: "Invoice File",
+        columnKeyLabel: "invoicefilename",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+        isClickable: true 
+      },
+      {
+        label: "PO File",
+        columnKeyLabel: "pofilename",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+        isClickable: true 
+      },
+      {
         label: "Allocated to",
         columnKeyLabel: "allocated_to",
         columnKeyId: "value",
@@ -264,6 +282,22 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
       {
+        label: "Invoice File",
+        columnKeyLabel: "invoicefilename",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+        isClickable: true 
+      },
+      {
+        label: "PO File",
+        columnKeyLabel: "pofilename",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+        isClickable: true 
+      },
+      {
         label: "Allocated To",
         columnKeyLabel: "allocated_to",
         columnKeyId: "value",
@@ -326,6 +360,22 @@ export class AssetsComponent implements OnInit {
       {
         label: "Serial Number",
         columnKeyLabel: "serial_number",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+        isClickable: true 
+      },
+      {
+        label: "Invoice File",
+        columnKeyLabel: "invoicefilename",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+        isClickable: true 
+      },
+      {
+        label: "PO File",
+        columnKeyLabel: "pofilename",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
@@ -1684,7 +1734,7 @@ export class AssetsComponent implements OnInit {
   onClickingCell(event){
    const allocationSerial = event.rowData.serial_number
    console.log(event.rowData , 'eventRowdata' , allocationSerial)
-    if(event && event.column && event.column.columnKeyLabel == 'serial_number'){
+      if(event && event.column && event.column.columnKeyLabel == 'serial_number'){
      
       
       this.approvalsHistory = true;
@@ -1709,8 +1759,11 @@ export class AssetsComponent implements OnInit {
       );
     
       // this.router.navigate([`/procurement/approve-request/${id}/${type}/${status}/${userid}`]);
-    }
-  
+      } else if(event && event.column && event.column.columnKeyLabel == 'invoicefilename'){
+        this.globalService.downloadFile(event.rowData.invoicefilename);
+      } else if(event && event.column && event.column.columnKeyLabel == 'pofilename'){
+        this.globalService.downloadFile(event.rowData.invoicefilename);
+     }
   }
   
   getTableData3(event) {
@@ -2368,4 +2421,5 @@ allocateAssetMaster(e) {
     }
     // this.router.navigate([`/Assets/assets-details`]);
   }
+
 }
