@@ -80,6 +80,7 @@ export class AssetsComponent implements OnInit {
   assetSerialNumber: any;
   @ViewChild('content') content: ElementRef;
   eventData: any;
+  result: any;
   constructor(
     private globalService: GlobalService,
     private router: Router,
@@ -371,7 +372,7 @@ export class AssetsComponent implements OnInit {
         columnKeyLabel: "invoicefilename",
         columnKeyId: "value",
         filterType: "input",
-        filterKey: "name",
+        filterKey: "invoicefilename",
         isClickable: true 
       },
       {
@@ -379,7 +380,7 @@ export class AssetsComponent implements OnInit {
         columnKeyLabel: "pofilename",
         columnKeyId: "value",
         filterType: "input",
-        filterKey: "name",
+        filterKey: "pofilename",
         isClickable: true 
       },
       {
@@ -1763,7 +1764,7 @@ export class AssetsComponent implements OnInit {
       } else if(event && event.column && event.column.columnKeyLabel == 'invoicefilename'){
         this.globalService.downloadFile(event.rowData.invoicefilename);
       } else if(event && event.column && event.column.columnKeyLabel == 'pofilename'){
-        this.globalService.downloadFile(event.rowData.invoicefilename);
+        this.globalService.downloadFile(event.rowData.pofilename);
      }
   }
   
@@ -1958,7 +1959,8 @@ const filteredArray = response.result.map(obj => {
       }
     });
   }
-  downloadPdf() {
+  // downloadPdf() {
+    // this.globalService.downloadFile();
     // console.log(this.eventData, 'eventdatamayur')
     // this.globalService.getRequestWithParams("asset/" + this.serialData).subscribe(
     //   (response: any ,) => {
@@ -1968,7 +1970,8 @@ const filteredArray = response.result.map(obj => {
     //     console.log('Error fetching PDF data:', error);
     //   }
     // );
-  }
+
+  // }
   
   triggerDownload(filePath: string, fileName: string) {
     console.log(filePath , 'filePath')
@@ -1978,25 +1981,25 @@ const filteredArray = response.result.map(obj => {
     link.target = '_blank';
     link.click();
   }
-  downloadInvoice() {
-    this.globalService.getRequestWithParams("asset/" + this.serialData).subscribe(
-      (response: any ,) => {
-        this.invoiceFilePath = response.result.invoicefilepath;
-        this.invoiceFileName = response.result.invoicefilename;
-        this.invoiceDownload(this.invoiceFilePath, this.invoiceFileName);
-      },
-      (error) => {
-        console.log('Error fetching PDF data:', error);
-      }
-    );
-  }
-  invoiceDownload(filePath: string, fileName: string) {
-    const link = document.createElement('a');
-    link.href = filePath;
-    link.download = fileName;
-    link.target = '_blank';
-    link.click();
-  }
+  // downloadInvoice() {
+  //   this.globalService.getRequestWithParams("asset/" + this.serialData).subscribe(
+  //     (response: any ,) => {
+  //       this.invoiceFilePath = response.result.invoicefilepath;
+  //       this.invoiceFileName = response.result.invoicefilename;
+  //       this.invoiceDownload(this.invoiceFilePath, this.invoiceFileName);
+  //     },
+  //     (error) => {
+  //       console.log('Error fetching PDF data:', error);
+  //     }
+  //   );
+  // }
+  // invoiceDownload(filePath: string, fileName: string) {
+  //   const link = document.createElement('a');
+  //   link.href = filePath;
+  //   link.download = fileName;
+  //   link.target = '_blank';
+  //   link.click();
+  // }
   addAllocate(event) {
     console.log(event.rowData , 'eventrow')
     if (this.form && this.form.newForm ) {
@@ -2160,7 +2163,7 @@ allocateAssetMaster(e) {
         this.globalService.getRequestWithParams("asset/" + this.serialData).subscribe(
           (response: any ,) => {
             console.log(response, "mayur");
-         
+            this.result = response.result;
             console.log(response.result , 'responseData');
             if(response.result.warranty_type == "Manufacturer") {
               console.log('vendorio')
@@ -2233,6 +2236,7 @@ allocateAssetMaster(e) {
         this.globalService.getRequestWithParams("asset/" + this.serialData ).subscribe(
           (response: any ,) => {
             console.log(response, "mayur23432");
+            this.result = response.result;
             if(response.result.warranty_type == "Manufacturer") {
               console.log('vendorio')
               this.formArr2[
@@ -2314,7 +2318,7 @@ allocateAssetMaster(e) {
         (response: any) => {
        
       
-           
+          this.result = response.result;
        
           
           console.log(response, "mayur1234567" , response.result[0]);
@@ -2337,7 +2341,7 @@ allocateAssetMaster(e) {
       this.globalService
         .getRequestWithParams("asset/" + this.serialData).subscribe(
           (response: any) => {
-         
+            this.result = response.result;
            if(response.result.warranty_type == "Manufacturer") {
             console.log('vendorio')
             this.formArr5[
@@ -2412,6 +2416,11 @@ allocateAssetMaster(e) {
       this.display = true;
     }
     // this.router.navigate([`/Assets/assets-details`]);
+  }
+
+
+  downloadFile(filename){
+    this.globalService.downloadFile(filename);
   }
 
 }
