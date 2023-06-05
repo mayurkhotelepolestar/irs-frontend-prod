@@ -165,6 +165,14 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
       {
+        label: "Installation Report",
+        columnKeyLabel: "pofilename",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+        isClickable: true 
+      },
+      {
         label: "Invoice",
         columnKeyLabel: "invoicefilename",
         columnKeyId: "value",
@@ -172,14 +180,7 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
         isClickable: true 
       },
-      {
-        label: "PO",
-        columnKeyLabel: "pofilename",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-        isClickable: true 
-      },
+      
       {
         label: "Allocated to",
         columnKeyLabel: "allocated_to",
@@ -284,6 +285,14 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
       {
+        label: "Installation Report",
+        columnKeyLabel: "pofilename",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+        isClickable: true 
+      },
+      {
         label: "Invoice",
         columnKeyLabel: "invoicefilename",
         columnKeyId: "value",
@@ -291,14 +300,7 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
         isClickable: true 
       },
-      {
-        label: "PO",
-        columnKeyLabel: "pofilename",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-        isClickable: true 
-      },
+     
       {
         label: "Allocated To",
         columnKeyLabel: "allocated_to",
@@ -367,22 +369,7 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
         isClickable: true 
       },
-      {
-        label: "Invoice",
-        columnKeyLabel: "invoicefilename",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "invoicefilename",
-        isClickable: true 
-      },
-      {
-        label: "PO",
-        columnKeyLabel: "pofilename",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "pofilename",
-        isClickable: true 
-      },
+
       {
         label: " Asset Type",
         columnKeyLabel: "type",
@@ -605,6 +592,23 @@ export class AssetsComponent implements OnInit {
         filterType: "input",
         filterKey: "name",
       },
+      {
+        label: "Installation Report",
+        columnKeyLabel: "pofilename",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "pofilename",
+        isClickable: true 
+      },
+      {
+        label: "Invoice",
+        columnKeyLabel: "invoicefilename",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "invoicefilename",
+        isClickable: true 
+      },
+     
      
     ];
     this.retiredColumn = [

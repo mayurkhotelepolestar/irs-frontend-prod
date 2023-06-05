@@ -87,10 +87,10 @@
       <p-fieldset legend="Attachment Details" *ngIf="result?.pofilename || result?.invoicefilename">
         <div class="attachement">
           <button class="download-button" *ngIf="result?.pofilename" (click)="downloadFile(result?.pofilename)">
-          <i class="fas fa-download"></i> PO Attachment
+          <i class="fas fa-download"></i> Installation Report
           </button>
-          <button class="download-button" *ngIf="result?.invoicefilename" (click)="downloadFile(result?.invoicefilename)">
-          <i class="fas fa-download"></i> Invoice Attachment
+          <button class="download-button1" *ngIf="result?.invoicefilename" (click)="downloadFile(result?.invoicefilename)">
+          <i class="fas fa-download"></i> Invoice
         </button>
       </div>
       </p-fieldset>
@@ -119,10 +119,10 @@
       <p-fieldset legend="Attachment Details" *ngIf="result?.invoicefilename || result?.pofilename">
         <div class="attachement">
         <button class="download-button" *ngIf="result?.pofilename" (click)="downloadFile(result?.pofilename)">
-          <i class="fas fa-download"></i> PO Attachment
+          <i class="fas fa-download"></i> Installation Report
         </button>
-        <button class="download-button" *ngIf="result?.invoicefilename" (click)="downloadFile(result?.invoicefilename)">
-          <i class="fas fa-download"></i> Invoice Attachment
+        <button class="download-button1" *ngIf="result?.invoicefilename" (click)="downloadFile(result?.invoicefilename)">
+          <i class="fas fa-download"></i> Invoice
         </button>
       </div>
       </p-fieldset>
@@ -153,12 +153,12 @@
        
 
         <button class="download-button" *ngIf="result?.pofilename" (click)="downloadFile(result?.pofilename)">
-          <i class="fas fa-download"></i> PO Attachment
+          <i class="fas fa-download"></i> Installation Report
         </button>
 
      
-        <button class="download-button" *ngIf="result?.invoicefilename" (click)="downloadFile(result?.invoicefilename)">
-          <i class="fas fa-download"></i> Invoice Attachment
+        <button class="download-button1" *ngIf="result?.invoicefilename" (click)="downloadFile(result?.invoicefilename)">
+          <i class="fas fa-download"></i> Invoice
         </button>
       </div>
       </p-fieldset>

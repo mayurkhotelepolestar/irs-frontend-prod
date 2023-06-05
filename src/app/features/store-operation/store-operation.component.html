@@ -150,10 +150,10 @@
  <p-fieldset legend="Attachment Details" *ngIf="searchData?.invoicefilename || searchData?.pofilename">
   <div class="attachement">
   <button class="download-button" *ngIf="searchData?.pofilename" (click)="downloadFile(searchData?.pofilename)">
-    <i class="fas fa-download"></i> PO Attachment
+    <i class="fas fa-download"></i>Installation Report
   </button>
-  <button class="download-button" *ngIf="searchData?.invoicefilename" (click)="downloadFile(searchData?.invoicefilename)">
-    <i class="fas fa-download"></i> Invoice Attachment
+  <button class="download-button1" *ngIf="searchData?.invoicefilename" (click)="downloadFile(searchData?.invoicefilename)">
+    <i class="fas fa-download"></i> Invoice
   </button>
 </div>
 </p-fieldset>
@@ -203,10 +203,10 @@
 
       <p-fieldset legend="Attachment Details">
         <div class="attachement">
-        <label class="file-labelPo" for="file-upload">PO Attachment</label>
+        <label class="file-labelPo" for="file-upload">Installation Report</label>
         <!-- <input class="file-po" id="file-upload"  type="file" (change)="onPofileSelected($event)"> -->
         <input type="file"  class="custom-file-uploadPO" (change)="onPofileSelected($event)" >
-        <label  class="file-labelInvoice" for="file-upload2">Invoice Attachment</label>
+        <label  class="file-labelInvoice" for="file-upload2">Invoice</label>
         <!-- <input class="file-invoice" id="file-upload2" type="file" (change)="onFileSelected($event)"> -->
         <input type="file"  class="custom-file-uploadInvoice" (change)="onFileSelected($event)" >
         
