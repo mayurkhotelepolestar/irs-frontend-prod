@@ -157,7 +157,6 @@ export class AssetsComponent implements OnInit {
       //   filterType: 'input',
       //   filterKey: 'name',
       // },
-      
       {
         label: "Serial Number",
         columnKeyLabel: "serial_number",
