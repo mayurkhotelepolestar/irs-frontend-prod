@@ -26,7 +26,7 @@ export class AuthInterceptor implements HttpInterceptor {
                  }
              }
             requestOptions.headers = req.headers.append('Authorization', this.cookieService.get(token))
-            .append('x-subdomain', this.xSubdomain)
+            .set('x-subdomain', this.xSubdomain)
          
         }        
         let copiedReq = req.clone(requestOptions)
