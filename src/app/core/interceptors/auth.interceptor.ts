@@ -11,7 +11,7 @@ import { environment } from "src/environments/environment";
 export class AuthInterceptor implements HttpInterceptor {
     xSubdomain:any;
     constructor(private authService: AuthService,private cookieService:CookieService){
-        this.xSubdomain = environment.apiUrl.split('.').slice(0, -2).join('.').slice(environment.apiUrl.indexOf(':') + 3)
+        this.xSubdomain = 'approvalsqa.dlf.in'
     }
 
     intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
@@ -26,7 +26,7 @@ export class AuthInterceptor implements HttpInterceptor {
                  }
              }
             requestOptions.headers = req.headers.append('Authorization', this.cookieService.get(token))
-            .append('x-subdomain', this.xSubdomain)
+            .set('x-subdomain', this.xSubdomain)
          
         }        
         let copiedReq = req.clone(requestOptions)
