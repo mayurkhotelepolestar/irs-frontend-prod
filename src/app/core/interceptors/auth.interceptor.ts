@@ -11,7 +11,7 @@ import { environment } from "src/environments/environment";
 export class AuthInterceptor implements HttpInterceptor {
     xSubdomain:any;
     constructor(private authService: AuthService,private cookieService:CookieService){
-        this.xSubdomain = 'approvalsqa.dlf.in'
+        this.xSubdomain = 'approvals.dlf.in'
     }
 
     intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
