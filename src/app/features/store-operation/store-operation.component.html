@@ -363,11 +363,15 @@
       <div class="attachement">
         <button class="download-buttonEdit" *ngIf="result?.pofilename" (click)="downloadFile(result?.pofilename)">
         <i class="fas fa-download" ></i> {{result.pofilename}}
+       
         </button>
+        <i class="fas fa-trash" (click)="deletePOFile()"></i>
         <input type="file" style="width: 80px !important; margin-right: 8px;"  (change)="onPofileSelected($event)" >
         <button class="download-buttonEdit" *ngIf="result?.invoicefilename" (click)="downloadFile(result?.invoicefilename)">
         <i class="fas fa-download"></i> {{result.invoicefilename}}
+       
       </button>
+      <i class="fas fa-trash" (click)="deleteInvoiceFile()"></i>
       <input type="file" style="width: 80px !important; margin-right: 8px;"  (change)="onFileSelected($event)"  >
     </div>
    

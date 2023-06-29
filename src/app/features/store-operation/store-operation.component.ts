@@ -2943,18 +2943,20 @@ maxDate: Date;
   }}
   onPofileSelected(event: any) {
     this.PoFile = event.target.files[0] ;
-  
+     
+    this.result.pofilename = this.PoFile.name;
     console.log(this.PoFile, 'selectedFile')
    }
    async onFileSelected (event : any) {
     this.selectedFile = event.target.files[0] ;
+    this.result.invoicefilename = this.selectedFile.name;
     console.log(this.selectedFile , 'selectFile')
     await this.addAsset(event);
    }
 
    async addAsset(e) {
    
-      this.assetDetails = this.form.newForm && this.form.newForm.value;
+      // this.assetDetails = this.form.newForm && this.form.newForm.value;
      console.log ( this.selectedSuggestion , 'orderdata' )
       if ( this.form.newForm.valid && this.form1.newForm.valid && this.form2.newForm.valid ) {
       const asset1 = this.form.newForm.value;
@@ -3021,7 +3023,10 @@ saveEditAsset(e) {
     const asset2 = this.form11.newForm.value;
     const asset3 = this.form12.newForm.value;
      asset3.allocated_to = asset3.allocated_to.split('(')[0].trim();
-  
+     if (this.PoFile == null || this.selectedFile == null) {
+      this.result.pofilename && (asset3.pofilename = this.result.pofilepath);
+      this.result.invoicefilename && (asset3.invoicefilename = this.result.invoicefilename);
+    }
   
 
     let obj = {
@@ -3053,6 +3058,7 @@ saveEditAsset(e) {
               this.display = false
               this.editableAsset = false
               this.getTableDataAsset();
+
               //  this.router.navigate([`/po/`]);
               // window.location.reload();
         this.singleAddAsset = []
@@ -3073,6 +3079,13 @@ saveEditAsset(e) {
     //     "Please fill mandatory details "
     //   );
     // }
+}
+deletePOFile() {
+  
+}
+
+deleteInvoiceFile() {
+  
 }
   allocateAsset(e) {
     if (this.form6.newForm.valid) {
