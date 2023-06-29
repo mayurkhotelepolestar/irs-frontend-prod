@@ -2973,7 +2973,7 @@ maxDate: Date;
        
         };
         const formData = new FormData()
-        formData.set('obj' , JSON.stringify(obj) )
+        formData.set('obj' , JSON.stringify(obj))
          formData.set('pofile' , this.PoFile )
         formData.set('invoicefile' , this.selectedFile)
       this.apihitting = true;
@@ -3034,15 +3034,15 @@ saveEditAsset(e) {
       };
       const formData = new FormData()
       formData.set('obj' , JSON.stringify(obj) )
-        formData.set('pofile' , this.PoFile )
-       formData.set('invoicefile' , this.selectedFile)
+      this.PoFile &&  formData.set('pofile' , this.PoFile )
+      this.selectedFile && formData.set('invoicefile' , this.selectedFile)
     this.apihitting = true;
     this.sweetAlert
       .confirm(`Are you sure you want to Send this request?`)
       .then((value) => {
         // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
         this.globalService
-          .putRequest("asset/" + this.selectedSuggestion , formData)
+            .postRequest("asset/update/" + this.selectedSuggestion , formData)
           .subscribe((response: any) => {
             if (response && response.sc == 1) {
               this.apihitting = false;
