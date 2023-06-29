@@ -27,12 +27,13 @@
  <button class="buttonAddAsset" (click)="addNewAsset()">Add Asset</button>
  <button class="buttonTemp" (click)="downloadTemplate()">Download Template</button>
  <button class="buttonDownload"  (click)="bulkImport()">Create Bulk Asset</button>
- <button *ngIf="editBtn" class="buttonEdit"  (click)="editAsset()">Edit Asset</button>
+ <!-- <button *ngIf="editBtn" class="buttonEdit"  (click)="editAsset()">Edit Asset</button> -->
 
 <div class="containerEdit">
   <input style="width: 300px; margin-left: 650px;" type="text" id="search" name="search" class="form-control" autocomplete="off" (keyup)="getSuggestionsAsset($event.target.value)" (blur)="hideSuggestionsAsset()">
   <div class="custom-btn-btm" style="text-align: left;margin-bottom: 1%; margin-top: -2px; margin-left: 50px;">
   <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: -30px; margin-top: 5px !important;" type="button"  [disabled]="!selectedSuggestion" (click)="apihitting?'':getTableDataAsset();" class="main-btn" >  <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Search'}} </button>
+  <button  *ngIf="editBtn" style="background: #007bff; margin-left: 5px; margin-top: 5px !important;" type="button"   (click)="editAsset();" class="main-btn" >Edit Asset </button>
 </div>
 
 <div class="suggestionsEdit" *ngIf="showSuggestions">

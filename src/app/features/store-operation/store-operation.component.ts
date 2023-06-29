@@ -1647,7 +1647,7 @@ maxDate: Date;
           label: "Serial Number",
           placeholder: "Serial Number",
           control_name: "serial_number",
-          inputType: "input",
+          inputType: "unEditable",
           validations: [Validators.required],
           field_width: "col-md-3",
         },
@@ -3052,6 +3052,7 @@ saveEditAsset(e) {
               );
               this.display = false
               this.editableAsset = false
+              this.getTableDataAsset();
               //  this.router.navigate([`/po/`]);
               // window.location.reload();
         this.singleAddAsset = []
