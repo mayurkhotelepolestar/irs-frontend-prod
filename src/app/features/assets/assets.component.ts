@@ -1754,8 +1754,6 @@ export class AssetsComponent implements OnInit {
             item.allocated_since = item.allocated_since && moment(item.allocated_since).format("YYYY-MM-DD");
             item.allocated_till = item.allocated_till && moment(item.allocated_till).format("YYYY-MM-DD");
             item.allocation_approved_at = item.allocation_approved_at && moment(item.allocation_approved_at ).format("YYYY-MM-DD");
-          
-   
            } )
             this.ApprovalData = response.result;
          

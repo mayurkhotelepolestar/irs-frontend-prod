@@ -222,7 +222,7 @@ export class SweetAlertService {
       showCancelButton: true,
       showCloseButton: false,
       customClass: {
-        content: 'blockAlertCls',
+      content: 'blockAlertCls',
       },
       showConfirmButton: showConfirmButton,
       // html:'<button id="logout" class="btn btn-warning">' +
