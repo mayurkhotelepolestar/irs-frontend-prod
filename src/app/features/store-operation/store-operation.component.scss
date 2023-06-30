@@ -8,7 +8,7 @@
   color: #222;
 }
 ::ng-deep.sectionexcel {
-  width: 600px;
+  width: 550px;
   height: 300px;
   display: flex;
   margin: 30px auto;
@@ -240,8 +240,19 @@
   .custome-table table tbody tr td span{
     display: block;
   }
-
-  
+  .delete-icon-clicked {
+    margin-top: 10px;
+   margin-right: 100px !important;
+   
+  width: 500px !important;
+  }
+  .delete-invoiceClicked {
+    margin-left: -10px !important;
+  }
+  .Heading {
+    
+    margin-left: -65px !important;
+  }
   .custome-table table tbody tr td input {
     width: 50%;
     margin: auto;
@@ -402,9 +413,10 @@
   display: flex;
 }
 .sectionEdit {
-  flex: 1;
+  flex: 6;
   margin-top: 35px;
   margin-left: 20px;
+  width: 10px !important;
 }
 .buttonEdit:hover {
 	background-color: #333;
@@ -831,7 +843,7 @@ button.mat-raised-button ::ng-deep .mat-button-wrapper {
   border: 1px solid #ccc;
   border-top: none;
   width: 190px;
-  margin-left: 650px;
+  margin-left: 500px;
  
 }
 .suggestionsEdit ul {

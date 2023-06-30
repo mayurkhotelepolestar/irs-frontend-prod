@@ -42,7 +42,9 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   selectedItem: any;
 
   suggestions1: any[];
-
+  isDeleteIconClicked = false;
+  isDeleteInvoiceClicked = false ;
+  isClickFile = false;
   showBtn : boolean  = false;
   editBtn : boolean  = false;
   deallocated : boolean = false;
@@ -2742,7 +2744,8 @@ maxDate: Date;
       // Handle the file selection and further processing
     }
     editAsset() {
-     
+     this.isDeleteInvoiceClicked= false;
+     this.isDeleteIconClicked = false;
      this.editableAsset = true ;
      let obj = this.selectedSuggestion
      this.showData = false ;
@@ -2942,12 +2945,15 @@ maxDate: Date;
     this.form9.isFormInvalid = true;
   }}
   onPofileSelected(event: any) {
+    this.isClickFile= true;
+    this.isDeleteInvoiceClicked = false;
     this.PoFile = event.target.files[0] ;
-     
+     this.isDeleteIconClicked = false ;
     this.result.pofilename = this.PoFile.name;
     console.log(this.PoFile, 'selectedFile')
    }
    async onFileSelected (event : any) {
+    this.isDeleteInvoiceClicked = false;
     this.selectedFile = event.target.files[0] ;
     this.result.invoicefilename = this.selectedFile.name;
     console.log(this.selectedFile , 'selectFile')
@@ -3037,6 +3043,17 @@ saveEditAsset(e) {
       // order_id : this.selectedSuggestion,
      
       };
+      if(!this.PoFile || !this.selectedFile){
+
+        obj['invoicefilename'] = this.patchData['invoicefilename'];
+
+        obj['invoicefilepath'] = this.patchData['invoicefilepath'];
+
+        obj['pofilename'] = this.patchData['pofilename'];
+
+        obj['pofilepath'] = this.patchData['pofilepath'];
+
+      }
       const formData = new FormData()
       formData.set('obj' , JSON.stringify(obj) )
       this.PoFile &&  formData.set('pofile' , this.PoFile )
@@ -3081,11 +3098,15 @@ saveEditAsset(e) {
     // }
 }
 deletePOFile() {
-  
+  this.isDeleteIconClicked = true ;
+  delete this.result.pofilename;
+  delete this.result.pofilepath;
 }
 
 deleteInvoiceFile() {
-  
+  this.isDeleteInvoiceClicked = true ;
+  delete this.result.invoicefilename;
+  delete this.result.invoicefilepath;
 }
   allocateAsset(e) {
     if (this.form6.newForm.valid) {
