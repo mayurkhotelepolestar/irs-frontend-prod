@@ -1,8 +1,10 @@
 import {
   Component, OnInit, ViewChild, AfterViewInit, OnChanges,
-  ApplicationRef , ChangeDetectorRef
+  ApplicationRef , ChangeDetectorRef, ElementRef
 } from "@angular/core";
 import * as moment from "moment";
+import { NgZone } from '@angular/core';
+
 import { CompleterData, CompleterService } from 'ng2-completer';
 import { Dialog } from "primeng/dialog";
 import { GlobalService } from "src/app/core/services/global/global.service";
@@ -36,18 +38,24 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   display: boolean;
   items1: any[];
   PoFile: File;
+  allocationDetails: any;
+  serialData: any;
   selectedFile: File;
   selectedItem: any;
-
+  allocationColumn: any[];
   suggestions1: any[];
-
+  isDeleteIconClicked = false;
+  isDeleteInvoiceClicked = false ;
+  isClickFile = false;
   showBtn : boolean  = false;
+  editBtn : boolean  = false;
   deallocated : boolean = false;
   showMessage : boolean = false;
   showData : boolean ;
   deallocation: boolean;
   approvalsHistory : boolean ;
   allocationForm: boolean;
+  editableAsset : boolean ;
   showSearchData : boolean ;
   fileToUpload: File = null;
   view: boolean;
@@ -69,10 +77,13 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   formArr7: any = [];
   formArr8: any = [];
   formArr9: any = [];
-
+  formArr10: any = [];
+  formArr11: any = [];
+  formArr12: any = [];
   minDate: Date;
 maxDate: Date;
   suggestions: any[] = [];
+  editablesuggestions: any[] = [];
   suggestionsOrder: any[] = [];
   orderIds: any[] = [];
   excelDataNew = [];
@@ -84,6 +95,7 @@ maxDate: Date;
   deallocationList: any = [];
   // actionOptions=[{ icon: 'far fa-eye', label: 'Deallocate',color:'rgb(121, 172, 228)'}];
   assetDetails: any = [];
+  editAssetDetails: any = [];
   edit: boolean;
   assetDetailsone: any = [];
   showSuggestions = false;
@@ -105,8 +117,12 @@ maxDate: Date;
   @ViewChild("form7") form7;
   @ViewChild("form8") form8;
   @ViewChild("form9") form9;
+  @ViewChild("form10") form10;
+  @ViewChild("form11") form11;
+  @ViewChild("form12") form12;
   @ViewChild('myDialog', { static: false }) dialog: Dialog;
   @ViewChild("dropdownForm") dropdownForm;
+  @ViewChild('fileInput') fileInputRef!: ElementRef<HTMLInputElement>
   assetListdetails: any;
   inventaryListdetails: any;
   deallocationListdetails: {};
@@ -125,23 +141,27 @@ maxDate: Date;
   serialNumber: any;
   bulkExcelData: any = [] ;
   searchData: any ;
+  editableData : any ;
   items = [];
   selectedSuggestion: any;
+  editedSuggestion: any;
   searchSerialData: HTMLInputElement;
   purchaseDate: any;
   eolDate: any;
   insuredFromDate: any;
   insuredbyDate: any;
   allocatedtillDate: any;
+  result: any;
   constructor(
     private globalService: GlobalService,
-    private toaster: ToasterService, private masterService: MasterService,
+    private toaster: ToasterService, private masterService: MasterService,private ngZone: NgZone ,
     private sweetAlert: SweetAlertService , private http : HttpClient  , private appRef: ApplicationRef ,private cdr: ChangeDetectorRef ,private completerService: CompleterService
   ) {
    
   
     
     this.getColumns();
+    this.getTableData(event);
     if (this.tabIndex == 2) {
     
         this.cdr.detectChanges();
@@ -208,6 +228,17 @@ maxDate: Date;
     });
   }
   }
+  getSuggestionsAsset(input: string) {
+    this.showData = false;
+    this.editedSuggestion = input
+    if (input.length >= 1) {
+  this.globalService.getRequest(`asset?startsWith=${input} `).subscribe( (response: any) => {
+    this.showSuggestions = true;
+    this.editablesuggestions = response.result;
+    console.log(this.suggestions , 'suggestion')
+  });
+}
+}
 
   getSuggestionsOrder(input: string) {
     this.selectedSuggestion = input
@@ -227,6 +258,16 @@ maxDate: Date;
     
     console.log('Selected suggestion', suggestion);
   }
+  onSuggestionAsset(editSuggestion: any) {
+    this.selectedSuggestion = editSuggestion;
+    console.log('Selected suggestion', editSuggestion);
+    const input = document.getElementById('search') as HTMLInputElement;
+    input.value = editSuggestion;
+    
+    this.showSuggestions = false;
+    
+    console.log('Selected suggestion', editSuggestion);
+  }
   onSuggestionSelectedOrder(suggestion: any) {
     this.selectedSuggestion = suggestion;
 
@@ -241,6 +282,9 @@ maxDate: Date;
     this.suggestions1 = [...Array(10).keys()].map(item => event.query + '-' + item);
 }
   hideSuggestions() {
+    this.showSuggestions = false;
+  }
+  hideSuggestionsAsset() {
     this.showSuggestions = false;
   }
   onSaveClick() {
@@ -514,6 +558,126 @@ maxDate: Date;
   //   )
   // }
   getColumns() {
+    this.allocationColumn = [
+      // {
+      //   label: 'Employee ID',
+      //   columnKeyLabel: 'empid',
+      //   columnKeyId: 'value',
+      //   filterType: 'input',
+      //   filterKey: 'name',
+      // },
+      {
+        label: "Serial Number",
+        columnKeyLabel: "serial_number",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      // {
+      //   label: "Installation Report",
+      //   columnKeyLabel: "pofilename",
+      //   columnKeyId: "value",
+      //   filterType: "input",
+      //   filterKey: "name",
+      //   isClickable: true 
+      // },
+      // {
+      //   label: "Invoice",
+      //   columnKeyLabel: "invoicefilename",
+      //   columnKeyId: "value",
+      //   filterType: "input",
+      //   filterKey: "name",
+      //   isClickable: true 
+      // },
+      
+      {
+        label: "Allocated to",
+        columnKeyLabel: "allocated_to",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Asset Name",
+        columnKeyLabel: "name",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Type",
+        columnKeyLabel: "type",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      
+    
+      {
+        label: "Manufacturer",
+        columnKeyLabel: "manufacturer",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Model Number",
+        columnKeyLabel: "model_number",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Purchase Date",
+        columnKeyLabel: "purchase_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Insured By",
+        columnKeyLabel: "insured_by",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Order Id",
+        columnKeyLabel: "order_id",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Insured From",
+        columnKeyLabel: "insured_from",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Insured To",
+        columnKeyLabel: "insured_to",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Warrany exp date",
+        columnKeyLabel: "warranty_expiry_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "End of Life",
+        columnKeyLabel: "eol_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+     
+    ];
     this.assetList = [
       {
         label: "Asset Name",
@@ -1594,6 +1758,381 @@ maxDate: Date;
         },
       ]);
 
+      (this.formArr10 = [
+        // {
+        //   label: 'Employee ID',
+        //   placeholder: 'Employee ID',
+        //   control_name: 'empid',
+        //   inputType: 'input',
+        //   initial_value: null,
+        //   validations: [Validators.required, Validators.maxLength(100)],
+        //   field_width: 'col-md-3'
+        // },
+        {
+          label: "Serial Number",
+          placeholder: "Serial Number",
+          control_name: "serial_number",
+          inputType: "unEditable",
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Asset Name",
+          placeholder: "Asset Name",
+          control_name: "name",
+          inputType: "single-select",
+          options: [
+            { label: "Device", value: "Device" },
+            
+          ],
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Asset Type",
+          placeholder: "Asset Type",
+          control_name: "type",
+          inputType: "single-select",
+          options: [
+          { label: "Laptop", value: "Laptop" },
+          { label: "Desktop", value: "Desktop" },
+          { label: "Printer", value: "Printer" },
+          { label: "Scanner", value: "Scanner" },
+          { label: "Monitor", value: "Monitor" },
+          { label: "Tab", value: "Tab" },
+  
+          ] ,
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+  
+        {
+          label: "Manufacturer",
+          placeholder: "Manufacturer",
+          control_name: "manufacturer",
+          inputType: "single-select",
+          options: [
+            { label: "IBM", value: "IBM" },
+            { label: "HP", value: "HP" },
+            { label: "DELL", value: "DELL" },
+            { label: "Lenovo", value: "Lenovo" },
+            { label: "Kodak", value: "Kodak" },
+            { label: "HCL", value: "HCL" },
+            { label: "Canon", value: "Canon" },
+            { label: "DJ", value: "DJ" },
+            { label: "SAMSUNG", value: "SAMSUNG" },
+            { label: "Microsoft", value: "Microsoft" },
+            { label: "Assemballed", value: "Assemballed" },
+            ] ,
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Model Number",
+          placeholder: "Model Number",
+          control_name: "model_number",
+          inputType: "input",
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Processor",
+          placeholder: "Processer",
+          control_name: "processor_printer",
+          inputType: "input",
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "RAM",
+          placeholder: "Ram",
+          control_name: "ram",
+          inputType: "input",
+         
+          field_width: "col-md-3",
+        },
+        {
+          label: "Hard Disk",
+          placeholder: "Ram",
+          control_name: "hard_disk",
+          inputType: "input",
+         
+          field_width: "col-md-3",
+        },
+        {
+          label: "Key Confuguration",
+          placeholder: "Key Configuration",
+          control_name: "configs",
+          inputType: "input",
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+  
+        {
+          label: "Date of Purchase",
+          placeholder: "Purchase date",
+          control_name: "purchase_date",
+          inputType: "datepicker",
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+  
+        {
+          label: "Working Status",
+          placeholder: "Level",
+          control_name: "working_status",
+          inputType: "single-select",
+          options: [
+            { label: "Working", value: "Working" },
+            { label: "Not Working", value: "Not Working" },
+          ],
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+  
+        {
+          label: "End of Life Date",
+          placeholder: "End of life date",
+          control_name: "eol_date",
+          inputType: "datepicker",
+        
+  
+          field_width: "col-md-3",
+        },
+  
+        {
+          label: "Residue Value",
+          placeholder: "Level",
+          control_name: "residue_value",
+          inputType: "input",
+  
+         
+          field_width: "col-md-3",
+        },
+  
+        {
+          label: "Purchase Type",
+          placeholder: "Level",
+          control_name: "purchase_type",
+          inputType: "single-select",
+          options: [
+            { label: "Owned", value: "Owned" },
+            { label: "Lease", value: "Leased" },
+            { label: "Rental", value: "Rental" },
+            { label: "Subscription", value: "Subscription" },
+          ],
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Insured By",
+          placeholder: "Level",
+          control_name: "insured_by",
+          inputType: "input",
+         
+          field_width: "col-md-3",
+        },
+        {
+          label: "Insured From",
+          placeholder: "Role",
+          control_name: "insured_from",
+          inputType: "datepicker",
+        
+          field_width: "col-md-3",
+        },
+        {
+          label: "Insured to",
+          placeholder: "Level",
+          control_name: "insured_to",
+          inputType: "datepicker",
+         
+          field_width: "col-md-3",
+        },
+      ]),
+        (this.formArr11 = [
+          {
+            label: "Supplier Name",
+            placeholder: "Name",
+            control_name: "supplier_name",
+            inputType: "single-select",
+            options: [],
+            validations: [Validators.required, Validators.maxLength(100)],
+            field_width: "col-md-3",
+          },
+          {
+            label: "Waranty Type",
+            placeholder: "Name",
+            control_name: "warranty_type",
+            inputType: "single-select",
+  
+            options: [
+              { label: "AMC", value: "AMC" },
+              { label: "Manufacturer", value: "Manufacturer" },
+            ],
+             validations: [Validators.required, Validators.maxLength(100)],
+            field_width: "col-md-3",
+          },
+          {
+            label: "AMC vendor",
+            placeholder: "Name",
+            control_name: "amc_vendor",
+            inputType: "input",
+            hideField: false,
+            // validations: [Validators.required, Validators.maxLength(100)],
+            field_width: "col-md-3",
+          },
+          {
+            label: "Warranty Expiry date",
+            placeholder: "Name",
+            control_name: "warranty_expiry_date",
+            inputType: "datepicker",
+  
+            // validations: [Validators.required, Validators.maxLength(100)],
+            field_width: "col-md-3",
+          },
+  
+          {
+            label: "Order ID",
+            placeholder: "Name",
+            control_name: "order_id",
+            inputType: "input",
+  
+            // validations: [Validators.required, Validators.maxLength(100)],
+            field_width: "col-md-3",
+          }
+        ]),
+        (this.formArr12 = [
+          // {
+          //   label: 'Employee ID',
+          //   placeholder: 'Employee ID',
+          //   control_name: 'empid',
+          //   inputType: 'input',
+          //   initial_value: null,
+          //   validations: [Validators.required, Validators.maxLength(100)],
+          //   field_width: 'col-md-3'
+          // },
+          {
+            label: "Allocated to",
+            placeholder: "Allocated to",
+            control_name: "allocated_to",
+            inputType: "single-select",
+            options: [],
+            validations: [Validators.required],
+            field_width: "col-md-3",
+          },
+          {
+            label: "Employee Id",
+            placeholder: "Employee ID",
+            control_name: "employee_id",
+            inputType: "input",
+          
+         
+            field_width: "col-md-3",
+          },
+          {
+            label: "User email Id",
+            placeholder: "Email",
+            control_name: "employee_email",
+            inputType: 'input',
+            
+            validations: [Validators.required],
+            field_width: "col-md-3",
+          },
+          {
+            label: 'Company',
+            placeholder: 'Company',
+            control_name: 'company',
+            inputType: 'single-select',
+            options : [] ,
+            validations: [Validators.required],
+            field_width: 'col-md-3'
+          },
+  
+          {
+            label: "Deparment",
+            placeholder: "Level",
+            control_name: "department",
+            inputType: "input",
+  
+            validations: [
+              Validators.required,
+              Validators.min(1),
+              Validators.max(10),
+            ],
+            field_width: "col-md-3",
+          },
+  
+          {
+            label: "Allocation type",
+            placeholder: "Level",
+            control_name: "allocation_type",
+            inputType: "single-select",
+            options: [
+              { label: "Self", value: "Self" },
+              { label: "Outsourced", value: "Outsourced" },
+            ],
+            validations: [
+              Validators.required,
+              Validators.min(1),
+              Validators.max(10),
+            ],
+            field_width: "col-md-3",
+          },
+  
+          {
+            label: "Outsourced Resourse",
+            placeholder: "Level",
+            control_name: "outsourced_resource",
+            inputType: "input",
+  
+            field_width: "col-md-3",
+          },
+  
+          {
+            label: "Allocated Since",
+            placeholder: "Role",
+            control_name: "allocated_since",
+            inputType: "datepicker",
+            initial_value:new Date(moment().format('YYYY-MM-DD hh:mm')),
+            validations: [Validators.required],
+            field_width: "col-md-3",
+          },
+         
+          {
+            label: "Asset Location",
+            placeholder: "Level",
+            control_name: "asset_location",
+            inputType: "single-select",
+            options : [ ] ,
+            validations: [
+              Validators.required,
+              Validators.min(1),
+             
+            ],
+            field_width: "col-md-3",
+          },
+  
+          {
+            label: "Main location",
+            placeholder: "Level",
+            control_name: "main_location",
+            inputType: "input",
+  
+         
+            field_width: "col-md-3",
+          },
+  
+          {
+            label: "Sub Location",
+            placeholder: "Level",
+            control_name: "sub_location",
+            inputType: "input",
+  
+        
+            field_width: "col-md-3",
+          },
+        ]);
+
       (this.formArr7 = [
         // {
         //   label: 'Employee ID',
@@ -2095,7 +2634,59 @@ maxDate: Date;
       };
     }
   }
+  getTableData(event) {
+    return new Promise((resolve, reject) => {
+      this.globalService.getRequestWithParams("asset" , { type : 'approve_allocation'}).subscribe(
+        (response: any) => {
+          console.log(response, "mayur");
+          if (
+            response &&
+            response.sc == 1 &&
+            response.result 
+          
+          ) {
+            _.each(response.result, (item) => {
+              item["typename"] = item.type == 1 ? "Standard" : "Non-Standard";
+              item.header_id = item.id;
+              item.created_at =
+                item.created_at && moment(item.created_at).format("DD-MM-YYYY");
+              // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
+              // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+              // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
+              item.approvar_level_id == 7 ||
+              item.approvar_level_id == 8 ||
+              item.approvar_level_id == 9
+                ? (item.isColorYellow = 1)
+                : (item.isColorBlocked = 0);
+              item.actionOptions = [
+                {
+                  icon: "fa fa-plus-circle",
+                  label: "Edit Asset",
+                  color: "rgb(121, 172, 228)",
+                },
+               
+              ];
+              // this.getMasterDropdown('company').then(data => {
+              //   data = _.filter(data, item => {
+              //     return item.status == 1
+              //   });
+              //   this.companyOptions = data;
+              //   console.log(this.companyOptions , 'company')
+              //   let indexCompany = _.findIndex(this.formArr3, { control_name: 'company' });
+              //   this.formArr3[indexCompany]['options'] = data
+              // })
+            });
 
+            this.allocationDetails = response.result;
+        this.serialData =   response.result[0].serial_number 
+          }
+        },
+        (error: any) => {
+          reject();
+        }
+      );
+    });
+  }
   downloadTemplate() {
     const headers = ['Serial Number', 'Asset Type', 'Asset Name', 'Manufacturer', 'Model Number', 'Processor/Printer', 'RAM', 'Hard Disk' , 'Key Config', 'Date of Purchase', 'Working Status', 'End of Life Date', 'Residue Value', 'Purchase Type', 'Insured By', 'Insured From', 'Insured To', 'Supplier Name', 'Warranty Type', 'AMC Vendor',  'AMC Expiry Date', 'Order ID', 'Allocated to', 'Employee ID', 'User email id', 'Company', 'Department', 'Allocation Type', 'Outsourced Resource', 'Allocated Since', 'Asset Location', 'Main Location', 'Sub Location'];
     const data = [[]];
@@ -2270,12 +2861,221 @@ maxDate: Date;
       )
     
   }
+ 
+    getTableDataAsset() {
+      const input = document.getElementById('search') as HTMLInputElement;
+      const value = input.value.trim();
+       this.showData = false;
+      this.apihitting = true;
+      const serialNumber = this.selectedSuggestion;
+    
+      let obj;
+      if (value) {
+        obj = value;
+      } else {
+        obj = serialNumber;
+      }
+    
+      const assetId = obj;
+    
+      this.ngZone.run(() => {
+        this.globalService.getRequestWithParams("asset/" + assetId).subscribe(
+          (response: any) => {
+            if (response.result != null) {
+              this.showSearchData = true;
+              this.showData = false;
+              this.apihitting = false ;
+              const newObj = Object.setPrototypeOf(response.result, null);
+              this.serialNumber = response.result.serial_number;
+              this.viewData = response.result;
+              this.editableData = response.result;
+              console.log(this.editableData , 'editableData' , response.result)
+            }
+            if (response.result.employee_email == 'ithelpdesk@dlf.in' && response.result.allocation_approved_at != null) {
+              this.editBtn = true ;
+           
+            }
+            else {
+              this.editBtn = false;
+            }
+          },
+          (error: any) => {
+            this.searchData = [];
+            this.apihitting = false;
+            this.showSearchData = false;
+            this.showData = false;
+            this.showBtn = false;
+            this.deallocated = false;
+          }
+        );
+      });
+    }
+    openFileInput() {
+      this.fileInputRef.nativeElement.click();
+    }
+  
+    onPofile1Selected(event: Event) {
+      const fileInput = event.target as HTMLInputElement;
+      // Handle the file selection and further processing
+    }
+    editAsset() {
+     this.isDeleteInvoiceClicked= false;
+     this.isDeleteIconClicked = false;
+     this.editableAsset = true ;
+     let obj = this.selectedSuggestion
+     this.showData = false ;
+   
+       this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
+         (response: any) => { 
+          this.result = response.result
+           this.getMasterDropdown('location').then(data => {
+             data = _.filter(data, item => {
+               return item.status == 1
+             });
+           
+             
+             let indexCompany = _.findIndex(this.formArr12, { control_name: 'asset_location' });
+             console.log(indexCompany , 'indexCompan1')
+             this.locationOptions = data;
+             _.each(this.locationOptions,item=>{
+            
+               item.value = item.label= item.asset_location = item.name;
+               
+              
+              });
+             this.formArr12[indexCompany]['options'] = data
+           }) 
+           this.patchData = response.result
+           // this.form6.newForm.controls["employee_id"].disable();
+           // this.form6.newForm.controls["employee_email"].disable();
+           // this.form6.newForm.controls["company"].disable();
+           // this.form6.newForm.controls["department"].disable();
+           setTimeout(() => {
+             this.form12.newForm.controls["allocation_type"].valueChanges.subscribe(
+               (val) => {
+                 console.log(val, 'value1234')
+                 if (val == 'Self') {
+                   this.formArr12[
+                     _.findIndex(this.formArr6, {
+                       control_name: "outsourced_resource",
+                     })
+                   ].hideField = true;
+                 } else {
+                   this.formArr12[
+                     _.findIndex(this.formArr6, {
+                       control_name: "outsourced_resource",
+                     })
+                   ].hideField = false;
+                 }
+         
+               }
+             )
+             this.form11.newForm.controls["warranty_type"].valueChanges.subscribe(
+               (val) => {
+                 console.log(val, 'value1234')
+                 if (val == 'Manufacturer') {
+                   this.formArr11[
+                     _.findIndex(this.formArr11, {
+                       control_name: "amc_vendor",
+                     })
+                   ].hideField = true;
+                 } else {
+                   this.formArr11[
+                     _.findIndex(this.formArr11, {
+                       control_name: "amc_vendor",
+                     })
+                   ].hideField = false;
+                 }
+           
+               }
+             )
+             this.getMasterDropdown('company').then(data => {
+               data = _.filter(data, item => {
+                 return item.status == 1
+               });
+               this.companyOptions = data;
+               
+               let indexCompany = _.findIndex(this.formArr12, { control_name: 'company' });
+               this.formArr12[indexCompany]['options'] = data
+             })
+             this.getMasterDropdown('vendor').then(data => {
+              data = _.filter(data, item => {
+                return item.status == 1
+              });
+            
+              console.log(this.companyOptions, 'supplier_name')
+              let indexCompany = _.findIndex(this.formArr11, { control_name: 'supplier_name' });
+              console.log(indexCompany , 'indexCompan1')
+              this.vendorOptions = data;
+              _.each(this.vendorOptions,item=>{
+             
+                item.value = item.label= item.supplier_name = item.name ;
+                
+               
+               });
+              this.formArr11[indexCompany]['options'] = this.vendorOptions
+             console.log( this.formArr11[indexCompany]['options'] , 'asw')
+            }) 
+             delete this.patchData.company,
+             delete this.patchData.company_name
+             console.log(this.patchData , 'pathchData')
+             this.patchData.allocated_to = this.patchData.allocated_to.split('(')[0].trim();
+             
+             this.form10.newForm.patchValue( this.patchData);
+             this.form11.newForm.patchValue(this.patchData);
+             this.form12.newForm.patchValue(this.patchData);
+            
+        
+           }, 20);
+          
+         } )
+         
+       
+ 
+     this.getMasterDropdown('employee').then(data => {
+       data = _.filter(data, item => {
+         return item.status == 1
+       });
+       
+       this.employeeOptions = data;
+       console.log(this.employeeOptions , 'employee')
+       _.each(this.employeeOptions,item=>{
+        
+         item.label = item.name + " " + '('+ item.email+')';
+         item.value = item.allocated_to = item.name
+        
+        });
+          console.log( this.employeeOptions , 'formArray')
+       let indexCompany = _.findIndex(this.formArr12, { control_name: 'allocated_to' });
+       
+          this.formArr12[indexCompany]['options'] = this.employeeOptions
+         
+       this.form12.newForm.controls["allocated_to"].valueChanges.subscribe(
+         (val ) => {
+      
+           console.log(val, 'value1234' , this.employeeOptions)
+           
+           const myObject = this.employeeOptions.find(item =>{
+             console.log(val, 'value123' , item.name )
+          return   item.allocated_to == val
+          });
+        
+           console.log(myObject , 'myObject')
+         this.form6.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , department : myObject.department});
+            
+          
+         }
+       )
+     })
+ 
+   }
+  
   onCancelClick(e) {
     this.display = false;
     this.deallocation = false;
     this.allocationForm = false;
     this.view = false;
-
+    this.editableAsset = false;
   }
   Deallocate(e) {
 
@@ -2320,19 +3120,24 @@ maxDate: Date;
     this.form9.isFormInvalid = true;
   }}
   onPofileSelected(event: any) {
+    this.isClickFile= true;
+    this.isDeleteInvoiceClicked = false;
     this.PoFile = event.target.files[0] ;
-  
+     this.isDeleteIconClicked = false ;
+    this.result.pofilename = this.PoFile.name;
     console.log(this.PoFile, 'selectedFile')
    }
    async onFileSelected (event : any) {
+    this.isDeleteInvoiceClicked = false;
     this.selectedFile = event.target.files[0] ;
+    this.result.invoicefilename = this.selectedFile.name;
     console.log(this.selectedFile , 'selectFile')
     await this.addAsset(event);
    }
 
    async addAsset(e) {
    
-      this.assetDetails = this.form.newForm && this.form.newForm.value;
+      // this.assetDetails = this.form.newForm && this.form.newForm.value;
      console.log ( this.selectedSuggestion , 'orderdata' )
       if ( this.form.newForm.valid && this.form1.newForm.valid && this.form2.newForm.valid ) {
       const asset1 = this.form.newForm.value;
@@ -2351,7 +3156,7 @@ maxDate: Date;
        
         };
         const formData = new FormData()
-        formData.set('obj' , JSON.stringify(obj) )
+        formData.set('obj' , JSON.stringify(obj))
          formData.set('pofile' , this.PoFile )
         formData.set('invoicefile' , this.selectedFile)
       this.apihitting = true;
@@ -2368,6 +3173,7 @@ maxDate: Date;
                   "success",
                   "Allocate asset successfully"
                 );
+                this.getTableData(event);
                 this.display = false
                 //  this.router.navigate([`/po/`]);
                 // window.location.reload();
@@ -2390,7 +3196,95 @@ maxDate: Date;
         );
       }
   }
+saveEditAsset(e) {
+   
+    this.editAssetDetails = this.form10.newForm && this.form10.newForm.value;
+   console.log ( this.selectedSuggestion , 'orderdata' )
+  
+    const asset1 = this.form10.newForm.value;
+    const asset2 = this.form11.newForm.value;
+    const asset3 = this.form12.newForm.value;
+     asset3.allocated_to = asset3.allocated_to.split('(')[0].trim();
+     if (this.PoFile == null || this.selectedFile == null) {
+      this.result.pofilename && (asset3.pofilename = this.result.pofilepath);
+      this.result.invoicefilename && (asset3.invoicefilename = this.result.invoicefilename);
+    }
+  
 
+    let obj = {
+     
+      ...asset1,
+      ...asset2,
+      ...asset3,
+      // order_id : this.selectedSuggestion,
+     
+      };
+      if(!this.PoFile || !this.selectedFile){
+
+        obj['invoicefilename'] = this.patchData['invoicefilename'];
+
+        obj['invoicefilepath'] = this.patchData['invoicefilepath'];
+
+        obj['pofilename'] = this.patchData['pofilename'];
+
+        obj['pofilepath'] = this.patchData['pofilepath'];
+
+      }
+      const formData = new FormData()
+      formData.set('obj' , JSON.stringify(obj) )
+      this.PoFile &&  formData.set('pofile' , this.PoFile )
+      this.selectedFile && formData.set('invoicefile' , this.selectedFile)
+    this.apihitting = true;
+    this.sweetAlert
+      .confirm(`Are you sure you want to Send this request?`)
+      .then((value) => {
+        // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
+        this.globalService
+            .postRequest("asset/update/" + this.serialData , formData)
+          .subscribe((response: any) => {
+            if (response && response.sc == 1) {
+              this.apihitting = false;
+              this.toaster.showToaster(
+                "success",
+                "Asset update successfully"
+              );
+              this.getTableData(event);
+              this.display = false
+              this.editableAsset = false
+              this.getTableDataAsset();
+           
+              //  this.router.navigate([`/po/`]);
+              // window.location.reload();
+        this.singleAddAsset = []
+              // resolve();
+            }  } ,(error: any) => {
+              // handle error
+              this.apihitting = false
+              this.singleAddAsset = []
+          });
+      })
+    
+    // else {
+    //   this.form.isFormInvalid = true;
+    //   this.form1.isFormInvalid = true;
+    //   this.form2.isFormInvalid = true ;
+    //   this.toaster.showToaster(
+    //     "error",
+    //     "Please fill mandatory details "
+    //   );
+    // }
+}
+deletePOFile() {
+  this.isDeleteIconClicked = true ;
+  delete this.result.pofilename;
+  delete this.result.pofilepath;
+}
+
+deleteInvoiceFile() {
+  this.isDeleteInvoiceClicked = true ;
+  delete this.result.invoicefilename;
+  delete this.result.invoicefilepath;
+}
   allocateAsset(e) {
     if (this.form6.newForm.valid) {
     const asset1 = this.form4.newForm.value;
@@ -2698,7 +3592,161 @@ maxDate: Date;
         },
 
       );
-    } else if (event && event.action && event.action.label == "Edit") {
+    }
+    else if (event && event.action && event.action.label == "Edit Asset") {
+      this.isDeleteInvoiceClicked= false;
+      this.isDeleteIconClicked = false;
+      this.editableAsset = true ;
+       this.serialData = event.rowData.serial_number;
+      this.showData = false ;
+    
+        this.globalService.getRequestWithParams("asset/" +  this.serialData).subscribe(
+          (response: any) => { 
+           this.result = response.result
+            this.getMasterDropdown('location').then(data => {
+              data = _.filter(data, item => {
+                return item.status == 1
+              });
+            
+              
+              let indexCompany = _.findIndex(this.formArr12, { control_name: 'asset_location' });
+              console.log(indexCompany , 'indexCompan1')
+              this.locationOptions = data;
+              _.each(this.locationOptions,item=>{
+             
+                item.value = item.label= item.asset_location = item.name;
+                
+               
+               });
+              this.formArr12[indexCompany]['options'] = data
+            }) 
+            this.patchData = response.result
+            // this.form6.newForm.controls["employee_id"].disable();
+            // this.form6.newForm.controls["employee_email"].disable();
+            // this.form6.newForm.controls["company"].disable();
+            // this.form6.newForm.controls["department"].disable();
+            setTimeout(() => {
+              this.form12.newForm.controls["allocation_type"].valueChanges.subscribe(
+                (val) => {
+                  console.log(val, 'value1234')
+                  if (val == 'Self') {
+                    this.formArr12[
+                      _.findIndex(this.formArr6, {
+                        control_name: "outsourced_resource",
+                      })
+                    ].hideField = true;
+                  } else {
+                    this.formArr12[
+                      _.findIndex(this.formArr6, {
+                        control_name: "outsourced_resource",
+                      })
+                    ].hideField = false;
+                  }
+          
+                }
+              )
+              this.form11.newForm.controls["warranty_type"].valueChanges.subscribe(
+                (val) => {
+                  console.log(val, 'value1234')
+                  if (val == 'Manufacturer') {
+                    this.formArr11[
+                      _.findIndex(this.formArr11, {
+                        control_name: "amc_vendor",
+                      })
+                    ].hideField = true;
+                  } else {
+                    this.formArr11[
+                      _.findIndex(this.formArr11, {
+                        control_name: "amc_vendor",
+                      })
+                    ].hideField = false;
+                  }
+            
+                }
+              )
+              this.getMasterDropdown('company').then(data => {
+                data = _.filter(data, item => {
+                  return item.status == 1
+                });
+                this.companyOptions = data;
+                
+                let indexCompany = _.findIndex(this.formArr12, { control_name: 'company' });
+                this.formArr12[indexCompany]['options'] = data
+              })
+              this.getMasterDropdown('vendor').then(data => {
+               data = _.filter(data, item => {
+                 return item.status == 1
+               });
+             
+               console.log(this.companyOptions, 'supplier_name')
+               let indexCompany = _.findIndex(this.formArr11, { control_name: 'supplier_name' });
+               console.log(indexCompany , 'indexCompan1')
+               this.vendorOptions = data;
+               _.each(this.vendorOptions,item=>{
+              
+                 item.value = item.label= item.supplier_name = item.name ;
+                 
+                
+                });
+               this.formArr11[indexCompany]['options'] = this.vendorOptions
+              console.log( this.formArr11[indexCompany]['options'] , 'asw')
+             }) 
+              delete this.patchData.company,
+              delete this.patchData.company_name
+              console.log(this.patchData , 'pathchData')
+              this.patchData.allocated_to = this.patchData.allocated_to.split('(')[0].trim();
+              
+              this.form10.newForm.patchValue( this.patchData);
+              this.form11.newForm.patchValue(this.patchData);
+              this.form12.newForm.patchValue(this.patchData);
+             
+         
+            }, 20);
+           
+          } )
+          
+        
+  
+      this.getMasterDropdown('employee').then(data => {
+        data = _.filter(data, item => {
+          return item.status == 1
+        });
+        
+        this.employeeOptions = data;
+        console.log(this.employeeOptions , 'employee')
+        _.each(this.employeeOptions,item=>{
+         
+          item.label = item.name + " " + '('+ item.email+')';
+          item.value = item.allocated_to = item.name
+         
+         });
+           console.log( this.employeeOptions , 'formArray')
+        let indexCompany = _.findIndex(this.formArr12, { control_name: 'allocated_to' });
+        
+           this.formArr12[indexCompany]['options'] = this.employeeOptions
+          
+        this.form12.newForm.controls["allocated_to"].valueChanges.subscribe(
+          (val ) => {
+       
+            console.log(val, 'value1234' , this.employeeOptions)
+            
+            const myObject = this.employeeOptions.find(item =>{
+              console.log(val, 'value123' , item.name )
+           return   item.allocated_to == val
+           });
+         
+            console.log(myObject , 'myObject')
+          this.form6.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , department : myObject.department});
+             
+           
+          }
+        )
+      })
+  
+    }
+    
+    
+    else if (event && event.action && event.action.label == "Edit") {
       this.display = true;
       this.edit = true;
 
@@ -2833,7 +3881,7 @@ maxDate: Date;
         });
     }
   }
-  onClickEvent() {
+  onClickEvent(event) {
     
   }
   onOperationClick(event) { }
@@ -2981,7 +4029,7 @@ maxDate: Date;
       _.each(this.employeeOptions,item=>{
        
         item.label = item.name + " " + '('+ item.email+')';
-        item.value = item.allocated_to = item.name
+        item.value = item.allocated_to = item.name ;
        
        });
          console.log( this.employeeOptions , 'formArray')
@@ -3001,9 +4049,7 @@ maxDate: Date;
        
           console.log(myObject , 'myObject')
         this.form6.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , department : myObject.department});
-           
-         
-        }
+       }
       )
     })
 
