@@ -38,9 +38,11 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   display: boolean;
   items1: any[];
   PoFile: File;
+  allocationDetails: any;
+  serialData: any;
   selectedFile: File;
   selectedItem: any;
-
+  allocationColumn: any[];
   suggestions1: any[];
   isDeleteIconClicked = false;
   isDeleteInvoiceClicked = false ;
@@ -159,6 +161,7 @@ maxDate: Date;
   
     
     this.getColumns();
+    this.getTableData(event);
     if (this.tabIndex == 2) {
     
         this.cdr.detectChanges();
@@ -555,6 +558,126 @@ maxDate: Date;
   //   )
   // }
   getColumns() {
+    this.allocationColumn = [
+      // {
+      //   label: 'Employee ID',
+      //   columnKeyLabel: 'empid',
+      //   columnKeyId: 'value',
+      //   filterType: 'input',
+      //   filterKey: 'name',
+      // },
+      {
+        label: "Serial Number",
+        columnKeyLabel: "serial_number",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Installation Report",
+        columnKeyLabel: "pofilename",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+        isClickable: true 
+      },
+      {
+        label: "Invoice",
+        columnKeyLabel: "invoicefilename",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+        isClickable: true 
+      },
+      
+      {
+        label: "Allocated to",
+        columnKeyLabel: "allocated_to",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Asset Name",
+        columnKeyLabel: "name",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Type",
+        columnKeyLabel: "type",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      
+    
+      {
+        label: "Manufacturer",
+        columnKeyLabel: "manufacturer",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Model Number",
+        columnKeyLabel: "model_number",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Purchase Date",
+        columnKeyLabel: "purchase_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Insured By",
+        columnKeyLabel: "insured_by",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Order Id",
+        columnKeyLabel: "order_id",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Insured From",
+        columnKeyLabel: "insured_from",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Insured To",
+        columnKeyLabel: "insured_to",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Warrany exp date",
+        columnKeyLabel: "warranty_expiry_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "End of Life",
+        columnKeyLabel: "eol_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+     
+    ];
     this.assetList = [
       {
         label: "Asset Name",
@@ -1843,7 +1966,7 @@ maxDate: Date;
             inputType: "single-select",
   
             options: [
-              { label: "AMC", value: "Amc" },
+              { label: "AMC", value: "AMC" },
               { label: "Manufacturer", value: "Manufacturer" },
             ],
              validations: [Validators.required, Validators.maxLength(100)],
@@ -2511,7 +2634,59 @@ maxDate: Date;
       };
     }
   }
+  getTableData(event) {
+    return new Promise((resolve, reject) => {
+      this.globalService.getRequestWithParams("asset" , { type : 'approve_allocation'}).subscribe(
+        (response: any) => {
+          console.log(response, "mayur");
+          if (
+            response &&
+            response.sc == 1 &&
+            response.result 
+          
+          ) {
+            _.each(response.result, (item) => {
+              item["typename"] = item.type == 1 ? "Standard" : "Non-Standard";
+              item.header_id = item.id;
+              item.created_at =
+                item.created_at && moment(item.created_at).format("DD-MM-YYYY");
+              // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
+              // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+              // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
+              item.approvar_level_id == 7 ||
+              item.approvar_level_id == 8 ||
+              item.approvar_level_id == 9
+                ? (item.isColorYellow = 1)
+                : (item.isColorBlocked = 0);
+              item.actionOptions = [
+                {
+                  icon: "fa fa-plus-circle",
+                  label: "Edit Asset",
+                  color: "rgb(121, 172, 228)",
+                },
+               
+              ];
+              // this.getMasterDropdown('company').then(data => {
+              //   data = _.filter(data, item => {
+              //     return item.status == 1
+              //   });
+              //   this.companyOptions = data;
+              //   console.log(this.companyOptions , 'company')
+              //   let indexCompany = _.findIndex(this.formArr3, { control_name: 'company' });
+              //   this.formArr3[indexCompany]['options'] = data
+              // })
+            });
 
+            this.allocationDetails = response.result;
+        this.serialData =   response.result[0].serial_number 
+          }
+        },
+        (error: any) => {
+          reject();
+        }
+      );
+    });
+  }
   downloadTemplate() {
     const headers = ['Serial Number', 'Asset Type', 'Asset Name', 'Manufacturer', 'Model Number', 'Processor/Printer', 'RAM', 'Hard Disk' , 'Key Config', 'Date of Purchase', 'Working Status', 'End of Life Date', 'Residue Value', 'Purchase Type', 'Insured By', 'Insured From', 'Insured To', 'Supplier Name', 'Warranty Type', 'AMC Vendor',  'AMC Expiry Date', 'Order ID', 'Allocated to', 'Employee ID', 'User email id', 'Company', 'Department', 'Allocation Type', 'Outsourced Resource', 'Allocated Since', 'Asset Location', 'Main Location', 'Sub Location'];
     const data = [[]];
@@ -2998,6 +3173,7 @@ maxDate: Date;
                   "success",
                   "Allocate asset successfully"
                 );
+                this.getTableData(event);
                 this.display = false
                 //  this.router.navigate([`/po/`]);
                 // window.location.reload();
@@ -3064,7 +3240,7 @@ saveEditAsset(e) {
       .then((value) => {
         // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
         this.globalService
-            .postRequest("asset/update/" + this.selectedSuggestion , formData)
+            .postRequest("asset/update/" + this.serialData , formData)
           .subscribe((response: any) => {
             if (response && response.sc == 1) {
               this.apihitting = false;
@@ -3072,10 +3248,11 @@ saveEditAsset(e) {
                 "success",
                 "Asset update successfully"
               );
+              this.getTableData(event);
               this.display = false
               this.editableAsset = false
               this.getTableDataAsset();
-
+           
               //  this.router.navigate([`/po/`]);
               // window.location.reload();
         this.singleAddAsset = []
@@ -3415,7 +3592,161 @@ deleteInvoiceFile() {
         },
 
       );
-    } else if (event && event.action && event.action.label == "Edit") {
+    }
+    else if (event && event.action && event.action.label == "Edit Asset") {
+      this.isDeleteInvoiceClicked= false;
+      this.isDeleteIconClicked = false;
+      this.editableAsset = true ;
+       this.serialData = event.rowData.serial_number;
+      this.showData = false ;
+    
+        this.globalService.getRequestWithParams("asset/" +  this.serialData).subscribe(
+          (response: any) => { 
+           this.result = response.result
+            this.getMasterDropdown('location').then(data => {
+              data = _.filter(data, item => {
+                return item.status == 1
+              });
+            
+              
+              let indexCompany = _.findIndex(this.formArr12, { control_name: 'asset_location' });
+              console.log(indexCompany , 'indexCompan1')
+              this.locationOptions = data;
+              _.each(this.locationOptions,item=>{
+             
+                item.value = item.label= item.asset_location = item.name;
+                
+               
+               });
+              this.formArr12[indexCompany]['options'] = data
+            }) 
+            this.patchData = response.result
+            // this.form6.newForm.controls["employee_id"].disable();
+            // this.form6.newForm.controls["employee_email"].disable();
+            // this.form6.newForm.controls["company"].disable();
+            // this.form6.newForm.controls["department"].disable();
+            setTimeout(() => {
+              this.form12.newForm.controls["allocation_type"].valueChanges.subscribe(
+                (val) => {
+                  console.log(val, 'value1234')
+                  if (val == 'Self') {
+                    this.formArr12[
+                      _.findIndex(this.formArr6, {
+                        control_name: "outsourced_resource",
+                      })
+                    ].hideField = true;
+                  } else {
+                    this.formArr12[
+                      _.findIndex(this.formArr6, {
+                        control_name: "outsourced_resource",
+                      })
+                    ].hideField = false;
+                  }
+          
+                }
+              )
+              this.form11.newForm.controls["warranty_type"].valueChanges.subscribe(
+                (val) => {
+                  console.log(val, 'value1234')
+                  if (val == 'Manufacturer') {
+                    this.formArr11[
+                      _.findIndex(this.formArr11, {
+                        control_name: "amc_vendor",
+                      })
+                    ].hideField = true;
+                  } else {
+                    this.formArr11[
+                      _.findIndex(this.formArr11, {
+                        control_name: "amc_vendor",
+                      })
+                    ].hideField = false;
+                  }
+            
+                }
+              )
+              this.getMasterDropdown('company').then(data => {
+                data = _.filter(data, item => {
+                  return item.status == 1
+                });
+                this.companyOptions = data;
+                
+                let indexCompany = _.findIndex(this.formArr12, { control_name: 'company' });
+                this.formArr12[indexCompany]['options'] = data
+              })
+              this.getMasterDropdown('vendor').then(data => {
+               data = _.filter(data, item => {
+                 return item.status == 1
+               });
+             
+               console.log(this.companyOptions, 'supplier_name')
+               let indexCompany = _.findIndex(this.formArr11, { control_name: 'supplier_name' });
+               console.log(indexCompany , 'indexCompan1')
+               this.vendorOptions = data;
+               _.each(this.vendorOptions,item=>{
+              
+                 item.value = item.label= item.supplier_name = item.name ;
+                 
+                
+                });
+               this.formArr11[indexCompany]['options'] = this.vendorOptions
+              console.log( this.formArr11[indexCompany]['options'] , 'asw')
+             }) 
+              delete this.patchData.company,
+              delete this.patchData.company_name
+              console.log(this.patchData , 'pathchData')
+              this.patchData.allocated_to = this.patchData.allocated_to.split('(')[0].trim();
+              
+              this.form10.newForm.patchValue( this.patchData);
+              this.form11.newForm.patchValue(this.patchData);
+              this.form12.newForm.patchValue(this.patchData);
+             
+         
+            }, 20);
+           
+          } )
+          
+        
+  
+      this.getMasterDropdown('employee').then(data => {
+        data = _.filter(data, item => {
+          return item.status == 1
+        });
+        
+        this.employeeOptions = data;
+        console.log(this.employeeOptions , 'employee')
+        _.each(this.employeeOptions,item=>{
+         
+          item.label = item.name + " " + '('+ item.email+')';
+          item.value = item.allocated_to = item.name
+         
+         });
+           console.log( this.employeeOptions , 'formArray')
+        let indexCompany = _.findIndex(this.formArr12, { control_name: 'allocated_to' });
+        
+           this.formArr12[indexCompany]['options'] = this.employeeOptions
+          
+        this.form12.newForm.controls["allocated_to"].valueChanges.subscribe(
+          (val ) => {
+       
+            console.log(val, 'value1234' , this.employeeOptions)
+            
+            const myObject = this.employeeOptions.find(item =>{
+              console.log(val, 'value123' , item.name )
+           return   item.allocated_to == val
+           });
+         
+            console.log(myObject , 'myObject')
+          this.form6.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , department : myObject.department});
+             
+           
+          }
+        )
+      })
+  
+    }
+    
+    
+    else if (event && event.action && event.action.label == "Edit") {
       this.display = true;
       this.edit = true;
 

@@ -1013,3 +1013,13 @@ p-fieldset label {
   background-color: #060806;
 }
 
+.storesection {
+  display: flex;
+}
+::ng-deep .editSection {
+  flex: 6;
+  height: 50px !important;
+  margin-left: 10px;
+  width: 600px !important;
+  margin-top: -70px;
+}

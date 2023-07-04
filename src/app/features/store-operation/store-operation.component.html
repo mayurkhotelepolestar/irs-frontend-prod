@@ -29,7 +29,7 @@
  <button class="buttonDownload"  (click)="bulkImport()">Create Bulk Asset</button>
  <!-- <button *ngIf="editBtn" class="buttonEdit"  (click)="editAsset()">Edit Asset</button> -->
 
-<div class="containerEdit">
+<!-- <div class="containerEdit">
   <input style="width: 300px; margin-left: 500px;" type="text" id="search" name="search" class="form-control" autocomplete="off" (keyup)="getSuggestionsAsset($event.target.value)" (blur)="hideSuggestionsAsset()">
   <div class="custom-btn-btm" style="text-align: left;margin-bottom: 1%; margin-top: -2px; margin-left: 50px;">
   <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: -40px; margin-top: 5px !important;" type="button"  [disabled]="!selectedSuggestion" (click)="apihitting?'':getTableDataAsset();" class="main-btn" >  <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Search'}} </button>
@@ -43,11 +43,11 @@
     {{editSuggestion}}
   </mat-option>
 </div>
-</div>
+</div> -->
 <div class="storeModule">
   
 
-
+ <div class="storesection">
  <section class="sectionexcel">
  <!-- <h2 style="text-align: center;">File Upload With Progress Bar</h2> -->
  <div class="left">
@@ -58,7 +58,16 @@
 <input type="file"  class="custom-file-upload" (change)="upload($event)"  >
 </div>
 </section>
-<div  *ngIf="editableData " class="sectionEdit" >
+<div class="editSection">
+  <div class="tab-pane fade" id="category" *ngIf="tabIndex==0" role="tabpanel" aria-labelledby="home-tab"
+  [ngClass]="{' in active show': tabIndex==0}">
+     <app-dynamic-table id="tblNew" class ="users-button" [columns]="allocationColumn" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="allocationDetails"
+(onOperationClick)="onOperationClick($event)" (onclickableItemClicked)="onClickingCell($event)"
+[isRowWiseActionOptions]="true"  [isFilterRow]="true"></app-dynamic-table>
+  </div>
+</div>
+</div>
+<!-- <div  *ngIf="editableData " class="sectionEdit" >
   <p-fieldset  legend="Asset Details">
   
     <div class="section1"   >
@@ -79,7 +88,7 @@
      <div class="itemEdit"><span class="asset">Working Status  </span> : <span class="laptop">&nbsp; {{editableData.working_status}}  </span></div>
      <div class="itemEdit"><span class="asset">End of Life  </span> : <span class="laptop">&nbsp; {{editableData.eol_date}}  </span></div>
      <div class="itemEdit"><span class="asset">RAM   </span> : <span class="laptop">&nbsp;{{editableData.ram}}  </span></div> 
-      <!-- <div class="item"><span class="asset">Residue value  </span> : <span class="laptop">&nbsp;{{searchData.residue_value}}   </span></div> -->
+      
 
 
      </div>
@@ -88,7 +97,7 @@
 
    </div>
   </p-fieldset>
-  </div>
+  </div> -->
 </div>
     </div>
      <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
