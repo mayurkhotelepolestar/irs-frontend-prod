@@ -573,22 +573,22 @@ maxDate: Date;
         filterType: "input",
         filterKey: "name",
       },
-      {
-        label: "Installation Report",
-        columnKeyLabel: "pofilename",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-        isClickable: true 
-      },
-      {
-        label: "Invoice",
-        columnKeyLabel: "invoicefilename",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-        isClickable: true 
-      },
+      // {
+      //   label: "Installation Report",
+      //   columnKeyLabel: "pofilename",
+      //   columnKeyId: "value",
+      //   filterType: "input",
+      //   filterKey: "name",
+      //   isClickable: true 
+      // },
+      // {
+      //   label: "Invoice",
+      //   columnKeyLabel: "invoicefilename",
+      //   columnKeyId: "value",
+      //   filterType: "input",
+      //   filterKey: "name",
+      //   isClickable: true 
+      // },
       
       {
         label: "Allocated to",
