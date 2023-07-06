@@ -628,7 +628,7 @@ export class PoComponent implements OnInit {
       
        
         this.globalService.putRequest('po/save-detail', {  subcategory_id: this.rowData.subcategory_id.toString() , header_id: this.rowData.id.toString() ,
-           number: obj.number , date:obj.date  , company_id : obj.company_id}).subscribe(
+           number: obj.number , date:obj.date  , company_id : obj.company}).subscribe(
           (response: any) => {
             if (response && response.sc == 1){
               this.displayPo=false
