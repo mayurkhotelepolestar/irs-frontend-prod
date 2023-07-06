@@ -1666,7 +1666,7 @@ maxDate: Date;
         {
           label: 'Company',
           placeholder: 'Company',
-          control_name: 'company_name',
+          control_name: 'company',
           inputType: 'single-highLight',
           options : [] ,
           validations: [Validators.required],
@@ -2041,7 +2041,7 @@ maxDate: Date;
           {
             label: 'Company',
             placeholder: 'Company',
-            control_name: 'company_name',
+            control_name: 'company',
             inputType: 'single-select',
             options : [] ,
             validations: [Validators.required],
@@ -2097,6 +2097,7 @@ maxDate: Date;
             validations: [Validators.required],
             field_width: "col-md-3",
           },
+          
          
           {
             label: "Asset Location",
@@ -3599,8 +3600,7 @@ deleteInvoiceFile() {
       this.editableAsset = true ;
        this.serialData = event.rowData.serial_number;
       this.showData = false ;
-    
-        this.globalService.getRequestWithParams("asset/" +  this.serialData).subscribe(
+      this.globalService.getRequestWithParams("asset/" +  this.serialData).subscribe(
           (response: any) => { 
            this.result = response.result
             this.getMasterDropdown('location').then(data => {
@@ -3625,12 +3625,13 @@ deleteInvoiceFile() {
               this.companyOptions = data;
               _.each(this.companyOptions,item=>{
              
-                item.value = item.label = item.name 
+                item.value = item.id;
+                 item.label = item.name
                 
                
                });
-              let indexCompany = _.findIndex(this.formArr12, { control_name: 'company_name' });
-              this.formArr12[indexCompany]['options'] = this.companyOptions
+              let indexCompany = _.findIndex(this.formArr12, { control_name: 'company' });
+              this.formArr12[indexCompany]['options'] = data
             })
             this.patchData = response.result
             this.form10.newForm.patchValue( this.patchData);
@@ -3741,7 +3742,7 @@ deleteInvoiceFile() {
            });
          
             console.log(myObject , 'myObject')
-          this.form6.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , department : myObject.department});
+          this.form12.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , department : myObject.department});
              
            
           }
@@ -4006,11 +4007,12 @@ deleteInvoiceFile() {
               this.companyOptions = data;
               _.each(this.companyOptions,item=>{
              
-                item.value = item.label = item.name 
+                item.value = item.id;
+                item.label = item.name
                 
                
                });
-              let indexCompany = _.findIndex(this.formArr6, { control_name: 'company_name' });
+              let indexCompany = _.findIndex(this.formArr6, { control_name: 'company' });
               this.formArr6[indexCompany]['options'] = data
             })
            

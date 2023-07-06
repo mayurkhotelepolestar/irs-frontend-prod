@@ -2186,26 +2186,26 @@ allocateAssetMaster(e) {
               this.form.newForm.patchValue(response.result);
               this.form1.newForm.patchValue(response.result);
               this.form2.newForm.patchValue(response.result);
-              this.form1.newForm.controls["warranty_type"].subscribe(
-                (val) => {
-                  console.log( val, 'value1234')
+              // this.form1.newForm.controls["warranty_type"].subscribe(
+              //   (val) => {
+              //     console.log( val, 'value1234')
               
-                if ( val == 'Manufacture' ) {
-                this.formArr2[
-                  _.findIndex(this.formArr2, {
-                    control_name: "amc_vendor",
-                  })
-                ].hideField = true;
-               } else {
-                this.formArr2[
-                  _.findIndex(this.formArr2, {
-                    control_name: "amc_vendor",
-                  })
-                ].hideField = false;
-               }
+              //   if ( val == 'Manufacture' ) {
+              //   this.formArr2[
+              //     _.findIndex(this.formArr2, {
+              //       control_name: "amc_vendor",
+              //     })
+              //   ].hideField = true;
+              //  } else {
+              //   this.formArr2[
+              //     _.findIndex(this.formArr2, {
+              //       control_name: "amc_vendor",
+              //     })
+              //   ].hideField = false;
+              //  }
                
-                }
-              )
+              //   }
+              // )
               this.form2.newForm.controls["allocation_type"].valueChanges.subscribe(
                 (val) => {
                   console.log( val, 'value1234')
