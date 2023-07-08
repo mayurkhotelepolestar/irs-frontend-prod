@@ -2049,7 +2049,7 @@ maxDate: Date;
           },
   
           {
-            label: "Deparment",
+            label: "Department",
             placeholder: "Level",
             control_name: "department",
             inputType: "input",
@@ -2097,6 +2097,7 @@ maxDate: Date;
             validations: [Validators.required],
             field_width: "col-md-3",
           },
+          
          
           {
             label: "Asset Location",
@@ -2862,54 +2863,54 @@ maxDate: Date;
     
   }
  
-    getTableDataAsset() {
-      const input = document.getElementById('search') as HTMLInputElement;
-      const value = input.value.trim();
-       this.showData = false;
-      this.apihitting = true;
-      const serialNumber = this.selectedSuggestion;
+    // getTableDataAsset() {
+    //   const input = document.getElementById('search') as HTMLInputElement;
+    //   const value = input.value.trim();
+    //    this.showData = false;
+    //   this.apihitting = true;
+    //   const serialNumber = this.selectedSuggestion;
     
-      let obj;
-      if (value) {
-        obj = value;
-      } else {
-        obj = serialNumber;
-      }
+    //   let obj;
+    //   if (value) {
+    //     obj = value;
+    //   } else {
+    //     obj = serialNumber;
+    //   }
     
-      const assetId = obj;
+    //   const assetId = obj;
     
-      this.ngZone.run(() => {
-        this.globalService.getRequestWithParams("asset/" + assetId).subscribe(
-          (response: any) => {
-            if (response.result != null) {
-              this.showSearchData = true;
-              this.showData = false;
-              this.apihitting = false ;
-              const newObj = Object.setPrototypeOf(response.result, null);
-              this.serialNumber = response.result.serial_number;
-              this.viewData = response.result;
-              this.editableData = response.result;
-              console.log(this.editableData , 'editableData' , response.result)
-            }
-            if (response.result.employee_email == 'ithelpdesk@dlf.in' && response.result.allocation_approved_at != null) {
-              this.editBtn = true ;
+    //   this.ngZone.run(() => {
+    //     this.globalService.getRequestWithParams("asset/" + assetId).subscribe(
+    //       (response: any) => {
+    //         if (response.result != null) {
+    //           this.showSearchData = true;
+    //           this.showData = false;
+    //           this.apihitting = false ;
+    //           const newObj = Object.setPrototypeOf(response.result, null);
+    //           this.serialNumber = response.result.serial_number;
+    //           this.viewData = response.result;
+    //           this.editableData = response.result;
+    //           console.log(this.editableData , 'editableData' , response.result)
+    //         }
+    //         if (response.result.employee_email == 'ithelpdesk@dlf.in' && response.result.allocation_approved_at != null) {
+    //           this.editBtn = true ;
            
-            }
-            else {
-              this.editBtn = false;
-            }
-          },
-          (error: any) => {
-            this.searchData = [];
-            this.apihitting = false;
-            this.showSearchData = false;
-            this.showData = false;
-            this.showBtn = false;
-            this.deallocated = false;
-          }
-        );
-      });
-    }
+    //         }
+    //         else {
+    //           this.editBtn = false;
+    //         }
+    //       },
+    //       (error: any) => {
+    //         this.searchData = [];
+    //         this.apihitting = false;
+    //         this.showSearchData = false;
+    //         this.showData = false;
+    //         this.showBtn = false;
+    //         this.deallocated = false;
+    //       }
+    //     );
+    //   });
+    // }
     openFileInput() {
       this.fileInputRef.nativeElement.click();
     }
@@ -3016,8 +3017,8 @@ maxDate: Date;
               this.formArr11[indexCompany]['options'] = this.vendorOptions
              console.log( this.formArr11[indexCompany]['options'] , 'asw')
             }) 
-             delete this.patchData.company,
-             delete this.patchData.company_name
+            //  delete this.patchData.company,
+            //  delete this.patchData.company_name
              console.log(this.patchData , 'pathchData')
              this.patchData.allocated_to = this.patchData.allocated_to.split('(')[0].trim();
              
@@ -3251,7 +3252,7 @@ saveEditAsset(e) {
               this.getTableData(event);
               this.display = false
               this.editableAsset = false
-              this.getTableDataAsset();
+              // this.getTableDataAsset();
            
               //  this.router.navigate([`/po/`]);
               // window.location.reload();
@@ -3599,17 +3600,14 @@ deleteInvoiceFile() {
       this.editableAsset = true ;
        this.serialData = event.rowData.serial_number;
       this.showData = false ;
-    
-        this.globalService.getRequestWithParams("asset/" +  this.serialData).subscribe(
+      this.globalService.getRequestWithParams("asset/" +  this.serialData).subscribe(
           (response: any) => { 
            this.result = response.result
             this.getMasterDropdown('location').then(data => {
               data = _.filter(data, item => {
                 return item.status == 1
               });
-            
-              
-              let indexCompany = _.findIndex(this.formArr12, { control_name: 'asset_location' });
+            let indexCompany = _.findIndex(this.formArr12, { control_name: 'asset_location' });
               console.log(indexCompany , 'indexCompan1')
               this.locationOptions = data;
               _.each(this.locationOptions,item=>{
@@ -3620,7 +3618,25 @@ deleteInvoiceFile() {
                });
               this.formArr12[indexCompany]['options'] = data
             }) 
+            this.getMasterDropdown('company').then(data => {
+              data = _.filter(data, item => {
+                return item.status == 1
+              });
+              this.companyOptions = data;
+              _.each(this.companyOptions,item=>{
+             
+                item.value = item.id;
+                 item.label = item.name
+                
+               
+               });
+              let indexCompany = _.findIndex(this.formArr12, { control_name: 'company' });
+              this.formArr12[indexCompany]['options'] = data
+            })
             this.patchData = response.result
+            this.form10.newForm.patchValue( this.patchData);
+            this.form11.newForm.patchValue(this.patchData);
+            this.form12.newForm.patchValue(this.patchData);
             // this.form6.newForm.controls["employee_id"].disable();
             // this.form6.newForm.controls["employee_email"].disable();
             // this.form6.newForm.controls["company"].disable();
@@ -3664,15 +3680,7 @@ deleteInvoiceFile() {
             
                 }
               )
-              this.getMasterDropdown('company').then(data => {
-                data = _.filter(data, item => {
-                  return item.status == 1
-                });
-                this.companyOptions = data;
-                
-                let indexCompany = _.findIndex(this.formArr12, { control_name: 'company' });
-                this.formArr12[indexCompany]['options'] = data
-              })
+          
               this.getMasterDropdown('vendor').then(data => {
                data = _.filter(data, item => {
                  return item.status == 1
@@ -3691,14 +3699,12 @@ deleteInvoiceFile() {
                this.formArr11[indexCompany]['options'] = this.vendorOptions
               console.log( this.formArr11[indexCompany]['options'] , 'asw')
              }) 
-              delete this.patchData.company,
-              delete this.patchData.company_name
+              // delete this.patchData.company,
+              // delete this.patchData.company_name
               console.log(this.patchData , 'pathchData')
               this.patchData.allocated_to = this.patchData.allocated_to.split('(')[0].trim();
               
-              this.form10.newForm.patchValue( this.patchData);
-              this.form11.newForm.patchValue(this.patchData);
-              this.form12.newForm.patchValue(this.patchData);
+          
              
          
             }, 20);
@@ -3736,7 +3742,7 @@ deleteInvoiceFile() {
            });
          
             console.log(myObject , 'myObject')
-          this.form6.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , department : myObject.department});
+          this.form12.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , department : myObject.department});
              
            
           }
@@ -3999,12 +4005,17 @@ deleteInvoiceFile() {
                 return item.status == 1
               });
               this.companyOptions = data;
-              
+              _.each(this.companyOptions,item=>{
+             
+                item.value = item.id;
+                item.label = item.name
+                
+               
+               });
               let indexCompany = _.findIndex(this.formArr6, { control_name: 'company' });
               this.formArr6[indexCompany]['options'] = data
             })
-            delete this.patchData.company,
-            delete this.patchData.company_name
+           
             console.log(this.patchData , 'pathchData')
             this.patchData.allocated_to = this.patchData.allocated_to.split('(')[0].trim();
             
