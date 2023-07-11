@@ -6,6 +6,7 @@ import { ToasterService } from "src/app/core/services/toaster/toaster.service";
 import * as _ from "underscore";
 import * as moment from "moment";
 import { Router } from "@angular/router";
+
 import { SweetAlertService } from "src/app/core/services/sweetalert/sweetalert.service";
 import { MasterService } from "src/app/core/services/master/master.service";
 import { ExcelService } from "src/app/core/services/excel/excel.service";
@@ -24,6 +25,10 @@ import {
   styleUrls: ["./assets.component.scss"],
 })
 export class AssetsComponent implements OnInit {
+  displayDialog = false;
+  ApproverReasonOfRequest : any;
+  comment = '';
+  tempComment = '';
   pdfFilePath: string;
   pdfFileName: string;
   invoiceFilePath : string ;
@@ -46,6 +51,7 @@ export class AssetsComponent implements OnInit {
   @ViewChild("form1") form1: any;
   @ViewChild("form2") form2: any;
   @ViewChildren('.ui-dialog-content') dialogContents: QueryList<ElementRef>;
+  
   formArrAllocation: any = [];
   display: boolean;
   assetAllocation: boolean;
@@ -90,7 +96,8 @@ export class AssetsComponent implements OnInit {
     private excel: ExcelService,
     public dialog: MatDialog,
     private cdr: ChangeDetectorRef,
-    private ngZone: NgZone
+    private ngZone: NgZone ,
+    private elementRef: ElementRef
   ) {
   
     this.initializeForm();
@@ -105,6 +112,7 @@ export class AssetsComponent implements OnInit {
    
   }
   ngAfterViewInit(){
+    this.elementRef.nativeElement.focus();
     const dialogContent = document.querySelector('.ui-dialog-content');
     console.log('scrollTop')
     if (dialogContent) {
@@ -1669,7 +1677,20 @@ export class AssetsComponent implements OnInit {
                   color: "rgb(121, 172, 228)",
                 },
                
+               
+               
               ];
+
+              // if (response.result.remark != null) {
+              //   item.actionOptions = [
+              //     {
+              //       icon: "fa fa-plus-circle",
+              //       label: "Remark",
+              //       color: "rgb(121, 172, 228)",
+              //     },
+              //     ];
+
+              // }
               // this.getMasterDropdown('company').then(data => {
               //   data = _.filter(data, item => {
               //     return item.status == 1
@@ -1952,6 +1973,11 @@ const filteredArray = response.result.map(obj => {
   
   }
 
+  onComentClick(){
+    this.display = false ;
+    this.displayDialog = true ;
+  }
+
   showValueChanges(event) {
     console.log('showChanges')
     setTimeout(() => {
@@ -2232,6 +2258,9 @@ allocateAssetMaster(e) {
         );
       
     }
+    if (event && event.action && event.action.label == "Remark") {
+        this.displayDialog = true
+    }
     if (event && event.action && event.action.label == "View Asset") {
       this.assetAllocation = true;
         
@@ -2423,6 +2452,51 @@ allocateAssetMaster(e) {
 
   downloadFile(filename){
     this.globalService.downloadFile(filename);
+  }
+  showDialog() {
+    this.tempComment = this.comment; // Store the current comment value
+    this.displayDialog = true;
+  }
+
+  saveComment1() {
+    // Perform actions with the comment data, e.g., send it to a server
+    console.log(this.comment);
+    this.comment = ''; // Clear the comment box
+    this.displayDialog = false; // Close the dialog box
+  }
+  saveComment() {
+  
+        this.apihitting = true;
+      
+          this.globalService
+            .postRequest("", {
+              serial_number: this.serialData,
+              remark: this.ApproverReasonOfRequest,
+            })
+            .subscribe(
+              (response: any) => {
+                this.apihitting = false;
+                if (response && response.sc == 1) {
+                  this.toaster.showToaster(
+                    "success",
+                    `Remark successfully submit`
+                  );
+                  this.displayDialog = false ;
+                }
+                // resolve();
+              },
+              (error: any) => {
+                this.apihitting = false;
+                
+              }
+            );
+      
+   
+    
+  }
+  cancelComment() {
+    // Restore the original comment value
+    this.displayDialog = false; // Close the dialog box
   }
 
 }
