@@ -2469,7 +2469,7 @@ allocateAssetMaster(e) {
         this.apihitting = true;
       
           this.globalService
-            .postRequest("", {
+            .postRequest("asset/", {
               serial_number: this.serialData,
               remark: this.ApproverReasonOfRequest,
             })
@@ -2495,8 +2495,8 @@ allocateAssetMaster(e) {
     
   }
   cancelComment() {
-    // Restore the original comment value
-    this.displayDialog = false; // Close the dialog box
+
+    this.displayDialog = false; 
   }
 
 }
