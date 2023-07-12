@@ -3231,6 +3231,7 @@ saveEditAsset(e) {
         obj['pofilepath'] = this.patchData['pofilepath'];
 
       }
+      obj['show_remark'] = 0;
       const formData = new FormData()
       formData.set('obj' , JSON.stringify(obj) )
       this.PoFile &&  formData.set('pofile' , this.PoFile )
