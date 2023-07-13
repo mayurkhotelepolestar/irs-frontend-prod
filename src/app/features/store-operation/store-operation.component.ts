@@ -2670,7 +2670,7 @@ maxDate: Date;
                
               ];
 
-              item.actionOptions= item.show_remark ==1? [ { icon: "fa fa-plus-circle", label: "Edit Asset", color: "rgb(121, 172, 228)"  },{ icon: 'fas fa-edit', label: 'Comment' ,color:'#72b5b7'}] : [{ icon: "fa fa-plus-circle", label: "Edit Asset", color: "rgb(121, 172, 228)"  } ]
+              item.actionOptions= item.show_remark ==1? [ { icon: "fa fa-plus-circle", label: "Edit Asset", color: "rgb(121, 172, 228)"  },{ icon: 'fa-address-book far', label: 'Comment' ,color:'#72b5b7'}] : [{ icon: "fa fa-plus-circle", label: "Edit Asset", color: "rgb(121, 172, 228)"  } ]
               // this.getMasterDropdown('company').then(data => {
               //   data = _.filter(data, item => {
               //     return item.status == 1
