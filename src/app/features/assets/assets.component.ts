@@ -1651,11 +1651,7 @@ export class AssetsComponent implements OnInit {
                 // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
                 // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
                 // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
-                item.approvar_level_id == 7 ||
-                item.approvar_level_id == 8 ||
-                item.approvar_level_id == 9
-                  ? (item.isColorYellow = 1)
-                  : (item.isColorBlocked = 0);
+                item.show_remark==1?item.isColorBlocked = 1:item.isColorBlocked=0;
                 item.actionOptions = [
                   {
                     icon: "fa fa-plus-circle",
