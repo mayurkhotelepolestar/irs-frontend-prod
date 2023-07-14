@@ -2491,6 +2491,8 @@ export class AssetsComponent implements OnInit {
           if (response && response.sc == 1) {
             this.toaster.showToaster("success", `Remark successfully submit`);
             this.displayDialog = false;
+            this.getTableData(event);
+            this.ApproverReasonOfRequest= '';
           }
           // resolve();
         },
