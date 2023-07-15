@@ -441,3 +441,7 @@
 <br> 
 </div> 
 </p-dialog>
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="commentBox" header="Approver Remark" [modal]="true" [responsive]="true" [style]="{width: '500px', minWidth: '200px' }">
+   <textarea style="width: 600px;" [disabled]="true" [(ngModel)]="remark"></textarea> 
+
+</p-dialog>

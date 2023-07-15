@@ -5,7 +5,7 @@ import { AssetsComponent } from './assets.component';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { MatDialogModule } from '@angular/material';
 import { AssetdetailsComponent } from './assetdetails/assetdetails.component';
-
+import { InputTextareaModule } from 'primeng/inputtextarea';
 import { FieldsetModule } from "primeng/fieldset";
 
 import { StepsModule } from "primeng/steps";
@@ -21,7 +21,7 @@ import { StepsModule } from "primeng/steps";
         {path: '', component: AssetsComponent},
         {path: 'assets-details', component: AssetdetailsComponent},
         ]),
-        SharedModule,MatDialogModule,FieldsetModule,StepsModule
+        SharedModule,MatDialogModule,FieldsetModule,StepsModule ,  InputTextareaModule,
     ],
     providers: [],
     bootstrap: []

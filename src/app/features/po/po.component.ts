@@ -546,14 +546,7 @@ export class PoComponent implements OnInit {
             // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
             (item.approvar_level_id ==7 || item.approvar_level_id ==8 || item.approvar_level_id ==9) ? item.isColorYellow = 1 : item.isColorBlocked=0;     
             item.actionOptions= [{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}]  
-            this.getMasterDropdown('company').then(data => {
-              data = _.filter(data, item => {
-                return item.status == 1
-              });
-              this.companyOptions = data;
-              let indexCompany = _.findIndex(this.formArray, { control_name: 'company' });
-              this.formArray[indexCompany]['options'] = data
-            })   
+           
           });  
          
           
@@ -669,7 +662,14 @@ export class PoComponent implements OnInit {
       event.rowData[key] = event.rowData[key] && event.rowData[key].toString();
     }
     console.log(event.rowData, this.form, "hhhhh");
-        
+    this.getMasterDropdown('company').then(data => {
+      data = _.filter(data, item => {
+        return item.status == 1
+      });
+      this.companyOptions = data;
+      let indexCompany = _.findIndex(this.formArray, { control_name: 'company' });
+      this.formArray[indexCompany]['options'] = data
+    })     
     setTimeout(() => {
       this.form.newForm.patchValue(event.rowData)
       
