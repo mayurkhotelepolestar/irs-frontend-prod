@@ -38,6 +38,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   display: boolean;
   items1: any[];
   PoFile: File;
+  remark : any ;
   allocationDetails: any;
   serialData: any;
   selectedFile: File;
@@ -54,6 +55,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   showData : boolean ;
   deallocation: boolean;
   approvalsHistory : boolean ;
+  commentBox : boolean ;
   allocationForm: boolean;
   editableAsset : boolean ;
   showSearchData : boolean ;
@@ -2667,6 +2669,8 @@ maxDate: Date;
                 },
                
               ];
+
+              item.actionOptions= item.show_remark ==1? [ { icon: "fa fa-plus-circle", label: "Edit Asset", color: "rgb(121, 172, 228)"  },{ icon: 'fa-address-book far', label: 'Comment' ,color:'#72b5b7'}] : [{ icon: "fa fa-plus-circle", label: "Edit Asset", color: "rgb(121, 172, 228)"  } ]
               // this.getMasterDropdown('company').then(data => {
               //   data = _.filter(data, item => {
               //     return item.status == 1
@@ -2677,7 +2681,7 @@ maxDate: Date;
               //   this.formArr3[indexCompany]['options'] = data
               // })
             });
-
+           
             this.allocationDetails = response.result;
         this.serialData =   response.result[0].serial_number 
           }
@@ -3231,6 +3235,7 @@ saveEditAsset(e) {
         obj['pofilepath'] = this.patchData['pofilepath'];
 
       }
+      obj['show_remark'] = 0;
       const formData = new FormData()
       formData.set('obj' , JSON.stringify(obj) )
       this.PoFile &&  formData.set('pofile' , this.PoFile )
@@ -3750,7 +3755,16 @@ deleteInvoiceFile() {
       })
   
     }
-    
+    else if (event && event.action && event.action.label == "Comment") {
+      this.serialData = event.rowData.serial_number;
+      this.commentBox = true ;
+
+      this.globalService
+      .getRequestWithParams("asset/" + this.serialData)
+      .subscribe((response: any) => {
+
+      this.remark = response.result.remark;
+    } ) }
     
     else if (event && event.action && event.action.label == "Edit") {
       this.display = true;
