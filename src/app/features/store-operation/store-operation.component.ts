@@ -153,7 +153,7 @@ maxDate: Date;
   insuredFromDate: any;
   insuredbyDate: any;
   allocatedtillDate: any;
-  result: any;
+  result: any = {};
   constructor(
     private globalService: GlobalService,
     private toaster: ToasterService, private masterService: MasterService,private ngZone: NgZone ,
@@ -3128,6 +3128,7 @@ maxDate: Date;
     this.isClickFile= true;
     this.isDeleteInvoiceClicked = false;
     this.PoFile = event.target.files[0] ;
+    console.log(this.PoFile, 'selectedFile' , this.result)
      this.isDeleteIconClicked = false ;
     this.result.pofilename = this.PoFile.name;
     console.log(this.PoFile, 'selectedFile')
