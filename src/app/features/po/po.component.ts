@@ -721,6 +721,7 @@ export class PoComponent implements OnInit {
    
   
          // this.router.navigate([`/po/po-details/` ,event.rowData ]); 
+         
          // console.log(event.rowData,'rowwwwwwdata')
  
  
