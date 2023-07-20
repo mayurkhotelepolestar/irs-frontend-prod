@@ -1220,7 +1220,7 @@ export class AssetsComponent implements OnInit {
       {
         label: "Asset Name",
         placeholder: "Asset Name",
-        control_name: "name",
+        control_name: "edit_name",
         inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
@@ -1261,7 +1261,7 @@ export class AssetsComponent implements OnInit {
       {
         label: "RAM",
         placeholder: "Ram",
-        control_name: "ram",
+        control_name: "edit_ram",
         inputType: "unEditable",
 
         field_width: "col-md-3",
@@ -1269,7 +1269,7 @@ export class AssetsComponent implements OnInit {
       {
         label: "Hard Disk",
         placeholder: "Ram",
-        control_name: "hard_disk",
+        control_name: "edit_hard_disk",
         inputType: "unEditable",
 
         field_width: "col-md-3",
@@ -1277,7 +1277,7 @@ export class AssetsComponent implements OnInit {
       {
         label: "Key Configuration",
         placeholder: "Key Configuration",
-        control_name: "configs",
+        control_name: "edit_configs",
         inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
@@ -1286,7 +1286,7 @@ export class AssetsComponent implements OnInit {
       {
         label: "Date of Purchase",
         placeholder: "Purchase date",
-        control_name: "purchase_date",
+        control_name: "edit_purchase_date",
         inputType: "unEditable",
         validations: [Validators.required],
         field_width: "col-md-3",
@@ -1295,7 +1295,7 @@ export class AssetsComponent implements OnInit {
       {
         label: "Working Status",
         placeholder: "Level",
-        control_name: "working_status",
+        control_name: "edit_working_status",
         inputType: "unEditable",
         options: [
           { label: "Working", value: "Working" },
@@ -1308,7 +1308,7 @@ export class AssetsComponent implements OnInit {
       {
         label: "End of Life Date",
         placeholder: "End of life date",
-        control_name: "eol_date",
+        control_name: "edit_eol_date",
         inputType: "unEditable",
 
         field_width: "col-md-3",
@@ -1317,7 +1317,7 @@ export class AssetsComponent implements OnInit {
       {
         label: "Residue Value",
         placeholder: "Level",
-        control_name: "residue_value",
+        control_name: "edit_residue_value",
         inputType: "unEditable",
 
         field_width: "col-md-3",
@@ -1326,7 +1326,7 @@ export class AssetsComponent implements OnInit {
       {
         label: "Purchase Type",
         placeholder: "Level",
-        control_name: "purchase_type",
+        control_name: "edit_purchase_type",
         inputType: "unEditable",
         options: [
           { label: "Owned", value: "Owned" },
@@ -1340,7 +1340,7 @@ export class AssetsComponent implements OnInit {
       {
         label: "Insured By",
         placeholder: "Level",
-        control_name: "insured_by",
+        control_name: "edit_insured_by",
         inputType: "unEditable",
 
         field_width: "col-md-3",
@@ -1348,7 +1348,7 @@ export class AssetsComponent implements OnInit {
       {
         label: "Insured From",
         placeholder: "Role",
-        control_name: "insured_from",
+        control_name: "edit_insured_from",
         inputType: "unEditable",
 
         field_width: "col-md-3",
@@ -1356,7 +1356,7 @@ export class AssetsComponent implements OnInit {
       {
         label: "Insured to",
         placeholder: "Level",
-        control_name: "insured_to",
+        control_name: "edit_insured_to",
         inputType: "unEditable",
 
         field_width: "col-md-3",
@@ -1418,7 +1418,7 @@ export class AssetsComponent implements OnInit {
         {
           label: "Supplier Name",
           placeholder: "Name",
-          control_name: "supplier_name",
+          control_name: "edit_supplier_name",
           inputType: "unEditable",
 
           validations: [Validators.required, Validators.maxLength(100)],
@@ -1427,7 +1427,7 @@ export class AssetsComponent implements OnInit {
         {
           label: "Waranty Type",
           placeholder: "Name",
-          control_name: "warranty_type",
+          control_name: "edit_warranty_type",
           inputType: "unEditable",
 
           options: [
@@ -1440,7 +1440,7 @@ export class AssetsComponent implements OnInit {
         {
           label: "AMC vendor",
           placeholder: "Name",
-          control_name: "amc_vendor",
+          control_name: "edit_amc_vendor",
           inputType: "unEditable",
           hideField: false,
           // validations: [Validators.required, Validators.maxLength(100)],
@@ -1449,7 +1449,7 @@ export class AssetsComponent implements OnInit {
         {
           label: "Warranty Expiry date",
           placeholder: "Name",
-          control_name: "warranty_expiry_date",
+          control_name: "edit_warranty_expiry_date",
           inputType: "unEditable",
 
           // validations: [Validators.required, Validators.maxLength(100)],
@@ -1641,7 +1641,7 @@ export class AssetsComponent implements OnInit {
         {
           label: "Company",
           placeholder: "Company",
-          control_name: "company_name",
+          control_name: "edit_company_name",
           inputType: "unEditable",
 
           validations: [Validators.required],
@@ -1665,7 +1665,7 @@ export class AssetsComponent implements OnInit {
         {
           label: "Allocation type",
           placeholder: "Level",
-          control_name: "allocation_type",
+          control_name: "edit_allocation_type",
           inputType: "unEditable",
           options: [
             { label: "Self", value: "Self" },
@@ -1682,7 +1682,7 @@ export class AssetsComponent implements OnInit {
         {
           label: "Outsourced Resourse",
           placeholder: "Level",
-          control_name: "outsourced_resource",
+          control_name: "edit_outsourced_resource",
           inputType: "unEditable",
 
           field_width: "col-md-3",
@@ -1691,7 +1691,7 @@ export class AssetsComponent implements OnInit {
         {
           label: "Allocated Since",
           placeholder: "Role",
-          control_name: "allocated_since",
+          control_name: "edit_allocated_since",
           inputType: "unEditable",
           validations: [Validators.required],
           field_width: "col-md-3",
@@ -1707,7 +1707,7 @@ export class AssetsComponent implements OnInit {
         {
           label: "Asset Location",
           placeholder: "Level",
-          control_name: "asset_location",
+          control_name: "edit_asset_location",
           inputType: "unEditable",
 
           validations: [
@@ -1721,7 +1721,7 @@ export class AssetsComponent implements OnInit {
         {
           label: "Main location",
           placeholder: "Level",
-          control_name: "main_location",
+          control_name: "edit_main_location",
           inputType: "unEditable",
 
           field_width: "col-md-3",
@@ -1730,7 +1730,7 @@ export class AssetsComponent implements OnInit {
         {
           label: "Sub Location",
           placeholder: "Level",
-          control_name: "sub_location",
+          control_name: "edit_sub_location",
           inputType: "unEditable",
 
           field_width: "col-md-3",
@@ -2758,16 +2758,48 @@ export class AssetsComponent implements OnInit {
   editAllocate(event) {
     console.log(event.rowData, "eventrow");
     if (this.form && this.form.newForm) {
-      this.assetDetails = this.form.newForm && this.form.newForm.value;
-      const asset1 = this.form.newForm.value;
-      const asset2 = this.form1.newForm.value;
-      const asset3 = this.form2.newForm.value;
-
-      let obj = {
-        ...asset1,
-        ...asset2,
-        ...asset3,
-      };
+     console.log(this.result , 'resultdata')
+     let obj = {};
+      obj['serial_number'] = this.result.serial_number;
+      obj['name'] = this.result.edit_name;
+      obj['type'] = this.result.type;
+      obj['manufacturer'] = this.result.manufacturer;
+      obj['model_number'] = this.result.model_number;
+      obj['processor_printer'] = this.result.processor_printer;
+      obj['ram'] = this.result.edit_ram;
+      obj['hard_disk'] = this.result.edit_hard_disk;
+      obj['configs'] = this.result.edit_configs;
+      obj['purchase_date'] = this.result.edit_purchase_date;
+      obj['working_status'] = this.result.edit_working_status;
+      obj['eol_date'] = this.result.edit_eol_date;
+      obj['residue_value'] = this.result.edit_residue_value;
+      obj['purchase_type'] = this.result.edit_purchase_type;
+      obj['insured_by'] = this.result.edit_insured_by;
+     
+      obj['insured_from'] = this.result.edit_insured_from;
+      obj['insured_to'] = this.result.edit_insured_to;
+      obj['supplier_name'] = this.result.edit_supplier_name;
+      obj['warranty_type'] = this.result.edit_warranty_type;
+      obj['amc_vendor'] = this.result.edit_amc_vendor;
+      obj['warranty_expiry_date'] = this.result.edit_warranty_expiry_date;
+      obj['order_id'] = this.result.order_id;
+      obj['allocated_to'] = this.result.allocated_to;
+      obj['employee_id'] = this.result.employee_id;
+      obj['employee_email'] = this.result.employee_email;
+      obj['company'] = this.result.edit_company_name;
+      obj['department'] = this.result.department;
+      obj['allocation_type'] = this.result.edit_allocation_type;
+      obj['outsourced_resource'] = this.result.edit_outsourced_resource;
+      obj['allocated_since'] = this.result.edit_allocated_since;
+      obj['allocated_till'] = this.result.allocated_till;
+      obj['asset_location'] = this.result.edit_asset_location;
+      obj['main_location'] = this.result.edit_main_location;
+      obj['sub_location'] = this.result.edit_sub_location;
+      obj['pofilename'] = this.result.pofilename;
+      obj['pofilepath'] = this.result.pofilepath;
+      obj['invoicefilepath'] = this.result.invoicefilepath;
+      obj['invoicefilename'] = this.result.invoicefilename      ;
+      obj['edit_approved'] = 0;
 
       this.apihitting = true;
       this.sweetAlert
@@ -2775,7 +2807,7 @@ export class AssetsComponent implements OnInit {
         .then((value) => {
           // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
           this.globalService
-            .putRequest("asset/" + this.serialData + "/approve-allocation", obj)
+          .postRequest("asset/update/" + this.serialData , obj)
             .subscribe((response: any) => {
               if (response && response.sc == 1) {
                 this.apihitting = false;

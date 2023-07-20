@@ -3921,18 +3921,18 @@ saveAsset(e) {
     obj['edit_ram'] = asset1.ram;
     obj['edit_hard_disk'] = asset1.hard_disk;
     obj['edit_configs'] = asset1.configs;
-    obj['edit_purchase-date'] = asset1.purchase_date;
+    obj['edit_purchase_date'] = asset1.purchase_date;
     obj['edit_working_status'] = asset1.working_status;
     obj['edit_eol_date'] = asset1.eol_date;
     obj['edit_residue_value'] = asset1.residue_value;
     obj['edit_purchase_type'] = asset1.purchase_type;
     obj['edit_insured_by'] = asset1.insured_by;
-    obj['edit_insured_from'] = asset1.insured_by;
-    obj['edit_insured_to'] = asset1.insured_by;
+    obj['edit_insured_from'] = asset1.insured_from;
+    obj['edit_insured_to'] = asset1.insured_to;
     obj['edit_supplier_name'] = asset2.supplier_name;
     obj['edit_amc_vendor'] = asset2.amc_vendor;
     obj['edit_warranty_expiry_date'] = asset2.warranty_expiry_date;
-    obj['edit_insured_to'] = asset2.amc_expiry_date;
+   
     obj['edit_company'] = asset3.company;
     obj['edit_sub_location'] = asset3.sub_location;
     obj['edit_main_location'] = asset3.main_location;
