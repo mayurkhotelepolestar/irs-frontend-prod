@@ -3929,9 +3929,11 @@ saveAsset(e) {
     obj['edit_insured_from'] = asset1.insured_from;
     obj['edit_insured_to'] = asset1.insured_to;
     obj['edit_supplier_name'] = asset2.supplier_name;
+    obj['edit_warranty_type'] = asset2.warranty_type;
     obj['edit_amc_vendor'] = asset2.amc_vendor;
     obj['edit_warranty_expiry_date'] = asset2.warranty_expiry_date;
-   
+    obj['edit_allocation_type'] = asset3.allocation_type;
+    obj['edit_outsourced_resource']  = asset3.outsourced_resource ;
     obj['edit_company'] = asset3.company;
     obj['edit_sub_location'] = asset3.sub_location;
     obj['edit_main_location'] = asset3.main_location;

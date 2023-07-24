@@ -2789,6 +2789,7 @@ export class AssetsComponent implements OnInit {
       obj['employee_id'] = this.result.employee_id;
       obj['employee_email'] = this.result.employee_email;
       obj['company_name'] = this.result.edit_company_name;
+      obj['company'] = this.result.edit_company;
       obj['department'] = this.result.department;
       obj['allocation_type'] = this.result.edit_allocation_type;
       obj['outsourced_resource'] = this.result.edit_outsourced_resource;
