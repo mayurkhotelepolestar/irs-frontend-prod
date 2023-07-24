@@ -2395,14 +2395,14 @@ export class AssetsComponent implements OnInit {
   }
 
   getTableData3(event) {
-    if (this.tabIndex == 3) {
+    
     this.tableOptions = [
       {
         icon: "fa fa-download",
         label: "Export Asset Data",
         showSelection: false,
       },
-    ]; }
+    ]; 
     return new Promise((resolve, reject) => {
       this.globalService
         .getRequestWithParams("asset", { type: "asset_master" })
@@ -2441,6 +2441,7 @@ export class AssetsComponent implements OnInit {
                     color: "#94d3ac",
                   },
                 ];
+                
               });
               this.assetSerialNumber = response.result[0].serial_number;
               console.log(this.assetSerialNumber, "serailnsjd");
@@ -2493,6 +2494,7 @@ export class AssetsComponent implements OnInit {
                     color: "#94d3ac",
                   },
                 ];
+              
               });
               this.assetSerialNumber = response.result[0].serial_number;
               console.log(this.assetSerialNumber, "serailnsjd");
@@ -2786,7 +2788,7 @@ export class AssetsComponent implements OnInit {
       obj['allocated_to'] = this.result.allocated_to;
       obj['employee_id'] = this.result.employee_id;
       obj['employee_email'] = this.result.employee_email;
-      obj['company'] = this.result.edit_company_name;
+      obj['company_name'] = this.result.edit_company_name;
       obj['department'] = this.result.department;
       obj['allocation_type'] = this.result.edit_allocation_type;
       obj['outsourced_resource'] = this.result.edit_outsourced_resource;
@@ -2798,16 +2800,17 @@ export class AssetsComponent implements OnInit {
       obj['pofilename'] = this.result.pofilename;
       obj['pofilepath'] = this.result.pofilepath;
       obj['invoicefilepath'] = this.result.invoicefilepath;
-      obj['invoicefilename'] = this.result.invoicefilename      ;
+      obj['invoicefilename'] = this.result.invoicefilename;
       obj['edit_approved'] = 0;
-
+      const formData = new FormData()
+      formData.set('obj' , JSON.stringify(obj) )
       this.apihitting = true;
       this.sweetAlert
         .confirm(`Are you sure you want to approve allocation request?`)
         .then((value) => {
           // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
           this.globalService
-          .postRequest("asset/update/" + this.serialData , obj)
+          .postRequest("asset/update/" + this.serialData , formData)
             .subscribe((response: any) => {
               if (response && response.sc == 1) {
                 this.apihitting = false;
@@ -2946,7 +2949,6 @@ export class AssetsComponent implements OnInit {
     this.serialData = event.rowData.serial_number;
     if (event && event.action && event.action.label == "Approve Allocation") {
       this.display = true;
-
       this.globalService
         .getRequestWithParams("asset/" + this.serialData)
         .subscribe((response: any) => {
@@ -3017,7 +3019,6 @@ export class AssetsComponent implements OnInit {
     }
     if (event && event.action && event.action.label == "Approve Asset") {
       this.editdisplay = true;
-
       this.globalService
         .getRequestWithParams("asset/" + this.serialData)
         .subscribe((response: any) => {

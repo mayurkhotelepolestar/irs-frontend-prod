@@ -525,27 +525,15 @@
       </app-dynamic-form>
     </p-fieldset>
  
-    <p-fieldset legend="Attachment Details" >
-     
-      <div class="editHeading">
-       <h1 class="side-by-side" style="font-size: 17px; margin-bottom: 5px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-weight: bold;">Installation Reports</h1>
-       <h1 [ngClass]="{'Heading': isDeleteIconClicked , 'delete-invoiceClicked': isDeleteInvoiceClicked }" class="side-by-side" style="font-size: 17px; margin-bottom: 5px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-weight: bold;">Invoice</h1>
-      </div>
+    <p-fieldset legend="Attachment Details" *ngIf="result?.pofilename || result?.invoicefilename">
       <div class="attachement">
-        <button class="download-buttonEdit" *ngIf="result?.pofilename" (click)="downloadFile(result?.pofilename)">
-      {{result.pofilename}}
-       
+        <button class="download-button" *ngIf="result?.pofilename" (click)="downloadFile(result?.pofilename)">
+        <i class="fas fa-download"></i> Installation Report
         </button>
-        <i *ngIf="result?.pofilename" style="color: red; margin-left: -20px;" class="fas fa-trash" (click)="deletePOFile()"></i>
-        <input [ngClass]="{'delete-icon-clicked': isDeleteIconClicked }" type="file" style="width: 80px !important; margin-right: 8px;"  (change)="onPofileSelected($event)" >
-        <button class="download-buttonEdit" *ngIf="result?.invoicefilename" (click)="downloadFile(result?.invoicefilename)">
-        {{result.invoicefilename}}
-       
+        <button class="download-button1" *ngIf="result?.invoicefilename" (click)="downloadFile(result?.invoicefilename)">
+        <i class="fas fa-download"></i> Invoice
       </button>
-      <i *ngIf="result?.invoicefilename" style="color: red; margin-left: -20px;" class="fas fa-trash" (click)="deleteInvoiceFile()"></i>
-      <input [ngClass]="{'delete-icon-clicked': isDeleteIconClicked }" type="file" style="width: 80px !important; margin-right: 8px;"  (change)="onFileSelected($event)"  >
     </div>
-   
     </p-fieldset>
     <app-button class="form-btn" style="margin-left: 965px !important;" [btnLabel]="'Save Asset'" (click)="saveAsset($event)" ></app-button> 
 

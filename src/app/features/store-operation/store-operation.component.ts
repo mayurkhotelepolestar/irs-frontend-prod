@@ -3220,7 +3220,7 @@ maxDate: Date;
           this.showMessage = true ;
        }
       
-       this.serialData =   response.result[0].serial_number 
+       this.serialData =   response.result.serial_number 
         this.viewData = response.result
        
           this.searchData = response.result ;
@@ -3378,8 +3378,7 @@ maxDate: Date;
      this.editableAsset = true ;
      let obj = this.selectedSuggestion
      this.showData = false ;
-   
-       this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
+     this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
          (response: any) => { 
           this.result = response.result
            this.getMasterDropdown('location').then(data => {
