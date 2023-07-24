@@ -50,6 +50,7 @@ export class AssetsComponent implements OnInit {
   allocationColumn: any[];
   deallocationColumn: any[];
   assetMasterColumn: any[];
+  editMasterColumn: any[];
   retiredColumn: any[];
   appHistoryColumn: any[];
   tableData: any;
@@ -63,6 +64,7 @@ export class AssetsComponent implements OnInit {
 
   formArrAllocation: any = [];
   display: boolean;
+  editdisplay : boolean ;
   assetAllocation: boolean;
   deallocation: boolean;
   deAllocation: boolean;
@@ -77,6 +79,11 @@ export class AssetsComponent implements OnInit {
   formArr4: any = [];
   formArr5: any = [];
   formArr6: any = [];
+  
+  formArr8: any = [];
+  formArr9: any = [];
+  formArr10: any = [];
+  
   assetDetails: any = [];
   companyOptions: any = [];
   allocationDetails: any;
@@ -84,6 +91,7 @@ export class AssetsComponent implements OnInit {
   headerData = [];
   deallocationData: any;
   assetMaster: any;
+  editMaster : any ;
   retiredData: any;
   allocationForm: boolean;
   approvalsHistory: boolean;
@@ -612,6 +620,261 @@ export class AssetsComponent implements OnInit {
         isClickable: true,
       },
     ];
+    this.editMasterColumn = [
+      // {
+      //   label: 'Employee ID',
+      //   columnKeyLabel: 'empid',
+      //   columnKeyId: 'value',
+      //   filterType: 'input',
+      //   filterKey: 'name',
+      // },
+      {
+        label: "Serial Number",
+        columnKeyLabel: "serial_number",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+        isClickable: true,
+      },
+
+      {
+        label: " Asset Type",
+        columnKeyLabel: "type",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Allocated To",
+        columnKeyLabel: "allocated_to",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Asset Name",
+        columnKeyLabel: "edit_name",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+
+      {
+        label: "Manufacturer",
+        columnKeyLabel: "manufacturer",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Model Number",
+        columnKeyLabel: "model_number",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+
+      {
+        label: "Key Configuration",
+        columnKeyLabel: "edit_configs",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Date of Purchase",
+        columnKeyLabel: "edit_purchase_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Working Status",
+        columnKeyLabel: "edit_working_status",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "EOL Date",
+        columnKeyLabel: "eol_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Residue Value",
+        columnKeyLabel: "edit_residue_value",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Purchase Type",
+        columnKeyLabel: "edit_purchase_type",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+
+      {
+        label: "RAM",
+        columnKeyLabel: "edit_ram",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Hard Disk",
+        columnKeyLabel: "edit_hard_disk",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Processor/Printer",
+        columnKeyLabel: "processor_printer",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Insured From",
+        columnKeyLabel: "edit_insured_from",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Insured To",
+        columnKeyLabel: "edit_insured_to",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Supplier Name",
+        columnKeyLabel: "edit_supplier_name",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Warranty Type",
+        columnKeyLabel: "edit_warranty_type",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "AMC Vendor",
+        columnKeyLabel: "edit_amc_vendor",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: " Warranty Exp Date",
+        columnKeyLabel: "edit_warranty_expiry_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Order Id",
+        columnKeyLabel: "order_id",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+
+      {
+        label: "Employee Id",
+        columnKeyLabel: "employee_id",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Employee email",
+        columnKeyLabel: "employee_email",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Company",
+        columnKeyLabel: "edit_company_name",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Allocation Type",
+        columnKeyLabel: "edit_allocation_type",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Department",
+        columnKeyLabel: "department",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Outsourced",
+        columnKeyLabel: "edit_outsourced_resource",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Allocation",
+        columnKeyLabel: "allocation_approved_at",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Asset Location",
+        columnKeyLabel: "edit_asset_location",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Main Location",
+        columnKeyLabel: "edit_main_location",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Sub Location",
+        columnKeyLabel: "edit_sub_location",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Installation Report",
+        columnKeyLabel: "pofilename",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "pofilename",
+        isClickable: true,
+      },
+      {
+        label: "Invoice",
+        columnKeyLabel: "invoicefilename",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "invoicefilename",
+        isClickable: true,
+      },
+    ];
     this.retiredColumn = [
       // {
       //   label: 'Employee ID',
@@ -929,6 +1192,169 @@ export class AssetsComponent implements OnInit {
         field_width: "col-md-3",
       },
     ]),
+    (this.formArr8 = [
+      // {
+      //   label: 'Employee ID',
+      //   placeholder: 'Employee ID',
+      //   control_name: 'empid',
+      //   inputType: 'input',
+      //   initial_value: null,
+      //   validations: [Validators.required, Validators.maxLength(100)],
+      //   field_width: 'col-md-3'
+      // },
+      {
+        label: "Serial Number",
+        placeholder: "Serial Number",
+        control_name: "serial_number",
+        inputType: "unEditable",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Asset Name",
+        placeholder: "Asset Name",
+        control_name: "edit_name",
+        inputType: "unEditable",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Asset Type",
+        placeholder: "Asset Type",
+        control_name: "type",
+        inputType: "unEditable",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "Manufacturer",
+        placeholder: "Manufacturer",
+        control_name: "manufacturer",
+        inputType: "unEditable",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Model Number",
+        placeholder: "Model Number",
+        control_name: "model_number",
+        inputType: "unEditable",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Processor",
+        placeholder: "Processer",
+        control_name: "processor_printer",
+        inputType: "unEditable",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "RAM",
+        placeholder: "Ram",
+        control_name: "edit_ram",
+        inputType: "unEditable",
+
+        field_width: "col-md-3",
+      },
+      {
+        label: "Hard Disk",
+        placeholder: "Ram",
+        control_name: "edit_hard_disk",
+        inputType: "unEditable",
+
+        field_width: "col-md-3",
+      },
+      {
+        label: "Key Configuration",
+        placeholder: "Key Configuration",
+        control_name: "edit_configs",
+        inputType: "unEditable",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "Date of Purchase",
+        placeholder: "Purchase date",
+        control_name: "edit_purchase_date",
+        inputType: "unEditable",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "Working Status",
+        placeholder: "Level",
+        control_name: "edit_working_status",
+        inputType: "unEditable",
+        options: [
+          { label: "Working", value: "Working" },
+          { label: "Not Working", value: "Not Working" },
+        ],
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "End of Life Date",
+        placeholder: "End of life date",
+        control_name: "edit_eol_date",
+        inputType: "unEditable",
+
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "Residue Value",
+        placeholder: "Level",
+        control_name: "edit_residue_value",
+        inputType: "unEditable",
+
+        field_width: "col-md-3",
+      },
+
+      {
+        label: "Purchase Type",
+        placeholder: "Level",
+        control_name: "edit_purchase_type",
+        inputType: "unEditable",
+        options: [
+          { label: "Owned", value: "Owned" },
+          { label: "Lease", value: "Leased" },
+          { label: "Rental", value: "Rental" },
+          { label: "Subscription", value: "Subscription" },
+        ],
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Insured By",
+        placeholder: "Level",
+        control_name: "edit_insured_by",
+        inputType: "unEditable",
+
+        field_width: "col-md-3",
+      },
+      {
+        label: "Insured From",
+        placeholder: "Role",
+        control_name: "edit_insured_from",
+        inputType: "unEditable",
+
+        field_width: "col-md-3",
+      },
+      {
+        label: "Insured to",
+        placeholder: "Level",
+        control_name: "edit_insured_to",
+        inputType: "unEditable",
+
+        field_width: "col-md-3",
+      },
+    ]),
       (this.formArr2 = [
         {
           label: "Supplier Name",
@@ -965,6 +1391,58 @@ export class AssetsComponent implements OnInit {
           label: "Warranty Expiry date",
           placeholder: "Name",
           control_name: "warranty_expiry_date",
+          inputType: "unEditable",
+
+          // validations: [Validators.required, Validators.maxLength(100)],
+          field_width: "col-md-3",
+        },
+
+        {
+          label: "Order ID",
+          placeholder: "Name",
+          control_name: "order_id",
+          inputType: "unEditable",
+
+          // validations: [Validators.required, Validators.maxLength(100)],
+          field_width: "col-md-3",
+        },
+      ]),
+      (this.formArr9 = [
+        {
+          label: "Supplier Name",
+          placeholder: "Name",
+          control_name: "edit_supplier_name",
+          inputType: "unEditable",
+
+          validations: [Validators.required, Validators.maxLength(100)],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Waranty Type",
+          placeholder: "Name",
+          control_name: "edit_warranty_type",
+          inputType: "unEditable",
+
+          options: [
+            { label: "AMC", value: "Amc" },
+            { label: "Manufacture", value: "Manufacturer" },
+          ],
+          validations: [Validators.required, Validators.maxLength(100)],
+          field_width: "col-md-3",
+        },
+        {
+          label: "AMC vendor",
+          placeholder: "Name",
+          control_name: "edit_amc_vendor",
+          inputType: "unEditable",
+          hideField: false,
+          // validations: [Validators.required, Validators.maxLength(100)],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Warranty Expiry date",
+          placeholder: "Name",
+          control_name: "edit_warranty_expiry_date",
           inputType: "unEditable",
 
           // validations: [Validators.required, Validators.maxLength(100)],
@@ -1111,6 +1589,141 @@ export class AssetsComponent implements OnInit {
           label: "Sub Location",
           placeholder: "Level",
           control_name: "sub_location",
+          inputType: "unEditable",
+
+          field_width: "col-md-3",
+        },
+      ]);
+      (this.formArr10 = [
+        // {
+        //   label: 'Employee ID',
+        //   placeholder: 'Employee ID',
+        //   control_name: 'empid',
+        //   inputType: 'input',
+        //   initial_value: null,
+        //   validations: [Validators.required, Validators.maxLength(100)],
+        //   field_width: 'col-md-3'
+        // },
+        {
+          label: "Allocated to",
+          placeholder: "Email",
+          control_name: "allocated_to",
+          inputType: "unEditable",
+
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Employee Id",
+          placeholder: "Employee ID",
+          control_name: "employee_id",
+          inputType: "unEditable",
+
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "User email Id",
+          placeholder: "Email",
+          control_name: "employee_email",
+          inputType: "unEditable",
+
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Company",
+          placeholder: "Company",
+          control_name: "edit_company_name",
+          inputType: "unEditable",
+
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+
+        {
+          label: "Deparment",
+          placeholder: "Level",
+          control_name: "department",
+          inputType: "unEditable",
+
+          validations: [
+            Validators.required,
+            Validators.min(1),
+            Validators.max(10),
+          ],
+          field_width: "col-md-3",
+        },
+
+        {
+          label: "Allocation type",
+          placeholder: "Level",
+          control_name: "edit_allocation_type",
+          inputType: "unEditable",
+          options: [
+            { label: "Self", value: "Self" },
+            { label: "Outsourced", value: "Outsourced" },
+          ],
+          validations: [
+            Validators.required,
+            Validators.min(1),
+            Validators.max(10),
+          ],
+          field_width: "col-md-3",
+        },
+
+        {
+          label: "Outsourced Resourse",
+          placeholder: "Level",
+          control_name: "edit_outsourced_resource",
+          inputType: "unEditable",
+
+          field_width: "col-md-3",
+        },
+
+        {
+          label: "Allocated Since",
+          placeholder: "Role",
+          control_name: "edit_allocated_since",
+          inputType: "unEditable",
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Allocated till",
+          placeholder: "Level",
+          control_name: "allocated_till",
+          inputType: "unEditable",
+
+          field_width: "col-md-3",
+        },
+        {
+          label: "Asset Location",
+          placeholder: "Level",
+          control_name: "edit_asset_location",
+          inputType: "unEditable",
+
+          validations: [
+            Validators.required,
+            Validators.min(1),
+            Validators.max(50),
+          ],
+          field_width: "col-md-3",
+        },
+
+        {
+          label: "Main location",
+          placeholder: "Level",
+          control_name: "edit_main_location",
+          inputType: "unEditable",
+
+          field_width: "col-md-3",
+        },
+
+        {
+          label: "Sub Location",
+          placeholder: "Level",
+          control_name: "edit_sub_location",
           inputType: "unEditable",
 
           field_width: "col-md-3",
@@ -1775,13 +2388,14 @@ export class AssetsComponent implements OnInit {
   }
 
   getTableData3(event) {
+    
     this.tableOptions = [
       {
         icon: "fa fa-download",
         label: "Export Asset Data",
         showSelection: false,
       },
-    ];
+    ]; 
     return new Promise((resolve, reject) => {
       this.globalService
         .getRequestWithParams("asset", { type: "asset_master" })
@@ -1820,6 +2434,7 @@ export class AssetsComponent implements OnInit {
                     color: "#94d3ac",
                   },
                 ];
+                
               });
               this.assetSerialNumber = response.result[0].serial_number;
               console.log(this.assetSerialNumber, "serailnsjd");
@@ -1832,7 +2447,59 @@ export class AssetsComponent implements OnInit {
         );
     });
   }
+  getTableData4(event) {
 
+    return new Promise((resolve, reject) => {
+      this.globalService
+        .getRequestWithParams("asset", { type: "approve_edit_asset" })
+        .subscribe(
+          (response: any) => {
+            console.log(response, "mayur");
+            if (
+              response &&
+              response.sc == 1 &&
+              response.result &&
+              response.result.length
+            ) {
+              console.log(response.result.asset_id, "art");
+              _.each(response.result, (item) => {
+                item["working_status"] = item.working_status;
+                item["purchase_type"] = item.purchase_type;
+
+                item["warranty_type"] = item.warranty_type;
+                item["allocation_type"] = item.allocation_type;
+                item.header_id = item.id;
+                item.created_at = this.asset_id = item.asset_id;
+                console.log(item.asset_id, "assetIDMayur");
+                item.created_at && moment(item.created_at).format("DD-MM-YYYY");
+                // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
+                // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+                // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
+                item.approvar_level_id == 7 ||
+                item.approvar_level_id == 8 ||
+                item.approvar_level_id == 9
+                  ? (item.isColorYellow = 1)
+                  : (item.isColorBlocked = 0);
+                item.actionOptions = [
+                  {
+                    icon: "fa fa-check-circle",
+                    label: "Approve Asset",
+                    color: "#94d3ac",
+                  },
+                ];
+              
+              });
+              this.assetSerialNumber = response.result[0].serial_number;
+              console.log(this.assetSerialNumber, "serailnsjd");
+              this.editMaster = response.result;
+            }
+          },
+          (error: any) => {
+            reject();
+          }
+        );
+    });
+  }
   onOperationClick(event) {
     if (event && event.action == "Export Asset Data") {
       this.globalService
@@ -1984,7 +2651,8 @@ export class AssetsComponent implements OnInit {
     (this.display = false), (this.deAllocation = false), (this.retired = false);
     this.assetAllocation = false;
     this.deallocation = false;
-    this.ApprovalData = [];
+    this.ApprovalData = []; 
+    this.editdisplay = false ;
   }
 
   onComentClick() {
@@ -2082,7 +2750,80 @@ export class AssetsComponent implements OnInit {
         .catch((value) => {});
     }
   }
+  editAllocate(event) {
+    console.log(event.rowData, "eventrow");
+    if (this.form && this.form.newForm) {
+     console.log(this.result , 'resultdata')
+     let obj = {};
+      obj['serial_number'] = this.result.serial_number;
+      obj['name'] = this.result.edit_name;
+      obj['type'] = this.result.type;
+      obj['manufacturer'] = this.result.manufacturer;
+      obj['model_number'] = this.result.model_number;
+      obj['processor_printer'] = this.result.processor_printer;
+      obj['ram'] = this.result.edit_ram;
+      obj['hard_disk'] = this.result.edit_hard_disk;
+      obj['configs'] = this.result.edit_configs;
+      obj['purchase_date'] = this.result.edit_purchase_date;
+      obj['working_status'] = this.result.edit_working_status;
+      obj['eol_date'] = this.result.edit_eol_date;
+      obj['residue_value'] = this.result.edit_residue_value;
+      obj['purchase_type'] = this.result.edit_purchase_type;
+      obj['insured_by'] = this.result.edit_insured_by;
+     
+      obj['insured_from'] = this.result.edit_insured_from;
+      obj['insured_to'] = this.result.edit_insured_to;
+      obj['supplier_name'] = this.result.edit_supplier_name;
+      obj['warranty_type'] = this.result.edit_warranty_type;
+      obj['amc_vendor'] = this.result.edit_amc_vendor;
+      obj['warranty_expiry_date'] = this.result.edit_warranty_expiry_date;
+      obj['order_id'] = this.result.order_id;
+      obj['allocated_to'] = this.result.allocated_to;
+      obj['employee_id'] = this.result.employee_id;
+      obj['employee_email'] = this.result.employee_email;
+      obj['company_name'] = this.result.edit_company_name;
+      obj['company'] = this.result.edit_company;
+      obj['department'] = this.result.department;
+      obj['allocation_type'] = this.result.edit_allocation_type;
+      obj['outsourced_resource'] = this.result.edit_outsourced_resource;
+      obj['allocated_since'] = this.result.edit_allocated_since;
+      obj['allocated_till'] = this.result.allocated_till;
+      obj['asset_location'] = this.result.edit_asset_location;
+      obj['main_location'] = this.result.edit_main_location;
+      obj['sub_location'] = this.result.edit_sub_location;
+      obj['pofilename'] = this.result.pofilename;
+      obj['pofilepath'] = this.result.pofilepath;
+      obj['invoicefilepath'] = this.result.invoicefilepath;
+      obj['invoicefilename'] = this.result.invoicefilename;
+      obj['edit_approved'] = 0;
+      const formData = new FormData()
+      formData.set('obj' , JSON.stringify(obj) )
+      this.apihitting = true;
+      this.sweetAlert
+        .confirm(`Are you sure you want to approve allocation request?`)
+        .then((value) => {
+          // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
+          this.globalService
+          .postRequest("asset/update/" + this.serialData , formData)
+            .subscribe((response: any) => {
+              if (response && response.sc == 1) {
+                this.apihitting = false;
+                this.toaster.showToaster(
+                  "success",
+                  "Approve asset successfully"
+                );
+                this.editdisplay = false;
+                this.getTableData4(event);
+                //  this.router.navigate([`/po/`]);
+                // window.location.reload();
 
+                // resolve();
+              }
+            });
+        })
+        .catch((value) => {});
+    }
+  }
   deAllocate(event) {
     if (this.form && this.form.newForm) {
       this.assetDetails = this.form.newForm && this.form.newForm.value;
@@ -2202,7 +2943,76 @@ export class AssetsComponent implements OnInit {
     this.serialData = event.rowData.serial_number;
     if (event && event.action && event.action.label == "Approve Allocation") {
       this.display = true;
+      this.globalService
+        .getRequestWithParams("asset/" + this.serialData)
+        .subscribe((response: any) => {
+          console.log(response, "mayur");
+          this.result = response.result;
+          console.log(response.result, "responseData");
+          if (response.result.warranty_type == "Manufacturer") {
+            console.log("vendorio");
+            this.formArr2[
+              _.findIndex(this.formArr2, {
+                control_name: "amc_vendor",
+              })
+            ].hideField = true;
+          }
+          if (response.result.allocation_type == "Self") {
+            console.log("vendorio");
+            this.formArr3[
+              _.findIndex(this.formArr3, {
+                control_name: "outsourced_resource",
+              })
+            ].hideField = true;
+          }
 
+          setTimeout(() => {
+            this.form.newForm.patchValue(response.result);
+            this.form1.newForm.patchValue(response.result);
+            this.form2.newForm.patchValue(response.result);
+            // this.form1.newForm.controls["warranty_type"].subscribe(
+            //   (val) => {
+            //     console.log( val, 'value1234')
+
+            //   if ( val == 'Manufacture' ) {
+            //   this.formArr2[
+            //     _.findIndex(this.formArr2, {
+            //       control_name: "amc_vendor",
+            //     })
+            //   ].hideField = true;
+            //  } else {
+            //   this.formArr2[
+            //     _.findIndex(this.formArr2, {
+            //       control_name: "amc_vendor",
+            //     })
+            //   ].hideField = false;
+            //  }
+
+            //   }
+            // )
+            this.form2.newForm.controls[
+              "allocation_type"
+            ].valueChanges.subscribe((val) => {
+              console.log(val, "value1234");
+              if (val == "Self") {
+                this.formArr3[
+                  _.findIndex(this.formArr3, {
+                    control_name: "outsourced_resource",
+                  })
+                ].hideField = true;
+              } else {
+                this.formArr3[
+                  _.findIndex(this.formArr3, {
+                    control_name: "outsourced_resource",
+                  })
+                ].hideField = false;
+              }
+            });
+          }, 20);
+        });
+    }
+    if (event && event.action && event.action.label == "Approve Asset") {
+      this.editdisplay = true;
       this.globalService
         .getRequestWithParams("asset/" + this.serialData)
         .subscribe((response: any) => {
