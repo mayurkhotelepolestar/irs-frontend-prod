@@ -137,7 +137,7 @@
         
 
        
-          <button class="btnAllocation" *ngIf="showData" type="button" (click)="getApprovalHistory();" > Allocation History </button>
+          <button class="btnAllocation" *ngIf="searchData" type="button" (click)="getApprovalHistory();" > Allocation History </button>
           <div class="danger" *ngIf="showMessage">
             <strong> Under Approval</strong>
           </div>
@@ -256,7 +256,7 @@
    
      
   
-      <button class="editAsset" *ngIf="editData" type="button" (click)="getEditAsset();">Edit Asset</button>
+      <button class="editAsset" *ngIf="editBtnStore" type="button" (click)="getEditAsset();">Edit Asset</button>
 
     </div> 
          <!-- <app-dynamic-table class="user" (onActionClick)="onActionClick($event)" [columns]="deallocationColumn" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="deallocationListdetails" [isFilterRow]="true" class="master" [isRowWiseActionOptions]="true"></app-dynamic-table>  -->
