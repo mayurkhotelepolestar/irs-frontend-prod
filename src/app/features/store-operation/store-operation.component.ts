@@ -59,6 +59,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   allocationForm: boolean;
   editableAsset : boolean ;
   editAssets : boolean ;
+  allocationHistoryBtn : boolean ;
   showSearchData : boolean ;
   showEditData : boolean ;
   fileToUpload: File = null;
@@ -152,6 +153,7 @@ maxDate: Date;
   bulkExcelData: any = [] ;
   searchData: any ;
   editData : any ;
+  editBtnStore : boolean ;
   editAssetData: any ;
   editableData : any ;
   items = [];
@@ -3181,6 +3183,7 @@ maxDate: Date;
         
        if (response.result != null ) {
         this.showSearchData = true ;
+        this.allocationHistoryBtn = true ;
         response.result.allocated_to = response.result.allocated_to.split('(')[0].trim();
         response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY");
         response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY");
@@ -3202,7 +3205,7 @@ maxDate: Date;
      
        this.apihitting = false;
        console.log(response.result , 'resdpl')
-       this.showData = true
+      //  this.showData = true
        const newObj = Object.setPrototypeOf(response.result, null);
        if (response.result.employee_email == 'ithelpdesk@dlf.in' && response.result.allocation_approved_at != null) {
          this.showBtn = true ;
@@ -3239,7 +3242,8 @@ maxDate: Date;
          
         },
         (error: any) => {
-          this.searchData = []
+          this.searchData = [];
+          this.allocationHistoryBtn = false;
           this.apihitting = false
           this.showSearchData = false ;
           this.showData = false;
@@ -3268,6 +3272,7 @@ maxDate: Date;
        
         
        if (response.result != null ) {
+        this.editBtnStore = true ;
         this.showEditData = true ;
         response.result.allocated_to = response.result.allocated_to.split('(')[0].trim();
         response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY");
@@ -3305,7 +3310,7 @@ maxDate: Date;
          
         },
         (error: any) => {
-          this.editData = []
+          this.editBtnStore = false ;
           this.apihitting = false
           this.showEditData = false ;
           this.showData = false;
