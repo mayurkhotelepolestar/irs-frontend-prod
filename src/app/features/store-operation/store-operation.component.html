@@ -137,7 +137,7 @@
         
 
        
-          <button class="btnAllocation" *ngIf="searchData" type="button" (click)="getApprovalHistory();" > Allocation History </button>
+          <button class="btnAllocation" *ngIf="allocationHistoryBtn" type="button" (click)="getApprovalHistory();" > Allocation History </button>
           <div class="danger" *ngIf="showMessage">
             <strong> Under Approval</strong>
           </div>
