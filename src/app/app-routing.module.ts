@@ -68,6 +68,13 @@ const routes: Routes = [
           }
         },
         {
+          path:'allocate-asset',
+          loadChildren:()=>import('./features/allocate-asset/allocate-asset.module').then(m=>m.AllocateModule),
+          data: {
+            access_roles: [ 'ADMIN' ],
+          }
+        },
+        {
           path:'delivery-confirmation',
           loadChildren:()=>import('./features/deleveryconfirmation/deleveryconfirmation.module').then(m=>m.DeliveryModule),
           data: {
