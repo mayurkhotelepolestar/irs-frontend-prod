@@ -3141,28 +3141,7 @@ maxDate: Date;
     });
   }
 
-  getApprovalHistory() {
-    this.approvalsHistory = true;
-      
-    this.globalService.getRequestWithParams("asset/" + this.serialNumber + "/allocation-history").subscribe(
-      (response: any) => {
-        console.log(response, "mayur");
-       
-        _.each(response.result,item =>{ 
 
-         item.allocated_since = item.allocated_since && moment(item.allocated_since).format("YYYY-MM-DD");
-         item.allocated_till = item.allocated_till && moment(item.allocated_till).format("YYYY-MM-DD");
-         item.allocation_approved_at = item.allocation_approved_at && moment(item.allocation_approved_at ).format("YYYY-MM-DD");
-       
-
-        } )
-          this.ApprovalData = response.result;
-       
-      
-      },
-  
-    );
-  }
   
   getTableDataOrder() {
     const input = document.getElementById('search') as HTMLInputElement;
@@ -3253,6 +3232,28 @@ maxDate: Date;
         }
       )
     
+  }
+  getApprovalHistory() {
+    this.approvalsHistory = true;
+      console.log(this.serialNumber , 'serialnumberData')
+    this.globalService.getRequestWithParams("asset/" + this.serialData + "/allocation-history").subscribe(
+      (response: any) => {
+        console.log(response, "mayur");
+       
+        _.each(response.result,item =>{ 
+
+         item.allocated_since = item.allocated_since && moment(item.allocated_since).format("YYYY-MM-DD");
+         item.allocated_till = item.allocated_till && moment(item.allocated_till).format("YYYY-MM-DD");
+         item.allocation_approved_at = item.allocation_approved_at && moment(item.allocation_approved_at ).format("YYYY-MM-DD");
+       
+
+        } )
+          this.ApprovalData = response.result;
+       
+      
+      },
+  
+    );
   }
   getEditDataTable() {
     const input = document.getElementById('search') as HTMLInputElement;

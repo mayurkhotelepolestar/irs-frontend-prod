@@ -409,6 +409,7 @@ export class ProcurementComponent implements OnInit {
       (response:any)=>{    
         if(response && response.sc==1 && response.result && response.result.length){ 
           _.each(response.result,item =>{
+            
             item["typename"]=item.type==1?"Standard":"Non-Standard";
             item.created_at =item.created_at && moment(item.created_at).format("DD-MM-YYYY");
             if(item.approval_status && item.approval_status.includes("Approved")){
@@ -444,9 +445,9 @@ export class ProcurementComponent implements OnInit {
             // //  this.actionOptions = [{ icon: 'far fa-eye', label: 'Delivery',color:'rgb(121, 172, 228)'}]
             // }
 
-           if (status==2){
-            item.actionOptions=(item.delivery_status=='Delivered' || item.delivery_status=='Partial Delivered')? [{ icon: 'fas fa-edit', label: 'Confirm',color:'rgb(121, 172, 228)'}] : [{ icon: 'far fa-eye', label: 'View',color:'rgb(121, 172, 228)'}]
-           }
+          //  if (status==2){
+          //   item.actionOptions=(item.delivery_status=='Delivered' || item.delivery_status=='Partial Delivered')? [{ icon: 'fas fa-edit', label: 'Confirm',color:'rgb(121, 172, 228)'}] : [{ icon: 'far fa-eye', label: 'View',color:'rgb(121, 172, 228)'}]
+          //  }
             item.total_amount=item.total_amount && this.indCur.transform(item.total_amount)  ;
             // item["delivery_status"]=item.delivery_status==0?"Pending" : (item.delivery_status==1 ? "Partial Delivered" : (item.delivery_status==2 ? "Delivered" : ""));        
            console.log(status, item.delivery_status, 'status')

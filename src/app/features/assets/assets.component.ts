@@ -169,7 +169,10 @@ export class AssetsComponent implements OnInit {
     this.displayedDifferences = differences; 
     // Do whatever you need with the differences...
   }
+  
   getDifferences(): { [key: string]: any } {
+  
+    
     const excludedKeys = ['type', 'approved', 'company'];
     const differences: { [key: string]: any } = {};
   
@@ -204,7 +207,7 @@ export class AssetsComponent implements OnInit {
     asset_location : 'Asset Location' ,
     main_location : 'Main Location',
     sub_location : 'Sub Location',
-    company_name : 'Company'
+    
     // Add more mappings as needed
   };
   getKeys(obj: { [key: string]: any }): { key: string; value: any }[] {
@@ -3082,6 +3085,26 @@ export class AssetsComponent implements OnInit {
       this.globalService
         .getRequestWithParams("asset/" + this.serialData)
         .subscribe((response: any) => {
+          this.getMasterDropdown('company').then(data => {
+            data = _.filter(data, item => {
+              return item.status == 1
+            });
+            this.companyOptions = data;
+            
+        
+        const matchingCompany = this.companyOptions.find(item => item.id === this.result.company);
+      
+      
+        if (matchingCompany) {
+          this.displayedDifferences.Company = matchingCompany.name;
+        } else {
+          this.displayedDifferences.company_name = "Company not found"; 
+        }
+      
+        console.log(this.companyOptions, 'companyOptions', this.result);
+            console.log(this.companyOptions , 'companyOptions' , this.result)
+        
+          })
           console.log(response, "mayur");
           this.result = response.result;
           this.displayedDifferences = this.getDifferences(); 
