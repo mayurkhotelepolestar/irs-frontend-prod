@@ -1,0 +1,43 @@
+.download-button {
+    display: inline-block;
+    background-color: #4CAF50;
+    color: white;
+  
+    font-size: 16px;
+    border: none;
+    width: 200px;
+    height: 30px;
+    border-radius: 4px;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .download-button i {
+    margin-right: 5px;
+  }
+  
+  .download-button:hover {
+    background-color: #060806;
+  }
+  .download-button1 {
+    display: inline-block;
+    background-color: #4CAF50;
+    color: white;
+    font-size: 16px;
+    border: none;
+    width: 140px;
+    height: 30px;
+    border-radius: 4px;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .download-button1 i {
+    margin-right: 5px;
+  }
+  
+  .download-button1:hover {
+    background-color: #060806;
+  }

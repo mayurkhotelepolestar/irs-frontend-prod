@@ -115,6 +115,18 @@
 <p-dialog  #content class="custom-close" [blockScroll]=true [(visible)]="editdisplay" *ngIf="editdisplay" [positionTop]="90" [header]="'Approve Asset'"  [maximizable]="true" [modal]="true" [responsive]="true"
     [style]="{width: '1200px', minWidth: '200px' }" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
    
+    <p-fieldset  legend="Edited Asset Details"  >
+      <div class="list-container">
+        
+     
+        <ul class="list">
+          <li style="font-size: 15px; margin-top: 10px;" *ngFor="let item of getKeys(displayedDifferences)">
+            <strong>{{ item.key }}</strong>: {{ item.value }}
+          </li>
+        </ul>
+        
+      </div>
+    </p-fieldset>
     <p-fieldset  legend="Assets Details"  >
         <app-dynamic-form #form [formField]="formArr8" class="form-dynamic" >
         </app-dynamic-form>

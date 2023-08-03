@@ -47,6 +47,7 @@ export class AssetsComponent implements OnInit {
   items: MenuItem[];
   tabledata: any;
   formArr: any[];
+  displayedDifferences: { [key: string]: any } = {};
   allocationColumn: any[];
   deallocationColumn: any[];
   assetMasterColumn: any[];
@@ -103,7 +104,7 @@ export class AssetsComponent implements OnInit {
   assetSerialNumber: any;
   @ViewChild("content") content: ElementRef;
   eventData: any;
-  result: any;
+  result: any = {};
   constructor(
     private globalService: GlobalService,
     private router: Router,
@@ -114,7 +115,8 @@ export class AssetsComponent implements OnInit {
     public dialog: MatDialog,
     private cdr: ChangeDetectorRef,
     private ngZone: NgZone,
-    private elementRef: ElementRef
+    private elementRef: ElementRef,
+    
   ) {
     this.initializeForm();
     this.getColumns();
@@ -156,7 +158,63 @@ export class AssetsComponent implements OnInit {
       },
     ];
   }
-
+  objectWithOriginalAndEdited: any = {
+  ...this.result
+    // ... Other properties ...
+  };
+  extractDifferences(): void {
+    console.log(this.result , 'this.result' , this.objectWithOriginalAndEdited)
+    const differences = this.getDifferences();
+    console.log('Differences:', differences);
+    this.displayedDifferences = differences; 
+    // Do whatever you need with the differences...
+  }
+  getDifferences(): { [key: string]: any } {
+    const excludedKeys = ['type', 'approved', 'company'];
+    const differences: { [key: string]: any } = {};
+  
+    for (const key in this.result) {
+      if (key.startsWith('edit_')) {
+        const originalKey = key.slice(5);
+        if (!excludedKeys.includes(originalKey) && this.result[originalKey] !== this.result[key]) {
+          differences[originalKey] = this.result[originalKey];
+        }
+      }
+    }
+  
+    return differences;
+  }
+  keyMappings: { [key: string]: string } = {
+    purchase_type: 'Purchase Type',
+    working_status : 'Working Status',
+    ram : 'RAM',
+    hard_disk : 'Hard Disk',
+    configs : 'Configs',
+    purchase_date : 'Purchase Date',
+    eol_date : 'EOL Date',
+    residue_value : 'Residue Value',
+    insured_by : 'Insured By',
+    insured_from : 'Insured From',
+    insured_to : 'Insured To',
+    supplier_name : 'Supplier Name',
+    warranty_type : 'Warranty Type',
+    warranty_expiry_date : 'Expiry date',
+    allocation_type : 'Allocation Type',
+    outsourced_resource : 'Outsourced Resource' ,
+    asset_location : 'Asset Location' ,
+    main_location : 'Main Location',
+    sub_location : 'Sub Location',
+    company_name : 'Company'
+    // Add more mappings as needed
+  };
+  getKeys(obj: { [key: string]: any }): { key: string; value: any }[] {
+    const keys = Object.keys(obj);
+    return keys.map(key => ({
+      key: this.keyMappings[key] || key,
+      value: obj[key]
+    }));
+  }
+  
   getMasterDropdown(master) {
     return new Promise((resolve, reject) => {
       this.masterService
@@ -2490,7 +2548,7 @@ export class AssetsComponent implements OnInit {
                 item.actionOptions = [
                   {
                     icon: "fa fa-check-circle",
-                    label: "Approve Asset",
+                    label: "Approve Edited Asset",
                     color: "#94d3ac",
                   },
                 ];
@@ -2943,6 +3001,7 @@ export class AssetsComponent implements OnInit {
       })
       .catch((value) => {});
   }
+ 
   onActionClick(event) {
     console.log("event iss", event.rowData);
     this.eventData = event.rowData;
@@ -3018,13 +3077,14 @@ export class AssetsComponent implements OnInit {
           }, 20);
         });
     }
-    if (event && event.action && event.action.label == "Approve Asset") {
+    if (event && event.action && event.action.label == "Approve Edited Asset") {
       this.editdisplay = true;
       this.globalService
         .getRequestWithParams("asset/" + this.serialData)
         .subscribe((response: any) => {
           console.log(response, "mayur");
           this.result = response.result;
+          this.displayedDifferences = this.getDifferences(); 
           console.log(response.result, "responseData");
           if (response.result.warranty_type == "Manufacturer") {
             console.log("vendorio");
@@ -3042,7 +3102,7 @@ export class AssetsComponent implements OnInit {
               })
             ].hideField = true;
           }
-
+          
           setTimeout(() => {
             this.form.newForm.patchValue(response.result);
             this.form1.newForm.patchValue(response.result);
@@ -3264,6 +3324,7 @@ export class AssetsComponent implements OnInit {
         });
     }
   }
+
   raiseRequest(event) {
     if (event && event.action == "Add Asset") {
       this.display = true;
