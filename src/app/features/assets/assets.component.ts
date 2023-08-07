@@ -173,7 +173,7 @@ export class AssetsComponent implements OnInit {
   getDifferences(): { [key: string]: any } {
   
     
-    const excludedKeys = ['type', 'approved', 'company'];
+    const excludedKeys = ['type', 'approved', 'company','company_name'];
     const differences: { [key: string]: any } = {};
   
     for (const key in this.result) {
@@ -2529,7 +2529,7 @@ export class AssetsComponent implements OnInit {
               response.result &&
               response.result.length
             ) {
-              console.log(response.result.asset_id, "art");
+              console.log(response.result, "art");
               _.each(response.result, (item) => {
                 item["working_status"] = item.working_status;
                 item["purchase_type"] = item.purchase_type;
@@ -2557,6 +2557,19 @@ export class AssetsComponent implements OnInit {
                 ];
               
               });
+              this.getMasterDropdown('company').then(data => {
+                data = _.filter(data, item => {
+                  return item.status == 1
+                });
+                this.companyOptions = data;
+                 console.log(this.companyOptions , 'companyOptions')
+            
+            const matchingCompany = this.companyOptions.find(item => item.id === response.result[0].edit_company);
+             const companyName = matchingCompany.name 
+             this.editMaster[0].edit_company_name = companyName
+            
+              })
+              
               this.assetSerialNumber = response.result[0].serial_number;
               console.log(this.assetSerialNumber, "serailnsjd");
               this.editMaster = response.result;
@@ -3082,6 +3095,7 @@ export class AssetsComponent implements OnInit {
     }
     if (event && event.action && event.action.label == "Approve Edited Asset") {
       this.editdisplay = true;
+      
       this.globalService
         .getRequestWithParams("asset/" + this.serialData)
         .subscribe((response: any) => {
@@ -3093,11 +3107,11 @@ export class AssetsComponent implements OnInit {
             
         
         const matchingCompany = this.companyOptions.find(item => item.id === this.result.company);
-      
-      
-        if (matchingCompany) {
+           console.log(this.result , 'matchedCompany' , matchingCompany.name)
+          if(matchingCompany){
+           if (this.result.edit_company_name !== matchingCompany.name) {
           this.displayedDifferences.Company = matchingCompany.name;
-        } else {
+        }} else {
           this.displayedDifferences.company_name = "Company not found"; 
         }
       
@@ -3106,6 +3120,7 @@ export class AssetsComponent implements OnInit {
         
           })
           console.log(response, "mayur");
+          response.result.edit_company_name = event.rowData.edit_company_name;
           this.result = response.result;
           this.displayedDifferences = this.getDifferences(); 
           console.log(response.result, "responseData");
