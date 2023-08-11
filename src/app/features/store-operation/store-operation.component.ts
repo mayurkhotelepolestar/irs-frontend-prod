@@ -52,6 +52,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   editBtn : boolean  = false;
   deallocated : boolean = false;
   showMessage : boolean = false;
+  showEditMessage : boolean = false;
   showData : boolean ;
   deallocation: boolean;
   approvalsHistory : boolean ;
@@ -3256,6 +3257,7 @@ maxDate: Date;
     );
   }
   getEditDataTable() {
+  
     const input = document.getElementById('search') as HTMLInputElement;
   const value = input.value.trim();
    
@@ -3273,8 +3275,13 @@ maxDate: Date;
        
         
        if (response.result != null ) {
+        this.showMessage = false;
         this.editBtnStore = true ;
         this.showEditData = true ;
+        if (response.result.allocation_approved_at == null || response.result.allocated_till != null) {
+          this.editBtnStore = false;
+          this.showEditMessage = true ;
+       }
         response.result.allocated_to = response.result.allocated_to.split('(')[0].trim();
         response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY");
         response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY");
@@ -3315,8 +3322,9 @@ maxDate: Date;
           this.apihitting = false
           this.showEditData = false ;
           this.showData = false;
-          this.showBtn = false
-          this.deallocated = false
+          this.showBtn = false;
+          this.deallocated = false;
+          this.showEditMessage = false;
           // this.toaster.showToaster('success','Password Updated Successfully');
         }
       )

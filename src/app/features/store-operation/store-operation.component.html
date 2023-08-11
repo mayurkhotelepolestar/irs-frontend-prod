@@ -257,6 +257,9 @@
      
   
       <button class="editAsset" *ngIf="editBtnStore" type="button" (click)="getEditAsset();">Edit Asset</button>
+      <div class="danger" *ngIf="showEditMessage">
+        <strong>Asset Under Approval</strong>
+      </div>
 
     </div> 
          <!-- <app-dynamic-table class="user" (onActionClick)="onActionClick($event)" [columns]="deallocationColumn" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="deallocationListdetails" [isFilterRow]="true" class="master" [isRowWiseActionOptions]="true"></app-dynamic-table>  -->

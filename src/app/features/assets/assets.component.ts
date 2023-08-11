@@ -160,20 +160,20 @@ export class AssetsComponent implements OnInit {
   }
   objectWithOriginalAndEdited: any = {
   ...this.result
-    // ... Other properties ...
+   
   };
   extractDifferences(): void {
     console.log(this.result , 'this.result' , this.objectWithOriginalAndEdited)
     const differences = this.getDifferences();
     console.log('Differences:', differences);
     this.displayedDifferences = differences; 
-    // Do whatever you need with the differences...
+  
   }
   
   getDifferences(): { [key: string]: any } {
   
     
-    const excludedKeys = ['type', 'approved', 'company','company_name'];
+    const excludedKeys = ['type', 'approved', 'company','company_name', 'order_id'];
     const differences: { [key: string]: any } = {};
   
     for (const key in this.result) {
@@ -3109,11 +3109,9 @@ export class AssetsComponent implements OnInit {
         const matchingCompany = this.companyOptions.find(item => item.id === this.result.company);
            console.log(this.result , 'matchedCompany' , matchingCompany.name)
           if(matchingCompany){
-           if (this.result.edit_company_name !== matchingCompany.name) {
+           if (this.result.edit_company_name !== matchingCompany.name  && this.result.edit_company_name != null) {
           this.displayedDifferences.Company = matchingCompany.name;
-        }} else {
-          this.displayedDifferences.company_name = "Company not found"; 
-        }
+        }} 
       
         console.log(this.companyOptions, 'companyOptions', this.result);
             console.log(this.companyOptions , 'companyOptions' , this.result)
