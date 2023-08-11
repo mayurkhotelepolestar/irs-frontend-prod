@@ -3953,7 +3953,7 @@ saveAsset(e) {
     obj['edit_main_location'] = asset3.main_location;
     obj['edit_asset_location'] = asset3.asset_location;
     obj['edit_allocated_since'] = asset3.allocated_since;
-    obj['edit_approved'] = 0;
+    obj['edit_approved'] = 1;
     obj['show_remark'] = 0;
     const formData = new FormData()
     formData.set('obj' , JSON.stringify(obj) )
