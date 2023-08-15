@@ -12,10 +12,15 @@
               data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
               [ngClass]="{'active show': tabIndex==1}">Approve Deallocation </a>
       </li>
+      <li class="nav-item">
+        <a class="nav-link" (click)="tabIndex=2;tabledataAll=null;getTableData4($event)" id="profile-tab"
+            data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
+            [ngClass]="{'active show': tabIndex==2}">Edit Asset Approval</a>
+    </li>
         <li class="nav-item">
-          <a class="nav-link" (click)="tabIndex=2;tabledataAll=null;getTableData3($event)" id="profile-tab"
+          <a class="nav-link" (click)="tabIndex=3;tabledataAll=null;getTableData3($event)" id="profile-tab"
               data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
-              [ngClass]="{'active show': tabIndex==2}">Asset Master</a>
+              [ngClass]="{'active show': tabIndex==3}">Asset Master</a>
       </li>
         <!-- <li class="nav-item">
             <a class="nav-link" (click)="tabIndex=3;tabledataAll=null;getTableData2($event)" id="profile-tab"
@@ -32,32 +37,23 @@
 (onOperationClick)="onOperationClick($event)" (onclickableItemClicked)="onClickingCell($event)"
 [isRowWiseActionOptions]="true"  [isFilterRow]="true"></app-dynamic-table>
   </div>
-  <div class="tab-pane fade" id="category" *ngIf="tabIndex==0" role="tabpanel" aria-labelledby="home-tab"
-  [ngClass]="{' in active show': tabIndex==0}">
 
-  <p-dialog [(visible)]="displayDialog" [modal]="true">
-    <div class="dynamic-common-form">
-      <label style="margin-top: 10px !important;" class="dynamic-label" for="remarks">Approver's Remark </label>
-      <textarea  id="remarks" rows="10" cols="30"  [(ngModel)]="ApproverReasonOfRequest" style="height: auto;"></textarea>
-    </div>
-    <div class="dialog-button-container">
-
-      <app-button class="form-btn" style="margin-left: 370px !important;" [btnLabel]="'Save'" (click)="saveComment()" ></app-button> 
-
-      <button class="cancel-btn" style="margin-left:5px" type="button" (click)="cancelComment()">Cancel</button>
-    </div>
-  </p-dialog>
-  
-</div>
   <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
   [ngClass]="{' in active show': tabIndex==1}">
   <app-dynamic-table  class="master"   *ngIf="tabIndex==1" [columns]="deallocationColumn" [data]="deallocationData"
        (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions" (onclickableItemClicked)="onClickingCell($event)"
       (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
 </div>
+<div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
+[ngClass]="{' in active show': tabIndex==2}">
+<app-dynamic-table  class="master"   *ngIf="tabIndex==2" [columns]="editMasterColumn" [data]="editMaster"
+     (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions" (onclickableItemClicked)="onClickingCell($event)"
+    (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
+</div>
+
   <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
-      [ngClass]="{' in active show': tabIndex==2}">
-      <app-dynamic-table  class="master"   *ngIf="tabIndex==2" [columns]="assetMasterColumn" [data]="assetMaster"
+      [ngClass]="{' in active show': tabIndex==3}">
+      <app-dynamic-table  class="master"   *ngIf="tabIndex==3" [columns]="assetMasterColumn" [data]="assetMaster"
           [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions" (onclickableItemClicked)="onClickingCell($event)"
           (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
   </div>
@@ -116,7 +112,60 @@
     <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onComentClick($event)">Cancel</button>
        
 </p-dialog>
+<p-dialog  #content class="custom-close" [blockScroll]=true [(visible)]="editdisplay" *ngIf="editdisplay" [positionTop]="90" [header]="'Approve Asset'"  [maximizable]="true" [modal]="true" [responsive]="true"
+    [style]="{width: '1200px', minWidth: '200px' }" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
+   
+    <p-fieldset  legend="Old Asset Details"  >
+      <div class="list-container">
+        
+     
+        <ul class="list">
+          <li style="font-size: 15px; margin-top: 10px;" *ngFor="let item of getKeys(displayedDifferences)">
+            <strong>{{ item.key }}</strong>: {{ item.value }}
+          </li>
+        </ul>
+        
+      </div>
+    </p-fieldset>
+    <p-fieldset  legend="Assets Details"  >
+        <app-dynamic-form #form [formField]="formArr8" class="form-dynamic" >
+        </app-dynamic-form>
+      </p-fieldset>
+      <p-fieldset legend="Supplier Related Details">
+        <app-dynamic-form #form1 [formField]="formArr9" class="form-dynamic" >
+        </app-dynamic-form>
+      </p-fieldset>
+      <p-fieldset legend="Allocation Detail">
+      <app-dynamic-form #form2 [formField]="formArr10" class="form-dynamic" >
+      </app-dynamic-form>
+      </p-fieldset>
+      <p-fieldset legend="Attachment Details" *ngIf="result?.pofilename || result?.invoicefilename">
+        <div class="attachement">
+          <button class="download-button" *ngIf="result?.pofilename" (click)="downloadFile(result?.pofilename)">
+          <i class="fas fa-download"></i> Installation Report
+          </button>
+          <button class="download-button1" *ngIf="result?.invoicefilename" (click)="downloadFile(result?.invoicefilename)">
+          <i class="fas fa-download"></i> Invoice
+        </button>
+      </div>
+      </p-fieldset>
+    <app-button class="form-btn" style="margin-left: 900px !important;" [btnLabel]="'Approve Asset'" (click)="editAllocate($event)" ></app-button> 
 
+    <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
+       
+</p-dialog>
+<p-dialog [(visible)]="displayDialog" [modal]="true">
+  <div class="dynamic-common-form">
+    <label style="margin-top: 10px !important;" class="dynamic-label" for="remarks">Approver's Remark </label>
+    <textarea  id="remarks" rows="10" cols="30"  [(ngModel)]="ApproverReasonOfRequest" style="height: auto;"></textarea>
+  </div>
+  <div class="dialog-button-container">
+
+    <app-button class="form-btn" style="margin-left: 370px !important;" [btnLabel]="'Save'" (click)="saveComment()" ></app-button> 
+
+    <button class="cancel-btn" style="margin-left:5px" type="button" (click)="cancelComment()">Cancel</button>
+  </div>
+</p-dialog>
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="assetAllocation" *ngIf="assetAllocation" [positionTop]="90" [maximizable]="true" [modal]="true" [responsive]="true" [header]="'Asset Master'"
     [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
  

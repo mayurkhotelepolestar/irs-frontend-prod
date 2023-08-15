@@ -12,6 +12,7 @@ import { OwlModule } from 'ngx-owl-carousel';
 import { TooltipModule } from 'primeng/tooltip';
 import { AngularEditorModule } from '@kolkov/angular-editor';
 import {CalendarModule} from 'primeng/calendar';
+import { FieldsetModule } from "primeng/fieldset";
 @NgModule({
     declarations: [
         ProcurementComponent,
@@ -40,7 +41,7 @@ import {CalendarModule} from 'primeng/calendar';
         OwlModule,
         TooltipModule,
         AngularEditorModule,
-        CalendarModule
+        CalendarModule , FieldsetModule
     ],
     providers: [],
     bootstrap: []
