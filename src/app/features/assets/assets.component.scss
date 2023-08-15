@@ -505,3 +505,21 @@ display: flex;
 .AllocationHistoryPo:hover {
   background-color: #060806;
 }
+.list-container {
+
+  width: 100%;
+}
+
+.list {
+ 
+  column-count: 4; 
+ 
+  padding: 15px;
+  list-style: none;
+  margin: 0;
+}
+
+.list li {
+  /* Specify any styles you want for the list items */
+
+}

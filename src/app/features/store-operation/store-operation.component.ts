@@ -52,6 +52,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   editBtn : boolean  = false;
   deallocated : boolean = false;
   showMessage : boolean = false;
+  showEditMessage : boolean = false;
   showData : boolean ;
   deallocation: boolean;
   approvalsHistory : boolean ;
@@ -2169,7 +2170,7 @@ maxDate: Date;
             label: "Asset Name",
             placeholder: "Asset Name",
             control_name: "name",
-            inputType: "single-select",
+            inputType: "single-highLight",
             options: [
               { label: "Device", value: "Device" },
               
@@ -2236,7 +2237,7 @@ maxDate: Date;
             label: "RAM",
             placeholder: "Ram",
             control_name: "ram",
-            inputType: "input",
+            inputType: "highLight",
            
             field_width: "col-md-3",
           },
@@ -2244,7 +2245,7 @@ maxDate: Date;
             label: "Hard Disk",
             placeholder: "Ram",
             control_name: "hard_disk",
-            inputType: "input",
+            inputType: "highLight",
            
             field_width: "col-md-3",
           },
@@ -2252,7 +2253,7 @@ maxDate: Date;
             label: "Key Confuguration",
             placeholder: "Key Configuration",
             control_name: "configs",
-            inputType: "input",
+            inputType: "highLight",
             validations: [Validators.required],
             field_width: "col-md-3",
           },
@@ -2261,7 +2262,7 @@ maxDate: Date;
             label: "Date of Purchase",
             placeholder: "Purchase date",
             control_name: "purchase_date",
-            inputType: "datepicker",
+            inputType: "datehighLight",
             validations: [Validators.required],
             field_width: "col-md-3",
           },
@@ -2270,7 +2271,7 @@ maxDate: Date;
             label: "Working Status",
             placeholder: "Level",
             control_name: "working_status",
-            inputType: "single-select",
+            inputType: "single-highLight",
             options: [
               { label: "Working", value: "Working" },
               { label: "Not Working", value: "Not Working" },
@@ -2283,7 +2284,7 @@ maxDate: Date;
             label: "End of Life Date",
             placeholder: "End of life date",
             control_name: "eol_date",
-            inputType: "datepicker",
+            inputType: "datehighLight",
           
     
             field_width: "col-md-3",
@@ -2293,7 +2294,7 @@ maxDate: Date;
             label: "Residue Value",
             placeholder: "Level",
             control_name: "residue_value",
-            inputType: "input",
+            inputType: "highLight",
     
            
             field_width: "col-md-3",
@@ -2303,7 +2304,7 @@ maxDate: Date;
             label: "Purchase Type",
             placeholder: "Level",
             control_name: "purchase_type",
-            inputType: "single-select",
+            inputType: "single-highLight",
             options: [
               { label: "Owned", value: "Owned" },
               { label: "Lease", value: "Leased" },
@@ -2317,7 +2318,7 @@ maxDate: Date;
             label: "Insured By",
             placeholder: "Level",
             control_name: "insured_by",
-            inputType: "input",
+            inputType: "highLight",
            
             field_width: "col-md-3",
           },
@@ -2325,7 +2326,7 @@ maxDate: Date;
             label: "Insured From",
             placeholder: "Role",
             control_name: "insured_from",
-            inputType: "datepicker",
+            inputType: "datehighLight",
           
             field_width: "col-md-3",
           },
@@ -2333,7 +2334,7 @@ maxDate: Date;
             label: "Insured to",
             placeholder: "Level",
             control_name: "insured_to",
-            inputType: "datepicker",
+            inputType: "datehighLight",
            
             field_width: "col-md-3",
           },
@@ -2343,7 +2344,7 @@ maxDate: Date;
               label: "Supplier Name",
               placeholder: "Name",
               control_name: "supplier_name",
-              inputType: "single-select",
+              inputType: "single-highLight",
               options: [],
               validations: [Validators.required, Validators.maxLength(100)],
               field_width: "col-md-3",
@@ -2352,7 +2353,7 @@ maxDate: Date;
               label: "Waranty Type",
               placeholder: "Name",
               control_name: "warranty_type",
-              inputType: "single-select",
+              inputType: "single-highLight",
     
               options: [
                 { label: "AMC", value: "AMC" },
@@ -2365,7 +2366,7 @@ maxDate: Date;
               label: "AMC vendor",
               placeholder: "Name",
               control_name: "amc_vendor",
-              inputType: "input",
+              inputType: "highLight",
               hideField: false,
               // validations: [Validators.required, Validators.maxLength(100)],
               field_width: "col-md-3",
@@ -2374,7 +2375,7 @@ maxDate: Date;
               label: "Warranty Expiry date",
               placeholder: "Name",
               control_name: "warranty_expiry_date",
-              inputType: "datepicker",
+              inputType: "datehighLight",
     
               // validations: [Validators.required, Validators.maxLength(100)],
               field_width: "col-md-3",
@@ -2431,7 +2432,7 @@ maxDate: Date;
               label: 'Company',
               placeholder: 'Company',
               control_name: 'company',
-              inputType: 'single-select',
+              inputType: 'single-highLight',
               options : [] ,
               validations: [Validators.required],
               field_width: 'col-md-3'
@@ -2455,7 +2456,7 @@ maxDate: Date;
               label: "Allocation type",
               placeholder: "Level",
               control_name: "allocation_type",
-              inputType: "single-select",
+              inputType: "single-highLight",
               options: [
                 { label: "Self", value: "Self" },
                 { label: "Outsourced", value: "Outsourced" },
@@ -2472,7 +2473,7 @@ maxDate: Date;
               label: "Outsourced Resourse",
               placeholder: "Level",
               control_name: "outsourced_resource",
-              inputType: "input",
+              inputType: "highLight",
     
               field_width: "col-md-3",
             },
@@ -2481,7 +2482,7 @@ maxDate: Date;
               label: "Allocated Since",
               placeholder: "Role",
               control_name: "allocated_since",
-              inputType: "datepicker",
+              inputType: "datehighLight",
               initial_value:new Date(moment().format('YYYY-MM-DD hh:mm')),
               validations: [Validators.required],
               field_width: "col-md-3",
@@ -2492,7 +2493,7 @@ maxDate: Date;
               label: "Asset Location",
               placeholder: "Level",
               control_name: "asset_location",
-              inputType: "single-select",
+              inputType: "single-highLight",
               options : [ ] ,
               validations: [
                 Validators.required,
@@ -2506,7 +2507,7 @@ maxDate: Date;
               label: "Main location",
               placeholder: "Level",
               control_name: "main_location",
-              inputType: "input",
+              inputType: "highLight",
     
            
               field_width: "col-md-3",
@@ -2516,7 +2517,7 @@ maxDate: Date;
               label: "Sub Location",
               placeholder: "Level",
               control_name: "sub_location",
-              inputType: "input",
+              inputType: "highLight",
     
           
               field_width: "col-md-3",
@@ -3141,28 +3142,7 @@ maxDate: Date;
     });
   }
 
-  getApprovalHistory() {
-    this.approvalsHistory = true;
-      
-    this.globalService.getRequestWithParams("asset/" + this.serialNumber + "/allocation-history").subscribe(
-      (response: any) => {
-        console.log(response, "mayur");
-       
-        _.each(response.result,item =>{ 
 
-         item.allocated_since = item.allocated_since && moment(item.allocated_since).format("YYYY-MM-DD");
-         item.allocated_till = item.allocated_till && moment(item.allocated_till).format("YYYY-MM-DD");
-         item.allocation_approved_at = item.allocation_approved_at && moment(item.allocation_approved_at ).format("YYYY-MM-DD");
-       
-
-        } )
-          this.ApprovalData = response.result;
-       
-      
-      },
-  
-    );
-  }
   
   getTableDataOrder() {
     const input = document.getElementById('search') as HTMLInputElement;
@@ -3254,7 +3234,30 @@ maxDate: Date;
       )
     
   }
+  getApprovalHistory() {
+    this.approvalsHistory = true;
+      console.log(this.serialNumber , 'serialnumberData')
+    this.globalService.getRequestWithParams("asset/" + this.serialData + "/allocation-history").subscribe(
+      (response: any) => {
+        console.log(response, "mayur");
+       
+        _.each(response.result,item =>{ 
+
+         item.allocated_since = item.allocated_since && moment(item.allocated_since).format("YYYY-MM-DD");
+         item.allocated_till = item.allocated_till && moment(item.allocated_till).format("YYYY-MM-DD");
+         item.allocation_approved_at = item.allocation_approved_at && moment(item.allocation_approved_at ).format("YYYY-MM-DD");
+       
+
+        } )
+          this.ApprovalData = response.result;
+       
+      
+      },
+  
+    );
+  }
   getEditDataTable() {
+  
     const input = document.getElementById('search') as HTMLInputElement;
   const value = input.value.trim();
    
@@ -3272,8 +3275,13 @@ maxDate: Date;
        
         
        if (response.result != null ) {
+        this.showMessage = false;
         this.editBtnStore = true ;
         this.showEditData = true ;
+        if (response.result.allocation_approved_at == null || response.result.allocated_till != null) {
+          this.editBtnStore = false;
+          this.showEditMessage = true ;
+       }
         response.result.allocated_to = response.result.allocated_to.split('(')[0].trim();
         response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY");
         response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY");
@@ -3314,8 +3322,9 @@ maxDate: Date;
           this.apihitting = false
           this.showEditData = false ;
           this.showData = false;
-          this.showBtn = false
-          this.deallocated = false
+          this.showBtn = false;
+          this.deallocated = false;
+          this.showEditMessage = false;
           // this.toaster.showToaster('success','Password Updated Successfully');
         }
       )
