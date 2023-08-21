@@ -640,66 +640,66 @@ export class AllocateAssetComponent implements OnInit {
     },
   ]);
 }
-  getTableData(event) {
-    this.role =
-    this.authInfo.userInfo.value.email && this.authInfo.userInfo.value.email ;
+getTableData(event) {
+  this.role =
+  this.authInfo.userInfo.value.email && this.authInfo.userInfo.value.email ;
 
-     return new Promise((resolve, reject) => {
-      this.globalService
-        .getRequestWithParams("asset", { type: "user_wise_asset" , email : this.role } )
-        .subscribe(
-          (response: any) => {
-            console.log(response, "mayur");
-            if (
-              response &&
-              response.sc == 1 &&
-              response.result &&
-              response.result.length
-            ) {
-              console.log(response.result.asset_id, "art");
-              _.each(response.result, (item) => {
-                item["working_status"] = item.working_status;
-                item["purchase_type"] = item.purchase_type;
+   return new Promise((resolve, reject) => {
+    this.globalService
+      .getRequestWithParams("asset", { type: "user_wise_asset" , email : this.role } )
+      .subscribe(
+        (response: any) => {
+          console.log(response, "mayur");
+          if (
+            response &&
+            response.sc == 1 &&
+            response.result &&
+            response.result.length
+          ) {
+            console.log(response.result.asset_id, "art");
+            _.each(response.result, (item) => {
+              item["working_status"] = item.working_status;
+              item["purchase_type"] = item.purchase_type;
 
-                item["warranty_type"] = item.warranty_type;
-                item["allocation_type"] = item.allocation_type;
-                item.header_id = item.id;
-                // item.created_at = this.asset_id = item.asset_id;
-                console.log(item.asset_id, "assetIDMayur");
-                item.created_at && moment(item.created_at).format("DD-MM-YYYY");
-                // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
-                // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
-                // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
-                item.approvar_level_id == 7 ||
-                item.approvar_level_id == 8 ||
-                item.approvar_level_id == 9
-                  ? (item.isColorYellow = 1)
-                  : (item.isColorBlocked = 0);
-                item.actionOptions = [
-                  {
-                    icon: "fa fa-check-circle",
-                    label: "View Asset",
-                    color: "#94d3ac",
-                  },
-                ];
-                
-              });
-              // this.assetSerialNumber = response.result[0].serial_number;
-              // console.log(this.assetSerialNumber, "serailnsjd");
-              this.allocatedAsset = response.result;
-            }
-          },
-          (error: any) => {
-            reject();
+              item["warranty_type"] = item.warranty_type;
+              item["allocation_type"] = item.allocation_type;
+              item.header_id = item.id;
+              // item.created_at = this.asset_id = item.asset_id;
+              console.log(item.asset_id, "assetIDMayur");
+              item.created_at && moment(item.created_at).format("DD-MM-YYYY");
+              // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
+              // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+              // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
+              item.approvar_level_id == 7 ||
+              item.approvar_level_id == 8 ||
+              item.approvar_level_id == 9
+                ? (item.isColorYellow = 1)
+                : (item.isColorBlocked = 0);
+              item.actionOptions = [
+                {
+                  icon: "fa fa-check-circle",
+                  label: "View Allocated Asset",
+                  color: "#94d3ac",
+                },
+              ];
+              
+            });
+            // this.assetSerialNumber = response.result[0].serial_number;
+            // console.log(this.assetSerialNumber, "serailnsjd");
+            this.allocatedAsset = response.result;
           }
-        );
-    });
-  }
+        },
+        (error: any) => {
+          reject();
+        }
+      );
+  });
+}
   downloadFile(filename) {
     this.globalService.downloadFile(filename);
   }
   onActionClick(event) {
-    if (event && event.action && event.action.label == "View Asset") {
+    if (event && event.action && event.action.label == "View Allocated Asset") {
       this.assetAllocation = true;
       this.serialData = event.rowData.serial_number;
       this.globalService
