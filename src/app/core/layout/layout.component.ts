@@ -132,12 +132,12 @@ export class LayoutComponent implements OnInit, AfterViewInit{
       access_roles: ['ADMIN','USER','IT_PROCUREMENT'],
       routerLink: '/procurement/approve-request'
     },   
-    // {
-    //   module_name: 'Allocated',
-    //   icon: 'far fa-thumbs-up',
-    //   access_roles: ['ADMIN','USER'],
-    //   routerLink: '/allocate-asset'
-    // },  
+    {
+      module_name: 'Your Allocated Asset',
+      icon: 'fa fa-suitcase',
+      access_roles: ['ADMIN','USER'],
+      routerLink: '/allocate-asset'
+    },  
     {
       module_name: 'All Request',
       icon: 'fa fa-tasks',

@@ -6,7 +6,7 @@ import { SharedModule } from 'src/app/shared/shared.module';
 import { AllocateAssetComponent } from './allocate-asset.component';
 import {CalendarModule} from 'primeng/calendar';
 
-
+import { FieldsetModule } from "primeng/fieldset";
 
 
 
@@ -23,7 +23,7 @@ import {CalendarModule} from 'primeng/calendar';
             {path: '', component: AllocateAssetComponent},
     
         ]),
-        SharedModule , CalendarModule 
+        SharedModule , CalendarModule , FieldsetModule
     ],
     providers: [],
     bootstrap: []
