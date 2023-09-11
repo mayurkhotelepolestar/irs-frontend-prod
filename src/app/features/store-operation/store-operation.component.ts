@@ -167,6 +167,7 @@ maxDate: Date;
   insuredbyDate: any;
   allocatedtillDate: any;
   result: any = {};
+  allocatedFile: any;
   constructor(
     private globalService: GlobalService,
     private toaster: ToasterService, private masterService: MasterService,private ngZone: NgZone ,
@@ -3745,15 +3746,19 @@ maxDate: Date;
     this.isClickFile= true;
     this.isDeleteInvoiceClicked = false;
     this.PoFile = event.target.files[0] ;
-    console.log(this.PoFile, 'selectedFile' , this.result)
+    console.log(this.PoFile, 'selected1File' , this.result)
      this.isDeleteIconClicked = false ;
     this.result.pofilename = this.PoFile.name;
-    console.log(this.PoFile, 'selectedFile')
+    
+    this.allocatedFile.pofilename = this.PoFile.name;
+
+    console.log(this.PoFile, 'selectedFile' , this.allocatedFile)
    }
    async onFileSelected (event : any) {
     this.isDeleteInvoiceClicked = false;
     this.selectedFile = event.target.files[0] ;
     this.result.invoicefilename = this.selectedFile.name;
+    this.allocatedFile.invoicefilename = this.selectedFile.name
     console.log(this.selectedFile , 'selectFile')
     await this.addAsset(event);
    }
@@ -4017,18 +4022,38 @@ deleteInvoiceFile() {
     const asset2 = this.form5.newForm.value;
     const asset3 = this.form6.newForm.value;
     asset3.allocated_to = asset3.allocated_to.split('(')[0].trim();
+    if (this.PoFile == null || this.selectedFile == null) {
+      this.allocatedFile.pofilename && (asset3.pofilename = this.allocatedFile.pofilepath);
+      this.allocatedFile.invoicefilename && (asset3.invoicefilename = this.allocatedFile.invoicefilename);
+    }
     let obj = {
       ...asset1,
       ...asset2,
       ...asset3,
     };
+    if(!this.PoFile || !this.selectedFile){
+
+      obj['invoicefilename'] = this.patchData['invoicefilename'];
+
+      obj['invoicefilepath'] = this.patchData['invoicefilepath'];
+
+      obj['pofilename'] = this.patchData['pofilename'];
+
+      obj['pofilepath'] = this.patchData['pofilepath'];
+
+    }
+    const formData = new FormData()
+    formData.set('obj' , JSON.stringify(obj) )
+    this.PoFile &&  formData.set('pofile' , this.PoFile )
+    this.selectedFile && formData.set('invoicefile' , this.selectedFile)
     this.apihitting = true;
+    console.log(this.PoFile , 'checkData' , this.selectedFile)
     this.sweetAlert
       .confirm(`Are you sure you want to Send this request?`)
       .then((value) => {
         // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
         this.globalService
-          .postRequest("asset/" + this.viewData.serial_number + '/allocate', obj)
+          .postRequest("asset/" + this.viewData.serial_number + '/allocate' , formData)
           .subscribe((response: any) => {
             if (response && response.sc == 1) {
               this.apihitting = false;
@@ -4577,6 +4602,7 @@ deleteInvoiceFile() {
     }
     else if (event && event.action && event.action.label == "View Inventory") {
       this.allocationForm = true;
+      console.log(this.result , 'this.result')
       console.log(event.rowData, "roeowowowo");
       event.rowData = _.omit(event.rowData);
       for (var key in event.rowData) {
@@ -4669,7 +4695,7 @@ deleteInvoiceFile() {
      this.allocationForm = true
     
     let obj = this.selectedSuggestion
-  
+     console.log(this.result , 'this.resultData')
   
       this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
         (response: any) => { 
@@ -4677,7 +4703,8 @@ deleteInvoiceFile() {
             data = _.filter(data, item => {
               return item.status == 1
             });
-          
+            this.allocatedFile = response.result
+             console.log(response , 'changeData')
             
             let indexCompany = _.findIndex(this.formArr6, { control_name: 'asset_location' });
             console.log(indexCompany , 'indexCompan1')
