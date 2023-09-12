@@ -423,6 +423,16 @@
         <app-dynamic-form #form9  [formField]="formArr9" class="form-dynamic" >
         </app-dynamic-form>
       </p-fieldset>
+      <p-fieldset legend="Attachment Details" *ngIf="searchData?.invoicefilename || searchData?.pofilename">
+        <div class="attachement">
+        <button class="download-button" *ngIf="searchData?.pofilename" (click)="downloadFile(searchData?.pofilename)">
+          <i class="fas fa-download"></i>Installation Report
+        </button>
+        <button class="download-button1" *ngIf="searchData?.invoicefilename" (click)="downloadFile(searchData?.invoicefilename)">
+          <i class="fas fa-download"></i> Invoice
+        </button>
+      </div>
+      </p-fieldset>
     <app-button class="form-btn" style="margin-left: 950px !important;" [btnLabel]="'De Allocate'" (click)="Deallocate($event)" ></app-button> 
 
     <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
@@ -462,7 +472,28 @@
       <app-dynamic-form #form6  [formField]="formArr6" class="form-dynamic" >
       </app-dynamic-form>
     </p-fieldset>
+    <p-fieldset legend="Attachment Details" >
      
+      <div class="editHeading">
+       <h1 class="side-by-side" style="font-size: 17px; margin-bottom: 5px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-weight: bold;">Installation Reports</h1>
+       <h1 [ngClass]="{'Heading': isDeleteIconClicked , 'delete-invoiceClicked': isDeleteInvoiceClicked }" class="side-by-side" style="font-size: 17px; margin-bottom: 5px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-weight: bold;">Invoice</h1>
+      </div>
+      <div class="attachement">
+        <button class="download-buttonEdit" *ngIf="allocatedFile?.pofilename" (click)="downloadFile(allocatedFile?.pofilename)">
+      {{allocatedFile.pofilename}}
+       
+        </button>
+        <!-- <i *ngIf="allocatedFile?.pofilename" style="color: red; margin-left: -20px;" class="fas fa-trash" (click)="deletePOFile()"></i> -->
+        <input [ngClass]="{'delete-icon-clicked': isDeleteIconClicked }" type="file" style="width: 80px !important; margin-right: 8px;"  (change)="onPofileSelected($event)" >
+        <button class="download-buttonEdit" *ngIf="allocatedFile?.invoicefilename" (click)="downloadFile(allocatedFile?.invoicefilename)">
+        {{allocatedFile.invoicefilename}}
+       
+      </button>
+      <!-- <i *ngIf="allocatedFile?.invoicefilename" style="color: red; margin-left: -20px;" class="fas fa-trash" (click)="deleteInvoiceFile()"></i> -->
+      <input [ngClass]="{'delete-icon-clicked': isDeleteIconClicked }" type="file" style="width: 80px !important; margin-right: 8px;"  (change)="onFileSelected($event)"  >
+    </div>
+   
+    </p-fieldset>
     <app-button class="form-btn" style="margin-left: 965px !important;" [btnLabel]="'Allocate'" (click)="allocateAsset($event)" ></app-button> 
 
     <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
