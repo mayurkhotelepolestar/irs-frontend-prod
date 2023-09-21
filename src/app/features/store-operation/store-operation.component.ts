@@ -3279,6 +3279,7 @@ maxDate: Date;
         this.showMessage = false;
         this.editBtnStore = true ;
         this.showEditData = true ;
+        this.showEditMessage = false ;
         if (response.result.allocation_approved_at == null || response.result.allocated_till != null) {
           this.editBtnStore = false;
           this.showEditMessage = true ;
