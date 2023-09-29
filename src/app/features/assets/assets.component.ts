@@ -566,6 +566,20 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
       {
+        label: "Host Name",
+        columnKeyLabel: "host_name",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Mac Address",
+        columnKeyLabel: "mac_address",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
         label: "Supplier Name",
         columnKeyLabel: "supplier_name",
         columnKeyId: "value",
@@ -1259,6 +1273,22 @@ export class AssetsComponent implements OnInit {
 
         field_width: "col-md-3",
       },
+      {
+        label: "Host Name",
+        placeholder: "Host Name",
+        control_name: "host_name",
+        inputType: "unEditable",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Mac Address",
+        placeholder: "Mac Address",
+        control_name: "mac_address",
+        inputType: "unEditable",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
     ]),
     (this.formArr8 = [
       // {
@@ -1420,6 +1450,22 @@ export class AssetsComponent implements OnInit {
         control_name: "edit_insured_to",
         inputType: "unEditable",
 
+        field_width: "col-md-3",
+      },
+      {
+        label: "Host Name",
+        placeholder: "Host Name",
+        control_name: "host_name",
+        inputType: "unEditable",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Mac Address",
+        placeholder: "Mac Address",
+        control_name: "mac_address",
+        inputType: "unEditable",
+        validations: [Validators.required],
         field_width: "col-md-3",
       },
     ]),
@@ -1957,6 +2003,22 @@ export class AssetsComponent implements OnInit {
         control_name: "insured_to",
         inputType: "unEditable",
 
+        field_width: "col-md-3",
+      },
+      {
+        label: "Host Name",
+        placeholder: "Host Name",
+        control_name: "host_name",
+        inputType: "unEditable",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Mac Address",
+        placeholder: "Mac Address",
+        control_name: "mac_address",
+        inputType: "unEditable",
+        validations: [Validators.required],
         field_width: "col-md-3",
       },
     ]),
@@ -2854,6 +2916,8 @@ export class AssetsComponent implements OnInit {
      
       obj['insured_from'] = this.result.edit_insured_from;
       obj['insured_to'] = this.result.edit_insured_to;
+      obj['host_name'] = this.result.edit_host_name ;
+      obj['mac_address'] = this.result.edit_mac_address;
       obj['supplier_name'] = this.result.edit_supplier_name;
       obj['warranty_type'] = this.result.edit_warranty_type;
       obj['amc_vendor'] = this.result.edit_amc_vendor;

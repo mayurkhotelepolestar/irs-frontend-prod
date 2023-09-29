@@ -938,6 +938,11 @@ maxDate: Date;
         { label: "Scanner", value: "Scanner" },
         { label: "Monitor", value: "Monitor" },
         { label: "Tab", value: "Tab" },
+        { label: "Server", value: "Server" },
+        { label: "Firewall", value: "Firewall" },
+        { label: "Plotter", value: "Plotter" },
+        { label: "Switch", value: "Switch" },
+        { label: "iPad", value: "iPad" },
 
         ] ,
         validations: [Validators.required],
@@ -1083,6 +1088,22 @@ maxDate: Date;
         placeholder: "Level",
         control_name: "insured_to",
         inputType: "datepicker",
+       
+        field_width: "col-md-3",
+      },  
+      {
+        label: "Host Name",
+        placeholder: "Host Name",
+        control_name: "host_name",
+        inputType: "input",
+       
+        field_width: "col-md-3",
+      },
+      {
+        label: "Mac Address",
+        placeholder: "Mac Address",
+        control_name: "mac_address",
+        inputType: "input",
        
         field_width: "col-md-3",
       },
@@ -1588,6 +1609,22 @@ maxDate: Date;
        
         field_width: "col-md-3",
       },
+      {
+        label: "Host Name",
+        placeholder: "Host Name",
+        control_name: "host_name",
+        inputType: "input",
+       
+        field_width: "col-md-3",
+      },
+      {
+        label: "Mac Address",
+        placeholder: "Mac Address",
+        control_name: "mac_address",
+        inputType: "input",
+       
+        field_width: "col-md-3",
+      },
     ]),
       (this.formArr5 = [
         {
@@ -1816,6 +1853,11 @@ maxDate: Date;
           { label: "Scanner", value: "Scanner" },
           { label: "Monitor", value: "Monitor" },
           { label: "Tab", value: "Tab" },
+          { label: "Server", value: "Server" },
+          { label: "Firewall", value: "Firewall" },
+          { label: "Plotter", value: "Plotter" },
+          { label: "Switch", value: "Switch" },
+          { label: "iPad", value: "iPad" },
   
           ] ,
           validations: [Validators.required],
@@ -1963,7 +2005,23 @@ maxDate: Date;
           inputType: "datepicker",
          
           field_width: "col-md-3",
+        },  {
+          label: "Host Name",
+          placeholder: "Host Name",
+          control_name: "host_name",
+          inputType: "input",
+         
+          field_width: "col-md-3",
         },
+        {
+          label: "Mac Address",
+          placeholder: "Mac Address",
+          control_name: "mac_address",
+          inputType: "input",
+         
+          field_width: "col-md-3",
+        },
+
       ]),
         (this.formArr11 = [
           {
@@ -2191,6 +2249,11 @@ maxDate: Date;
             { label: "Scanner", value: "Scanner" },
             { label: "Monitor", value: "Monitor" },
             { label: "Tab", value: "Tab" },
+            { label: "Server", value: "Server" },
+            { label: "Firewall", value: "Firewall" },
+            { label: "Plotter", value: "Plotter" },
+            { label: "Switch", value: "Switch" },
+            { label: "iPad", value: "iPad" },
     
             ] ,
             validations: [Validators.required],
@@ -2336,6 +2399,22 @@ maxDate: Date;
             placeholder: "Level",
             control_name: "insured_to",
             inputType: "datehighLight",
+           
+            field_width: "col-md-3",
+          },
+          {
+            label: "Host Name",
+            placeholder: "Host Name",
+            control_name: "host_name",
+            inputType: "highLight",
+           
+            field_width: "col-md-3",
+          },
+          {
+            label: "Mac Address",
+            placeholder: "Mac Address",
+            control_name: "mac_address",
+            inputType: "highLight",
            
             field_width: "col-md-3",
           },
@@ -2685,6 +2764,22 @@ maxDate: Date;
           placeholder: "Level",
           control_name: "insured_to",
           inputType: "unEditable",
+         
+          field_width: "col-md-3",
+        },
+        {
+          label: "Host Name",
+          placeholder: "Host Name",
+          control_name: "host_name",
+          inputType: "input",
+         
+          field_width: "col-md-3",
+        },
+        {
+          label: "Mac Address",
+          placeholder: "Mac Address",
+          control_name: "mac_address",
+          inputType: "input",
          
           field_width: "col-md-3",
         },
@@ -3081,7 +3176,7 @@ maxDate: Date;
     });
   }
   downloadTemplate() {
-    const headers = ['Serial Number', 'Asset Type', 'Asset Name', 'Manufacturer', 'Model Number', 'Processor/Printer', 'RAM', 'Hard Disk' , 'Key Config', 'Date of Purchase', 'Working Status', 'End of Life Date', 'Residue Value', 'Purchase Type', 'Insured By', 'Insured From', 'Insured To', 'Supplier Name', 'Warranty Type', 'AMC Vendor',  'AMC Expiry Date', 'Order ID', 'Allocated to', 'Employee ID', 'User email id', 'Company', 'Department', 'Allocation Type', 'Outsourced Resource', 'Allocated Since', 'Asset Location', 'Main Location', 'Sub Location'];
+    const headers = ['Serial Number', 'Asset Type', 'Asset Name', 'Manufacturer', 'Model Number', 'Processor/Printer', 'RAM', 'Hard Disk' , 'Key Config', 'Date of Purchase', 'Working Status', 'End of Life Date', 'Residue Value', 'Purchase Type', 'Insured By', 'Insured From', 'Insured To','Host Name' ,'Mac Address', 'Supplier Name', 'Warranty Type', 'AMC Vendor',  'AMC Expiry Date', 'Order ID', 'Allocated to', 'Employee ID', 'User email id', 'Company', 'Department', 'Allocation Type', 'Outsourced Resource', 'Allocated Since', 'Asset Location', 'Main Location', 'Sub Location'];
     const data = [[]];
     const worksheetName = 'Sheet1';
     const fileName = 'template.xlsx';
@@ -3183,7 +3278,17 @@ maxDate: Date;
         //   response.result.allocated_till = 'N/A'
         // }
  
-     
+        this.getMasterDropdown('company').then(data => {
+          data = _.filter(data, item => {
+            return item.status == 1
+          });
+          this.companyOptions = data;
+       
+          // let indexCompany = _.findIndex(this.formArrAllocation, { control_name: 'company' });
+          // this.formArrAllocation[indexCompany]['options'] = data
+        })
+        let companyName = this.companyOptions.find(company => company.id === response.result.company);
+        
        this.apihitting = false;
        console.log(response.result , 'resdpl')
       //  this.showData = true
@@ -3209,7 +3314,7 @@ maxDate: Date;
        
           this.searchData = response.result ;
           
-       
+          this.searchData['company'] = companyName.name;
         
 
    
@@ -3279,7 +3384,6 @@ maxDate: Date;
         this.showMessage = false;
         this.editBtnStore = true ;
         this.showEditData = true ;
-        this.showEditMessage = false ;
         if (response.result.allocation_approved_at == null || response.result.allocated_till != null) {
           this.editBtnStore = false;
           this.showEditMessage = true ;
@@ -3301,7 +3405,16 @@ maxDate: Date;
         // else {
         //   response.result.allocated_till = 'N/A'
         // }
- 
+        this.getMasterDropdown('company').then(data => {
+          data = _.filter(data, item => {
+            return item.status == 1
+          });
+          this.companyOptions = data;
+       
+          // let indexCompany = _.findIndex(this.formArrAllocation, { control_name: 'company' });
+          // this.formArrAllocation[indexCompany]['options'] = data
+        })
+        let companyName = this.companyOptions.find(company => company.id === response.result.company);
      
        this.apihitting = false;
        console.log(response.result , 'resdpl')
@@ -3313,6 +3426,7 @@ maxDate: Date;
         this.viewData = response.result
        
           this.editData = response.result ;
+          this.editData['company'] = companyName.name
           
         }
       
@@ -3948,6 +4062,8 @@ saveAsset(e) {
     obj['edit_insured_by'] = asset1.insured_by;
     obj['edit_insured_from'] = asset1.insured_from;
     obj['edit_insured_to'] = asset1.insured_to;
+    obj['edit_host_name'] = asset1.host_name;
+    obj['edit_mac_address'] = asset1.mac_address;
     obj['edit_supplier_name'] = asset2.supplier_name;
     obj['edit_warranty_type'] = asset2.warranty_type;
     obj['edit_amc_vendor'] = asset2.amc_vendor;
