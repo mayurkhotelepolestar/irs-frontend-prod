@@ -3340,6 +3340,208 @@ maxDate: Date;
       )
     
   }
+  getTableDataEmpId() {
+    const input = document.getElementById('empId') as HTMLInputElement;
+  const value = input.value.trim();
+   
+  
+    this.apihitting = true;
+    const serialNumber = this.selectedSuggestion;
+    if (value) {
+      let obj = value
+    }
+    
+     let obj = value
+   
+    this.globalService.getRequestWithParams("asset/empid/" +  obj).subscribe(
+        (response: any) => {
+       
+        
+       if (response.result != null ) {
+        this.showSearchData = true ;
+        this.allocationHistoryBtn = true ;
+        response.result.allocated_to = response.result.allocated_to.split('(')[0].trim();
+        response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY");
+        response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY");
+        response.result.insured_from =response.result.insured_from && moment(response.result.insured_from).format("DD-MM-YYYY");
+        response.result.insured_to =response.result.insured_to && moment(response.result.insured_to).format("DD-MM-YYYY");
+        response.result.warranty_expiry_date =response.result.warranty_expiry_date  && moment(response.result.warranty_expiry_date ).format("DD-MM-YYYY");
+        response.result.allocated_since  =response.result.allocated_since  && moment(response.result.allocated_since   ).format("DD-MM-YYYY");
+        response.result.allocated_till  =response.result.allocated_till  && moment(response.result.allocated_till   ).format("DD-MM-YYYY");
+         // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
+         // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+         // item["delivery_status"]=item.delivery_status==0?"Pending" : item.delivery_status==1 ? "Partial Delivered" : item.delivery_status==2 ? "Delivered" : "";
+        // if ( response.result.allocated_till != null ) {
+        //   response.result.allocated_till = response.result.allocated_till
+        // }
+        // else {
+        //   response.result.allocated_till = 'N/A'
+        // }
+ 
+        this.getMasterDropdown('company').then(data => {
+          data = _.filter(data, item => {
+            return item.status == 1
+          });
+          this.companyOptions = data;
+       
+          // let indexCompany = _.findIndex(this.formArrAllocation, { control_name: 'company' });
+          // this.formArrAllocation[indexCompany]['options'] = data
+        })
+        let companyName = this.companyOptions.find(company => company.id === response.result.company);
+        
+       this.apihitting = false;
+       console.log(response.result , 'resdpl')
+      //  this.showData = true
+       const newObj = Object.setPrototypeOf(response.result, null);
+       if (response.result.employee_email == 'ithelpdesk@dlf.in' && response.result.allocation_approved_at != null) {
+         this.showBtn = true ;
+         this.deallocated = false ;
+         this.showMessage = false ;
+       }
+       else if (response.result.employee_email != 'ithelpdesk@dlf.in' && response.result.allocated_till ==  null && response.result.allocation_approved_at != null  ){
+         this.showBtn = false ;
+         this.deallocated = true ; 
+         this.showMessage = false ;
+       }
+       else if (response.result.allocation_approved_at == null || response.result.allocated_till != null) {
+          this.showBtn = false;
+          this.deallocated = false
+          this.showMessage = true ;
+       }
+      
+       this.serialData =   response.result.serial_number 
+        this.viewData = response.result
+       
+          this.searchData = response.result ;
+          
+          this.searchData['company'] = companyName.name;
+        
+
+   
+          
+     
+      
+        
+       }
+      
+        
+         
+        },
+        (error: any) => {
+          this.searchData = [];
+          this.allocationHistoryBtn = false;
+          this.apihitting = false
+          this.showSearchData = false ;
+          this.showData = false;
+          this.showBtn = false
+          this.deallocated = false
+          // this.toaster.showToaster('success','Password Updated Successfully');
+        }
+      )
+    
+  }
+  getTableDataEmpName() {
+    const input = document.getElementById('name') as HTMLInputElement;
+  const value = input.value.trim();
+   
+  
+    this.apihitting = true;
+    const serialNumber = this.selectedSuggestion;
+    if (value) {
+      let obj = value
+    }
+    
+     let obj = value
+
+     console.log(obj , 'objData')
+   
+    this.globalService.getRequestWithParams("asset/name/" +  obj.toString()).subscribe(
+        (response: any) => {
+       
+        
+       if (response.result != null ) {
+        this.showSearchData = true ;
+        this.allocationHistoryBtn = true ;
+        response.result.allocated_to = response.result.allocated_to.split('(')[0].trim();
+        response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY");
+        response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY");
+        response.result.insured_from =response.result.insured_from && moment(response.result.insured_from).format("DD-MM-YYYY");
+        response.result.insured_to =response.result.insured_to && moment(response.result.insured_to).format("DD-MM-YYYY");
+        response.result.warranty_expiry_date =response.result.warranty_expiry_date  && moment(response.result.warranty_expiry_date ).format("DD-MM-YYYY");
+        response.result.allocated_since  =response.result.allocated_since  && moment(response.result.allocated_since   ).format("DD-MM-YYYY");
+        response.result.allocated_till  =response.result.allocated_till  && moment(response.result.allocated_till   ).format("DD-MM-YYYY");
+         // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
+         // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+         // item["delivery_status"]=item.delivery_status==0?"Pending" : item.delivery_status==1 ? "Partial Delivered" : item.delivery_status==2 ? "Delivered" : "";
+        // if ( response.result.allocated_till != null ) {
+        //   response.result.allocated_till = response.result.allocated_till
+        // }
+        // else {
+        //   response.result.allocated_till = 'N/A'
+        // }
+ 
+        this.getMasterDropdown('company').then(data => {
+          data = _.filter(data, item => {
+            return item.status == 1
+          });
+          this.companyOptions = data;
+       
+          // let indexCompany = _.findIndex(this.formArrAllocation, { control_name: 'company' });
+          // this.formArrAllocation[indexCompany]['options'] = data
+        })
+        let companyName = this.companyOptions.find(company => company.id === response.result.company);
+        
+       this.apihitting = false;
+       console.log(response.result , 'resdpl')
+      //  this.showData = true
+       const newObj = Object.setPrototypeOf(response.result, null);
+       if (response.result.employee_email == 'ithelpdesk@dlf.in' && response.result.allocation_approved_at != null) {
+         this.showBtn = true ;
+         this.deallocated = false ;
+         this.showMessage = false ;
+       }
+       else if (response.result.employee_email != 'ithelpdesk@dlf.in' && response.result.allocated_till ==  null && response.result.allocation_approved_at != null  ){
+         this.showBtn = false ;
+         this.deallocated = true ; 
+         this.showMessage = false ;
+       }
+       else if (response.result.allocation_approved_at == null || response.result.allocated_till != null) {
+          this.showBtn = false;
+          this.deallocated = false
+          this.showMessage = true ;
+       }
+      
+       this.serialData =   response.result.serial_number 
+        this.viewData = response.result
+       
+          this.searchData = response.result ;
+          
+          this.searchData['company'] = companyName.name;
+        
+
+   
+          
+     
+      
+        
+       }
+      
+        
+         
+        },
+        (error: any) => {
+          this.searchData = [];
+          this.allocationHistoryBtn = false;
+          this.apihitting = false
+          this.showSearchData = false ;
+          this.showData = false;
+          this.showBtn = false
+          this.deallocated = false
+          // this.toaster.showToaster('success','Password Updated Successfully');
+        }
+      )
+    
+  }
   getApprovalHistory() {
     this.approvalsHistory = true;
       console.log(this.serialNumber , 'serialnumberData')

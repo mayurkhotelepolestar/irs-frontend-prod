@@ -118,9 +118,13 @@
 
 
 <div class="container">
-  <input style="width: 300px; margin-left: -60px;" type="text" id="search" name="search" class="form-control" autocomplete="off" (keyup)="getSuggestions($event.target.value)" (blur)="hideSuggestions()">
+  <input style="width: 250px; margin-left: -60px; margin-top: 5px;"  placeholder="By Serial Number" type="text" id="search" name="search" class="form-control" autocomplete="off" (keyup)="getSuggestions($event.target.value)" (blur)="hideSuggestions()">
   <div class="custom-btn-btm" style="text-align: left;margin-bottom: 1%; margin-top: -2px; margin-left: 50px;">
   <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: -30px; margin-top: 10px;" type="button"  [disabled]="!selectedSuggestion" (click)="apihitting?'':getTableDataOrder();" class="main-btn" >  <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Search'}} </button>
+  <input style="width: 250px; margin-left: 60px;"  placeholder="By Name" type="text" id="name" name="name" class="form-control" autocomplete="off" >
+  <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: 330px; margin-top: -10px;" type="button"  [disabled]="!selectedSuggestion" (click)="apihitting?'':getTableDataEmpName();" class="main-btn" >  <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Search'}} </button>
+  <input style="width: 250px; margin-left: 400px;"  placeholder="By EmpId" type="text" id="empId" name="search" class="form-control" autocomplete="off">
+  <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: 450px; margin-top: 10px;" type="button"  [disabled]="!selectedSuggestion" (click)="apihitting?'':getTableDataEmpId();" class="main-btn" >  <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Search'}} </button>
 </div>
 
 <div class="suggestions" *ngIf="showSuggestions">
@@ -243,7 +247,7 @@
 <div class="container">
 <input style="width: 300px; margin-left: -60px;" type="text" id="search" name="search" class="form-control" autocomplete="off" (keyup)="getSuggestions($event.target.value)" (blur)="hideSuggestions()">
 <div class="custom-btn-btm" style="text-align: left;margin-bottom: 1%; margin-top: -2px; margin-left: 50px;">
-<button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: -30px; margin-top: 10px;" type="button"  [disabled]="!selectedSuggestion" (click)="apihitting?'':getEditDataTable();" class="main-btn" >  <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Search'}} </button>
+<button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: -30px; margin-top: 10px;" type="button"  [disabled]="!selectedSuggestion" (click)="apihitting?'':getEditDataTable();" class="main-btn" >  <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Search1'}} </button>
 </div>
 
 <div class="suggestions" *ngIf="showSuggestions">
