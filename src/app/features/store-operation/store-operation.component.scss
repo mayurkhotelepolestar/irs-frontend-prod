@@ -491,7 +491,10 @@
   display: flex;
   flex-wrap: wrap;
  }
-
+.containerSearch {
+  margin-top: 10px;
+  display: flex;
+}
 .buttonTemp:before, .buttonTemp:after {
 	
 	display: block;

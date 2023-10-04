@@ -139,6 +139,8 @@ maxDate: Date;
   inventaryListdetails: any;
   deallocationListdetails: {};
   apihitting: boolean;
+  apihittingName : boolean ;
+  apihittingId : boolean ;
   uploadProgress = 0;
   id: any;
   fileData: {};
@@ -3343,14 +3345,11 @@ maxDate: Date;
   getTableDataEmpId() {
     const input = document.getElementById('empId') as HTMLInputElement;
   const value = input.value.trim();
-   
-  
-    this.apihitting = true;
+    this.apihittingId = true;
     const serialNumber = this.selectedSuggestion;
     if (value) {
       let obj = value
     }
-    
      let obj = value
    
     this.globalService.getRequestWithParams("asset/empid/" +  obj).subscribe(
@@ -3430,7 +3429,7 @@ maxDate: Date;
         (error: any) => {
           this.searchData = [];
           this.allocationHistoryBtn = false;
-          this.apihitting = false
+          this.apihittingId = false
           this.showSearchData = false ;
           this.showData = false;
           this.showBtn = false
@@ -3445,7 +3444,7 @@ maxDate: Date;
   const value = input.value.trim();
    
   
-    this.apihitting = true;
+    this.apihittingName = true;
     const serialNumber = this.selectedSuggestion;
     if (value) {
       let obj = value
@@ -3455,7 +3454,7 @@ maxDate: Date;
 
      console.log(obj , 'objData')
    
-    this.globalService.getRequestWithParams("asset/name/" +  obj.toString()).subscribe(
+    this.globalService.getRequestWithParams("asset/name/" +  obj).subscribe(
         (response: any) => {
        
         
@@ -3491,7 +3490,7 @@ maxDate: Date;
         })
         let companyName = this.companyOptions.find(company => company.id === response.result.company);
         
-       this.apihitting = false;
+       this.apihittingName = false;
        console.log(response.result , 'resdpl')
       //  this.showData = true
        const newObj = Object.setPrototypeOf(response.result, null);
@@ -3532,7 +3531,7 @@ maxDate: Date;
         (error: any) => {
           this.searchData = [];
           this.allocationHistoryBtn = false;
-          this.apihitting = false
+          this.apihittingName = false
           this.showSearchData = false ;
           this.showData = false;
           this.showBtn = false
