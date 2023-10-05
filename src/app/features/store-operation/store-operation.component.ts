@@ -3366,7 +3366,7 @@ maxDate: Date;
         this.apihittingId = false;
        if (response.result != null ) {
         this.showSearchData = true ;
-        this.allocationHistoryBtn = true ;
+        
       
         response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY");
         response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY");
@@ -3410,7 +3410,7 @@ maxDate: Date;
          this.deallocated = true ; 
          this.showMessage = false ;
        }
-       else if (response.result.allocation_approved_at == null || response.result.allocated_till != null) {
+       else if ((response.result.allocation_approved_at == null || response.result.allocated_till != null) && response.result.length != 0 ) {
           this.showBtn = false;
           this.deallocated = false
           this.showMessage = true ;
@@ -3421,12 +3421,22 @@ maxDate: Date;
         this.employeeIdData = response.result;
       
        if ( response.result.length === 1 ) {
-        
+        this.allocationHistoryBtn = true;
+        this.serialData =   response.result[0].serial_number; 
           this.searchData = response.result[0] ;
-      } else {
+      } else if (response.result.length != 0){
         this.employeeData = true;
       
       }
+
+      if (response.result.length === 0 ){
+        this.showSearchData = false ;
+        this.allocationHistoryBtn = false;
+        this.showMessage = false;
+        this.showBtn = false;
+        this.deallocated = false ;
+        this.toaster.showToaster('error','Invalid Employee email');
+    }
           // this.searchData['company'] = companyName.name;
         
 
@@ -3476,7 +3486,7 @@ maxDate: Date;
        if (response.result != null ) {
         // this.employeeData = true ;
         this.showSearchData = true ;
-        this.allocationHistoryBtn = true ;
+       
 
         response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY");
         response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY");
@@ -3495,9 +3505,20 @@ maxDate: Date;
         //   response.result.allocated_till = 'N/A'
         // }
         if ( response.result.length === 1 ) {
+          this.allocationHistoryBtn = true ;
+          this.serialData =   response.result[0].serial_number
           this.searchData = response.result[0] ;
-      } else {
+      } else if (response.result.length != 0) {
         this.employeeData = true;
+      } 
+
+      if (response.result.length === 0 ){
+        this.showSearchData = false ;
+        this.allocationHistoryBtn = false;
+        this.showMessage = false;
+        this.showBtn = false;
+        this.deallocated = false ;
+          this.toaster.showToaster('error','Invalid Employee Name');
       }
         this.getMasterDropdown('company').then(data => {
           data = _.filter(data, item => {
@@ -3524,13 +3545,12 @@ maxDate: Date;
          this.deallocated = true ; 
          this.showMessage = false ;
        }
-       else if (response.result.allocation_approved_at == null || response.result.allocated_till != null) {
+       else if ((response.result.allocation_approved_at == null || response.result.allocated_till != null) && response.result.length != 0) {
           this.showBtn = false;
           this.deallocated = false
           this.showMessage = true ;
        }
-      
-       this.serialData =   response.result.serial_number 
+ 
         this.viewData = response.result
   
          
