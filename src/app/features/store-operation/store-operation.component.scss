@@ -687,7 +687,7 @@ hr.vertical {
   color: red;
 }
 .danger {
-  width: 220px;
+  width: 135px;
   height: 35px;
   padding-top: 5px;
   padding-left: 6px;
@@ -695,27 +695,29 @@ hr.vertical {
   border-radius: 4px;
   background-color: #ffdddd;
   border-left: 6px solid #f44336;
+  margin-left: -10px;
 }
 ::ng-deep .btnAllocation {
   color: rgb(251, 247, 247);
-  width: 20%;
+  width: 130px;
   height: 35px;
   margin-right: 15px;
-  margin-left: 40px;
+  margin-left: 1px;
   background-color: #0ab42f;
   border-radius: 5px;
   font-size: 15px;
   text-align: left;
-  padding-left: 18px;
+  padding-left: 6px;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 ::ng-deep .btnAllocationAsset {
   color: rgb(251, 247, 247);
-  width: 20%;
+  width: 120px;
   height: 35px;
   background-color: #007ad9;
   border-radius: 5px;
   font-size: 15px;
+  margin-left: 5px;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
   padding-left: 1px;
 }
@@ -833,8 +835,8 @@ button.mat-raised-button ::ng-deep .mat-button-wrapper {
   background-color: #fff;
   border: 1px solid #ccc;
   border-top: none;
-  width: 240px;
-  margin-left: -60px;
+  width: 200px;
+  margin-left: -15px;
  
 }
 .suggestions ul {
@@ -1035,4 +1037,12 @@ p-fieldset label {
   margin-left: 10px;
   width: 600px !important;
   margin-top: -70px;
+}
+.clickable-td {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.clickable-td:hover {
+  background-color: lightgray;
 }

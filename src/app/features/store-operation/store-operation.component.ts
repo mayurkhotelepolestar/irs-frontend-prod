@@ -56,6 +56,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   showData : boolean ;
   deallocation: boolean;
   approvalsHistory : boolean ;
+  employeeData : boolean ;
   commentBox : boolean ;
   allocationForm: boolean;
   editableAsset : boolean ;
@@ -155,6 +156,7 @@ maxDate: Date;
   serialNumber: any;
   bulkExcelData: any = [] ;
   searchData: any ;
+
   editData : any ;
   editBtnStore : boolean ;
   editAssetData: any ;
@@ -170,6 +172,8 @@ maxDate: Date;
   allocatedtillDate: any;
   result: any = {};
   allocatedFile: any;
+  employeeIdData: [];
+ 
   constructor(
     private globalService: GlobalService,
     private toaster: ToasterService, private masterService: MasterService,private ngZone: NgZone ,
@@ -3310,15 +3314,19 @@ maxDate: Date;
           this.deallocated = false
           this.showMessage = true ;
        }
-      
+       
+     
        this.serialData =   response.result.serial_number 
         this.viewData = response.result
        
           this.searchData = response.result ;
-          
+        ; 
+       
+       
+          console.log(this.searchData , 'searchData ' , this.employeeIdData)
           this.searchData['company'] = companyName.name;
         
-
+         
    
           
      
@@ -3351,15 +3359,15 @@ maxDate: Date;
       let obj = value
     }
      let obj = value
-   
-    this.globalService.getRequestWithParams("asset/empid/" +  obj).subscribe(
+    
+    this.globalService.getRequestWithParams("asset/employeeemail/" +  obj).subscribe(
         (response: any) => {
        
-        
+        this.apihittingId = false;
        if (response.result != null ) {
         this.showSearchData = true ;
         this.allocationHistoryBtn = true ;
-        response.result.allocated_to = response.result.allocated_to.split('(')[0].trim();
+      
         response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY");
         response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY");
         response.result.insured_from =response.result.insured_from && moment(response.result.insured_from).format("DD-MM-YYYY");
@@ -3376,7 +3384,7 @@ maxDate: Date;
         // else {
         //   response.result.allocated_till = 'N/A'
         // }
- 
+          
         this.getMasterDropdown('company').then(data => {
           data = _.filter(data, item => {
             return item.status == 1
@@ -3409,11 +3417,17 @@ maxDate: Date;
        }
       
        this.serialData =   response.result.serial_number 
-        this.viewData = response.result
-       
-          this.searchData = response.result ;
-          
-          this.searchData['company'] = companyName.name;
+        // this.viewData = response.result
+        this.employeeIdData = response.result;
+      
+       if ( response.result.length === 1 ) {
+        
+          this.searchData = response.result[0] ;
+      } else {
+        this.employeeData = true;
+      
+      }
+          // this.searchData['company'] = companyName.name;
         
 
    
@@ -3450,18 +3464,20 @@ maxDate: Date;
       let obj = value
     }
     
-     let obj = value
-
-     console.log(obj , 'objData')
+     let searchName = value;
+  //  let type = typeof value;
+  //  console.log('type' , type)
+     
    
-    this.globalService.getRequestWithParams("asset/name/" +  obj).subscribe(
+    this.globalService.getRequestWithParams("asset/name/" + searchName).subscribe(
         (response: any) => {
        
         
        if (response.result != null ) {
+        // this.employeeData = true ;
         this.showSearchData = true ;
         this.allocationHistoryBtn = true ;
-        response.result.allocated_to = response.result.allocated_to.split('(')[0].trim();
+
         response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY");
         response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY");
         response.result.insured_from =response.result.insured_from && moment(response.result.insured_from).format("DD-MM-YYYY");
@@ -3478,7 +3494,11 @@ maxDate: Date;
         // else {
         //   response.result.allocated_till = 'N/A'
         // }
- 
+        if ( response.result.length === 1 ) {
+          this.searchData = response.result[0] ;
+      } else {
+        this.employeeData = true;
+      }
         this.getMasterDropdown('company').then(data => {
           data = _.filter(data, item => {
             return item.status == 1
@@ -3512,9 +3532,10 @@ maxDate: Date;
       
        this.serialData =   response.result.serial_number 
         this.viewData = response.result
-       
-          this.searchData = response.result ;
-          
+  
+         
+        this.employeeIdData = response.result;
+     
           this.searchData['company'] = companyName.name;
         
 
@@ -3541,6 +3562,101 @@ maxDate: Date;
       )
     
   }
+  onSerialNumberClick(item: any) {
+  
+    const serialNumber = item.serial_number;
+    console.log('Clicked Serial Number:', serialNumber);
+    this.globalService.getRequestWithParams("asset/" +  serialNumber).subscribe(
+      (response: any) => {
+     
+      
+     if (response.result != null ) {
+      this.showSearchData = true ;
+      this.allocationHistoryBtn = true ;
+      response.result.allocated_to = response.result.allocated_to.split('(')[0].trim();
+      response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY");
+      response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY");
+      response.result.insured_from =response.result.insured_from && moment(response.result.insured_from).format("DD-MM-YYYY");
+      response.result.insured_to =response.result.insured_to && moment(response.result.insured_to).format("DD-MM-YYYY");
+      response.result.warranty_expiry_date =response.result.warranty_expiry_date  && moment(response.result.warranty_expiry_date ).format("DD-MM-YYYY");
+      response.result.allocated_since  =response.result.allocated_since  && moment(response.result.allocated_since   ).format("DD-MM-YYYY");
+      response.result.allocated_till  =response.result.allocated_till  && moment(response.result.allocated_till   ).format("DD-MM-YYYY");
+       // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
+       // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+       // item["delivery_status"]=item.delivery_status==0?"Pending" : item.delivery_status==1 ? "Partial Delivered" : item.delivery_status==2 ? "Delivered" : "";
+      // if ( response.result.allocated_till != null ) {
+      //   response.result.allocated_till = response.result.allocated_till
+      // }
+      // else {
+      //   response.result.allocated_till = 'N/A'
+      // }
+
+      this.getMasterDropdown('company').then(data => {
+        data = _.filter(data, item => {
+          return item.status == 1
+        });
+        this.companyOptions = data;
+     
+        // let indexCompany = _.findIndex(this.formArrAllocation, { control_name: 'company' });
+        // this.formArrAllocation[indexCompany]['options'] = data
+      })
+      let companyName = this.companyOptions.find(company => company.id === response.result.company);
+      
+     this.apihitting = false;
+     console.log(response.result , 'resdpl')
+    //  this.showData = true
+     const newObj = Object.setPrototypeOf(response.result, null);
+     if (response.result.employee_email == 'ithelpdesk@dlf.in' && response.result.allocation_approved_at != null) {
+       this.showBtn = true ;
+       this.deallocated = false ;
+       this.showMessage = false ;
+     }
+     else if (response.result.employee_email != 'ithelpdesk@dlf.in' && response.result.allocated_till ==  null && response.result.allocation_approved_at != null  ){
+       this.showBtn = false ;
+       this.deallocated = true ; 
+       this.showMessage = false ;
+     }
+     else if (response.result.allocation_approved_at == null || response.result.allocated_till != null) {
+        this.showBtn = false;
+        this.deallocated = false
+        this.showMessage = true ;
+     }
+     
+    
+     this.serialData =   response.result.serial_number 
+      
+     
+        this.searchData = response.result ;
+    
+     this.employeeData = false ;
+     
+        console.log(this.searchData , 'searchData ' , this.employeeIdData)
+        this.searchData['company'] = companyName.name;
+      
+       
+ 
+        
+   
+    
+      
+     }
+    
+      
+       
+      },
+      (error: any) => {
+        this.searchData = [];
+        this.allocationHistoryBtn = false;
+        this.apihitting = false
+        this.showSearchData = false ;
+        this.showData = false;
+        this.showBtn = false
+        this.deallocated = false
+        // this.toaster.showToaster('success','Password Updated Successfully');
+      }
+    )
+    // You can perform further actions with the serialNumber here.
+  }
   getApprovalHistory() {
     this.approvalsHistory = true;
       console.log(this.serialNumber , 'serialnumberData')
@@ -3556,8 +3672,9 @@ maxDate: Date;
        
 
         } )
+        
           this.ApprovalData = response.result;
-       
+ console.log(this.ApprovalData , ' MayurChecking' , response.result)
       
       },
   

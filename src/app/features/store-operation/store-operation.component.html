@@ -118,13 +118,19 @@
 
 
 <div class="containerSearch">
-  <input style="width: 250px; margin-left: -20px; margin-top: -10px !important;"  placeholder="By Serial Number" type="text" id="search" name="search" class="form-control" autocomplete="off" (keyup)="getSuggestions($event.target.value)" (blur)="hideSuggestions()">
-  <div class="custom-btn-btm" style="text-align: left;margin-bottom: 1%; margin-top: -2px; margin-left: 50px;">
-  <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: -30px; margin-top: -5px;" type="button"   (click)="apihitting?'':getTableDataOrder();" class="main-btn" >  <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Search'}} </button>
-  <input style="width: 200px; margin-left: 55px; margin-top: -35px;"  placeholder="By Name" type="text" id="name" name="name" class="form-control" autocomplete="off" >
-  <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: 260px; margin-top: -120px;" type="button"  (click)="apihittingName?'':getTableDataEmpName();" class="main-btn" >  <i *ngIf="apihittingName" class="fas fa-circle-notch fa-spin"></i> {{apihittingName?'':'Search'}} </button>
-  <input style="width: 200px; margin-left: 350px; margin-top: -65px;"  placeholder="By EmpId" type="text" id="empId" name="search" class="form-control" autocomplete="off">
-  <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: 560px; margin-top: -80px !important" type="button"   (click)="apihittingId?'':getTableDataEmpId();" class="main-btn" >  <i *ngIf="apihittingId" class="fas fa-circle-notch fa-spin"></i> {{apihittingId?'':'Search'}} </button>
+  <input style="width: 200px; margin-left: -20px; "  placeholder="By Serial Number" type="text" id="search" name="search" class="form-control" autocomplete="off" (keyup)="getSuggestions($event.target.value)" (blur)="hideSuggestions()">
+
+  <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: 10px ;" type="button"   (click)="apihitting?'':getTableDataOrder();" class="main-btn" >  <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Search'}} </button>
+  <input style="width: 200px;  margin-left: 5px;"  placeholder="By Employee Name" type="text" id="name" name="name" class="form-control" autocomplete="off" >
+  <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: 10px; " type="button"  (click)="apihittingName?'':getTableDataEmpName();" class="main-btn" >  <i *ngIf="apihittingName" class="fas fa-circle-notch fa-spin"></i> {{apihittingName?'':'Search'}} </button>
+  <input style="width: 200px;margin-left: 5px;"  placeholder="By Employee email" type="text" id="empId" name="search" class="form-control" autocomplete="off">
+  <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1));margin-left: 10px;"   type="button"   (click)="apihittingId?'':getTableDataEmpId();" class="main-btn" >  <i *ngIf="apihittingId" class="fas fa-circle-notch fa-spin"></i> {{apihittingId?'':'Search'}} </button>
+  <button class="btnAllocation" *ngIf="allocationHistoryBtn" type="button" (click)="getApprovalHistory();" > Allocation History </button>
+  <div class="danger" *ngIf="showMessage">
+    <strong> Under Approval</strong>
+  </div>
+  <button class="btnAllocationAsset" *ngIf="showBtn"  type="button" (click)="getAllocation();"  > Allocate Asset </button>
+  <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getDeallocation();" class="cancel-btn" > DeAllocate  </button>
 </div>
 
 <div class="suggestions" *ngIf="showSuggestions">
@@ -141,13 +147,13 @@
         
 
        
-          <button class="btnAllocation" *ngIf="allocationHistoryBtn" type="button" (click)="getApprovalHistory();" > Allocation History </button>
+          <!-- <button class="btnAllocation" *ngIf="allocationHistoryBtn" type="button" (click)="getApprovalHistory();" > Allocation History </button>
           <div class="danger" *ngIf="showMessage">
             <strong> Under Approval</strong>
           </div>
           <button class="btnAllocationAsset" *ngIf="showBtn"  type="button" (click)="getAllocation();"  > Allocate Asset </button>
-          <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getDeallocation();" class="cancel-btn" > DeAllocate  </button>
-        </div> 
+          <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getDeallocation();" class="cancel-btn" > DeAllocate  </button> -->
+        
              <!-- <app-dynamic-table class="user" (onActionClick)="onActionClick($event)" [columns]="deallocationColumn" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="deallocationListdetails" [isFilterRow]="true" class="master" [isRowWiseActionOptions]="true"></app-dynamic-table>  -->
            <section class="scrollable-section">
   <!-- content goes here -->
@@ -237,6 +243,7 @@
  </div>
 </section>
 </div>
+</div>
 <div class="view-items" *ngIf="tabIndex==3">
   <div class="container">
 
@@ -244,10 +251,10 @@
 <!-- <button mat-raised-button style="background-color: #28a745; width: 150px;" (click)="saveOption()" [disabled]="!selectedOption">Search</button> -->
 
 
-<div class="container">
-<input style="width: 300px; margin-left: -60px;" type="text" id="search" name="search" class="form-control" autocomplete="off" (keyup)="getSuggestions($event.target.value)" (blur)="hideSuggestions()">
+
+<input style="width: 300px; margin-left: -10px;" type="text" id="search" name="search" class="form-control" autocomplete="off" (keyup)="getSuggestions($event.target.value)" (blur)="hideSuggestions()">
 <div class="custom-btn-btm" style="text-align: left;margin-bottom: 1%; margin-top: -2px; margin-left: 50px;">
-<button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: -30px; margin-top: 10px;" type="button"  [disabled]="!selectedSuggestion" (click)="apihitting?'':getEditDataTable();" class="main-btn" >  <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Search1'}} </button>
+<button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: -30px; margin-top: 10px;" type="button"  [disabled]="!selectedSuggestion" (click)="apihitting?'':getEditDataTable();" class="main-btn" >  <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Search'}} </button>
 </div>
 
 <div class="suggestions" *ngIf="showSuggestions">
@@ -257,7 +264,7 @@
 {{suggestion}}
 </mat-option>
 </div>
-</div>
+
 
  
 
@@ -625,6 +632,58 @@
           </td>
           <td>
             {{item.asset_location}}
+          </td>
+      </tr> 
+       
+    </tbody>
+     
+    
+  </table>
+</div>
+
+<br> 
+</div> 
+</p-dialog>
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="employeeData" header="Allocate Assets" [modal]="true" [responsive]="true" [style]="{width: '1000px', minWidth: '200px'}">
+  <div class="custome-table seven" style="height: auto;">
+    <br>
+    <div class="custom-table-scroll tiopkl">
+    <table>
+      <thead>
+        <tr>
+          <th>
+             Serial Number
+          </th>
+          <th>
+            Asset Type
+         </th>
+         <th>
+          Model Number
+       </th>
+       <th>
+        Allocated to
+     </th>
+     <th>
+     Allocation Type
+   </th>
+      </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of employeeIdData;">
+          <td class="clickable-td" (click)="onSerialNumberClick(item)">                       
+            {{item.serial_number}}
+          </td>
+          <td>                       
+            {{item.type}}
+          </td>
+          <td>                       
+            {{item.model_number}}
+          </td>
+          <td>
+            {{item.allocated_to}}
+          </td>
+          <td>
+            {{item.allocation_type}}
           </td>
       </tr> 
        
