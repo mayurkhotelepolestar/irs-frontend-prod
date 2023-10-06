@@ -3400,17 +3400,17 @@ maxDate: Date;
        console.log(response.result , 'resdpl')
       //  this.showData = true
        const newObj = Object.setPrototypeOf(response.result, null);
-       if (response.result.employee_email == 'ithelpdesk@dlf.in' && response.result.allocation_approved_at != null) {
+       if (response.result[0].employee_email == 'ithelpdesk@dlf.in' && response.result[0].allocation_approved_at != null) {
          this.showBtn = true ;
          this.deallocated = false ;
          this.showMessage = false ;
        }
-       else if (response.result.employee_email != 'ithelpdesk@dlf.in' && response.result.allocated_till ==  null && response.result.allocation_approved_at != null  ){
+       else if (response.result[0].employee_email != 'ithelpdesk@dlf.in' && response.result[0].allocated_till ==  null && response.result[0].allocation_approved_at != null  ){
          this.showBtn = false ;
          this.deallocated = true ; 
          this.showMessage = false ;
        }
-       else if ((response.result.allocation_approved_at == null || response.result.allocated_till != null) && response.result.length != 0 ) {
+       else if ((response.result[0].allocation_approved_at == null || response.result[0].allocated_till != null) && response.result.length != 0 ) {
           this.showBtn = false;
           this.deallocated = false
           this.showMessage = true ;
@@ -3423,10 +3423,15 @@ maxDate: Date;
        if ( response.result.length === 1 ) {
         this.allocationHistoryBtn = true;
         this.serialData =   response.result[0].serial_number; 
+        this.selectedSuggestion =  response.result[0].serial_number ;
           this.searchData = response.result[0] ;
       } else if (response.result.length != 0){
         this.employeeData = true;
-      
+        this.showSearchData = false;
+        this.allocationHistoryBtn = false;
+        this.showMessage = false;
+        this.showBtn = false;
+        this.deallocated = false ;
       }
 
       if (response.result.length === 0 ){
@@ -3486,7 +3491,7 @@ maxDate: Date;
        if (response.result != null ) {
         // this.employeeData = true ;
         this.showSearchData = true ;
-       
+        
 
         response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY");
         response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY");
@@ -3504,22 +3509,7 @@ maxDate: Date;
         // else {
         //   response.result.allocated_till = 'N/A'
         // }
-        if ( response.result.length === 1 ) {
-          this.allocationHistoryBtn = true ;
-          this.serialData =   response.result[0].serial_number
-          this.searchData = response.result[0] ;
-      } else if (response.result.length != 0) {
-        this.employeeData = true;
-      } 
-
-      if (response.result.length === 0 ){
-        this.showSearchData = false ;
-        this.allocationHistoryBtn = false;
-        this.showMessage = false;
-        this.showBtn = false;
-        this.deallocated = false ;
-          this.toaster.showToaster('error','Invalid Employee Name');
-      }
+   
         this.getMasterDropdown('company').then(data => {
           data = _.filter(data, item => {
             return item.status == 1
@@ -3535,22 +3525,47 @@ maxDate: Date;
        console.log(response.result , 'resdpl')
       //  this.showData = true
        const newObj = Object.setPrototypeOf(response.result, null);
-       if (response.result.employee_email == 'ithelpdesk@dlf.in' && response.result.allocation_approved_at != null) {
+       if (response.result[0].employee_email == 'ithelpdesk@dlf.in' && response.result[0].allocation_approved_at != null) {
          this.showBtn = true ;
          this.deallocated = false ;
          this.showMessage = false ;
+         console.log(response.result , 'check1')
        }
-       else if (response.result.employee_email != 'ithelpdesk@dlf.in' && response.result.allocated_till ==  null && response.result.allocation_approved_at != null  ){
+       else if (response.result[0].employee_email != 'ithelpdesk@dlf.in' && response.result[0].allocated_till ==  null && response.result[0].allocation_approved_at != null  ){
          this.showBtn = false ;
          this.deallocated = true ; 
          this.showMessage = false ;
+         console.log(response.result , 'check2')
        }
-       else if ((response.result.allocation_approved_at == null || response.result.allocated_till != null) && response.result.length != 0) {
+       else if ((response.result[0].allocation_approved_at == null || response.result[0].allocated_till != null) && response.result.length != 0) {
           this.showBtn = false;
           this.deallocated = false
           this.showMessage = true ;
+          console.log(response.result , 'check3')
        }
- 
+       if ( response.result.length === 1 ) {
+        this.allocationHistoryBtn = true ;
+        this.serialData =   response.result[0].serial_number ;
+        this.selectedSuggestion =  response.result[0].serial_number ;
+        this.searchData = response.result[0] ;
+    } else if (response.result.length != 0) {
+      this.employeeData = true;
+      this.showBtn = false;
+      this.showSearchData = false;
+      this.allocationHistoryBtn = false;
+      this.showMessage = false;
+      
+      this.deallocated = false ;
+    } 
+
+    if (response.result.length === 0 ){
+      this.showSearchData = false ;
+      this.allocationHistoryBtn = false;
+      this.showMessage = false;
+      this.showBtn = false;
+      this.deallocated = false ;
+        this.toaster.showToaster('error','Invalid Employee Name');
+    }
         this.viewData = response.result
   
          
@@ -3643,8 +3658,8 @@ maxDate: Date;
      }
      
     
-     this.serialData =   response.result.serial_number 
-      
+     this.serialData =   response.result.serial_number ;
+      this.selectedSuggestion = response.result.serial_number ;
      
         this.searchData = response.result ;
     
