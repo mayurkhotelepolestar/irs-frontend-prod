@@ -844,6 +844,73 @@ button.mat-raised-button ::ng-deep .mat-button-wrapper {
   padding: 0;
   margin: 0;
 }
+.suggestionsName {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  max-height: 120px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-top: none;
+  width: 260px;
+  margin-left: 275px;
+ 
+ margin-top: 10px;
+}
+.suggestionsName li {
+  background-color: white;
+  padding: 2px;
+  border: 0.5 px solid #ddd; /* Add a border for separation */
+  transition: background-color 0.3s;
+}
+.suggestionsName ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.suggestionsName li:hover {
+  background-color: #f2f2f2;
+  cursor: pointer; /* Change cursor on hover to indicate interactivity */
+}
+.suggestionsEmail {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  max-height: 120px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-top: none;
+  width: 280px;
+  margin-left: 565px;
+ 
+ margin-top: 10px;
+ 
+}
+.suggestionsEmail ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.suggestionsEmail li {
+  background-color: white;
+  padding: 2px;
+  border: 0.5 px solid #ddd; /* Add a border for separation */
+  transition: background-color 0.3s;
+}
+.suggestionsEmail li:hover {
+  background-color: #f2f2f2;
+  cursor: pointer; /* Change cursor on hover to indicate interactivity */
+}
 .suggestionsEdit {
   position: absolute;
   top: calc(100% + 5px);

@@ -25,12 +25,19 @@ import { map, catchError } from "rxjs/operators";
 import { throwError } from "rxjs";
 import {  startWith } from 'rxjs/operators';
 import { OtherItemsModule } from "../other-items/other-items.module";
-
+interface Employee {
+  id: string;
+  name: string;
+  email: string;
+  status: number;
+  // Add other properties as needed
+}
 @Component({
   selector: "app-store-operation",
   templateUrl: "./store-operation.component.html",
   styleUrls: ["./store-operation.component.scss"],
 })
+
 export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges {
   tabIndex: number = 0;
   tabledata: any;
@@ -73,6 +80,8 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   isFilterApplied = false;
   progress: number;
   formArr1: any[];
+  filteredSuggestions: Employee[] = [];
+  filteredEmailSuggestions: Employee[] = [];
   user : {
     name : 'mayur'
   }
@@ -97,6 +106,9 @@ maxDate: Date;
   suggestionsOrder: any[] = [];
   orderIds: any[] = [];
   excelDataNew = [];
+  searchText: string = '';
+  selectedEmail: string = ''; 
+  emailSearchText : string = '';
   singleAddAsset = [];
   formArrAllocation: any = [];
   assetList: any = [];
@@ -250,6 +262,56 @@ maxDate: Date;
     });
   }
   }
+  getNameSuggestions(input: string) {
+    this.getMasterDropdown('employee').then((data: Employee[]) => {
+      data = _.filter(data, item => {
+        return item.status == 1
+      });
+      this.filteredSuggestions = data.filter(item => {
+        return item.name.toLowerCase().includes(this.searchText.toLowerCase());
+      });
+     this.showSuggestions = true ;
+      let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'employee_email' });
+      
+      console.log(indexCompany , 'indexCompan1' , data)
+       console.log(this.formArrayPO[indexCompany]['options'] = data , 'dta2 ')
+    })
+    this.selectedSuggestion = input
+    if (input.length >= 1) {
+      
+}
+}
+getEmailSuggestions(input: string) {
+  this.getMasterDropdown('employee').then((data: Employee[]) => {
+    data = _.filter(data, item => {
+      return item.status == 1
+    });
+    this.filteredEmailSuggestions = data.filter(item => {
+      return item.email.toLowerCase().includes(this.emailSearchText.toLowerCase());
+    });
+    this.showSuggestions = true ;
+    let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'employee_email' });
+    
+    console.log(indexCompany , 'indexCompan1' , data)
+     console.log(this.formArrayPO[indexCompany]['options'] = data , 'dta2 ')
+  })
+  this.selectedSuggestion = input
+  if (input.length >= 1) {
+    
+}
+}
+selectEmail(email: string) {
+  // Set the selected email in the input field
+  this.emailSearchText = email;
+  // Clear the filtered suggestions
+  this.filteredEmailSuggestions = [];
+}
+selectName(name: string) {
+  // Set the selected email in the input field
+  this.searchText = name;
+  // Clear the filtered suggestions
+  this.filteredSuggestions = [];
+}
   getSuggestionsAsset(input: string) {
     this.showData = false;
     this.editedSuggestion = input
@@ -3362,7 +3424,14 @@ maxDate: Date;
     
     this.globalService.getRequestWithParams("asset/employeeemail/" +  obj).subscribe(
         (response: any) => {
-       
+          if (response.result.length === 0 ){
+            this.showSearchData = false ;
+            this.allocationHistoryBtn = false;
+            this.showMessage = false;
+            this.showBtn = false;
+            this.deallocated = false ;
+            this.toaster.showToaster('error','No Data Found');
+        }
         this.apihittingId = false;
        if (response.result != null ) {
         this.showSearchData = true ;
@@ -3434,14 +3503,14 @@ maxDate: Date;
         this.deallocated = false ;
       }
 
-      if (response.result.length === 0 ){
-        this.showSearchData = false ;
-        this.allocationHistoryBtn = false;
-        this.showMessage = false;
-        this.showBtn = false;
-        this.deallocated = false ;
-        this.toaster.showToaster('error','Invalid Employee email');
-    }
+    //   if (response.result.length === 0 ){
+    //     this.showSearchData = false ;
+    //     this.allocationHistoryBtn = false;
+    //     this.showMessage = false;
+    //     this.showBtn = false;
+    //     this.deallocated = false ;
+    //     this.toaster.showToaster('error','Invalid Employee email');
+    // }
           // this.searchData['company'] = companyName.name;
         
 
@@ -3487,7 +3556,14 @@ maxDate: Date;
     this.globalService.getRequestWithParams("asset/name/" + searchName).subscribe(
         (response: any) => {
        
-        
+          if (response.result.length === 0 ){
+            this.showSearchData = false ;
+            this.allocationHistoryBtn = false;
+            this.showMessage = false;
+            this.showBtn = false;
+            this.deallocated = false ;
+              this.toaster.showToaster('error','No Data Found');
+          }
        if (response.result != null ) {
         // this.employeeData = true ;
         this.showSearchData = true ;
@@ -3558,14 +3634,14 @@ maxDate: Date;
       this.deallocated = false ;
     } 
 
-    if (response.result.length === 0 ){
-      this.showSearchData = false ;
-      this.allocationHistoryBtn = false;
-      this.showMessage = false;
-      this.showBtn = false;
-      this.deallocated = false ;
-        this.toaster.showToaster('error','Invalid Employee Name');
-    }
+    // if (response.result.length === 0 ){
+    //   this.showSearchData = false ;
+    //   this.allocationHistoryBtn = false;
+    //   this.showMessage = false;
+    //   this.showBtn = false;
+    //   this.deallocated = false ;
+    //     this.toaster.showToaster('error','Invalid Employee Name');
+    // }
         this.viewData = response.result
   
          

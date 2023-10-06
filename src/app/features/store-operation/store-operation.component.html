@@ -121,10 +121,12 @@
   <input style="width: 200px; margin-left: -20px; "  placeholder="By Serial Number" type="text" id="search" name="search" class="form-control" autocomplete="off" (keyup)="getSuggestions($event.target.value)" (blur)="hideSuggestions()">
 
   <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: 10px ;" type="button"   (click)="apihitting?'':getTableDataOrder();" class="main-btn" >  <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Search'}} </button>
-  <input style="width: 200px;  margin-left: 5px;"  placeholder="By Employee Name" type="text" id="name" name="name" class="form-control" autocomplete="off" >
+  <input style="width: 200px;  margin-left: 5px;"  placeholder="By Employee Name" type="text" id="name" name="name" class="form-control" autocomplete="off" [(ngModel)]="searchText" (keyup)="getNameSuggestions($event.target.value)" (blur)="hideNameSuggestions()">
+
   <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: 10px; " type="button"  (click)="apihittingName?'':getTableDataEmpName();" class="main-btn" >  <i *ngIf="apihittingName" class="fas fa-circle-notch fa-spin"></i> {{apihittingName?'':'Search'}} </button>
-  <input style="width: 200px;margin-left: 5px;"  placeholder="By Employee email" type="text" id="empId" name="search" class="form-control" autocomplete="off">
+  <input style="width: 200px;margin-left: 5px;"  placeholder="By Employee email" type="text" id="empId" name="search" class="form-control" autocomplete="off"  [(ngModel)]="emailSearchText" (keyup)="getEmailSuggestions($event.target.value)" (blur)="hideEmailSuggestions()">
   <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1));margin-left: 10px;"   type="button"   (click)="apihittingId?'':getTableDataEmpId();" class="main-btn" >  <i *ngIf="apihittingId" class="fas fa-circle-notch fa-spin"></i> {{apihittingId?'':'Search'}} </button>
+
   <button class="btnAllocation" *ngIf="allocationHistoryBtn" type="button" (click)="getApprovalHistory();" > Allocation History </button>
   <div class="danger" *ngIf="showMessage">
     <strong> Under Approval</strong>
@@ -132,9 +134,18 @@
   <button class="btnAllocationAsset" *ngIf="showBtn"  type="button" (click)="getAllocation();"  > Allocate Asset </button>
   <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getDeallocation();" class="cancel-btn" > DeAllocate  </button>
 </div>
-
+<div class="suggestionsEmail" *ngIf="showSuggestions" >
+  <ul *ngIf="filteredEmailSuggestions.length > 0">
+    <li *ngFor="let suggestion of filteredEmailSuggestions" (click)="selectEmail(suggestion.email)">{{ suggestion.email }}</li>
+  </ul>
+</div>
+<div class="suggestionsName" *ngIf="showSuggestions"  >
+  <ul *ngIf="filteredSuggestions.length > 0">
+    <li *ngFor="let suggestion of filteredSuggestions" (click)="selectName(suggestion.name)">{{ suggestion.name }}</li>
+  </ul>
+</div>
 <div class="suggestions" *ngIf="showSuggestions">
-
+  
  
   <mat-option *ngFor="let suggestion of suggestions" (mousedown)="onSuggestionSelected(suggestion)">
     {{suggestion}}
