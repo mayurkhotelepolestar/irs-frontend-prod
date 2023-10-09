@@ -133,6 +133,7 @@
   </div>
   <button class="btnAllocationAsset" *ngIf="showBtn"  type="button" (click)="getAllocation();"  > Allocate Asset </button>
   <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getDeallocation();" class="cancel-btn" > DeAllocate  </button>
+  <!-- <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getReallocation();" class="cancel-btn" > ReAllocate  </button> -->
 </div>
 <div class="suggestionsEmail" *ngIf="showSuggestions" >
   <ul *ngIf="filteredEmailSuggestions.length > 0">
@@ -528,7 +529,48 @@
 
     <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
 </p-dialog> 
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="ReallocationForm"  [positionTop]="90" [header]="'Asset Allocation'" [maximizable]="true" [modal]="true" [responsive]="true"
+    [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
 
+    <p-fieldset  legend="Assets Details" >
+      <app-dynamic-form #form16 [formField]="formArr16" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset>
+     <p-fieldset legend="Supplier Related Details">
+      <app-dynamic-form #form17 [formField]="formArr17" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset> 
+    
+    <p-fieldset  legend="Allocation Detail">
+      <app-dynamic-form #form18  [formField]="formArr18" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset>
+    <p-fieldset legend="Attachment Details" >
+     
+      <div class="editHeading">
+       <h1 class="side-by-side" style="font-size: 17px; margin-bottom: 5px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-weight: bold;">Installation Reports</h1>
+       <h1 [ngClass]="{'Heading': isDeleteIconClicked , 'delete-invoiceClicked': isDeleteInvoiceClicked }" class="side-by-side" style="font-size: 17px; margin-bottom: 5px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-weight: bold;">Invoice</h1>
+      </div>
+      <div class="attachement">
+        <button class="download-buttonEdit" *ngIf="allocatedFile?.pofilename" (click)="downloadFile(allocatedFile?.pofilename)">
+      {{allocatedFile.pofilename}}
+       
+        </button>
+        <!-- <i *ngIf="allocatedFile?.pofilename" style="color: red; margin-left: -20px;" class="fas fa-trash" (click)="deletePOFile()"></i> -->
+        <input [ngClass]="{'delete-icon-clicked': isDeleteIconClicked }" type="file" style="width: 80px !important; margin-right: 8px;"  (change)="onPofileSelected($event)" >
+        <button class="download-buttonEdit" *ngIf="allocatedFile?.invoicefilename" (click)="downloadFile(allocatedFile?.invoicefilename)">
+        {{allocatedFile.invoicefilename}}
+       
+      </button>
+      <!-- <i *ngIf="allocatedFile?.invoicefilename" style="color: red; margin-left: -20px;" class="fas fa-trash" (click)="deleteInvoiceFile()"></i> -->
+      <input [ngClass]="{'delete-icon-clicked': isDeleteIconClicked }" type="file" style="width: 80px !important; margin-right: 8px;"  (change)="onFileSelected($event)"  >
+    </div>
+   
+    </p-fieldset>
+    <app-button class="form-btn" style="margin-left: 965px !important;" [btnLabel]="'Reallocate'" (click)="ReallocateAsset($event)" ></app-button> 
+
+    <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
+</p-dialog> 
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="editableAsset"  [positionTop]="90" [header]="'Edit Asset'" [maximizable]="true" [modal]="true" [responsive]="true"
     [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
 
