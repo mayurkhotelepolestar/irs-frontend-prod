@@ -17,6 +17,11 @@
             data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
             [ngClass]="{'active show': tabIndex==2}">Edit Asset Approval</a>
     </li>
+    <li class="nav-item">
+      <a class="nav-link" (click)="tabIndex=4;tabledataAll=null;getAllocatedData($event)" id="profile-tab"
+          data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
+          [ngClass]="{'active show': tabIndex==4}">Bulk Ownership Transfer</a>
+  </li>
         <li class="nav-item">
           <a class="nav-link" (click)="tabIndex=3;tabledataAll=null;getTableData3($event)" id="profile-tab"
               data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
@@ -57,6 +62,12 @@
           [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions" (onclickableItemClicked)="onClickingCell($event)"
           (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
   </div>
+  <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
+  [ngClass]="{' in active show': tabIndex==4}">
+  <app-dynamic-table  class="master"   *ngIf="tabIndex==4" [columns]="assetMasterColumn" [data]="bulkAllocated"
+      [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions" (onclickableItemClicked)="onClickingCell($event)"
+      (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
+</div>
   <!-- <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
       [ngClass]="{' in active show': tabIndex==3}">
       <app-dynamic-table  class="master" [columns]="retiredColumn"  *ngIf="tabIndex==3" [data]="retiredData"
@@ -81,7 +92,13 @@
     </app-dynamic-form>
   </p-fieldset> -->
 
-
+  <!-- <ul>
+    <li *ngFor="let action of item.actionOptions">
+      <input type="checkbox" [(ngModel)]="action.isChecked" (change)="onSelectionChange(action)">
+      {{ action.label }}
+    </li>
+  </ul> -->
+  
 <p-dialog  #content class="custom-close" [blockScroll]=true [(visible)]="display" *ngIf="display" [positionTop]="90" [header]="'Approve Allocation'"  [maximizable]="true" [modal]="true" [responsive]="true"
     [style]="{width: '1200px', minWidth: '200px' }" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
    
@@ -162,6 +179,66 @@
   <div class="dialog-button-container">
 
     <app-button class="form-btn" style="margin-left: 370px !important;" [btnLabel]="'Save'" (click)="saveComment()" ></app-button> 
+
+    <button class="cancel-btn" style="margin-left:5px" type="button" (click)="cancelComment()">Cancel</button>
+  </div>
+</p-dialog>
+<p-dialog [(visible)]="displayReallocate" [header]="'ReAllocate Asset'" [modal]="true">
+  <div class="custome-table seven" style="height: auto;">
+    <br>
+    <div class="custom-table-scroll tiopkl">
+    <table>
+      <thead>
+        <tr>
+          <th>
+             Serial Number
+          </th>
+          <th>
+            Asset Type
+         </th>
+         <th>
+          Model Number
+       </th>
+       <th>
+        Allocated to
+     </th>
+     <th>
+     Allocation Type
+   </th>
+      </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of reallocationList ;">
+          <td >                       
+            {{item.serial_number}}
+          </td>
+          <td>                       
+            {{item.type}}
+          </td>
+          <td>                       
+            {{item.model_number}}
+          </td>
+          <td  class="allocatedField">
+            <select   [(ngModel)]="item.allocated_to" name="allocatedTo">
+              <option class="reAllocate" *ngFor="let option of employeeOptions" [value]="option.value">{{ option.label }}</option>
+            </select>
+          </td>
+          <td>
+            {{item.allocation_type}}
+          </td>
+      </tr> 
+       
+    </tbody>
+     
+    
+  </table>
+</div>
+
+<br> 
+</div> 
+  <div class="dialog-button-container">
+
+    <app-button class="form-btn" style="margin-left: 370px !important;" [btnLabel]="'Save'" (click)="saveReallocate()" ></app-button> 
 
     <button class="cancel-btn" style="margin-left:5px" type="button" (click)="cancelComment()">Cancel</button>
   </div>

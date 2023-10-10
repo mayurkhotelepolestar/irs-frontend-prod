@@ -501,7 +501,12 @@ display: flex;
 .AllocationHistoryPo  i {
   margin-right: 5px;
 }
-
+.reAllocate {
+  width: 10px;
+}
+.allocatedField{
+  width: 10px !important;
+}
 .AllocationHistoryPo:hover {
   background-color: #060806;
 }

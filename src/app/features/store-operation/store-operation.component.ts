@@ -119,6 +119,7 @@ maxDate: Date;
   inventaryList: any = [];
   deallocationColumn: any = [];
   deallocationList: any = [];
+  
   // actionOptions=[{ icon: 'far fa-eye', label: 'Deallocate',color:'rgb(121, 172, 228)'}];
   assetDetails: any = [];
   editAssetDetails: any = [];
@@ -5028,7 +5029,7 @@ ReallocateAsset(e) {
     obj['pofilepath'] = this.patchData['pofilepath'];
 
   }
-  obj['old_allocated_to'] = this.oldAllocated
+  obj['old_allocated_to'] = this.oldAllocated ;
   console.log(this.viewData , 'viewData')
   const formData = new FormData()
   formData.set('obj' , JSON.stringify(obj) )
