@@ -5009,6 +5009,7 @@ ReallocateAsset(e) {
   const asset2 = this.form17.newForm.value;
   const asset3 = this.form18.newForm.value;
   asset3.allocated_to = asset3.allocated_to.split('(')[0].trim();
+  let objectsArray = []; 
   if (this.PoFile == null || this.selectedFile == null) {
     this.allocatedFile.pofilename && (asset3.pofilename = this.allocatedFile.pofilepath);
     this.allocatedFile.invoicefilename && (asset3.invoicefilename = this.allocatedFile.invoicefilename);
@@ -5030,11 +5031,12 @@ ReallocateAsset(e) {
 
   }
   obj['old_allocated_to'] = this.oldAllocated ;
-  console.log(this.viewData , 'viewData')
-  const formData = new FormData()
-  formData.set('obj' , JSON.stringify(obj) )
-  this.PoFile &&  formData.set('pofile' , this.PoFile )
-  this.selectedFile && formData.set('invoicefile' , this.selectedFile)
+  console.log(this.viewData , 'viewData');
+  objectsArray.push(obj);
+  // const formData = new FormData()
+  // formData.set('obj' , JSON.stringify(obj) )
+  // this.PoFile &&  formData.set('pofile' , this.PoFile )
+  // this.selectedFile && formData.set('invoicefile' , this.selectedFile)
   this.apihitting = true;
   console.log(this.PoFile , 'checkData' , this.selectedFile)
   this.sweetAlert
@@ -5042,7 +5044,7 @@ ReallocateAsset(e) {
     .then((value) => {
       // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
       this.globalService
-        .postRequest("asset/" + this.viewData.serial_number + '/allocate' , formData)
+        .postRequest("asset/reallocate"  , objectsArray)
         .subscribe((response: any) => {
           if (response && response.sc == 1) {
             this.apihitting = false;

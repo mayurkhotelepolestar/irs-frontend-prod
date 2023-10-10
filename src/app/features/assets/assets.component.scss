@@ -501,11 +501,14 @@ display: flex;
 .AllocationHistoryPo  i {
   margin-right: 5px;
 }
-.reAllocate {
-  width: 10px;
+::ng-deep .reAllocate {
+  width: 50px;
 }
-.allocatedField{
-  width: 10px !important;
+::ng-deep .allocatedField{
+  width: 50px !important;
+}
+::ng-deep .form-dynamic {
+  width: 400px;
 }
 .AllocationHistoryPo:hover {
   background-color: #060806;

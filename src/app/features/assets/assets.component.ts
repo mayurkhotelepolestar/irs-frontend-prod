@@ -44,6 +44,7 @@ export class AssetsComponent implements OnInit {
   pdfFileName: string;
   invoiceFilePath: string;
   invoiceFileName: string;
+  isMultipleSelect: boolean = true;
   tabIndex: number = 0;
   collapsed = false;
   items: MenuItem[];
@@ -55,6 +56,7 @@ export class AssetsComponent implements OnInit {
   assetMasterColumn: any[];
   editMasterColumn: any[];
   employeeOptions: any[] = [];
+  reallocateOptions: any[] = [];
   retiredColumn: any[];
   appHistoryColumn: any[];
   tableData: any;
@@ -65,6 +67,8 @@ export class AssetsComponent implements OnInit {
   @ViewChild("form1") form1: any;
   @ViewChild("form2") form2: any;
   @ViewChildren(".ui-dialog-content") dialogContents: QueryList<ElementRef>;
+  @ViewChild('dropdownForm') dropdownForm;
+  
 
   formArrAllocation: any = [];
   display: boolean;
@@ -77,6 +81,7 @@ export class AssetsComponent implements OnInit {
   asset_id: any;
   formArr1: any = [];
   formArr2: any = [];
+  formFieldDropdownArray : any = []
   id: any;
   tableOptions: any = [];
   formArr3: any = [];
@@ -106,6 +111,7 @@ export class AssetsComponent implements OnInit {
   serialData: any;
   deSerialNumber: any;
   assetSerialNumber: any;
+  tableOperations = [{ icon: 'fa fa-check-circle', label: 'ReAllocate Asset' ,showSelection: true}]
   @ViewChild("content") content: ElementRef;
   eventData: any;
   result: any = {};
@@ -1294,6 +1300,22 @@ export class AssetsComponent implements OnInit {
         field_width: "col-md-3",
       },
     ]),
+    (this.formFieldDropdownArray = [    
+   
+ 
+      {
+        label: 'Allocated To',
+        placeholder: 'Allocated To',
+        control_name: 'allocated_to',
+        inputType: 'single-select',
+        options: [],
+        validations: [],
+        field_width: 'col-md-2'
+      },
+    
+        
+     
+    ]) ,
     (this.formArr8 = [
       // {
       //   label: 'Employee ID',
@@ -2617,22 +2639,18 @@ export class AssetsComponent implements OnInit {
                 // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
                 // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
                 // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
-                item.approvar_level_id == 7 ||
-                item.approvar_level_id == 8 ||
-                item.approvar_level_id == 9
-                  ? (item.isColorYellow = 1)
-                  : (item.isColorBlocked = 0);
+                // item.approvar_level_id == 7 ||
+                // item.approvar_level_id == 8 ||
+                // item.approvar_level_id == 9
+                //   ? (item.isColorYellow = 1)
+                //   : (item.isColorBlocked = 0);
                 item.actionOptions = [
                   {
                     icon: "fa fa-check-circle",
                     label: "View Asset",
                     color: "#94d3ac",
                   },
-                  {
-                    icon: "fa fa-check-circle",
-                    label: "ReAllocate Asset",
-                    color: "#94d3ac",
-                  },
+            
                 
                 
 
@@ -2807,6 +2825,22 @@ onSelectionChange(selectedItem) {
         });
     }
     else  if (event && event.action == "ReAllocate Asset") {
+      console.log(event , 'reaalocated event')
+     this.reallocationList = event.selectedData ; 
+     this.getMasterDropdown('employee').then(  async (data: any[]) => {
+      data = _.filter(data, item => {
+        return item.status == 1;
+      });
+     
+      this.reallocateOptions = data.map(item => ({
+        label: `${item.name} (${item.email})`,
+        value: item.name,
+        
+      }));
+       
+      console.log(this.employeeOptions, 'employee');
+      
+    });
     this.displayReallocate = true;
      }
 
@@ -3191,6 +3225,7 @@ saveReallocate() {
               "success",
               "Allocate asset successfully"
             );
+            this.displayReallocate = false ;
             //  this.router.navigate([`/po/`]);
 
             // resolve();
@@ -3368,31 +3403,33 @@ saveReallocate() {
     if (event && event.action && event.action.label == "Remark") {
       this.displayDialog = true;
     }
-   else if (event &&  event.action && event.action.label == "ReAllocate Asset") {
-    this.tableOptions = [
-      {
-        icon: "fa fa-download",
-        label: "ReAllocate Asset",
-        showSelection: false,
-      },
-    ]; 
-    // delete event.rowData.actionOptions;
-    console.log(event.rowData , 'eventData ReAllocate')
-   this.reallocationList = [event.rowData] ;
-   this.getMasterDropdown('employee').then((data: any[]) => {
-    data = _.filter(data, item => {
-      return item.status == 1;
-    });
+  //  else if (event &&  event.action && event.action.label == "ReAllocate Asset") {
+  //   this.tableOptions = [
+  //     {
+  //       icon: "fa fa-download",
+  //       label: "ReAllocate Asset",
+  //       showSelection: false,
+  //     },
+  //   ]; 
+  //   // delete event.rowData.actionOptions;
+  //   console.log(event.rowData , 'eventData ReAllocate')
+  //  this.reallocationList = [event.rowData] ;
+  //  this.getMasterDropdown('employee').then((data: any[]) => {
+  //   data = _.filter(data, item => {
+  //     return item.status == 1;
+  //   });
 
-    this.employeeOptions = data.map(item => ({
-      label: `${item.name} (${item.email})`,
-      value: item.name,
-      allocated_to: item.name // Not sure if you need this property, but I've included it
-    }));
- 
-    console.log(this.employeeOptions, 'employee');
-  });
-    }
+  //   this.employeeOptions = data.map(item => ({
+  //     label: `${item.name} (${item.email})`,
+  //     value: item.name,
+  //     allocated_to: item.name // Not sure if you need this property, but I've included it
+  //   }));
+  //   let indexCompany = _.findIndex(this.formFieldDropdownArray, { control_name: 'allocated_to' });
+       
+  //   this.formFieldDropdownArray[indexCompany]['options'] = this.employeeOptions
+  //   console.log(this.employeeOptions, 'employee');
+  // });
+  //   }
     if (event && event.action && event.action.label == "View Asset") {
       this.assetAllocation = true;
 

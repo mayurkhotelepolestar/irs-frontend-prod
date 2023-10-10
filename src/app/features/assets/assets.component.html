@@ -64,9 +64,9 @@
   </div>
   <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
   [ngClass]="{' in active show': tabIndex==4}">
-  <app-dynamic-table  class="master"   *ngIf="tabIndex==4" [columns]="assetMasterColumn" [data]="bulkAllocated"
-      [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions" (onclickableItemClicked)="onClickingCell($event)"
-      (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
+  <app-dynamic-table  class="master"   *ngIf="tabIndex==4" [columns]="assetMasterColumn" [data]="bulkAllocated" [isMultipleSelect]="isMultipleSelect"  [isRowWiseActionOptions] = "true"
+      [tableOptions]="tableOperations" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions"  (onclickableItemClicked)="onClickingCell($event)"
+      (onActionClick)="onActionClick($event)"  [isFilterRow]="true" ></app-dynamic-table>
 </div>
   <!-- <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
       [ngClass]="{' in active show': tabIndex==3}">
@@ -199,7 +199,7 @@
          <th>
           Model Number
        </th>
-       <th>
+       <th style="width: 120px !important;">
         Allocated to
      </th>
      <th>
@@ -218,11 +218,15 @@
           <td>                       
             {{item.model_number}}
           </td>
-          <td  class="allocatedField">
-            <select   [(ngModel)]="item.allocated_to" name="allocatedTo">
-              <option class="reAllocate" *ngFor="let option of employeeOptions" [value]="option.value">{{ option.label }}</option>
+          <td style="width : 120px !important" >
+            <select style="width : 120px !important"  [(ngModel)]="item.allocated_to" name="allocatedTo">
+              <option style="width : 120px !important" class="reAllocate" *ngFor="let option of reallocateOptions" [value]="option.value">{{ option.label }}</option>
             </select>
           </td>
+          <!-- <td style="width : 260px !important">
+            <app-dynamic-form #dropdownForm [formField]="formFieldDropdownArray" class="form-dynamic">
+            </app-dynamic-form>
+          </td> -->
           <td>
             {{item.allocation_type}}
           </td>
