@@ -282,7 +282,7 @@ maxDate: Date;
       this.filteredSuggestions = data.filter(item => {
         return item.name.toLowerCase().includes(this.searchText.toLowerCase());
       });
-     this.showSuggestions = true ;
+     this.showSuggestions = false ;
       let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'employee_email' });
       
       console.log(indexCompany , 'indexCompan1' , data)
@@ -302,7 +302,7 @@ getEmailSuggestions(input: string) {
     this.filteredEmailSuggestions = data.filter(item => {
       return item.email.toLowerCase().includes(this.emailSearchText.toLowerCase());
     });
-    this.showSuggestions = true ;
+    this.showSuggestions = false ;
     let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'employee_email' });
     
     console.log(indexCompany , 'indexCompan1' , data)
