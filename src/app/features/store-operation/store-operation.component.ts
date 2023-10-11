@@ -5919,39 +5919,42 @@ ReallocateAsset(e) {
        
      
 
-   this.getMasterDropdown('employee').then(data => {
-     data = _.filter(data, item => {
-       return item.status == 1
-     });
-     
-     this.employeeOptions = data;
-     console.log(this.employeeOptions , 'employee')
-     _.each(this.employeeOptions,item=>{
-      
-       item.label = item.name + " " + '('+ item.email+')';
-       item.value = item.allocated_to = item.name ;
-      
-      });
-        console.log( this.employeeOptions , 'formArray')
-     let indexCompany = _.findIndex(this.formArr18, { control_name: 'allocated_to' });
-     
-        this.formArr18[indexCompany]['options'] = this.employeeOptions
-       
-     this.form18.newForm.controls["allocated_to"].valueChanges.subscribe(
-       (val ) => {
-    
-         console.log(val, 'value1234' , this.employeeOptions)
-         
-         const myObject = this.employeeOptions.find(item =>{
-           console.log(val, 'value123' , item.name )
-        return   item.allocated_to == val
+  
+       this.getMasterDropdown('employee').then(data => {
+        data = _.filter(data, item => {
+          return item.status == 1
         });
-      
-         console.log(myObject , 'myObject')
-       this.form18.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , department : myObject.department});
-      }
-     )
-   })
+        
+        this.employeeOptions = data;
+        console.log(this.employeeOptions , 'employee')
+        _.each(this.employeeOptions,item=>{
+         
+          item.label = item.name + " " + '('+ item.email+')';
+          item.value = item.allocated_to = item.name
+         
+         });
+           console.log( this.employeeOptions , 'formArray')
+        let indexCompany = _.findIndex(this.formArr18, { control_name: 'allocated_to' });
+        
+           this.formArr18[indexCompany]['options'] = this.employeeOptions
+          
+        this.form18.newForm.controls["allocated_to"].valueChanges.subscribe(
+          (val ) => {
+       
+            console.log(val, 'value1234' , this.employeeOptions)
+            
+            const myObject = this.employeeOptions.find(item =>{
+              console.log(val, 'value123' , item.name )
+           return   item.allocated_to == val
+           });
+         
+            console.log(myObject , 'myObject')
+          this.form18.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , department : myObject.department});
+             
+           
+          }
+        )
+      })
 
  }
   disabledDates(date: Date){

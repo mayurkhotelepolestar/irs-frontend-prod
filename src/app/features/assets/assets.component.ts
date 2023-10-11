@@ -2922,6 +2922,7 @@ onSelectionChange(selectedItem) {
     this.deallocation = false;
     this.ApprovalData = []; 
     this.editdisplay = false ;
+    this.displayReallocate = false ;
   }
 
   onComentClick() {
