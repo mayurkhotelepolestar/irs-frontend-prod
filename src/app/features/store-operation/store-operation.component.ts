@@ -44,6 +44,8 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   tabledataAll: any;
   display: boolean;
   items1: any[];
+  inputIsFocused: boolean = false;
+  inputEmailIsFocused: boolean = false;
   PoFile: File;
   remark : any ;
   allocationDetails: any;
@@ -291,6 +293,7 @@ maxDate: Date;
       
 }
 }
+
 getEmailSuggestions(input: string) {
   this.getMasterDropdown('employee').then((data: Employee[]) => {
     data = _.filter(data, item => {
@@ -315,12 +318,14 @@ selectEmail(email: string) {
   this.emailSearchText = email;
   // Clear the filtered suggestions
   this.filteredEmailSuggestions = [];
+  this.inputEmailIsFocused = false ;
 }
 selectName(name: string) {
   // Set the selected email in the input field
   this.searchText = name;
   // Clear the filtered suggestions
   this.filteredSuggestions = [];
+  this.inputIsFocused = false;
 }
   getSuggestionsAsset(input: string) {
     this.showData = false;
@@ -4049,6 +4054,32 @@ selectName(name: string) {
       )
     
   }
+  onInputFocus() {
+    this.inputIsFocused = true;
+    this.inputEmailIsFocused = false;
+   this.emailSearchText = '' ;
+   this.showSuggestions = false ;
+  }
+  onInputEmailFocus(){
+    this.inputIsFocused = false;
+    this.searchText = '' ;
+    this.inputEmailIsFocused = true;
+    this.showSuggestions = false ;
+  }
+  onInputSerialFocus(){
+    this.inputIsFocused = false;
+    this.inputEmailIsFocused = false ;
+    this.searchText = '';
+    this.emailSearchText = '' ;
+  }
+  onInputBlur() {
+    this.inputIsFocused = false;
+    // Clear the search text when the input loses focus
+    // this.searchText = '';
+    // Optionally, hide the name suggestions here
+    // This can be done by setting a flag and using *ngIf as shown in the HTML.
+  }
+
   onSerialNumberClick(item: any) {
   
     const serialNumber = item.serial_number;
