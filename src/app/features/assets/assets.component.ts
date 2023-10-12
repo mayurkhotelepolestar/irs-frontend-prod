@@ -2762,8 +2762,12 @@ onSelectionChange(selectedItem) {
         label: `${item.name} (${item.email})`,
         value: item.name,
       }));
-  
-      console.log(this.reallocateOptions, 'employee');
+
+      const myObject = this.employeeOptions.find(item =>{
+      
+
+     });
+      console.log(this.reallocateOptions, 'employee' , this.employeeOptions);
     });
   }
   onOperationClick(event) {
@@ -2850,14 +2854,14 @@ onSelectionChange(selectedItem) {
       data = _.filter(data, item => {
         return item.status == 1;
       });
-     
+     this.employeeOptions= data
       this.reallocateOptions = data.map(item => ({
         label: `${item.name} (${item.email})`,
         value: item.name,
-        
-      }));
        
-      console.log(this.employeeOptions, 'employee');
+      }));
+      const selectedEmployee = this.employeeOptions.find(employee => employee.name === this.reallocationList[0].allocated_to)
+      console.log(this.reallocateOptions, 'employee' , selectedEmployee , this.reallocationList);
       
     });
     
@@ -3238,6 +3242,21 @@ saveReallocate() {
   this.sweetAlert
     .confirm(`Are you sure you want to Send this request?`)
     .then((value) => {
+      this.reallocationList.forEach(item => {
+        const selectedEmployee = this.employeeOptions.find(employee => employee.name === item.allocated_to);
+      
+        if (selectedEmployee) {
+          item.department = selectedEmployee.department;
+          item.company = selectedEmployee.company;
+          item.id = selectedEmployee.id;
+          item.employee_email = selectedEmployee.email
+          // Aap chahe toh aur bhi properties ko update kar sakte hain, jaise email, name, etc.
+        }
+      });
+
+     
+     
+        console.log(this.reallocationList , 'reallocationList')
       const formData = new FormData();
       formData.set('obj' , JSON.stringify(this.reallocationList))
       this.PoFile &&  formData.set('pofile' , this.PoFile )
