@@ -5061,11 +5061,11 @@ ReallocateAsset(e) {
     obj['pofilepath'] = this.patchData['pofilepath'];
 
   }
-  obj['old_allocated_to'] = this.oldAllocated ;
+ 
   console.log(this.viewData , 'viewData');
   objectsArray.push(obj);
-  // const formData = new FormData()
-  // formData.set('obj' , JSON.stringify(obj) )
+  const formData = new FormData()
+  formData.set('obj' , JSON.stringify(objectsArray) );
   // this.PoFile &&  formData.set('pofile' , this.PoFile )
   // this.selectedFile && formData.set('invoicefile' , this.selectedFile)
   this.apihitting = true;
@@ -5075,7 +5075,7 @@ ReallocateAsset(e) {
     .then((value) => {
       // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
       this.globalService
-        .postRequest("asset/reallocate"  , objectsArray)
+        .postRequest("asset/reallocate"  , formData)
         .subscribe((response: any) => {
           if (response && response.sc == 1) {
             this.apihitting = false;
@@ -5861,7 +5861,7 @@ ReallocateAsset(e) {
              return item.status == 1
            });
            this.allocatedFile = response.result;
-           this.oldAllocated = response.result.allocated_to ;
+           
             console.log(response.result.allocated_to , 'changeData')
            
            let indexCompany = _.findIndex(this.formArr18, { control_name: 'asset_location' });
@@ -5875,6 +5875,40 @@ ReallocateAsset(e) {
             });
            this.formArr18[indexCompany]['options'] = data
          }) 
+     
+    this.getMasterDropdown('employee').then(data => {
+      data = _.filter(data, item => {
+        return item.status == 1
+      });
+      
+      this.employeeOptions = data;
+      console.log(this.employeeOptions , 'employee')
+      _.each(this.employeeOptions,item=>{
+       
+        item.label = item.name + " " + '('+ item.email+')';
+        item.value = item.allocated_to = item.name ;
+       
+       });
+         console.log( this.employeeOptions , 'formArray')
+      let indexCompany = _.findIndex(this.formArr18, { control_name: 'allocated_to' });
+      
+         this.formArr18[indexCompany]['options'] = this.employeeOptions
+        
+      this.form18.newForm.controls["allocated_to"].valueChanges.subscribe(
+        (val ) => {
+     
+          console.log(val, 'value1234' , this.employeeOptions)
+          
+          const myObject = this.employeeOptions.find(item =>{
+            console.log(val, 'value123' , item.name )
+         return   item.allocated_to == val
+         });
+       
+          console.log(myObject , 'myObject')
+        this.form18.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , department : myObject.department});
+       }
+      )
+    })
          this.patchData = response.result;
          this.form16.newForm.patchValue( response.result);
          this.form17.newForm.patchValue(response.result);
@@ -5950,42 +5984,7 @@ ReallocateAsset(e) {
        
      
 
-  
-       this.getMasterDropdown('employee').then(data => {
-        data = _.filter(data, item => {
-          return item.status == 1
-        });
-        
-        this.employeeOptions = data;
-        console.log(this.employeeOptions , 'employee')
-        _.each(this.employeeOptions,item=>{
-         
-          item.label = item.name + " " + '('+ item.email+')';
-          item.value = item.allocated_to = item.name
-         
-         });
-           console.log( this.employeeOptions , 'formArray')
-        let indexCompany = _.findIndex(this.formArr18, { control_name: 'allocated_to' });
-        
-           this.formArr18[indexCompany]['options'] = this.employeeOptions
-          
-        this.form18.newForm.controls["allocated_to"].valueChanges.subscribe(
-          (val ) => {
-       
-            console.log(val, 'value1234' , this.employeeOptions)
-            
-            const myObject = this.employeeOptions.find(item =>{
-              console.log(val, 'value123' , item.name )
-           return   item.allocated_to == val
-           });
-         
-            console.log(myObject , 'myObject')
-          this.form18.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , department : myObject.department});
-             
-           
-          }
-        )
-      })
+   
 
  }
   disabledDates(date: Date){

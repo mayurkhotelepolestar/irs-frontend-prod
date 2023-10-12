@@ -37,6 +37,7 @@ export class AssetsComponent implements OnInit {
   displayDialog = false;
   displayReallocate = false ;
   item: any = {};
+  initialAllocatedTo: any;
   ApproverReasonOfRequest: any;
   comment = "";
   tempComment = "";
@@ -2749,6 +2750,20 @@ onSelectionChange(selectedItem) {
         );
     });
   }
+  populateReallocateOptions() {
+    this.getMasterDropdown('employee').then(async (data: any[]) => {
+      data = _.filter(data, (item) => {
+        return item.status == 1;
+      });
+  
+      this.reallocateOptions = data.map((item) => ({
+        label: `${item.name} (${item.email})`,
+        value: item.name,
+      }));
+  
+      console.log(this.reallocateOptions, 'employee');
+    });
+  }
   onOperationClick(event) {
     if (event && event.action == "Export Asset Data") {
       this.globalService
@@ -2827,6 +2842,7 @@ onSelectionChange(selectedItem) {
     else  if (event && event.action == "ReAllocate Asset") {
       console.log(event , 'reaalocated event')
      this.reallocationList = event.selectedData ; 
+     
      this.getMasterDropdown('employee').then(  async (data: any[]) => {
       data = _.filter(data, item => {
         return item.status == 1;
@@ -2841,10 +2857,12 @@ onSelectionChange(selectedItem) {
       console.log(this.employeeOptions, 'employee');
       
     });
+    
     this.displayReallocate = true;
      }
 
   }
+
   getTableData2(event) {
     return new Promise((resolve, reject) => {
       this.globalService
@@ -2923,6 +2941,9 @@ onSelectionChange(selectedItem) {
     this.ApprovalData = []; 
     this.editdisplay = false ;
     this.displayReallocate = false ;
+    this.reallocationList = [];
+    this.reallocateOptions = [];
+    this.getAllocatedData(event);
   }
 
   onComentClick() {
@@ -3216,9 +3237,11 @@ saveReallocate() {
   this.sweetAlert
     .confirm(`Are you sure you want to Send this request?`)
     .then((value) => {
+      const formData = new FormData();
+      formData.set('obj' , JSON.stringify(this.reallocationList))
       // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
       this.globalService
-        .postRequest("asset/reallocate", this.reallocationList)
+        .postRequest("asset/reallocate", formData)
         .subscribe((response: any) => {
           if (response && response.sc == 1) {
             this.apihitting = false;
@@ -3227,13 +3250,23 @@ saveReallocate() {
               "Allocate asset successfully"
             );
             this.displayReallocate = false ;
+            this.reallocationList = [];
+            this.reallocateOptions = [];
+            this.getAllocatedData(event);
             //  this.router.navigate([`/po/`]);
 
             // resolve();
           }
+        } ,  (error: any) => {
+            
+             
+             this.getAllocatedData(event)
         });
     })
-    .catch((value) => {});
+    
+    .catch((value) => {
+      
+    });
 }
   onActionClick(event) {
     console.log("event iss", event.rowData);
