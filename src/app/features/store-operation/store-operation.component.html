@@ -134,7 +134,7 @@
   </div>
   <button class="btnAllocationAsset" *ngIf="showBtn"  type="button" (click)="getAllocation();"  > Allocate Asset </button>
   <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getDeallocation();" class="cancel-btn" > DeAllocate  </button>
-  <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getReallocation();" class="cancel-btn" > ReAllocate  </button>
+
 </div>
 <div class="suggestionsEmail" *ngIf="inputEmailIsFocused" >
   <ul *ngIf="filteredEmailSuggestions.length > 0">
@@ -168,8 +168,9 @@
           <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getDeallocation();" class="cancel-btn" > DeAllocate  </button> -->
         
              <!-- <app-dynamic-table class="user" (onActionClick)="onActionClick($event)" [columns]="deallocationColumn" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="deallocationListdetails" [isFilterRow]="true" class="master" [isRowWiseActionOptions]="true"></app-dynamic-table>  -->
-           <section class="scrollable-section">
-  <!-- content goes here -->
+             <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getReallocation();"  > ReAllocate  </button>
+             <section class="scrollable-section">
+  <!-- content goes here -->         
   <div  *ngIf="searchData && showSearchData "  >
    <p-fieldset legend="Asset & Supplier Detail">
    

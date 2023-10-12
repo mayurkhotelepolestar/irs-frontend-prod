@@ -3226,7 +3226,7 @@ selectName(name: string) {
           label: "Host Name",
           placeholder: "Host Name",
           control_name: "host_name",
-          inputType: "input",
+          inputType: "highLight",
          
           field_width: "col-md-3",
         },
@@ -5066,8 +5066,8 @@ ReallocateAsset(e) {
   objectsArray.push(obj);
   const formData = new FormData()
   formData.set('obj' , JSON.stringify(objectsArray) );
-  // this.PoFile &&  formData.set('pofile' , this.PoFile )
-  // this.selectedFile && formData.set('invoicefile' , this.selectedFile)
+  this.PoFile &&  formData.set('pofile' , this.PoFile )
+   this.selectedFile && formData.set('invoicefile' , this.selectedFile)
   this.apihitting = true;
   console.log(this.PoFile , 'checkData' , this.selectedFile)
   this.sweetAlert

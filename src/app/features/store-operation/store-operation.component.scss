@@ -7,6 +7,23 @@
   background: darkcyan;
   color: #222;
 }
+::ng-deep .deAllocation {
+  position: fixed;
+  top: 220px; /* Adjust the top value as needed */
+  right: 80px; /* Adjust the right value as needed */
+  background: linear-gradient(14deg, #ff3939 0%, #f15085);
+  color: #fff;
+  -webkit-box-shadow: 0 7px 14px 0 rgba(11, 122, 243, 0.5);
+  box-shadow: 0 7px 14px 0 rgba(243, 178, 29, 0.5);
+  border: none;
+  padding: 7px 15px;
+  font-size: 14px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: 0.5s;
+  outline: none;
+  margin-left: 900px;
+}
 ::ng-deep.sectionexcel {
   width: 550px;
   height: 300px;

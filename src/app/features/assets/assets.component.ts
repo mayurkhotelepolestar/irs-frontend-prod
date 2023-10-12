@@ -41,6 +41,8 @@ export class AssetsComponent implements OnInit {
   ApproverReasonOfRequest: any;
   comment = "";
   tempComment = "";
+  PoFile: File;
+  selectedFile: File;
   pdfFilePath: string;
   pdfFileName: string;
   invoiceFilePath: string;
@@ -2842,7 +2844,8 @@ onSelectionChange(selectedItem) {
     else  if (event && event.action == "ReAllocate Asset") {
       console.log(event , 'reaalocated event')
      this.reallocationList = event.selectedData ; 
-     
+     this.PoFile = event.selectedData.pofilepath;
+     this.selectedFile = event.selectedData.invoicefilepath;
      this.getMasterDropdown('employee').then(  async (data: any[]) => {
       data = _.filter(data, item => {
         return item.status == 1;
@@ -2941,9 +2944,9 @@ onSelectionChange(selectedItem) {
     this.ApprovalData = []; 
     this.editdisplay = false ;
     this.displayReallocate = false ;
-    this.reallocationList = [];
-    this.reallocateOptions = [];
-    this.getAllocatedData(event);
+      this.reallocationList = [];
+            this.reallocateOptions = [];
+            this.getAllocatedData(event);
   }
 
   onComentClick() {
@@ -3222,7 +3225,7 @@ onSelectionChange(selectedItem) {
                 "Allocate asset successfully"
               );
               //  this.router.navigate([`/po/`]);
-              window.location.reload();
+            
               // resolve();
             }
           });
@@ -3231,14 +3234,14 @@ onSelectionChange(selectedItem) {
   }
  
 saveReallocate() {
-
-
-  this.apihitting = true;
+ this.apihitting = true;
   this.sweetAlert
     .confirm(`Are you sure you want to Send this request?`)
     .then((value) => {
       const formData = new FormData();
       formData.set('obj' , JSON.stringify(this.reallocationList))
+      this.PoFile &&  formData.set('pofile' , this.PoFile )
+      this.selectedFile && formData.set('invoicefile' , this.selectedFile)
       // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
       this.globalService
         .postRequest("asset/reallocate", formData)
@@ -3252,9 +3255,10 @@ saveReallocate() {
             this.displayReallocate = false ;
             this.reallocationList = [];
             this.reallocateOptions = [];
+            window.location.reload();
             this.getAllocatedData(event);
             //  this.router.navigate([`/po/`]);
-
+      
             // resolve();
           }
         } ,  (error: any) => {
