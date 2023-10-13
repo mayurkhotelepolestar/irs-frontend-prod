@@ -202,6 +202,12 @@
        <th style="width: 120px !important;">
         Allocated to
      </th>
+     <th style="width: 180px !important">
+      Installation Report
+     </th>
+     <th style="width: 180px !important;">
+      Invoice
+     </th>
      <th>
      Allocation Type
    </th>
@@ -227,6 +233,12 @@
             <app-dynamic-form #dropdownForm [formField]="formFieldDropdownArray" class="form-dynamic">
             </app-dynamic-form>
           </td> -->
+          <td style="width : 120px !important">
+            <input style="width : 120px !important" [ngClass]="{'delete-icon-clicked': isDeleteIconClicked }" type="file" style="width: 80px !important; margin-right: 8px;"  (change)="onPofileSelected($event)" >
+          </td>
+          <td style="width : 120px !important">
+            <input [ngClass]="{'delete-icon-clicked': isDeleteIconClicked }" type="file" style="width: 80px !important; margin-right: 8px;"  (change)="onFileSelected($event)"  >
+          </td>
           <td>
             {{item.allocation_type}}
           </td>
@@ -242,7 +254,7 @@
 </div> 
   <div class="dialog-button-container">
 
-    <app-button class="form-btn" style="margin-left: 370px !important;" [btnLabel]="'Save'" (click)="saveReallocate()" ></app-button> 
+    <app-button class="form-btn" style="margin-left: 750px !important;" [btnLabel]="'Save'" (click)="saveReallocate()" ></app-button> 
 
     <button class="cancel-btn" style="margin-left:5px" type="button" (click)="onCancelClick($event)">Cancel</button>
   </div>

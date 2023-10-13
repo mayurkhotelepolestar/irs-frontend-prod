@@ -2848,8 +2848,7 @@ onSelectionChange(selectedItem) {
     else  if (event && event.action == "ReAllocate Asset") {
       console.log(event , 'reaalocated event')
      this.reallocationList = event.selectedData ; 
-     this.PoFile = event.selectedData.pofilepath;
-     this.selectedFile = event.selectedData.invoicefilepath;
+   
      this.getMasterDropdown('employee').then(  async (data: any[]) => {
       data = _.filter(data, item => {
         return item.status == 1;
@@ -3250,7 +3249,7 @@ saveReallocate() {
           item.company = selectedEmployee.company;
           item.id = selectedEmployee.id;
           item.employee_email = selectedEmployee.email
-          // Aap chahe toh aur bhi properties ko update kar sakte hain, jaise email, name, etc.
+          
         }
       });
 
@@ -3259,8 +3258,8 @@ saveReallocate() {
         console.log(this.reallocationList , 'reallocationList')
       const formData = new FormData();
       formData.set('obj' , JSON.stringify(this.reallocationList))
-      this.PoFile &&  formData.set('pofile' , this.PoFile )
-      this.selectedFile && formData.set('invoicefile' , this.selectedFile)
+      formData.set('pofile' , this.PoFile )
+        formData.set('invoicefile' , this.selectedFile)
       // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
       this.globalService
         .postRequest("asset/reallocate", formData)
@@ -3291,6 +3290,27 @@ saveReallocate() {
       
     });
 }
+onPofileSelected(event: any) {
+  // this.isClickFile= true;
+  // this.isDeleteInvoiceClicked = false;
+  this.PoFile = event.target.files[0] ;
+  console.log(this.PoFile, 'selected1File' , this.result)
+  //  this.isDeleteIconClicked = false ;
+  this.result.pofilename = this.PoFile.name;
+  
+  // this.allocatedFile.pofilename = this.PoFile.name;
+
+  // console.log(this.PoFile, 'selectedFile' , this.allocatedFile)
+ }
+ async onFileSelected (event : any) {
+  // this.isDeleteInvoiceClicked = false;
+  this.selectedFile = event.target.files[0] ;
+  this.result.invoicefilename = this.selectedFile.name;
+  // this.allocatedFile.invoicefilename = this.selectedFile.name
+  console.log(this.selectedFile , 'selectFile')
+  // await this.addAsset(event);
+ }
+
   onActionClick(event) {
     console.log("event iss", event.rowData);
     this.eventData = event.rowData;
