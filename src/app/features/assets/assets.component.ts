@@ -3258,8 +3258,8 @@ saveReallocate() {
         console.log(this.reallocationList , 'reallocationList')
       const formData = new FormData();
       formData.set('obj' , JSON.stringify(this.reallocationList))
-      formData.set('pofile' , this.PoFile )
-        formData.set('invoicefile' , this.selectedFile)
+      // formData.set('pofile' , this.PoFile )
+      //   formData.set('invoicefile' , this.selectedFile)
       // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
       this.globalService
         .postRequest("asset/reallocate", formData)
