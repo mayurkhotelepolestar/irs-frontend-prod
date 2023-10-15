@@ -5083,7 +5083,7 @@ ReallocateAsset(e) {
               "success",
               "Allocate asset successfully"
             );
-            this.allocationForm = false ;
+            this.ReallocationForm = false ;
             this.getTableDataOrder();
             //  this.router.navigate([`/po/`]);
             // window.location.reload();

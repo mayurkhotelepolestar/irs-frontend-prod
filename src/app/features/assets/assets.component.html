@@ -202,10 +202,10 @@
        <th style="width: 120px !important;">
         Allocated to
      </th>
-     <th style="width: 180px !important">
+     <th style="width: 200px !important ;">
       Installation Report
      </th>
-     <th style="width: 180px !important;">
+     <th style="width: 200px !important; ">
       Invoice
      </th>
      <th>
@@ -233,11 +233,11 @@
             <app-dynamic-form #dropdownForm [formField]="formFieldDropdownArray" class="form-dynamic">
             </app-dynamic-form>
           </td> -->
-          <td style="width : 120px !important">
-            <input style="width : 120px !important" [ngClass]="{'delete-icon-clicked': isDeleteIconClicked }" type="file" style="width: 80px !important; margin-right: 8px;"  (change)="onPofileSelected($event)" >
+          <td style="width : 50px !important ;">
+            <input  type="file" style="width: 150px !important; height: 20px;"  (change)="onPofileSelected($event)" >
           </td>
-          <td style="width : 120px !important">
-            <input [ngClass]="{'delete-icon-clicked': isDeleteIconClicked }" type="file" style="width: 80px !important; margin-right: 8px;"  (change)="onFileSelected($event)"  >
+          <td style="width : 50px !important ; ">
+            <input type="file" style="width: 150px !important; height: 20px; "  (change)="onFileSelected($event)"  >
           </td>
           <td>
             {{item.allocation_type}}
