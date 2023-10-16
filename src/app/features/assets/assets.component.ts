@@ -2417,6 +2417,8 @@ export class AssetsComponent implements OnInit {
                 // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
                 // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
                 item.show_remark==1?item.isColorBlocked = 1:item.isColorBlocked=0;
+                item.isreallocate==1 ? item.isColorYellow =1 : item.isColorBlocked = 0;
+                
                 item.actionOptions = [
                   {
                     icon: "fa fa-plus-circle",
@@ -2853,6 +2855,7 @@ onSelectionChange(selectedItem) {
       data = _.filter(data, item => {
         return item.status == 1;
       });
+      data.sort((a, b) => a.name.localeCompare(b.name));
      this.employeeOptions= data
       this.reallocateOptions = data.map(item => ({
         label: `${item.name} (${item.email})`,
@@ -3020,7 +3023,7 @@ onSelectionChange(selectedItem) {
         ...asset2,
         ...asset3,
       };
-
+       obj['isreallocate'] = 0;
       this.apihitting = true;
       this.sweetAlert
         .confirm(`Are you sure you want to approve allocation request?`)
@@ -3033,7 +3036,7 @@ onSelectionChange(selectedItem) {
                 this.apihitting = false;
                 this.toaster.showToaster(
                   "success",
-                  "Allocate asset successfully"
+                  "Approve asset successfully"
                 );
                 this.display = false;
                 this.getTableData(event);
@@ -3251,6 +3254,7 @@ saveReallocate() {
           item.employee_email = selectedEmployee.email
           
         }
+        item.isreallocate = 1;
       });
 
      
@@ -3275,7 +3279,7 @@ saveReallocate() {
             this.displayReallocate = false ;
             this.reallocationList = [];
             this.reallocateOptions = [];
-            window.location.reload();
+           window.location.reload();
             this.getAllocatedData(event);
             //  this.router.navigate([`/po/`]);
       
@@ -3286,7 +3290,7 @@ saveReallocate() {
           this.displayReallocate = false ;
           this.reallocationList = [];
           this.reallocateOptions = [];
-          window.location.reload();
+         
              this.getAllocatedData(event)
         });
     })

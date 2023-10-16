@@ -134,6 +134,7 @@
   </div>
   <button class="btnAllocationAsset" *ngIf="showBtn"  type="button" (click)="getAllocation();"  > Allocate Asset </button>
   <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getDeallocation();" class="cancel-btn" > DeAllocate  </button>
+  <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getReallocation();"  > ReAllocate  </button>
 
 </div>
 <div class="suggestionsEmail" *ngIf="inputEmailIsFocused" >
@@ -168,7 +169,7 @@
           <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getDeallocation();" class="cancel-btn" > DeAllocate  </button> -->
         
              <!-- <app-dynamic-table class="user" (onActionClick)="onActionClick($event)" [columns]="deallocationColumn" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="deallocationListdetails" [isFilterRow]="true" class="master" [isRowWiseActionOptions]="true"></app-dynamic-table>  -->
-             <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getReallocation();"  > ReAllocate  </button>
+             <!-- <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getReallocation();"  > ReAllocate  </button> -->
              <section class="scrollable-section">
   <!-- content goes here -->         
   <div  *ngIf="searchData && showSearchData "  >
@@ -233,13 +234,15 @@
       <div class="item"><span class="asset">Outsourced   </span> : <span class="laptop">&nbsp;{{searchData.outsourced_resource}}</span></div>
       <div class="item"><span class="asset">Allocated Since  </span> : <span class="laptop">&nbsp;{{searchData.allocated_since}} </span></div>
       <div class="item"><span class="asset">Allocated Till  </span> : <span class="laptop">&nbsp;{{searchData.allocated_till}} </span></div>
-      <div class="item"><span class="asset">Asset Location  </span> : <span class="laptop">&nbsp;{{searchData.asset_location}} </span></div>
+
 
        
     </div>
-          <div class="item"><span class="asset">Company  </span> : <span class="laptop">&nbsp;{{searchData.company_name}} </span></div>
-    <div class="item"><span class="asset">Employee Email   </span> : <span class="laptop">{{searchData.employee_email}} </span></div>
-     
+    <div class="searchDataCss">
+          <div class="itemManage"><span class="asset">Company  </span> : <span class="laptop">&nbsp;{{searchData.company_name}} </span></div>
+    <div class="itemManage"><span class="asset">Employee Email   </span> : <span class="laptop">{{searchData.employee_email}} </span></div>
+    <div class="itemManage"><span class="asset">Asset Location  </span> : <span class="laptop">&nbsp;{{searchData.asset_location}} </span></div>
+  </div>
  </p-fieldset>
 
  <p-fieldset legend="Attachment Details" *ngIf="searchData?.invoicefilename || searchData?.pofilename">

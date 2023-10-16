@@ -5049,6 +5049,7 @@ ReallocateAsset(e) {
     ...asset1,
     ...asset2,
     ...asset3,
+
   };
   if(!this.PoFile || !this.selectedFile){
 
@@ -5061,7 +5062,7 @@ ReallocateAsset(e) {
     obj['pofilepath'] = this.patchData['pofilepath'];
 
   }
- 
+ obj['isreallocate'] = 1 ;
   console.log(this.viewData , 'viewData');
   objectsArray.push(obj);
   const formData = new FormData()
@@ -5908,7 +5909,7 @@ ReallocateAsset(e) {
         this.form18.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , department : myObject.department});
        }
       )
-    })
+    });
          this.patchData = response.result;
          this.form16.newForm.patchValue( response.result);
          this.form17.newForm.patchValue(response.result);

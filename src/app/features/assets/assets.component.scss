@@ -546,3 +546,101 @@ display: flex;
   /* Specify any styles you want for the list items */
 
 }
+
+.attachement {
+  display: flex;
+}
+.file-labelPo {
+  margin-right: -50px;
+  margin-top: -15px;
+  margin-left: 20px;
+  font-size: 13px;
+}
+.file-labelInvoice {
+  margin-right: -50px;
+  margin-top: -15px;
+  margin-left: 30px;
+  font-size: 13px;
+}
+.file-po {
+  border: 1px solid #ccc;
+  padding: 5px;
+  height: 40px;
+  border-radius: 3px;
+  width: 265px;
+  margin-top: 10px;
+  margin-right: 20px;
+  margin-left: -50px;
+}
+.file-invoice {
+  border: 1px solid #ccc;
+  padding: 5px;
+  height: 40px;
+  border-radius: 3px;
+  width: 265px;
+  margin-top: 10px;
+  margin-left: -68px;
+}
+.custom-file-uploadPO {
+  border: 1px solid #ccc;
+  display: inline-block;
+  color: white;
+  padding-left: 12px;
+  padding-top: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  margin-left: -70px;
+  background-color:#05b041;
+  margin-top: 10px;
+  margin-bottom: 5px;
+  width: 110px;
+  border-radius: 20px;
+  height: 35px;
+
+}
+.custom-file-upload:hover {
+  background-color: #070707;
+}
+.custom-file-uploadPO:hover {
+  background-color: #070707;
+}
+ .custom-file-uploadInvoice {
+  border: 1px solid #ccc;
+  display: inline-block;
+  color: white;
+  padding-left: 12px;
+  padding-top: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  background-color:#05b041;
+  margin-top: 10px;
+  margin-bottom: 5px;
+  width: 110px;
+  border-radius: 20px;
+  height: 35px;
+  margin-left: -15px;
+ }
+ .custom-file-uploadInvoice:hover {
+  background-color: #070707;
+ }
+ ::ng-deep .deAllocation {
+  position: fixed;
+  top: 220px; /* Adjust the top value as needed */
+  right: 80px; /* Adjust the right value as needed */
+  background: linear-gradient(14deg, #ff3939 0%, #f15085);
+  color: #fff;
+  -webkit-box-shadow: 0 7px 14px 0 rgba(11, 122, 243, 0.5);
+  box-shadow: 0 7px 14px 0 rgba(243, 178, 29, 0.5);
+  border: none;
+  padding: 7px 15px;
+  font-size: 14px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: 0.5s;
+  outline: none;
+  margin-left: 900px;
+}
+ ::ng-deep .reAllocateBtn {
+  margin-top : -50px !important ;
+  margin-left : 110px !important
+}
