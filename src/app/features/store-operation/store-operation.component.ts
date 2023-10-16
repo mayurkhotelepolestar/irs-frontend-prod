@@ -5081,7 +5081,7 @@ ReallocateAsset(e) {
             this.apihitting = false;
             this.toaster.showToaster(
               "success",
-              "Allocate asset successfully"
+              "Reallocate asset successfully"
             );
             this.ReallocationForm = false ;
             this.getTableDataOrder();
@@ -5090,7 +5090,7 @@ ReallocateAsset(e) {
             // resolve();
           } } , (error: any) => {
             // handle error
-           
+            this.getTableDataOrder();
             this.apihitting = false
             
         });

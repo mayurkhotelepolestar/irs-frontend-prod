@@ -202,12 +202,12 @@
        <th style="width: 120px !important;">
         Allocated to
      </th>
-     <th style="width: 200px !important ;">
+     <!-- <th style="width: 200px !important ;">
       Installation Report
      </th>
      <th style="width: 200px !important; ">
       Invoice
-     </th>
+     </th> -->
      <th>
      Allocation Type
    </th>
@@ -233,12 +233,12 @@
             <app-dynamic-form #dropdownForm [formField]="formFieldDropdownArray" class="form-dynamic">
             </app-dynamic-form>
           </td> -->
-          <td style="width : 50px !important ;">
-            <input  type="file" style="width: 150px !important; height: 20px;"  (change)="onPofileSelected($event)" >
+          <!-- <td style="width : 50px !important ;">
+            <input  type="file" style="width: 150px !important; height: 20px;"  (change)="onPofileSelected($event , item.id)" >
           </td>
           <td style="width : 50px !important ; ">
-            <input type="file" style="width: 150px !important; height: 20px; "  (change)="onFileSelected($event)"  >
-          </td>
+            <input type="file" style="width: 150px !important; height: 20px; "  (change)="onFileSelected($event , item.id)"  >
+          </td> -->
           <td>
             {{item.allocation_type}}
           </td>

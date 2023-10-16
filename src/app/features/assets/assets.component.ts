@@ -3283,7 +3283,10 @@ saveReallocate() {
           }
         } ,  (error: any) => {
             
-             
+          this.displayReallocate = false ;
+          this.reallocationList = [];
+          this.reallocateOptions = [];
+          window.location.reload();
              this.getAllocatedData(event)
         });
     })
