@@ -127,7 +127,7 @@
     <app-button class="form-btn" style="margin-left: 900px !important;" [btnLabel]="'Approve Allocation'" (click)="addAllocate($event)" ></app-button> 
 
     <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onComentClick($event)">Cancel</button>
-       
+      
 </p-dialog>
 <p-dialog  #content class="custom-close" [blockScroll]=true [(visible)]="editdisplay" *ngIf="editdisplay" [positionTop]="90" [header]="'Approve Asset'"  [maximizable]="true" [modal]="true" [responsive]="true"
     [style]="{width: '1200px', minWidth: '200px' }" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
