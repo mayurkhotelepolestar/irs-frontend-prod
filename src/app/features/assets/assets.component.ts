@@ -2416,8 +2416,17 @@ export class AssetsComponent implements OnInit {
                 // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
                 // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
                 // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
-                item.show_remark==1?item.isColorBlocked = 1:item.isColorBlocked=0;
-                item.isreallocate==1 ? item.isColorYellow =1 : item.isColorBlocked = 0;
+                if (item.show_remark == 1 && item.isreallocate === null) {
+                  item.isColorBlocked = 1;
+                } else if (item.show_remark == 1 && item.isreallocate == 0) {
+                  item.isColorBlocked = 1;
+                } else {
+                  item.isColorBlocked = 0;
+                }
+                
+                item.isColorYellow = (item.show_remark == 1 && item.isreallocate == 1) || (item.show_remark == 0 && item.isreallocate == 1) ? 1 : 0;
+                
+                
                 
                 item.actionOptions = [
                   {
@@ -2464,7 +2473,7 @@ export class AssetsComponent implements OnInit {
       .getRequestWithParams("asset", { type: "approve_deallocation" })
       .subscribe(
         (response: any) => {
-          console.log(response, "mayur");
+        
           if (
             response &&
             response.sc == 1 &&
@@ -2516,8 +2525,7 @@ export class AssetsComponent implements OnInit {
           "asset/" + allocationSerial + "/allocation-history"
         )
         .subscribe((response: any) => {
-          console.log(response, "mayur");
-
+       
           _.each(response.result, (item) => {
             item.allocated_since =
               item.allocated_since &&
@@ -2578,7 +2586,7 @@ export class AssetsComponent implements OnInit {
                 item["allocation_type"] = item.allocation_type;
                 item.header_id = item.id;
                 item.created_at = this.asset_id = item.asset_id;
-                console.log(item.asset_id, "assetIDMayur");
+             
                 item.created_at && moment(item.created_at).format("DD-MM-YYYY");
                 // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
                 // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
@@ -2623,7 +2631,7 @@ export class AssetsComponent implements OnInit {
         .getRequestWithParams("asset", { type: "asset_master" })
         .subscribe(
           (response: any) => {
-            console.log(response, "mayur");
+        
             if (
               response &&
               response.sc == 1 &&
@@ -2695,7 +2703,7 @@ onSelectionChange(selectedItem) {
         .getRequestWithParams("asset", { type: "approve_edit_asset" })
         .subscribe(
           (response: any) => {
-            console.log(response, "mayur");
+          
             if (
               response &&
               response.sc == 1 &&
@@ -2711,7 +2719,7 @@ onSelectionChange(selectedItem) {
                 item["allocation_type"] = item.allocation_type;
                 item.header_id = item.id;
                 item.created_at = this.asset_id = item.asset_id;
-                console.log(item.asset_id, "assetIDMayur");
+            
                 item.created_at && moment(item.created_at).format("DD-MM-YYYY");
                 // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
                 // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
@@ -2878,7 +2886,7 @@ onSelectionChange(selectedItem) {
         .getRequestWithParams("asset", { type: "retired" })
         .subscribe(
           (response: any) => {
-            console.log(response, "mayur");
+         
             if (
               response &&
               response.sc == 1 &&
@@ -2971,7 +2979,7 @@ onSelectionChange(selectedItem) {
   }
   // downloadPdf() {
   // this.globalService.downloadFile();
-  // console.log(this.eventData, 'eventdatamayur')
+  
   // this.globalService.getRequestWithParams("asset/" + this.serialData).subscribe(
   //   (response: any ,) => {
   //     this.globalService.downloadFile(this.eventData.pofilename);
@@ -3330,7 +3338,7 @@ onPofileSelected(event: any) {
       this.globalService
         .getRequestWithParams("asset/" + this.serialData)
         .subscribe((response: any) => {
-          console.log(response, "mayur");
+        
           this.result = response.result;
           console.log(response.result, "responseData");
           if (response.result.warranty_type == "Manufacturer") {
@@ -3419,7 +3427,7 @@ onPofileSelected(event: any) {
             console.log(this.companyOptions , 'companyOptions' , this.result)
         
           })
-          console.log(response, "mayur");
+         
           response.result.edit_company_name = event.rowData.edit_company_name;
           this.result = response.result;
           this.displayedDifferences = this.getDifferences(); 
@@ -3522,7 +3530,7 @@ onPofileSelected(event: any) {
       this.globalService
         .getRequestWithParams("asset/" + this.serialData)
         .subscribe((response: any) => {
-          console.log(response, "mayur23432");
+     
           this.result = response.result;
           if (response.result.warranty_type == "Manufacturer") {
             console.log("vendorio");
@@ -3606,7 +3614,7 @@ onPofileSelected(event: any) {
         .subscribe((response: any) => {
           this.result = response.result;
 
-          console.log(response, "mayur1234567", response.result[0]);
+         
 
           setTimeout(() => {
             this.form.newForm.patchValue(response.result);
@@ -3658,7 +3666,7 @@ onPofileSelected(event: any) {
       this.globalService
         .getRequestWithParams("asset/" + event.rowData.id)
         .subscribe((response: any) => {
-          console.log(response, "mayur");
+     
           if (
             response &&
             response.sc == 1 &&
