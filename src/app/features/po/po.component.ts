@@ -514,7 +514,7 @@ export class PoComponent implements OnInit {
    
       this.globalService.getRequest('/po/detail-submitted').subscribe(
         (res: any) => {
-          console.log('mayur api', res)
+       
           if(res && res.sc==1 && res.result && res.result.length){ 
             _.each(res.result,item =>{
               item["typename"]=item.type==1?"Standard":"Non-Standard";
@@ -569,7 +569,7 @@ export class PoComponent implements OnInit {
     return new Promise((resolve,reject)=>{
       this.globalService.getRequest('po/detail-submitted').subscribe(
       (response:any)=>{    
-        console.log(response,'mayur')
+    
         if(response && response.sc==1 && response.result && response.result.length){ 
           _.each(response.result,item =>{
             item["typename"]=item.type==1?"Standard":"Non-Standard";
@@ -688,7 +688,7 @@ export class PoComponent implements OnInit {
          
     setTimeout(() => {
       this.form1.newForm.patchValue(event.rowData)
-      console.log()
+
     }, 100);
   }
   } 

@@ -2997,7 +2997,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             ? this.stationaryReasonOfRequest
             : this.standardReason,
         };
-        console.log(obj, "nkjnijn");
+       
       }
 
       if (this.viewType == 1 && !this.standardReason) {
@@ -3043,7 +3043,6 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             } else {
               this.apihitting2 = true;
             }
-            console.log(this.apihitting, this.apihitting2, "sajnilj");
 
             return new Promise((resolve, reject) => {
               this.globalService
@@ -3489,8 +3488,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 // this.isMarked = [];
                 _.each(this.apiData, (item) => {
                   let obj = {};
-                  console.log('rosh12345' ,item)
-                  console.log(item , 'itemdatatmayur')
+               
                   if (!item.asset_tracking_required){
                     return
                   }
@@ -3654,7 +3652,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
                       _.each(response.result[0], (item, index) => {
                         let obj = {};
-                         console.log(item , 'itemdatatmayur')
+                  
                         obj["1S.No."] = index + 1;
                         // obj["2Name"]=item.subcategory_name;
                         if (item.configuration)
@@ -3914,10 +3912,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           item.value = item.id && item.id.toString();
           item.label = item.name;
         });
-        console.log(
-          this.data,
-          "dnxcjf  nrcjierncj ren cjrenc r cjr4 c rjcjrec"
-        );
+      
         // let options = JSON.parse(JSON.stringify(this.data));
         this.approversSubCategoryOptions = [...this.data];
       })

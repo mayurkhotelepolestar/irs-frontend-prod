@@ -618,44 +618,7 @@ selectName(name: string) {
     });
   }
 
-  // ngOnChanges() {
-  //   console.log( 'valueDLF')
 
-  //   this.form1.newForm.controls["warranty_type"].valueChanges.subscribe(
-  //     (val) => {
-  //       console.log( val, 'value1234')
-  //   if ( val == 2 ) {
-  //     this.formArr2[
-  //       _.findIndex(this.formArr2, {
-  //         control_name: "amc_vendor",
-  //       })
-  //     ].hideField = true;
-  //    } else {
-  //     this.formArr2[
-  //       _.findIndex(this.formArr2, {
-  //         control_name: "amc_vendor",
-  //       })
-  //     ].hideField = false;
-  //    }
-  //     // else  {
-  //     //   this.form1.newForm.controls["amc_vendor"].setValidators([
-  //     //     Validators.required,
-  //     //   ]);
-  //     //   this.form1.newForm.controls[
-  //     //     "amc_vendor"
-  //     //   ].updateValueAndValidity();
-
-  //     //   this.formArr2[
-  //     //     _.findIndex(this.formArr2, {
-  //     //       control_name: "amc_vendor",
-  //     //     })
-  //     //   ].hideField = false;
-
-
-  //     // }
-  //     }
-  //   )
-  // }
   getColumns() {
     this.allocationColumn = [
       // {
@@ -3573,7 +3536,7 @@ selectName(name: string) {
     return new Promise((resolve, reject) => {
       this.globalService.getRequestWithParams("asset" , { type : 'approve_allocation'}).subscribe(
         (response: any) => {
-          console.log(response, "mayur");
+       
           if (
             response &&
             response.sc == 1 &&
@@ -3645,7 +3608,7 @@ selectName(name: string) {
       return
       this.globalService.getRequestWithParams("asset", { type: 'approve_deallocation' }).subscribe(
         (response: any) => {
-          console.log(response, "mayur");
+       
           if (
             response &&
             response.sc == 1 &&
@@ -4180,7 +4143,7 @@ selectName(name: string) {
       console.log(this.serialNumber , 'serialnumberData')
     this.globalService.getRequestWithParams("asset/" + this.serialData + "/allocation-history").subscribe(
       (response: any) => {
-        console.log(response, "mayur");
+    
        
         _.each(response.result,item =>{ 
 
@@ -5540,7 +5503,7 @@ ReallocateAsset(e) {
 
       this.globalService.getRequestWithParams("asset/" + event.rowData.id).subscribe(
         (response: any) => {
-          console.log(response, "mayur");
+        
 
           console.log(event.rowData, "roeowowowo", response
             .result[0]);
@@ -5577,7 +5540,7 @@ ReallocateAsset(e) {
               response.result[0][key] && response.result[0][key].toString();
           }
           console.log(event.rowData, this.form, "hhhhh");
-          console.log(response, "mayur1234567", response.result[0]);
+        
 
           setTimeout(() => {
             this.form4.newForm.patchValue(response.result[0]);

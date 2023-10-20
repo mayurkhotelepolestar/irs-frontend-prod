@@ -116,7 +116,7 @@ export class GlobalService {
       this.postRequestBlob('getfile', {
         url: filepath
       }, typeReq).subscribe((data: any) => {
-        console.log("responshhhhhhhhhhhhhhhhhe", data, filepath);
+      
         var file = new Blob([(data)], { type: type });
         var fileURL = URL.createObjectURL(file);
         resolve(fileURL);
@@ -127,7 +127,7 @@ export class GlobalService {
   }
 
   fileSelected(formData: FormData, url, data?, type?) {
-    // console.log("infileselected",files,url,data)
+   
     return new Promise((resolve, reject) => {
       var that = this;
       var xhttp = new XMLHttpRequest();
@@ -153,7 +153,7 @@ export class GlobalService {
     })
   }
   selectFileSelected(formData: FormData, url, data?, type?) {
-    // console.log("infileselected",files,url,data)
+ 
     return new Promise((resolve, reject) => {
       var that = this;
       var xhttp = new XMLHttpRequest();

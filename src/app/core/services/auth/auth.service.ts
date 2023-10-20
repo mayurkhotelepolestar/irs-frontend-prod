@@ -30,7 +30,7 @@ export class AuthService {
             'IT_HELPDESK',
             'VENDOR'
             ]
-            console.log()
+          
             //  res['result'].role=1
             let role = roles[(+(res['result'] && res['result'].role))-1];
             res['result'].role_name= role;

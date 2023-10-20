@@ -2405,7 +2405,7 @@ export class AssetsComponent implements OnInit {
         .getRequestWithParams("asset", { type: "approve_allocation" })
         .subscribe(
           (response: any) => {
-            console.log(response, "mayur");
+        
             if (response && response.sc == 1 && response.result) {
               _.each(response.result, (item) => {
                 item["typename"] = item.type == 1 ? "Standard" : "Non-Standard";

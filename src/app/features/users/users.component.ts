@@ -466,9 +466,9 @@ export class UsersComponent implements OnInit {
       this.display = true
       const wsname: string = wb.SheetNames[0];
       const ws: XLSX.WorkSheet = wb.Sheets[wsname];
-      console.log(ws, "wjhdgeyhdejhdcjgdjechbkecj")
+  
       this.data = (XLSX.utils.sheet_to_json(ws, { header: 1 }));
-      console.log(this.data, "jnxdjjdjijjfj");
+     
     };
     reader.readAsBinaryString(target.files[0]);
   }
@@ -518,7 +518,7 @@ export class UsersComponent implements OnInit {
     return new Promise((resolve, reject) => {
       this.globalService.getRequest('procurement/orders-to-be-update').subscribe(
         (response: any) => {
-          console.log('mayur testing', response)
+       
           if (response && response.sc == 1 && response.result && response.result.length) {
             this.orderupdatelist = response.result;
             _.each(this.orderupdatelist, item => {
@@ -591,7 +591,7 @@ export class UsersComponent implements OnInit {
     
   }
   onCancelClick(event) {
-    console.log('mayur',event)
+ 
     this.display = false;
     this.displayMayur=false
     this.form.isFormInvalid = false;
@@ -704,7 +704,7 @@ export class UsersComponent implements OnInit {
   }
 
   onupdateworkflow(e:any){
-    console.log('mayur')
+
     let obj=null;
     this.globalService.putRequest('procurement/update-approver' , obj).subscribe(
       
@@ -722,7 +722,7 @@ export class UsersComponent implements OnInit {
     return new Promise((resolve, reject) => {
       this.globalService.getRequest('master/get-users').subscribe(
         (res: any) => {
-          console.log('mayur api', res)
+       
           if (res.sc == 1) {
 
             this.userList = res.result;

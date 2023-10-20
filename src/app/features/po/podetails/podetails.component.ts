@@ -246,7 +246,7 @@ export class PodetailsComponent implements OnInit {
     return new Promise((resolve, reject) => {
       this.globalService.getRequestWithParams('po/item-detail' , {subcategory_id: this.route.snapshot.paramMap.get('subcategory_id'), header_id: this.route.snapshot.paramMap.get('header_id')},).subscribe(
         (res: any) => {
-          console.log('mayur api', res)
+        
           if (res.sc == 1) {
          
            this.data = res.result

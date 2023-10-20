@@ -47,7 +47,7 @@ export class UserdataComponent implements OnInit {
 
 
   submitForm(){
-    console.log
+ 
   }
 
   onCancelClick(event){
@@ -84,7 +84,7 @@ onupdateClick(event){
     this.globalService.putRequest('master/update',obj).subscribe(
       (res:any)=>{
         this.apihitting = false;
-       console.log('hxbdexbexbehx' , res)  
+    
        this.loading=false;  
         if( res.sc==1){
           this.beforeUpdate = false;
@@ -138,7 +138,7 @@ reloadpage(){
    this.display=true
    const wsname : string =wb.SheetNames[0];
    const ws : XLSX.WorkSheet = wb.Sheets[wsname];
-   console.log(ws, "wjhdgeyhdejhdcjgdjechbkecj" )
+
    
    const data = (XLSX.utils.sheet_to_json(ws, {header:1, range: 1}));
 
