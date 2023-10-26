@@ -2420,11 +2420,13 @@ export class AssetsComponent implements OnInit {
                   item.isColorBlocked = 1;
                 } else if (item.show_remark == 1 && item.isreallocate == 0) {
                   item.isColorBlocked = 1;
-                } else {
+                } else if (item.isreallocate ==  1) {
+                  item.isColorYellow = 1
+                }
+                 else {
                   item.isColorBlocked = 0;
                 }
                 
-                item.isColorYellow = (item.show_remark == 1 && item.isreallocate == 1) || (item.show_remark == 0 && item.isreallocate == 1) ? 1 : 0;
                 
                 
                 
@@ -2627,11 +2629,12 @@ export class AssetsComponent implements OnInit {
     //   },
     // ]; 
     return new Promise((resolve, reject) => {
+      
       this.globalService
         .getRequestWithParams("asset", { type: "asset_master" })
         .subscribe(
           (response: any) => {
-        
+       
             if (
               response &&
               response.sc == 1 &&
@@ -2647,7 +2650,7 @@ export class AssetsComponent implements OnInit {
                 item["allocation_type"] = item.allocation_type;
                 item.header_id = item.id;
                 item.created_at = this.asset_id = item.asset_id;
-                console.log(item.asset_id, "assetIDMayur");
+              
                 item.created_at && moment(item.created_at).format("DD-MM-YYYY");
                 // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
                 // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
@@ -2673,7 +2676,7 @@ export class AssetsComponent implements OnInit {
               });
               this.assetSerialNumber = response.result[0].serial_number;
               console.log(this.assetSerialNumber, "serailnsjd");
-              this.bulkAllocated = response.result;
+                 this.bulkAllocated = response.result.filter(item => item.allocated_till ==  null && item.allocation_approved_at != null);
             }
           },
           (error: any) => {
@@ -2871,7 +2874,7 @@ onSelectionChange(selectedItem) {
        
       }));
       const selectedEmployee = this.employeeOptions.find(employee => employee.name === this.reallocationList[0].allocated_to)
-      console.log(this.reallocateOptions, 'employee' , selectedEmployee , this.reallocationList);
+
       
     });
     
@@ -3298,7 +3301,7 @@ saveReallocate() {
           this.displayReallocate = false ;
           this.reallocationList = [];
           this.reallocateOptions = [];
-         
+          window.location.reload();
              this.getAllocatedData(event)
         });
     })
