@@ -501,7 +501,15 @@ display: flex;
 .AllocationHistoryPo  i {
   margin-right: 5px;
 }
-
+::ng-deep .reAllocate {
+  width: 50px;
+}
+::ng-deep .allocatedField{
+  width: 50px !important;
+}
+::ng-deep .form-dynamic {
+  width: 400px;
+}
 .AllocationHistoryPo:hover {
   background-color: #060806;
 }

@@ -35,6 +35,8 @@ import {
 })
 export class AssetsComponent implements OnInit {
   displayDialog = false;
+  displayReallocate = false ;
+  item: any = {};
   ApproverReasonOfRequest: any;
   comment = "";
   tempComment = "";
@@ -42,6 +44,7 @@ export class AssetsComponent implements OnInit {
   pdfFileName: string;
   invoiceFilePath: string;
   invoiceFileName: string;
+  isMultipleSelect: boolean = true;
   tabIndex: number = 0;
   collapsed = false;
   items: MenuItem[];
@@ -52,6 +55,8 @@ export class AssetsComponent implements OnInit {
   deallocationColumn: any[];
   assetMasterColumn: any[];
   editMasterColumn: any[];
+  employeeOptions: any[] = [];
+  reallocateOptions: any[] = [];
   retiredColumn: any[];
   appHistoryColumn: any[];
   tableData: any;
@@ -62,6 +67,8 @@ export class AssetsComponent implements OnInit {
   @ViewChild("form1") form1: any;
   @ViewChild("form2") form2: any;
   @ViewChildren(".ui-dialog-content") dialogContents: QueryList<ElementRef>;
+  @ViewChild('dropdownForm') dropdownForm;
+  
 
   formArrAllocation: any = [];
   display: boolean;
@@ -74,6 +81,7 @@ export class AssetsComponent implements OnInit {
   asset_id: any;
   formArr1: any = [];
   formArr2: any = [];
+  formFieldDropdownArray : any = []
   id: any;
   tableOptions: any = [];
   formArr3: any = [];
@@ -84,7 +92,7 @@ export class AssetsComponent implements OnInit {
   formArr8: any = [];
   formArr9: any = [];
   formArr10: any = [];
-  
+  reallocationList : any = [];
   assetDetails: any = [];
   companyOptions: any = [];
   allocationDetails: any;
@@ -93,6 +101,7 @@ export class AssetsComponent implements OnInit {
   deallocationData: any;
   assetMaster: any;
   editMaster : any ;
+  bulkAllocated : any ;
   retiredData: any;
   allocationForm: boolean;
   approvalsHistory: boolean;
@@ -102,6 +111,7 @@ export class AssetsComponent implements OnInit {
   serialData: any;
   deSerialNumber: any;
   assetSerialNumber: any;
+  tableOperations = [{ icon: 'fa fa-check-circle', label: 'ReAllocate Asset' ,showSelection: true}]
   @ViewChild("content") content: ElementRef;
   eventData: any;
   result: any = {};
@@ -554,6 +564,20 @@ export class AssetsComponent implements OnInit {
       {
         label: "Insured To",
         columnKeyLabel: "insured_to",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Host Name",
+        columnKeyLabel: "host_name",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Mac Address",
+        columnKeyLabel: "mac_address",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
@@ -1252,7 +1276,39 @@ export class AssetsComponent implements OnInit {
 
         field_width: "col-md-3",
       },
+      {
+        label: "Host Name",
+        placeholder: "Host Name",
+        control_name: "host_name",
+        inputType: "unEditable",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Mac Address",
+        placeholder: "Mac Address",
+        control_name: "mac_address",
+        inputType: "unEditable",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
     ]),
+    (this.formFieldDropdownArray = [    
+   
+ 
+      {
+        label: 'Allocated To',
+        placeholder: 'Allocated To',
+        control_name: 'allocated_to',
+        inputType: 'single-select',
+        options: [],
+        validations: [],
+        field_width: 'col-md-2'
+      },
+    
+        
+     
+    ]) ,
     (this.formArr8 = [
       // {
       //   label: 'Employee ID',
@@ -1413,6 +1469,22 @@ export class AssetsComponent implements OnInit {
         control_name: "edit_insured_to",
         inputType: "unEditable",
 
+        field_width: "col-md-3",
+      },
+      {
+        label: "Host Name",
+        placeholder: "Host Name",
+        control_name: "host_name",
+        inputType: "unEditable",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Mac Address",
+        placeholder: "Mac Address",
+        control_name: "mac_address",
+        inputType: "unEditable",
+        validations: [Validators.required],
         field_width: "col-md-3",
       },
     ]),
@@ -1950,6 +2022,22 @@ export class AssetsComponent implements OnInit {
         control_name: "insured_to",
         inputType: "unEditable",
 
+        field_width: "col-md-3",
+      },
+      {
+        label: "Host Name",
+        placeholder: "Host Name",
+        control_name: "host_name",
+        inputType: "unEditable",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "Mac Address",
+        placeholder: "Mac Address",
+        control_name: "mac_address",
+        inputType: "unEditable",
+        validations: [Validators.required],
         field_width: "col-md-3",
       },
     ]),
@@ -2508,6 +2596,86 @@ export class AssetsComponent implements OnInit {
         );
     });
   }
+  
+  getAllocatedData(event) {
+    
+    // this.tableOptions = [
+    //   {
+    //     icon: "fa fa-download",
+    //     label: "Export Asset Data",
+    //     showSelection: false,
+    //   },
+    // ]; 
+    return new Promise((resolve, reject) => {
+      this.globalService
+        .getRequestWithParams("asset", { type: "asset_master" })
+        .subscribe(
+          (response: any) => {
+            console.log(response, "mayur");
+            if (
+              response &&
+              response.sc == 1 &&
+              response.result &&
+              response.result.length
+            ) {
+              console.log(response.result.asset_id, "art");
+              _.each(response.result, (item) => {
+                item["working_status"] = item.working_status;
+                item["purchase_type"] = item.purchase_type;
+
+                item["warranty_type"] = item.warranty_type;
+                item["allocation_type"] = item.allocation_type;
+                item.header_id = item.id;
+                item.created_at = this.asset_id = item.asset_id;
+                console.log(item.asset_id, "assetIDMayur");
+                item.created_at && moment(item.created_at).format("DD-MM-YYYY");
+                // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
+                // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+                // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
+                // item.approvar_level_id == 7 ||
+                // item.approvar_level_id == 8 ||
+                // item.approvar_level_id == 9
+                //   ? (item.isColorYellow = 1)
+                //   : (item.isColorBlocked = 0);
+                item.actionOptions = [
+                  {
+                    icon: "fa fa-check-circle",
+                    label: "View Asset",
+                    color: "#94d3ac",
+                  },
+            
+                
+                
+
+                 
+                ];
+                
+              });
+              this.assetSerialNumber = response.result[0].serial_number;
+              console.log(this.assetSerialNumber, "serailnsjd");
+              this.bulkAllocated = response.result;
+            }
+          },
+          (error: any) => {
+            reject();
+          }
+        );
+    });
+  }
+  // This function is called when a checkbox is selected or deselected
+onSelectionChange(selectedItem) {
+  // Handle the selected item here, e.g., add it to the reallocationList
+  if (selectedItem.isChecked) {
+    this.reallocationList.push(selectedItem);
+  } else {
+    // Remove the item from the reallocationList if unchecked
+    const index = this.reallocationList.indexOf(selectedItem);
+    if (index !== -1) {
+      this.reallocationList.splice(index, 1);
+    }
+  }
+}
+
   getTableData4(event) {
 
     return new Promise((resolve, reject) => {
@@ -2649,6 +2817,26 @@ export class AssetsComponent implements OnInit {
           (error: any) => {};
         });
     }
+    else  if (event && event.action == "ReAllocate Asset") {
+      console.log(event , 'reaalocated event')
+     this.reallocationList = event.selectedData ; 
+     this.getMasterDropdown('employee').then(  async (data: any[]) => {
+      data = _.filter(data, item => {
+        return item.status == 1;
+      });
+     
+      this.reallocateOptions = data.map(item => ({
+        label: `${item.name} (${item.email})`,
+        value: item.name,
+        
+      }));
+       
+      console.log(this.employeeOptions, 'employee');
+      
+    });
+    this.displayReallocate = true;
+     }
+
   }
   getTableData2(event) {
     return new Promise((resolve, reject) => {
@@ -2727,6 +2915,7 @@ export class AssetsComponent implements OnInit {
     this.deallocation = false;
     this.ApprovalData = []; 
     this.editdisplay = false ;
+    this.displayReallocate = false ;
   }
 
   onComentClick() {
@@ -2847,6 +3036,8 @@ export class AssetsComponent implements OnInit {
      
       obj['insured_from'] = this.result.edit_insured_from;
       obj['insured_to'] = this.result.edit_insured_to;
+      obj['host_name'] = this.result.edit_host_name ;
+      obj['mac_address'] = this.result.edit_mac_address;
       obj['supplier_name'] = this.result.edit_supplier_name;
       obj['warranty_type'] = this.result.edit_warranty_type;
       obj['amc_vendor'] = this.result.edit_amc_vendor;
@@ -3011,6 +3202,32 @@ export class AssetsComponent implements OnInit {
       .catch((value) => {});
   }
  
+saveReallocate() {
+
+
+  this.apihitting = true;
+  this.sweetAlert
+    .confirm(`Are you sure you want to Send this request?`)
+    .then((value) => {
+      // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
+      this.globalService
+        .postRequest("asset/reallocate", this.reallocationList)
+        .subscribe((response: any) => {
+          if (response && response.sc == 1) {
+            this.apihitting = false;
+            this.toaster.showToaster(
+              "success",
+              "Allocate asset successfully"
+            );
+            this.displayReallocate = false ;
+            //  this.router.navigate([`/po/`]);
+
+            // resolve();
+          }
+        });
+    })
+    .catch((value) => {});
+}
   onActionClick(event) {
     console.log("event iss", event.rowData);
     this.eventData = event.rowData;
@@ -3180,6 +3397,33 @@ export class AssetsComponent implements OnInit {
     if (event && event.action && event.action.label == "Remark") {
       this.displayDialog = true;
     }
+  //  else if (event &&  event.action && event.action.label == "ReAllocate Asset") {
+  //   this.tableOptions = [
+  //     {
+  //       icon: "fa fa-download",
+  //       label: "ReAllocate Asset",
+  //       showSelection: false,
+  //     },
+  //   ]; 
+  //   // delete event.rowData.actionOptions;
+  //   console.log(event.rowData , 'eventData ReAllocate')
+  //  this.reallocationList = [event.rowData] ;
+  //  this.getMasterDropdown('employee').then((data: any[]) => {
+  //   data = _.filter(data, item => {
+  //     return item.status == 1;
+  //   });
+
+  //   this.employeeOptions = data.map(item => ({
+  //     label: `${item.name} (${item.email})`,
+  //     value: item.name,
+  //     allocated_to: item.name // Not sure if you need this property, but I've included it
+  //   }));
+  //   let indexCompany = _.findIndex(this.formFieldDropdownArray, { control_name: 'allocated_to' });
+       
+  //   this.formFieldDropdownArray[indexCompany]['options'] = this.employeeOptions
+  //   console.log(this.employeeOptions, 'employee');
+  // });
+  //   }
     if (event && event.action && event.action.label == "View Asset") {
       this.assetAllocation = true;
 

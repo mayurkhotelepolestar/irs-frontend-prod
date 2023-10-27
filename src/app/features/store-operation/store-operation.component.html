@@ -16,6 +16,7 @@
                 data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
                 [ngClass]="{'active show': tabIndex==2}">Allocation/Deallocation</a>
         </li> 
+        
         <li class="nav-item">
           <a class="nav-link" (click)="tabIndex=3;tabledataAll=null;getTableData2($event)" id="profile-tab"
               data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
@@ -117,14 +118,36 @@
 <!-- <button mat-raised-button style="background-color: #28a745; width: 150px;" (click)="saveOption()" [disabled]="!selectedOption">Search</button> -->
 
 
-<div class="container">
-  <input style="width: 300px; margin-left: -60px;" type="text" id="search" name="search" class="form-control" autocomplete="off" (keyup)="getSuggestions($event.target.value)" (blur)="hideSuggestions()">
-  <div class="custom-btn-btm" style="text-align: left;margin-bottom: 1%; margin-top: -2px; margin-left: 50px;">
-  <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: -30px; margin-top: 10px;" type="button"  [disabled]="!selectedSuggestion" (click)="apihitting?'':getTableDataOrder();" class="main-btn" >  <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Search'}} </button>
+<div class="containerSearch">
+  <input style="width: 200px; margin-left: -20px; "  placeholder="By Serial Number" type="text" id="search" name="search" class="form-control" autocomplete="off" (keyup)="getSuggestions($event.target.value)" (blur)="hideSuggestions()" (focus)="onInputSerialFocus()" >
+
+  <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: 10px ;" type="button"   (click)="apihitting?'':getTableDataOrder();" class="main-btn" >  <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Search'}} </button>
+  <input style="width: 200px;  margin-left: 5px;"  placeholder="By Employee Name" type="text" id="name" name="name" class="form-control" autocomplete="off" [(ngModel)]="searchText" (keyup)="getNameSuggestions($event.target.value)"  (focus)="onInputFocus()" >
+
+  <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: 10px; " type="button"  (click)="apihittingName?'':getTableDataEmpName();" class="main-btn" >  <i *ngIf="apihittingName" class="fas fa-circle-notch fa-spin"></i> {{apihittingName?'':'Search'}} </button>
+  <input style="width: 200px;margin-left: 5px;"  placeholder="By Employee email" type="text" id="empId" name="search" class="form-control" autocomplete="off"  [(ngModel)]="emailSearchText" (keyup)="getEmailSuggestions($event.target.value)"   (focus)="onInputEmailFocus()">
+  <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1));margin-left: 10px;"   type="button"   (click)="apihittingId?'':getTableDataEmpId();" class="main-btn" >  <i *ngIf="apihittingId" class="fas fa-circle-notch fa-spin"></i> {{apihittingId?'':'Search'}} </button>
+
+  <button class="btnAllocation" *ngIf="allocationHistoryBtn" type="button" (click)="getApprovalHistory();" > Allocation History </button>
+  <div class="danger" *ngIf="showMessage">
+    <strong> Under Approval</strong>
+  </div>
+  <button class="btnAllocationAsset" *ngIf="showBtn"  type="button" (click)="getAllocation();"  > Allocate Asset </button>
+  <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getDeallocation();" class="cancel-btn" > DeAllocate  </button>
+  <!-- <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getReallocation();" class="cancel-btn" > ReAllocate  </button> -->
 </div>
-
+<div class="suggestionsEmail" *ngIf="inputEmailIsFocused" >
+  <ul *ngIf="filteredEmailSuggestions.length > 0">
+    <li *ngFor="let suggestion of filteredEmailSuggestions" (click)="selectEmail(suggestion.email)">{{ suggestion.email }}</li>
+  </ul>
+</div>
+<div class="suggestionsName" *ngIf="inputIsFocused"  >
+  <ul *ngIf="filteredSuggestions.length > 0">
+    <li *ngFor="let suggestion of filteredSuggestions" (click)="selectName(suggestion.name)">{{ suggestion.name }}</li>
+  </ul>
+</div>
 <div class="suggestions" *ngIf="showSuggestions">
-
+  
  
   <mat-option *ngFor="let suggestion of suggestions" (mousedown)="onSuggestionSelected(suggestion)">
     {{suggestion}}
@@ -137,13 +160,13 @@
         
 
        
-          <button class="btnAllocation" *ngIf="allocationHistoryBtn" type="button" (click)="getApprovalHistory();" > Allocation History </button>
+          <!-- <button class="btnAllocation" *ngIf="allocationHistoryBtn" type="button" (click)="getApprovalHistory();" > Allocation History </button>
           <div class="danger" *ngIf="showMessage">
             <strong> Under Approval</strong>
           </div>
           <button class="btnAllocationAsset" *ngIf="showBtn"  type="button" (click)="getAllocation();"  > Allocate Asset </button>
-          <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getDeallocation();" class="cancel-btn" > DeAllocate  </button>
-        </div> 
+          <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getDeallocation();" class="cancel-btn" > DeAllocate  </button> -->
+        
              <!-- <app-dynamic-table class="user" (onActionClick)="onActionClick($event)" [columns]="deallocationColumn" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="deallocationListdetails" [isFilterRow]="true" class="master" [isRowWiseActionOptions]="true"></app-dynamic-table>  -->
            <section class="scrollable-section">
   <!-- content goes here -->
@@ -173,13 +196,19 @@
        <div class="item"><span class="asset">Supplier Name  </span> : <span class="laptop">&nbsp;{{searchData.supplier_name}} </span></div>
        <div class="item"><span class="asset">Waranty type  </span> : <span class="laptop">&nbsp;{{searchData.warranty_name}} </span></div>
        <div class="item"><span class="asset">Amc Vendor  </span> : <span class="laptop"> &nbsp;{{searchData.amc_vendor}} </span></div>
-
+       <div class="item"><span class="asset">Host Name </span> : <span class="laptop"> &nbsp;{{searchData.host_name}} </span></div>
+       <div class="item"><span class="asset">Mac Address  </span> : <span class="laptop"> &nbsp;{{searchData.mac_address}} </span></div>
+       <div class="itemNew"><span class="asset">Waranty Expiry Date   </span> : <span class="laptop">{{searchData.warranty_expiry_date}} </span></div>
       </div>
-      <div class="last">
+      <!-- <div class="last">
 
         <div class="itemNew"><span class="asset">Waranty Expiry Date   </span> : <span class="laptop">{{searchData.warranty_expiry_date}} </span></div>
+        
+        <div class="itemNew"><span class="asset">Host Name   </span> : <span class="laptop">{{searchData.warranty_expiry_date}} </span></div>
+        
+        <div class="itemNew"><span class="asset">Mac Address   </span> : <span class="laptop">{{searchData.warranty_expiry_date}} </span></div>
 
-    </div>
+    </div> -->
    </p-fieldset>
    <!-- <p-fieldset legend="Supplier Related Details">
      <div class="section2" >
@@ -227,6 +256,7 @@
  </div>
 </section>
 </div>
+</div>
 <div class="view-items" *ngIf="tabIndex==3">
   <div class="container">
 
@@ -234,8 +264,8 @@
 <!-- <button mat-raised-button style="background-color: #28a745; width: 150px;" (click)="saveOption()" [disabled]="!selectedOption">Search</button> -->
 
 
-<div class="container">
-<input style="width: 300px; margin-left: -60px;" type="text" id="search" name="search" class="form-control" autocomplete="off" (keyup)="getSuggestions($event.target.value)" (blur)="hideSuggestions()">
+
+<input style="width: 300px; margin-left: -10px;" type="text" id="search" name="search" class="form-control" autocomplete="off" (keyup)="getSuggestions($event.target.value)" (blur)="hideSuggestions()">
 <div class="custom-btn-btm" style="text-align: left;margin-bottom: 1%; margin-top: -2px; margin-left: 50px;">
 <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: -30px; margin-top: 10px;" type="button"  [disabled]="!selectedSuggestion" (click)="apihitting?'':getEditDataTable();" class="main-btn" >  <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Search'}} </button>
 </div>
@@ -247,7 +277,7 @@
 {{suggestion}}
 </mat-option>
 </div>
-</div>
+
 
  
 
@@ -291,13 +321,15 @@
    <div class="item"><span class="asset">Supplier Name  </span> : <span class="laptop">&nbsp;{{editData.supplier_name}} </span></div>
    <div class="item"><span class="asset">Waranty type  </span> : <span class="laptop">&nbsp;{{editData.warranty_name}} </span></div>
    <div class="item"><span class="asset">Amc Vendor  </span> : <span class="laptop"> &nbsp;{{editData.amc_vendor}} </span></div>
-
+   <div class="item"><span class="asset">Host Name </span> : <span class="laptop"> &nbsp;{{editData.host_name}} </span></div>
+   <div class="item"><span class="asset">Mac Address  </span> : <span class="laptop"> &nbsp;{{editData.mac_address}} </span></div>
+   <div class="item"><span class="asset">Warranty Expiry Date  </span> : <span class="laptop"> &nbsp;{{editData.warranty_expiry_date}} </span></div>
   </div>
-  <div class="last">
+  <!-- <div class="last">
 
     <div class="itemNew"><span class="asset">Waranty Expiry Date   </span> : <span class="laptop">{{editData.warranty_expiry_date}} </span></div>
 
-</div>
+</div> -->
 </p-fieldset>
 <!-- <p-fieldset legend="Supplier Related Details">
  <div class="section2" >
@@ -325,7 +357,7 @@
 
    
 </div>
-      <div class="item"><span class="asset">Company  </span> : <span class="laptop">&nbsp;{{editData.company_name}} </span></div>
+      <div class="item"><span class="asset">Company  </span> : <span class="laptop">&nbsp;{{editData.company}} </span></div>
 <div class="item"><span class="asset">Employee Email   </span> : <span class="laptop">{{editData.employee_email}} </span></div>
  
 </p-fieldset>
@@ -498,7 +530,48 @@
 
     <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
 </p-dialog> 
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="ReallocationForm"  [positionTop]="90" [header]="'Asset Allocation'" [maximizable]="true" [modal]="true" [responsive]="true"
+    [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
 
+    <p-fieldset  legend="Assets Details" >
+      <app-dynamic-form #form16 [formField]="formArr16" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset>
+     <p-fieldset legend="Supplier Related Details">
+      <app-dynamic-form #form17 [formField]="formArr17" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset> 
+    
+    <p-fieldset  legend="Allocation Detail">
+      <app-dynamic-form #form18  [formField]="formArr18" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset>
+    <p-fieldset legend="Attachment Details" >
+     
+      <div class="editHeading">
+       <h1 class="side-by-side" style="font-size: 17px; margin-bottom: 5px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-weight: bold;">Installation Reports</h1>
+       <h1 [ngClass]="{'Heading': isDeleteIconClicked , 'delete-invoiceClicked': isDeleteInvoiceClicked }" class="side-by-side" style="font-size: 17px; margin-bottom: 5px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-weight: bold;">Invoice</h1>
+      </div>
+      <div class="attachement">
+        <button class="download-buttonEdit" *ngIf="allocatedFile?.pofilename" (click)="downloadFile(allocatedFile?.pofilename)">
+      {{allocatedFile.pofilename}}
+       
+        </button>
+        <!-- <i *ngIf="allocatedFile?.pofilename" style="color: red; margin-left: -20px;" class="fas fa-trash" (click)="deletePOFile()"></i> -->
+        <input [ngClass]="{'delete-icon-clicked': isDeleteIconClicked }" type="file" style="width: 80px !important; margin-right: 8px;"  (change)="onPofileSelected($event)" >
+        <button class="download-buttonEdit" *ngIf="allocatedFile?.invoicefilename" (click)="downloadFile(allocatedFile?.invoicefilename)">
+        {{allocatedFile.invoicefilename}}
+       
+      </button>
+      <!-- <i *ngIf="allocatedFile?.invoicefilename" style="color: red; margin-left: -20px;" class="fas fa-trash" (click)="deleteInvoiceFile()"></i> -->
+      <input [ngClass]="{'delete-icon-clicked': isDeleteIconClicked }" type="file" style="width: 80px !important; margin-right: 8px;"  (change)="onFileSelected($event)"  >
+    </div>
+   
+    </p-fieldset>
+    <app-button class="form-btn" style="margin-left: 965px !important;" [btnLabel]="'Reallocate'" (click)="ReallocateAsset($event)" ></app-button> 
+
+    <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
+</p-dialog> 
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="editableAsset"  [positionTop]="90" [header]="'Edit Asset'" [maximizable]="true" [modal]="true" [responsive]="true"
     [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
 
@@ -613,6 +686,58 @@
           </td>
           <td>
             {{item.asset_location}}
+          </td>
+      </tr> 
+       
+    </tbody>
+     
+    
+  </table>
+</div>
+
+<br> 
+</div> 
+</p-dialog>
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="employeeData" header="Allocate Assets" [modal]="true" [responsive]="true" [style]="{width: '1000px', minWidth: '200px'}">
+  <div class="custome-table seven" style="height: auto;">
+    <br>
+    <div class="custom-table-scroll tiopkl">
+    <table>
+      <thead>
+        <tr>
+          <th>
+             Serial Number
+          </th>
+          <th>
+            Asset Type
+         </th>
+         <th>
+          Model Number
+       </th>
+       <th>
+        Allocated to
+     </th>
+     <th>
+     Allocation Type
+   </th>
+      </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of employeeIdData;">
+          <td class="clickable-td" (click)="onSerialNumberClick(item)">                       
+            {{item.serial_number}}
+          </td>
+          <td>                       
+            {{item.type}}
+          </td>
+          <td>                       
+            {{item.model_number}}
+          </td>
+          <td>
+            {{item.allocated_to}}
+          </td>
+          <td>
+            {{item.allocation_type}}
           </td>
       </tr> 
        
