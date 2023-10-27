@@ -246,13 +246,6 @@ export class AssetsComponent implements OnInit {
   }
   getColumns() {
     this.allocationColumn = [
-      // {
-      //   label: 'Employee ID',
-      //   columnKeyLabel: 'empid',
-      //   columnKeyId: 'value',
-      //   filterType: 'input',
-      //   filterKey: 'name',
-      // },
       {
         label: "Serial Number",
         columnKeyLabel: "serial_number",

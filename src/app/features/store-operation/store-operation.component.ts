@@ -4959,7 +4959,7 @@ deleteInvoiceFile() {
       obj['pofilepath'] = this.patchData['pofilepath'];
 
     }
-    console.log(this.viewData , 'viewData')
+    // console.log(this.viewData , 'viewData')
     const formData = new FormData()
     formData.set('obj' , JSON.stringify(obj) )
     this.PoFile &&  formData.set('pofile' , this.PoFile )
