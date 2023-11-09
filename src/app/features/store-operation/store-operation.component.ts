@@ -2852,9 +2852,7 @@ selectName(name: string) {
           placeholder: "End of life date",
           control_name: "eol_date",
           inputType: "unEditable",
-        
-  
-          field_width: "col-md-3",
+         field_width: "col-md-3",
         },
   
         {
@@ -2918,6 +2916,15 @@ selectName(name: string) {
           placeholder: "Mac Address",
           control_name: "mac_address",
           inputType: "input",
+         
+          field_width: "col-md-3",
+        },
+        {
+          label: "OS Details",
+          placeholder: "Level",
+          control_name: "os_details",
+          inputType: "unEditable",
+  
          
           field_width: "col-md-3",
         },
@@ -3291,6 +3298,13 @@ selectName(name: string) {
           control_name: "mac_address",
           inputType: "input",
          
+          field_width: "col-md-3",
+        },
+        {
+          label: "OS Details",
+          placeholder: "Level",
+          control_name: "os_details",
+          inputType: "unEditable",
           field_width: "col-md-3",
         },
       ]),
