@@ -480,7 +480,7 @@ export class UsersComponent implements OnInit {
     let costAdmin2Obj = _.findWhere(this.userList, { email: "tripathy-gyan@dlf.in" });
 
     let itHead3Obj = _.findWhere(this.userList, { email: "s-deepankar@dlf.in" });
-
+    let gcFo20bj = _.findWhere(this.userList, { email: "anand-vivek@dlf.in" });
     if (!(_.isEmpty(costAdmin1Obj))) {
       this.form.newForm.controls["cost_admin1_id"].patchValue(costAdmin1Obj.value);
       this.form.newForm.controls["it_l1_id"].patchValue(costAdmin1Obj.value);
@@ -491,6 +491,9 @@ export class UsersComponent implements OnInit {
     }
     if (!(_.isEmpty(itHead3Obj))) {
       this.form.newForm.controls["it_l3_id"].patchValue(itHead3Obj.value);
+    }
+    if (!(_.isEmpty(gcFo20bj))) {
+      this.form.newForm.controls["gcfo_id"].patchValue(gcFo20bj.value);
     }
 
     this.edit = false;
