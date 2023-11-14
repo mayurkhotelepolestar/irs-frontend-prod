@@ -477,7 +477,7 @@ export class UsersComponent implements OnInit {
 
     let costAdmin1Obj = _.findWhere(this.userList, { email: "johari-vishal@dlf.in" });
 
-    let costAdmin2Obj = _.findWhere(this.userList, { email: "tripathy-gyan@dlf.in" });
+    let costAdmin2Obj = _.findWhere(this.userList, { email: "Tripathy-Gyan@dlf.in" });
 
     let itHead3Obj = _.findWhere(this.userList, { email: "s-deepankar@dlf.in" });
 
