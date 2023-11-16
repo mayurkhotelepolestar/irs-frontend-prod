@@ -1302,6 +1302,14 @@ export class AssetsComponent implements OnInit {
         validations: [Validators.required],
         field_width: "col-md-3",
       },
+      {
+        label: "OS Details",
+        placeholder: "OS Details",
+        control_name: "os_details",
+        inputType: "unEditable",
+        
+        field_width: "col-md-3",
+      },
     ]),
     (this.formFieldDropdownArray = [    
    
@@ -1495,6 +1503,14 @@ export class AssetsComponent implements OnInit {
         control_name: "mac_address",
         inputType: "unEditable",
         validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "OS Details",
+        placeholder: "OS Details",
+        control_name: "os_details",
+        inputType: "unEditable",
+        
         field_width: "col-md-3",
       },
     ]),
@@ -2048,6 +2064,14 @@ export class AssetsComponent implements OnInit {
         control_name: "mac_address",
         inputType: "unEditable",
         validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "OS Details",
+        placeholder: "OS Details",
+        control_name: "os_details",
+        inputType: "unEditable",
+        
         field_width: "col-md-3",
       },
     ]),

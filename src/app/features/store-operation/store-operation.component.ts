@@ -1153,6 +1153,29 @@ selectName(name: string) {
        
         field_width: "col-md-3",
       },
+      {
+        label: "OS Details",
+        placeholder: "Level",
+        control_name: "os_details",
+        inputType: "single-select",
+        options: [
+          { label: "Window 11", value: "Window11" },
+          { label: "Window 10s", value: "Window10s" },
+          { label: "Window 10", value: "Window10" },
+          { label: "Android Version 13", value: "Android Version 13" },
+          { label: "Android Version 12", value: "Android Version 12" },
+          { label: "Android Version 11", value: "Android Version 11" },
+          { label: "IOS Version 17", value: "IOS Version 17" },
+          { label: "IOS Version 16", value: "IOS Version 16" },
+          { label: "IOS Version 15", value: "IOS Version 15" },
+          { label: "IOS Version 15", value: "IOS Version 15" },
+          { label: "IOS Version 15", value: "IOS Version 15" },
+          { label: "Linux Mint 21.2", value: "Linux mint 21.2" },
+          { label: "Ubuntu", value: "Ubuntu" },
+        ],
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
     ]),
       (this.formArr2 = [
         {
@@ -1671,6 +1694,29 @@ selectName(name: string) {
        
         field_width: "col-md-3",
       },
+      {
+        label: "OS Details",
+        placeholder: "Level",
+        control_name: "os_details",
+        inputType: "single-select",
+        options: [
+          { label: "Window 11", value: "Window11" },
+          { label: "Window 10s", value: "Window10s" },
+          { label: "Window 10", value: "Window10" },
+          { label: "Android Version 13", value: "Android Version 13" },
+          { label: "Android Version 12", value: "Android Version 12" },
+          { label: "Android Version 11", value: "Android Version 11" },
+          { label: "IOS Version 17", value: "IOS Version 17" },
+          { label: "IOS Version 16", value: "IOS Version 16" },
+          { label: "IOS Version 15", value: "IOS Version 15" },
+          { label: "IOS Version 15", value: "IOS Version 15" },
+          { label: "IOS Version 15", value: "IOS Version 15" },
+          { label: "Linux Mint 21.2", value: "Linux mint 21.2" },
+          { label: "Ubuntu", value: "Ubuntu" },
+        ],
+      
+        field_width: "col-md-3",
+      },
     ]),
       (this.formArr5 = [
         {
@@ -2065,6 +2111,29 @@ selectName(name: string) {
           control_name: "mac_address",
           inputType: "input",
          
+          field_width: "col-md-3",
+        },
+        {
+          label: "OS Details",
+          placeholder: "Level",
+          control_name: "os_details",
+          inputType: "single-select",
+          options: [
+            { label: "Window 11", value: "Window11" },
+            { label: "Window 10s", value: "Window10s" },
+            { label: "Window 10", value: "Window10" },
+            { label: "Android Version 13", value: "Android Version 13" },
+            { label: "Android Version 12", value: "Android Version 12" },
+            { label: "Android Version 11", value: "Android Version 11" },
+            { label: "IOS Version 17", value: "IOS Version 17" },
+            { label: "IOS Version 16", value: "IOS Version 16" },
+            { label: "IOS Version 15", value: "IOS Version 15" },
+            { label: "IOS Version 15", value: "IOS Version 15" },
+            { label: "IOS Version 15", value: "IOS Version 15" },
+            { label: "Linux Mint 21.2", value: "Linux mint 21.2" },
+            { label: "Ubuntu", value: "Ubuntu" },
+          ],
+          validations: [Validators.required],
           field_width: "col-md-3",
         },
 
@@ -2464,6 +2533,29 @@ selectName(name: string) {
            
             field_width: "col-md-3",
           },
+          {
+            label: "OS Details",
+            placeholder: "Level",
+            control_name: "os_details",
+            inputType: "single-highLight",
+            options: [
+              { label: "Window 11", value: "Window11" },
+              { label: "Window 10s", value: "Window10s" },
+              { label: "Window 10", value: "Window10" },
+              { label: "Android Version 13", value: "Android Version 13" },
+              { label: "Android Version 12", value: "Android Version 12" },
+              { label: "Android Version 11", value: "Android Version 11" },
+              { label: "IOS Version 17", value: "IOS Version 17" },
+              { label: "IOS Version 16", value: "IOS Version 16" },
+              { label: "IOS Version 15", value: "IOS Version 15" },
+              { label: "IOS Version 15", value: "IOS Version 15" },
+              { label: "IOS Version 15", value: "IOS Version 15" },
+              { label: "Linux Mint 21.2", value: "Linux mint 21.2" },
+              { label: "Ubuntu", value: "Ubuntu" },
+            ],
+            validations: [Validators.required],
+            field_width: "col-md-3",
+          },
         ]),
           (this.formArr14 = [
             {
@@ -2760,9 +2852,7 @@ selectName(name: string) {
           placeholder: "End of life date",
           control_name: "eol_date",
           inputType: "unEditable",
-        
-  
-          field_width: "col-md-3",
+         field_width: "col-md-3",
         },
   
         {
@@ -2826,6 +2916,15 @@ selectName(name: string) {
           placeholder: "Mac Address",
           control_name: "mac_address",
           inputType: "input",
+         
+          field_width: "col-md-3",
+        },
+        {
+          label: "OS Details",
+          placeholder: "Level",
+          control_name: "os_details",
+          inputType: "unEditable",
+  
          
           field_width: "col-md-3",
         },
@@ -3199,6 +3298,13 @@ selectName(name: string) {
           control_name: "mac_address",
           inputType: "input",
          
+          field_width: "col-md-3",
+        },
+        {
+          label: "OS Details",
+          placeholder: "Level",
+          control_name: "os_details",
+          inputType: "unEditable",
           field_width: "col-md-3",
         },
       ]),
