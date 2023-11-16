@@ -348,6 +348,15 @@ export class UsersComponent implements OnInit {
         field_width: 'col-md-3'
       },
       {
+        label: 'Pre HOD',
+        placeholder: 'Pre HOD',
+        control_name: 'pre_hod_id',
+        inputType: 'single-select',
+        options: _.filter(this.userList, item => item.status == 1),
+        validations: [Validators.required],
+        field_width: 'col-md-3'
+      },
+      {
         label: 'HOD',
         placeholder: 'HOD',
         control_name: 'hod_id',
@@ -480,6 +489,7 @@ export class UsersComponent implements OnInit {
     let costAdmin2Obj = _.findWhere(this.userList, { email: "tripathy-gyan@dlf.in" });
 
     let itHead3Obj = _.findWhere(this.userList, { email: "s-deepankar@dlf.in" });
+    let preHodObj = _.findWhere(this.userList, { email: "yadav-ramkrishna@dlf.in" });
 
     if (!(_.isEmpty(costAdmin1Obj))) {
       this.form.newForm.controls["cost_admin1_id"].patchValue(costAdmin1Obj.value);
@@ -492,7 +502,9 @@ export class UsersComponent implements OnInit {
     if (!(_.isEmpty(itHead3Obj))) {
       this.form.newForm.controls["it_l3_id"].patchValue(itHead3Obj.value);
     }
-
+    if (!(_.isEmpty(preHodObj))) {
+      this.form.newForm.controls["pre_hod_id"].patchValue(preHodObj.value);
+    }
     this.edit = false;
     if (event && event.action == 'Add') {
       this.display = true
