@@ -2972,7 +2972,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         this.viewType,
         this.standardReason,
         this.stationaryReasonOfRequest,
-        "sachit"
+       
       );
 
       if (this.costAdmin2Approval) {
