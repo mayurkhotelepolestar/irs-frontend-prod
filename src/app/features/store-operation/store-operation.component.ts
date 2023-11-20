@@ -1716,7 +1716,7 @@ selectName(name: string) {
           { label: "Ubuntu", value: "Ubuntu" },
           {label : "Not Applicable"  , value : "Not Applicable"}
         ],
-      
+        validations: [Validators.required],
         field_width: "col-md-3",
       },
     ]),
@@ -2134,6 +2134,7 @@ selectName(name: string) {
             { label: "IOS Version 15", value: "IOS Version 15" },
             { label: "Linux Mint 21.2", value: "Linux mint 21.2" },
             { label: "Ubuntu", value: "Ubuntu" },
+            {label : "Not Applicable" , value : "Not Applicable"}
           ],
           validations: [Validators.required],
           field_width: "col-md-3",
