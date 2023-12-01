@@ -8,6 +8,7 @@ import {
   ViewChild,
   ViewChildren,
 } from "@angular/core";
+import * as ExcelJS from 'exceljs';
 
 import { Validators } from "@angular/forms";
 import { GlobalService } from "src/app/core/services/global/global.service";
@@ -140,6 +141,15 @@ export class AssetsComponent implements OnInit {
     if (this.tabIndex == 2) {
       this.showBtn = false;
     }
+  }
+  private saveAsExcelFile(buffer: any, fileName: string): void {
+    const data: Blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const downloadLink = document.createElement('a');
+    downloadLink.href = window.URL.createObjectURL(data);
+    downloadLink.download = fileName;
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    document.body.removeChild(downloadLink);
   }
   ngAfterViewInit() {
     this.elementRef.nativeElement.focus();
@@ -2808,80 +2818,153 @@ onSelectionChange(selectedItem) {
     });
   }
   onOperationClick(event) {
-    if (event && event.action == "Export Asset Data") {
-      this.globalService
-        .getRequestWithParams("asset", { type: "asset_master" })
-        .subscribe((response: any) => {
-          this.apihitting2 = false;
-          if (
-            response &&
-            response.sc == 1 &&
-            response.result &&
-            response.result.length
-          ) {
-            //   _.each(response.result,item =>{
-            //     // item.header_id=item.id;
-            //     // item.approver_id=item.created_by;
-            //     // item.approval_status_name=item.status;
-            //     // item["typename"]=item.type==1?"Standard":"Non-Standard";
-            //     item.raised_date =item.created_at && moment(item.created_at).format("DD-MMM-YYYY HH:mm:ss");
-            //     //item.total_amount=item.price && this.indCur.transform(item.price)
-            // });
+ // Import ExcelJS at the beginning of your file
 
-            const keysToSelect = [
-              "serial_number",
-              "type",
-              "name",
-              "allocated_to",
-              "manufacturer",
-              "model_number",
-              "configs",
-              "purchase_date",
-              "working_status",
-              "eol_date",
-              "residue_value",
-              "purchase_type",
-              "ram",
-              "hard_disk",
-              "processor_printer",
-              "insured_from",
-              "insured_to",
-              "supplier_name",
-              "warranty_type",
-              "amc_vendor",
-              "warranty_expiry_date",
-              "order_id",
-              "allocated_to",
-              "employee_id",
-              "employee_email",
-              "company_name",
-              "allocation_type",
-              "department",
-              "outsourced_resource",
-              "allocation_approved_at",
-              "asset_location",
-              "main_location",
-              "sub_location",
-            ];
 
-            // Create a new array of objects with only the desired keys
-            const filteredArray = response.result.map((obj) => {
-              return keysToSelect.reduce((acc, key) => {
-                acc[key] = obj[key];
-                return acc;
-              }, {});
-            });
+// ... (your existing imports and code)
 
-            this.excel.exportAsExcelFile(filteredArray, "File");
-            // this.tabledataOrder=response.result;
-          } else {
-            this.toaster.showToaster("error", "No records found");
-            this.apihitting3 = false;
-          }
+if (event && event.action == "Export Asset Data") {
+  this.globalService
+    .getRequestWithParams("asset", { type: "asset_master" })
+    .subscribe((response: any) => {
+      this.apihitting2 = false;
+      if (
+        response &&
+        response.sc == 1 &&
+        response.result &&
+        response.result.length
+      ) {
+        const keysToSelect = [
+          "serial_number",
+          "type",
+          "name",
+          "allocated_to",
+          "manufacturer",
+          "model_number",
+          "configs",
+           "os_details",
+          "purchase_date",
+          "working_status",
+          "eol_date",
+          "residue_value",
+          "purchase_type",
+          "ram",
+          "hard_disk",
+          "processor_printer",
+          "insured_from",
+          "insured_to",
+          "supplier_name",
+          "warranty_type",
+          "amc_vendor",
+          "warranty_expiry_date",
+          "order_id",
+          "allocated_to",
+          "employee_id",
+          "employee_email",
+          "company_name",
+          "allocation_type",
+          "department",
+          "outsourced_resource",
+          "allocation_approved_at",
+          "asset_location",
+          "main_location",
+          "sub_location",
+        ];
 
-          (error: any) => {};
+        const columnMapping = {
+          serial_number: 'Serial Number',
+          type: 'Asset Type',
+          name: 'Asset Name',
+          allocated_to: 'Allocated To',
+          manufacturer: 'Manufacturer',
+          model_number: 'Model Number',
+          configs: 'Key Configuration',
+          os_details : 'OS Details' ,
+          purchase_date: 'Purchase Date',
+          working_status: 'Working Status',
+          eol_date: 'EOL Date',
+          residue_value: 'Residue Value',
+          purchase_type: 'Purchase Type',
+          ram: 'RAM',
+          hard_disk: 'Hard Disk',
+          processor_printer: 'Processor/Printer',
+          insured_from: 'Insured From',
+          insured_to: 'Insured To',
+          supplier_name: 'Supplier Name',
+          warranty_type: 'Warranty Type',
+          amc_vendor: 'AMC Vendor',
+          warranty_expiry_date: 'Warranty Expiry Date',
+          order_id: 'Order ID',
+          employee_id: 'Employee ID',
+          employee_email: 'Employee Email',
+          company_name: 'Company',
+          allocation_type: 'Allocation Type',
+          department: 'Department',
+          outsourced_resource: 'Outsourced',
+          allocation_approved_at: 'Allocation',
+          asset_location: 'Asset Location',
+          main_location: 'Main Location',
+          sub_location: 'Sub Location',
+        };
+
+        // Create a new array of objects with only the desired keys
+        const filteredArray = response.result.map((obj) => {
+          const mappedObj: any = {};
+          keysToSelect.forEach((key) => {
+            const columnHeader = columnMapping[key]; // Get the corresponding column header
+            mappedObj[columnHeader] = obj[key];
+          });
+          return mappedObj;
         });
-    }
+
+        // Create a new workbook and worksheet
+        const workbook = new ExcelJS.Workbook();
+        const worksheet = workbook.addWorksheet('data');
+
+        // Add header row to worksheet
+        const headerRow = worksheet.addRow(keysToSelect.map(key => columnMapping[key]));
+
+        // Apply styles to the header row cells, specifically for "Serial Number" column
+        headerRow.eachCell((cell) => {
+          if (cell.value === 'Serial Number' || cell.value === 'Manufacturer' || cell.value === 'Asset Type' || cell.value === 'Asset Name' || cell.value === 'Model Number' || cell.value === 'Processor' || cell.value === 'Key Configuration' || cell.value === 'Purchased Date' || cell.value === 'OS Details' || cell.value === 'Working Status' || cell.value === 'Purchase Type' || cell.value === 'OS Details' || cell.value === 'Supplier Name' || cell.value === 'Warranty Type' || cell.value === 'Allocated To' || cell.value === 'Allocation ' || cell.value === 'Employee Email' || cell.value === 'Company' || cell.value === 'Department'|| cell.value === 'Allocation Type'|| cell.value === 'Allocated Since' || cell.value === 'Asset Location') {
+            cell.fill = {
+              type: 'pattern',
+              pattern: 'solid',
+              fgColor: { argb: 'FFFF00' }, // Yellow background color
+            };
+          }
+        });
+
+        // Add data rows to worksheet
+        filteredArray.forEach((row) => {
+          const dataRow = worksheet.addRow(keysToSelect.map(key => row[columnMapping[key]]));
+        });
+
+        // Save the workbook
+        const excelBuffer: any = workbook.xlsx.writeBuffer().then((buffer) => {
+          this.saveAsExcelFile(buffer, "File");
+        });
+        
+      } else {
+        this.toaster.showToaster("error", "No records found");
+        this.apihitting3 = false;
+      }
+    }, (error: any) => {
+      // Handle error
+    });
+}
+
+// Your saveAsExcelFile method
+//  saveAsExcelFile(buffer: any, fileName: string): void {
+//   const data: Blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+//   const downloadLink = document.createElement('a');
+//   downloadLink.href = window.URL.createObjectURL(data);
+//   downloadLink.download = fileName;
+//   document.body.appendChild(downloadLink);
+//   downloadLink.click();
+//   document.body.removeChild(downloadLink);
+// }
+
     else  if (event && event.action == "ReAllocate Asset") {
       console.log(event , 'reaalocated event')
      this.reallocationList = event.selectedData ; 

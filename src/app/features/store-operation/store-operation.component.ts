@@ -4684,6 +4684,10 @@ selectName(name: string) {
              });
             this.formArr15[indexCompany]['options'] = data
           }) 
+          if (response.result.department == '' || response.result.department == null) {
+         
+            response.result.department = "Not Available";
+          }
           this.patchData = response.result
           // this.form6.newForm.controls["employee_id"].disable();
           // this.form6.newForm.controls["employee_email"].disable();
@@ -5740,6 +5744,9 @@ ReallocateAsset(e) {
             item["status"] = item.type == 1 ? "In Stock" : "In Use";
             item["allocation_type"] = item.allocation_type;
           });
+          if ( response.result.department == null ||  response.result.department == '') {
+            response.result.department = "Not Available";
+          }
           console.log(event.rowData, "roeowowowo");
           response.result[0] = _.omit(response.result[0]);
           for (var key in response.result[0]) {
@@ -5869,6 +5876,10 @@ ReallocateAsset(e) {
              });
             this.formArr9[indexCompany]['options'] = data
           }) 
+          if (response.result.department == '' || response.result.department == null) {
+         
+            response.result.department = "Not Available";
+          }
         this.deAllocateData = response.result
         response.result.allocated_since = response.result.allocated_since && moment(response.result.allocated_since).format("YYYY-MM-DD");
         setTimeout(() => {
@@ -5892,6 +5903,7 @@ ReallocateAsset(e) {
   
       this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
         (response: any) => { 
+          console.log(response.result , 'this.resultData')
           this.getMasterDropdown('location').then(data => {
             data = _.filter(data, item => {
               return item.status == 1
@@ -5910,6 +5922,9 @@ ReallocateAsset(e) {
              });
             this.formArr6[indexCompany]['options'] = data
           }) 
+          if (response.result && response.result.department === null) {
+            response.result.department = "Not Available";
+          }
           this.patchData = response.result
           // this.form6.newForm.controls["employee_id"].disable();
           // this.form6.newForm.controls["employee_email"].disable();
@@ -6080,6 +6095,10 @@ ReallocateAsset(e) {
        }
       )
     });
+    if (response.result.department == '' || response.result.department == null) {
+         
+      response.result.department = "Not Available";
+    }
          this.patchData = response.result;
          this.form16.newForm.patchValue( response.result);
          this.form17.newForm.patchValue(response.result);

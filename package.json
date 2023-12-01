@@ -29,6 +29,7 @@
     "bootstrap": "^4.6.2",
     "chart.js": "^3.9.1",
     "core-js": "^2.5.4",
+    "exceljs": "^4.4.0",
     "file-saver": "^2.0.5",
     "html-to-pdfmake": "^2.1.0",
     "html2canvas": "^1.0.0-rc.7",
@@ -54,6 +55,7 @@
     "tslib": "^1.10.0",
     "underscore": "^1.10.2",
     "xlsx": "^0.15.6",
+    "xlsx-style": "^0.8.13",
     "zone.js": "~0.10.2"
   },
   "devDependencies": {
