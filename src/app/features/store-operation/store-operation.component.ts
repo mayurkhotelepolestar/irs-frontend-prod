@@ -1332,7 +1332,7 @@ selectName(name: string) {
           placeholder: "Role",
           control_name: "allocated_since",
           inputType: "datepicker",
-          initial_value:new Date(moment().format('YYYY-MM-DD hh:mm')),
+          initial_value:new Date(moment().format('DD-MM-YYYY hh:mm')),
           validations: [Validators.required],
           field_width: "col-md-3",
         },
@@ -1865,7 +1865,7 @@ selectName(name: string) {
           placeholder: "Role",
           control_name: "allocated_since",
           inputType: "datehighLight",
-          initial_value:new Date(moment().format('YYYY-MM-DD hh:mm')),
+          initial_value:new Date(moment().format('DD-MM-YYYY hh:mm')),
           validations: [Validators.required],
           field_width: "col-md-3",
         },
@@ -2284,7 +2284,7 @@ selectName(name: string) {
             placeholder: "Role",
             control_name: "allocated_since",
             inputType: "datepicker",
-            initial_value:new Date(moment().format('YYYY-MM-DD hh:mm')),
+            initial_value:new Date(moment().format('DD-MM-YYYY hh:mm')),
             validations: [Validators.required],
             field_width: "col-md-3",
           },
@@ -2703,7 +2703,7 @@ selectName(name: string) {
               placeholder: "Role",
               control_name: "allocated_since",
               inputType: "datehighLight",
-              initial_value:new Date(moment().format('YYYY-MM-DD hh:mm')),
+              initial_value:new Date(moment().format('DD-MM-YYYY hh:mm')),
               validations: [Validators.required],
               field_width: "col-md-3",
             },
@@ -3487,7 +3487,7 @@ selectName(name: string) {
             placeholder: "Role",
             control_name: "allocated_since",
             inputType: "datehighLight",
-            initial_value:new Date(moment().format('YYYY-MM-DD hh:mm')),
+            initial_value:new Date(moment().format('DD-MM-YYYY hh:mm')),
             validations: [Validators.required],
             field_width: "col-md-3",
           },
@@ -3686,8 +3686,24 @@ selectName(name: string) {
             _.each(response.result, (item) => {
               item["typename"] = item.type == 1 ? "Standard" : "Non-Standard";
               item.header_id = item.id;
-              item.created_at =
-                item.created_at && moment(item.created_at).format("DD-MM-YYYY");
+                item.created_at =
+                item.created_at &&
+                moment(item.created_at).format("DD-MM-YYYY");
+                item.purchase_date =
+                item.purchase_date &&
+                moment(item.purchase_date).format("DD-MM-YYYY");
+                item.insured_from =
+                item.insured_from &&
+                moment(item.insured_from).format("DD-MM-YYYY");
+                item.insured_to =
+                item.insured_to &&
+                moment(item.insured_to).format("DD-MM-YYYY");
+                item.warranty_expiry_date =
+                item.warranty_expiry_date &&
+                moment(item.warranty_expiry_date).format("DD-MM-YYYY");
+                item.eol_date =
+                item.eol_date &&
+                moment(item.eol_date).format("DD-MM-YYYY");
               // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
               // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
               // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
@@ -4287,9 +4303,9 @@ selectName(name: string) {
        
         _.each(response.result,item =>{ 
 
-         item.allocated_since = item.allocated_since && moment(item.allocated_since).format("YYYY-MM-DD");
-         item.allocated_till = item.allocated_till && moment(item.allocated_till).format("YYYY-MM-DD");
-         item.allocation_approved_at = item.allocation_approved_at && moment(item.allocation_approved_at ).format("YYYY-MM-DD");
+         item.allocated_since = item.allocated_since && moment(item.allocated_since).format("DD-MM-YYYY");
+         item.allocated_till = item.allocated_till && moment(item.allocated_till).format("DD-MM-YYYY");
+         item.allocation_approved_at = item.allocation_approved_at && moment(item.allocation_approved_at ).format("DD-MM-YYYY");
        
 
         } )
@@ -5478,6 +5494,31 @@ ReallocateAsset(e) {
       this.showData = false ;
       this.globalService.getRequestWithParams("asset/" +  this.serialData).subscribe(
           (response: any) => { 
+            response.result.purchase_date =
+            response.result.purchase_date &&
+            moment(response.result.purchase_date).format("DD-MM-YYYY");
+            response.result.created_at =
+            response.result.created_at &&
+            moment(response.result.created_at).format("DD-MM-YYYY");
+            response.result.allocation_approved_at =
+            response.result.allocation_approved_at &&
+            moment(response.result.allocation_approved_at).format("DD-MM-YYYY");
+          
+            response.result.insured_from =
+            response.result.insured_from &&
+            moment(response.result.insured_from).format("DD-MM-YYYY");
+            response.result.insured_to =
+            response.result.insured_to &&
+            moment(response.result.insured_to).format("DD-MM-YYYY");
+            response.result.warranty_expiry_date =
+            response.result.warranty_expiry_date &&
+            moment(response.result.warranty_expiry_date).format("DD-MM-YYYY");
+            response.result.eol_date =
+            response.result.eol_date &&
+            moment(response.result.eol_date).format("DD-MM-YYYY");
+            response.result.allocated_since =
+            response.result.allocated_since &&
+            moment(response.result.allocated_since).format("DD-MM-YYYY");
            this.result = response.result
             this.getMasterDropdown('location').then(data => {
               data = _.filter(data, item => {
@@ -5784,7 +5825,31 @@ ReallocateAsset(e) {
     console.log(obj , 'hi')
  
       this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
-        (response: any) => { 
+        (response: any) => {  response.result.purchase_date =
+          response.result.purchase_date &&
+          moment(response.result.purchase_date).format("DD-MM-YYYY");
+          response.result.created_at =
+          response.result.created_at &&
+          moment(response.result.created_at).format("DD-MM-YYYY");
+          response.result.allocation_approved_at =
+          response.result.allocation_approved_at &&
+          moment(response.result.allocation_approved_at).format("DD-MM-YYYY");
+        
+          response.result.insured_from =
+          response.result.insured_from &&
+          moment(response.result.insured_from).format("DD-MM-YYYY");
+          response.result.insured_to =
+          response.result.insured_to &&
+          moment(response.result.insured_to).format("DD-MM-YYYY");
+          response.result.warranty_expiry_date =
+          response.result.warranty_expiry_date &&
+          moment(response.result.warranty_expiry_date).format("DD-MM-YYYY");
+          response.result.eol_date =
+          response.result.eol_date &&
+          moment(response.result.eol_date).format("DD-MM-YYYY");
+          response.result.allocated_since =
+          response.result.allocated_since &&
+          moment(response.result.allocated_since).format("DD-MM-YYYY");
           this.getMasterDropdown('location').then(data => {
             data = _.filter(data, item => {
               return item.status == 1
@@ -5803,7 +5868,7 @@ ReallocateAsset(e) {
             this.formArr9[indexCompany]['options'] = data
           }) 
         this.deAllocateData = response.result
-        response.result.allocated_since = response.result.allocated_since && moment(response.result.allocated_since).format("YYYY-MM-DD");
+        response.result.allocated_since = response.result.allocated_since && moment(response.result.allocated_since).format("DD-MM-YYYY");
         setTimeout(() => {
           this.form7.newForm.patchValue( this.deAllocateData);
           this.form8.newForm.patchValue(this.deAllocateData);
@@ -5960,6 +6025,31 @@ ReallocateAsset(e) {
  
      this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
        (response: any) => { 
+        response.result.purchase_date =
+        response.result.purchase_date &&
+        moment(response.result.purchase_date).format("DD-MM-YYYY");
+        response.result.created_at =
+        response.result.created_at &&
+        moment(response.result.created_at).format("DD-MM-YYYY");
+        response.result.allocation_approved_at =
+        response.result.allocation_approved_at &&
+        moment(response.result.allocation_approved_at).format("DD-MM-YYYY");
+      
+        response.result.insured_from =
+        response.result.insured_from &&
+        moment(response.result.insured_from).format("DD-MM-YYYY");
+        response.result.insured_to =
+        response.result.insured_to &&
+        moment(response.result.insured_to).format("DD-MM-YYYY");
+        response.result.warranty_expiry_date =
+        response.result.warranty_expiry_date &&
+        moment(response.result.warranty_expiry_date).format("DD-MM-YYYY");
+        response.result.eol_date =
+        response.result.eol_date &&
+        moment(response.result.eol_date).format("DD-MM-YYYY");
+        response.result.allocated_since =
+        response.result.allocated_since &&
+        moment(response.result.allocated_since).format("DD-MM-YYYY");
          this.getMasterDropdown('location').then(data => {
            data = _.filter(data, item => {
              return item.status == 1

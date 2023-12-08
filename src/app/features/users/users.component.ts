@@ -156,14 +156,14 @@ export class UsersComponent implements OnInit {
         filterKey: 'name',
 
       },
-      {
-        label: 'Pre HOD',
-        columnKeyLabel: 'pre_hod_name',
-        columnKeyId: 'value',
-        filterType: 'input',
-        filterKey: 'name',
+      // {
+      //   label: 'Pre HOD',
+      //   columnKeyLabel: 'pre_hod_name',
+      //   columnKeyId: 'value',
+      //   filterType: 'input',
+      //   filterKey: 'name',
 
-      },
+      // },
       {
         label: 'HOD',
         columnKeyLabel: 'hod_name',

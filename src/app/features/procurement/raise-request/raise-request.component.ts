@@ -3302,7 +3302,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 _.each(response.result[1], (item, index) => {
                   if (item.iscurrent == 1) {
                     this.approverDate = moment(item.approvalDate).format(
-                      "YYYY-MM-DD"
+                      "DD-MM-YYYY"
                     );
                     console.log(this.approverDate, index, "delivery");
                   }
