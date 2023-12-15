@@ -5223,7 +5223,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         );
       }
     }
-
+    this.apiData.forEach((item) => {
+      const value = parseFloat(item.value);
+      item.level = value <= 3000 ? JSON.stringify(0) : item.level;
+    });
     let formData = new FormData();
     formData.append(
       "category",
@@ -5233,7 +5236,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       "location",
       this.dropdownForm.newForm.controls["location"].value
     );
-
+ console.log(this.apiData , 'apiDataMayur')
     if (this.isInfraSelected) {
     } else {
       formData.append("data", JSON.stringify(this.apiData));
@@ -5271,7 +5274,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     _.each(this.propertyAttachments, (item) => {
       formData.append("file", item);
     });
-
+   console.log(formData , 'formData1234')
     this.sweetAlert
       .confirm(`Are you sure you want to raise this request?`)
       .then((value) => {
