@@ -727,7 +727,7 @@ getTableData(event) {
          
           response.result.allocated_since =
             response.result.allocated_since &&
-            moment(response.result.allocated_since).format("YYYY-MM-DD");
+            moment(response.result.allocated_since).format("DD-MM-YYYY");
           setTimeout(() => {
             this.form.newForm.patchValue(response.result);
             this.form1.newForm.patchValue(response.result);
