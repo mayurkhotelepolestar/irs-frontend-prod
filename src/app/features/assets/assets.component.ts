@@ -3824,13 +3824,11 @@ onPofileSelected(event: any) {
             this.deAllocationBtn = true;
           }
           console.log(event.rowData, this.form, "hhhhh");
-          response.result.allocated_since =
-            response.result.allocated_since &&
-            moment(response.result.allocated_since).format("DD-MM-YYYY hh:mm");
+        
           setTimeout(() => {
-            this.form.newForm.patchValue(response.result);
-            this.form1.newForm.patchValue(response.result);
-            this.form2.newForm.patchValue(response.result);
+            this.form.newForm.patchValue(this.result);
+            this.form1.newForm.patchValue(this.result);
+            this.form2.newForm.patchValue(this.result);
             this.form1.newForm.controls["warranty_type"].valueChanges.subscribe(
               (val) => {
                 console.log(val, "value1234");
