@@ -1332,7 +1332,7 @@ selectName(name: string) {
           placeholder: "Role",
           control_name: "allocated_since",
           inputType: "datepicker",
-          initial_value:new Date(moment().format('DD-MM-YYYY hh:mm')),
+          initial_value:new Date(moment().format('YYYY-MM-DD hh:mm')),
           validations: [Validators.required],
           field_width: "col-md-3",
         },
@@ -1865,7 +1865,7 @@ selectName(name: string) {
           placeholder: "Role",
           control_name: "allocated_since",
           inputType: "datehighLight",
-          initial_value:new Date(moment().format('DD-MM-YYYY hh:mm hh:mm')),
+          initial_value:new Date(moment().format('YYYY-MM-DD hh:mm')),
           validations: [Validators.required],
           field_width: "col-md-3",
         },
@@ -2703,7 +2703,7 @@ selectName(name: string) {
               placeholder: "Role",
               control_name: "allocated_since",
               inputType: "datehighLight",
-              initial_value:new Date(moment().format('DD-MM-YYYY hh:mm hh:mm')),
+              initial_value:new Date(moment().format('YYYY-MM-DD hh:mm')),
               validations: [Validators.required],
               field_width: "col-md-3",
             },
@@ -4633,6 +4633,7 @@ selectName(name: string) {
              });
             this.formArr15[indexCompany]['options'] = data
           }) 
+          response.result.allocated_since  =response.result.allocated_since  && moment(response.result.allocated_since   ).format("DD-MM-YYYY hh:mm");
           this.patchData = response.result
           // this.form6.newForm.controls["employee_id"].disable();
           // this.form6.newForm.controls["employee_email"].disable();
@@ -5908,7 +5909,12 @@ ReallocateAsset(e) {
              });
             this.formArr6[indexCompany]['options'] = data
           }) 
+          response.result.allocated_since =
+          response.result.allocated_since &&
+          moment(response.result.allocated_since).format("DD-MM-YYYY hh:mm");
+
           this.patchData = response.result
+
           // this.form6.newForm.controls["employee_id"].disable();
           // this.form6.newForm.controls["employee_email"].disable();
           // this.form6.newForm.controls["company"].disable();
