@@ -5848,9 +5848,7 @@ ReallocateAsset(e) {
           response.result.eol_date =
           response.result.eol_date &&
           moment(response.result.eol_date).format("DD-MM-YYYY hh:mm");
-          response.result.allocated_since =
-          response.result.allocated_since &&
-          moment(response.result.allocated_since).format("DD-MM-YYYY hh:mm");
+        
           this.getMasterDropdown('location').then(data => {
             data = _.filter(data, item => {
               return item.status == 1
@@ -5868,8 +5866,9 @@ ReallocateAsset(e) {
              });
             this.formArr9[indexCompany]['options'] = data
           }) 
+          response.result.allocated_since = response.result.allocated_since && moment(response.result.allocated_since).format("DD-MM-YYYY hh:mm");
         this.deAllocateData = response.result
-        response.result.allocated_since = response.result.allocated_since && moment(response.result.allocated_since).format("DD-MM-YYYY hh:mm");
+
         setTimeout(() => {
           this.form7.newForm.patchValue( this.deAllocateData);
           this.form8.newForm.patchValue(this.deAllocateData);

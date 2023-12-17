@@ -1230,7 +1230,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 });
 
                 this.userRole = roleDataFilter[0]?.approvar_level_name;
-
+                  console.log(this.userRole , 'userRole Approved')
                 let costAdminId = 0;
                 // this.isMarked = [];
                 _.each(response.result[1], (item, index) => {
