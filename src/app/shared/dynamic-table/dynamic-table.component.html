@@ -308,7 +308,7 @@
                 <p-calendar appendTo="body" *ngIf="col?.filterType == 'datepicker'"
                   (onSelect)="isLazyLoadData ? '' :dateFilter($event,col?.columnKeyId,dt)"
                   (onClearClick)="isLazyLoadData ? '' :dateFilter(null,col?.columnKeyId,dt)"
-                  class="custom-cal-icon"  [style]="{'width':'100%'}" formControlName="{{col?.filterKey}}" dateFormat="dd-mm-yy" [minDate]="col?.min"
+                  class="custom-cal-icon"  [style]="{'width':'100%'}" formControlName="{{col?.filterKey}}" dateFormat="yyyy-mm-dd" [minDate]="col?.min"
                   [maxDate]="col?.max" [showIcon]="true" showButtonBar="true"></p-calendar>
                 <div  *ngIf="col?.filterType == 'range'">
                   <div style="display: flex; align-items: center;justify-content: space-evenly; height: 6px">

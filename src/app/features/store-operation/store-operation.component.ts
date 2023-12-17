@@ -1332,7 +1332,7 @@ selectName(name: string) {
           placeholder: "Role",
           control_name: "allocated_since",
           inputType: "datepicker",
-          initial_value:new Date(moment().format('YYYY-MM-DD hh:mm')),
+          initial_value:new Date(moment().format('YYYY-MM-DD HH:mm')),
           validations: [Validators.required],
           field_width: "col-md-3",
         },
@@ -4633,7 +4633,7 @@ selectName(name: string) {
              });
             this.formArr15[indexCompany]['options'] = data
           }) 
-          response.result.allocated_since  =response.result.allocated_since  && moment(response.result.allocated_since   ).format("DD-MM-YYYY hh:mm");
+  
           this.patchData = response.result
           // this.form6.newForm.controls["employee_id"].disable();
           // this.form6.newForm.controls["employee_email"].disable();
@@ -5910,7 +5910,7 @@ ReallocateAsset(e) {
           }) 
           response.result.allocated_since =
           response.result.allocated_since &&
-          moment(response.result.allocated_since).format("DD-MM-YYYY hh:mm");
+          moment(response.result.allocated_since).format("YYYY-MM-DD hh:mm");
 
           this.patchData = response.result
 
@@ -6052,9 +6052,7 @@ ReallocateAsset(e) {
         response.result.eol_date =
         response.result.eol_date &&
         moment(response.result.eol_date).format("DD-MM-YYYY hh:mm");
-        response.result.allocated_since =
-        response.result.allocated_since &&
-        moment(response.result.allocated_since).format("DD-MM-YYYY hh:mm");
+    
          this.getMasterDropdown('location').then(data => {
            data = _.filter(data, item => {
              return item.status == 1
