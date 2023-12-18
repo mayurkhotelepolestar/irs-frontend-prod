@@ -2318,7 +2318,7 @@ selectName(name: string) {
             placeholder: "Role",
             control_name: "allocated_since",
             inputType: "datepicker",
-            initial_value:new Date(moment().format('DD-MM-YYYY hh:mm hh:mm')),
+            initial_value:new Date(moment().format('YYYY-MM-DD hh:mm')),
             validations: [Validators.required],
             field_width: "col-md-3",
           },
@@ -5588,9 +5588,7 @@ ReallocateAsset(e) {
             response.result.eol_date =
             response.result.eol_date &&
             moment(response.result.eol_date).format("DD-MM-YYYY hh:mm");
-            response.result.allocated_since =
-            response.result.allocated_since &&
-            moment(response.result.allocated_since).format("DD-MM-YYYY hh:mm");
+          
            this.result = response.result
             this.getMasterDropdown('location').then(data => {
               data = _.filter(data, item => {
