@@ -307,7 +307,7 @@ export class UsersComponent implements OnInit {
         inputType: 'input',
         initial_value: null,
         validations: [Validators.required, Validators.maxLength(100)],
-        field_width: 'col-md-6'
+        field_width: 'col-md-3'
       },
       {
         label: 'Company',
