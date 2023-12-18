@@ -5223,9 +5223,12 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         );
       }
     }
+    console.log(this.apiData , 'this.apiData')
     this.apiData.forEach((item) => {
       const value = parseFloat(item.value);
-      item.level = value <= 3000 ? JSON.stringify(0) : item.level;
+      const unit = parseFloat(item.unit);
+      const  totalCost = value * unit;
+      item.level = totalCost <= 3000 ? JSON.stringify(0) : item.level;
     });
     let formData = new FormData();
     formData.append(
