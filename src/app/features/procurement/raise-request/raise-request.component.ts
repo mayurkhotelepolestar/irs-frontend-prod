@@ -5223,13 +5223,17 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         );
       }
     }
+    let isAmountLessThan3000 = false;
     console.log(this.apiData , 'this.apiData')
     this.apiData.forEach((item) => {
       const value = parseFloat(item.value);
       const unit = parseFloat(item.unit);
       const  totalCost = value * unit;
-      item.level = totalCost <= 3000 ? JSON.stringify(0) : item.level;
+      if (totalCost <= 3000) {
+        isAmountLessThan3000 = true;
+      }
     });
+   
     let formData = new FormData();
     formData.append(
       "category",
@@ -5239,12 +5243,16 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       "location",
       this.dropdownForm.newForm.controls["location"].value
     );
- console.log(this.apiData , 'apiDataMayur')
+  
     if (this.isInfraSelected) {
     } else {
       formData.append("data", JSON.stringify(this.apiData));
     }
-
+    if (isAmountLessThan3000) {
+      formData.append("is_less_amount", "1");
+    } else {
+      formData.append("is_less_amount", "0");
+    }
     let api = "";
     if (this.editRaisedRequest) {
       formData.append("id", this.id.toString());
