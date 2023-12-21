@@ -220,10 +220,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   category_name: any;
 
   levelOptions: any[] = [
-    {
-      label: "Pre-HOD",
-      value: "0",
-    },
+  
     {
       label: "L1-HOD",
       value: "1",
