@@ -5224,17 +5224,25 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         );
       }
     }
-    let isAmountLessThan3000 = false;
-    console.log(this.apiData , 'this.apiData')
+    let totalCost = 0;
+
+    console.log(this.apiData, 'this.apiData');
+    
     this.apiData.forEach((item) => {
       const value = parseFloat(item.value);
       const unit = parseFloat(item.unit);
-      const  totalCost = value * unit;
-      if (totalCost <= 3000) {
-        isAmountLessThan3000 = true;
-      }
+      const itemTotalCost = value * unit;
+      console.log(itemTotalCost, 'totalCostHOD');
+    
+      // Accumulate totalCost for each object
+      totalCost += itemTotalCost;
+      console.log(totalCost , 'totalCostFinal')
     });
-   
+    
+    const isAmountLessThan3000 = totalCost <= 3000;
+    
+    // isAmountLessThan3000 will be true if the total cost is less than or equal to 3000 for all objects combined
+    console.log(isAmountLessThan3000);
     let formData = new FormData();
     formData.append(
       "category",
