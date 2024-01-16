@@ -140,7 +140,7 @@
         <!-- <div class="col-md-8"> -->
          <div [ngClass]="attachmentFiles.length?'col-md-8':'col-md-12'">
           <div class="dynamic-common-form">
-            <label class="dynamic-label" for="remarks">Requirement Description
+            <label class="dynamic-label" for="remarks">Requirement Descriptio
               <!-- <span class="star">*</span>  -->
             </label>
             <div class="custom-edit-textaria">
@@ -1361,11 +1361,14 @@
     </div>
     </div>
     <div class="col-md-2 add-btn-sc" *ngIf="!hideAddBtn">
+      <div style="display: flex;">
       <button (click)="raiseProcurement()"  type="button" class="main-btn dynamic-button" style="padding: 8px 15px;">
         <i class="fas fa-plus-circle"></i>
         <span>Add</span>
       </button>
+      <button *ngIf="approvalBtn" type="button" (click)="onApprovalView();" class="main-btn">Approvers</button> 
     </div>
+  </div>
     <div class="col-md-2 add-btn-sc" *ngIf="hideAddBtn && !editRaisedRequest">
       <button (click)="requestRaised=false;typeRaiseRequest=0; dropdownForm.newForm.controls['category'].enable(); dropdownForm.newForm.controls['location'].enable(); dropdownForm.newForm.reset();hideAddBtn= !hideAddBtn;"  type="button" class="cancel-btn dynamic-button" style="padding: 8px 15px;">
         <i class="fas fa-sync" style="margin-right: 5px; font-size: 12px;"></i>
@@ -1456,7 +1459,7 @@
               <angular-editor [(ngModel)]="reasonOfRequest" [config]="editorConfigRemark" [disabled]="false"></angular-editor>
               <!-- <textarea id="remarks" rows="6" [(ngModel)]="reasonOfRequest" style="height: 130px;"></textarea> -->
               <span *ngIf="reasonRequired && !reasonOfRequest" style="color: #c02f24;font-size: 11px; position: absolute;">Requirement Description is mandatory</span>
-          </div>
+       </div>
         </div>
           <div class="col-md-4">
               <div class="upload-inn-section2" >
@@ -1484,11 +1487,25 @@
           
       </div>
   </div>
-  </div>
-    <div class="custom-btn-btm">
+  <div class="approverName">
+  <table>
+    <thead>
+      <tr>
+        <th *ngFor="let header of getTableHeaders()">{{ header }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td *ngFor="let data of approvarData">{{ data.approvar_name }}</td>
+      </tr>
+    </tbody>
+  </table>
+ <div class="custom-btn-btm">
     <button type="button" (click)="apihitting?'':onFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Submit'}} </button> 
     <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
   </div>
+</div>
+</div>
   </div>
   </div>
   

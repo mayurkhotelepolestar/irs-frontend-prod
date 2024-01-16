@@ -37,6 +37,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   locationOptions: any = [];
   approversSubCategoryOptions: any = [];
   alreadySelectedItems: any = [];
+  approvarData: any[] = [];
   attachmentFiles: any = [];
   attachmentFilesStationary: any = [];
   tableHeader: any = [];
@@ -521,6 +522,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   changedData: any = {};
   deliverobj: any;
   role: any;
+  approvalBtn: boolean;
 
   constructor(
     private globalService: GlobalService,
@@ -4662,6 +4664,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     } else {
       this.dropdownForm.isFormInvalid = true;
     }
+    if(this.apiData) {
+      this.approvalBtn = true ;
+    
+     }
   }
 
   viewStationaryConfiguration(index) {
@@ -5318,7 +5324,67 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         this.apihitting = false;
       });
   }
+  onApprovalView(){
+    let formdata = new FormData();
+// this.approvarData =   [
+//               {
+//                   "id": 18,
+//                   "level": 0,
+//                   "approvar_value": "PRE HOD",
+//                   "approvar_name": "Admin(admin@dlf.in)"
+//               },
+//               {
+//                   "id": 2,
+//                   "level": 2,
+//                   "approvar_value": "BU HEAD",
+//                   "approvar_name": "Mayur Khotele(mayur.khotele@polestarllp.com)"
+//               },
+//               {
+//                   "id": 3,
+//                   "level": 5,
+//                   "approvar_value": "COST ADMIN 1",
+//                   "approvar_name": "Admin(admin@dlf.in)"
+//               },
+//               {
+//                   "id": 16,
+//                   "level": 7,
+//                   "approvar_value": "IT HEAD 1",
+//                   "approvar_name": "Admin(admin@dlf.in)"
+//               },
+//              {
+//                   "id": 17,
+//                   "level": 8,
+//                   "approvar_value": "IT HEAD 2",
+//                   "approvar_name": "Admin(admin@dlf.in)"
+//               },
+//              {
+//                   "id": 4,
+//                   "level": 9,
+//                   "approvar_value": "IT HEAD 3",
+//                   "approvar_name": "Admin(admin@dlf.in)"
+//               }
+          
+      
+//     ]
+        
+    let obj = {
+      data : this.apiData,
+      type : this.typeRaiseRequest ? this.typeRaiseRequest : 2,
+      category :   this.dropdownForm.newForm.controls["category"].value
+      }
+    this.globalService.getRequest('getApprovalPreviewStandard', obj ).subscribe(
+      (response: any) => {
+      this.approvarData = response.result
+      } )
+    console.log(this.apiData ,  'onApprovalView' , this.typeRaiseRequest)
+  }
+  getTableHeaders() {
+    return this.approvarData.map(item => item.approvar_value);
+  }
 
+  getTableCells(headerIndex: number) {
+    return this.approvarData.map(item => item.approvar_name);
+  }
   viewHistory() {
     this.historyDisplay = true;
   }

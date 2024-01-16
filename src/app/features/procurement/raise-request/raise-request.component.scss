@@ -23,7 +23,24 @@
     position: sticky;
     top: 0;
   }
-  
+  .approverName {
+    display: flex;
+  }
+  .approverName thead tr th {
+    /* background: #2c303b; */
+    background: #007ed6;
+    color: #fff;
+    border: 1px solid #54a3da;
+    text-align: center;
+    font-size: 11px;
+    padding: 3px 8px;
+    position: sticky;
+    top: 0;
+  }
+
+  .approverName table {
+    width: 700px;
+  }
   .custome-table table tbody tr td {
     border: 1px solid #d8d3d3;
     font-size: 11px;
