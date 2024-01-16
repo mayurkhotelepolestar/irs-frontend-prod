@@ -5331,7 +5331,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       type : this.typeRaiseRequest ? this.typeRaiseRequest : 2,
       category :   this.dropdownForm.newForm.controls["category"].value
       }
-    this.globalService.getRequest('getApprovalPreviewStandard', obj ).subscribe(
+    this.globalService.getRequest('procurement/getApprovalPreviewStandard', obj ).subscribe(
       (response: any) => {
       this.approvarData = response.result;
       } )
