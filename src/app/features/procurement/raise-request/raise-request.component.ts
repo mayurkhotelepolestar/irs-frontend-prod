@@ -5325,48 +5325,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       });
   }
   onApprovalView(){
-    let formdata = new FormData();
-// this.approvarData =   [
-//               {
-//                   "id": 18,
-//                   "level": 0,
-//                   "approvar_value": "PRE HOD",
-//                   "approvar_name": "Admin(admin@dlf.in)"
-//               },
-//               {
-//                   "id": 2,
-//                   "level": 2,
-//                   "approvar_value": "BU HEAD",
-//                   "approvar_name": "Mayur Khotele(mayur.khotele@polestarllp.com)"
-//               },
-//               {
-//                   "id": 3,
-//                   "level": 5,
-//                   "approvar_value": "COST ADMIN 1",
-//                   "approvar_name": "Admin(admin@dlf.in)"
-//               },
-//               {
-//                   "id": 16,
-//                   "level": 7,
-//                   "approvar_value": "IT HEAD 1",
-//                   "approvar_name": "Admin(admin@dlf.in)"
-//               },
-//              {
-//                   "id": 17,
-//                   "level": 8,
-//                   "approvar_value": "IT HEAD 2",
-//                   "approvar_name": "Admin(admin@dlf.in)"
-//               },
-//              {
-//                   "id": 4,
-//                   "level": 9,
-//                   "approvar_value": "IT HEAD 3",
-//                   "approvar_name": "Admin(admin@dlf.in)"
-//               }
-          
-      
-//     ]
-        
+    let formdata = new FormData();    
     let obj = {
       data : this.apiData,
       type : this.typeRaiseRequest ? this.typeRaiseRequest : 2,
@@ -5374,7 +5333,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       }
     this.globalService.getRequest('getApprovalPreviewStandard', obj ).subscribe(
       (response: any) => {
-      this.approvarData = response.result
+      this.approvarData = response.result;
       } )
     console.log(this.apiData ,  'onApprovalView' , this.typeRaiseRequest)
   }
@@ -5388,7 +5347,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   viewHistory() {
     this.historyDisplay = true;
   }
-
+ 
   defaultVendorChecked: boolean = false;
   onVendorDefaultChange(event) {
     if (this.defaultVendorChecked) {
