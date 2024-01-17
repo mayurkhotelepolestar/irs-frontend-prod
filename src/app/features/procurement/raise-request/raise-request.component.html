@@ -1417,7 +1417,7 @@
                             <label style="text-align: center;" *ngIf='itemdata.key!="5Unit" && itemdata.key!="4Value" && itemdata.key!="6Total Cost"'>
                               {{itemdata.value}}
                             </label> 
-
+                       
                             <label style="text-align: center;" *ngIf='itemdata.key=="4Value" || itemdata.key=="6Total Cost"'>
                               {{itemdata.value | indianCurrency}}
                             </label> 
@@ -1487,23 +1487,32 @@
           
       </div>
   </div>
-  <div class="approverName">
-  <table>
-    <thead>
-      <tr>
-        <th *ngFor="let header of getTableHeaders()">{{ header }}</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td *ngFor="let data of approvarData">{{ data.approvar_name }}</td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="approvalTable" >
+    <table  >
+      <thead>
+        <tr>
+          <th *ngFor="let heading of approversHeadings">{{ heading }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let obj of approvarData">
+          <td *ngFor="let heading of approversHeadings">
+            <div *ngFor="let item of obj[heading]">
+              {{ item.approvar_value }}: {{ item.approvar_name }}<br>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+    <div style="margin-top:  -100px !important; margin-left: 400px !important;">
+
+
  <div class="custom-btn-btm">
     <button type="button" (click)="apihitting?'':onFormSubmit();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Submit'}} </button> 
-    <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel </button> 
+    <button type="button" (click)="onCancelClick();" class="cancel-btn">Cancel</button> 
   </div>
+
 </div>
 </div>
   </div>
