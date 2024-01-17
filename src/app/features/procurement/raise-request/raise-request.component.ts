@@ -4679,11 +4679,55 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       
       }
 
+    //   this.approvarData = [
+    //     {
+    //         "Business Approval": [
+    //             {
+    //                 "id": 18,
+    //                 "level": 0,
+    //                 "approvar_value": "PRE HOD",
+    //                 "approvar_name": "Admin (admin@dlf.in)"
+    //             }
+    //         ],
+    //         "Cost Approval": [
+    //             {
+    //                 "id": 3,
+    //                 "level": 5,
+    //                 "approvar_value": "COST ADMIN 1",
+    //                 "approvar_name": "Ram Krishna (yadav-ramkrishna@dlf.in)"
+    //             }
+    //         ],
+    //         "IT Approval": [
+    //             {
+    //                 "id": 16,
+    //                 "level": 7,
+    //                 "approvar_value": "IT HEAD 1",
+    //                 "approvar_name": "Admin (admin@dlf.in)"
+    //             },
+    //             {
+    //                 "id": 17,
+    //                 "level": 8,
+    //                 "approvar_value": "IT HEAD 2",
+    //                 "approvar_name": "Admin (admin@dlf.in)"
+    //             },
+    //             {
+    //                 "id": 4,
+    //                 "level": 9,
+    //                 "approvar_value": "IT HEAD 3",
+    //                 "approvar_name": "Admin (admin@dlf.in)"
+    //             }
+    //         ]
+    //     }
+    // ];
+    //console.log("result0", this.approvarData);
     if (this.typeRaiseRequest == 1){
       this.globalService.getRequest('procurement/getApprovalPreviewStandard', obj ).subscribe(
         (response: any) => {
-        
+        //console.log("result1", response.result);
         this.approvarData = response.result;
+        //console.log("result2", this.approvarData);
+        this.approversHeadings = Object.keys(this.approvarData[0]);
+        //console.log("appHeading", this.approversHeadings);
         } ) 
     }
     if(this.typeRaiseRequest != 1) {
@@ -4691,11 +4735,12 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       (response: any) => {
       
       this.approvarData = response.result;
+      this.approversHeadings = Object.keys(this.approvarData[0]);
       } )
     }
      console.log(this.apiData , 'apiDataValue');
 
-      this.approversHeadings = Object.keys(this.approvarData[0]);
+      //this.approversHeadings = Object.keys(this.approvarData[0]);
          
       console.log(this.approversHeadings , 'checkingApprovar')
   }
@@ -4996,6 +5041,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     this.globalService.getRequest('procurement/getApprovalPreviewStandard', obj ).subscribe(
       (response: any) => {
        this.approvarData = response.result;
+       this.approversHeadings = Object.keys(this.approvarData[0]);
       } )
     console.log('this.apiData' , this.apiData)
   }
