@@ -4671,14 +4671,23 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     } else {
       this.dropdownForm.isFormInvalid = true;
     }
-    let obj = {
-      data : this.apiData,
-      type : this.typeRaiseRequest ? this.typeRaiseRequest : 2,
-      category :   this.dropdownForm.newForm.controls["category"].value,
-      subcategory : this.dropdownForm.newForm.controls["sub_category"].value,
-      
-      }
-
+   
+    let obj: { 
+      data: any;
+      type: any;
+      category: any;
+      subcategory: any;
+      BuId?: any; // Make BuId an optional property
+    } = {
+      data: this.apiData,
+      type: this.typeRaiseRequest ? this.typeRaiseRequest : 2,
+      category: this.dropdownForm.newForm.controls["category"].value,
+      subcategory: this.dropdownForm.newForm.controls["sub_category"].value,
+    };
+    if ( this.typeRaiseRequest != 1 && this.dropdownForm.newForm.controls["bu_id"].value) {
+      obj.BuId = this.dropdownForm.newForm.controls["bu_id"].value
+    }
+  console.log(obj , 'objectData')
     //   this.approvarData = [
     //     {
     //         "Business Approval": [
@@ -5148,6 +5157,18 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       this.dropdownForm.newForm.reset();
       this.requestRaised = false;
     }
+    let obj = {
+      data : this.apiData,
+      type : this.typeRaiseRequest ? this.typeRaiseRequest : 2,
+      category :   this.dropdownForm.newForm.controls["category"].value,
+      subcategory : this.dropdownForm.newForm.controls["sub_category"].value,
+      
+      }
+    this.globalService.getRequest('procurement/getApprovalPreviewStandard', obj ).subscribe(
+      (response: any) => {
+       this.approvarData = response.result;
+       this.approversHeadings = Object.keys(this.approvarData[0]);
+      } )
   }
 
   stationaryRemove(i) {
