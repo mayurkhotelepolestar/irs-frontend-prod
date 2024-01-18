@@ -4677,7 +4677,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       type: any;
       category: any;
       subcategory: any;
-      BuId?: any; // Make BuId an optional property
+      bu_id?: any; // Make BuId an optional property
     } = {
       data: this.apiData,
       type: this.typeRaiseRequest ? this.typeRaiseRequest : 2,
@@ -4685,7 +4685,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       subcategory: this.dropdownForm.newForm.controls["sub_category"].value,
     };
     if ( this.typeRaiseRequest != 1 && this.dropdownForm.newForm.controls["bu_id"].value) {
-      obj.BuId = this.dropdownForm.newForm.controls["bu_id"].value
+      obj.bu_id = this.dropdownForm.newForm.controls["bu_id"].value,
+      obj.subcategory = null;
     }
   console.log(obj , 'objectData')
     //   this.approvarData = [
