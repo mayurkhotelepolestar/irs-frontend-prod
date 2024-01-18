@@ -4683,7 +4683,12 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       type: this.typeRaiseRequest ? this.typeRaiseRequest : 2,
       category: this.dropdownForm.newForm.controls["category"].value,
       subcategory: this.dropdownForm.newForm.controls["sub_category"].value,
+     
+      
     };
+    if((this.typeRaiseRequest != 1) && (!this.dropdownForm.newForm.controls["bu_id"].value)) {
+      obj.bu_id = null
+    }
     if ( this.typeRaiseRequest != 1 && this.dropdownForm.newForm.controls["bu_id"].value) {
       obj.bu_id = this.dropdownForm.newForm.controls["bu_id"].value,
       obj.subcategory = null;
