@@ -153,6 +153,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   isInfraSelected: boolean = false;
   isItHead: boolean = false;
   showTotalCostRow: boolean = false;
+  showDisclaimerData : boolean = false ;
   showArrowData: boolean = false;
   showRaiseRequest: boolean = false;
   showUserView: boolean = false;
@@ -4683,9 +4684,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       type: this.typeRaiseRequest ? this.typeRaiseRequest : 2,
       category: this.dropdownForm.newForm.controls["category"].value,
       subcategory: this.dropdownForm.newForm.controls["sub_category"].value,
-     
-      
-    };
+      };
     if((this.typeRaiseRequest != 1) && (!this.dropdownForm.newForm.controls["bu_id"].value)) {
       obj.bu_id = null
     }
@@ -4735,6 +4734,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     //     }
     // ];
     //console.log("result0", this.approvarData);
+    if (this.typeRaiseRequest != 1) {
+      this.showDisclaimerData = true;
+    } else {
+      this.showDisclaimerData = false;
+    }
     if (this.typeRaiseRequest == 1){
       this.globalService.getRequest('procurement/getApprovalPreviewStandard', obj ).subscribe(
         (response: any) => {
