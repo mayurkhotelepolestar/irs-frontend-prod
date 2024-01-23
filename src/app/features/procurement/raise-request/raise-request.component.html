@@ -1498,7 +1498,7 @@
         <tr *ngFor="let obj of approvarData">
           <td *ngFor="let heading of approversHeadings">
             <div *ngFor="let item of obj[heading]">
-              <ng-container *ngIf="(heading === 'Cost Approval'  && this.typeRaiseRequest != 1) || heading === 'IT Approval' || heading === 'User Approval'; else showWithDash">
+              <ng-container *ngIf="(heading === 'Cost Approval'  && this.typeRaiseRequest == 1) || heading === 'IT Approval' || heading === 'User Approval'; else showWithDash">
                 {{ item.approvar_name }}
               </ng-container>
               <ng-template #showWithDash>
