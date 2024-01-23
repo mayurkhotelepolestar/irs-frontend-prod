@@ -4744,6 +4744,35 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         (response: any) => {
         //console.log("result1", response.result);
         this.approvarData = response.result;
+      // this.approvarData =  [
+      //     {
+      //         "Business Approval": [
+      //             {
+      //                 "id": 18,
+      //                 "level": 0,
+      //                 "approvar_value": "PRE HOD",
+      //                 "approvar_name": "Admin (admin@dlf.in)"
+      //             },
+      //             {
+      //               "id": 18,
+      //               "level": 0,
+      //               "approvar_value": "PRE HOD",
+      //               "approvar_name": "Admin (admin@dlf.in)"
+      //           },
+                
+      //         ],
+      //         "Cost Approval": [
+      //             {
+      //            "approvar_name" : "Cost Related Approval"
+      //             }
+      //         ],
+      //         "IT Approval": [
+      //        {
+      //         "approvar_name" : "It Related Approval"
+      //        }
+      //         ]
+      //     }
+      // ],
         //console.log("result2", this.approvarData);
         this.approversHeadings = Object.keys(this.approvarData[0]);
         //console.log("appHeading", this.approversHeadings);
@@ -4754,6 +4783,63 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       (response: any) => {
       
       this.approvarData = response.result;
+    //   this.approvarData =  [
+    //     {
+    //       "Cost Approval": [
+    //         {
+    //           "id": 18,
+    //           "level": 0,
+    //           "approvar_value": "PRE HOD",
+    //           "approvar_name": "Admin (admin@dlf.in)"
+    //       },
+    //       {
+    //         "id": 18,
+    //         "level": 0,
+    //         "approvar_value": "PRE HOD",
+    //         "approvar_name": "Admin (admin@dlf.in)"
+    //     }
+    //     ],
+    //     "User Approval": [
+    //       {
+    //      "approvar_name" : "Your Approval"
+    //       }
+    //   ],
+    //         "Business Approval": [ 
+    //             {
+    //                 "id": 18,
+    //                 "level": 0,
+    //                 "approvar_value": "PRE HOD",
+    //                 "approvar_name": "Admin (admin@dlf.in)"
+    //             },
+    //             {
+    //               "id": 18,
+    //               "level": 0,
+    //               "approvar_value": "PRE HOD",
+    //               "approvar_name": "Admin (admin@dlf.in)"
+    //           },
+    //           {
+    //             "id": 18,
+    //             "level": 0,
+    //             "approvar_value": "PRE HOD",
+    //             "approvar_name": "Admin (admin@dlf.in)"
+    //         },
+    //         {
+    //           "id": 18,
+    //           "level": 0,
+    //           "approvar_value": "PRE HOD",
+    //           "approvar_name": "Devender Paliw(paliwal-devendra@dlf.in)"
+    //       }
+          
+
+    //         ],
+          
+    //         "IT Approval": [
+    //        {
+    //         "approvar_name" : "It Related Approval"
+    //        }
+    //         ]
+    //     }
+    // ],
       this.approversHeadings = Object.keys(this.approvarData[0]);
       } )
     }

@@ -1498,16 +1498,21 @@
         <tr *ngFor="let obj of approvarData">
           <td *ngFor="let heading of approversHeadings">
             <div *ngFor="let item of obj[heading]">
-              {{ item.approvar_value }}: {{ item.approvar_name }}<br>
+              {{ item.approvar_value }} - {{ item.approvar_name }}<br>
+              
             </div>
+            <h6 *ngIf="showDisclaimerData && heading === 'Business Approval'" style="color: #fa2b2b; font-size: 12px;">
+              # Depending upon value, your business level approval will be auto-selected by the system
+            </h6>
           </td>
         </tr>
       </tbody>
     </table>
     <div style="width: 200px !important; margin-left: 440px;">
-    <h6 *ngIf="showDisclaimerData" style="color: #fa2b2b; font-size: 14px;"># Depending upon value, your business level approval will be auto selected by system</h6></div>
+
   </div>
-    <div style="margin-top:  -90px !important; margin-left: 400px !important;">
+  </div>
+    <div style="margin-top:  -60px !important; margin-left: 400px !important;">
 
 
  <div class="custom-btn-btm">
