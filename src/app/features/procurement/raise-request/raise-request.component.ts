@@ -5241,11 +5241,12 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
 
     if (i < this.tableData.length) {
-      for (let j = i; j <= this.tableData.length; j++) {
+     
+      for (let j = i; j < this.tableData.length; j++) {
         this.tableData[j]["1S.No."] = j + 1;
       }
     }
-
+   console.log('tableDataApi' , this.apiData)
     if (this.url == "raise-request" && this.tableData.length == 0) {
       this.maxHeaderLevel = false;
       this.dropdownForm.newForm.controls["category"].enable();
