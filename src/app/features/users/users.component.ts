@@ -361,7 +361,7 @@ export class UsersComponent implements OnInit {
         control_name: 'pre_hod_id',
         inputType: 'single-select',
         options: _.filter(this.userList, item => item.status == 1),
-        validations: [Validators.required],
+        showClear : true,
         field_width: 'col-md-3'
       },
       {
