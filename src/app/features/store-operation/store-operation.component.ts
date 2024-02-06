@@ -45,6 +45,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   display: boolean;
   items1: any[];
   inputIsFocused: boolean = false;
+  inputEmployeeIdFocused: boolean = false;
   inputEmailIsFocused: boolean = false;
   PoFile: File;
   remark : any ;
@@ -84,10 +85,8 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   progress: number;
   formArr1: any[];
   filteredSuggestions: Employee[] = [];
+  filteredEmailIDSuggestions: Employee[] = [];
   filteredEmailSuggestions: Employee[] = [];
-  user : {
-    name : 'mayur'
-  }
   formArr2: any = [];
   formArr3: any = [];
   formArr4: any = [];
@@ -113,6 +112,7 @@ maxDate: Date;
   orderIds: any[] = [];
   excelDataNew = [];
   searchText: string = '';
+  empidSearch: string = '';
   selectedEmail: string = ''; 
   emailSearchText : string = '';
   singleAddAsset = [];
@@ -164,6 +164,7 @@ maxDate: Date;
   deallocationListdetails: {};
   apihitting: boolean;
   apihittingName : boolean ;
+  apihittingempId : boolean ;
   apihittingId : boolean ;
   uploadProgress = 0;
   id: any;
@@ -275,6 +276,7 @@ maxDate: Date;
   }
   }
   getNameSuggestions(input: string) {
+    
     this.getMasterDropdown('employee').then((data: Employee[]) => {
       data = _.filter(data, item => {
         return item.status == 1
@@ -293,7 +295,25 @@ maxDate: Date;
       
 }
 }
-
+getEmpIDSuggestions(input: string) {
+  this.getMasterDropdown('employee').then((data: Employee[]) => {
+    data = _.filter(data, item => {
+      return item.status == 1
+    });
+    this.filteredEmailIDSuggestions = data.filter(item => {
+      return item.id.toLowerCase().includes(this.empidSearch.toLowerCase());
+    });
+   this.showSuggestions = false ;
+    let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'employee_id' });
+    
+    console.log(indexCompany , 'indexCompan1' , data)
+     console.log(this.formArrayPO[indexCompany]['options'] = data , 'dta2 ')
+  })
+  this.selectedSuggestion = input
+  if (input.length >= 1) {
+    
+}
+}
 getEmailSuggestions(input: string) {
   this.getMasterDropdown('employee').then((data: Employee[]) => {
     data = _.filter(data, item => {
@@ -326,6 +346,13 @@ selectName(name: string) {
   // Clear the filtered suggestions
   this.filteredSuggestions = [];
   this.inputIsFocused = false;
+}
+selectEmpID(id: string) {
+  // Set the selected email in the input field
+  this.empidSearch = id;
+  // Clear the filtered suggestions
+  this.filteredEmailIDSuggestions = [];
+  this.inputEmployeeIdFocused = false;
 }
   getSuggestionsAsset(input: string) {
     this.showData = false;
@@ -989,6 +1016,7 @@ selectName(name: string) {
         { label: "Plotter", value: "Plotter" },
         { label: "Switch", value: "Switch" },
         { label: "iPad", value: "iPad" },
+        { label: "KOT Printer", value: "KOT Printer" },
 
         ] ,
         validations: [Validators.required],
@@ -1011,6 +1039,7 @@ selectName(name: string) {
           { label: "DJ", value: "DJ" },
           { label: "SAMSUNG", value: "SAMSUNG" },
           { label: "Microsoft", value: "Microsoft" },
+          { label: "EPSON", value: "EPSON" },
           { label: "Assemballed", value: "Assemballed" },
           ] ,
         validations: [Validators.required],
@@ -1974,6 +2003,7 @@ selectName(name: string) {
           { label: "Plotter", value: "Plotter" },
           { label: "Switch", value: "Switch" },
           { label: "iPad", value: "iPad" },
+          { label: "KOT Printer", value: "KOT Printer" }
   
           ] ,
           validations: [Validators.required],
@@ -1996,7 +2026,8 @@ selectName(name: string) {
             { label: "DJ", value: "DJ" },
             { label: "SAMSUNG", value: "SAMSUNG" },
             { label: "Microsoft", value: "Microsoft" },
-            { label: "Assemballed", value: "Assemballed" },
+            { label: "EPSON", value: "EPSON" },
+            { label: "Assemballed", value: "Assemballed" }
             ] ,
           validations: [Validators.required],
           field_width: "col-md-3",
@@ -2404,6 +2435,7 @@ selectName(name: string) {
             { label: "Firewall", value: "Firewall" },
             { label: "Plotter", value: "Plotter" },
             { label: "Switch", value: "Switch" },
+            { label: "KOT Printer", value: "KOT Printer" },
             { label: "iPad", value: "iPad" },
     
             ] ,
@@ -2427,6 +2459,7 @@ selectName(name: string) {
               { label: "DJ", value: "DJ" },
               { label: "SAMSUNG", value: "SAMSUNG" },
               { label: "Microsoft", value: "Microsoft" },
+              { label: "EPSON", value: "EPSON" },
               { label: "Assemballed", value: "Assemballed" },
               ] ,
             validations: [Validators.required],
@@ -4129,6 +4162,7 @@ selectName(name: string) {
             this.showMessage = false;
             this.showBtn = false;
             this.deallocated = false ;
+            this.searchData = false;
               this.toaster.showToaster('error','No Data Found');
           }
        if (response.result != null ) {
@@ -4240,23 +4274,174 @@ selectName(name: string) {
       )
     
   }
+  getTableDataEmployeeID() {
+    const input = document.getElementById('empid') as HTMLInputElement;
+  const value = input.value.trim();
+   
+  
+    this.apihittingempId = true;
+    const serialNumber = this.selectedSuggestion;
+    if (value) {
+      let obj = value
+    }
+    
+     let searchID = value;
+  //  let type = typeof value;
+  //  console.log('type' , type)
+     
+   
+    this.globalService.getRequestWithParams("asset/employeeid/" + searchID).subscribe(
+        (response: any) => {
+       
+          if (response.result.length === 0 ){
+            this.showSearchData = false ;
+            this.allocationHistoryBtn = false;
+            this.showMessage = false;
+            this.showBtn = false;
+            this.deallocated = false ;
+              this.toaster.showToaster('error','No Data Found');
+          }
+       if (response.result != null ) {
+        // this.employeeData = true ;
+        this.showSearchData = true ;
+        
+
+        response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY hh:mm");
+        response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY hh:mm");
+        response.result.insured_from =response.result.insured_from && moment(response.result.insured_from).format("DD-MM-YYYY hh:mm");
+        response.result.insured_to =response.result.insured_to && moment(response.result.insured_to).format("DD-MM-YYYY hh:mm");
+        response.result.warranty_expiry_date =response.result.warranty_expiry_date  && moment(response.result.warranty_expiry_date ).format("DD-MM-YYYY hh:mm");
+        response.result.allocated_since  =response.result.allocated_since  && moment(response.result.allocated_since   ).format("DD-MM-YYYY hh:mm");
+        response.result.allocated_till  =response.result.allocated_till  && moment(response.result.allocated_till   ).format("DD-MM-YYYY hh:mm");
+         // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY hh:mm");
+         // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY hh:mm HH:mm:ss");
+         // item["delivery_status"]=item.delivery_status==0?"Pending" : item.delivery_status==1 ? "Partial Delivered" : item.delivery_status==2 ? "Delivered" : "";
+        // if ( response.result.allocated_till != null ) {
+        //   response.result.allocated_till = response.result.allocated_till
+        // }
+        // else {
+        //   response.result.allocated_till = 'N/A'
+        // }
+   
+        this.getMasterDropdown('company').then(data => {
+          data = _.filter(data, item => {
+            return item.status == 1
+          });
+          this.companyOptions = data;
+       
+          // let indexCompany = _.findIndex(this.formArrAllocation, { control_name: 'company' });
+          // this.formArrAllocation[indexCompany]['options'] = data
+        })
+        let companyName = this.companyOptions.find(company => company.id === response.result.company);
+        
+       this.apihittingempId = false;
+       console.log(response.result , 'resdpl')
+      //  this.showData = true
+       const newObj = Object.setPrototypeOf(response.result, null);
+       if (response.result[0].employee_email == 'ithelpdesk@dlf.in' && response.result[0].allocation_approved_at != null) {
+         this.showBtn = true ;
+         this.deallocated = false ;
+         this.showMessage = false ;
+         console.log(response.result , 'check1')
+       }
+       else if (response.result[0].employee_email != 'ithelpdesk@dlf.in' && response.result[0].allocated_till ==  null && response.result[0].allocation_approved_at != null  ){
+         this.showBtn = false ;
+         this.deallocated = true ; 
+         this.showMessage = false ;
+         console.log(response.result , 'check2')
+       }
+       else if ((response.result[0].allocation_approved_at == null || response.result[0].allocated_till != null) && response.result.length != 0) {
+          this.showBtn = false;
+          this.deallocated = false
+          this.showMessage = true ;
+          console.log(response.result , 'check3')
+       }
+       if ( response.result.length === 1 ) {
+        this.allocationHistoryBtn = true ;
+        this.serialData =   response.result[0].serial_number ;
+        this.selectedSuggestion =  response.result[0].serial_number ;
+        this.searchData = response.result[0] ;
+    } else if (response.result.length != 0) {
+      this.employeeData = true;
+      this.showBtn = false;
+      this.showSearchData = false;
+      this.allocationHistoryBtn = false;
+      this.showMessage = false;
+      
+      this.deallocated = false ;
+    } 
+
+    // if (response.result.length === 0 ){
+    //   this.showSearchData = false ;
+    //   this.allocationHistoryBtn = false;
+    //   this.showMessage = false;
+    //   this.showBtn = false;
+    //   this.deallocated = false ;
+    //     this.toaster.showToaster('error','Invalid Employee Name');
+    // }
+        this.viewData = response.result
+  
+         
+        this.employeeIdData = response.result;
+     
+          this.searchData['company'] = companyName.name;
+        
+
+   
+          
+     
+      
+        
+       }
+      
+        
+         
+        },
+        (error: any) => {
+          this.searchData = [];
+          this.allocationHistoryBtn = false;
+          this.apihittingempId = false
+          this.showSearchData = false ;
+          this.showData = false;
+          this.showBtn = false
+          this.deallocated = false
+          // this.toaster.showToaster('success','Password Updated Successfully');
+        }
+      )
+    
+  }
   onInputFocus() {
     this.inputIsFocused = true;
+    this.inputEmployeeIdFocused = false;
+    this.inputEmailIsFocused = false;
+   this.emailSearchText = '' ;
+   this.empidSearch = '';
+   this.showSuggestions = false ;
+  }
+  onInputEmployeeIDFocus() {
+    this.inputIsFocused = false;
     this.inputEmailIsFocused = false;
    this.emailSearchText = '' ;
    this.showSuggestions = false ;
+   this.searchText = '' ;
+   this.inputEmployeeIdFocused = true ;
   }
   onInputEmailFocus(){
     this.inputIsFocused = false;
+    this.inputEmployeeIdFocused = false;
     this.searchText = '' ;
+    this.empidSearch = '';
+    
     this.inputEmailIsFocused = true;
     this.showSuggestions = false ;
   }
   onInputSerialFocus(){
     this.inputIsFocused = false;
+    this.inputEmployeeIdFocused = false;
     this.inputEmailIsFocused = false ;
     this.searchText = '';
     this.emailSearchText = '' ;
+    this.empidSearch = ''
   }
   onInputBlur() {
     this.inputIsFocused = false;
