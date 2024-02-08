@@ -45,6 +45,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   display: boolean;
   items1: any[];
   inputIsFocused: boolean = false;
+  inputEmployeeIdFocused: boolean = false;
   inputEmailIsFocused: boolean = false;
   PoFile: File;
   remark : any ;
@@ -84,10 +85,8 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   progress: number;
   formArr1: any[];
   filteredSuggestions: Employee[] = [];
+  filteredEmailIDSuggestions: Employee[] = [];
   filteredEmailSuggestions: Employee[] = [];
-  user : {
-    name : 'mayur'
-  }
   formArr2: any = [];
   formArr3: any = [];
   formArr4: any = [];
@@ -113,6 +112,7 @@ maxDate: Date;
   orderIds: any[] = [];
   excelDataNew = [];
   searchText: string = '';
+  empidSearch: string = '';
   selectedEmail: string = ''; 
   emailSearchText : string = '';
   singleAddAsset = [];
@@ -164,6 +164,7 @@ maxDate: Date;
   deallocationListdetails: {};
   apihitting: boolean;
   apihittingName : boolean ;
+  apihittingempId : boolean ;
   apihittingId : boolean ;
   uploadProgress = 0;
   id: any;
@@ -275,6 +276,7 @@ maxDate: Date;
   }
   }
   getNameSuggestions(input: string) {
+    
     this.getMasterDropdown('employee').then((data: Employee[]) => {
       data = _.filter(data, item => {
         return item.status == 1
@@ -293,7 +295,25 @@ maxDate: Date;
       
 }
 }
-
+getEmpIDSuggestions(input: string) {
+  this.getMasterDropdown('employee').then((data: Employee[]) => {
+    data = _.filter(data, item => {
+      return item.status == 1
+    });
+    this.filteredEmailIDSuggestions = data.filter(item => {
+      return item.id.toLowerCase().includes(this.empidSearch.toLowerCase());
+    });
+   this.showSuggestions = false ;
+    let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'employee_id' });
+    
+    console.log(indexCompany , 'indexCompan1' , data)
+     console.log(this.formArrayPO[indexCompany]['options'] = data , 'dta2 ')
+  })
+  this.selectedSuggestion = input
+  if (input.length >= 1) {
+    
+}
+}
 getEmailSuggestions(input: string) {
   this.getMasterDropdown('employee').then((data: Employee[]) => {
     data = _.filter(data, item => {
@@ -326,6 +346,13 @@ selectName(name: string) {
   // Clear the filtered suggestions
   this.filteredSuggestions = [];
   this.inputIsFocused = false;
+}
+selectEmpID(id: string) {
+  // Set the selected email in the input field
+  this.empidSearch = id;
+  // Clear the filtered suggestions
+  this.filteredEmailIDSuggestions = [];
+  this.inputEmployeeIdFocused = false;
 }
   getSuggestionsAsset(input: string) {
     this.showData = false;
@@ -989,6 +1016,7 @@ selectName(name: string) {
         { label: "Plotter", value: "Plotter" },
         { label: "Switch", value: "Switch" },
         { label: "iPad", value: "iPad" },
+        { label: "KOT Printer", value: "KOT Printer" },
 
         ] ,
         validations: [Validators.required],
@@ -1011,6 +1039,7 @@ selectName(name: string) {
           { label: "DJ", value: "DJ" },
           { label: "SAMSUNG", value: "SAMSUNG" },
           { label: "Microsoft", value: "Microsoft" },
+          { label: "EPSON", value: "EPSON" },
           { label: "Assemballed", value: "Assemballed" },
           ] ,
         validations: [Validators.required],
@@ -1151,6 +1180,41 @@ selectName(name: string) {
         control_name: "mac_address",
         inputType: "input",
        
+        field_width: "col-md-3",
+      },
+      {
+        label: "OS Details",
+        placeholder: "Level",
+        control_name: "os_details",
+        inputType: "single-select",
+        options: [
+          { label: "Window 11", value: "Window11" },
+          {label : "Windows Server 2022" , value : "Windows Server 2022"},
+          {label : "Windows Server 2019" , value : "Windows Server 2019"},
+          {label : "Windows Server 2016" , value : "Windows Server 2016"},
+          {label : "Windows Server 2012 (R2)" , value : "Windows Server 2012 (R2)"},
+          {label : "Windows Server 2008 (R2)" , value : "Windows Server 2008 (R2)"},
+          {label : "Windows Server 2003 (R2)" , value : "Windows Server 2003 (R2)"},
+          {label : "Windows 2000 Server" , value : "Windows 2000 Server"},
+          {label : "Windows NT 4.0" , value : "Windows NT 4.0"},
+          {label : "Windows NT 3.51" , value : "Windows NT 3.51"},
+          {label : "Windows NT 3.5" , value : "Windows NT 3.5"},
+          {label : "Windows NT 3.1" , value : "Windows NT 3.1"},
+          { label: "Window 10s", value: "Window10s" },
+          { label: "Window 10", value: "Window10" },
+          { label: "Android Version 13", value: "Android Version 13" },
+          { label: "Android Version 12", value: "Android Version 12" },
+          { label: "Android Version 11", value: "Android Version 11" },
+          { label: "IOS Version 17", value: "IOS Version 17" },
+          { label: "IOS Version 16", value: "IOS Version 16" },
+          { label: "IOS Version 15", value: "IOS Version 15" },
+          { label: "IOS Version 15", value: "IOS Version 15" },
+          { label: "IOS Version 15", value: "IOS Version 15" },
+          { label: "Linux Mint 21.2", value: "Linux mint 21.2" },
+          { label: "Ubuntu", value: "Ubuntu" },
+          { label : "Not Applicable" , value : "Not Applicable"}
+        ],
+        validations: [Validators.required],
         field_width: "col-md-3",
       },
     ]),
@@ -1308,7 +1372,7 @@ selectName(name: string) {
           placeholder: "Role",
           control_name: "allocated_since",
           inputType: "datepicker",
-          initial_value:new Date(moment().format('YYYY-MM-DD hh:mm')),
+          initial_value:new Date(moment().format('YYYY-MM-DD HH:mm')),
           validations: [Validators.required],
           field_width: "col-md-3",
         },
@@ -1659,7 +1723,7 @@ selectName(name: string) {
         label: "Host Name",
         placeholder: "Host Name",
         control_name: "host_name",
-        inputType: "input",
+        inputType: "highLight",
        
         field_width: "col-md-3",
       },
@@ -1669,6 +1733,41 @@ selectName(name: string) {
         control_name: "mac_address",
         inputType: "input",
        
+        field_width: "col-md-3",
+      },
+      {
+        label: "OS Details",
+        placeholder: "Level",
+        control_name: "os_details",
+        inputType: "single-highLight",
+        options: [
+          { label: "Window 11", value: "Window11" },
+          {label : "Windows Server 2022" , value : "Windows Server 2022"},
+          {label : "Windows Server 2019" , value : "Windows Server 2019"},
+          {label : "Windows Server 2016" , value : "Windows Server 2016"},
+          {label : "Windows Server 2012 (R2)" , value : "Windows Server 2012 (R2)"},
+          {label : "Windows Server 2008 (R2)" , value : "Windows Server 2008 (R2)"},
+          {label : "Windows Server 2003 (R2)" , value : "Windows Server 2003 (R2)"},
+          {label : "Windows 2000 Server" , value : "Windows 2000 Server"},
+          {label : "Windows NT 4.0" , value : "Windows NT 4.0"},
+          {label : "Windows NT 3.51" , value : "Windows NT 3.51"},
+          {label : "Windows NT 3.5" , value : "Windows NT 3.5"},
+          {label : "Windows NT 3.1" , value : "Windows NT 3.1"},
+          { label: "Window 10s", value: "Window10s" },
+          { label: "Window 10", value: "Window10" },
+          { label: "Android Version 13", value: "Android Version 13" },
+          { label: "Android Version 12", value: "Android Version 12" },
+          { label: "Android Version 11", value: "Android Version 11" },
+          { label: "IOS Version 17", value: "IOS Version 17" },
+          { label: "IOS Version 16", value: "IOS Version 16" },
+          { label: "IOS Version 15", value: "IOS Version 15" },
+          { label: "IOS Version 15", value: "IOS Version 15" },
+          { label: "IOS Version 15", value: "IOS Version 15" },
+          { label: "Linux Mint 21.2", value: "Linux mint 21.2" },
+          { label: "Ubuntu", value: "Ubuntu" },
+          {label : "Not Applicable"  , value : "Not Applicable"}
+        ],
+        validations: [Validators.required],
         field_width: "col-md-3",
       },
     ]),
@@ -1904,6 +2003,7 @@ selectName(name: string) {
           { label: "Plotter", value: "Plotter" },
           { label: "Switch", value: "Switch" },
           { label: "iPad", value: "iPad" },
+          { label: "KOT Printer", value: "KOT Printer" }
   
           ] ,
           validations: [Validators.required],
@@ -1926,7 +2026,8 @@ selectName(name: string) {
             { label: "DJ", value: "DJ" },
             { label: "SAMSUNG", value: "SAMSUNG" },
             { label: "Microsoft", value: "Microsoft" },
-            { label: "Assemballed", value: "Assemballed" },
+            { label: "EPSON", value: "EPSON" },
+            { label: "Assemballed", value: "Assemballed" }
             ] ,
           validations: [Validators.required],
           field_width: "col-md-3",
@@ -2065,6 +2166,41 @@ selectName(name: string) {
           control_name: "mac_address",
           inputType: "input",
          
+          field_width: "col-md-3",
+        },
+        {
+          label: "OS Details",
+          placeholder: "Level",
+          control_name: "os_details",
+          inputType: "single-select",
+          options: [
+            {label : "Windows Server 2022" , value : "Windows Server 2022"},
+            {label : "Windows Server 2019" , value : "Windows Server 2019"},
+            {label : "Windows Server 2016" , value : "Windows Server 2016"},
+            {label : "Windows Server 2012 (R2)" , value : "Windows Server 2012 (R2)"},
+            {label : "Windows Server 2008 (R2)" , value : "Windows Server 2008 (R2)"},
+            {label : "Windows Server 2003 (R2)" , value : "Windows Server 2003 (R2)"},
+            {label : "Windows 2000 Server" , value : "Windows 2000 Server"},
+            {label : "Windows NT 4.0" , value : "Windows NT 4.0"},
+            {label : "Windows NT 3.51" , value : "Windows NT 3.51"},
+            {label : "Windows NT 3.5" , value : "Windows NT 3.5"},
+            {label : "Windows NT 3.1" , value : "Windows NT 3.1"},
+            { label: "Window 11", value: "Window11" },
+            { label: "Window 10s", value: "Window10s" },
+            { label: "Window 10", value: "Window10" },
+            { label: "Android Version 13", value: "Android Version 13" },
+            { label: "Android Version 12", value: "Android Version 12" },
+            { label: "Android Version 11", value: "Android Version 11" },
+            { label: "IOS Version 17", value: "IOS Version 17" },
+            { label: "IOS Version 16", value: "IOS Version 16" },
+            { label: "IOS Version 15", value: "IOS Version 15" },
+            { label: "IOS Version 15", value: "IOS Version 15" },
+            { label: "IOS Version 15", value: "IOS Version 15" },
+            { label: "Linux Mint 21.2", value: "Linux mint 21.2" },
+            { label: "Ubuntu", value: "Ubuntu" },
+            {label : "Not Applicable" , value : "Not Applicable"}
+          ],
+          validations: [Validators.required],
           field_width: "col-md-3",
         },
 
@@ -2299,6 +2435,7 @@ selectName(name: string) {
             { label: "Firewall", value: "Firewall" },
             { label: "Plotter", value: "Plotter" },
             { label: "Switch", value: "Switch" },
+            { label: "KOT Printer", value: "KOT Printer" },
             { label: "iPad", value: "iPad" },
     
             ] ,
@@ -2322,6 +2459,7 @@ selectName(name: string) {
               { label: "DJ", value: "DJ" },
               { label: "SAMSUNG", value: "SAMSUNG" },
               { label: "Microsoft", value: "Microsoft" },
+              { label: "EPSON", value: "EPSON" },
               { label: "Assemballed", value: "Assemballed" },
               ] ,
             validations: [Validators.required],
@@ -2462,6 +2600,40 @@ selectName(name: string) {
             control_name: "mac_address",
             inputType: "highLight",
            
+            field_width: "col-md-3",
+          },
+          {
+            label: "OS Details",
+            placeholder: "Level",
+            control_name: "os_details",
+            inputType: "single-highLight",
+            options: [
+              {label : "Windows Server 2022" , value : "Windows Server 2022"},
+              {label : "Windows Server 2019" , value : "Windows Server 2019"},
+              {label : "Windows Server 2016" , value : "Windows Server 2016"},
+              {label : "Windows Server 2012 (R2)" , value : "Windows Server 2012 (R2)"},
+              {label : "Windows Server 2008 (R2)" , value : "Windows Server 2008 (R2)"},
+              {label : "Windows Server 2003 (R2)" , value : "Windows Server 2003 (R2)"},
+              {label : "Windows 2000 Server" , value : "Windows 2000 Server"},
+              {label : "Windows NT 4.0" , value : "Windows NT 4.0"},
+              {label : "Windows NT 3.51" , value : "Windows NT 3.51"},
+              {label : "Windows NT 3.5" , value : "Windows NT 3.5"},
+              {label : "Windows NT 3.1" , value : "Windows NT 3.1"},
+              { label: "Window 11", value: "Window11" },
+              { label: "Window 10s", value: "Window10s" },
+              { label: "Window 10", value: "Window10" },
+              { label: "Android Version 13", value: "Android Version 13" },
+              { label: "Android Version 12", value: "Android Version 12" },
+              { label: "Android Version 11", value: "Android Version 11" },
+              { label: "IOS Version 17", value: "IOS Version 17" },
+              { label: "IOS Version 16", value: "IOS Version 16" },
+              { label: "IOS Version 15", value: "IOS Version 15" },
+              { label: "IOS Version 15", value: "IOS Version 15" },
+              { label: "IOS Version 15", value: "IOS Version 15" },
+              { label: "Linux Mint 21.2", value: "Linux mint 21.2" },
+              { label: "Ubuntu", value: "Ubuntu" },
+            ],
+            validations: [Validators.required],
             field_width: "col-md-3",
           },
         ]),
@@ -2760,9 +2932,7 @@ selectName(name: string) {
           placeholder: "End of life date",
           control_name: "eol_date",
           inputType: "unEditable",
-        
-  
-          field_width: "col-md-3",
+         field_width: "col-md-3",
         },
   
         {
@@ -2817,7 +2987,7 @@ selectName(name: string) {
           label: "Host Name",
           placeholder: "Host Name",
           control_name: "host_name",
-          inputType: "input",
+          inputType: "highLight",
          
           field_width: "col-md-3",
         },
@@ -2827,6 +2997,41 @@ selectName(name: string) {
           control_name: "mac_address",
           inputType: "input",
          
+          field_width: "col-md-3",
+        },
+        {
+          label: "OS Details",
+          placeholder: "Level",
+          control_name: "os_details",
+          inputType: "single-highLight",
+          options: [
+            {label : "Windows Server 2022" , value : "Windows Server 2022"},
+            {label : "Windows Server 2019" , value : "Windows Server 2019"},
+            {label : "Windows Server 2016" , value : "Windows Server 2016"},
+            {label : "Windows Server 2012 (R2)" , value : "Windows Server 2012 (R2)"},
+            {label : "Windows Server 2008 (R2)" , value : "Windows Server 2008 (R2)"},
+            {label : "Windows Server 2003 (R2)" , value : "Windows Server 2003 (R2)"},
+            {label : "Windows 2000 Server" , value : "Windows 2000 Server"},
+            {label : "Windows NT 4.0" , value : "Windows NT 4.0"},
+            {label : "Windows NT 3.51" , value : "Windows NT 3.51"},
+            {label : "Windows NT 3.5" , value : "Windows NT 3.5"},
+            {label : "Windows NT 3.1" , value : "Windows NT 3.1"},
+            { label: "Window 11", value: "Window11" },
+            { label: "Window 10s", value: "Window10s" },
+            { label: "Window 10", value: "Window10" },
+            { label: "Android Version 13", value: "Android Version 13" },
+            { label: "Android Version 12", value: "Android Version 12" },
+            { label: "Android Version 11", value: "Android Version 11" },
+            { label: "IOS Version 17", value: "IOS Version 17" },
+            { label: "IOS Version 16", value: "IOS Version 16" },
+            { label: "IOS Version 15", value: "IOS Version 15" },
+            { label: "IOS Version 15", value: "IOS Version 15" },
+            { label: "IOS Version 15", value: "IOS Version 15" },
+            { label: "Linux Mint 21.2", value: "Linux mint 21.2" },
+            { label: "Ubuntu", value: "Ubuntu" },
+            {label : "Not Applicable" , value : "Not Applicable"}
+          ],
+          validations: [Validators.required],
           field_width: "col-md-3",
         },
       ]),
@@ -3201,6 +3406,41 @@ selectName(name: string) {
          
           field_width: "col-md-3",
         },
+        {
+          label: "OS Details",
+          placeholder: "Level",
+          control_name: "os_details",
+          inputType: "single-highLight",
+          options: [
+            {label : "Windows Server 2022" , value : "Windows Server 2022"},
+            {label : "Windows Server 2019" , value : "Windows Server 2019"},
+            {label : "Windows Server 2016" , value : "Windows Server 2016"},
+            {label : "Windows Server 2012 (R2)" , value : "Windows Server 2012 (R2)"},
+            {label : "Windows Server 2008 (R2)" , value : "Windows Server 2008 (R2)"},
+            {label : "Windows Server 2003 (R2)" , value : "Windows Server 2003 (R2)"},
+            {label : "Windows 2000 Server" , value : "Windows 2000 Server"},
+            {label : "Windows NT 4.0" , value : "Windows NT 4.0"},
+            {label : "Windows NT 3.51" , value : "Windows NT 3.51"},
+            {label : "Windows NT 3.5" , value : "Windows NT 3.5"},
+            {label : "Windows NT 3.1" , value : "Windows NT 3.1"},
+            { label: "Window 11", value: "Window11" },
+            { label: "Window 10s", value: "Window10s" },
+            { label: "Window 10", value: "Window10" },
+            { label: "Android Version 13", value: "Android Version 13" },
+            { label: "Android Version 12", value: "Android Version 12" },
+            { label: "Android Version 11", value: "Android Version 11" },
+            { label: "IOS Version 17", value: "IOS Version 17" },
+            { label: "IOS Version 16", value: "IOS Version 16" },
+            { label: "IOS Version 15", value: "IOS Version 15" },
+            { label: "IOS Version 15", value: "IOS Version 15" },
+            { label: "IOS Version 15", value: "IOS Version 15" },
+            { label: "Linux Mint 21.2", value: "Linux mint 21.2" },
+            { label: "Ubuntu", value: "Ubuntu" },
+            { label : "Not Applicable" , value : "Not Applicable"}
+          ],
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
       ]),
         (this.formArr17 = [
           {
@@ -3347,7 +3587,7 @@ selectName(name: string) {
             placeholder: "Role",
             control_name: "allocated_since",
             inputType: "datehighLight",
-            initial_value:new Date(moment().format('YYYY-MM-DD hh:mm')),
+            initial_value:new Date(moment().format('DD-MM-YYYY hh:mm hh:mm')),
             validations: [Validators.required],
             field_width: "col-md-3",
           },
@@ -3415,9 +3655,9 @@ selectName(name: string) {
 
               item.header_id = item.id;
               item.created_at =
-                item.created_at && moment(item.created_at).format("DD-MM-YYYY");
-              // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
-              // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+                item.created_at && moment(item.created_at).format("DD-MM-YYYY hh:mm");
+              // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY hh:mm");
+              // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY hh:mm HH:mm:ss");
               // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
               item.approvar_level_id == 7 ||
                 item.approvar_level_id == 8 ||
@@ -3546,10 +3786,26 @@ selectName(name: string) {
             _.each(response.result, (item) => {
               item["typename"] = item.type == 1 ? "Standard" : "Non-Standard";
               item.header_id = item.id;
-              item.created_at =
-                item.created_at && moment(item.created_at).format("DD-MM-YYYY");
-              // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
-              // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+                item.created_at =
+                item.created_at &&
+                moment(item.created_at).format("DD-MM-YYYY hh:mm");
+                item.purchase_date =
+                item.purchase_date &&
+                moment(item.purchase_date).format("DD-MM-YYYY hh:mm");
+                item.insured_from =
+                item.insured_from &&
+                moment(item.insured_from).format("DD-MM-YYYY hh:mm");
+                item.insured_to =
+                item.insured_to &&
+                moment(item.insured_to).format("DD-MM-YYYY hh:mm");
+                item.warranty_expiry_date =
+                item.warranty_expiry_date &&
+                moment(item.warranty_expiry_date).format("DD-MM-YYYY hh:mm");
+                item.eol_date =
+                item.eol_date &&
+                moment(item.eol_date).format("DD-MM-YYYY hh:mm");
+              // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY hh:mm");
+              // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY hh:mm HH:mm:ss");
               // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
               item.approvar_level_id == 7 ||
               item.approvar_level_id == 8 ||
@@ -3626,9 +3882,9 @@ selectName(name: string) {
               item["type"] = item.type == 1 ? "Self" : "Outsourced";
               item.header_id = item.id;
               item.created_at =
-                item.created_at && moment(item.created_at).format("DD-MM-YYYY");
-              // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
-              // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+                item.created_at && moment(item.created_at).format("DD-MM-YYYY hh:mm");
+              // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY hh:mm");
+              // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY hh:mm HH:mm:ss");
               // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
               item.approvar_level_id == 7 ||
                 item.approvar_level_id == 8 ||
@@ -3673,15 +3929,15 @@ selectName(name: string) {
         this.showSearchData = true ;
         this.allocationHistoryBtn = true ;
         response.result.allocated_to = response.result.allocated_to.split('(')[0].trim();
-        response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY");
-        response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY");
-        response.result.insured_from =response.result.insured_from && moment(response.result.insured_from).format("DD-MM-YYYY");
-        response.result.insured_to =response.result.insured_to && moment(response.result.insured_to).format("DD-MM-YYYY");
-        response.result.warranty_expiry_date =response.result.warranty_expiry_date  && moment(response.result.warranty_expiry_date ).format("DD-MM-YYYY");
-        response.result.allocated_since  =response.result.allocated_since  && moment(response.result.allocated_since   ).format("DD-MM-YYYY");
-        response.result.allocated_till  =response.result.allocated_till  && moment(response.result.allocated_till   ).format("DD-MM-YYYY");
-         // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
-         // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+        response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY hh:mm");
+        response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY hh:mm");
+        response.result.insured_from =response.result.insured_from && moment(response.result.insured_from).format("DD-MM-YYYY hh:mm");
+        response.result.insured_to =response.result.insured_to && moment(response.result.insured_to).format("DD-MM-YYYY hh:mm");
+        response.result.warranty_expiry_date =response.result.warranty_expiry_date  && moment(response.result.warranty_expiry_date ).format("DD-MM-YYYY hh:mm");
+        response.result.allocated_since  =response.result.allocated_since  && moment(response.result.allocated_since   ).format("DD-MM-YYYY hh:mm");
+        response.result.allocated_till  =response.result.allocated_till  && moment(response.result.allocated_till   ).format("DD-MM-YYYY hh:mm");
+         // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY hh:mm");
+         // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY hh:mm HH:mm:ss");
          // item["delivery_status"]=item.delivery_status==0?"Pending" : item.delivery_status==1 ? "Partial Delivered" : item.delivery_status==2 ? "Delivered" : "";
         // if ( response.result.allocated_till != null ) {
         //   response.result.allocated_till = response.result.allocated_till
@@ -3781,15 +4037,15 @@ selectName(name: string) {
         this.showSearchData = true ;
         
       
-        response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY");
-        response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY");
-        response.result.insured_from =response.result.insured_from && moment(response.result.insured_from).format("DD-MM-YYYY");
-        response.result.insured_to =response.result.insured_to && moment(response.result.insured_to).format("DD-MM-YYYY");
-        response.result.warranty_expiry_date =response.result.warranty_expiry_date  && moment(response.result.warranty_expiry_date ).format("DD-MM-YYYY");
-        response.result.allocated_since  =response.result.allocated_since  && moment(response.result.allocated_since   ).format("DD-MM-YYYY");
-        response.result.allocated_till  =response.result.allocated_till  && moment(response.result.allocated_till   ).format("DD-MM-YYYY");
-         // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
-         // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+        response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY hh:mm");
+        response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY hh:mm");
+        response.result.insured_from =response.result.insured_from && moment(response.result.insured_from).format("DD-MM-YYYY hh:mm");
+        response.result.insured_to =response.result.insured_to && moment(response.result.insured_to).format("DD-MM-YYYY hh:mm");
+        response.result.warranty_expiry_date =response.result.warranty_expiry_date  && moment(response.result.warranty_expiry_date ).format("DD-MM-YYYY hh:mm");
+        response.result.allocated_since  =response.result.allocated_since  && moment(response.result.allocated_since   ).format("DD-MM-YYYY hh:mm");
+        response.result.allocated_till  =response.result.allocated_till  && moment(response.result.allocated_till   ).format("DD-MM-YYYY hh:mm");
+         // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY hh:mm");
+         // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY hh:mm HH:mm:ss");
          // item["delivery_status"]=item.delivery_status==0?"Pending" : item.delivery_status==1 ? "Partial Delivered" : item.delivery_status==2 ? "Delivered" : "";
         // if ( response.result.allocated_till != null ) {
         //   response.result.allocated_till = response.result.allocated_till
@@ -3906,6 +4162,7 @@ selectName(name: string) {
             this.showMessage = false;
             this.showBtn = false;
             this.deallocated = false ;
+            this.searchData = false;
               this.toaster.showToaster('error','No Data Found');
           }
        if (response.result != null ) {
@@ -3913,15 +4170,15 @@ selectName(name: string) {
         this.showSearchData = true ;
         
 
-        response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY");
-        response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY");
-        response.result.insured_from =response.result.insured_from && moment(response.result.insured_from).format("DD-MM-YYYY");
-        response.result.insured_to =response.result.insured_to && moment(response.result.insured_to).format("DD-MM-YYYY");
-        response.result.warranty_expiry_date =response.result.warranty_expiry_date  && moment(response.result.warranty_expiry_date ).format("DD-MM-YYYY");
-        response.result.allocated_since  =response.result.allocated_since  && moment(response.result.allocated_since   ).format("DD-MM-YYYY");
-        response.result.allocated_till  =response.result.allocated_till  && moment(response.result.allocated_till   ).format("DD-MM-YYYY");
-         // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
-         // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+        response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY hh:mm");
+        response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY hh:mm");
+        response.result.insured_from =response.result.insured_from && moment(response.result.insured_from).format("DD-MM-YYYY hh:mm");
+        response.result.insured_to =response.result.insured_to && moment(response.result.insured_to).format("DD-MM-YYYY hh:mm");
+        response.result.warranty_expiry_date =response.result.warranty_expiry_date  && moment(response.result.warranty_expiry_date ).format("DD-MM-YYYY hh:mm");
+        response.result.allocated_since  =response.result.allocated_since  && moment(response.result.allocated_since   ).format("DD-MM-YYYY hh:mm");
+        response.result.allocated_till  =response.result.allocated_till  && moment(response.result.allocated_till   ).format("DD-MM-YYYY hh:mm");
+         // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY hh:mm");
+         // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY hh:mm HH:mm:ss");
          // item["delivery_status"]=item.delivery_status==0?"Pending" : item.delivery_status==1 ? "Partial Delivered" : item.delivery_status==2 ? "Delivered" : "";
         // if ( response.result.allocated_till != null ) {
         //   response.result.allocated_till = response.result.allocated_till
@@ -4017,23 +4274,174 @@ selectName(name: string) {
       )
     
   }
+  getTableDataEmployeeID() {
+    const input = document.getElementById('empid') as HTMLInputElement;
+  const value = input.value.trim();
+   
+  
+    this.apihittingempId = true;
+    const serialNumber = this.selectedSuggestion;
+    if (value) {
+      let obj = value
+    }
+    
+     let searchID = value;
+  //  let type = typeof value;
+  //  console.log('type' , type)
+     
+   
+    this.globalService.getRequestWithParams("asset/employeeid/" + searchID).subscribe(
+        (response: any) => {
+       
+          if (response.result.length === 0 ){
+            this.showSearchData = false ;
+            this.allocationHistoryBtn = false;
+            this.showMessage = false;
+            this.showBtn = false;
+            this.deallocated = false ;
+              this.toaster.showToaster('error','No Data Found');
+          }
+       if (response.result != null ) {
+        // this.employeeData = true ;
+        this.showSearchData = true ;
+        
+
+        response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY hh:mm");
+        response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY hh:mm");
+        response.result.insured_from =response.result.insured_from && moment(response.result.insured_from).format("DD-MM-YYYY hh:mm");
+        response.result.insured_to =response.result.insured_to && moment(response.result.insured_to).format("DD-MM-YYYY hh:mm");
+        response.result.warranty_expiry_date =response.result.warranty_expiry_date  && moment(response.result.warranty_expiry_date ).format("DD-MM-YYYY hh:mm");
+        response.result.allocated_since  =response.result.allocated_since  && moment(response.result.allocated_since   ).format("DD-MM-YYYY hh:mm");
+        response.result.allocated_till  =response.result.allocated_till  && moment(response.result.allocated_till   ).format("DD-MM-YYYY hh:mm");
+         // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY hh:mm");
+         // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY hh:mm HH:mm:ss");
+         // item["delivery_status"]=item.delivery_status==0?"Pending" : item.delivery_status==1 ? "Partial Delivered" : item.delivery_status==2 ? "Delivered" : "";
+        // if ( response.result.allocated_till != null ) {
+        //   response.result.allocated_till = response.result.allocated_till
+        // }
+        // else {
+        //   response.result.allocated_till = 'N/A'
+        // }
+   
+        this.getMasterDropdown('company').then(data => {
+          data = _.filter(data, item => {
+            return item.status == 1
+          });
+          this.companyOptions = data;
+       
+          // let indexCompany = _.findIndex(this.formArrAllocation, { control_name: 'company' });
+          // this.formArrAllocation[indexCompany]['options'] = data
+        })
+        let companyName = this.companyOptions.find(company => company.id === response.result.company);
+        
+       this.apihittingempId = false;
+       console.log(response.result , 'resdpl')
+      //  this.showData = true
+       const newObj = Object.setPrototypeOf(response.result, null);
+       if (response.result[0].employee_email == 'ithelpdesk@dlf.in' && response.result[0].allocation_approved_at != null) {
+         this.showBtn = true ;
+         this.deallocated = false ;
+         this.showMessage = false ;
+         console.log(response.result , 'check1')
+       }
+       else if (response.result[0].employee_email != 'ithelpdesk@dlf.in' && response.result[0].allocated_till ==  null && response.result[0].allocation_approved_at != null  ){
+         this.showBtn = false ;
+         this.deallocated = true ; 
+         this.showMessage = false ;
+         console.log(response.result , 'check2')
+       }
+       else if ((response.result[0].allocation_approved_at == null || response.result[0].allocated_till != null) && response.result.length != 0) {
+          this.showBtn = false;
+          this.deallocated = false
+          this.showMessage = true ;
+          console.log(response.result , 'check3')
+       }
+       if ( response.result.length === 1 ) {
+        this.allocationHistoryBtn = true ;
+        this.serialData =   response.result[0].serial_number ;
+        this.selectedSuggestion =  response.result[0].serial_number ;
+        this.searchData = response.result[0] ;
+    } else if (response.result.length != 0) {
+      this.employeeData = true;
+      this.showBtn = false;
+      this.showSearchData = false;
+      this.allocationHistoryBtn = false;
+      this.showMessage = false;
+      
+      this.deallocated = false ;
+    } 
+
+    // if (response.result.length === 0 ){
+    //   this.showSearchData = false ;
+    //   this.allocationHistoryBtn = false;
+    //   this.showMessage = false;
+    //   this.showBtn = false;
+    //   this.deallocated = false ;
+    //     this.toaster.showToaster('error','Invalid Employee Name');
+    // }
+        this.viewData = response.result
+  
+         
+        this.employeeIdData = response.result;
+     
+          this.searchData['company'] = companyName.name;
+        
+
+   
+          
+     
+      
+        
+       }
+      
+        
+         
+        },
+        (error: any) => {
+          this.searchData = [];
+          this.allocationHistoryBtn = false;
+          this.apihittingempId = false
+          this.showSearchData = false ;
+          this.showData = false;
+          this.showBtn = false
+          this.deallocated = false
+          // this.toaster.showToaster('success','Password Updated Successfully');
+        }
+      )
+    
+  }
   onInputFocus() {
     this.inputIsFocused = true;
+    this.inputEmployeeIdFocused = false;
+    this.inputEmailIsFocused = false;
+   this.emailSearchText = '' ;
+   this.empidSearch = '';
+   this.showSuggestions = false ;
+  }
+  onInputEmployeeIDFocus() {
+    this.inputIsFocused = false;
     this.inputEmailIsFocused = false;
    this.emailSearchText = '' ;
    this.showSuggestions = false ;
+   this.searchText = '' ;
+   this.inputEmployeeIdFocused = true ;
   }
   onInputEmailFocus(){
     this.inputIsFocused = false;
+    this.inputEmployeeIdFocused = false;
     this.searchText = '' ;
+    this.empidSearch = '';
+    
     this.inputEmailIsFocused = true;
     this.showSuggestions = false ;
   }
   onInputSerialFocus(){
     this.inputIsFocused = false;
+    this.inputEmployeeIdFocused = false;
     this.inputEmailIsFocused = false ;
     this.searchText = '';
     this.emailSearchText = '' ;
+    this.empidSearch = ''
   }
   onInputBlur() {
     this.inputIsFocused = false;
@@ -4055,15 +4463,15 @@ selectName(name: string) {
       this.showSearchData = true ;
       this.allocationHistoryBtn = true ;
       response.result.allocated_to = response.result.allocated_to.split('(')[0].trim();
-      response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY");
-      response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY");
-      response.result.insured_from =response.result.insured_from && moment(response.result.insured_from).format("DD-MM-YYYY");
-      response.result.insured_to =response.result.insured_to && moment(response.result.insured_to).format("DD-MM-YYYY");
-      response.result.warranty_expiry_date =response.result.warranty_expiry_date  && moment(response.result.warranty_expiry_date ).format("DD-MM-YYYY");
-      response.result.allocated_since  =response.result.allocated_since  && moment(response.result.allocated_since   ).format("DD-MM-YYYY");
-      response.result.allocated_till  =response.result.allocated_till  && moment(response.result.allocated_till   ).format("DD-MM-YYYY");
-       // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
-       // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+      response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY hh:mm");
+      response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY hh:mm");
+      response.result.insured_from =response.result.insured_from && moment(response.result.insured_from).format("DD-MM-YYYY hh:mm");
+      response.result.insured_to =response.result.insured_to && moment(response.result.insured_to).format("DD-MM-YYYY hh:mm");
+      response.result.warranty_expiry_date =response.result.warranty_expiry_date  && moment(response.result.warranty_expiry_date ).format("DD-MM-YYYY hh:mm");
+      response.result.allocated_since  =response.result.allocated_since  && moment(response.result.allocated_since   ).format("DD-MM-YYYY hh:mm");
+      response.result.allocated_till  =response.result.allocated_till  && moment(response.result.allocated_till   ).format("DD-MM-YYYY hh:mm");
+       // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY hh:mm");
+       // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY hh:mm HH:mm:ss");
        // item["delivery_status"]=item.delivery_status==0?"Pending" : item.delivery_status==1 ? "Partial Delivered" : item.delivery_status==2 ? "Delivered" : "";
       // if ( response.result.allocated_till != null ) {
       //   response.result.allocated_till = response.result.allocated_till
@@ -4147,9 +4555,9 @@ selectName(name: string) {
        
         _.each(response.result,item =>{ 
 
-         item.allocated_since = item.allocated_since && moment(item.allocated_since).format("YYYY-MM-DD");
-         item.allocated_till = item.allocated_till && moment(item.allocated_till).format("YYYY-MM-DD");
-         item.allocation_approved_at = item.allocation_approved_at && moment(item.allocation_approved_at ).format("YYYY-MM-DD");
+         item.allocated_since = item.allocated_since && moment(item.allocated_since).format("DD-MM-YYYY hh:mm");
+         item.allocated_till = item.allocated_till && moment(item.allocated_till).format("DD-MM-YYYY hh:mm");
+         item.allocation_approved_at = item.allocation_approved_at && moment(item.allocation_approved_at ).format("DD-MM-YYYY hh:mm");
        
 
         } )
@@ -4188,15 +4596,15 @@ selectName(name: string) {
           this.showEditMessage = true ;
        }
         response.result.allocated_to = response.result.allocated_to.split('(')[0].trim();
-        response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY");
-        response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY");
-        response.result.insured_from =response.result.insured_from && moment(response.result.insured_from).format("DD-MM-YYYY");
-        response.result.insured_to =response.result.insured_to && moment(response.result.insured_to).format("DD-MM-YYYY");
-        response.result.warranty_expiry_date =response.result.warranty_expiry_date  && moment(response.result.warranty_expiry_date ).format("DD-MM-YYYY");
-        response.result.allocated_since  =response.result.allocated_since  && moment(response.result.allocated_since   ).format("DD-MM-YYYY");
-        response.result.allocated_till  =response.result.allocated_till  && moment(response.result.allocated_till   ).format("DD-MM-YYYY");
-         // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
-         // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+        response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("DD-MM-YYYY hh:mm");
+        response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("DD-MM-YYYY hh:mm");
+        response.result.insured_from =response.result.insured_from && moment(response.result.insured_from).format("DD-MM-YYYY hh:mm");
+        response.result.insured_to =response.result.insured_to && moment(response.result.insured_to).format("DD-MM-YYYY hh:mm");
+        response.result.warranty_expiry_date =response.result.warranty_expiry_date  && moment(response.result.warranty_expiry_date ).format("DD-MM-YYYY hh:mm");
+        response.result.allocated_since  =response.result.allocated_since  && moment(response.result.allocated_since   ).format("DD-MM-YYYY hh:mm");
+        response.result.allocated_till  =response.result.allocated_till  && moment(response.result.allocated_till   ).format("DD-MM-YYYY hh:mm");
+         // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY hh:mm");
+         // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY hh:mm HH:mm:ss");
          // item["delivery_status"]=item.delivery_status==0?"Pending" : item.delivery_status==1 ? "Partial Delivered" : item.delivery_status==2 ? "Delivered" : "";
         // if ( response.result.allocated_till != null ) {
         //   response.result.allocated_till = response.result.allocated_till
@@ -4477,6 +4885,11 @@ selectName(name: string) {
              });
             this.formArr15[indexCompany]['options'] = data
           }) 
+          if (response.result.department == '' || response.result.department == null) {
+         
+            response.result.department = "Not Available";
+          }
+
           this.patchData = response.result
           // this.form6.newForm.controls["employee_id"].disable();
           // this.form6.newForm.controls["employee_email"].disable();
@@ -5338,6 +5751,29 @@ ReallocateAsset(e) {
       this.showData = false ;
       this.globalService.getRequestWithParams("asset/" +  this.serialData).subscribe(
           (response: any) => { 
+            response.result.purchase_date =
+            response.result.purchase_date &&
+            moment(response.result.purchase_date).format("DD-MM-YYYY hh:mm");
+            response.result.created_at =
+            response.result.created_at &&
+            moment(response.result.created_at).format("DD-MM-YYYY hh:mm");
+            response.result.allocation_approved_at =
+            response.result.allocation_approved_at &&
+            moment(response.result.allocation_approved_at).format("DD-MM-YYYY hh:mm");
+          
+            response.result.insured_from =
+            response.result.insured_from &&
+            moment(response.result.insured_from).format("DD-MM-YYYY hh:mm");
+            response.result.insured_to =
+            response.result.insured_to &&
+            moment(response.result.insured_to).format("DD-MM-YYYY hh:mm");
+            response.result.warranty_expiry_date =
+            response.result.warranty_expiry_date &&
+            moment(response.result.warranty_expiry_date).format("DD-MM-YYYY hh:mm");
+            response.result.eol_date =
+            response.result.eol_date &&
+            moment(response.result.eol_date).format("DD-MM-YYYY hh:mm");
+          
            this.result = response.result
             this.getMasterDropdown('location').then(data => {
               data = _.filter(data, item => {
@@ -5533,6 +5969,9 @@ ReallocateAsset(e) {
             item["status"] = item.type == 1 ? "In Stock" : "In Use";
             item["allocation_type"] = item.allocation_type;
           });
+          if ( response.result.department == null ||  response.result.department == '') {
+            response.result.department = "Not Available";
+          }
           console.log(event.rowData, "roeowowowo");
           response.result[0] = _.omit(response.result[0]);
           for (var key in response.result[0]) {
@@ -5644,7 +6083,29 @@ ReallocateAsset(e) {
     console.log(obj , 'hi')
  
       this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
-        (response: any) => { 
+        (response: any) => {  response.result.purchase_date =
+          response.result.purchase_date &&
+          moment(response.result.purchase_date).format("DD-MM-YYYY hh:mm");
+          response.result.created_at =
+          response.result.created_at &&
+          moment(response.result.created_at).format("DD-MM-YYYY hh:mm");
+          response.result.allocation_approved_at =
+          response.result.allocation_approved_at &&
+          moment(response.result.allocation_approved_at).format("DD-MM-YYYY hh:mm");
+        
+          response.result.insured_from =
+          response.result.insured_from &&
+          moment(response.result.insured_from).format("DD-MM-YYYY hh:mm");
+          response.result.insured_to =
+          response.result.insured_to &&
+          moment(response.result.insured_to).format("DD-MM-YYYY hh:mm");
+          response.result.warranty_expiry_date =
+          response.result.warranty_expiry_date &&
+          moment(response.result.warranty_expiry_date).format("DD-MM-YYYY hh:mm");
+          response.result.eol_date =
+          response.result.eol_date &&
+          moment(response.result.eol_date).format("DD-MM-YYYY hh:mm");
+        
           this.getMasterDropdown('location').then(data => {
             data = _.filter(data, item => {
               return item.status == 1
@@ -5662,8 +6123,12 @@ ReallocateAsset(e) {
              });
             this.formArr9[indexCompany]['options'] = data
           }) 
+          if (response.result.department == '' || response.result.department == null) {
+         
+            response.result.department = "Not Available";
+          }
         this.deAllocateData = response.result
-        response.result.allocated_since = response.result.allocated_since && moment(response.result.allocated_since).format("YYYY-MM-DD");
+
         setTimeout(() => {
           this.form7.newForm.patchValue( this.deAllocateData);
           this.form8.newForm.patchValue(this.deAllocateData);
@@ -5685,6 +6150,7 @@ ReallocateAsset(e) {
   
       this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
         (response: any) => { 
+          console.log(response.result , 'this.resultData')
           this.getMasterDropdown('location').then(data => {
             data = _.filter(data, item => {
               return item.status == 1
@@ -5703,7 +6169,15 @@ ReallocateAsset(e) {
              });
             this.formArr6[indexCompany]['options'] = data
           }) 
+          if (response.result && response.result.department === null) {
+            response.result.department = "Not Available";
+          }
+          response.result.allocated_since =
+          response.result.allocated_since &&
+          moment(response.result.allocated_since).format("YYYY-MM-DD hh:mm");
+
           this.patchData = response.result
+
           // this.form6.newForm.controls["employee_id"].disable();
           // this.form6.newForm.controls["employee_email"].disable();
           // this.form6.newForm.controls["company"].disable();
@@ -5820,6 +6294,29 @@ ReallocateAsset(e) {
  
      this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
        (response: any) => { 
+        response.result.purchase_date =
+        response.result.purchase_date &&
+        moment(response.result.purchase_date).format("DD-MM-YYYY hh:mm");
+        response.result.created_at =
+        response.result.created_at &&
+        moment(response.result.created_at).format("DD-MM-YYYY hh:mm");
+        response.result.allocation_approved_at =
+        response.result.allocation_approved_at &&
+        moment(response.result.allocation_approved_at).format("DD-MM-YYYY hh:mm");
+      
+        response.result.insured_from =
+        response.result.insured_from &&
+        moment(response.result.insured_from).format("DD-MM-YYYY hh:mm");
+        response.result.insured_to =
+        response.result.insured_to &&
+        moment(response.result.insured_to).format("DD-MM-YYYY hh:mm");
+        response.result.warranty_expiry_date =
+        response.result.warranty_expiry_date &&
+        moment(response.result.warranty_expiry_date).format("DD-MM-YYYY hh:mm");
+        response.result.eol_date =
+        response.result.eol_date &&
+        moment(response.result.eol_date).format("DD-MM-YYYY hh:mm");
+    
          this.getMasterDropdown('location').then(data => {
            data = _.filter(data, item => {
              return item.status == 1
@@ -5873,6 +6370,10 @@ ReallocateAsset(e) {
        }
       )
     });
+    if (response.result.department == '' || response.result.department == null) {
+         
+      response.result.department = "Not Available";
+    }
          this.patchData = response.result;
          this.form16.newForm.patchValue( response.result);
          this.form17.newForm.patchValue(response.result);

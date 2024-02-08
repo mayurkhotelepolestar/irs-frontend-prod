@@ -20,7 +20,7 @@
         <li class="nav-item">
           <a class="nav-link" (click)="tabIndex=3;tabledataAll=null;getTableData2($event)" id="profile-tab"
               data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
-              [ngClass]="{'active show': tabIndex==3}">Edit  Asset</a>
+              [ngClass]="{'active show': tabIndex==3}">Edit Asset</a>
       </li> 
     </ul>             
 </div>
@@ -30,7 +30,7 @@
  
 
  <button class="buttonAddAsset" (click)="addNewAsset()">Add Asset</button>
- <button class="buttonTemp" (click)="downloadTemplate()">Download Template</button>
+ <button class="buttonTemp" (click)="downloadTemplate()">Template</button>
  <button class="buttonDownload"  (click)="bulkImport()">Create Bulk Asset</button>
  <!-- <button *ngIf="editBtn" class="buttonEdit"  (click)="editAsset()">Edit Asset</button> -->
 
@@ -119,24 +119,24 @@
 
 
 <div class="containerSearch">
-  <input style="width: 200px; margin-left: -20px; "  placeholder="By Serial Number" type="text" id="search" name="search" class="form-control" autocomplete="off" (keyup)="getSuggestions($event.target.value)" (blur)="hideSuggestions()" (focus)="onInputSerialFocus()" >
-
+  <input style="width: 160px; margin-left: -20px; "  placeholder="By Serial Number" type="text" id="search" name="search" class="form-control" autocomplete="off" (keyup)="getSuggestions($event.target.value)" (blur)="hideSuggestions()" (focus)="onInputSerialFocus()" >
   <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: 10px ;" type="button"   (click)="apihitting?'':getTableDataOrder();" class="main-btn" >  <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Search'}} </button>
-  <input style="width: 200px;  margin-left: 5px;"  placeholder="By Employee Name" type="text" id="name" name="name" class="form-control" autocomplete="off" [(ngModel)]="searchText" (keyup)="getNameSuggestions($event.target.value)"  (focus)="onInputFocus()" >
 
+
+ <input style="width: 160px;  margin-left: 5px;"  placeholder="By Employee ID" type="text" id="empid" name="empid" class="form-control" autocomplete="off" [(ngModel)]="empidSearch" (keyup)="getEmpIDSuggestions($event.target.value)"  (focus)="onInputEmployeeIDFocus()" >
+ <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: 10px; " type="button"  (click)="apihittingempId?'':getTableDataEmployeeID();" class="main-btn" >  <i *ngIf="apihittingempId" class="fas fa-circle-notch fa-spin"></i> {{apihittingempId?'':'Search'}} </button>
+
+
+  <input style="width: 160px;  margin-left: 5px;"  placeholder="By Employee Name" type="text" id="name" name="name" class="form-control" autocomplete="off" [(ngModel)]="searchText" (keyup)="getNameSuggestions($event.target.value)"  (focus)="onInputFocus()" >
   <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: 10px; " type="button"  (click)="apihittingName?'':getTableDataEmpName();" class="main-btn" >  <i *ngIf="apihittingName" class="fas fa-circle-notch fa-spin"></i> {{apihittingName?'':'Search'}} </button>
-  <input style="width: 200px;margin-left: 5px;"  placeholder="By Employee email" type="text" id="empId" name="search" class="form-control" autocomplete="off"  [(ngModel)]="emailSearchText" (keyup)="getEmailSuggestions($event.target.value)"   (focus)="onInputEmailFocus()">
+
+ 
+  <input style="width: 160px;margin-left: 5px;"  placeholder="By Employee email" type="text" id="empId" name="search" class="form-control" autocomplete="off"  [(ngModel)]="emailSearchText" (keyup)="getEmailSuggestions($event.target.value)"   (focus)="onInputEmailFocus()">
   <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1));margin-left: 10px;"   type="button"   (click)="apihittingId?'':getTableDataEmpId();" class="main-btn" >  <i *ngIf="apihittingId" class="fas fa-circle-notch fa-spin"></i> {{apihittingId?'':'Search'}} </button>
 
-  <button class="btnAllocation" *ngIf="allocationHistoryBtn" type="button" (click)="getApprovalHistory();" > Allocation History </button>
-  <div class="danger" *ngIf="showMessage">
-    <strong> Under Approval</strong>
-  </div>
-  <button class="btnAllocationAsset" *ngIf="showBtn"  type="button" (click)="getAllocation();"  > Allocate Asset </button>
-  <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getDeallocation();" class="cancel-btn" > DeAllocate  </button>
-  <button class="deAllocation" style="margin-left: 200px !important;" *ngIf="deallocated"   type="button" (click)="getReallocation();"  > ReAllocate  </button>
-
+ 
 </div>
+
 <div class="suggestionsEmail" *ngIf="inputEmailIsFocused" >
   <ul *ngIf="filteredEmailSuggestions.length > 0">
     <li *ngFor="let suggestion of filteredEmailSuggestions" (click)="selectEmail(suggestion.email)">{{ suggestion.email }}</li>
@@ -145,6 +145,11 @@
 <div class="suggestionsName" *ngIf="inputIsFocused"  >
   <ul *ngIf="filteredSuggestions.length > 0">
     <li *ngFor="let suggestion of filteredSuggestions" (click)="selectName(suggestion.name)">{{ suggestion.name }}</li>
+  </ul>
+</div>
+<div class="suggestionsEmpId" *ngIf="inputEmployeeIdFocused"  >
+  <ul *ngIf="filteredEmailIDSuggestions.length > 0">
+    <li *ngFor="let suggestion of filteredEmailIDSuggestions" (click)="selectEmpID(suggestion.id)">{{ suggestion.id }}</li>
   </ul>
 </div>
 <div class="suggestions" *ngIf="showSuggestions">
@@ -169,7 +174,19 @@
           <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getDeallocation();" class="cancel-btn" > DeAllocate  </button> -->
         
              <!-- <app-dynamic-table class="user" (onActionClick)="onActionClick($event)" [columns]="deallocationColumn" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="deallocationListdetails" [isFilterRow]="true" class="master" [isRowWiseActionOptions]="true"></app-dynamic-table>  -->
+             
+             
              <!-- <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getReallocation();"  > ReAllocate  </button> -->
+             <div style="display: flex; margin-left: 20px; margin-top: 10px; padding-bottom: 10px;">
+              <div>             <button class="btnAllocation" *ngIf="allocationHistoryBtn" type="button" (click)="getApprovalHistory();" > Allocation History </button></div>
+
+             <div class="danger" *ngIf="showMessage">
+               <strong> Under Approval</strong>
+             </div>
+            <div><button class="btnAllocationAsset" *ngIf="showBtn"  type="button" (click)="getAllocation();"  > Allocate Asset </button></div> 
+           <div> <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getDeallocation();" class="cancel-btn" > DeAllocate  </button></div> 
+            <div> <button class="reAllocation"  *ngIf="deallocated"   type="button" (click)="getReallocation();"  > ReAllocate  </button></div>
+            </div>
              <section class="scrollable-section">
   <!-- content goes here -->         
   <div  *ngIf="searchData && showSearchData "  >
@@ -200,6 +217,7 @@
        <div class="item"><span class="asset">Amc Vendor  </span> : <span class="laptop"> &nbsp;{{searchData.amc_vendor}} </span></div>
        <div class="item"><span class="asset">Host Name </span> : <span class="laptop"> &nbsp;{{searchData.host_name}} </span></div>
        <div class="item"><span class="asset">Mac Address  </span> : <span class="laptop"> &nbsp;{{searchData.mac_address}} </span></div>
+       <div class="item"><span class="asset">OS details  </span> : <span class="laptop"> &nbsp;{{searchData.os_details}} </span></div>
        <div class="itemNew"><span class="asset">Waranty Expiry Date   </span> : <span class="laptop">{{searchData.warranty_expiry_date}} </span></div>
       </div>
       <!-- <div class="last">
@@ -327,6 +345,7 @@
    <div class="item"><span class="asset">Amc Vendor  </span> : <span class="laptop"> &nbsp;{{editData.amc_vendor}} </span></div>
    <div class="item"><span class="asset">Host Name </span> : <span class="laptop"> &nbsp;{{editData.host_name}} </span></div>
    <div class="item"><span class="asset">Mac Address  </span> : <span class="laptop"> &nbsp;{{editData.mac_address}} </span></div>
+   <div class="item"><span class="asset">OS details  </span> : <span class="laptop"> &nbsp;{{editData.os_details}} </span></div>
    <div class="item"><span class="asset">Warranty Expiry Date  </span> : <span class="laptop"> &nbsp;{{editData.warranty_expiry_date}} </span></div>
   </div>
   <!-- <div class="last">

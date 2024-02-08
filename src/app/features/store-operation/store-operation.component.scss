@@ -25,10 +25,26 @@
   cursor: pointer;
   transition: 0.5s;
   outline: none;
-  margin-left: 900px;
+  margin-left: 910px;
+}
+::ng-deep .reAllocation {
+  position: fixed;
+  
+  background: linear-gradient(14deg, #ff3939 0%, #f15085);
+  color: #fff;
+  -webkit-box-shadow: 0 7px 14px 0 rgba(11, 122, 243, 0.5);
+  box-shadow: 0 7px 14px 0 rgba(243, 178, 29, 0.5);
+  border: none;
+  padding: 7px 15px;
+  font-size: 14px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: 0.5s;
+  outline: none;
+  margin-left: 15px ;
 }
 ::ng-deep.sectionexcel {
-  width: 550px;
+  width: 420px;
   height: 300px;
   display: flex;
   margin: 30px auto;
@@ -332,7 +348,7 @@
   padding-right: 25px;
 	background-color: #007ad9;
 	color: white;
-  margin-left: 20px;
+  margin-left: 10px;
 	font-family: sans-serif;
 	text-decoration: none;
 	font-size: 0.9em;
@@ -398,7 +414,7 @@
   padding-right: 25px;
 	background-color: #007ad9;
 	color: white;
-  margin-left: 20px;
+  margin-left: 10px;
 	font-family: sans-serif;
 	text-decoration: none;
 	font-size: 0.9em;
@@ -406,6 +422,7 @@
 	text-indent: 15px;
   border-radius: 5px;
   height: 40px;
+  width: 120px;
 }
 
 .buttonAddAsset:hover {
@@ -486,13 +503,13 @@
 .buttonTemp {
 	display: inline-block;
 	position: relative;
-	padding-left: 9px;
-  padding-right: 25px;
+	padding-left: 6px;
+  padding-right: 15px;
   margin-top: -30px;
   
 	background-color: #007ad9;
 	color: white;
-  margin-left: 20px;
+  margin-left: 10px;
 	font-family: sans-serif;
 	text-decoration: none;
 	font-size: 0.9em;
@@ -500,6 +517,7 @@
 	text-indent: 15px;
   border-radius: 5px;
   height: 40px;
+  width: 110px;
 }
 
 .buttonTemp:hover {
@@ -601,7 +619,7 @@ input[type="file"]::-webkit-file-upload-button {
   font-size: 16px;
   background-color:#05b041;
   margin-top: -10px;
-  margin-left: 140px;
+  margin-left: 70px;
   width: 170px;
   border-radius: 20px;
   height: 40px;
@@ -723,7 +741,7 @@ hr.vertical {
   border-radius: 4px;
   background-color: #ffdddd;
   border-left: 6px solid #f44336;
-  margin-left: -15px;
+  margin-left: -5px;
 }
 ::ng-deep .btnAllocation {
   color: rgb(251, 247, 247);
@@ -745,7 +763,7 @@ hr.vertical {
   background-color: #007ad9;
   border-radius: 5px;
   font-size: 15px;
-  margin-left: 5px;
+  margin-left: -5px;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
   padding-left: 1px;
 }
@@ -771,7 +789,7 @@ hr.vertical {
 }
 .scrollable-section {
   overflow: auto;
-  height: 420px; /* set the height to your desired size */
+  height: 350px; /* set the height to your desired size */
 }
 .laptop {
   
@@ -864,7 +882,7 @@ button.mat-raised-button ::ng-deep .mat-button-wrapper {
   border: 1px solid #ccc;
   border-top: none;
   width: 200px;
-  margin-left: -15px;
+  margin-left: -25px;
  
 }
 .suggestions ul {
@@ -885,10 +903,10 @@ button.mat-raised-button ::ng-deep .mat-button-wrapper {
   background-color: #fff;
   border: 1px solid #ccc;
   border-top: none;
-  width: 260px;
-  margin-left: 275px;
+  width: 240px;
+  margin-left: 480px;
  
- margin-top: 10px;
+  margin-top: 10px;
 }
 .suggestionsName li {
   background-color: white;
@@ -905,6 +923,39 @@ button.mat-raised-button ::ng-deep .mat-button-wrapper {
   background-color: #f2f2f2;
   cursor: pointer; /* Change cursor on hover to indicate interactivity */
 }
+.suggestionsEmpId {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  max-height: 120px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-top: none;
+  width: 200px;
+  margin-left: 230px;
+ 
+ margin-top: 10px;
+}
+.suggestionsEmpId li {
+  background-color: white;
+  padding: 2px;
+  border: 0.5 px solid #ddd; /* Add a border for separation */
+  transition: background-color 0.3s;
+}
+.suggestionsEmpId ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.suggestionsEmpId li:hover {
+  background-color: #f2f2f2;
+  cursor: pointer; /* Change cursor on hover to indicate interactivity */
+}
 .suggestionsEmail {
   position: absolute;
   top: calc(100% + 5px);
@@ -918,8 +969,8 @@ button.mat-raised-button ::ng-deep .mat-button-wrapper {
   background-color: #fff;
   border: 1px solid #ccc;
   border-top: none;
-  width: 280px;
-  margin-left: 565px;
+  width: 240px;
+  margin-left: 730px;
  
  margin-top: 10px;
  

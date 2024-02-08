@@ -827,7 +827,7 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
 
   dateFilter(event, col: string, dt) {
     // console.log("ffffffffffffffff",event,col,dt);
-    event = event ? moment(event).clone().format('YYYY-MM-DD') : ''
+    event = event ? moment(event).clone().format('DD-MM-YYYY') : ''
     dt.filter(event, col, 'equals');
   }
 

@@ -37,11 +37,13 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   locationOptions: any = [];
   approversSubCategoryOptions: any = [];
   alreadySelectedItems: any = [];
+  approvarData: any[] = [];
   attachmentFiles: any = [];
   attachmentFilesStationary: any = [];
   tableHeader: any = [];
   tableData: any = [];
   apiData: any = [];
+  approversHeadings: string[] = [];
   Userdeliverydata: any = [];
   actionOptions = [
     { icon: "far fa-eye", label: "View PO", color: "rgb(121, 172, 228)" },
@@ -151,6 +153,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   isInfraSelected: boolean = false;
   isItHead: boolean = false;
   showTotalCostRow: boolean = false;
+  showDisclaimerData : boolean = false ;
   showArrowData: boolean = false;
   showRaiseRequest: boolean = false;
   showUserView: boolean = false;
@@ -220,6 +223,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   category_name: any;
 
   levelOptions: any[] = [
+  
     {
       label: "L1-HOD",
       value: "1",
@@ -520,6 +524,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   changedData: any = {};
   deliverobj: any;
   role: any;
+  approvalBtn: boolean;
 
   constructor(
     private globalService: GlobalService,
@@ -1230,7 +1235,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 });
 
                 this.userRole = roleDataFilter[0]?.approvar_level_name;
-
+                  console.log(this.userRole , 'userRole Approved')
                 let costAdminId = 0;
                 // this.isMarked = [];
                 _.each(response.result[1], (item, index) => {
@@ -2972,7 +2977,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         this.viewType,
         this.standardReason,
         this.stationaryReasonOfRequest,
-        "sachit"
+       
       );
 
       if (this.costAdmin2Approval) {
@@ -3238,6 +3243,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   configuration: item.configuration,
                 };
                 this.apiData.push(obj2);
+                
               });
             } else {
               this.dropdownForm.newForm.controls["location"].disable();
@@ -3302,7 +3308,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 _.each(response.result[1], (item, index) => {
                   if (item.iscurrent == 1) {
                     this.approverDate = moment(item.approvalDate).format(
-                      "YYYY-MM-DD"
+                      "DD-MM-YYYY"
                     );
                     console.log(this.approverDate, index, "delivery");
                   }
@@ -3525,6 +3531,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   this.tableData.push(obj);
                   let obj2 = { configuration: item.configuration };
                   this.apiData.push(obj2);
+                  
                   this.apiData.push(this.approverDate);
                 });
                 this.raisedTableData = this.tableData;
@@ -4483,6 +4490,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   raiseProcurement() {
+    
     if (this.dropdownForm && this.dropdownForm.newForm.valid) {
       if (this.typeRaiseRequest && this.apiData.length) {
         let categorySel = _.findWhere(this.categoryOptions, {
@@ -4626,12 +4634,12 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         }
 
         this.tableData.push(obj);
-        console.log(this.tableData, "tabledata");
+        console.log(this.tableData, "tabledataMayur123");
         this.totalValue = this.tableData.reduce(
           (s, f) => s + f["6Total Cost"],
           0
         );
-
+      
         let obj2 = {
           subcategory: this.dropdownForm.newForm.controls["sub_category"].value,
           category: this.dropdownForm.newForm.controls["category"].value,
@@ -4645,6 +4653,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           asset_tracking_required : sub_categorySel.asset_tracking_required
         };
         this.apiData.push(obj2);
+      
+      
+      
       } else {
         // let categorySel=_.findWhere(this.categoryOptions, {value:(this.dropdownForm.newForm.controls['category'].value)}).label;
         this.showTotalCostRow = false;
@@ -4661,6 +4672,182 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     } else {
       this.dropdownForm.isFormInvalid = true;
     }
+   
+    let obj: { 
+      data: any;
+      type: any;
+      category: any;
+      subcategory: any;
+      bu_id?: any; // Make BuId an optional property
+    } = {
+      data: this.apiData,
+      type: this.typeRaiseRequest ? this.typeRaiseRequest : 2,
+      category: this.dropdownForm.newForm.controls["category"].value,
+      subcategory: this.dropdownForm.newForm.controls["sub_category"].value,
+      };
+    if((this.typeRaiseRequest != 1) && (!this.dropdownForm.newForm.controls["bu_id"].value)) {
+      obj.bu_id = null
+    }
+    if ( this.typeRaiseRequest != 1 && this.dropdownForm.newForm.controls["bu_id"].value) {
+      obj.bu_id = this.dropdownForm.newForm.controls["bu_id"].value,
+      obj.subcategory = null;
+    }
+  console.log(obj , 'objectData')
+    //   this.approvarData = [
+    //     {
+    //         "Business Approval": [
+    //             {
+    //                 "id": 18,
+    //                 "level": 0,
+    //                 "approvar_value": "PRE HOD",
+    //                 "approvar_name": "Admin (admin@dlf.in)"
+    //             }
+    //         ],
+    //         "Cost Approval": [
+    //             {
+    //                 "id": 3,
+    //                 "level": 5,
+    //                 "approvar_value": "COST ADMIN 1",
+    //                 "approvar_name": "Ram Krishna (yadav-ramkrishna@dlf.in)"
+    //             }
+    //         ],
+    //         "IT Approval": [
+    //             {
+    //                 "id": 16,
+    //                 "level": 7,
+    //                 "approvar_value": "IT HEAD 1",
+    //                 "approvar_name": "Admin (admin@dlf.in)"
+    //             },
+    //             {
+    //                 "id": 17,
+    //                 "level": 8,
+    //                 "approvar_value": "IT HEAD 2",
+    //                 "approvar_name": "Admin (admin@dlf.in)"
+    //             },
+    //             {
+    //                 "id": 4,
+    //                 "level": 9,
+    //                 "approvar_value": "IT HEAD 3",
+    //                 "approvar_name": "Admin (admin@dlf.in)"
+    //             }
+    //         ]
+    //     }
+    // ];
+    //console.log("result0", this.approvarData);
+    if (this.typeRaiseRequest != 1) {
+      this.showDisclaimerData = true;
+    } else {
+      this.showDisclaimerData = false;
+    }
+    if (this.typeRaiseRequest == 1){
+      this.globalService.getRequest('procurement/getApprovalPreviewStandard', obj ).subscribe(
+        (response: any) => {
+        //console.log("result1", response.result);
+        this.approvarData = response.result;
+      // this.approvarData =  [
+      //     {
+      //         "Business Approval": [
+      //             {
+      //                 "id": 18,
+      //                 "level": 0,
+      //                 "approvar_value": "PRE HOD",
+      //                 "approvar_name": "Admin (admin@dlf.in)"
+      //             },
+      //             {
+      //               "id": 18,
+      //               "level": 0,
+      //               "approvar_value": "PRE HOD",
+      //               "approvar_name": "Admin (admin@dlf.in)"
+      //           },
+                
+      //         ],
+      //         "Cost Approval": [
+      //             {
+      //            "approvar_name" : "Cost Related Approval"
+      //             }
+      //         ],
+      //         "IT Approval": [
+      //        {
+      //         "approvar_name" : "It Related Approval"
+      //        }
+      //         ]
+      //     }
+      // ],
+        //console.log("result2", this.approvarData);
+        this.approversHeadings = Object.keys(this.approvarData[0]);
+        //console.log("appHeading", this.approversHeadings);
+        } ) 
+    }
+    if(this.typeRaiseRequest != 1) {
+    this.globalService.getRequest('procurement//getApprovalPreviewNonStandard', obj ).subscribe(
+      (response: any) => {
+      
+      this.approvarData = response.result;
+    //   this.approvarData =  [
+    //     {
+    //       "Cost Approval": [
+    //         {
+    //           "id": 18,
+    //           "level": 0,
+    //           "approvar_value": "PRE HOD",
+    //           "approvar_name": "Admin (admin@dlf.in)"
+    //       },
+    //       {
+    //         "id": 18,
+    //         "level": 0,
+    //         "approvar_value": "PRE HOD",
+    //         "approvar_name": "Admin (admin@dlf.in)"
+    //     }
+    //     ],
+    //     "User Approval": [
+    //       {
+    //      "approvar_name" : "Your Approval"
+    //       }
+    //   ],
+    //         "Business Approval": [ 
+    //             {
+    //                 "id": 18,
+    //                 "level": 0,
+    //                 "approvar_value": "PRE HOD",
+    //                 "approvar_name": "Admin (admin@dlf.in)"
+    //             },
+    //             {
+    //               "id": 18,
+    //               "level": 0,
+    //               "approvar_value": "PRE HOD",
+    //               "approvar_name": "Admin (admin@dlf.in)"
+    //           },
+    //           {
+    //             "id": 18,
+    //             "level": 0,
+    //             "approvar_value": "PRE HOD",
+    //             "approvar_name": "Admin (admin@dlf.in)"
+    //         },
+    //         {
+    //           "id": 18,
+    //           "level": 0,
+    //           "approvar_value": "PRE HOD",
+    //           "approvar_name": "Devender Paliw(paliwal-devendra@dlf.in)"
+    //       }
+          
+
+    //         ],
+          
+    //         "IT Approval": [
+    //        {
+    //         "approvar_name" : "It Related Approval"
+    //        }
+    //         ]
+    //     }
+    // ],
+      this.approversHeadings = Object.keys(this.approvarData[0]);
+      } )
+    }
+     console.log(this.apiData , 'apiDataValue');
+
+      //this.approversHeadings = Object.keys(this.approvarData[0]);
+         
+      console.log(this.approversHeadings , 'checkingApprovar')
   }
 
   viewStationaryConfiguration(index) {
@@ -4949,6 +5136,19 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       parseFloat(price) * parseFloat(value);
     this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
     this.tableData[index][key] = value;
+    let obj = {
+      data : this.apiData,
+      type : this.typeRaiseRequest ? this.typeRaiseRequest : 2,
+      category :   this.dropdownForm.newForm.controls["category"].value,
+      subcategory : this.dropdownForm.newForm.controls["sub_category"].value,
+      
+      }
+    this.globalService.getRequest('procurement/getApprovalPreviewStandard', obj ).subscribe(
+      (response: any) => {
+       this.approvarData = response.result;
+       this.approversHeadings = Object.keys(this.approvarData[0]);
+      } )
+    console.log('this.apiData' , this.apiData)
   }
 
   onStationarySelectFile(event) {
@@ -5041,11 +5241,12 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     this.totalValue = this.tableData.reduce((s, f) => s + f["6Total Cost"], 0);
 
     if (i < this.tableData.length) {
-      for (let j = i; j <= this.tableData.length; j++) {
+     
+      for (let j = i; j < this.tableData.length; j++) {
         this.tableData[j]["1S.No."] = j + 1;
       }
     }
-
+   console.log('tableDataApi' , this.apiData)
     if (this.url == "raise-request" && this.tableData.length == 0) {
       this.maxHeaderLevel = false;
       this.dropdownForm.newForm.controls["category"].enable();
@@ -5053,6 +5254,18 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       this.dropdownForm.newForm.reset();
       this.requestRaised = false;
     }
+    let obj = {
+      data : this.apiData,
+      type : this.typeRaiseRequest ? this.typeRaiseRequest : 2,
+      category :   this.dropdownForm.newForm.controls["category"].value,
+      subcategory : this.dropdownForm.newForm.controls["sub_category"].value,
+      
+      }
+    this.globalService.getRequest('procurement/getApprovalPreviewStandard', obj ).subscribe(
+      (response: any) => {
+       this.approvarData = response.result;
+       this.approversHeadings = Object.keys(this.approvarData[0]);
+      } )
   }
 
   stationaryRemove(i) {
@@ -5223,7 +5436,25 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         );
       }
     }
+    let totalCost = 0;
 
+    console.log(this.apiData, 'this.apiData');
+    
+    this.apiData.forEach((item) => {
+      const value = parseFloat(item.value);
+      const unit = parseFloat(item.unit);
+      const itemTotalCost = value * unit;
+      console.log(itemTotalCost, 'totalCostHOD');
+    
+      // Accumulate totalCost for each object
+      totalCost += itemTotalCost;
+      console.log(totalCost , 'totalCostFinal')
+    });
+    
+    const isAmountLessThan3000 = totalCost <= 3000;
+    
+    // isAmountLessThan3000 will be true if the total cost is less than or equal to 3000 for all objects combined
+    console.log(isAmountLessThan3000);
     let formData = new FormData();
     formData.append(
       "category",
@@ -5233,12 +5464,16 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       "location",
       this.dropdownForm.newForm.controls["location"].value
     );
-
+  
     if (this.isInfraSelected) {
     } else {
       formData.append("data", JSON.stringify(this.apiData));
     }
-
+    if (isAmountLessThan3000) {
+      formData.append("is_less_amount", "1");
+    } else {
+      formData.append("is_less_amount", "0");
+    }
     let api = "";
     if (this.editRaisedRequest) {
       formData.append("id", this.id.toString());
@@ -5271,7 +5506,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     _.each(this.propertyAttachments, (item) => {
       formData.append("file", item);
     });
-
+   console.log(formData , 'formData1234')
     this.sweetAlert
       .confirm(`Are you sure you want to raise this request?`)
       .then((value) => {
@@ -5295,11 +5530,30 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         this.apihitting = false;
       });
   }
+  onApprovalView(){
+    let formdata = new FormData();    
+    let obj = {
+      data : this.apiData,
+      type : this.typeRaiseRequest ? this.typeRaiseRequest : 2,
+      category :   this.dropdownForm.newForm.controls["category"].value
+      }
+    this.globalService.getRequest('procurement/getApprovalPreviewStandard', obj ).subscribe(
+      (response: any) => {
+      this.approvarData = response.result;
+      } )
+    console.log(this.apiData ,  'onApprovalView' , this.typeRaiseRequest)
+  }
+  getTableHeaders() {
+    return this.approvarData.map(item => item.approvar_value);
+  }
 
+  getTableCells(headerIndex: number) {
+    return this.approvarData.map(item => item.approvar_name);
+  }
   viewHistory() {
     this.historyDisplay = true;
   }
-
+ 
   defaultVendorChecked: boolean = false;
   onVendorDefaultChange(event) {
     if (this.defaultVendorChecked) {

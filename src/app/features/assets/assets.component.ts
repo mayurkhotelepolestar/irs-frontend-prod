@@ -8,6 +8,7 @@ import {
   ViewChild,
   ViewChildren,
 } from "@angular/core";
+import * as ExcelJS from 'exceljs';
 
 import { Validators } from "@angular/forms";
 import { GlobalService } from "src/app/core/services/global/global.service";
@@ -140,6 +141,15 @@ export class AssetsComponent implements OnInit {
     if (this.tabIndex == 2) {
       this.showBtn = false;
     }
+  }
+  private saveAsExcelFile(buffer: any, fileName: string): void {
+    const data: Blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const downloadLink = document.createElement('a');
+    downloadLink.href = window.URL.createObjectURL(data);
+    downloadLink.download = fileName;
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    document.body.removeChild(downloadLink);
   }
   ngAfterViewInit() {
     this.elementRef.nativeElement.focus();
@@ -1295,6 +1305,14 @@ export class AssetsComponent implements OnInit {
         validations: [Validators.required],
         field_width: "col-md-3",
       },
+      {
+        label: "OS Details",
+        placeholder: "OS Details",
+        control_name: "os_details",
+        inputType: "unEditable",
+        
+        field_width: "col-md-3",
+      },
     ]),
     (this.formFieldDropdownArray = [    
    
@@ -1488,6 +1506,14 @@ export class AssetsComponent implements OnInit {
         control_name: "mac_address",
         inputType: "unEditable",
         validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      {
+        label: "OS Details",
+        placeholder: "OS Details",
+        control_name: "os_details",
+        inputType: "unEditable",
+        
         field_width: "col-md-3",
       },
     ]),
@@ -2043,6 +2069,14 @@ export class AssetsComponent implements OnInit {
         validations: [Validators.required],
         field_width: "col-md-3",
       },
+      {
+        label: "OS Details",
+        placeholder: "OS Details",
+        control_name: "os_details",
+        inputType: "unEditable",
+        
+        field_width: "col-md-3",
+      },
     ]),
       (this.formArr5 = [
         {
@@ -2405,9 +2439,24 @@ export class AssetsComponent implements OnInit {
                 item.header_id = item.id;
                 item.created_at =
                   item.created_at &&
-                  moment(item.created_at).format("DD-MM-YYYY");
-                // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
-                // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+                  moment(item.created_at).format("DD-MM-YYYY hh:mm");
+                  item.purchase_date =
+                  item.purchase_date &&
+                  moment(item.purchase_date).format("DD-MM-YYYY hh:mm");
+                  item.insured_from =
+                  item.insured_from &&
+                  moment(item.insured_from).format("DD-MM-YYYY hh:mm");
+                  item.insured_to =
+                  item.insured_to &&
+                  moment(item.insured_to).format("DD-MM-YYYY hh:mm");
+                  item.warranty_expiry_date =
+                  item.warranty_expiry_date &&
+                  moment(item.warranty_expiry_date).format("DD-MM-YYYY hh:mm");
+                  item.eol_date =
+                  item.eol_date &&
+                  moment(item.eol_date).format("DD-MM- hh:mm");
+                // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM- hh:mm");
+                // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM- hh:mm HH:mm:ss");
                 // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
                 if (item.show_remark == 1 && item.isreallocate === null) {
                   item.isColorBlocked = 1;
@@ -2479,9 +2528,11 @@ export class AssetsComponent implements OnInit {
               item["typename"] = item.type == 1 ? "Standard" : "Non-Standard";
               item.header_id = item.id;
               item.created_at =
-                item.created_at && moment(item.created_at).format("DD-MM-YYYY");
-              // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
-              // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+                item.created_at && moment(item.created_at).format("DD-MM-YYYY hh:mm");
+                item.purchase_date =
+                item.purchase_date && moment(item.purchase_date).format("DD-MM-YYYY hh:mm");
+              // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM- hh:mm");
+              // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM- hh:mm HH:mm:ss");
               // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
               item.approvar_level_id == 7 ||
               item.approvar_level_id == 8 ||
@@ -2524,13 +2575,13 @@ export class AssetsComponent implements OnInit {
           _.each(response.result, (item) => {
             item.allocated_since =
               item.allocated_since &&
-              moment(item.allocated_since).format("YYYY-MM-DD");
+              moment(item.allocated_since).format("DD-MM-YYYY hh:mm");
             item.allocated_till =
               item.allocated_till &&
-              moment(item.allocated_till).format("YYYY-MM-DD");
+              moment(item.allocated_till).format("DD-MM-YYYY hh:mm");
             item.allocation_approved_at =
               item.allocation_approved_at &&
-              moment(item.allocation_approved_at).format("YYYY-MM-DD");
+              moment(item.allocation_approved_at).format("DD-MM-YYYY hh:mm");
           });
           this.ApprovalData = response.result;
         });
@@ -2581,10 +2632,29 @@ export class AssetsComponent implements OnInit {
                 item["allocation_type"] = item.allocation_type;
                 item.header_id = item.id;
                 item.created_at = this.asset_id = item.asset_id;
-             
-                item.created_at && moment(item.created_at).format("DD-MM-YYYY");
-                // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
-                // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+                item.allocation_approved_at =
+                item.allocation_approved_at &&
+                moment(item.allocation_approved_at).format("DD-MM-YYYY hh:mm");
+                item.created_at =
+                item.created_at &&
+                moment(item.created_at).format("DD-MM-YYYY hh:mm");
+                item.purchase_date =
+                item.purchase_date &&
+                moment(item.purchase_date).format("DD-MM-YYYY hh:mm");
+                item.insured_from =
+                item.insured_from &&
+                moment(item.insured_from).format("DD-MM-YYYY hh:mm");
+                item.insured_to =
+                item.insured_to &&
+                moment(item.insured_to).format("DD-MM-YYYY hh:mm");
+                item.warranty_expiry_date =
+                item.warranty_expiry_date &&
+                moment(item.warranty_expiry_date).format("DD-MM-YYYY hh:mm");
+                item.eol_date =
+                item.eol_date &&
+                moment(item.eol_date).format("DD-MM-YYYY hh:mm");
+                // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM- hh:mm");
+                // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM- hh:mm HH:mm:ss");
                 // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
                 item.approvar_level_id == 7 ||
                 item.approvar_level_id == 8 ||
@@ -2643,10 +2713,29 @@ export class AssetsComponent implements OnInit {
                 item["allocation_type"] = item.allocation_type;
                 item.header_id = item.id;
                 item.created_at = this.asset_id = item.asset_id;
-              
-                item.created_at && moment(item.created_at).format("DD-MM-YYYY");
-                // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
-                // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+                item.created_at =
+                item.created_at &&
+                moment(item.created_at).format("DD-MM-YYYY hh:mm");
+                item.allocation_approved_at =
+                item.allocation_approved_at &&
+                moment(item.allocation_approved_at).format("DD-MM-YYYY hh:mm");
+                item.purchase_date =
+                item.purchase_date &&
+                moment(item.purchase_date).format("DD-MM-YYYY hh:mm");
+                item.insured_from =
+                item.insured_from &&
+                moment(item.insured_from).format("DD-MM-YYYY hh:mm");
+                item.insured_to =
+                item.insured_to &&
+                moment(item.insured_to).format("DD-MM-YYYY hh:mm");
+                item.warranty_expiry_date =
+                item.warranty_expiry_date &&
+                moment(item.warranty_expiry_date).format("DD-MM-YYYY hh:mm");
+                item.eol_date =
+                item.eol_date &&
+                moment(item.eol_date).format("DD-MM-YYYY hh:mm");
+                // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM- hh:mm");
+                // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM- hh:mm HH:mm:ss");
                 // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
                 // item.approvar_level_id == 7 ||
                 // item.approvar_level_id == 8 ||
@@ -2715,10 +2804,31 @@ onSelectionChange(selectedItem) {
                 item["allocation_type"] = item.allocation_type;
                 item.header_id = item.id;
                 item.created_at = this.asset_id = item.asset_id;
-            
-                item.created_at && moment(item.created_at).format("DD-MM-YYYY");
-                // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
-                // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+                item.purchase_date =
+                item.purchase_date &&
+                moment(item.purchase_date).format("DD-MM-YYYY hh:mm");
+                item.created_at =
+                item.created_at &&
+                moment(item.created_at).format("DD-MM-YYYY hh:mm");
+                item.allocation_approved_at =
+                item.allocation_approved_at &&
+                moment(item.allocation_approved_at).format("DD-MM-YYYY hh:mm");
+              
+                item.insured_from =
+                item.insured_from &&
+                moment(item.insured_from).format("DD-MM-YYYY hh:mm");
+                item.insured_to =
+                item.insured_to &&
+                moment(item.insured_to).format("DD-MM-YYYY hh:mm");
+                item.warranty_expiry_date =
+                item.warranty_expiry_date &&
+                moment(item.warranty_expiry_date).format("DD-MM-YYYY hh:mm");
+                item.eol_date =
+                item.eol_date &&
+                moment(item.eol_date).format("DD-MM-YYYY hh:mm");
+                
+                // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM- hh:mm");
+                // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM- hh:mm HH:mm:ss");
                 // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
                 item.approvar_level_id == 7 ||
                 item.approvar_level_id == 8 ||
@@ -2777,80 +2887,150 @@ onSelectionChange(selectedItem) {
     });
   }
   onOperationClick(event) {
-    if (event && event.action == "Export Asset Data") {
-      this.globalService
-        .getRequestWithParams("asset", { type: "asset_master" })
-        .subscribe((response: any) => {
-          this.apihitting2 = false;
-          if (
-            response &&
-            response.sc == 1 &&
-            response.result &&
-            response.result.length
-          ) {
-            //   _.each(response.result,item =>{
-            //     // item.header_id=item.id;
-            //     // item.approver_id=item.created_by;
-            //     // item.approval_status_name=item.status;
-            //     // item["typename"]=item.type==1?"Standard":"Non-Standard";
-            //     item.raised_date =item.created_at && moment(item.created_at).format("DD-MMM-YYYY HH:mm:ss");
-            //     //item.total_amount=item.price && this.indCur.transform(item.price)
-            // });
 
-            const keysToSelect = [
-              "serial_number",
-              "type",
-              "name",
-              "allocated_to",
-              "manufacturer",
-              "model_number",
-              "configs",
-              "purchase_date",
-              "working_status",
-              "eol_date",
-              "residue_value",
-              "purchase_type",
-              "ram",
-              "hard_disk",
-              "processor_printer",
-              "insured_from",
-              "insured_to",
-              "supplier_name",
-              "warranty_type",
-              "amc_vendor",
-              "warranty_expiry_date",
-              "order_id",
-              "allocated_to",
-              "employee_id",
-              "employee_email",
-              "company_name",
-              "allocation_type",
-              "department",
-              "outsourced_resource",
-              "allocation_approved_at",
-              "asset_location",
-              "main_location",
-              "sub_location",
-            ];
 
-            // Create a new array of objects with only the desired keys
-            const filteredArray = response.result.map((obj) => {
-              return keysToSelect.reduce((acc, key) => {
-                acc[key] = obj[key];
-                return acc;
-              }, {});
-            });
+if (event && event.action == "Export Asset Data") {
+  this.globalService
+    .getRequestWithParams("asset", { type: "asset_master" })
+    .subscribe((response: any) => {
+      this.apihitting2 = false;
+      if (
+        response &&
+        response.sc == 1 &&
+        response.result &&
+        response.result.length
+      ) {
+        const keysToSelect = [
+          "serial_number",
+          "type",
+          "name",
+          "allocated_to",
+          "manufacturer",
+          "model_number",
+          "configs",
+           "os_details",
+          "purchase_date",
+          "working_status",
+          "eol_date",
+          "residue_value",
+          "purchase_type",
+          "ram",
+          "hard_disk",
+          "processor_printer",
+          "insured_from",
+          "insured_to",
+          "supplier_name",
+          "warranty_type",
+          "amc_vendor",
+          "warranty_expiry_date",
+          "order_id",
+          "allocated_to",
+          "employee_id",
+          "employee_email",
+          "company_name",
+          "allocation_type",
+          "department",
+          "outsourced_resource",
+          "allocation_approved_at",
+          "asset_location",
+          "main_location",
+          "sub_location",
+        ];
 
-            this.excel.exportAsExcelFile(filteredArray, "File");
-            // this.tabledataOrder=response.result;
-          } else {
-            this.toaster.showToaster("error", "No records found");
-            this.apihitting3 = false;
-          }
+        const columnMapping = {
+          serial_number: 'Serial Number',
+          type: 'Asset Type',
+          name: 'Asset Name',
+          allocated_to: 'Allocated To',
+          manufacturer: 'Manufacturer',
+          model_number: 'Model Number',
+          configs: 'Key Configuration',
+          os_details : 'OS Details' ,
+          purchase_date: 'Purchase Date',
+          working_status: 'Working Status',
+          eol_date: 'EOL Date',
+          residue_value: 'Residue Value',
+          purchase_type: 'Purchase Type',
+          ram: 'RAM',
+          hard_disk: 'Hard Disk',
+          processor_printer: 'Processor/Printer',
+          insured_from: 'Insured From',
+          insured_to: 'Insured To',
+          supplier_name: 'Supplier Name',
+          warranty_type: 'Warranty Type',
+          amc_vendor: 'AMC Vendor',
+          warranty_expiry_date: 'Warranty Expiry Date',
+          order_id: 'Order ID',
+          employee_id: 'Employee ID',
+          employee_email: 'Employee Email',
+          company_name: 'Company',
+          allocation_type: 'Allocation Type',
+          department: 'Department',
+          outsourced_resource: 'Outsourced',
+          allocation_approved_at: 'Allocation',
+          asset_location: 'Asset Location',
+          main_location: 'Main Location',
+          sub_location: 'Sub Location',
+        };
 
-          (error: any) => {};
+        // Create a new array of objects with only the desired keys
+        const filteredArray = response.result.map((obj) => {
+          const mappedObj: any = {};
+          keysToSelect.forEach((key) => {
+            const columnHeader = columnMapping[key]; // Get the corresponding column header
+            mappedObj[columnHeader] = obj[key];
+          });
+          return mappedObj;
         });
-    }
+
+        // Create a new workbook and worksheet
+        const workbook = new ExcelJS.Workbook();
+        const worksheet = workbook.addWorksheet('data');
+
+        // Add header row to worksheet
+        const headerRow = worksheet.addRow(keysToSelect.map(key => columnMapping[key]));
+
+        // Apply styles to the header row cells, specifically for "Serial Number" column
+        headerRow.eachCell((cell) => {
+          if (cell.value === 'Serial Number' || cell.value === 'Manufacturer' || cell.value === 'Asset Type' || cell.value === 'Asset Name' || cell.value === 'Model Number' || cell.value === 'Processor' || cell.value === 'Key Configuration' || cell.value === 'Purchased Date' || cell.value === 'OS Details' || cell.value === 'Working Status' || cell.value === 'Purchase Type' || cell.value === 'OS Details' || cell.value === 'Supplier Name' || cell.value === 'Warranty Type' || cell.value === 'Allocated To' || cell.value === 'Allocation ' || cell.value === 'Employee Email' || cell.value === 'Company' || cell.value === 'Department'|| cell.value === 'Allocation Type'|| cell.value === 'Allocated Since' || cell.value === 'Asset Location') {
+            cell.fill = {
+              type: 'pattern',
+              pattern: 'solid',
+              fgColor: { argb: 'FFFF00' }, // Yellow background color
+            };
+          }
+        });
+
+        // Add data rows to worksheet
+        filteredArray.forEach((row) => {
+          const dataRow = worksheet.addRow(keysToSelect.map(key => row[columnMapping[key]]));
+        });
+
+        // Save the workbook
+        const excelBuffer: any = workbook.xlsx.writeBuffer().then((buffer) => {
+          this.saveAsExcelFile(buffer, "File");
+        });
+        
+      } else {
+        this.toaster.showToaster("error", "No records found");
+        this.apihitting3 = false;
+      }
+    }, (error: any) => {
+      // Handle error
+    });
+}
+
+// Your saveAsExcelFile method
+//  saveAsExcelFile(buffer: any, fileName: string): void {
+//   const data: Blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+//   const downloadLink = document.createElement('a');
+//   downloadLink.href = window.URL.createObjectURL(data);
+//   downloadLink.download = fileName;
+//   document.body.appendChild(downloadLink);
+//   downloadLink.click();
+//   document.body.removeChild(downloadLink);
+// }
+
     else  if (event && event.action == "ReAllocate Asset") {
       console.log(event , 'reaalocated event')
      this.reallocationList = event.selectedData ; 
@@ -2894,9 +3074,9 @@ onSelectionChange(selectedItem) {
                 item.header_id = item.id;
                 item.created_at =
                   item.created_at &&
-                  moment(item.created_at).format("DD-MM-YYYY");
-                // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
-                // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+                  moment(item.created_at).format("DD-MM-YYYY hh:mm");
+                // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM- hh:mm");
+                // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM- hh:mm HH:mm:ss");
                 // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
                 item.approvar_level_id == 7 ||
                 item.approvar_level_id == 8 ||
@@ -3334,7 +3514,32 @@ onPofileSelected(event: any) {
       this.globalService
         .getRequestWithParams("asset/" + this.serialData)
         .subscribe((response: any) => {
+          response.result.created_at = this.asset_id = response.result.asset_id;
+          response.result.purchase_date =
+          response.result.purchase_date &&
+          moment(response.result.purchase_date).format("DD-MM-YYYY hh:mm");
+          response.result.created_at =
+          response.result.created_at &&
+          moment(response.result.created_at).format("DD-MM-YYYY hh:mm");
+          response.result.allocation_approved_at =
+          response.result.allocation_approved_at &&
+          moment(response.result.allocation_approved_at).format("DD-MM-YYYY hh:mm");
         
+          response.result.insured_from =
+          response.result.insured_from &&
+          moment(response.result.insured_from).format("DD-MM-YYYY hh:mm");
+          response.result.insured_to =
+          response.result.insured_to &&
+          moment(response.result.insured_to).format("DD-MM-YYYY hh:mm");
+          response.result.warranty_expiry_date =
+          response.result.warranty_expiry_date &&
+          moment(response.result.warranty_expiry_date).format("DD-MM-YYYY hh:mm");
+          response.result.eol_date =
+          response.result.eol_date &&
+          moment(response.result.eol_date).format("DD-MM-YYYY hh:mm");
+          response.result.allocated_since =
+          response.result.allocated_since &&
+          moment(response.result.allocated_since).format("DD-MM-YYYY hh:mm");
           this.result = response.result;
           console.log(response.result, "responseData");
           if (response.result.warranty_type == "Manufacturer") {
@@ -3405,6 +3610,7 @@ onPofileSelected(event: any) {
       this.globalService
         .getRequestWithParams("asset/" + this.serialData)
         .subscribe((response: any) => {
+          
           this.getMasterDropdown('company').then(data => {
             data = _.filter(data, item => {
               return item.status == 1
@@ -3423,7 +3629,34 @@ onPofileSelected(event: any) {
             console.log(this.companyOptions , 'companyOptions' , this.result)
         
           })
-         
+          response.result.purchase_date =
+          response.result.purchase_date &&
+          moment(response.result.purchase_date).format("DD-MM-YYYY hh:mm");
+          response.result.created_at =
+          response.result.created_at &&
+          moment(response.result.created_at).format("DD-MM-YYYY hh:mm");
+          response.result.allocation_approved_at =
+          response.result.allocation_approved_at &&
+          moment(response.result.allocation_approved_at).format("DD-MM-YYYY hh:mm");
+        
+          response.result.insured_from =
+          response.result.insured_from &&
+          moment(response.result.insured_from).format("DD-MM-YYYY hh:mm");
+          response.result.insured_to =
+          response.result.insured_to &&
+          moment(response.result.insured_to).format("DD-MM-YYYY hh:mm");
+          response.result.warranty_expiry_date =
+          response.result.warranty_expiry_date &&
+          moment(response.result.warranty_expiry_date).format("DD-MM-YYYY hh:mm");
+          response.result.eol_date =
+          response.result.eol_date &&
+          moment(response.result.eol_date).format("DD-MM-YYYY hh:mm");
+          response.result.allocated_since =
+          response.result.allocated_since &&
+          moment(response.result.allocated_since).format("DD-MM-YYYY hh:mm");
+          response.result.allocated_till =
+          response.result.allocated_till &&
+          moment(response.result.allocated_till).format("DD-MM-YYYY hh:mm");
           response.result.edit_company_name = event.rowData.edit_company_name;
           this.result = response.result;
           this.displayedDifferences = this.getDifferences(); 
@@ -3526,7 +3759,34 @@ onPofileSelected(event: any) {
       this.globalService
         .getRequestWithParams("asset/" + this.serialData)
         .subscribe((response: any) => {
-     
+          response.result.purchase_date =
+          response.result.purchase_date &&
+          moment(response.result.purchase_date).format("DD-MM-YYYY hh:mm");
+          response.result.created_at =
+          response.result.created_at &&
+          moment(response.result.created_at).format("DD-MM-YYYY hh:mm");
+          response.result.allocation_approved_at =
+          response.result.allocation_approved_at &&
+          moment(response.result.allocation_approved_at).format("DD-MM-YYYY hh:mm");
+        
+          response.result.insured_from =
+          response.result.insured_from &&
+          moment(response.result.insured_from).format("DD-MM-YYYY hh:mm");
+          response.result.insured_to =
+          response.result.insured_to &&
+          moment(response.result.insured_to).format("DD-MM-YYYY hh:mm");
+          response.result.warranty_expiry_date =
+          response.result.warranty_expiry_date &&
+          moment(response.result.warranty_expiry_date).format("DD-MM-YYYY hh:mm");
+          response.result.eol_date =
+          response.result.eol_date &&
+          moment(response.result.eol_date).format("DD-MM-YYYY hh:mm");
+          response.result.allocated_since =
+          response.result.allocated_since &&
+          moment(response.result.allocated_since).format("DD-MM-YYYY hh:mm");
+          response.result.allocated_till =
+          response.result.allocated_till &&
+          moment(response.result.allocated_till).format("DD-MM-YYYY hh:mm");
           this.result = response.result;
           if (response.result.warranty_type == "Manufacturer") {
             console.log("vendorio");
@@ -3557,13 +3817,11 @@ onPofileSelected(event: any) {
             this.deAllocationBtn = true;
           }
           console.log(event.rowData, this.form, "hhhhh");
-          response.result.allocated_since =
-            response.result.allocated_since &&
-            moment(response.result.allocated_since).format("YYYY-MM-DD");
+        
           setTimeout(() => {
-            this.form.newForm.patchValue(response.result);
-            this.form1.newForm.patchValue(response.result);
-            this.form2.newForm.patchValue(response.result);
+            this.form.newForm.patchValue(this.result);
+            this.form1.newForm.patchValue(this.result);
+            this.form2.newForm.patchValue(this.result);
             this.form1.newForm.controls["warranty_type"].valueChanges.subscribe(
               (val) => {
                 console.log(val, "value1234");
@@ -3642,9 +3900,35 @@ onPofileSelected(event: any) {
               })
             ].hideField = true;
           }
+          response.result.created_at = this.asset_id = response.result.asset_id;
+          response.result.purchase_date =
+          response.result.purchase_date &&
+          moment(response.result.purchase_date).format("DD-MM-YYYY hh:mm");
+          response.result.created_at =
+          response.result.created_at &&
+          moment(response.result.created_at).format("DD-MM-YYYY hh:mm");
+          response.result.allocation_approved_at =
+          response.result.allocation_approved_at &&
+          moment(response.result.allocation_approved_at).format("DD-MM-YYYY hh:mm");
+        
+          response.result.insured_from =
+          response.result.insured_from &&
+          moment(response.result.insured_from).format("DD-MM-YYYY hh:mm");
+          response.result.insured_to =
+          response.result.insured_to &&
+          moment(response.result.insured_to).format("DD-MM-YYYY hh:mm");
+          response.result.warranty_expiry_date =
+          response.result.warranty_expiry_date &&
+          moment(response.result.warranty_expiry_date).format("DD-MM-YYYY hh:mm");
+          response.result.eol_date =
+          response.result.eol_date &&
+          moment(response.result.eol_date).format("DD-MM-YYYY hh:mm");
           response.result.allocated_since =
-            response.result.allocated_since &&
-            moment(response.result.allocated_since).format("YYYY-MM-DD");
+          response.result.allocated_since &&
+          moment(response.result.allocated_since).format("DD-MM-YYYY hh:mm");
+          response.result.allocated_till =
+          response.result.allocated_till &&
+          moment(response.result.allocated_till).format("DD-MM-YYYY hh:mm");
 
           setTimeout(() => {
             this.form.newForm.patchValue(response.result);

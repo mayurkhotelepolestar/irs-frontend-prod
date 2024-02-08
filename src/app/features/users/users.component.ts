@@ -156,6 +156,14 @@ export class UsersComponent implements OnInit {
         filterKey: 'name',
 
       },
+      // {
+      //   label: 'Pre HOD',
+      //   columnKeyLabel: 'pre_hod_name',
+      //   columnKeyId: 'value',
+      //   filterType: 'input',
+      //   filterKey: 'name',
+
+      // },
       {
         label: 'HOD',
         columnKeyLabel: 'hod_name',
@@ -299,7 +307,7 @@ export class UsersComponent implements OnInit {
         inputType: 'input',
         initial_value: null,
         validations: [Validators.required, Validators.maxLength(100)],
-        field_width: 'col-md-6'
+        field_width: 'col-md-3'
       },
       {
         label: 'Company',
@@ -345,6 +353,15 @@ export class UsersComponent implements OnInit {
         initial_value: '1',
         options: [{ label: 'User', value: '2' }, { label: 'Admin', value: '1' },{ label: 'IT_PROCUREMENT', value: '3' },{ label: 'IT_HELPDESK', value: '4' }],
         validations: [Validators.required],
+        field_width: 'col-md-3'
+      },
+      {
+        label: 'Pre HOD',
+        placeholder: 'Pre HOD',
+        control_name: 'pre_hod_id',
+        inputType: 'single-select',
+        options: _.filter(this.userList, item => item.status == 1),
+        showClear : true,
         field_width: 'col-md-3'
       },
       {
@@ -477,10 +494,11 @@ export class UsersComponent implements OnInit {
 
     let costAdmin1Obj = _.findWhere(this.userList, { email: "johari-vishal@dlf.in" });
 
-    let costAdmin2Obj = _.findWhere(this.userList, { email: "tripathy-gyan@dlf.in" });
+    let costAdmin2Obj = _.findWhere(this.userList, { email: "Tripathy-Gyan@dlf.in" });
 
     let itHead3Obj = _.findWhere(this.userList, { email: "s-deepankar@dlf.in" });
-
+    // let preHodObj = _.findWhere(this.userList, { email: "yadav-ramkrishna@dlf.in" });
+    let gcFo20bj = _.findWhere(this.userList, { email: "anand-vivek@dlf.in" });
     if (!(_.isEmpty(costAdmin1Obj))) {
       this.form.newForm.controls["cost_admin1_id"].patchValue(costAdmin1Obj.value);
       this.form.newForm.controls["it_l1_id"].patchValue(costAdmin1Obj.value);
@@ -491,6 +509,12 @@ export class UsersComponent implements OnInit {
     }
     if (!(_.isEmpty(itHead3Obj))) {
       this.form.newForm.controls["it_l3_id"].patchValue(itHead3Obj.value);
+    }
+    // if (!(_.isEmpty(preHodObj))) {
+    //   this.form.newForm.controls["pre_hod_id"].patchValue(preHodObj.value);
+    // }   
+     if (!(_.isEmpty(gcFo20bj))) {
+      this.form.newForm.controls["gcfo_id"].patchValue(gcFo20bj.value);
     }
 
     this.edit = false;
