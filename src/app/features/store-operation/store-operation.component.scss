@@ -44,7 +44,7 @@
   margin-left: 15px ;
 }
 ::ng-deep.sectionexcel {
-  width: 550px;
+  width: 420px;
   height: 300px;
   display: flex;
   margin: 30px auto;
@@ -348,7 +348,7 @@
   padding-right: 25px;
 	background-color: #007ad9;
 	color: white;
-  margin-left: 20px;
+  margin-left: 10px;
 	font-family: sans-serif;
 	text-decoration: none;
 	font-size: 0.9em;
@@ -414,7 +414,7 @@
   padding-right: 25px;
 	background-color: #007ad9;
 	color: white;
-  margin-left: 20px;
+  margin-left: 10px;
 	font-family: sans-serif;
 	text-decoration: none;
 	font-size: 0.9em;
@@ -422,6 +422,7 @@
 	text-indent: 15px;
   border-radius: 5px;
   height: 40px;
+  width: 120px;
 }
 
 .buttonAddAsset:hover {
@@ -502,13 +503,13 @@
 .buttonTemp {
 	display: inline-block;
 	position: relative;
-	padding-left: 9px;
-  padding-right: 25px;
+	padding-left: 6px;
+  padding-right: 15px;
   margin-top: -30px;
   
 	background-color: #007ad9;
 	color: white;
-  margin-left: 20px;
+  margin-left: 10px;
 	font-family: sans-serif;
 	text-decoration: none;
 	font-size: 0.9em;
@@ -516,6 +517,7 @@
 	text-indent: 15px;
   border-radius: 5px;
   height: 40px;
+  width: 110px;
 }
 
 .buttonTemp:hover {
@@ -617,7 +619,7 @@ input[type="file"]::-webkit-file-upload-button {
   font-size: 16px;
   background-color:#05b041;
   margin-top: -10px;
-  margin-left: 140px;
+  margin-left: 70px;
   width: 170px;
   border-radius: 20px;
   height: 40px;
@@ -880,7 +882,7 @@ button.mat-raised-button ::ng-deep .mat-button-wrapper {
   border: 1px solid #ccc;
   border-top: none;
   width: 200px;
-  margin-left: -15px;
+  margin-left: -25px;
  
 }
 .suggestions ul {
@@ -901,10 +903,10 @@ button.mat-raised-button ::ng-deep .mat-button-wrapper {
   background-color: #fff;
   border: 1px solid #ccc;
   border-top: none;
-  width: 260px;
-  margin-left: 560px;
+  width: 240px;
+  margin-left: 480px;
  
- margin-top: 10px;
+  margin-top: 10px;
 }
 .suggestionsName li {
   background-color: white;
@@ -934,8 +936,8 @@ button.mat-raised-button ::ng-deep .mat-button-wrapper {
   background-color: #fff;
   border: 1px solid #ccc;
   border-top: none;
-  width: 260px;
-  margin-left: 275px;
+  width: 200px;
+  margin-left: 230px;
  
  margin-top: 10px;
 }
@@ -967,8 +969,8 @@ button.mat-raised-button ::ng-deep .mat-button-wrapper {
   background-color: #fff;
   border: 1px solid #ccc;
   border-top: none;
-  width: 280px;
-  margin-left: 860px;
+  width: 240px;
+  margin-left: 730px;
  
  margin-top: 10px;
  
