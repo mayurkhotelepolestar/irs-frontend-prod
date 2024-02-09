@@ -458,7 +458,7 @@ export class MasterComponent implements OnInit {
         placeholder: 'Approval Level',
         control_name: 'level',
         inputType: 'single-select',
-        options: [{label: '1-HOD', value: 1}, {label: '2-BU Head', value: 2}],
+        options: [],
         validations: [],
         field_width: 'col-md-6',
       },
@@ -982,6 +982,23 @@ export class MasterComponent implements OnInit {
         .catch(err=>err)
       }
       })
+      this.form.newForm.controls['category_id'].valueChanges.subscribe(
+        (val: any) => {
+          if(val) {
+            let indexLevel = _.findIndex(this.subcategoryFormArr, { control_name: 'level' });
+          if (val === '752') {
+            if (indexLevel > -1) {
+              this.subcategoryFormArr[indexLevel]['options'] = [{label: 'BU Head', value: 2}];
+              this.form.newForm.controls['level'].setValue(2); // Set default value to 1-HOD
+            }
+          } else {
+            if (indexLevel > -1) {
+              this.subcategoryFormArr[indexLevel]['options'] = [{label: '1-Hod', value: 1} , {label: '2-Bu Head', value: 2}];
+              // this.form.newForm.controls['level'].setValue(2); // Set default value to 2-BU Head
+            }
+          }
+      console.log(val , 'checking category value')
+        } } ) 
       break;
     
     }
