@@ -1017,7 +1017,7 @@ selectEmpID(id: string) {
         { label: "Switch", value: "Switch" },
         { label: "iPad", value: "iPad" },
         { label: "KOT Printer", value: "KOT Printer" },
-
+        { label: "POS", value: "POS" },
         ] ,
         validations: [Validators.required],
         field_width: "col-md-3",
@@ -1041,6 +1041,7 @@ selectEmpID(id: string) {
           { label: "Microsoft", value: "Microsoft" },
           { label: "EPSON", value: "EPSON" },
           { label: "Assemballed", value: "Assemballed" },
+          { label: "Essae", value: "Essae" },
           ] ,
         validations: [Validators.required],
         field_width: "col-md-3",
