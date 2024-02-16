@@ -113,6 +113,7 @@ maxDate: Date;
   excelDataNew = [];
   searchText: string = '';
   empidSearch: string = '';
+  serialNumberInput: string = '';
   selectedEmail: string = ''; 
   emailSearchText : string = '';
   singleAddAsset = [];
@@ -266,6 +267,7 @@ maxDate: Date;
   //   }
   // }
   getSuggestions(input: string) {
+    
       this.selectedSuggestion = input
       if (input.length >= 1) {
     this.globalService.getRequest(`asset?startsWith=${input} `).subscribe( (response: any) => {
@@ -407,9 +409,7 @@ selectEmpID(id: string) {
   search(event) {
     this.suggestions1 = [...Array(10).keys()].map(item => event.query + '-' + item);
 }
-  hideSuggestions() {
-    this.showSuggestions = false;
-  }
+  
   hideSuggestionsAsset() {
     this.showSuggestions = false;
   }
@@ -4417,6 +4417,7 @@ selectEmpID(id: string) {
    this.emailSearchText = '' ;
    this.empidSearch = '';
    this.showSuggestions = false ;
+   this.serialNumberInput = '';
   }
   onInputEmployeeIDFocus() {
     this.inputIsFocused = false;
@@ -4425,13 +4426,14 @@ selectEmpID(id: string) {
    this.showSuggestions = false ;
    this.searchText = '' ;
    this.inputEmployeeIdFocused = true ;
+   this.serialNumberInput = '';
   }
   onInputEmailFocus(){
     this.inputIsFocused = false;
     this.inputEmployeeIdFocused = false;
     this.searchText = '' ;
     this.empidSearch = '';
-    
+    this.serialNumberInput = '';
     this.inputEmailIsFocused = true;
     this.showSuggestions = false ;
   }
@@ -4441,7 +4443,8 @@ selectEmpID(id: string) {
     this.inputEmailIsFocused = false ;
     this.searchText = '';
     this.emailSearchText = '' ;
-    this.empidSearch = ''
+    this.empidSearch = '';
+   
   }
   onInputBlur() {
     this.inputIsFocused = false;

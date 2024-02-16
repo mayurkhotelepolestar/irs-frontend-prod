@@ -119,7 +119,7 @@
 
 
 <div class="containerSearch">
-  <input style="width: 160px; margin-left: -20px; "  placeholder="By Serial Number" type="text" id="search" name="search" class="form-control" autocomplete="off" (keyup)="getSuggestions($event.target.value)" (blur)="hideSuggestions()" (focus)="onInputSerialFocus()" >
+  <input style="width: 160px; margin-left: -20px; "  placeholder="By Serial Number" type="text" id="search" name="search" class="form-control" autocomplete="off" [(ngModel)]="serialNumberInput" (keyup)="getSuggestions($event.target.value)"  (focus)="onInputSerialFocus()" >
   <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: 10px ;" type="button"   (click)="apihitting?'':getTableDataOrder();" class="main-btn" >  <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Search'}} </button>
 
 
