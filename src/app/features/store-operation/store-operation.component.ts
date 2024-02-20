@@ -113,6 +113,7 @@ maxDate: Date;
   excelDataNew = [];
   searchText: string = '';
   empidSearch: string = '';
+  serialNumberInput: string = '';
   selectedEmail: string = ''; 
   emailSearchText : string = '';
   singleAddAsset = [];
@@ -266,6 +267,7 @@ maxDate: Date;
   //   }
   // }
   getSuggestions(input: string) {
+    
       this.selectedSuggestion = input
       if (input.length >= 1) {
     this.globalService.getRequest(`asset?startsWith=${input} `).subscribe( (response: any) => {
@@ -407,9 +409,7 @@ selectEmpID(id: string) {
   search(event) {
     this.suggestions1 = [...Array(10).keys()].map(item => event.query + '-' + item);
 }
-  hideSuggestions() {
-    this.showSuggestions = false;
-  }
+  
   hideSuggestionsAsset() {
     this.showSuggestions = false;
   }
@@ -1017,7 +1017,7 @@ selectEmpID(id: string) {
         { label: "Switch", value: "Switch" },
         { label: "iPad", value: "iPad" },
         { label: "KOT Printer", value: "KOT Printer" },
-
+        { label: "POS", value: "POS" },
         ] ,
         validations: [Validators.required],
         field_width: "col-md-3",
@@ -1041,6 +1041,7 @@ selectEmpID(id: string) {
           { label: "Microsoft", value: "Microsoft" },
           { label: "EPSON", value: "EPSON" },
           { label: "Assemballed", value: "Assemballed" },
+          { label: "Essae", value: "Essae" },
           ] ,
         validations: [Validators.required],
         field_width: "col-md-3",
@@ -4417,6 +4418,7 @@ selectEmpID(id: string) {
    this.emailSearchText = '' ;
    this.empidSearch = '';
    this.showSuggestions = false ;
+   this.serialNumberInput = '';
   }
   onInputEmployeeIDFocus() {
     this.inputIsFocused = false;
@@ -4425,13 +4427,14 @@ selectEmpID(id: string) {
    this.showSuggestions = false ;
    this.searchText = '' ;
    this.inputEmployeeIdFocused = true ;
+   this.serialNumberInput = '';
   }
   onInputEmailFocus(){
     this.inputIsFocused = false;
     this.inputEmployeeIdFocused = false;
     this.searchText = '' ;
     this.empidSearch = '';
-    
+    this.serialNumberInput = '';
     this.inputEmailIsFocused = true;
     this.showSuggestions = false ;
   }
@@ -4441,7 +4444,8 @@ selectEmpID(id: string) {
     this.inputEmailIsFocused = false ;
     this.searchText = '';
     this.emailSearchText = '' ;
-    this.empidSearch = ''
+    this.empidSearch = '';
+   
   }
   onInputBlur() {
     this.inputIsFocused = false;
@@ -5092,66 +5096,58 @@ selectEmpID(id: string) {
    }
 
    async addAsset(e) {
-   
-      // this.assetDetails = this.form.newForm && this.form.newForm.value;
-     console.log ( this.selectedSuggestion , 'orderdata' )
-      if ( this.form.newForm.valid && this.form1.newForm.valid && this.form2.newForm.valid ) {
-      const asset1 = this.form.newForm.value;
-      const asset2 = this.form1.newForm.value;
-      const asset3 = this.form2.newForm.value;
-       asset3.allocated_to = asset3.allocated_to.split('(')[0].trim();
-    
-    
+    console.log(this.selectedSuggestion, 'orderdata');
+    if (this.form.newForm.valid && this.form1.newForm.valid && this.form2.newForm.valid) {
+        const asset1 = this.form.newForm.value;
+        const asset2 = this.form1.newForm.value;
+        const asset3 = this.form2.newForm.value;
+        asset3.allocated_to = asset3.allocated_to.split('(')[0].trim();
 
-      let obj = {
-       
-        ...asset1,
-        ...asset2,
-        ...asset3,
-        order_id : this.selectedSuggestion,
-       
+        let obj = {
+            ...asset1,
+            ...asset2,
+            ...asset3,
+            order_id: this.selectedSuggestion,
         };
+
         const formData = new FormData()
-        formData.set('obj' , JSON.stringify(obj))
-         formData.set('pofile' , this.PoFile )
-        formData.set('invoicefile' , this.selectedFile)
-      this.apihitting = true;
-      this.sweetAlert
-        .confirm(`Are you sure you want to Send this request?`)
-        .then((value) => {
-          // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
-          this.globalService
-            .postRequest("asset", formData)
-            .subscribe((response: any) => {
-              if (response && response.sc == 1) {
-                this.apihitting = false;
-                this.toaster.showToaster(
-                  "success",
-                  "Allocate asset successfully"
-                );
-                this.getTableData(event);
-                this.display = false
-                //  this.router.navigate([`/po/`]);
-                // window.location.reload();
-          this.singleAddAsset = []
-                // resolve();
-              }  } ,(error: any) => {
-                // handle error
-                this.apihitting = false
-                this.singleAddAsset = []
-            });
-        })
-      } 
-      else {
+        formData.set('obj', JSON.stringify(obj))
+
+        // Check if at least one attachment is present and not undefined
+        if ((this.PoFile !== undefined || this.selectedFile !== undefined) && (this.PoFile || this.selectedFile)) {
+            formData.set('pofile', this.PoFile)
+            formData.set('invoicefile', this.selectedFile)
+
+            this.apihitting = true;
+            this.sweetAlert.confirm(`Are you sure you want to Send this request?`).then((value) => {
+                this.globalService.postRequest("asset", formData).subscribe((response: any) => {
+                    if (response && response.sc == 1) {
+                        this.apihitting = false;
+                        this.toaster.showToaster("success", "Allocate asset successfully");
+                        this.getTableData(event);
+                        this.display = false
+                        this.singleAddAsset = [];
+                        this.PoFile = null; // or this.PoFile = undefined;
+                        this.selectedFile = null; // or this.selectedFile = undefined;
+                    }
+                }, (error: any) => {
+                    this.apihitting = false
+                    this.singleAddAsset = []
+                });
+            })
+        } else {
+            // No attachment present or both are undefined
+            this.toaster.showToaster("error", "Please upload at least 1 attachement");
+        }
+    } else {
         this.form.isFormInvalid = true;
         this.form1.isFormInvalid = true;
-        this.form2.isFormInvalid = true ;
-        this.toaster.showToaster(
-          "error",
-          "Please fill mandatory details "
-        );
-      }
-  }
+        this.form2.isFormInvalid = true;
+        this.toaster.showToaster("error", "Please fill mandatory details ");
+    }
+}
+
+
 saveEditAsset(e) {
    
     this.editAssetDetails = this.form10.newForm && this.form10.newForm.value;
@@ -5372,7 +5368,7 @@ deleteInvoiceFile() {
       obj['pofilepath'] = this.patchData['pofilepath'];
 
     }
-    console.log(this.viewData , 'viewData')
+    // console.log(this.viewData , 'viewData')
     const formData = new FormData()
     formData.set('obj' , JSON.stringify(obj) )
     this.PoFile &&  formData.set('pofile' , this.PoFile )
