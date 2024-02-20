@@ -46,7 +46,8 @@ export class ExcelService {
     worksheet.addRow(headers);
 
     // Apply yellow background color to header row
-    worksheet.getRow(1).fill = {
+    const headerRow = worksheet.getRow(1);
+    headerRow.fill = {
         type: 'pattern',
         pattern: 'solid',
         fgColor: { argb: 'FFFFFF00' } // Yellow background color
@@ -64,14 +65,17 @@ export class ExcelService {
     // Apply styles based on 'status' field for data rows only
     json.forEach((item, index) => {
         const status = item['status'];
-        if (status != 1) {
+        if (status !== 1) {
             const rowIndex = index + 2; // Adjust index for header row
             const row = worksheet.getRow(rowIndex);
             row.eachCell({ includeEmpty: true }, (cell, colNumber) => {
                 cell.fill = {
                     type: 'pattern',
                     pattern: 'solid',
-                    fgColor: { argb: '#ec8e96' } // Red background color
+                    fgColor: { argb: 'f73447' } // Red background color
+                };
+                cell.font = {
+                    color: { argb: 'FFFFFFFF' } // White font color for better visibility
                 };
             });
         }
