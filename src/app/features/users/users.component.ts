@@ -660,6 +660,7 @@ export class UsersComponent implements OnInit {
           var exportItemList = [];
           if (response && response.sc == 1 && response.result && response.result.length) {
             _.each(response.result, item => {
+            
               var tempItem = {
                 name: item.name,
                 company_name: item.company_name,
@@ -676,12 +677,13 @@ export class UsersComponent implements OnInit {
                 it_l1_name: item.it_l1_email,
                 it_l2_name: item.it_l2_email,
                 it_l3_name: item.it_l3_email,
-
+                status: item.status
               }
               exportItemList.push(tempItem);
+           
             });
-            this.excel.exportAsExcelFile(exportItemList, "File");
-            console.log(response.result)
+            this.excel.exportUserAsExcelFile(exportItemList, "File");
+          
             // this.tabledataOrder=response.result;
           }
           else {
