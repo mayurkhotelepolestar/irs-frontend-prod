@@ -22,7 +22,7 @@ const routes: Routes = [
           path:'users',
           loadChildren:()=>import('./features/users/users.module').then(m=>m.UsersModule),
           data: {
-            access_roles: ['ADMIN'],
+            access_roles: ['ADMIN', 'IT_PROCUREMENT', 'IT_HELPDESK'],
           }
         },
         {

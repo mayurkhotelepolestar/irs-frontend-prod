@@ -111,7 +111,7 @@ export class LayoutComponent implements OnInit, AfterViewInit{
     {
       module_name: 'Users',
       icon: 'fa fa-users',
-      access_roles: ['ADMIN'],
+      access_roles: ['ADMIN', 'IT_PROCUREMENT','IT_HELPDESK'],
       routerLink: '/users'
     },
     {
