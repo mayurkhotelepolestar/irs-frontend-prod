@@ -196,7 +196,7 @@ export class AssetsComponent implements OnInit {
   getDifferences(): { [key: string]: any } {
   
     
-    const excludedKeys = ['type', 'approved', 'company','company_name', 'order_id'];
+    const excludedKeys = ['type', 'approved', 'company','company_name', 'order_id' ];
     const differences: { [key: string]: any } = {};
   
     for (const key in this.result) {
@@ -3629,36 +3629,10 @@ onPofileSelected(event: any) {
             console.log(this.companyOptions , 'companyOptions' , this.result)
         
           })
-          response.result.purchase_date =
-          response.result.purchase_date &&
-          moment(response.result.purchase_date).format("DD-MM-YYYY hh:mm");
-          response.result.created_at =
-          response.result.created_at &&
-          moment(response.result.created_at).format("DD-MM-YYYY hh:mm");
-          response.result.allocation_approved_at =
-          response.result.allocation_approved_at &&
-          moment(response.result.allocation_approved_at).format("DD-MM-YYYY hh:mm");
-        
-          response.result.insured_from =
-          response.result.insured_from &&
-          moment(response.result.insured_from).format("DD-MM-YYYY hh:mm");
-          response.result.insured_to =
-          response.result.insured_to &&
-          moment(response.result.insured_to).format("DD-MM-YYYY hh:mm");
-          response.result.warranty_expiry_date =
-          response.result.warranty_expiry_date &&
-          moment(response.result.warranty_expiry_date).format("DD-MM-YYYY hh:mm");
-          response.result.eol_date =
-          response.result.eol_date &&
-          moment(response.result.eol_date).format("DD-MM-YYYY hh:mm");
-          response.result.allocated_since =
-          response.result.allocated_since &&
-          moment(response.result.allocated_since).format("DD-MM-YYYY hh:mm");
-          response.result.allocated_till =
-          response.result.allocated_till &&
-          moment(response.result.allocated_till).format("DD-MM-YYYY hh:mm");
+          
           response.result.edit_company_name = event.rowData.edit_company_name;
           this.result = response.result;
+          
           this.displayedDifferences = this.getDifferences(); 
           console.log(response.result, "responseData");
           if (response.result.warranty_type == "Manufacturer") {

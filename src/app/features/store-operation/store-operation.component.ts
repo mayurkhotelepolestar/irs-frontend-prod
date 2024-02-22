@@ -4595,6 +4595,7 @@ selectEmpID(id: string) {
         this.showMessage = false;
         this.editBtnStore = true ;
         this.showEditData = true ;
+        this.showEditMessage = false ;
         if (response.result.allocation_approved_at == null || response.result.allocated_till != null) {
           this.editBtnStore = false;
           this.showEditMessage = true ;
@@ -5747,28 +5748,29 @@ ReallocateAsset(e) {
       this.showData = false ;
       this.globalService.getRequestWithParams("asset/" +  this.serialData).subscribe(
           (response: any) => { 
+            console.log(response.result , 'checkEditData')
             response.result.purchase_date =
             response.result.purchase_date &&
-            moment(response.result.purchase_date).format("DD-MM-YYYY hh:mm");
+            moment(response.result.purchase_date).format("YYYY-MM-DD hh:mm");
             response.result.created_at =
             response.result.created_at &&
-            moment(response.result.created_at).format("DD-MM-YYYY hh:mm");
+            moment(response.result.created_at).format("YYYY-MM-DD hh:mm");
             response.result.allocation_approved_at =
             response.result.allocation_approved_at &&
-            moment(response.result.allocation_approved_at).format("DD-MM-YYYY hh:mm");
+            moment(response.result.allocation_approved_at).format("YYYY-MM-DD hh:mm");
           
             response.result.insured_from =
             response.result.insured_from &&
-            moment(response.result.insured_from).format("DD-MM-YYYY hh:mm");
+            moment(response.result.insured_from).format("YYYY-MM-DD hh:mm");
             response.result.insured_to =
             response.result.insured_to &&
-            moment(response.result.insured_to).format("DD-MM-YYYY hh:mm");
+            moment(response.result.insured_to).format("YYYY-MM-DD hh:mm");
             response.result.warranty_expiry_date =
             response.result.warranty_expiry_date &&
-            moment(response.result.warranty_expiry_date).format("DD-MM-YYYY hh:mm");
+            moment(response.result.warranty_expiry_date).format("YYYY-MM-DD hh:mm");
             response.result.eol_date =
             response.result.eol_date &&
-            moment(response.result.eol_date).format("DD-MM-YYYY hh:mm");
+            moment(response.result.eol_date).format("YYYY-MM-DD hh:mm");
           
            this.result = response.result
             this.getMasterDropdown('location').then(data => {
