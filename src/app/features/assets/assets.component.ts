@@ -137,7 +137,7 @@ export class AssetsComponent implements OnInit {
     this.initializeForm();
     this.getColumns();
     if (this.tabIndex == 0) {
-      this.getTableData(event);
+      this.getTableData3(event);
     }
 
     if (this.tabIndex == 2) {
