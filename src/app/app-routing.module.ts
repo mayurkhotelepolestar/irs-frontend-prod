@@ -57,7 +57,7 @@ const routes: Routes = [
           path:'assets',
           loadChildren:()=>import('./features/assets/assets.module').then(m=>m.AssetsModule),
           data: {
-            access_roles: ['ADMIN'],
+            access_roles: ['ADMIN', 'IT_HELPDESK','IT_PROCUREMENT' ],
           }
         },
         {
