@@ -3,10 +3,15 @@
     <ul class="nav nav-pills" id="myTab" role="tablist">
     
         <li class="nav-item"  *ngIf="authService.userInfo.value && authService.userInfo.value.role_name=='ADMIN'">
-            <a class="nav-link" (click)="tabIndex=0;tabledataAll=null;getTableData($event)" id="profile-tab"
+            <a class="nav-link" (click)="tabIndex=0;tabledataAll=null;getTableData3($event)" id="profile-tab"
                 data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
-                [ngClass]="{'active show': tabIndex==0}">Approve Allocation</a>
+                [ngClass]="{'active show': tabIndex==0}">Asset Master</a>
         </li>
+        <li class="nav-item">
+          <a class="nav-link" (click)="tabIndex=3;tabledataAll=null;getTableData($event)" id="profile-tab"
+              data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
+              [ngClass]="{'active show': tabIndex==3}">Approve Allocation</a>
+      </li>
         <li class="nav-item" *ngIf="authService.userInfo.value && authService.userInfo.value.role_name=='ADMIN'">
           <a class="nav-link" (click)="tabIndex=1;tabledataAll=null;getTableData1($event)" id="profile-tab"
               data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
@@ -22,11 +27,7 @@
           data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
           [ngClass]="{'active show': tabIndex==4}">Bulk Ownership Transfer</a>
   </li>
-        <li class="nav-item">
-          <a class="nav-link" (click)="tabIndex=3;tabledataAll=null;getTableData3($event)" id="profile-tab"
-              data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
-              [ngClass]="{'active show': tabIndex==3}">Asset Master</a>
-      </li>
+       
         <!-- <li class="nav-item">
             <a class="nav-link" (click)="tabIndex=3;tabledataAll=null;getTableData2($event)" id="profile-tab"
                 data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
@@ -36,8 +37,8 @@
 </div>
 
 <div class="tab-content" id="myTabContent" style="margin-top: 8px;">
-  <div class="tab-pane fade" id="category" *ngIf="tabIndex==0" role="tabpanel" aria-labelledby="home-tab"
-      [ngClass]="{' in active show': tabIndex==0}">
+  <div class="tab-pane fade" id="category" *ngIf="tabIndex==3" role="tabpanel" aria-labelledby="home-tab"
+      [ngClass]="{' in active show': tabIndex==3}">
       <app-dynamic-table id="tblNew" class ="users-button" [columns]="allocationColumn" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="allocationDetails"
 (onOperationClick)="onOperationClick($event)" (onclickableItemClicked)="onClickingCell($event)"
 [isRowWiseActionOptions]="true"  [isFilterRow]="true"></app-dynamic-table>
@@ -57,8 +58,8 @@
 </div>
 
   <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
-      [ngClass]="{' in active show': tabIndex==3}">
-      <app-dynamic-table  class="master"   *ngIf="tabIndex==3" [columns]="assetMasterColumn" [data]="assetMaster"
+      [ngClass]="{' in active show': tabIndex==0}">
+      <app-dynamic-table  class="master"   *ngIf="tabIndex==0" [columns]="assetMasterColumn" [data]="assetMaster"
           [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions" (onclickableItemClicked)="onClickingCell($event)"
           (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
   </div>
