@@ -177,7 +177,7 @@ export class LayoutComponent implements OnInit, AfterViewInit{
     {
       module_name: 'Assets',
        icon: 'fa fa-folder-open',
-     access_roles: ['ADMIN'],
+     access_roles: ['ADMIN' ,'IT_HELPDESK','IT_PROCUREMENT'],
        routerLink: '/assets'
      }
   ]

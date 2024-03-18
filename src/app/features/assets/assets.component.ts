@@ -24,6 +24,7 @@ import * as XLSX from "xlsx";
 import { MenuItem } from "primeng/api";
 import { saveAs } from "file-saver";
 import { AngularEditorConfig } from "@kolkov/angular-editor";
+import { AuthService } from 'src/app/core/services/auth/auth.service';
 import {
   MatDialog,
   MatDialogRef,
@@ -120,6 +121,7 @@ export class AssetsComponent implements OnInit {
   eventData: any;
   result: any = {};
   constructor(
+    public authService: AuthService,
     private globalService: GlobalService,
     private router: Router,
     private toaster: ToasterService,
@@ -135,7 +137,7 @@ export class AssetsComponent implements OnInit {
     this.initializeForm();
     this.getColumns();
     if (this.tabIndex == 0) {
-      this.getTableData(event);
+      this.getTableData3(event);
     }
 
     if (this.tabIndex == 2) {
