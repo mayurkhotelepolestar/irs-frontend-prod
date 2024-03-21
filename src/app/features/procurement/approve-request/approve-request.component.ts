@@ -596,8 +596,8 @@ this.ngOnInit();
           filterKey: 'searchname'  
         },
         {
-          label: 'Type',
-          columnKeyLabel: 'typename', 
+          label: 'Category',
+          columnKeyLabel: 'categoryname', 
           filterType: 'input',
           filterKey: 'searchtypename'        
         },      
