@@ -6,7 +6,7 @@ import { Router } from '@angular/router';
 import { CookieService } from 'ngx-cookie';
 import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
 import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
-
+import { SessionManagementService } from 'src/app/core/services/session-management/session-management.service';
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
@@ -191,7 +191,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
   inputcaptcha: any;
   captchaflag: boolean;
 
-    constructor(private globalService :GlobalService,private route:Router,private toaster:ToasterService,private cookieService:CookieService,private sweetAlert:SweetAlertService) {
+    constructor(private globalService :GlobalService,private sessionManagement : SessionManagementService ,private route:Router,private toaster:ToasterService,private cookieService:CookieService,private sweetAlert:SweetAlertService) {
       this.random = this.generateCaptcha();
      }
     ngOnInit() {
@@ -229,6 +229,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
          return this.toaster.showToaster('error','Invalid Captcha!');
        }
       this.apihiting = true;
+      this.sessionManagement.generateSessionId();
       console.log(this.loginForm,"ghghghg");
       this.loginForm.isFormInvalid = false
       this.globalService.postRequest('user/login',this.loginForm && this.loginForm.newForm.value).subscribe(

@@ -6292,28 +6292,7 @@ ReallocateAsset(e) {
  
      this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
        (response: any) => { 
-        response.result.purchase_date =
-        response.result.purchase_date &&
-        moment(response.result.purchase_date).format("DD-MM-YYYY hh:mm");
-        response.result.created_at =
-        response.result.created_at &&
-        moment(response.result.created_at).format("DD-MM-YYYY hh:mm");
-        response.result.allocation_approved_at =
-        response.result.allocation_approved_at &&
-        moment(response.result.allocation_approved_at).format("DD-MM-YYYY hh:mm");
       
-        response.result.insured_from =
-        response.result.insured_from &&
-        moment(response.result.insured_from).format("DD-MM-YYYY hh:mm");
-        response.result.insured_to =
-        response.result.insured_to &&
-        moment(response.result.insured_to).format("DD-MM-YYYY hh:mm");
-        response.result.warranty_expiry_date =
-        response.result.warranty_expiry_date &&
-        moment(response.result.warranty_expiry_date).format("DD-MM-YYYY hh:mm");
-        response.result.eol_date =
-        response.result.eol_date &&
-        moment(response.result.eol_date).format("DD-MM-YYYY hh:mm");
     
          this.getMasterDropdown('location').then(data => {
            data = _.filter(data, item => {

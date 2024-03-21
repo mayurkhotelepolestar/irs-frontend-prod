@@ -626,6 +626,12 @@ export class UsersComponent implements OnInit {
       this.apihitting = true;
       this.form.isFormInvalid = false;
       this.form.newForm ? this.form.newForm.value['level'] = +this.form.newForm.value['level'] : '';
+      console.log(this.form.newForm.value , 'checkData' , this.form.newForm)
+      if (this.form.newForm.value.name.includes("<") || this.form.newForm.value.name.includes(">") || this.form.newForm.value.email.includes("<") || this.form.newForm.value.email.includes(">")) {
+        this.toaster.showToaster('error' ,"Fields not contain HTML tags,Enter valid details");
+        this.apihitting = false;
+        return; // Stop further execution
+      } else{
       this.globalService.postRequest('master/create-user', this.form.newForm && this.form.newForm.value).subscribe(
         (res: any) => {
           this.apihitting = false;
@@ -642,6 +648,7 @@ export class UsersComponent implements OnInit {
         },
         
       )
+      }
     }
     else {
       this.form.isFormInvalid = true;

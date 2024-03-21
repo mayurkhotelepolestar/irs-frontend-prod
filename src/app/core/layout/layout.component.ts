@@ -8,6 +8,7 @@ import { Validators } from '@angular/forms';
 import { compareValidators } from 'src/app/shared/dynamic-form/interface/form-field.interface';
 import { ToasterService } from '../services/toaster/toaster.service';
 import { BehaviorSubject } from 'rxjs';
+import { SessionManagementService } from '../services/session-management/session-management.service';
 declare var $:any;
 
 @Component({
@@ -52,7 +53,7 @@ export class LayoutComponent implements OnInit, AfterViewInit{
   }
   showAmount: boolean;
   constructor(public authService: AuthService, public globalService: GlobalService,private router:Router,
-    private cookieService:CookieService,private toaster:ToasterService) {
+    private cookieService:CookieService,private toaster:ToasterService , public sessionManagement :SessionManagementService ) {
       this.getheaderdata();
   }
 
@@ -231,7 +232,8 @@ $(document).click(function(){
       (res:any)=>{
         if(res && res.sc==1){
         //   if (this.cookieService.get('authToken')) {
-        //   this.cookieService.remove('authToken');
+          this.sessionManagement.invalidateSessionId()
+          this.cookieService.remove('authToken');
           this.router.navigate(['/login'])
 
         //  }
