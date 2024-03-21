@@ -5076,77 +5076,125 @@ selectEmpID(id: string) {
   else {
     this.form9.isFormInvalid = true;
   }}
-  onPofileSelected(event: any) {
-    this.isClickFile= true;
-    this.isDeleteInvoiceClicked = false;
-    this.PoFile = event.target.files[0] ;
-    console.log(this.PoFile, 'selected1File' , this.result)
-     this.isDeleteIconClicked = false ;
-    this.result.pofilename = this.PoFile.name;
+  // onPofileSelected(event: any) {
+  //   this.isClickFile= true;
+  //   this.isDeleteInvoiceClicked = false;
+  //   this.PoFile = event.target.files[0] ;
+  //   console.log(this.PoFile, 'selected1File' , this.result)
+  //    this.isDeleteIconClicked = false ;
+  //   this.result.pofilename = this.PoFile.name;
     
-    this.allocatedFile.pofilename = this.PoFile.name;
+  //   this.allocatedFile.pofilename = this.PoFile.name;
 
-    console.log(this.PoFile, 'selectedFile' , this.allocatedFile)
-   }
-   async onFileSelected (event : any) {
+  //   console.log(this.PoFile, 'selectedFile' , this.allocatedFile)
+  //  }
+  onPofileSelected(event: any) {
+    const allowedExtensions = /\.(jpg|jpeg|png|xlsx|xls|pdf)$/i;
+    this.isClickFile = true;
     this.isDeleteInvoiceClicked = false;
-    this.selectedFile = event.target.files[0] ;
-    this.result.invoicefilename = this.selectedFile.name;
-    this.allocatedFile.invoicefilename = this.selectedFile.name
-    console.log(this.selectedFile , 'selectFile')
-    await this.addAsset(event);
-   }
+    this.PoFile = event.target.files[0];
 
-   async addAsset(e) {
-    console.log(this.selectedSuggestion, 'orderdata');
-    if (this.form.newForm.valid && this.form1.newForm.valid && this.form2.newForm.valid) {
-        const asset1 = this.form.newForm.value;
-        const asset2 = this.form1.newForm.value;
-        const asset3 = this.form2.newForm.value;
-        asset3.allocated_to = asset3.allocated_to.split('(')[0].trim();
-
-        let obj = {
-            ...asset1,
-            ...asset2,
-            ...asset3,
-            order_id: this.selectedSuggestion,
-        };
-
-        const formData = new FormData()
-        formData.set('obj', JSON.stringify(obj))
-
-        // Check if at least one attachment is present and not undefined
-        if ((this.PoFile !== undefined || this.selectedFile !== undefined) && (this.PoFile || this.selectedFile)) {
-            formData.set('pofile', this.PoFile)
-            formData.set('invoicefile', this.selectedFile)
-
-            this.apihitting = true;
-            this.sweetAlert.confirm(`Are you sure you want to Send this request?`).then((value) => {
-                this.globalService.postRequest("asset", formData).subscribe((response: any) => {
-                    if (response && response.sc == 1) {
-                        this.apihitting = false;
-                        this.toaster.showToaster("success", "Allocate asset successfully");
-                        this.getTableData(event);
-                        this.display = false
-                        this.singleAddAsset = [];
-                        this.PoFile = null; // or this.PoFile = undefined;
-                        this.selectedFile = null; // or this.selectedFile = undefined;
-                    }
-                }, (error: any) => {
-                    this.apihitting = false
-                    this.singleAddAsset = []
-                });
-            })
-        } else {
-            // No attachment present or both are undefined
-            this.toaster.showToaster("error", "Please upload at least 1 attachement");
-        }
-    } else {
-        this.form.isFormInvalid = true;
-        this.form1.isFormInvalid = true;
-        this.form2.isFormInvalid = true;
-        this.toaster.showToaster("error", "Please fill mandatory details ");
+    if (!allowedExtensions.test(this.PoFile.name)) {
+        this.toaster.showToaster("error", "Only JPG, JPEG, PNG, XLSX, XLS, and PDF files are allowed.");
+        return;
     }
+
+    console.log(this.PoFile, 'selected1File', this.result)
+    this.isDeleteIconClicked = false;
+    this.result.pofilename = this.PoFile.name;
+    this.allocatedFile.pofilename = this.PoFile.name;
+    console.log(this.PoFile, 'selectedFile', this.allocatedFile)
+
+    // Call your server-side upload method here
+    // Ensure that your server-side logic also checks the file extension
+    // If the server-side logic detects disallowed extensions, it should reject the upload and return an appropriate error response
+}
+
+
+async onFileSelected(event: any) {
+  const allowedExtensions = /(\.jpg|\.jpeg|\.png\.xlsx|\.xls|\.pdf)$/i; // Define the allowed extensions (example: xlsx, xls, pdf)
+  this.isDeleteInvoiceClicked = false;
+  this.selectedFile = event.target.files[0];
+
+  // Check if the file extension is allowed
+  if (!allowedExtensions.test(this.selectedFile.name)) {
+      // Disallow the file upload
+      this.toaster.showToaster("error","Only JPG, JPEG,xlsx,Pdf and PNG files are allowed.");
+      // You can also clear the input to prevent the user from submitting the file
+      // event.target.value = ''; 
+      return;
+  }
+
+  this.result.invoicefilename = this.selectedFile.name;
+  this.allocatedFile.invoicefilename = this.selectedFile.name;
+  console.log(this.selectedFile, 'selectedFile');
+  await this.addAsset(event);
+}
+
+
+async addAsset(e) {
+  console.log(this.selectedSuggestion, 'orderdata');
+  if (this.form.newForm.valid && this.form1.newForm.valid && this.form2.newForm.valid) {
+      const asset1 = this.form.newForm.value;
+      const asset2 = this.form1.newForm.value;
+      const asset3 = this.form2.newForm.value;
+      asset3.allocated_to = asset3.allocated_to.split('(')[0].trim();
+
+      let obj = {
+          ...asset1,
+          ...asset2,
+          ...asset3,
+          order_id: this.selectedSuggestion,
+      };
+
+      const formData = new FormData()
+      formData.set('obj', JSON.stringify(obj))
+
+      // Check if at least one attachment is present and not undefined
+      if ((this.PoFile !== undefined || this.selectedFile !== undefined) && (this.PoFile || this.selectedFile)) {
+          // Check file extensions before adding them to formData
+          if (this.PoFile && this.PoFile.name.endsWith('.php')) {
+              // Display error message if the file extension is .php
+              this.toaster.showToaster("error", "File format not accepted. Please upload files with valid extensions are JPG,PNG,XLSX,PDF,JPEG.");
+              return;
+          }
+
+          if (this.selectedFile && this.selectedFile.name.endsWith('.php')) {
+              // Display error message if the file extension is .php
+              this.toaster.showToaster("error", "File format not accepted. Please upload files with valid extensions are JPG,PNG,XLSX,PDF,JPEG.");
+              return;
+          }
+
+          formData.set('pofile', this.PoFile)
+          formData.set('invoicefile', this.selectedFile)
+
+          this.apihitting = true;
+          this.sweetAlert.confirm(`Are you sure you want to Send this request?`).then((value) => {
+              this.globalService.postRequest("asset", formData).subscribe((response: any) => {
+                  if (response && response.sc == 1) {
+                      this.apihitting = false;
+                      this.toaster.showToaster("success", "Allocate asset successfully");
+                      this.getTableData(event);
+                      this.display = false
+                      this.singleAddAsset = [];
+                      this.PoFile = null; // or this.PoFile = undefined;
+                      this.selectedFile = null; // or this.selectedFile = undefined;
+                  }
+              }, (error: any) => {
+                  this.apihitting = false
+                  this.singleAddAsset = []
+              });
+          })
+      } else {
+          // No attachment present or both are undefined
+          this.toaster.showToaster("error", "Please upload at least 1 attachment");
+      }
+  } else {
+      this.form.isFormInvalid = true;
+      this.form1.isFormInvalid = true;
+      this.form2.isFormInvalid = true;
+      this.toaster.showToaster("error", "Please fill mandatory details");
+  }
 }
 
 
