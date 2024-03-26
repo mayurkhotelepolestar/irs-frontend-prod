@@ -246,7 +246,8 @@ export class LoginComponent implements OnInit, AfterViewInit {
             }
             else{              
             this.storeCookieData();
-            this.cookieService.put("authToken", res.result && res.result.token);
+            const cookieOptions = { secure: true, sameSite: 'Strict' };   
+            this.cookieService.put("authToken", res.result && res.result.token , cookieOptions);
             console.log(res.result.token , 'role', res.result)
             this.toaster.showToaster('success',"Logged in successfully")
             switch(res.result && res.result['role']){
@@ -319,10 +320,10 @@ export class LoginComponent implements OnInit, AfterViewInit {
   storeCookieData() {
     console.log('store cookie',this.ifRemember,this.loginForm.newForm.value);
     if (this.ifRemember) {
-      
-      this.cookieService.put("email", this.loginForm.newForm.value.email);
-      this.cookieService.put("password", this.loginForm.newForm.value.password);
-      this.cookieService.put("remember", this.ifRemember);
+      const cookieOptions = { secure: true, sameSite: 'Strict' };
+      this.cookieService.put("email", this.loginForm.newForm.value.email , cookieOptions);
+      this.cookieService.put("password", this.loginForm.newForm.value.password , cookieOptions);
+      this.cookieService.put("remember", this.ifRemember , cookieOptions);
 
     }else{
       this.cookieService.remove("email");

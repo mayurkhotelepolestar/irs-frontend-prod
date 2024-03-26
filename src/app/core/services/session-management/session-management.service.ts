@@ -11,7 +11,8 @@ export class SessionManagementService {
 
   generateSessionId(): void {
     const sessionId = this.generateRandomSessionId();
-    this.cookieService.put('sessionId', sessionId);
+    const cookieOptions = { secure: true, sameSite: 'Strict' };
+    this.cookieService.put('sessionId', sessionId , cookieOptions);
   }
 
   invalidateSessionId(): void {
