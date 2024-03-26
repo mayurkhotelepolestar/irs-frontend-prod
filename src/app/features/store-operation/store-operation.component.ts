@@ -6340,7 +6340,11 @@ ReallocateAsset(e) {
  
      this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
        (response: any) => { 
+<<<<<<< HEAD
       
+=======
+       
+>>>>>>> 9eed969c475f9ed2cc3e31eeaf23218e83d29133
     
          this.getMasterDropdown('location').then(data => {
            data = _.filter(data, item => {
