@@ -1017,6 +1017,7 @@ selectEmpID(id: string) {
         { label: "Switch", value: "Switch" },
         { label: "iPad", value: "iPad" },
         { label: "KOT Printer", value: "KOT Printer" },
+        { label: "POS", value: "POS" },
 
         ] ,
         validations: [Validators.required],
@@ -2005,8 +2006,8 @@ selectEmpID(id: string) {
           { label: "Plotter", value: "Plotter" },
           { label: "Switch", value: "Switch" },
           { label: "iPad", value: "iPad" },
-          { label: "KOT Printer", value: "KOT Printer" }
-  
+          { label: "KOT Printer", value: "KOT Printer" },
+          { label: "POS", value: "POS" },
           ] ,
           validations: [Validators.required],
           field_width: "col-md-3",
@@ -2441,6 +2442,7 @@ selectEmpID(id: string) {
             { label: "Switch", value: "Switch" },
             { label: "KOT Printer", value: "KOT Printer" },
             { label: "iPad", value: "iPad" },
+            { label: "POS", value: "POS" }
     
             ] ,
             validations: [Validators.required],
@@ -6339,14 +6341,7 @@ ReallocateAsset(e) {
     console.log(this.result , 'this.resultData')
  
      this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
-       (response: any) => { 
-<<<<<<< HEAD
-      
-=======
-       
->>>>>>> 9eed969c475f9ed2cc3e31eeaf23218e83d29133
-    
-         this.getMasterDropdown('location').then(data => {
+       (response: any) => {  this.getMasterDropdown('location').then(data => {
            data = _.filter(data, item => {
              return item.status == 1
            });
