@@ -48,13 +48,6 @@ export class AllocateAssetComponent implements OnInit {
         filterKey: "name",
       },
       {
-        label: "Manufacturer",
-        columnKeyLabel: "manufacturer",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
-      {
         label: "Model Number",
         columnKeyLabel: "model_number",
         columnKeyId: "value",
@@ -69,8 +62,34 @@ export class AllocateAssetComponent implements OnInit {
         filterKey: "name",
         isClickable: true,
       },
-
-     
+      {
+        label: "Allocated To",
+        columnKeyLabel: "allocated_to",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Allocation Type",
+        columnKeyLabel: "allocation_type",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Outsourced",
+        columnKeyLabel: "outsourced_resource",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Manufacturer",
+        columnKeyLabel: "manufacturer",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
       {
         label: "RAM",
         columnKeyLabel: "ram",
@@ -88,13 +107,6 @@ export class AllocateAssetComponent implements OnInit {
       {
         label: "Allocated Since",
         columnKeyLabel: "allocated_since",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
-      {
-        label: "Allocated To",
-        columnKeyLabel: "allocated_to",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
@@ -689,13 +701,13 @@ getTableData(event) {
               item.approvar_level_id == 9
                 ? (item.isColorYellow = 1)
                 : (item.isColorBlocked = 0);
-              item.actionOptions = [
-                {
-                  icon: "fa fa-check-circle",
-                  label: "View Allocated Asset",
-                  color: "#94d3ac",
-                },
-              ];
+              // item.actionOptions = [
+              //   {
+              //     icon: "fa fa-check-circle",
+              //     label: "View Allocated Asset",
+              //     color: "#94d3ac",
+              //   },
+              // ];
               
             });
             // this.assetSerialNumber = response.result[0].serial_number;

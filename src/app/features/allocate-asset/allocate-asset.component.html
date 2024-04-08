@@ -18,7 +18,7 @@
   [ngClass]="{' in active show': tabIndex==0}">
   <app-dynamic-table  class="master"   *ngIf="tabIndex==0" [columns]="allocateMasterColumn" [data]="allocatedAsset"
       (onOperationClick)="onOperationClick($event)"  (onclickableItemClicked)="onClickingCell($event)"
-      (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
+      (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="false"></app-dynamic-table>
   </div>
 </div>
 
