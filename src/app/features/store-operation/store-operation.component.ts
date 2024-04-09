@@ -1573,14 +1573,6 @@ selectEmpID(id: string) {
       //   field_width: 'col-md-3'
       // },
       {
-        label: "Serial Number/Licence Number",
-        placeholder: "Serial Number",
-        control_name: "serial_number",
-        inputType: "unEditable",
-        validations: [Validators.required],
-        field_width: "col-md-3",
-      },
-      {
         label: "Asset Name",
         placeholder: "Asset Name",
         control_name: "name",
@@ -1588,6 +1580,15 @@ selectEmpID(id: string) {
         validations: [Validators.required],
         field_width: "col-md-3",
       },
+      {
+        label: "Serial Number/Licence Number",
+        placeholder: "Serial Number",
+        control_name: "serial_number",
+        inputType: "unEditable",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+     
       {
         label: "Asset Type",
         placeholder: "Asset Type",
@@ -2852,14 +2853,6 @@ selectEmpID(id: string) {
         //   field_width: 'col-md-3'
         // },
         {
-          label: "Serial Number/Licence Number",
-          placeholder: "Serial Number",
-          control_name: "serial_number",
-          inputType: "unEditable",
-          validations: [Validators.required],
-          field_width: "col-md-3",
-        },
-        {
           label: "Asset Name",
           placeholder: "Asset Name",
           control_name: "name",
@@ -2867,6 +2860,15 @@ selectEmpID(id: string) {
           validations: [Validators.required],
           field_width: "col-md-3",
         },
+        {
+          label: "Serial Number/Licence Number",
+          placeholder: "Serial Number",
+          control_name: "serial_number",
+          inputType: "unEditable",
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+     
         {
           label: "Asset Type",
           placeholder: "Asset Type",
@@ -3257,14 +3259,6 @@ selectEmpID(id: string) {
         //   field_width: 'col-md-3'
         // },
         {
-          label: "Serial Number/Licence Number",
-          placeholder: "Serial Number",
-          control_name: "serial_number",
-          inputType: "unEditable",
-          validations: [Validators.required],
-          field_width: "col-md-3",
-        },
-        {
           label: "Asset Name",
           placeholder: "Asset Name",
           control_name: "name",
@@ -3272,6 +3266,15 @@ selectEmpID(id: string) {
           validations: [Validators.required],
           field_width: "col-md-3",
         },
+        {
+          label: "Serial Number/Licence Number",
+          placeholder: "Serial Number",
+          control_name: "serial_number",
+          inputType: "unEditable",
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        
         {
           label: "Asset Type",
           placeholder: "Asset Type",
@@ -4921,19 +4924,18 @@ selectEmpID(id: string) {
                 console.log(val, 'value1234')
              
                 if (val === 'Software') {
-                  this.form13.newForm.controls['type'].setValue('Software');
-                  this.form13.newForm.controls['processor_printer'].setValue('N/A');
                   this.form13.newForm.controls['ram'].setValue('N/A');
                   this.form13.newForm.controls['hard_disk'].setValue('N/A');
                   this.form13.newForm.controls['working_status'].setValue('Working');
                   this.form13.newForm.controls['os_details'].setValue('Not Applicable');
                   this.form14.newForm.controls['warranty_type'].setValue('Supplier');
                 }
+                else if (val === 'Device') {
+                  this.form13.newForm.controls['ram'].setValue('');
+                  this.form13.newForm.controls['hard_disk'].setValue('');
                 }
-            
-          
-              
-            )
+                }
+             )
             this.form15.newForm.controls["allocation_type"].valueChanges.subscribe(
               (val) => {
                 console.log(val, 'value1234')
@@ -5719,6 +5721,14 @@ ReallocateAsset(e) {
           this.form.newForm.controls['os_details'].setValue('Not Applicable');
           this.form1.newForm.controls['warranty_type'].setValue('Supplier');
         }
+        else if (val === 'Device') {
+          this.form.newForm.controls['processor_printer'].setValue('');
+          this.form.newForm.controls['ram'].setValue('');
+          this.form.newForm.controls['hard_disk'].setValue('');
+          this.form.newForm.controls['type'].setValue('Device');
+
+
+        }
         }
     
   
@@ -5846,6 +5856,7 @@ ReallocateAsset(e) {
     }
     else if (event && event.action && event.action.label == "Edit Asset") {
       this.isDeleteInvoiceClicked= false;
+      
       this.isDeleteIconClicked = false;
       this.editableAsset = true ;
        this.serialData = event.rowData.serial_number;
@@ -5914,96 +5925,102 @@ ReallocateAsset(e) {
             // this.form6.newForm.controls["employee_email"].disable();
             // this.form6.newForm.controls["company"].disable();
             // this.form6.newForm.controls["department"].disable();
-            setTimeout(() => {
-              this.form13.newForm.controls["name"].valueChanges.subscribe(
-                (val) => {
-                  console.log(val, 'value1234')
-               
-                  if (val === 'Software') {
-                    this.form10.newForm.controls['type'].setValue('Software');
-                    this.form10.newForm.controls['processor_printer'].setValue('N/A');
-                    this.form10.newForm.controls['ram'].setValue('N/A');
-                    this.form10.newForm.controls['hard_disk'].setValue('N/A');
-                    this.form10.newForm.controls['working_status'].setValue('Working');
-                    this.form10.newForm.controls['os_details'].setValue('Not Applicable');
-                    this.form11.newForm.controls['warranty_type'].setValue('Supplier');
-                  }
-                  }
-              
-            
-                
-              )
-              this.form12.newForm.controls["allocation_type"].valueChanges.subscribe(
-                (val) => {
-                  console.log(val, 'value1234')
-                  if (val == 'Self') {
-                    this.formArr12[
-                      _.findIndex(this.formArr6, {
-                        control_name: "outsourced_resource",
-                      })
-                    ].hideField = true;
-                  } else {
-                    this.formArr12[
-                      _.findIndex(this.formArr6, {
-                        control_name: "outsourced_resource",
-                      })
-                    ].hideField = false;
-                  }
           
-                }
-              )
-              this.form11.newForm.controls["warranty_type"].valueChanges.subscribe(
-                (val) => {
-                  console.log(val, 'value1234')
-                  if (val == 'Manufacturer') {
-                    this.formArr11[
-                      _.findIndex(this.formArr11, {
-                        control_name: "amc_vendor",
-                      })
-                    ].hideField = true;
-                  } else {
-                    this.formArr11[
-                      _.findIndex(this.formArr11, {
-                        control_name: "amc_vendor",
-                      })
-                    ].hideField = false;
-                  }
-            
-                }
-              )
-          
-              this.getMasterDropdown('vendor').then(data => {
-               data = _.filter(data, item => {
-                 return item.status == 1
-               });
-             
-               console.log(this.companyOptions, 'supplier_name')
-               let indexCompany = _.findIndex(this.formArr11, { control_name: 'supplier_name' });
-               console.log(indexCompany , 'indexCompan1')
-               this.vendorOptions = data;
-               _.each(this.vendorOptions,item=>{
-              
-                 item.value = item.label= item.supplier_name = item.name ;
-                 
-                
-                });
-               this.formArr11[indexCompany]['options'] = this.vendorOptions
-              console.log( this.formArr11[indexCompany]['options'] , 'asw')
-             }) 
-              // delete this.patchData.company,
-              // delete this.patchData.company_name
-              console.log(this.patchData , 'pathchData')
-              this.patchData.allocated_to = this.patchData.allocated_to.split('(')[0].trim();
-              
-          
-             
-         
-            }, 20);
            
           } )
           
         
-  
+          setTimeout(() => {
+            console.log('value1234')
+            this.form10.newForm.controls["name"].valueChanges.subscribe(
+              (val) => {
+              
+             
+                if (val === 'Software') {
+                  this.form10.newForm.controls['type'].setValue('Software');
+                  this.form10.newForm.controls['processor_printer'].setValue('N/A');
+                  this.form10.newForm.controls['ram'].setValue('N/A');
+                  this.form10.newForm.controls['hard_disk'].setValue('N/A');
+                  this.form10.newForm.controls['working_status'].setValue('Working');
+                  this.form10.newForm.controls['os_details'].setValue('Not Applicable');
+                  this.form11.newForm.controls['warranty_type'].setValue('Supplier');
+                }
+                else ( val === 'Device') {
+                  this.form10.newForm.controls['processor_printer'].setValue('');
+                  this.form10.newForm.controls['ram'].setValue('');
+                  this.form10.newForm.controls['hard_disk'].setValue('');
+                }
+                }
+            
+          
+              
+            )
+            this.form12.newForm.controls["allocation_type"].valueChanges.subscribe(
+              (val) => {
+                console.log(val, 'value1234')
+                if (val == 'Self') {
+                  this.formArr12[
+                    _.findIndex(this.formArr6, {
+                      control_name: "outsourced_resource",
+                    })
+                  ].hideField = true;
+                } else {
+                  this.formArr12[
+                    _.findIndex(this.formArr6, {
+                      control_name: "outsourced_resource",
+                    })
+                  ].hideField = false;
+                }
+        
+              }
+            )
+            this.form11.newForm.controls["warranty_type"].valueChanges.subscribe(
+              (val) => {
+                console.log(val, 'value1234')
+                if (val == 'Manufacturer') {
+                  this.formArr11[
+                    _.findIndex(this.formArr11, {
+                      control_name: "amc_vendor",
+                    })
+                  ].hideField = true;
+                } else {
+                  this.formArr11[
+                    _.findIndex(this.formArr11, {
+                      control_name: "amc_vendor",
+                    })
+                  ].hideField = false;
+                }
+          
+              }
+            )
+        
+            this.getMasterDropdown('vendor').then(data => {
+             data = _.filter(data, item => {
+               return item.status == 1
+             });
+           
+             console.log(this.companyOptions, 'supplier_name')
+             let indexCompany = _.findIndex(this.formArr11, { control_name: 'supplier_name' });
+             console.log(indexCompany , 'indexCompan1')
+             this.vendorOptions = data;
+             _.each(this.vendorOptions,item=>{
+            
+               item.value = item.label= item.supplier_name = item.name ;
+               
+              
+              });
+             this.formArr11[indexCompany]['options'] = this.vendorOptions
+            console.log( this.formArr11[indexCompany]['options'] , 'asw')
+           }) 
+            // delete this.patchData.company,
+            // delete this.patchData.company_name
+            console.log(this.patchData , 'pathchData')
+            this.patchData.allocated_to = this.patchData.allocated_to.split('(')[0].trim();
+            
+        
+           
+       
+          }, 20);
       this.getMasterDropdown('employee').then(data => {
         data = _.filter(data, item => {
           return item.status == 1
