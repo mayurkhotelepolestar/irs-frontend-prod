@@ -259,7 +259,7 @@ export class AssetsComponent implements OnInit {
   getColumns() {
     this.allocationColumn = [
       {
-        label: "Serial Number",
+        label: "Serial / Licence No.",
         columnKeyLabel: "serial_number",
         columnKeyId: "value",
         filterType: "input",
@@ -312,7 +312,7 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
       {
-        label: "Model Number",
+        label: "Model No./Version",
         columnKeyLabel: "model_number",
         columnKeyId: "value",
         filterType: "input",
@@ -377,7 +377,7 @@ export class AssetsComponent implements OnInit {
       //   filterKey: 'name',
       // },
       {
-        label: "Serial Number",
+        label: "Serial / Licence No.",
         columnKeyLabel: "serial_number",
         columnKeyId: "value",
         filterType: "input",
@@ -444,7 +444,7 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
       {
-        label: "Model Number",
+        label: "Model No./Version",
         columnKeyLabel: "model_number",
         columnKeyId: "value",
         filterType: "input",
@@ -460,7 +460,7 @@ export class AssetsComponent implements OnInit {
       //   filterKey: 'name',
       // },
       {
-        label: "Serial Number",
+        label: "Serial / Licence No.",
         columnKeyLabel: "serial_number",
         columnKeyId: "value",
         filterType: "input",
@@ -498,7 +498,7 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
       {
-        label: "Model Number",
+        label: "Model No./Version",
         columnKeyLabel: "model_number",
         columnKeyId: "value",
         filterType: "input",
@@ -729,7 +729,14 @@ export class AssetsComponent implements OnInit {
       //   filterKey: 'name',
       // },
       {
-        label: "Serial Number",
+        label: "Asset Name",
+        columnKeyLabel: "edit_name",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Serial / Licence No.",
         columnKeyLabel: "serial_number",
         columnKeyId: "value",
         filterType: "input",
@@ -751,13 +758,7 @@ export class AssetsComponent implements OnInit {
         filterType: "input",
         filterKey: "name",
       },
-      {
-        label: "Asset Name",
-        columnKeyLabel: "edit_name",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
+   
 
       {
         label: "Manufacturer",
@@ -767,7 +768,7 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
       {
-        label: "Model Number",
+        label: "Model No./Version",
         columnKeyLabel: "model_number",
         columnKeyId: "value",
         filterType: "input",
@@ -1012,7 +1013,7 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
       {
-        label: "Model Number",
+        label: "Model No./Version",
         columnKeyLabel: "model_number",
         columnKeyId: "value",
         filterType: "input",
@@ -1140,14 +1141,6 @@ export class AssetsComponent implements OnInit {
       //   field_width: 'col-md-3'
       // },
       {
-        label: "Serial Number",
-        placeholder: "Serial Number",
-        control_name: "serial_number",
-        inputType: "unEditable",
-        validations: [Validators.required],
-        field_width: "col-md-3",
-      },
-      {
         label: "Asset Name",
         placeholder: "Asset Name",
         control_name: "name",
@@ -1155,6 +1148,15 @@ export class AssetsComponent implements OnInit {
         validations: [Validators.required],
         field_width: "col-md-3",
       },
+      {
+        label: "Serial / Licence No.",
+        placeholder: "Serial Number",
+        control_name: "serial_number",
+        inputType: "unEditable",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+    
       {
         label: "Asset Type",
         placeholder: "Asset Type",
@@ -1173,7 +1175,7 @@ export class AssetsComponent implements OnInit {
         field_width: "col-md-3",
       },
       {
-        label: "Model Number",
+        label: "Model No./Version",
         placeholder: "Model Number",
         control_name: "model_number",
         inputType: "unEditable",
@@ -1343,14 +1345,6 @@ export class AssetsComponent implements OnInit {
       //   field_width: 'col-md-3'
       // },
       {
-        label: "Serial Number",
-        placeholder: "Serial Number",
-        control_name: "serial_number",
-        inputType: "unEditable",
-        validations: [Validators.required],
-        field_width: "col-md-3",
-      },
-      {
         label: "Asset Name",
         placeholder: "Asset Name",
         control_name: "edit_name",
@@ -1358,6 +1352,15 @@ export class AssetsComponent implements OnInit {
         validations: [Validators.required],
         field_width: "col-md-3",
       },
+      {
+        label: "Serial / Licence No.",
+        placeholder: "Serial / Licence No.",
+        control_name: "serial_number",
+        inputType: "unEditable",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+    
       {
         label: "Asset Type",
         placeholder: "Asset Type",
@@ -1376,7 +1379,7 @@ export class AssetsComponent implements OnInit {
         field_width: "col-md-3",
       },
       {
-        label: "Model Number",
+        label: "Model No./Version",
         placeholder: "Model Number",
         control_name: "model_number",
         inputType: "unEditable",
@@ -1904,14 +1907,6 @@ export class AssetsComponent implements OnInit {
       //   field_width: 'col-md-3'
       // },
       {
-        label: "Serial Number",
-        placeholder: "Serial Number",
-        control_name: "serial_number",
-        inputType: "unEditable",
-        validations: [Validators.required],
-        field_width: "col-md-3",
-      },
-      {
         label: "Asset Name",
         placeholder: "Asset Name",
         control_name: "name",
@@ -1919,6 +1914,15 @@ export class AssetsComponent implements OnInit {
         validations: [Validators.required],
         field_width: "col-md-3",
       },
+      {
+        label: "Serial / Licence No.",
+        placeholder: "Serial Number",
+        control_name: "serial_number",
+        inputType: "unEditable",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+      
       {
         label: "Asset Type",
         placeholder: "Asset Type",
@@ -1937,7 +1941,7 @@ export class AssetsComponent implements OnInit {
         field_width: "col-md-3",
       },
       {
-        label: "Model Number",
+        label: "Model No./Version",
         placeholder: "Model Number",
         control_name: "model_number",
         inputType: "unEditable",

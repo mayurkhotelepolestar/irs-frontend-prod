@@ -585,7 +585,7 @@ selectEmpID(id: string) {
   }
   formFieldDropdownArray = [
     {
-      label: 'Serial Number',
+      label: 'Serial Number/Licence Number',
       placeholder: 'Request ID',
       control_name: 'serial_number',
       inputType: 'input',
@@ -656,7 +656,7 @@ selectEmpID(id: string) {
       //   filterKey: 'name',
       // },
       {
-        label: "Serial Number",
+        label: "Serial / Licence No.",
         columnKeyLabel: "serial_number",
         columnKeyId: "value",
         filterType: "input",
@@ -710,7 +710,7 @@ selectEmpID(id: string) {
         filterKey: "name",
       },
       {
-        label: "Model Number",
+        label: "Model No./Version",
         columnKeyLabel: "model_number",
         columnKeyId: "value",
         filterType: "input",
@@ -860,7 +860,7 @@ selectEmpID(id: string) {
         filterKey: "name",
       },
       {
-        label: "Model Number",
+        label: "Model Number/Version",
         columnKeyLabel: "model_number",
         columnKeyId: "value",
         filterType: "input",
@@ -956,7 +956,7 @@ selectEmpID(id: string) {
         filterKey: "name",
       },
       {
-        label: "Model Number",
+        label: "Model Number/Version",
         columnKeyLabel: "model_number",
         columnKeyId: "value",
         filterType: "input",
@@ -980,25 +980,27 @@ selectEmpID(id: string) {
       //   field_width: 'col-md-3'
       // },
       {
-        label: "Serial Number",
-        placeholder: "Serial Number",
-        control_name: "serial_number",
-        inputType: "input",
-        validations: [Validators.required],
-        field_width: "col-md-3",
-      },
-      {
         label: "Asset Name",
         placeholder: "Asset Name",
         control_name: "name",
         inputType: "single-select",
         options: [
           { label: "Device", value: "Device" },
+          { label: "Software", value: "Software" },
           
         ],
         validations: [Validators.required],
         field_width: "col-md-3",
       },
+      {
+        label: "Serial Number/Licence Number",
+        placeholder: "Serial Number",
+        control_name: "serial_number",
+        inputType: "input",
+        validations: [Validators.required],
+        field_width: "col-md-3",
+      },
+   
       {
         label: "Asset Type",
         placeholder: "Asset Type",
@@ -1018,6 +1020,7 @@ selectEmpID(id: string) {
         { label: "iPad", value: "iPad" },
         { label: "KOT Printer", value: "KOT Printer" },
         { label: "POS", value: "POS" },
+        { label: "Software", value: "Software" },
 
         ] ,
         validations: [Validators.required],
@@ -1049,7 +1052,7 @@ selectEmpID(id: string) {
         field_width: "col-md-3",
       },
       {
-        label: "Model Number",
+        label: "Model Number/Version",
         placeholder: "Model Number",
         control_name: "model_number",
         inputType: "input",
@@ -1240,6 +1243,7 @@ selectEmpID(id: string) {
           options: [
             { label: "AMC", value: "Amc" },
             { label: "Manufacturer", value: "Manufacturer" },
+            { label: "Supplier", value: "Supplier" },
           ],
            validations: [Validators.required, Validators.maxLength(100)],
           field_width: "col-md-3",
@@ -1569,7 +1573,7 @@ selectEmpID(id: string) {
       //   field_width: 'col-md-3'
       // },
       {
-        label: "Serial Number",
+        label: "Serial Number/Licence Number",
         placeholder: "Serial Number",
         control_name: "serial_number",
         inputType: "unEditable",
@@ -1602,7 +1606,7 @@ selectEmpID(id: string) {
         field_width: "col-md-3",
       },
       {
-        label: "Model Number",
+        label: "Model Number/Version",
         placeholder: "Model Number",
         control_name: "model_number",
         inputType: "unEditable",
@@ -1970,25 +1974,27 @@ selectEmpID(id: string) {
         //   field_width: 'col-md-3'
         // },
         {
-          label: "Serial Number",
-          placeholder: "Serial Number",
-          control_name: "serial_number",
-          inputType: "unEditable",
-          validations: [Validators.required],
-          field_width: "col-md-3",
-        },
-        {
           label: "Asset Name",
           placeholder: "Asset Name",
           control_name: "name",
           inputType: "single-select",
           options: [
             { label: "Device", value: "Device" },
+            { label: "Software", value: "Software" },
             
           ],
           validations: [Validators.required],
           field_width: "col-md-3",
         },
+        {
+          label: "Serial Number/Licence Number",
+          placeholder: "Serial Number",
+          control_name: "serial_number",
+          inputType: "unEditable",
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+      
         {
           label: "Asset Type",
           placeholder: "Asset Type",
@@ -2008,6 +2014,7 @@ selectEmpID(id: string) {
           { label: "iPad", value: "iPad" },
           { label: "KOT Printer", value: "KOT Printer" },
           { label: "POS", value: "POS" },
+          { label: "Software", value: "Software" },
           ] ,
           validations: [Validators.required],
           field_width: "col-md-3",
@@ -2038,7 +2045,7 @@ selectEmpID(id: string) {
           field_width: "col-md-3",
         },
         {
-          label: "Model Number",
+          label: "Model Number/Version",
           placeholder: "Model Number",
           control_name: "model_number",
           inputType: "input",
@@ -2405,25 +2412,27 @@ selectEmpID(id: string) {
           //   field_width: 'col-md-3'
           // },
           {
-            label: "Serial Number",
-            placeholder: "Serial Number",
-            control_name: "serial_number",
-            inputType: "unEditable",
-            validations: [Validators.required],
-            field_width: "col-md-3",
-          },
-          {
             label: "Asset Name",
             placeholder: "Asset Name",
             control_name: "name",
             inputType: "single-highLight",
             options: [
               { label: "Device", value: "Device" },
+              { label: "Software", value: "Software" },
               
             ],
             validations: [Validators.required],
             field_width: "col-md-3",
           },
+          {
+            label: "Serial Number/Licence Number",
+            placeholder: "Serial Number",
+            control_name: "serial_number",
+            inputType: "unEditable",
+            validations: [Validators.required],
+            field_width: "col-md-3",
+          },
+         
           {
             label: "Asset Type",
             placeholder: "Asset Type",
@@ -2442,7 +2451,8 @@ selectEmpID(id: string) {
             { label: "Switch", value: "Switch" },
             { label: "KOT Printer", value: "KOT Printer" },
             { label: "iPad", value: "iPad" },
-            { label: "POS", value: "POS" }
+            { label: "POS", value: "POS" },
+            { label: "Software", value: "Software" }
     
             ] ,
             validations: [Validators.required],
@@ -2474,7 +2484,7 @@ selectEmpID(id: string) {
             field_width: "col-md-3",
           },
           {
-            label: "Model Number",
+            label: "Model Number/Version",
             placeholder: "Model Number",
             control_name: "model_number",
             inputType: "unEditable",
@@ -2640,6 +2650,7 @@ selectEmpID(id: string) {
               { label: "IOS Version 15", value: "IOS Version 15" },
               { label: "Linux Mint 21.2", value: "Linux mint 21.2" },
               { label: "Ubuntu", value: "Ubuntu" },
+              { label: "Not Applicable", value: "Not Applicable" },
             ],
             validations: [Validators.required],
             field_width: "col-md-3",
@@ -2664,6 +2675,7 @@ selectEmpID(id: string) {
               options: [
                 { label: "AMC", value: "AMC" },
                 { label: "Manufacturer", value: "Manufacturer" },
+                { label: "Supplier", value: "Supplier" },
               ],
                validations: [Validators.required, Validators.maxLength(100)],
               field_width: "col-md-3",
@@ -2840,7 +2852,7 @@ selectEmpID(id: string) {
         //   field_width: 'col-md-3'
         // },
         {
-          label: "Serial Number",
+          label: "Serial Number/Licence Number",
           placeholder: "Serial Number",
           control_name: "serial_number",
           inputType: "unEditable",
@@ -2873,7 +2885,7 @@ selectEmpID(id: string) {
           field_width: "col-md-3",
         },
         {
-          label: "Model Number",
+          label: "Model Number/Version",
           placeholder: "Model Number",
           control_name: "model_number",
           inputType: "unEditable",
@@ -3245,7 +3257,7 @@ selectEmpID(id: string) {
         //   field_width: 'col-md-3'
         // },
         {
-          label: "Serial Number",
+          label: "Serial Number/Licence Number",
           placeholder: "Serial Number",
           control_name: "serial_number",
           inputType: "unEditable",
@@ -3278,7 +3290,7 @@ selectEmpID(id: string) {
           field_width: "col-md-3",
         },
         {
-          label: "Model Number",
+          label: "Model Number/Version",
           placeholder: "Model Number",
           control_name: "model_number",
           inputType: "unEditable",
@@ -3852,7 +3864,7 @@ selectEmpID(id: string) {
     });
   }
   downloadTemplate() {
-    const headers = ['Serial Number', 'Asset Type', 'Asset Name', 'Manufacturer', 'Model Number', 'Processor/Printer', 'RAM', 'Hard Disk' , 'Key Config', 'Date of Purchase', 'Working Status', 'End of Life Date', 'Residue Value', 'Purchase Type', 'Insured By', 'Insured From', 'Insured To','Host Name' ,'Mac Address', 'Supplier Name', 'Warranty Type', 'AMC Vendor',  'AMC Expiry Date', 'Order ID', 'Allocated to', 'Employee ID', 'User email id', 'Company', 'Department', 'Allocation Type', 'Outsourced Resource', 'Allocated Since', 'Asset Location', 'Main Location', 'Sub Location'];
+    const headers = ['Serial Number/Licence Number', 'Asset Type', 'Asset Name', 'Manufacturer', 'Model Number/Version', 'Processor/Printer', 'RAM', 'Hard Disk' , 'Key Config', 'Date of Purchase', 'Working Status', 'End of Life Date', 'Residue Value', 'Purchase Type', 'Insured By', 'Insured From', 'Insured To','Host Name' ,'Mac Address', 'Supplier Name', 'Warranty Type', 'AMC Vendor',  'AMC Expiry Date', 'Order ID', 'Allocated to', 'Employee ID', 'User email id', 'Company', 'Department', 'Allocation Type', 'Outsourced Resource', 'Allocated Since', 'Asset Location', 'Main Location', 'Sub Location'];
     const data = [[]];
     const worksheetName = 'Sheet1';
     const fileName = 'template.xlsx';
@@ -4904,6 +4916,24 @@ selectEmpID(id: string) {
           // this.form6.newForm.controls["company"].disable();
           // this.form6.newForm.controls["department"].disable();
           setTimeout(() => {
+            this.form13.newForm.controls["name"].valueChanges.subscribe(
+              (val) => {
+                console.log(val, 'value1234')
+             
+                if (val === 'Software') {
+                  this.form13.newForm.controls['type'].setValue('Software');
+                  this.form13.newForm.controls['processor_printer'].setValue('N/A');
+                  this.form13.newForm.controls['ram'].setValue('N/A');
+                  this.form13.newForm.controls['hard_disk'].setValue('N/A');
+                  this.form13.newForm.controls['working_status'].setValue('Working');
+                  this.form13.newForm.controls['os_details'].setValue('Not Applicable');
+                  this.form14.newForm.controls['warranty_type'].setValue('Supplier');
+                }
+                }
+            
+          
+              
+            )
             this.form15.newForm.controls["allocation_type"].valueChanges.subscribe(
               (val) => {
                 console.log(val, 'value1234')
@@ -5529,7 +5559,7 @@ ReallocateAsset(e) {
 
  addNewAsset(event){
   this.display = true;
-   this.getMasterDropdown('employee').then(data => {
+  this.getMasterDropdown('employee').then(data => {
     data = _.filter(data, item => {
       return item.status == 1
     });
@@ -5542,6 +5572,11 @@ ReallocateAsset(e) {
       console.log(indexCompany , 'indexCompan')
       this.formArrayPO[indexCompany]['options'] = data
     }) 
+  
+   
+       
+      
+  
     this.getMasterDropdown('vendor').then(data => {
       data = _.filter(data, item => {
         return item.status == 1
@@ -5671,6 +5706,24 @@ ReallocateAsset(e) {
   
   setTimeout(() => {
    
+    this.form.newForm.controls["name"].valueChanges.subscribe(
+      (val) => {
+        console.log(val, 'value1234')
+     
+        if (val === 'Software') {
+          this.form.newForm.controls['type'].setValue('Software');
+          this.form.newForm.controls['processor_printer'].setValue('N/A');
+          this.form.newForm.controls['ram'].setValue('N/A');
+          this.form.newForm.controls['hard_disk'].setValue('N/A');
+          this.form.newForm.controls['working_status'].setValue('Working');
+          this.form.newForm.controls['os_details'].setValue('Not Applicable');
+          this.form1.newForm.controls['warranty_type'].setValue('Supplier');
+        }
+        }
+    
+  
+      
+    )
     this.form1.newForm.controls["warranty_type"].valueChanges.subscribe(
       (val) => {
         console.log(val, 'value1234')
@@ -5690,7 +5743,7 @@ ReallocateAsset(e) {
   
       }
     )
-  
+
     this.form2.newForm.controls["allocation_type"].valueChanges.subscribe(
       (val) => {
         console.log(val, 'value1234')
@@ -5862,6 +5915,24 @@ ReallocateAsset(e) {
             // this.form6.newForm.controls["company"].disable();
             // this.form6.newForm.controls["department"].disable();
             setTimeout(() => {
+              this.form13.newForm.controls["name"].valueChanges.subscribe(
+                (val) => {
+                  console.log(val, 'value1234')
+               
+                  if (val === 'Software') {
+                    this.form10.newForm.controls['type'].setValue('Software');
+                    this.form10.newForm.controls['processor_printer'].setValue('N/A');
+                    this.form10.newForm.controls['ram'].setValue('N/A');
+                    this.form10.newForm.controls['hard_disk'].setValue('N/A');
+                    this.form10.newForm.controls['working_status'].setValue('Working');
+                    this.form10.newForm.controls['os_details'].setValue('Not Applicable');
+                    this.form11.newForm.controls['warranty_type'].setValue('Supplier');
+                  }
+                  }
+              
+            
+                
+              )
               this.form12.newForm.controls["allocation_type"].valueChanges.subscribe(
                 (val) => {
                   console.log(val, 'value1234')
