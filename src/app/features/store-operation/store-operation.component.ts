@@ -5945,7 +5945,7 @@ ReallocateAsset(e) {
                   this.form10.newForm.controls['os_details'].setValue('Not Applicable');
                   this.form11.newForm.controls['warranty_type'].setValue('Supplier');
                 }
-                else ( val === 'Device') {
+                else if( val === 'Device') {
                   this.form10.newForm.controls['processor_printer'].setValue('');
                   this.form10.newForm.controls['ram'].setValue('');
                   this.form10.newForm.controls['hard_disk'].setValue('');
