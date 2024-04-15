@@ -53,6 +53,7 @@ export class AllRequestComponent implements OnInit {
       placeholder: 'To Date',
       control_name: 'todate',
       inputType: 'datepicker',
+      initial_value:new Date(moment().format('YYYY-MM-DD HH:mm')),
       validations: [],
       field_width: 'col-md-2'
     },
