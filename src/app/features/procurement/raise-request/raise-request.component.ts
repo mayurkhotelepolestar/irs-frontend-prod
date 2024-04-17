@@ -2750,8 +2750,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       let approvar_level_id = _.findWhere(this.approversDataArray, {
         approver_id: this.userid,
       }).approvar_level_id;
-
-      if (this.costAdmin2Approval) {
+       
+      if (this.costAdmin2Approval && status != 2 ) {
         obj = {
           approval_status: status,
           header_id: this.id,
@@ -2863,7 +2863,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         approver_id: this.userid,
       }).approvar_level_id;
 
-      if (this.costAdmin2Approval) {
+      if (this.costAdmin2Approval && status != 2) {
         obj = {
           approval_status: status,
           header_id: this.id,
@@ -2980,7 +2980,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
        
       );
 
-      if (this.costAdmin2Approval) {
+      if (this.costAdmin2Approval && status != 2) {
         obj = {
           approval_status: status,
           header_id: this.id,
