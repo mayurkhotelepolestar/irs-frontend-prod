@@ -228,7 +228,10 @@ $(document).click(function(){
 });
   } 
   logout(event){
-    this.globalService.deleteRequest('user/logout',{}).subscribe(
+    let obj = {
+      id : this.authService.userInfo.value.id
+    }
+    this.globalService.postRequest('user/logout',obj).subscribe(
       (res:any)=>{
         if(res && res.sc==1){
         //   if (this.cookieService.get('authToken')) {
