@@ -2751,7 +2751,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         approver_id: this.userid,
       }).approvar_level_id;
        
-      if (this.costAdmin2Approval && status != 2 ) {
+      if (this.costAdmin2Approval) {
         obj = {
           approval_status: status,
           header_id: this.id,
@@ -2863,7 +2863,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         approver_id: this.userid,
       }).approvar_level_id;
 
-      if (this.costAdmin2Approval && status != 2) {
+      if (this.costAdmin2Approval) {
         obj = {
           approval_status: status,
           header_id: this.id,
@@ -2980,7 +2980,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
        
       );
 
-      if (this.costAdmin2Approval && status != 2) {
+      if (this.costAdmin2Approval) {
         obj = {
           approval_status: status,
           header_id: this.id,
