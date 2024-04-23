@@ -570,6 +570,13 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
       {
+        label: "Asset Category",
+        columnKeyLabel: "asset_category",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
         label: "Insured From",
         columnKeyLabel: "insured_from",
         columnKeyId: "value",
@@ -834,7 +841,14 @@ export class AssetsComponent implements OnInit {
       },
       {
         label: "Processor/Printer",
-        columnKeyLabel: "processor_printer",
+        columnKeyLabel: "edit_processor_printer",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Asset Category",
+        columnKeyLabel: "edit_asset_category",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
@@ -1474,13 +1488,14 @@ export class AssetsComponent implements OnInit {
         field_width: "col-md-3",
       },
       {
-        label: "Insured By",
-        placeholder: "Level",
-        control_name: "edit_insured_by",
+        label: "Asset Category",
+        placeholder: "Role",
+        control_name: "edit_asset_category",
         inputType: "unEditable",
 
         field_width: "col-md-3",
       },
+     
       {
         label: "Insured From",
         placeholder: "Role",
