@@ -1149,11 +1149,15 @@ selectEmpID(id: string) {
         field_width: "col-md-3",
       },
       {
-        label: "Insured By",
+        label: "Asset category",
         placeholder: "Level",
-        control_name: "insured_by",
-        inputType: "input",
-       
+        control_name: "asset_category",
+        inputType: "single-select",
+        options: [
+          { label: "Critical asset", value: "Critical asset" },
+          { label: "Non-Critical asset", value: "Non-Critical asset" },
+        ],
+        validations: [Validators.required],
         field_width: "col-md-3",
       },
       {

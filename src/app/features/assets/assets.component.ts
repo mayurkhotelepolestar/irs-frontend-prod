@@ -221,7 +221,7 @@ export class AssetsComponent implements OnInit {
     purchase_date : 'Purchase Date',
     eol_date : 'EOL Date',
     residue_value : 'Residue Value',
-    insured_by : 'Insured By',
+    asset_category : 'Asset Category',
     insured_from : 'Insured From',
     insured_to : 'Insured To',
     supplier_name : 'Supplier Name',
@@ -326,8 +326,8 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
       {
-        label: "Insured By",
-        columnKeyLabel: "insured_by",
+        label: "Asset Category",
+        columnKeyLabel: "asset_cateory",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
@@ -1027,8 +1027,8 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
       {
-        label: "Insured By",
-        columnKeyLabel: "insured_by",
+        label: "Asset Category",
+        columnKeyLabel: "asset_category",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
@@ -1270,9 +1270,9 @@ export class AssetsComponent implements OnInit {
         field_width: "col-md-3",
       },
       {
-        label: "Insured By",
+        label: "Asset Category",
         placeholder: "Level",
-        control_name: "insured_by",
+        control_name: "asset_category",
         inputType: "unEditable",
 
         field_width: "col-md-3",
@@ -2036,9 +2036,9 @@ export class AssetsComponent implements OnInit {
         field_width: "col-md-3",
       },
       {
-        label: "Insured By",
+        label: "Asset Category",
         placeholder: "Level",
-        control_name: "insured_by",
+        control_name: "asset_category",
         inputType: "unEditable",
 
         field_width: "col-md-3",
@@ -3259,7 +3259,7 @@ if (event && event.action == "Export Asset Data") {
       obj['eol_date'] = this.result.edit_eol_date;
       obj['residue_value'] = this.result.edit_residue_value;
       obj['purchase_type'] = this.result.edit_purchase_type;
-      obj['insured_by'] = this.result.edit_insured_by;
+      obj['asset_category'] = this.result.edit_asset_category;
      
       obj['insured_from'] = this.result.edit_insured_from;
       obj['insured_to'] = this.result.edit_insured_to;
