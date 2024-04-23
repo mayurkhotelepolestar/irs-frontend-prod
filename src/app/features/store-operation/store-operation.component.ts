@@ -447,7 +447,7 @@ selectEmpID(id: string) {
             eol_date: item['End of Life Date'],
             residue_value: item['Residue Value'],
             purchase_type: item['Purchase Type'],
-            insured_by: item['Insured By'],
+            asset_category: item['Asset Category'],
             insured_from: item['Insured From'],
             insured_to: item['Insured To'],
             supplier_name: item['Supplier Name'],
@@ -724,8 +724,8 @@ selectEmpID(id: string) {
         filterKey: "name",
       },
       {
-        label: "Insured By",
-        columnKeyLabel: "insured_by",
+        label: "Asset Category",
+        columnKeyLabel: "asset_category",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
@@ -881,8 +881,8 @@ selectEmpID(id: string) {
         filterKey: "name",
       },
       {
-        label: "Insured By",
-        columnKeyLabel: "insured_by",
+        label: "Asset Category",
+        columnKeyLabel: "asset_category",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
@@ -1708,9 +1708,9 @@ selectEmpID(id: string) {
         field_width: "col-md-3",
       },
       {
-        label: "Insured By",
+        label: "Asset Category",
         placeholder: "Level",
-        control_name: "insured_by",
+        control_name: "asset_category",
         inputType: "unEditable",
        
         field_width: "col-md-3",
@@ -2147,11 +2147,15 @@ selectEmpID(id: string) {
           field_width: "col-md-3",
         },
         {
-          label: "Insured By",
+          label: "Asset category",
           placeholder: "Level",
-          control_name: "insured_by",
-          inputType: "input",
-         
+          control_name: "asset_category",
+          inputType: "single-select",
+          options: [
+            { label: "Critical asset", value: "Critical asset" },
+            { label: "Non-Critical asset", value: "Non-Critical asset" },
+          ],
+          validations: [Validators.required],
           field_width: "col-md-3",
         },
         {
@@ -2586,11 +2590,15 @@ selectEmpID(id: string) {
             field_width: "col-md-3",
           },
           {
-            label: "Insured By",
+            label: "Asset category",
             placeholder: "Level",
-            control_name: "insured_by",
-            inputType: "highLight",
-           
+            control_name: "asset_category",
+            inputType: "single-highLight",
+            options: [
+              { label: "Critical asset", value: "Critical asset" },
+              { label: "Non-Critical asset", value: "Non-Critical asset" },
+            ],
+            validations: [Validators.required],
             field_width: "col-md-3",
           },
           {
@@ -2986,9 +2994,9 @@ selectEmpID(id: string) {
           field_width: "col-md-3",
         },
         {
-          label: "Insured By",
+          label: "Asset Category",
           placeholder: "Level",
-          control_name: "insured_by",
+          control_name: "asset_category",
           inputType: "unEditable",
          
           field_width: "col-md-3",
@@ -3394,9 +3402,9 @@ selectEmpID(id: string) {
           field_width: "col-md-3",
         },
         {
-          label: "Insured By",
+          label: "Asset Category",
           placeholder: "Level",
-          control_name: "insured_by",
+          control_name: "asset_category",
           inputType: "unEditable",
          
           field_width: "col-md-3",
@@ -3766,7 +3774,7 @@ selectEmpID(id: string) {
               eol_date: item[12]?.trim(),
               residue_value: item[13]?.trim(),
               purchase_type: item[14]?.trim(),
-              insured_by: item[15]?.trim(),
+              asset_category: item[15]?.trim(),
               insured_from: item[16]?.trim(),
               insured_to: item[17]?.trim(),
               supplier_name: item[18]?.trim(),
@@ -5356,7 +5364,7 @@ saveAsset(e) {
     obj['edit_eol_date'] = asset1.eol_date;
     obj['edit_residue_value'] = asset1.residue_value;
     obj['edit_purchase_type'] = asset1.purchase_type;
-    obj['edit_insured_by'] = asset1.insured_by;
+    obj['edit_asset_category'] = asset1.asset_category;
     obj['edit_insured_from'] = asset1.insured_from;
     obj['edit_insured_to'] = asset1.insured_to;
     obj['edit_host_name'] = asset1.host_name;

@@ -327,7 +327,7 @@ export class AssetsComponent implements OnInit {
       },
       {
         label: "Asset Category",
-        columnKeyLabel: "asset_cateory",
+        columnKeyLabel: "asset_category",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
