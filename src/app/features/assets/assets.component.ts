@@ -116,7 +116,8 @@ export class AssetsComponent implements OnInit {
   serialData: any;
   deSerialNumber: any;
   assetSerialNumber: any;
-  tableOperations = [{ icon: 'fa fa-check-circle', label: 'ReAllocate Asset' ,showSelection: true}]
+  tableOperations = [{ icon: 'fa fa-check-circle', label: 'ReAllocate Asset' ,showSelection: true} ]
+
   @ViewChild("content") content: ElementRef;
   eventData: any;
   result: any = {};
@@ -2631,6 +2632,7 @@ export class AssetsComponent implements OnInit {
         label: "Export Asset Data",
         showSelection: false,
       },
+      { icon: 'fa fa-check-circle', label: 'Bulk Approval' ,showSelection: true}
     ]; 
     return new Promise((resolve, reject) => {
       this.globalService
@@ -3074,8 +3076,40 @@ if (event && event.action == "Export Asset Data") {
     
     this.displayReallocate = true;
      }
+    else if ( event && event.action == "Bulk Approval"){
+      console.log(event, "eventlike");
+      let selected=[];
+      for(var j=0;j<event.selectedData.length;j++){
 
+        selected.push(event.selectedData[j] )
+  
+      }
+      let  obj = {
+        auditData : selected
+      }
+      this.sweetAlert
+      .confirm(`Are you sure you want to Send this request?`)
+      .then((value) => {
+        // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
+        this.globalService
+          .postRequest("auditAssetMail", obj)
+          .subscribe((response: any) => {
+            if (response && response.sc == 1) {
+              this.apihitting = false;
+              this.toaster.showToaster(
+                "success",
+                "Audit Asset triggered sucessfully"
+              );
+              //  this.router.navigate([`/po/`]);
+
+              // resolve();
+            }
+          });
+      })
+      .catch((value) => {});
   }
+    }
+  
 
   getTableData2(event) {
     return new Promise((resolve, reject) => {
