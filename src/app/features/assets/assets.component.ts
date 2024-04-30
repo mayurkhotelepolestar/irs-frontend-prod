@@ -2632,7 +2632,7 @@ export class AssetsComponent implements OnInit {
         label: "Export Asset Data",
         showSelection: false,
       },
-      { icon: 'fa fa-check-circle', label: 'Bulk Approval' ,showSelection: true}
+      { icon: 'fa fa-check-circle', label: 'Trigger for Audit' ,showSelection: true}
     ]; 
     return new Promise((resolve, reject) => {
       this.globalService
@@ -3076,7 +3076,7 @@ if (event && event.action == "Export Asset Data") {
     
     this.displayReallocate = true;
      }
-    else if ( event && event.action == "Bulk Approval"){
+    else if ( event && event.action == "Trigger for Audit"){
       console.log(event, "eventlike");
       let selected=[];
       for(var j=0;j<event.selectedData.length;j++){
