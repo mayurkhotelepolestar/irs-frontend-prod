@@ -226,13 +226,6 @@ margin-left: 2px;
   }
 
 
-button{
-  // padding: 7px 20px !important;
-  // margin-bottom: 20px !important;
-  // box-shadow: none !important;
-  // background-color: #007ed6 !important;
-  // color: #fff !important;
-}
 
 //  button:hover{
 //   background: #149174;
@@ -643,4 +636,12 @@ display: flex;
  ::ng-deep .reAllocateBtn {
  margin-top: -40px !important;
  margin-left: 380px;
+}
+::ng-deep.users-button .ui-table .ui-table-caption .float-left{
+  display: flex;
+  margin-left: -10px;
+}
+::ng-deep .btn-group{
+float: left;
+margin-left: 10px;
 }

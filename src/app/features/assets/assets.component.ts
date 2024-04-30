@@ -116,7 +116,7 @@ export class AssetsComponent implements OnInit {
   serialData: any;
   deSerialNumber: any;
   assetSerialNumber: any;
-  tableOperations = [{ icon: 'fa fa-check-circle', label: 'ReAllocate Asset' ,showSelection: true} ]
+  tableOperations = [{ icon: 'fa fa-check-circle', label: 'ReAllocate Asset' ,showSelection: true}  ]
 
   @ViewChild("content") content: ElementRef;
   eventData: any;
@@ -2627,12 +2627,8 @@ export class AssetsComponent implements OnInit {
   getTableData3(event) {
     
     this.tableOptions = [
-      {
-        icon: "fa fa-download",
-        label: "Export Asset Data",
-        showSelection: false,
-      },
-      { icon: 'fa fa-check-circle', label: 'Trigger for Audit' ,showSelection: true}
+   {  icon: "fa fa-download",  label: "Export Asset Data", showSelection: false },   { icon: 'fa fa-check-circle', label: 'Trigger for Audit' ,showSelection: true},
+     
     ]; 
     return new Promise((resolve, reject) => {
       this.globalService
