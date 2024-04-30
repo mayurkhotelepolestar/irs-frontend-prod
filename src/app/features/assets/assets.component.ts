@@ -535,6 +535,20 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
       {
+        label: "Audit Asset",
+        columnKeyLabel: "is_audited",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Audited Date",
+        columnKeyLabel: "audit_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
         label: "Residue Value",
         columnKeyLabel: "residue_value",
         columnKeyId: "value",
@@ -2644,6 +2658,7 @@ export class AssetsComponent implements OnInit {
             ) {
               console.log(response.result.asset_id, "art");
               _.each(response.result, (item) => {
+                item["is_audited"] = item.is_audited  == 1 ? 'Yes' : 'No'
                 item["working_status"] = item.working_status;
                 item["purchase_type"] = item.purchase_type;
 
