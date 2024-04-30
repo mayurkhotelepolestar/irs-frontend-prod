@@ -3103,7 +3103,7 @@ if (event && event.action == "Export Asset Data") {
       .then((value) => {
         // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
         this.globalService
-          .postRequest("auditAssetMail", obj)
+          .postRequest("asset/auditAssetMail", obj)
           .subscribe((response: any) => {
             if (response && response.sc == 1) {
               this.apihitting = false;
