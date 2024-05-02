@@ -2658,7 +2658,15 @@ export class AssetsComponent implements OnInit {
             ) {
               console.log(response.result.asset_id, "art");
               _.each(response.result, (item) => {
-                item["is_audited"] = item.is_audited  == 1 ? 'Yes' : 'No'
+              // Assuming 'item' is a property of your component or service
+if (item.is_audited === 1) {
+  item.is_audited = 'Yes';
+} else if (item.is_audited === 0) {
+  item.is_audited = 'No';
+} else {
+  item.is_audited = 'Not audited';
+}
+
                 item["working_status"] = item.working_status;
                 item["purchase_type"] = item.purchase_type;
 
