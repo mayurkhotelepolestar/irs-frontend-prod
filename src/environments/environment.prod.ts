@@ -1,6 +1,6 @@
 export const environment = {
   production: true,
   
-  apiUrl: 'https://approvals.dlf.in/webapi/dlf-procurement/v1/'
+  apiUrl: 'https://approvalsqa.dlf.in/webapi/dlf-procurement/v1/'
 
 };
