@@ -239,7 +239,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       control_name: 'company',
       inputType: 'single-select',
       options : [] ,
-      // validations: [Validators.required],
+      validations: [Validators.required],
       field_width: 'col-md-4',
       hideField: true,
     }
@@ -4403,16 +4403,20 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 control_name: "company",
               })
             ].hideField = false;
-            // this.getMasterDropdown('company').then(data => {
-            //   data = _.filter(data, item => {
-            //     return item.status == 1
-            //   });
-            //   console.log(data , 'dataCheckcompany')
-            //   this.companyOptions = data;
-            //   // console.log(this.companyOptions, 'company')
-            //   let indexCompany = _.findIndex(this.formFieldDropdownArray, { control_name: 'company' });
-            //   this.formFieldDropdownArray[indexCompany]['options'] = data
-            // })
+            this.getMasterDropdown('company').then(data => {
+              data = _.filter(data, item => {
+                return item.status == 1
+              });
+              console.log(data , 'dataCheckcompany')
+              let options = JSON.parse(JSON.stringify(data));
+              // console.log(this.companyOptions, 'company')
+              let indexCompany = _.findIndex(this.formFieldDropdownArray, { control_name: 'company' });
+              this.formFieldDropdownArray[
+                _.findIndex(this.formFieldDropdownArray, {
+                  control_name: "company",
+                })
+              ].options = options;
+            })
             this.dropdownForm.newForm.controls["bu_id"].enable();
             this.dropdownForm.newForm.controls["new_joiners_name"].enable();
             this.dropdownForm.newForm.controls["joining_date"].enable();
@@ -5602,6 +5606,18 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       formData.append(
         "bu_id",
         this.dropdownForm.newForm.controls["bu_id"].value
+      );
+      formData.append(
+        "company",
+        this.dropdownForm.newForm.controls["company"].value
+      );
+      formData.append(
+        "new_joiners_name",
+        this.dropdownForm.newForm.controls["new_joiners_name"].value
+      );
+      formData.append(
+        "joining_date",
+        this.dropdownForm.newForm.controls["joining_date"].value
       );
     }
 
