@@ -1249,8 +1249,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                           "Order ID",
                           "Requested by",
                           "Company",
-                          "New Joiner Name",
                           "Date of Joining",
+                          "New Joiner Name",
+                          
                           "Requested on",
                           "Delivery location",
                           "Category",
@@ -3395,8 +3396,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                     "Order ID",
                     "Requested on",
                     "Delivery location",
-                    "New Joiner Name",
                     "Date of Joining",
+                    "New Joiner Name",
+                    
                     "Category",
                     
                   ];
