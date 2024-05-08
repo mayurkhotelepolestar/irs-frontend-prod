@@ -1249,11 +1249,12 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                           "Order ID",
                           "Requested by",
                           "Company",
+                          "New Joiner Name",
+                          "Date of Joining",
                           "Requested on",
                           "Delivery location",
                           "Category",
-                          "New Joiner Name",
-                          "Date of Joining"
+                          
                         ]; 
                       }
                 else {
@@ -1268,11 +1269,15 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                     
                   ];
                 }
+             
                 this.raisedByUserData.push(response.result[2][0].orderid);
                 this.raisedByUserData.push(
                   response.result[2][0].raised_by_name
                 );
                 this.raisedByUserData.push(response.result[2][0].company_name);
+                if (response.result[2][0].category_name == "New Recruit") {
+                this.raisedByUserData.push(response.result[2][0].joining_date);
+                this.raisedByUserData.push(response.result[2][0].new_joiners_name); }
                 this.layout.userNameVal.next(response.result[2][0].raised_by_);
                 let raiseDate =
                   response.result[2][0].raise_time &&
@@ -3368,7 +3373,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             if (response && response.sc == 1) {
               if (response.result[1].length) {
                 // this.isDeliveryRequest = true
-
+              console.log(response.result, 'checkView')
                 _.each(response.result[1], (item, index) => {
                   if (item.iscurrent == 1) {
                     this.approverDate = moment(item.approvalDate).format(
@@ -3385,6 +3390,18 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                     "Requested on",
                     "Delivery location",
                   ];
+                else if (response.result[2][0].category_name == "New Recruit") {
+                  this.raisedByUserHeader = [
+                    "Order ID",
+                    "Requested on",
+                    "Delivery location",
+                    "New Joiner Name",
+                    "Date of Joining",
+                    "Category",
+                    
+                  ];
+
+                }
                 else
                   this.raisedByUserHeader = [
                     "Order ID",
@@ -3401,12 +3418,15 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   );
                 this.raisedByUserData.push(raiseDate);
                 this.raisedByUserData.push(response.result[2][0].location_name);
+                if (response.result[2][0].category_name == "New Recruit"){
+                this.raisedByUserData.push(response.result[2][0].new_joiners_name);
+                this.raisedByUserData.push(response.result[2][0].joining_date); }
                 if (this.viewType != 1)
                   this.raisedByUserData.push(
                     response.result[2][0].category_name
                   );
               }
-
+               
               this.apiData = response.result[0];
               this.reasonOfRequest = response.result[2][0].remark;
 
