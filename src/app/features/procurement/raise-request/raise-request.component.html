@@ -25,6 +25,29 @@
         </table>    
       </div>
       </div>
+      <!-- <div class="custome-table eight" *ngIf="raisedByRecruitData.length" style="height: auto; overflow: inherit;">
+        <div class="custom-table-scroll tiopkl">
+        <table *ngIf="raisedByRecruitData.length;">
+            <thead>
+                <tr>
+                    <th *ngFor="let item of raisedByRecruit;">
+                        {{item}}
+                    </th>
+                    
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td *ngFor="let itemdata of raisedByRecruitData">    
+                        
+                        {{itemdata}}
+              
+                    </td>
+                </tr>              
+            </tbody>
+        </table>    
+      </div>
+      </div> -->
     </div>
     <div class="col-lg-2 col-md-3" *ngIf="approverTableData && approverTableData.length">
       <div class="view-history approval-histroy-btn">
@@ -349,7 +372,29 @@
       </div>
       </div>
 
-
+      <div  *ngIf="raisedByRecruitData.length && !isUserApproval" style="height: auto; overflow: inherit;">
+        <div class="custom-table-scroll tiopkl">
+        <table class="newRecruitTable" *ngIf="raisedByRecruitData.length;">
+            <thead>
+                <tr>
+                    <th *ngFor="let item of raisedByRecruit;">
+                        {{item}}
+                    </th>
+                    
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td *ngFor="let itemdata of raisedByRecruitData">    
+                        
+                        {{itemdata}}
+              
+                    </td>
+                </tr>              
+            </tbody>
+        </table>    
+      </div>
+      </div>
       <div class="col-md-4" *ngIf="attachmentFiles.length">
             
         <div class="card-element expanded-element">
@@ -819,6 +864,30 @@
           </table>    
         </div>
         </div>
+        <!-- <div class="custome-table two stander-yp" *ngIf="raisedByRecruitData.length" style="height: auto; overflow: inherit;">
+          <div class="custom-table-scroll tiopkl">
+           <table>
+               <thead>
+                   <tr>
+                       <th *ngFor="let item of raisedByRecruit;">
+                           {{item}}
+                       </th>
+                       
+                   </tr>
+               </thead>
+               <tbody>
+                   <tr>
+                       <td *ngFor="let itemdata of raisedByRecruitData">    
+                               
+     
+                           {{itemdata}}
+                 
+                       </td>
+                   </tr>              
+               </tbody>
+           </table>    
+         </div>
+         </div> -->
       </div>
     <div class="col-lg-2 col-md-3" *ngIf="approverTableData && approverTableData.length ">
       <div class="view-history-tyopvb text-right approval-histroy-btn">
