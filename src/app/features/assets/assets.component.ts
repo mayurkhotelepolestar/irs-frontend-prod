@@ -3123,9 +3123,8 @@ if (event && event.action == "Export Asset Data") {
                 "success",
                 "Audit Asset triggered sucessfully"
               );
-              //  this.router.navigate([`/po/`]);
-
-              // resolve();
+              
+              window.location.reload(); 
             }
           });
       })
