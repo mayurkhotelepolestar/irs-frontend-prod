@@ -53,7 +53,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   poData1: any;
   @ViewChild("form") form: any;
   raisedByUserHeader: any = [];
+  raisedByRecruit: any = [];
   raisedByUserData: any = [];
+  raisedByRecruitData: any = [];
   stationaryTableHeader: any = [];
   firstTimeEntry: boolean = true;
   stationaryTableData: any = [];
@@ -170,7 +172,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   showEmployeesField: boolean = false;
   isdisplayRequest: boolean = false;
   historyDisplay: boolean;
-  formFieldDropdownArray: FormField[] = [
+  formFieldDropdownArray = [
     {
       label: "Delivery Location",
       placeholder: "Delivery Location",
@@ -213,6 +215,35 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       field_width: "col-md-4",
       hideField: true,
     },
+    
+    {
+      label: "New Joiners Name",
+      placeholder: "New Joiners Name",
+      control_name: "new_joiners_name",
+      inputType: "input",
+      validations: [Validators.required],
+      field_width: "col-md-4",
+      hideField: true,
+    },
+    {
+      label: "Date of Joining",
+      placeholder: "Date of Joining ",
+      control_name: "joining_date",
+      inputType: "datepicker",
+      validations: [Validators.required],
+      field_width: "col-md-4",
+      hideField: true,
+    },
+    {
+      label: 'Users Company',
+      placeholder: 'Company',
+      control_name: 'new_joiner_company',
+      inputType: 'single-select',
+      options : [] ,
+      validations: [Validators.required],
+      field_width: 'col-md-4',
+      hideField: true,
+    }
   ];
   standardReason: any;
   standardReasonRequired: boolean;
@@ -1174,6 +1205,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   getApproveforRaisedDataById() {
     this.approverTableData = [];
     this.raisedByUserData = [];
+    this.raisedByRecruitData = [];
     this.tableData = [];
     this.apiData = [];
     this.displayItemVendor = false;
@@ -1188,7 +1220,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
               console.log("getApproveforRaisedDataById", response);
 
               if (response.result[2] && response.result[2].length) {
-                if (this.viewType == 1)
+                if (this.viewType == 1) {
                   this.raisedByUserHeader = [
                     "Order ID",
                     "Requested by",
@@ -1196,7 +1228,24 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                     "Requested on",
                     "Delivery location",
                   ];
-                else
+                }
+                else if (response.result[2][0].category_name === "New Recruit") {
+                  this.raisedByUserHeader = [
+                    "Order ID",
+                    "Requested by",
+                    "Company",
+                    "Requested on",
+                    "Delivery location",
+                    "Category"
+                  ];
+
+                  this.raisedByRecruit = [
+                    "New Joiner Name",
+                    "Company",
+                    "Joining Date",
+                  ]
+                }
+                else 
                   this.raisedByUserHeader = [
                     "Order ID",
                     "Requested by",
@@ -1219,7 +1268,12 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   );
                 this.raisedByUserData.push(raiseDate);
                 this.raisedByUserData.push(response.result[2][0].location_name);
-
+                if ( response.result[2][0].category_name === "New Recruit" ) {
+                 this.raisedByRecruitData.push(response.result[2][0].new_joiners_name);
+                 this.raisedByRecruitData.push(response.result[2][0].new_joiner_company_name);
+                 this.raisedByRecruitData.push(response.result[2][0].joining_date);
+                
+                }
                 if (this.viewType != 1)
                   this.raisedByUserData.push(
                     response.result[2][0].category_name
@@ -3315,20 +3369,34 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 });
               }
               if (response.result[2].length) {
-                if (this.viewType == 1)
+                if (this.viewType == 1) {
                   this.raisedByUserHeader = [
                     "Order ID",
                     "Requested on",
                     "Delivery location",
-                  ];
-                else
+                  ]; }
+                  // else if (response.result[2][0].category_name === "New Recruit") {
+                  //   this.raisedByUserHeader = [
+                  //     "Order ID",
+                  //     "Requested on",
+                  //     "Delivery location",
+                  //     "Category",
+                  //   ];
+  
+                  //   this.raisedByRecruit = [
+                  //     "New Joiner Name",
+                  //     "Company",
+                  //     "Joining Date",
+                  //   ]
+                  // }
+                else {
                   this.raisedByUserHeader = [
                     "Order ID",
                     "Requested on",
                     "Delivery location",
                     "Category",
                   ];
-
+                }
                 this.raisedByUserData.push(response.result[2][0].orderid);
                 let raiseDate =
                   response.result[2][0].raise_time &&
@@ -3336,6 +3404,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                     "DD-MM-YYYY HH:mm"
                   );
                 this.raisedByUserData.push(raiseDate);
+                // if ( response.result[2][0].category_name === "New Recruit" ) {
+                //   this.raisedByRecruitData.push(response.result[2][0].new_joiners_name);
+                //   this.raisedByRecruitData.push(response.result[2][0].joining_date);
+                //   this.raisedByRecruitData.push(response.result[2][0].new_joiner_company);
+                //  }
                 this.raisedByUserData.push(response.result[2][0].location_name);
                 if (this.viewType != 1)
                   this.raisedByUserData.push(
@@ -4285,7 +4358,19 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     this.approver = this.arrowData[i].approver;
     this.currentArrow = i;
   }
-
+  getMasterDropdown(master) {
+    return new Promise((resolve, reject) => {
+      this.masterService
+        .getMaster(master)
+        .then((res: any) => {
+          resolve(res);
+          console.log(res, "ressssssssssssss");
+        })
+        .catch((err) => {
+          reject();
+        });
+    });
+  }
   ngAfterViewInit() {
     console.log(this.dropdownForm, 'dropdown')
     this.dropdownForm.newForm.controls["category"].valueChanges.subscribe(
@@ -4297,13 +4382,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           this.dropdownForm.newForm.controls["sub_category"].disable();
           this.dropdownForm.newForm.controls["bu_id"].disable();
 
-          /***shuchi code starts ****/
-          // if (categorySel == 'New Recruit'){
-          //     this.showEmployeesField = true;
-          // } else
-          //   this.showEmployeesField = false;
-
-          /****shuchi code ends  *****/
+         
 
           if (categorySel == "New Recruit") {
             this.dropdownForm.newForm.controls[
@@ -4325,13 +4404,44 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             this.dropdownForm.newForm.controls[
               "bu_id"
             ].updateValueAndValidity();
-
             this.formFieldDropdownArray[
               _.findIndex(this.formFieldDropdownArray, {
                 control_name: "bu_id",
               })
             ].hideField = false;
+            this.formFieldDropdownArray[
+              _.findIndex(this.formFieldDropdownArray, {
+                control_name: "new_joiners_name",
+              })
+            ].hideField = false;
+            this.formFieldDropdownArray[
+              _.findIndex(this.formFieldDropdownArray, {
+                control_name: "joining_date",
+              })
+            ].hideField = false;
+            this.formFieldDropdownArray[
+              _.findIndex(this.formFieldDropdownArray, {
+                control_name: "new_joiner_company",
+              })
+            ].hideField = false;
+            this.getMasterDropdown('company').then(data => {
+              data = _.filter(data, item => {
+                return item.status == 1
+              });
+              console.log(data , 'dataCheckcompany')
+              let options = JSON.parse(JSON.stringify(data));
+              // console.log(this.companyOptions, 'company')
+              let indexCompany = _.findIndex(this.formFieldDropdownArray, { control_name: 'company' });
+              this.formFieldDropdownArray[
+                _.findIndex(this.formFieldDropdownArray, {
+                  control_name: "new_joiner_company",
+                })
+              ].options = options;
+            })
             this.dropdownForm.newForm.controls["bu_id"].enable();
+            this.dropdownForm.newForm.controls["new_joiners_name"].enable();
+            this.dropdownForm.newForm.controls["joining_date"].enable();
+            this.dropdownForm.newForm.controls["new_joiner_company"].enable();
           } else {
             this.dropdownForm.newForm.controls[
               "sub_category"
@@ -4345,6 +4455,25 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 control_name: "bu_id",
               })
             ].hideField = true;
+            this.formFieldDropdownArray[
+              _.findIndex(this.formFieldDropdownArray, {
+                control_name: "new_joiners_name",
+              })
+            ].hideField = true;
+            this.formFieldDropdownArray[
+              _.findIndex(this.formFieldDropdownArray, {
+                control_name: "joining_date",
+              })
+            ].hideField = true;
+            this.formFieldDropdownArray[
+              _.findIndex(this.formFieldDropdownArray, {
+                control_name: "new_joiner_company",
+              })
+            ].hideField = true;
+         
+            this.dropdownForm.newForm.controls["new_joiners_name"].disable();
+            this.dropdownForm.newForm.controls["joining_date"].disable();
+            this.dropdownForm.newForm.controls["new_joiner_company"].disable();
             this.dropdownForm.newForm.controls["sub_category"].setValidators([
               Validators.required,
             ]);
@@ -5497,6 +5626,18 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       formData.append(
         "bu_id",
         this.dropdownForm.newForm.controls["bu_id"].value
+      );
+      formData.append(
+        "new_joiner_company",
+        this.dropdownForm.newForm.controls["new_joiner_company"].value
+      );
+      formData.append(
+        "new_joiners_name",
+        this.dropdownForm.newForm.controls["new_joiners_name"].value
+      );
+      formData.append(
+        "joining_date",
+        this.dropdownForm.newForm.controls["joining_date"].value
       );
     }
 
