@@ -2940,6 +2940,7 @@ if (event && event.action == "Export Asset Data") {
           "ram",
           "hard_disk",
           "processor_printer",
+          "asset_category",
           "insured_from",
           "insured_to",
           "supplier_name",
@@ -2979,6 +2980,7 @@ if (event && event.action == "Export Asset Data") {
           ram: 'RAM',
           hard_disk: 'Hard Disk',
           processor_printer: 'Processor/Printer',
+          asset_category : 'Asset Category' ,
           insured_from: 'Insured From',
           insured_to: 'Insured To',
           supplier_name: 'Supplier Name',
@@ -3017,7 +3019,7 @@ if (event && event.action == "Export Asset Data") {
 
         // Apply styles to the header row cells, specifically for "Serial Number" column
         headerRow.eachCell((cell) => {
-          if (cell.value === 'Serial Number' || cell.value === 'Manufacturer' || cell.value === 'Asset Type' || cell.value === 'Asset Name' || cell.value === 'Model Number' || cell.value === 'Processor' || cell.value === 'Key Configuration' || cell.value === 'Purchased Date' || cell.value === 'OS Details' || cell.value === 'Working Status' || cell.value === 'Purchase Type' || cell.value === 'OS Details' || cell.value === 'Host Name' || cell.value === 'Mac Address' || cell.value === 'Supplier Name' || cell.value === 'Warranty Type' || cell.value === 'Allocated To' || cell.value === 'Allocation ' || cell.value === 'Employee Email' || cell.value === 'Company' || cell.value === 'Department'|| cell.value === 'Allocation Type'|| cell.value === 'Allocated Since' || cell.value === 'Asset Location') {
+          if (cell.value === 'Serial Number' || cell.value === 'Manufacturer' || cell.value === 'Asset Type' || cell.value === 'Asset Name' || cell.value === 'Model Number' || cell.value === 'Processor' || cell.value === 'Key Configuration' || cell.value === 'Purchased Date' || cell.value === 'OS Details' || cell.value === 'Working Status' || cell.value === 'Purchase Type' || cell.value === 'OS Details' || cell.value === 'Asset Category' || cell.value === 'Host Name' || cell.value === 'Mac Address' || cell.value === 'Supplier Name' || cell.value === 'Warranty Type' || cell.value === 'Allocated To' || cell.value === 'Allocation ' || cell.value === 'Employee Email' || cell.value === 'Company' || cell.value === 'Department'|| cell.value === 'Allocation Type'|| cell.value === 'Allocated Since' || cell.value === 'Asset Location') {
             cell.fill = {
               type: 'pattern',
               pattern: 'solid',
