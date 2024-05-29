@@ -212,7 +212,7 @@
               <th *ngIf="((actionOptions && actionOptions.length) || isRowWiseActionOptions) && !isVariableHeight"
                 style="height: 34px !important;width: 7em;min-width: 7em;">{{actionHeaderLabel?actionHeaderLabel:'Action'}}</th>
               <th style="width: 4em; height: 34px;" *ngIf="isMultipleSelect">
-               
+                <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
               </th>
               
              
@@ -220,7 +220,8 @@
             <tr *ngIf="isFilterRow" >
               <th *ngIf="((actionOptions && actionOptions.length) || isRowWiseActionOptions) && !isVariableHeight"
                 style="background: #fff !important;height: 34px;width: 6em;"></th>
-              <th *ngIf="isMultipleSelect" style="background: #fff !important;height: 34px;width: 3em;"></th>
+              <th *ngIf="isMultipleSelect" style="background: #fff !important;height: 34px;width: 3em;">
+               
             </tr>
             <tr *ngIf="loader?.progress$|async">
               <td style="height:4px!important ;padding :0px !important"></td>
