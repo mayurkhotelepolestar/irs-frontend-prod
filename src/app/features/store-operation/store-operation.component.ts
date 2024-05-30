@@ -5434,6 +5434,7 @@ saveAsset(e) {
     obj['edit_purchase_date'] = asset1.purchase_date;
     obj['edit_working_status'] = asset1.working_status;
     obj['edit_eol_date'] = asset1.eol_date;
+    obj['edit_os_details'] = asset1.os_details;
     obj['edit_residue_value'] = asset1.residue_value;
     obj['edit_purchase_type'] = asset1.purchase_type;
     obj['edit_asset_category'] = asset1.asset_category;
