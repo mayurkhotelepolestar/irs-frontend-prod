@@ -406,11 +406,13 @@
     [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
     <div #myDialog class="dialog-content">
     <p-fieldset  legend="Assets Details" >
-      <app-button style="margin-left: 1020px !important; margin-bottom: -60px !important; " [btnLabel]="'+ Manufacturer'" (click)="addManufacture($event)" ></app-button> 
-        <app-dynamic-form #form [formField]="formArr1" class="form-dynamic">
+      <div style="margin-bottom: -68px;">
+      <app-button style="margin-left: 1060px !important; color: #32c136; margin-top: 50px !important " [btnLabel]="'+ Add'" (click)="addManufacture($event)" ></app-button> </div>
+       <div >
+      <app-dynamic-form #form [formField]="formArr1" class="form-dynamic">
 
         </app-dynamic-form>
-
+      </div>
       </p-fieldset>
        <p-fieldset legend="Supplier Related Details">
         <app-dynamic-form #form1 [formField]="formArr2" class="form-dynamic" (onElementFocus) = onClickEvent($event)  >

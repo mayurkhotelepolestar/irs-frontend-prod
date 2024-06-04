@@ -1039,7 +1039,7 @@ selectEmpID(id: string) {
         options: [],
          
         validations: [Validators.required],
-        field_width: "col-md-3",
+        field_width: "col-md-2",
       },
       {
         label: "Model Number/Version",
@@ -5267,7 +5267,7 @@ async addAsset(e) {
       const asset2 = this.form1.newForm.value;
       const asset3 = this.form2.newForm.value;
       asset3.allocated_to = asset3.allocated_to.split('(')[0].trim();
-
+  console.log( asset1 , 'checkDetails')
       let obj = {
           ...asset1,
           ...asset2,
@@ -5697,18 +5697,17 @@ ReallocateAsset(e) {
         return item.status == 1
       });
     
-      _.each(this.manufacturerOptions,item=>{
      
-        item.value = item.label= item.manufacturer = item.name;
-        
-       
-       });
+       console.log(this.manufacturerOptions , 'checkMAnfacture')
       let indexCompany = _.findIndex(this.formArr1, { control_name: 'manufacturer' });
       console.log(indexCompany , 'indexCompan1')
       this.manufacturerOptions = data;
-    
+      _.each(this.manufacturerOptions,item=>{
+     
+        item.value = item.label= item.manufacturer = item.name;
+       });
       this.formArr1[indexCompany]['options'] = this.manufacturerOptions
-     console.log( this.formArr1[indexCompany]['options'] , 'asw')
+     console.log( this.formArr1[indexCompany]['options'] , 'asw',this.manufacturerOptions )
     }) 
     this.getMasterDropdown('location').then(data => {
       data = _.filter(data, item => {
