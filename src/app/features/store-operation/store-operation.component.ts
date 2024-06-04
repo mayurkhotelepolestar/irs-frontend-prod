@@ -43,6 +43,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   tabledata: any;
   tabledataAll: any;
   display: boolean;
+  manufactured : boolean;
   items1: any[];
   inputIsFocused: boolean = false;
   inputEmployeeIdFocused: boolean = false;
@@ -84,6 +85,7 @@ export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges
   isFilterApplied = false;
   progress: number;
   formArr1: any[];
+  formManufacture : any[];
   filteredSuggestions: Employee[] = [];
   filteredEmailIDSuggestions: Employee[] = [];
   filteredEmailSuggestions: Employee[] = [];
@@ -133,6 +135,7 @@ maxDate: Date;
   today: Date = new Date();
   companyOptions: any = [];
   employeeOptions: any = [];
+  manufacturerOptions: any = [];
   employeeId: any = [];
   vendorOptions: any = [];
   locationOptions: any = [];
@@ -156,6 +159,7 @@ maxDate: Date;
   @ViewChild("form16") form16;
   @ViewChild("form17") form17;
   @ViewChild("form18") form18;
+  @ViewChild("form19") form19;
   @ViewChild('myDialog', { static: false }) dialog: Dialog;
   @ViewChild("dropdownForm") dropdownForm;
   @ViewChild('fileInput') fileInputRef!: ElementRef<HTMLInputElement>
@@ -1032,46 +1036,8 @@ selectEmpID(id: string) {
         placeholder: "Manufacturer",
         control_name: "manufacturer",
         inputType: "single-select",
-        options: [
-          { label: "IBM", value: "IBM" },
-          { label: "HP", value: "HP" },
-          { label: "DELL", value: "DELL" },
-          { label: "Lenovo", value: "Lenovo" },
-          { label: "Kodak", value: "Kodak" },
-          { label: "HCL", value: "HCL" },
-          { label: "Canon", value: "Canon" },
-          { label: "DJ", value: "DJ" },
-          { label: "SAMSUNG", value: "SAMSUNG" },
-          { label: "Microsoft", value: "Microsoft" },
-          { label: "EPSON", value: "EPSON" },
-          { label: "Assemballed", value: "Assemballed" },
-          { label: "Essae", value: "Essae" },
-          { label: "Apple", value: "Apple" },
-          { label: "ALLIED", value: "ALLIED" },
-          { label: "CISCO", value: "CISCO" },
-          { label: "D-LINK", value: "D-LINK" },
-          { label: "NETGEAR", value: "NETGEAR" },
-          { label: "TP-LINK", value: "TP-LINK" },
-          { label: "3COM", value: "3COM" },
-          { label: "Autodesk", value: "Autodesk" },
-          { label: "BELKIN", value: "BELKIN" },
-          { label: "CSI America", value: "CSI America" },
-          { label: "DIGISOL", value: "DIGISOL" },
-          { label: "Fortinet FortiGate", value: "Fortinet FortiGate" },
-          { label: "Hanasis", value: "Hanasis" },
-          { label: "QNAP", value: "QNAP" },
-          { label: "Sonic", value: "Sonic" },
-          { label: "Sophos", value: "Sophos" },
-          { label: "SURECOM", value: "SURECOM" },
-          { label: "TENDA", value: "TENDA" },
-          { label: "Trimble", value: "Trimble" },
-          { label: "XY-XEL", value: "XY-XEL" },
-          { label: "ZYXEL", value: "ZYXEL" },
-          { label: "Chaos Enscape", value: "Chaos Enscape" },
-          { label: "Midas", value: "Midas" },
-          { label: "Rhinoceros", value: "Rhinoceros" },
-          { label: "Lumion", value: "Lumion" },
-          ] ,
+        options: [],
+         
         validations: [Validators.required],
         field_width: "col-md-3",
       },
@@ -1252,6 +1218,18 @@ selectEmpID(id: string) {
         field_width: "col-md-3",
       },
     ]),
+    (this.formManufacture = [
+      
+        {
+          label: "Manufacturer",
+          placeholder: "Name",
+          control_name: "name",
+          inputType: "input",
+          validations: [Validators.required, Validators.maxLength(100)],
+          field_width: "col-md-12",
+        }
+      
+    ]) ,
       (this.formArr2 = [
         {
           label: "Supplier Name",
@@ -3951,7 +3929,7 @@ selectEmpID(id: string) {
     });
   }
   downloadTemplate() {
-    const headers = ['Serial Number/Licence Number', 'Asset Type', 'Asset Name', 'Manufacturer', 'Model Number/Version', 'Processor/Printer', 'RAM', 'Hard Disk' , 'Key Config', 'Date of Purchase', 'Working Status', 'End of Life Date', 'Residue Value', 'Purchase Type', 'Insured By', 'Insured From', 'Insured To','Host Name' ,'Mac Address', 'Supplier Name', 'Warranty Type', 'AMC Vendor',  'AMC Expiry Date', 'Order ID', 'Allocated to', 'Employee ID', 'User email id', 'Company', 'Department', 'Allocation Type', 'Outsourced Resource', 'Allocated Since', 'Asset Location', 'Main Location', 'Sub Location'];
+    const headers = ['Serial Number/Licence Number', 'Asset Type', 'Asset Name', 'Manufacturer', 'Model Number/Version', 'Processor/Printer', 'RAM', 'Hard Disk' , 'Key Config', 'Date of Purchase', 'Working Status', 'End of Life Date', 'Residue Value', 'Purchase Type','Asset Category', 'Insured By', 'Insured From', 'Insured To','Host Name' ,'Mac Address', 'OS Details','Supplier Name', 'Warranty Type', 'AMC Vendor',  'AMC Expiry Date', 'Order ID', 'Allocated to', 'Employee ID', 'User email id', 'Company', 'Department', 'Allocation Type', 'Outsourced Resource', 'Allocated Since', 'Asset Location', 'Main Location', 'Sub Location'];
     const data = [[]];
     const worksheetName = 'Sheet1';
     const fileName = 'template.xlsx';
@@ -5151,6 +5129,38 @@ selectEmpID(id: string) {
     this.ReallocationForm = false ;
     this.view = false;
     this.editableAsset = false;
+    
+  }
+  onCancelManufactured(e){
+    this.manufactured = false
+  }
+  addManufacture(e){
+   this.manufactured = true;
+  }
+  addManufactureData(event) {
+    if (this.form19 && this.form19.newForm && this.form19.newForm.valid) {
+      let obj = this.form19.newForm && this.form19.newForm.value;
+      obj['masterType'] = 'manufacturer'
+      this.apihitting = true;
+      this.form.isFormInvalid = false;
+      this.globalService.postRequest('master/create', obj).subscribe(
+        (res: any) => {
+          if (res && res.sc == 1) {
+            this.toaster.showToaster('success', 'Manufacturer Added Successfully')
+            this.manufactured = false;
+            this.apihitting = false;
+            this.addNewAsset(event);
+            // this.getMasterData(this.master)
+          }
+        },
+        (err: any) => {
+          this.apihitting = false
+        }
+      )
+    }
+    else {
+      this.form19.isFormInvalid = true;
+    }
   }
   Deallocate(e) {
 
@@ -5681,6 +5691,24 @@ ReallocateAsset(e) {
        });
       this.formArr2[indexCompany]['options'] = this.vendorOptions
      console.log( this.formArr2[indexCompany]['options'] , 'asw')
+    }) 
+    this.getMasterDropdown('manufacturer').then(data => {
+      data = _.filter(data, item => {
+        return item.status == 1
+      });
+    
+      _.each(this.manufacturerOptions,item=>{
+     
+        item.value = item.label= item.manufacturer = item.name;
+        
+       
+       });
+      let indexCompany = _.findIndex(this.formArr1, { control_name: 'manufacturer' });
+      console.log(indexCompany , 'indexCompan1')
+      this.manufacturerOptions = data;
+    
+      this.formArr1[indexCompany]['options'] = this.manufacturerOptions
+     console.log( this.formArr1[indexCompany]['options'] , 'asw')
     }) 
     this.getMasterDropdown('location').then(data => {
       data = _.filter(data, item => {

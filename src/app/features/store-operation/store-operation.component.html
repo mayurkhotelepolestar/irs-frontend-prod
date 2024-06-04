@@ -406,8 +406,11 @@
     [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
     <div #myDialog class="dialog-content">
     <p-fieldset  legend="Assets Details" >
+      <app-button style="margin-left: 1020px !important; margin-bottom: -60px !important; " [btnLabel]="'+ Manufacturer'" (click)="addManufacture($event)" ></app-button> 
         <app-dynamic-form #form [formField]="formArr1" class="form-dynamic">
+
         </app-dynamic-form>
+
       </p-fieldset>
        <p-fieldset legend="Supplier Related Details">
         <app-dynamic-form #form1 [formField]="formArr2" class="form-dynamic" (onElementFocus) = onClickEvent($event)  >
@@ -460,6 +463,21 @@
 
     <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
     </p>
+  
+</p-dialog>
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="manufactured" *ngIf="manufactured" [positionTop]="90" [header]="'Add Manufacturer'" [maximizable]="true" [modal]="true" [responsive]="true"
+    [style]="{width: '340px', minWidth: '20px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
+ 
+ 
+        <app-dynamic-form #form19 [formField]="formManufacture" class="form-dynamic" >
+        </app-dynamic-form>
+      
+   
+   
+    <app-button class="form-btn" style="margin-left: 450px !important; margin-top: -100px !important;" [btnLabel]="'Add'" (click)="addManufactureData($event)" ></app-button> 
+
+    <button class="cancel-btn" style="margin-left:5px" type="button" (click)="onCancelManufactured($event)">Cancel</button>
+    
   
 </p-dialog>
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="deallocation" *ngIf="deallocation" [positionTop]="90" [header]="'DeAllocate Asset'" [maximizable]="true" [modal]="true" [responsive]="true"
