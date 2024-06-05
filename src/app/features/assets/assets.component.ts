@@ -537,15 +537,29 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
       {
-        label: "Audit Asset",
-        columnKeyLabel: "is_audited",
+        label: "Audit Response",
+        columnKeyLabel: "audit_response",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
       },
       {
-        label: "Audited Date",
+        label: "Audit Date",
         columnKeyLabel: "audit_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Email Triggered",
+        columnKeyLabel: "email_triggered",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Email Trigger Date",
+        columnKeyLabel: "trigger_date",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
@@ -2661,12 +2675,12 @@ export class AssetsComponent implements OnInit {
               console.log(response.result.asset_id, "art");
               _.each(response.result, (item) => {
               // Assuming 'item' is a property of your component or service
-if (item.is_audited === 1) {
-  item.is_audited = 'Yes';
-} else if (item.is_audited === 0) {
-  item.is_audited = 'No';
+if (item.audit_response === 1) {
+  item.audit_response = 'Yes';
+} else if (item.audit_response === 2) {
+  item.audit_response = 'No';
 } else {
-  item.is_audited = 'Not audited';
+  item.audit_response = 'Not audited';
 }
 
                 item["working_status"] = item.working_status;
