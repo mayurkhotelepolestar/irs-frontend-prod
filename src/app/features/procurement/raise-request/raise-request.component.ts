@@ -228,7 +228,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     {
       label: "Designation/Department",
       placeholder: "Department",
-      control_name: "department",
+      control_name: "recruit_department",
       inputType: "input",
       validations: [Validators.required],
       field_width: "col-md-3",
@@ -1283,7 +1283,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 if ( response.result[2][0].category_name === "New Recruit" ) {
                  this.raisedByRecruitData.push(response.result[2][0].new_joiners_name);
                  this.raisedByRecruitData.push(response.result[2][0].new_joiner_company_name);
-                 this.raisedByRecruitData.push(response.result[2][0].department);
+                 this.raisedByRecruitData.push(response.result[2][0].recruit_department);
                  this.raisedByRecruitData.push(response.result[2][0].joining_date);
                 
                 }
@@ -4439,7 +4439,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             ].hideField = false;
             this.formFieldDropdownArray[
               _.findIndex(this.formFieldDropdownArray, {
-                control_name: "department",
+                control_name: "recruit_department",
               })
             ].hideField = false;
             this.getMasterDropdown('company').then(data => {
@@ -4460,7 +4460,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             this.dropdownForm.newForm.controls["new_joiners_name"].enable();
             this.dropdownForm.newForm.controls["joining_date"].enable();
             this.dropdownForm.newForm.controls["new_joiner_company"].enable();
-            this.dropdownForm.newForm.controls["department"].enable();
+            this.dropdownForm.newForm.controls["recruit_department"].enable();
           } else {
             this.dropdownForm.newForm.controls[
               "sub_category"
@@ -4491,13 +4491,13 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             ].hideField = true;
             this.formFieldDropdownArray[
               _.findIndex(this.formFieldDropdownArray, {
-                control_name: "department",
+                control_name: "recruit_department",
               })
             ].hideField = true;
             this.dropdownForm.newForm.controls["new_joiners_name"].disable();
             this.dropdownForm.newForm.controls["joining_date"].disable();
             this.dropdownForm.newForm.controls["new_joiner_company"].disable();
-            this.dropdownForm.newForm.controls["department"].disable();
+            this.dropdownForm.newForm.controls["recruit_department"].disable();
             this.dropdownForm.newForm.controls["sub_category"].setValidators([
               Validators.required,
             ]);
@@ -5656,8 +5656,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         this.dropdownForm.newForm.controls["new_joiner_company"].value
       );
       formData.append(
-        "department",
-        this.dropdownForm.newForm.controls["department"].value
+        "recruit_department",
+        this.dropdownForm.newForm.controls["recruit_department"].value
       );
       formData.append(
         "new_joiners_name",
