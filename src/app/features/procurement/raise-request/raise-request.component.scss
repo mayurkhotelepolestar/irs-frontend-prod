@@ -38,7 +38,7 @@
     top: 0;
     width: 180px;
   }
-  .newRecruitTable thead tr th {
+ ::ng-deep .newRecruitTable thead tr th {
     background: #007ed6;
     color: #fff;
     border: 1px solid #54a3da;
@@ -51,6 +51,25 @@
     margin-left: 60px;
   }
   .newRecruitTable td {
+    border: 1px solid #d8d3d3;
+    font-size: 11px;
+    color: #333 !important;
+    text-align: center;
+    padding: 2px 16px;
+  }
+  .newLicenseTable thead tr th {
+    background: #007ed6;
+    color: #fff;
+    border: 1px solid #54a3da;
+    text-align: center;
+    font-size: 11px;
+    padding: 3px 8px;
+    position: sticky;
+    top: 0;
+    width: 280px;
+    margin-left: 60px;
+  }
+  .newLicenseTable td {
     border: 1px solid #d8d3d3;
     font-size: 11px;
     color: #333 !important;

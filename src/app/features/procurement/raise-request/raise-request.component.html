@@ -158,7 +158,29 @@
         </tbody>
     </table> 
     </div>
-  
+    <div  *ngIf="raisedByLicenseData.length && !isUserApproval" style="height: auto; overflow: inherit;">
+      <div class="custom-table-scroll tiopkl">
+      <table class="newLicenseTable" *ngIf="raisedByLicenseData.length;">
+          <thead>
+              <tr>
+                  <th *ngFor="let item of raisedByLicense;">
+                      {{item}}
+                  </th>
+                  
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td *ngFor="let itemdata of raisedByLicenseData">    
+                      
+                      {{itemdata}}
+            
+                  </td>
+              </tr>              
+          </tbody>
+      </table>    
+    </div>
+    </div>
     <div class="row">
         <!-- <div class="col-md-8"> -->
          <div [ngClass]="attachmentFiles.length?'col-md-8':'col-md-12'">
@@ -395,6 +417,7 @@
         </table>    
       </div>
       </div>
+     
       <div class="col-md-4" *ngIf="attachmentFiles.length">
             
         <div class="card-element expanded-element">
