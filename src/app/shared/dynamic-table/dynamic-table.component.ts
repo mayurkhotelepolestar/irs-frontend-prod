@@ -172,7 +172,7 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
   @Input('isLazyLoadData') isLazyLoadData = false;
   @Input('totalRecords') totalRecords: number;
   @Input('isMultipleSelect') isMultipleSelect = false;
-  
+  @Input('isBulkSelect') isBulkSelect = false;
   @Input('actionHeaderLabel') actionHeaderLabel :any;
 
   // @Input('isMassUpdate') isMassUpdate = false;
@@ -404,7 +404,7 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
       if (this.isVariableHeight)
         this.frozenWidth = '0px';
       else
-        this.frozenWidth = ((this.actionOptions && this.actionOptions.length) || this.isRowWiseActionOptions) ? this.isMultipleSelect ? '12em' : '7em' : this.isMultipleSelect ? '5em' : '0px';
+        this.frozenWidth = ((this.actionOptions && this.actionOptions.length) || this.isRowWiseActionOptions) ? (this.isMultipleSelect || this.isBulkSelect)  ? '12em' : '7em' : (this.isMultipleSelect || this.isBulkSelect) ? '5em' : '0px';
       this.initializeJQuery();
     }
 
@@ -599,7 +599,7 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
   changeColspan() {
     this.colspanValue = this.columns && this.columns.length;
     // if (this.isMassUpdate) { this.colspanValue = this.colspanValue + 1; }
-    if (this.isMultipleSelect) { this.colspanValue = this.colspanValue + 1; }
+    if (this.isMultipleSelect || this.isBulkSelect) { this.colspanValue = this.colspanValue + 1; }
     
     if (this.actionOptions && this.actionOptions.length && this.data && this.data.length) { this.colspanValue = this.colspanValue + 1; }
     // if(this.showSerial){

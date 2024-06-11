@@ -158,7 +158,7 @@
         </tbody>
     </table> 
     </div>
-    <div  *ngIf="raisedByLicenseData.length && !isUserApproval" style="height: auto; overflow: inherit;">
+    <div  *ngIf="raisedByLicenseData.length && !isUserApproval" class="approvalTable">
       <div class="custom-table-scroll tiopkl">
       <table class="newLicenseTable" *ngIf="raisedByLicenseData.length;">
           <thead>
@@ -1462,7 +1462,7 @@
     </div>
   </div>
     <div class="col-md-2 add-btn-sc" *ngIf="hideAddBtn && !editRaisedRequest">
-      <button (click)="requestRaised=false;typeRaiseRequest=0; dropdownForm.newForm.controls['category'].enable(); dropdownForm.newForm.controls['location'].enable(); dropdownForm.newForm.reset();hideAddBtn= !hideAddBtn;"  type="button" class="cancel-btn dynamic-button" style="padding: 8px 15px;">
+      <button (click)="onDeleteClick()"  type="button" class="cancel-btn dynamic-button" style="padding: 8px 15px;">
         <i class="fas fa-sync" style="margin-right: 5px; font-size: 12px;"></i>
         <span>Reset</span>
       </button>

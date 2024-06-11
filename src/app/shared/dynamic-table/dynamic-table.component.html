@@ -7,7 +7,7 @@
       [reorderableColumns]="true" [scrollable]="true" [frozenWidth]="frozenWidth"
       [globalFilterFields]="selectedColumnVisibility" [scrollHeight]="scrollHeight || 'calc(100vh - 290px)'"
       columnResizeMode="expand" stateStorage="local" [stateKey]="stateKey" (onRowSelect)="onRowSelect($event)" (onRowUnselect)="onRowUnselect($event)"
-      [ngClass]="{'makeScroll': !(actionOptions && actionOptions.length) && !isRowWiseActionOptions && !isMultipleSelect}"
+      [ngClass]="{'makeScroll': !(actionOptions && actionOptions.length) && !isRowWiseActionOptions && !isMultipleSelect && !isBulkSelect}"
       (onColResize)="onColumnResize($event)">
 
       <!-- <div *ngIf="!isVariableHeight"> -->
@@ -211,10 +211,12 @@
             <tr>
               <th *ngIf="((actionOptions && actionOptions.length) || isRowWiseActionOptions) && !isVariableHeight"
                 style="height: 34px !important;width: 7em;min-width: 7em;">{{actionHeaderLabel?actionHeaderLabel:'Action'}}</th>
-              <th style="width: 4em; height: 34px;" *ngIf="isMultipleSelect">
+              <th style="width: 4em; height: 34px;" *ngIf="isMultipleSelect ">
+                <!-- <p-tableHeaderCheckbox></p-tableHeaderCheckbox> -->
+              </th>
+              <th style="width: 4em; height: 34px;" *ngIf="isBulkSelect ">
                 <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
               </th>
-              
              
             </tr>
             <tr *ngIf="isFilterRow" >
@@ -254,7 +256,10 @@
                 </div>
               </td>
               <td *ngIf="isMultipleSelect" style="width: 41px;">
-                <p-tableCheckbox *ngIf="   (rowData.approvar_level_id== 7 || rowData.approvar_level_id== 8 || rowData.approvar_level_id== 9  || rowData.allocated_to)" [value]="rowData"  ></p-tableCheckbox>
+                <p-tableCheckbox *ngIf="   (rowData.approvar_level_id== 7 || rowData.approvar_level_id== 8 || rowData.approvar_level_id== 9  )" [value]="rowData"  ></p-tableCheckbox>
+              </td>
+              <td *ngIf="isBulkSelect" style="width: 41px;">
+                <p-tableCheckbox *ngIf="   ( rowData.allocated_to )" [value]="rowData"  ></p-tableCheckbox>
               </td>
             </tr>
             

@@ -50,6 +50,7 @@ export class AssetsComponent implements OnInit {
   invoiceFilePath: string;
   invoiceFileName: string;
   isMultipleSelect: boolean = true;
+  isBulkSelect: boolean = true;
   tabIndex: number = 0;
   collapsed = false;
   items: MenuItem[];
