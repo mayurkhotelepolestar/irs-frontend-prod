@@ -9,7 +9,7 @@ import { compareValidators } from 'src/app/shared/dynamic-form/interface/form-fi
 import { ToasterService } from '../services/toaster/toaster.service';
 import { BehaviorSubject } from 'rxjs';
 import { SessionManagementService } from '../services/session-management/session-management.service';
-const jwt_decode = require('jwt-decode');
+//const jwt_decode = require('jwt-decode');
 
 declare var $:any;
 
@@ -69,7 +69,7 @@ export class LayoutComponent implements OnInit, AfterViewInit{
     else
     this.isDesktop = true;
     this.settoggle();
-    this.setupTokenValidation();
+    //this.setupTokenValidation();
   }
 
   ngAfterViewInit(){
@@ -419,26 +419,26 @@ totalAmountBUBreakups(){
   else
   return this.toaster.showToaster('error','No amount breakup available')
 }
-  setupTokenValidation() {
-    setInterval(() => {
-      this.validateToken();
-    }, 30000); // 30000 ms = 30 seconds
-  }
+  // setupTokenValidation() {
+  //   setInterval(() => {
+  //     this.validateToken();
+  //   }, 30000); // 30000 ms = 30 seconds
+  // }
 
   // Method to validate the token
-  validateToken() {
-    const token = this.cookieService.get('authToken');
-    if (token) {
-      const decodedToken: any = jwt_decode(token); // Correctly using jwt_decode
-      console.log(decodedToken , 'tokenValue')
-      const expirationTime = decodedToken.exp * 1000; // Convert to milliseconds
-      const currentTime = new Date().getTime();
+  // validateToken() {
+  //   const token = this.cookieService.get('authToken');
+  //   if (token) {
+  //     const decodedToken: any = jwt_decode(token); // Correctly using jwt_decode
+  //     console.log(decodedToken , 'tokenValue')
+  //     const expirationTime = decodedToken.exp * 1000; // Convert to milliseconds
+  //     const currentTime = new Date().getTime();
 
-      if (currentTime > expirationTime) {
-        this.logout(event);
-      }
-    } else {
-      // this.logout();
-    }
-  }
+  //     if (currentTime > expirationTime) {
+  //       this.logout(event);
+  //     }
+  //   } else {
+  //     // this.logout();
+  //   }
+  // }
 }
