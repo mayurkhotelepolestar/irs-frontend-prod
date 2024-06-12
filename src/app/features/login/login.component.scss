@@ -1,3 +1,5 @@
+
+
 ::ng-deep .Content{
     height: 36px;
     width: 775px;
@@ -8,6 +10,11 @@
 }
 .textmarkquee{
     color: #ffffff;
+}
+.custom-size {
+    width: 380px;
+    height: 320px; /* Adjust this value as needed */
+    object-fit: cover; /* This ensures the image covers the whole area */
 }
 ::ng-deep .buttonnew{
     background-color: #FF7D33;
@@ -58,8 +65,13 @@
     
     .logo img {
         display: block;
+        width: 10px;
+
     }
-    
+    .logo{
+      
+
+    }
     .login-right-panel{
        border-radius: 0px;
        height: auto;
