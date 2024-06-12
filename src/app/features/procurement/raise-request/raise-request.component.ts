@@ -54,8 +54,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild("form") form: any;
   raisedByUserHeader: any = [];
   raisedByRecruit: any = [];
+  raisedByLicense: any = [];
   raisedByUserData: any = [];
   raisedByRecruitData: any = [];
+  raisedByLicenseData: any = [];
   stationaryTableHeader: any = [];
   firstTimeEntry: boolean = true;
   stationaryTableData: any = [];
@@ -221,17 +223,17 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       placeholder: "New Joiners Name",
       control_name: "new_joiners_name",
       inputType: "input",
-      validations: [Validators.required],
-      field_width: "col-md-4",
+      validations: [],
+      field_width: "col-md-3",
       hideField: true,
     },
     {
-      label: "Date of Joining",
-      placeholder: "Date of Joining ",
-      control_name: "joining_date",
-      inputType: "datepicker",
-      validations: [Validators.required],
-      field_width: "col-md-4",
+      label: "Designation/Department",
+      placeholder: "Department",
+      control_name: "recruit_department",
+      inputType: "input",
+      validations: [],
+      field_width: "col-md-3",
       hideField: true,
     },
     {
@@ -240,10 +242,40 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       control_name: 'new_joiner_company',
       inputType: 'single-select',
       options : [] ,
-      validations: [Validators.required],
+      validations: [],
+      field_width: 'col-md-3',
+      hideField: true,
+    },
+    {
+      label: 'Project',
+      placeholder: 'Project',
+      control_name: 'license_project',
+      inputType: 'single-select',
+      options : [] ,
+       validations: [],
       field_width: 'col-md-4',
       hideField: true,
-    }
+    },
+    {
+      label: 'Company',
+      placeholder: 'Company',
+      control_name: 'license_company',
+      inputType: 'single-select',
+      options : [] ,
+      validations: [],
+      field_width: 'col-md-4',
+      hideField: true,
+    },
+    {
+      label: "Date of Joining",
+      placeholder: "Date of Joining ",
+      control_name: "joining_date",
+      inputType: "datepicker",
+      validations: [],
+      field_width: "col-md-3",
+      hideField: true,
+    },
+    
   ];
   standardReason: any;
   standardReasonRequired: boolean;
@@ -1206,6 +1238,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     this.approverTableData = [];
     this.raisedByUserData = [];
     this.raisedByRecruitData = [];
+    this.raisedByLicenseData = [];
     this.tableData = [];
     this.apiData = [];
     this.displayItemVendor = false;
@@ -1228,6 +1261,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                     "Requested on",
                     "Delivery location",
                   ];
+                  this.raisedByLicense = [
+                    "Project",
+                    "Company"
+                   ]
                 }
                 else if (response.result[2][0].category_name === "New Recruit") {
                   this.raisedByUserHeader = [
@@ -1242,8 +1279,10 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   this.raisedByRecruit = [
                     "New Joiner Name",
                     "Company",
-                    "Joining Date",
-                  ]
+                    "Designation/Department",
+                    "Joining Date"
+                    ]
+                
                 }
                 else 
                   this.raisedByUserHeader = [
@@ -1271,9 +1310,16 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 if ( response.result[2][0].category_name === "New Recruit" ) {
                  this.raisedByRecruitData.push(response.result[2][0].new_joiners_name);
                  this.raisedByRecruitData.push(response.result[2][0].new_joiner_company_name);
+                 this.raisedByRecruitData.push(response.result[2][0].recruit_department);
                  this.raisedByRecruitData.push(response.result[2][0].joining_date);
                 
                 }
+                if ( response.result[2][0].category_name === "License" ) {
+                  this.raisedByLicenseData.push(response.result[2][0].license_company);
+                  this.raisedByLicenseData.push(response.result[2][0].license_project);
+                  
+                 }
+                 console.log(this.raisedByLicenseData , 'checkLicenseData')
                 if (this.viewType != 1)
                   this.raisedByUserData.push(
                     response.result[2][0].category_name
@@ -4401,9 +4447,23 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             this.dropdownForm.newForm.controls["bu_id"].setValidators([
               Validators.required,
             ]);
+            this.dropdownForm.newForm.controls["new_joiners_name"].setValidators([
+              Validators.required,
+            ]);
+            this.dropdownForm.newForm.controls["joining_date"].setValidators([
+              Validators.required,
+            ]);
+            this.dropdownForm.newForm.controls["new_joiner_company"].setValidators([
+              Validators.required,
+            ]);
+            this.dropdownForm.newForm.controls["recruit_department"].setValidators([
+              Validators.required,
+            ]);
             this.dropdownForm.newForm.controls[
               "bu_id"
             ].updateValueAndValidity();
+            this.dropdownForm.newForm.controls["license_company"].clearValidators();
+            this.dropdownForm.newForm.controls["license_project"].clearValidators();
             this.formFieldDropdownArray[
               _.findIndex(this.formFieldDropdownArray, {
                 control_name: "bu_id",
@@ -4424,6 +4484,21 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 control_name: "new_joiner_company",
               })
             ].hideField = false;
+            this.formFieldDropdownArray[
+              _.findIndex(this.formFieldDropdownArray, {
+                control_name: "recruit_department",
+              })
+            ].hideField = false;
+            this.formFieldDropdownArray[
+              _.findIndex(this.formFieldDropdownArray, {
+                control_name: "license_project",
+              })
+            ].hideField = true;
+            this.formFieldDropdownArray[
+              _.findIndex(this.formFieldDropdownArray, {
+                control_name: "license_company",
+              })
+            ].hideField = true;
             this.getMasterDropdown('company').then(data => {
               data = _.filter(data, item => {
                 return item.status == 1
@@ -4442,7 +4517,128 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             this.dropdownForm.newForm.controls["new_joiners_name"].enable();
             this.dropdownForm.newForm.controls["joining_date"].enable();
             this.dropdownForm.newForm.controls["new_joiner_company"].enable();
-          } else {
+            this.dropdownForm.newForm.controls["recruit_department"].enable();
+          }
+          // else if  (categorySel == "License") {
+          //   this.dropdownForm.newForm.controls[
+          //     "sub_category"
+          //   ].clearValidators();
+          //   this.dropdownForm.newForm.controls[
+          //     "sub_category"
+          //   ].updateValueAndValidity();
+          //   this.dropdownForm.newForm.controls["license_company"].setValidators([
+          //     Validators.required,
+          //   ]);
+          //   this.dropdownForm.newForm.controls["license_project"].setValidators([
+          //     Validators.required,
+          //   ]);
+          //   this.formFieldDropdownArray[
+          //     _.findIndex(this.formFieldDropdownArray, {
+          //       control_name: "bu_id",
+          //     })
+          //   ].hideField = true;
+          //   this.formFieldDropdownArray[
+          //     _.findIndex(this.formFieldDropdownArray, {
+          //       control_name: "new_joiners_name",
+          //     })
+          //   ].hideField = true;
+          //   this.formFieldDropdownArray[
+          //     _.findIndex(this.formFieldDropdownArray, {
+          //       control_name: "joining_date",
+          //     })
+          //   ].hideField = true;
+          //   this.formFieldDropdownArray[
+          //     _.findIndex(this.formFieldDropdownArray, {
+          //       control_name: "new_joiner_company",
+          //     })
+          //   ].hideField = true;
+          //   this.formFieldDropdownArray[
+          //     _.findIndex(this.formFieldDropdownArray, {
+          //       control_name: "recruit_department",
+          //     })
+          //   ].hideField = true;
+          //   this.formFieldDropdownArray[
+          //     _.findIndex(this.formFieldDropdownArray, {
+          //       control_name: "license_project",
+          //     })
+          //   ].hideField = false;
+          //   this.formFieldDropdownArray[
+          //     _.findIndex(this.formFieldDropdownArray, {
+          //       control_name: "license_company",
+          //     })
+          //   ].hideField = false;
+          //   this.dropdownForm.newForm.controls[
+          //     "new_joiners_name"
+          //   ].clearValidators();
+          //   this.dropdownForm.newForm.controls[
+          //     "joining_date"
+          //   ].clearValidators();
+          //   this.dropdownForm.newForm.controls[
+          //     "new_joiner_company"
+          //   ].clearValidators();
+          //   this.dropdownForm.newForm.controls[
+          //     "recruit_department"
+          //   ].clearValidators();
+          //   this.getMasterDropdown('company').then(data => {
+          //     data = _.filter(data, item => {
+          //       return item.status == 1
+          //     });
+          //     console.log(data , 'dataCheckcompany')
+          //     let options = JSON.parse(JSON.stringify(data));
+          //     // console.log(this.companyOptions, 'company')
+          //     let indexCompany = _.findIndex(this.formFieldDropdownArray, { control_name: 'licence_company' });
+          //     this.formFieldDropdownArray[
+          //       _.findIndex(this.formFieldDropdownArray, {
+          //         control_name: "license_company",
+          //       })
+          //     ].options = options;
+          //   })
+          //   this.getMasterDropdown('project').then(data => {
+          //     data = _.filter(data, item => {
+          //       return item.status == 1
+          //     });
+          //     console.log(data , 'dataCheckcompany')
+          //     let options = JSON.parse(JSON.stringify(data));
+          //     // console.log(this.companyOptions, 'company')
+          //     let indexCompany = _.findIndex(this.formFieldDropdownArray, { control_name: 'license_project' });
+          //     this.formFieldDropdownArray[
+          //       _.findIndex(this.formFieldDropdownArray, {
+          //         control_name: "license_project",
+          //       })
+          //     ].options = options;
+          //   })
+          //   this.dropdownForm.newForm.controls["new_joiners_name"].disable();
+          //   this.dropdownForm.newForm.controls["joining_date"].disable();
+          //   this.dropdownForm.newForm.controls["new_joiner_company"].disable();
+          //   this.dropdownForm.newForm.controls["recruit_department"].disable();
+          //   this.dropdownForm.newForm.controls["sub_category"].setValidators([
+          //     Validators.required,
+          //   ]);
+          //   this.dropdownForm.newForm.controls[
+          //     "sub_category"
+          //   ].updateValueAndValidity();
+
+          //   this.formFieldDropdownArray[
+          //     _.findIndex(this.formFieldDropdownArray, {
+          //       control_name: "sub_category",
+          //     })
+          //   ].hideField = false;
+
+          //   this.getDropdownData("sub_category", val);
+          //   this.dropdownForm.newForm.controls["sub_category"].enable();
+          // }
+          
+          else {
+            
+            this.dropdownForm.newForm.controls["license_project"].clearValidators();
+            this.dropdownForm.newForm.controls[
+              "license_project"
+            ].updateValueAndValidity();
+            this.dropdownForm.newForm.controls["license_company"].clearValidators();
+            this.dropdownForm.newForm.controls[
+              "license_company"
+            ].updateValueAndValidity();
+
             this.dropdownForm.newForm.controls[
               "sub_category"
             ].clearValidators();
@@ -4467,13 +4663,76 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             ].hideField = true;
             this.formFieldDropdownArray[
               _.findIndex(this.formFieldDropdownArray, {
+                control_name: "license_project",
+              })
+            ].hideField = true;
+            this.formFieldDropdownArray[
+              _.findIndex(this.formFieldDropdownArray, {
+                control_name: "license_company",
+              })
+            ].hideField = true;
+           
+            this.formFieldDropdownArray[
+              _.findIndex(this.formFieldDropdownArray, {
                 control_name: "new_joiner_company",
               })
             ].hideField = true;
-         
+            this.formFieldDropdownArray[
+              _.findIndex(this.formFieldDropdownArray, {
+                control_name: "recruit_department",
+              })
+            ].hideField = true;
+            if(categorySel == "License"){
+              console.log('checkLicense')
+              this.formFieldDropdownArray[
+                _.findIndex(this.formFieldDropdownArray, {
+                  control_name: "license_company",
+                })
+              ].hideField = false;
+              this.formFieldDropdownArray[
+                _.findIndex(this.formFieldDropdownArray, {
+                  control_name: "license_project",
+                })
+              ].hideField = false;
+              this.dropdownForm.newForm.controls["license_project"].setValidators([Validators.required]);
+              this.dropdownForm.newForm.controls["license_company"].setValidators([Validators.required]);
+              this.dropdownForm.newForm.controls["license_project"].enable();
+              this.dropdownForm.newForm.controls["license_company"].enable();
+              this.getMasterDropdown('company').then(data => {
+                data = _.filter(data, item => {
+                  return item.status == 1
+                });
+                console.log(data , 'dataCheckcompany')
+                let options = JSON.parse(JSON.stringify(data));
+                // console.log(this.companyOptions, 'company')
+                let indexCompany = _.findIndex(this.formFieldDropdownArray, { control_name: 'licence_company' });
+                this.formFieldDropdownArray[
+                  _.findIndex(this.formFieldDropdownArray, {
+                    control_name: "license_company",
+                  })
+                ].options = options;
+              })
+              this.getMasterDropdown('project').then(data => {
+                data = _.filter(data, item => {
+                  return item.status == 1
+                });
+                console.log(data , 'dataCheckcompany')
+                let options = JSON.parse(JSON.stringify(data));
+                // console.log(this.companyOptions, 'company')
+                let indexCompany = _.findIndex(this.formFieldDropdownArray, { control_name: 'license_project' });
+                this.formFieldDropdownArray[
+                  _.findIndex(this.formFieldDropdownArray, {
+                    control_name: "license_project",
+                  })
+                ].options = options;
+              })
+
+            }
+       
             this.dropdownForm.newForm.controls["new_joiners_name"].disable();
             this.dropdownForm.newForm.controls["joining_date"].disable();
             this.dropdownForm.newForm.controls["new_joiner_company"].disable();
+            this.dropdownForm.newForm.controls["recruit_department"].disable();
             this.dropdownForm.newForm.controls["sub_category"].setValidators([
               Validators.required,
             ]);
@@ -4489,6 +4748,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
             this.getDropdownData("sub_category", val);
             this.dropdownForm.newForm.controls["sub_category"].enable();
+            console.log(this.dropdownForm.newForm.controls , 'Mayur123')
           }
         } else {
           this.formFieldDropdownArray[
@@ -5363,7 +5623,63 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       }
     }
   }
+ onDeleteClick() {
+  this.requestRaised=false;
+  this.typeRaiseRequest=0; 
+  this.dropdownForm.newForm.controls['category'].enable();
+   this.dropdownForm.newForm.controls['location'].enable(); 
+   this.dropdownForm.newForm.reset();
+    this.hideAddBtn= !this.hideAddBtn;
+    this.formFieldDropdownArray[
+      _.findIndex(this.formFieldDropdownArray, {
+        control_name: "bu_id",
+      })
+    ].hideField = true;
+    this.formFieldDropdownArray[
+      _.findIndex(this.formFieldDropdownArray, {
+        control_name: "new_joiners_name",
+      })
+    ].hideField = true;
+    this.formFieldDropdownArray[
+      _.findIndex(this.formFieldDropdownArray, {
+        control_name: "joining_date",
+      })
+    ].hideField = true;
+    this.formFieldDropdownArray[
+      _.findIndex(this.formFieldDropdownArray, {
+        control_name: "new_joiner_company",
+      })
+    ].hideField = true;
+    this.formFieldDropdownArray[
+      _.findIndex(this.formFieldDropdownArray, {
+        control_name: "recruit_department",
+      })
+    ].hideField = true;
+    this.formFieldDropdownArray[
+      _.findIndex(this.formFieldDropdownArray, {
+        control_name: "license_project",
+      })
+    ].hideField = true;
+    this.formFieldDropdownArray[
+      _.findIndex(this.formFieldDropdownArray, {
+        control_name: "license_company",
+      })
+    ].hideField = true;
+    this.dropdownForm.newForm.controls["sub_category"].setValidators([
+      Validators.required,
+    ]);
+    this.dropdownForm.newForm.controls[
+      "sub_category"
+    ].updateValueAndValidity();
 
+    this.formFieldDropdownArray[
+      _.findIndex(this.formFieldDropdownArray, {
+        control_name: "sub_category",
+      })
+    ].hideField = false;
+    this.dropdownForm.newForm.controls["sub_category"].enable();
+    
+ }
   deleteItem(i) {
     this.tableData.splice(i, 1);
     this.apiData.splice(i, 1);
@@ -5380,9 +5696,23 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       this.maxHeaderLevel = false;
       this.dropdownForm.newForm.controls["category"].enable();
       this.dropdownForm.newForm.controls["location"].enable();
+      this.formFieldDropdownArray[
+        _.findIndex(this.formFieldDropdownArray, {
+          control_name: "license_project",
+        })
+      ].hideField = true;
+      this.formFieldDropdownArray[
+        _.findIndex(this.formFieldDropdownArray, {
+          control_name: "license_company",
+        })
+      ].hideField = true;
       this.dropdownForm.newForm.reset();
+      this.dropdownForm.newForm.controls["license_company"].clearValidators();
+      this.dropdownForm.newForm.controls["license_project"].clearValidators();
       this.requestRaised = false;
+
     }
+    console.log('Form values after reset:', this.dropdownForm.newForm.value);
     let obj = {
       data : this.apiData,
       type : this.typeRaiseRequest ? this.typeRaiseRequest : 2,
@@ -5632,15 +5962,29 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         this.dropdownForm.newForm.controls["new_joiner_company"].value
       );
       formData.append(
+        "recruit_department",
+        this.dropdownForm.newForm.controls["recruit_department"].value
+      );
+      formData.append(
         "new_joiners_name",
         this.dropdownForm.newForm.controls["new_joiners_name"].value
       );
+     
       formData.append(
         "joining_date",
         this.dropdownForm.newForm.controls["joining_date"].value
       );
     }
-
+   else if (this.typeRaiseRequest ==1 && categorySel == "License") {
+    formData.append(
+      "license_company",
+      this.dropdownForm.newForm.controls["license_company"].value
+    );
+    formData.append(
+      "license_project",
+      this.dropdownForm.newForm.controls["license_project"].value
+    );
+   }
     formData.append("description", this.employeeNames);
     formData.append("type", this.typeRaiseRequest ? this.typeRaiseRequest : 2);
     formData.append("reason", this.reasonOfRequest);
@@ -5802,3 +6146,12 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.headerSub) this.headerSub.unsubscribe();
   }
 }
+
+
+
+
+
+
+
+  
+
