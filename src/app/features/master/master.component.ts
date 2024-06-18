@@ -678,6 +678,23 @@ export class MasterComponent implements OnInit {
         field_width: 'col-md-6',
       },
       {
+        label: 'Infra Category',
+        placeholder: 'Infra Category',
+        control_name: 'infra_category',
+        inputType: 'single-select',
+        options: [
+          { label: "Device", value: "Device" },
+        { label: "License", value: "License" },
+        { label: "New Recruit", value: "New Recruit" },
+        { label: "Infra", value: "Infra" },
+        { label: "Cartridges", value: "Cartridges" },
+        { label: "Stationary", value: "Stationary" },
+        { label: "Special Approval", value: "Special Approval" },
+        ],
+        validations: [Validators.required],
+        field_width: 'col-md-6'
+      },
+      {
         label: 'Vendor 1',
         placeholder: 'Vendor 1',
         control_name: 'vendor1',
@@ -1037,6 +1054,7 @@ export class MasterComponent implements OnInit {
               this.infraFromArr[_.findIndex(this.infraFromArr, { control_name: 'vendor1' })].options = options;
               this.infraFromArr[_.findIndex(this.infraFromArr, { control_name: 'vendor2' })].options = options;
               this.infraFromArr[_.findIndex(this.infraFromArr, { control_name: 'vendor3' })].options = options;
+              
               this.vendorOptions=[...options];
             }            
             
