@@ -11,6 +11,7 @@ import * as _ from 'underscore';
 export class AuthGuard implements CanActivate {
     
   role:any=[];
+  sessionTime:any=[];
   constructor(private authService: AuthService,  private router: Router, private route: ActivatedRoute, private cookieService: CookieService) { }
   
   canActivate(): boolean | Observable<boolean> | Promise<boolean> {

@@ -24,6 +24,8 @@ export class LoginComponent implements OnInit, AfterViewInit {
   isotpform = false;
   isnewpasswordform=false;
   isassistanceform=false
+  private slideIndex = 0;
+  private slideInterval: any;
   isloginform = true;
   apihiting = false;
   compareValidators : compareValidators = {
@@ -195,13 +197,30 @@ export class LoginComponent implements OnInit, AfterViewInit {
       this.random = this.generateCaptcha();
      }
     ngOnInit() {
+      this.startSlideShow();
   }
 
   ngAfterViewInit(){
     this.showCookieData();
     console.log('showCookie')
   }
+  startSlideShow(): void {
+    this.slideInterval = setInterval(() => {
+        this.nextSlide();
+    }, 3000); // Change slide every 3 seconds
+}
 
+stopSlideShow(): void {
+    if (this.slideInterval) {
+        clearInterval(this.slideInterval);
+    }
+}
+
+nextSlide(): void {
+    this.slideIndex = (this.slideIndex + 1) % 4; // Assuming there are 4 slides
+    const radioId = `frame${this.slideIndex + 1}`;
+    (document.getElementById(radioId) as HTMLInputElement).checked = true;
+}
     checkcaptcha() {
         if ((this.inputcaptcha && this.inputcaptcha.toString()) == (this.random && this.random.toString())) {
           return true

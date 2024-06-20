@@ -18,6 +18,8 @@ declare var $:any;
 })
 export class LayoutComponent implements OnInit, AfterViewInit{
   modulename: any;
+  sessionTime : any;
+  sessionInterval: any;
   amountBrakupHeader:string="";
   amountBrakupDisplay:boolean=false;
   showTotalAmount:boolean=false;
@@ -67,6 +69,13 @@ export class LayoutComponent implements OnInit, AfterViewInit{
     else
     this.isDesktop = true;
     this.settoggle();
+    let token = 'authToken';
+    this.name= this.authService.userInfo.value && this.authService.userInfo.value['name']
+    this.sessionTime= this.authService.userInfo.value && this.authService.userInfo.value['session_expiresIn']
+    console.log(this.sessionTime , 'sessionTimecheck' , this.authService.userInfo.value)
+    console.log( this.cookieService.get(token), 'checkToken2')
+    // this.startSessionCheck();
+    
   }
 
   ngAfterViewInit(){
@@ -227,7 +236,18 @@ $(document).click(function(){
   }
 });
   } 
+  // startSessionCheck() {
+  //   this.sessionInterval = setInterval(() => {
+  //     const currentTime = new Date().getTime();
+  //     const sessionExpiryTime = new Date(this.sessionTime).getTime();
+  //     console.log(currentTime , 'checkTime' , sessionExpiryTime)
+  //     if (currentTime >= sessionExpiryTime) {
+  //       this.logout(event);
+  //     }
+  //   }, 1000); // check every 1 minute
+  // }
   logout(event){
+  
     let obj = {
       id : this.authService.userInfo.value.id
     }

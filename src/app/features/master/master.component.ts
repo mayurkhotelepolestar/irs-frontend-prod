@@ -314,6 +314,13 @@ export class MasterComponent implements OnInit {
         columnKeyLabel: 'price',        
       },
       {
+        label: 'Infra Category',
+        columnKeyLabel: 'infra_category',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'infra'
+      },
+      {
         label: 'Vendor 1',
         columnKeyLabel: 'vendor1name',
         columnKeyId: 'value',
