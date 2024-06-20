@@ -74,7 +74,7 @@ export class LayoutComponent implements OnInit, AfterViewInit{
     this.sessionTime= this.authService.userInfo.value && this.authService.userInfo.value['session_expiresIn']
     console.log(this.sessionTime , 'sessionTimecheck' , this.authService.userInfo.value)
     console.log( this.cookieService.get(token), 'checkToken2')
-    // this.startSessionCheck();
+    this.startSessionCheck();
     
   }
 
@@ -236,16 +236,18 @@ $(document).click(function(){
   }
 });
   } 
-  // startSessionCheck() {
-  //   this.sessionInterval = setInterval(() => {
-  //     const currentTime = new Date().getTime();
-  //     const sessionExpiryTime = new Date(this.sessionTime).getTime();
-  //     console.log(currentTime , 'checkTime' , sessionExpiryTime)
-  //     if (currentTime >= sessionExpiryTime) {
-  //       this.logout(event);
-  //     }
-  //   }, 1000); // check every 1 minute
-  // }
+  startSessionCheck() {
+    this.sessionInterval = setInterval(() => {
+      const currentTime = new Date().getTime();
+      
+      const sessionExpiryTimeSec = Math.floor(new Date(this.sessionTime).getTime()) - 60;
+    const  currentTimeSec = Math.floor( currentTime / 1000);
+      console.log(currentTimeSec , 'checkTime' , sessionExpiryTimeSec)
+      if (currentTimeSec == sessionExpiryTimeSec ) {
+        this.logout(event);
+      }
+    }, 1000); // check every 1 minute
+  }
   logout(event){
   
     let obj = {
