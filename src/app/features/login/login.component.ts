@@ -240,69 +240,124 @@ nextSlide(): void {
         return result;
       }
 
-  submitLoginForm(event){
-    if(this.loginForm && this.loginForm.newForm.valid){
-      let captchaFlag = this.checkcaptcha();
-       if(!captchaFlag){
-        this.inputcaptcha="";
-         return this.toaster.showToaster('error','Invalid Captcha!');
-       }
-      this.apihiting = true;
-      this.sessionManagement.generateSessionId();
-      console.log(this.loginForm,"ghghghg");
-      this.loginForm.isFormInvalid = false
-      this.globalService.postRequest('user/login',this.loginForm && this.loginForm.newForm.value).subscribe(
-        (res:any)=>{
-          this.apihiting = false;
-          if(res && res.sc==1){
-            if(res.result && res.result.isnew==1){
-              this.userId=res.result && res.result.id
-              this.isotpform = false;
-              this.isassistanceform=false;
-              this.isresetpasswordForm = false;
-              this.isloginform = false;
-              this.isnewpasswordform=true;
-            }
-            else{              
-            this.storeCookieData();
-            const cookieOptions = { secure: true, sameSite: 'Strict' };   
-            this.cookieService.put("authToken", res.result && res.result.token , cookieOptions);
-            console.log(res.result.token , 'role', res.result)
-            this.toaster.showToaster('success',"Logged in successfully")
-            switch(res.result && res.result['role']){
-              case 1:{
-                this.route.navigate(['/procurement/approve-request']);
-                break;
-              }
-              case 2:{
-                this.route.navigate(['/procurement/approve-request']);
-                break;
-              }
-              case 3:{
-                this.route.navigate(['/procurement/approve-request']);
-                break;
-              }
-              case 4:{
-                this.route.navigate(['/store-operation']);
-                break;
-              }
-              case 5:{
-                 this.route.navigate(['/delivery-confirmation']);
-                 break;
-               }
-            }
-          }
+    
 
-          }
-        },
-        err=>this.apihiting = false
-      )
-    }
-    else{
-      this.loginForm.isFormInvalid = true;
-    }
-  }
-
+      submitLoginForm(event) {
+        if (this.loginForm && this.loginForm.newForm.valid) {
+          const loginDetails = this.loginForm.newForm.value;
+      
+          // Call checkLogin API before showing SweetAlert
+          this.globalService.postRequest('user/check-login', loginDetails).subscribe(
+            (checkRes: any) => {
+              console.log(checkRes , 'checkRes')
+              if (checkRes.result.islogin == 1) {
+                console.log('checkItem')
+                // Show SweetAlert if checkLogin is successful
+                this.sweetAlert.confirm(`You are already login from another session. Do you want to proceed?`).then((value) => {
+                  if (value) {
+                    // Existing login functionality
+                    let captchaFlag = this.checkcaptcha();
+                    if (!captchaFlag) {
+                      this.inputcaptcha = "";
+                      return this.toaster.showToaster('error', 'Invalid Captcha!');
+                    }
+                    this.apihiting = true;
+                    this.sessionManagement.generateSessionId();
+                    console.log(this.loginForm, "ghghghg");
+                    this.loginForm.isFormInvalid = false;
+                    this.globalService.postRequest('user/login', this.loginForm.newForm.value).subscribe(
+                      (res: any) => {
+                        this.apihiting = false;
+                        if (res && res.sc == 1) {
+                          if (res.result && res.result.isnew == 1) {
+                            this.userId = res.result.id;
+                            this.isotpform = false;
+                            this.isassistanceform = false;
+                            this.isresetpasswordForm = false;
+                            this.isloginform = false;
+                            this.isnewpasswordform = true;
+                          } else {
+                            this.storeCookieData();
+                            const cookieOptions = { secure: true, sameSite: 'Strict' };
+                            this.cookieService.put("authToken", res.result.token, cookieOptions);
+                            console.log(res.result.token, 'role', res.result);
+                            this.toaster.showToaster('success', "Logged in successfully");
+                            switch (res.result.role) {
+                              case 1:
+                              case 2:
+                              case 3:
+                                this.route.navigate(['/procurement/approve-request']);
+                                break;
+                              case 4:
+                                this.route.navigate(['/store-operation']);
+                                break;
+                              case 5:
+                                this.route.navigate(['/delivery-confirmation']);
+                                break;
+                            }
+                          }
+                        }
+                      },
+                      err => this.apihiting = false
+                    );
+                  }
+                });
+              } else {
+                let captchaFlag = this.checkcaptcha();
+                if (!captchaFlag) {
+                  this.inputcaptcha = "";
+                  return this.toaster.showToaster('error', 'Invalid Captcha!');
+                }
+                this.apihiting = true;
+                this.sessionManagement.generateSessionId();
+                console.log(this.loginForm, "ghghghg");
+                this.loginForm.isFormInvalid = false;
+                this.globalService.postRequest('user/login', this.loginForm.newForm.value).subscribe(
+                  (res: any) => {
+                    this.apihiting = false;
+                    if (res && res.sc == 1) {
+                      if (res.result && res.result.isnew == 1) {
+                        this.userId = res.result.id;
+                        this.isotpform = false;
+                        this.isassistanceform = false;
+                        this.isresetpasswordForm = false;
+                        this.isloginform = false;
+                        this.isnewpasswordform = true;
+                      } else {
+                        this.storeCookieData();
+                        const cookieOptions = { secure: true, sameSite: 'Strict' };
+                        this.cookieService.put("authToken", res.result.token, cookieOptions);
+                        console.log(res.result.token, 'role', res.result);
+                        this.toaster.showToaster('success', "Logged in successfully");
+                        switch (res.result.role) {
+                          case 1:
+                          case 2:
+                          case 3:
+                            this.route.navigate(['/procurement/approve-request']);
+                            break;
+                          case 4:
+                            this.route.navigate(['/store-operation']);
+                            break;
+                          case 5:
+                            this.route.navigate(['/delivery-confirmation']);
+                            break;
+                        }
+                      }
+                    }
+                  },
+                  err => this.apihiting = false
+                );
+              }
+            },
+            err => {
+              this.toaster.showToaster('error', 'Error while checking login details!');
+            }
+          );
+        } else {
+          this.loginForm.isFormInvalid = true;
+        }
+      }
+      
   submitResetPassword(){
     if((this.resetpasswordForm && this.resetpasswordForm.newForm.valid) || this.email){
       this.apihiting = true;
