@@ -18,13 +18,13 @@ export class LoginComponent implements OnInit, AfterViewInit {
   @ViewChild('otpform') otpform;
   @ViewChild('newPasswordform') newPasswordform;
   @ViewChild('assistanceform') assistanceform;
-  
+  slideIndex: number = 0;
   userId:any;
   isresetpasswordForm = false;
   isotpform = false;
   isnewpasswordform=false;
   isassistanceform=false
-  private slideIndex = 0;
+  
   private slideInterval: any;
   isloginform = true;
   apihiting = false;
@@ -197,6 +197,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
       this.random = this.generateCaptcha();
      }
     ngOnInit() {
+      this.showFirstSlide();
       this.startSlideShow();
   }
 
@@ -204,10 +205,21 @@ export class LoginComponent implements OnInit, AfterViewInit {
     this.showCookieData();
     console.log('showCookie')
   }
+  showFirstSlide(): void {
+    let slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
+    let dots = document.getElementsByClassName("dot");
+    if (slides.length > 0) {
+      slides[0].style.display = "block";
+      if (dots.length > 0) {
+        dots[0].className += " active";
+      }
+    }
+    this.nextSlide();
+  }
   startSlideShow(): void {
     this.slideInterval = setInterval(() => {
         this.nextSlide();
-    }, 3000); // Change slide every 3 seconds
+    }, 4000); // Change slide every 3 seconds
 }
 
 stopSlideShow(): void {
@@ -217,10 +229,21 @@ stopSlideShow(): void {
 }
 
 nextSlide(): void {
-    this.slideIndex = (this.slideIndex + 1) % 4; // Assuming there are 4 slides
-    const radioId = `frame${this.slideIndex + 1}`;
-    (document.getElementById(radioId) as HTMLInputElement).checked = true;
+  let slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
+  let dots = document.getElementsByClassName("dot");
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+  this.slideIndex++;
+  if (this.slideIndex > slides.length) { this.slideIndex = 1 }
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+  slides[this.slideIndex - 1].style.display = "block";
+  dots[this.slideIndex - 1].className += " active";
+  
 }
+
     checkcaptcha() {
         if ((this.inputcaptcha && this.inputcaptcha.toString()) == (this.random && this.random.toString())) {
           return true
