@@ -158,13 +158,13 @@ export class AssetsComponent implements OnInit {
   ngAfterViewInit() {
     this.elementRef.nativeElement.focus();
     const dialogContent = document.querySelector(".ui-dialog-content");
-    console.log("scrollTop");
+
     if (dialogContent) {
       dialogContent.scrollTop = 0;
     }
   }
   ngOnInit(): void {
-    console.log("viewInit");
+
     this.initializeForm();
     this.getColumns();
     this.items = [
@@ -190,9 +190,9 @@ export class AssetsComponent implements OnInit {
    
   };
   extractDifferences(): void {
-    console.log(this.result , 'this.result' , this.objectWithOriginalAndEdited)
+  
     const differences = this.getDifferences();
-    console.log('Differences:', differences);
+   
     this.displayedDifferences = differences; 
   
   }
@@ -253,7 +253,7 @@ export class AssetsComponent implements OnInit {
         .getMaster(master)
         .then((res: any) => {
           resolve(res);
-          console.log(res, "ressssssssssssss");
+       
         })
         .catch((err) => {
           reject();
@@ -2548,7 +2548,7 @@ export class AssetsComponent implements OnInit {
                 //     return item.status == 1
                 //   });
                 //   this.companyOptions = data;
-                //   console.log(this.companyOptions , 'company')
+                
                 //   let indexCompany = _.findIndex(this.formArr3, { control_name: 'company' });
                 //   this.formArr3[indexCompany]['options'] = data
                 // })
@@ -2602,7 +2602,7 @@ export class AssetsComponent implements OnInit {
             });
 
             this.deallocationData = response.result;
-            console.log(this.deallocationData, "serailnsjd");
+          
           }
         },
         (error: any) => {}
@@ -2611,7 +2611,7 @@ export class AssetsComponent implements OnInit {
 
   onClickingCell(event) {
     const allocationSerial = event.rowData.serial_number;
-    console.log(event.rowData, "eventRowdata", allocationSerial);
+   
     if (
       event &&
       event.column &&
@@ -2666,14 +2666,14 @@ export class AssetsComponent implements OnInit {
         .getRequestWithParams("asset", { type: "asset_master" })
         .subscribe(
           (response: any) => {
-            console.log(response, "mayur");
+        
             if (
               response &&
               response.sc == 1 &&
               response.result &&
               response.result.length
             ) {
-              console.log(response.result.asset_id, "art");
+         
               _.each(response.result, (item) => {
               // Assuming 'item' is a property of your component or service
 if (item.audit_response === 1) {
@@ -2730,7 +2730,7 @@ if (item.audit_response === 1) {
                 
               });
               this.assetSerialNumber = response.result[0].serial_number;
-              console.log(this.assetSerialNumber, "serailnsjd");
+            
               this.assetMaster = response.result;
             }
           },
@@ -2763,7 +2763,7 @@ if (item.audit_response === 1) {
               response.result &&
               response.result.length
             ) {
-              console.log(response.result.asset_id, "art");
+           
               _.each(response.result, (item) => {
                 item["working_status"] = item.working_status;
                 item["purchase_type"] = item.purchase_type;
@@ -2816,7 +2816,7 @@ if (item.audit_response === 1) {
                 
               });
               this.assetSerialNumber = response.result[0].serial_number;
-              console.log(this.assetSerialNumber, "serailnsjd");
+         
                  this.bulkAllocated = response.result.filter(item => item.allocated_till ==  null && item.allocation_approved_at != null);
             }
           },
@@ -2854,7 +2854,7 @@ onSelectionChange(selectedItem) {
               response.result &&
               response.result.length
             ) {
-              console.log(response.result, "art");
+            
               _.each(response.result, (item) => {
                 item["working_status"] = item.working_status;
                 item["purchase_type"] = item.purchase_type;
@@ -2908,7 +2908,7 @@ onSelectionChange(selectedItem) {
                   return item.status == 1
                 });
                 this.companyOptions = data;
-                 console.log(this.companyOptions , 'companyOptions')
+             
             
             const matchingCompany = this.companyOptions.find(item => item.id === response.result[0].edit_company);
              const companyName = matchingCompany.name 
@@ -2917,7 +2917,7 @@ onSelectionChange(selectedItem) {
               })
               
               this.assetSerialNumber = response.result[0].serial_number;
-              console.log(this.assetSerialNumber, "serailnsjd");
+           
               this.editMaster = response.result;
             }
           },
@@ -2942,7 +2942,7 @@ onSelectionChange(selectedItem) {
       
 
      });
-      console.log(this.reallocateOptions, 'employee' , this.employeeOptions);
+     
     });
   }
   onOperationClick(event) {
@@ -3097,7 +3097,7 @@ if (event && event.action == "Export Asset Data") {
 // }
 
     else  if (event && event.action == "ReAllocate Asset") {
-      console.log(event , 'reaalocated event')
+     
      this.reallocationList = event.selectedData ; 
    
      this.getMasterDropdown('employee').then(  async (data: any[]) => {
@@ -3119,7 +3119,7 @@ if (event && event.action == "Export Asset Data") {
     this.displayReallocate = true;
      }
     else if ( event && event.action == "Trigger for Audit"){
-      console.log(event, "eventlike");
+  
       let selected=[];
       for(var j=0;j<event.selectedData.length;j++){
 
@@ -3241,7 +3241,7 @@ if (event && event.action == "Export Asset Data") {
   }
 
   showValueChanges(event) {
-    console.log("showChanges");
+   
     setTimeout(() => {
       const dialogContent = document.querySelector(".ui-dialog-content");
       if (dialogContent) {
@@ -3257,14 +3257,14 @@ if (event && event.action == "Export Asset Data") {
   //     this.globalService.downloadFile(this.eventData.pofilename);
   //   },
   //   (error) => {
-  //     console.log('Error fetching PDF data:', error);
+  // 
   //   }
   // );
 
   // }
 
   triggerDownload(filePath: string, fileName: string) {
-    console.log(filePath, "filePath");
+   
     const link = document.createElement("a");
     link.href = filePath;
     link.download = fileName;
@@ -3279,7 +3279,7 @@ if (event && event.action == "Export Asset Data") {
   //       this.invoiceDownload(this.invoiceFilePath, this.invoiceFileName);
   //     },
   //     (error) => {
-  //       console.log('Error fetching PDF data:', error);
+  //       ('Error fetching PDF data:', error);
   //     }
   //   );
   // }
@@ -3291,7 +3291,7 @@ if (event && event.action == "Export Asset Data") {
   //   link.click();
   // }
   addAllocate(event) {
-    console.log(event.rowData, "eventrow");
+   
     if (this.form && this.form.newForm) {
       this.assetDetails = this.form.newForm && this.form.newForm.value;
       const asset1 = this.form.newForm.value;
@@ -3331,9 +3331,9 @@ if (event && event.action == "Export Asset Data") {
     }
   }
   editAllocate(event) {
-    console.log(event.rowData, "eventrow");
+  
     if (this.form && this.form.newForm) {
-     console.log(this.result , 'resultdata')
+    
      let obj = {};
       obj['serial_number'] = this.result.serial_number;
       obj['name'] = this.result.edit_name;
@@ -3494,7 +3494,7 @@ if (event && event.action == "Export Asset Data") {
       ...asset2,
       ...asset3,
     };
-    console.log(obj, "objectcheck");
+   
 
     this.apihitting = true;
     this.sweetAlert
@@ -3539,12 +3539,12 @@ saveReallocate() {
 
      
      
-        console.log(this.reallocationList , 'reallocationList')
+     
       const formData = new FormData();
       formData.set('obj' , JSON.stringify(this.reallocationList))
       formData.set('pofile' , this.PoFile )
         formData.set('invoicefile' , this.selectedFile)
-        console.log(this.PoFile , 'checkFile' , this.selectedFile);
+      
         
       // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
       this.globalService
@@ -3583,25 +3583,25 @@ onPofileSelected(event: any) {
   // this.isClickFile= true;
   // this.isDeleteInvoiceClicked = false;
   this.PoFile = event.target.files[0] ;
-  console.log(this.PoFile, 'selected1File' , this.result)
+
   //  this.isDeleteIconClicked = false ;
   this.result.pofilename = this.PoFile.name;
   
   // this.allocatedFile.pofilename = this.PoFile.name;
 
-  // console.log(this.PoFile, 'selectedFile' , this.allocatedFile)
+  // (this.PoFile, 'selectedFile' , this.allocatedFile)
  }
  async onFileSelected (event : any) {
   // this.isDeleteInvoiceClicked = false;
   this.selectedFile = event.target.files[0] ;
   this.result.invoicefilename = this.selectedFile.name;
   // this.allocatedFile.invoicefilename = this.selectedFile.name
-  console.log(this.selectedFile , 'selectFile')
+
   // await this.addAsset(event);
  }
 
   onActionClick(event) {
-    console.log("event iss", event.rowData);
+ 
     this.eventData = event.rowData;
     this.id = event.rowData.id;
     this.serialData = event.rowData.serial_number;
@@ -3637,9 +3637,9 @@ onPofileSelected(event: any) {
           response.result.allocated_since &&
           moment(response.result.allocated_since).format("DD-MM-YYYY hh:mm");
           this.result = response.result;
-          console.log(response.result, "responseData");
+         
           if (response.result.warranty_type == "Manufacturer") {
-            console.log("vendorio");
+         
             this.formArr2[
               _.findIndex(this.formArr2, {
                 control_name: "amc_vendor",
@@ -3647,7 +3647,7 @@ onPofileSelected(event: any) {
             ].hideField = true;
           }
           if (response.result.allocation_type == "Self") {
-            console.log("vendorio");
+       
             this.formArr3[
               _.findIndex(this.formArr3, {
                 control_name: "outsourced_resource",
@@ -3661,7 +3661,7 @@ onPofileSelected(event: any) {
             this.form2.newForm.patchValue(response.result);
             // this.form1.newForm.controls["warranty_type"].subscribe(
             //   (val) => {
-            //     console.log( val, 'value1234')
+            //     ( val, 'value1234')
 
             //   if ( val == 'Manufacture' ) {
             //   this.formArr2[
@@ -3682,7 +3682,7 @@ onPofileSelected(event: any) {
             this.form2.newForm.controls[
               "allocation_type"
             ].valueChanges.subscribe((val) => {
-              console.log(val, "value1234");
+              
               if (val == "Self") {
                 this.formArr3[
                   _.findIndex(this.formArr3, {
@@ -3715,23 +3715,22 @@ onPofileSelected(event: any) {
             
         
         const matchingCompany = this.companyOptions.find(item => item.id === this.result.company);
-           console.log(this.result , 'matchedCompany' , matchingCompany.name)
+         
           if(matchingCompany){
            if (this.result.edit_company_name !== matchingCompany.name  && this.result.edit_company_name != null) {
           this.displayedDifferences.Company = matchingCompany.name;
         }} 
       
-        console.log(this.companyOptions, 'companyOptions', this.result);
-            console.log(this.companyOptions , 'companyOptions' , this.result)
+      
         
           })
          
           response.result.edit_company_name = event.rowData.edit_company_name;
           this.result = response.result;
           this.displayedDifferences = this.getDifferences(); 
-          console.log(response.result, "responseData");
+         
           if (response.result.warranty_type == "Manufacturer") {
-            console.log("vendorio");
+       
             this.formArr2[
               _.findIndex(this.formArr2, {
                 control_name: "amc_vendor",
@@ -3739,7 +3738,7 @@ onPofileSelected(event: any) {
             ].hideField = true;
           }
           if (response.result.allocation_type == "Self") {
-            console.log("vendorio");
+           
             this.formArr3[
               _.findIndex(this.formArr3, {
                 control_name: "outsourced_resource",
@@ -3753,7 +3752,7 @@ onPofileSelected(event: any) {
             this.form2.newForm.patchValue(response.result);
             // this.form1.newForm.controls["warranty_type"].subscribe(
             //   (val) => {
-            //     console.log( val, 'value1234')
+            //     ( val, 'value1234')
 
             //   if ( val == 'Manufacture' ) {
             //   this.formArr2[
@@ -3774,7 +3773,7 @@ onPofileSelected(event: any) {
             this.form2.newForm.controls[
               "allocation_type"
             ].valueChanges.subscribe((val) => {
-              console.log(val, "value1234");
+          
               if (val == "Self") {
                 this.formArr3[
                   _.findIndex(this.formArr3, {
@@ -3804,7 +3803,7 @@ onPofileSelected(event: any) {
   //     },
   //   ]; 
   //   // delete event.rowData.actionOptions;
-  //   console.log(event.rowData , 'eventData ReAllocate')
+  //   (event.rowData , 'eventData ReAllocate')
   //  this.reallocationList = [event.rowData] ;
   //  this.getMasterDropdown('employee').then((data: any[]) => {
   //   data = _.filter(data, item => {
@@ -3819,7 +3818,7 @@ onPofileSelected(event: any) {
   //   let indexCompany = _.findIndex(this.formFieldDropdownArray, { control_name: 'allocated_to' });
        
   //   this.formFieldDropdownArray[indexCompany]['options'] = this.employeeOptions
-  //   console.log(this.employeeOptions, 'employee');
+  //   (this.employeeOptions, 'employee');
   // });
   //   }
     if (event && event.action && event.action.label == "View Asset") {
@@ -3858,7 +3857,7 @@ onPofileSelected(event: any) {
           moment(response.result.allocated_till).format("DD-MM-YYYY hh:mm");
           this.result = response.result;
           if (response.result.warranty_type == "Manufacturer") {
-            console.log("vendorio");
+           
             this.formArr2[
               _.findIndex(this.formArr2, {
                 control_name: "amc_vendor",
@@ -3866,7 +3865,7 @@ onPofileSelected(event: any) {
             ].hideField = true;
           }
           if (response.result.allocation_type == "Self") {
-            console.log("vendorio");
+          
             this.formArr3[
               _.findIndex(this.formArr3, {
                 control_name: "outsourced_resource",
@@ -3885,7 +3884,7 @@ onPofileSelected(event: any) {
           } else {
             this.deAllocationBtn = true;
           }
-          console.log(event.rowData, this.form, "hhhhh");
+         
         
           setTimeout(() => {
             this.form.newForm.patchValue(this.result);
@@ -3893,7 +3892,7 @@ onPofileSelected(event: any) {
             this.form2.newForm.patchValue(this.result);
             this.form1.newForm.controls["warranty_type"].valueChanges.subscribe(
               (val) => {
-                console.log(val, "value1234");
+            
                 if (val == 2) {
                   this.formArr2[
                     _.findIndex(this.formArr2, {
@@ -3912,7 +3911,7 @@ onPofileSelected(event: any) {
             this.form2.newForm.controls[
               "allocation_type"
             ].valueChanges.subscribe((val) => {
-              console.log(val, "value1234");
+          
               if (val == 1) {
                 this.formArr3[
                   _.findIndex(this.formArr3, {
@@ -3954,7 +3953,7 @@ onPofileSelected(event: any) {
         .subscribe((response: any) => {
           this.result = response.result;
           if (response.result.warranty_type == "Manufacturer") {
-            console.log("vendorio");
+  
             this.formArr5[
               _.findIndex(this.formArr5, {
                 control_name: "amc_vendor",
@@ -3962,7 +3961,7 @@ onPofileSelected(event: any) {
             ].hideField = true;
           }
           if (response.result.allocation_type == "Self") {
-            console.log("vendorio");
+           
             this.formArr6[
               _.findIndex(this.formArr6, {
                 control_name: "outsourced_resource",
@@ -4011,7 +4010,7 @@ onPofileSelected(event: any) {
       this.approvalsHistory = true;
     } else if (event && event.action && event.action.label == "View") {
       this.retired = true;
-      console.log(event.rowData, "roeowowowo");
+      
       this.globalService
         .getRequestWithParams("asset/" + event.rowData.id)
         .subscribe((response: any) => {
@@ -4030,13 +4029,13 @@ onPofileSelected(event: any) {
               item["allocation_type"] = item.allocation_type;
             });
           }
-          console.log(event.rowData, "roeowowowo", response.result[0]);
+       
           response.result[0] = _.omit(response.result[0]);
           for (var key in response.result[0]) {
             response.result[0][key] =
               response.result[0][key] && response.result[0][key].toString();
           }
-          console.log(event.rowData, this.form, "hhhhh");
+        
 
           setTimeout(() => {
             this.form.newForm.patchValue(response.result[0]);
@@ -4064,13 +4063,13 @@ onPofileSelected(event: any) {
 
   saveComment1() {
     // Perform actions with the comment data, e.g., send it to a server
-    console.log(this.comment);
+  
     this.comment = ""; // Clear the comment box
     this.displayDialog = false; // Close the dialog box
   }
 
   saveComment() {
-    console.log("resulttttt", this.result);
+   
     this.apihitting = true;
     this.result['remark'] = this.ApproverReasonOfRequest;
     this.result['show_remark'] = 1;

@@ -535,7 +535,7 @@ export class PoComponent implements OnInit {
     return new Promise((resolve,reject)=>{
       this.globalService.getRequest('po/order-list').subscribe(
       (response:any)=>{    
-        console.log(response,'mayur')
+       
         if(response && response.sc==1 && response.result && response.result.length){ 
           _.each(response.result,item =>{
             item["typename"]=item.type==1?"Standard":"Non-Standard";
@@ -613,8 +613,7 @@ export class PoComponent implements OnInit {
   onsendpodetails(event: any) {
     if (this.form && this.form.newForm && this.form.newForm.valid) {
     let obj = this.form.newForm && this.form.newForm.value;
-       console.log(this.rowData, 'roeowowowowowowow')
-    console.log(this.orderdetail, 'ietdgd' , event , obj)
+   
     this.apihitting = true;
     this.sweetAlert.confirm(`Are you sure you want to Send this request?`).then((value) => {
       // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
@@ -656,12 +655,12 @@ export class PoComponent implements OnInit {
     this.displayPobtn = true;
     this.displayPo=true  
     this.rowData = event.rowData
-    console.log(event.rowData, 'roeowowowo')
+  
     event.rowData = _.omit(event.rowData)
     for (var key in event.rowData) {
       event.rowData[key] = event.rowData[key] && event.rowData[key].toString();
     }
-    console.log(event.rowData, this.form, "hhhhh");
+   
     this.getMasterDropdown('company').then(data => {
       data = _.filter(data, item => {
         return item.status == 1
@@ -679,12 +678,12 @@ export class PoComponent implements OnInit {
     this.displayPo1=true 
   
     this.rowData = event.rowData
-    console.log(event.rowData, 'roeowowowo')
+    
     event.rowData = _.omit(event.rowData)
     for (var key in event.rowData) {
       event.rowData[key] = event.rowData[key] && event.rowData[key].toString();
     }
-    console.log(event.rowData, this.form, "hhhhh");
+
          
     setTimeout(() => {
       this.form1.newForm.patchValue(event.rowData)

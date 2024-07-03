@@ -605,7 +605,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       this.authInfo.userInfo.value && this.authInfo.userInfo.value.id;
     this.role =
       this.authInfo.userInfo.value && this.authInfo.userInfo.value.role;
-    console.log(this.role, "role1234");
+    
     this.ngxService.start();
     this.route.params.subscribe((params: any) => {
       if (params && params["id"]) this.id = +window.atob(params["id"]);
@@ -642,43 +642,43 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       } else if (url && url[0].path == "view-request") {
         this.showUserView = true;
         this.showProcurementView = true;
-        console.log("url view iss", url);
+     
         this.showArrowData = true;
         this.getRaisedDataById();
       } else if (url && url[0].path == "po-request") {
         this.showUserView = true;
         this.isPoRequest = true;
 
-        console.log("url view iss", url);
+     
         this.showArrowData = true;
         this.getRaisedDataById();
       } else if (url && url[0].path == "suspend-request") {
         this.isSuspendRequest = true;
         this.showUserView = true;
-        console.log("url view iss", url);
+   
         this.showArrowData = true;
         this.getRaisedDataById();
       } else if (url && url[0].path == "delivery-request") {
         this.showUserView = true;
-        console.log("url view iss", url);
+     
         this.isDeliveryRequest = true;
         this.getRaisedDataById();
       } else if (url && url[0].path == "delivery-view") {
         this.isDeliveryView = true;
         this.showUserView = true;
-        console.log("url view iss", url);
+       
 
         this.getRaisedDataById();
       } else if (url && url[0].path == "delivery") {
         this.isUserDelivery = true;
         this.showUserView = true;
-        console.log("url view iss", url);
+        
 
         this.getRaisedDataById();
       } else if (url && url[0].path == "userdelivery") {
         this.isUserDeliveryView = true;
         this.showUserView = true;
-        console.log("url view iss", url);
+     
         this.isUserDeliveryBtn = false;
         this.getRaisedDataById();
       } else if (url && url[0].path == "user-approval") {
@@ -726,7 +726,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       if (val) {
         this.headerData = val && Object.values(val[2]);
         this.orgHeaderData = this.headerData;
-        console.log("headerData iss", this.orgHeaderData);
+      
       }
     });
 
@@ -745,7 +745,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    console.log(this.stationaryTableData, "dsverv");
+   
   }
 
   getApproveRequestData() {
@@ -919,7 +919,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       if (item && item.length) {
         selid = _.findWhere(item, { value: vendorid && vendorid.toString() });
         if (!_.isEmpty(selid)) {
-          console.log("sselisd iss", selid);
+         
           if (this.stationaryApiData && this.stationaryApiData.length) {
             if (
               this.stationaryApiData[index] &&
@@ -984,7 +984,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
               obj["vendor"] = selid["value"];
               this.updateVendorArr.push(obj);
             }
-            console.log("updateVendorArr", this.updateVendorArr);
+          
           }
 
           if (this.stationaryTableData && this.stationaryTableData.length) {
@@ -1003,8 +1003,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   onAltVendorHeaderChange(vendorid) {
-    console.log("vendorid", vendorid);
-    console.log("vendorOptions iss", this.vendorOptions);
+ 
 
     // console.log("data iss",this.vendorOptions);
 
@@ -1013,7 +1012,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       if (item && item.length) {
         selid = _.findWhere(item, { value: vendorid && vendorid.toString() });
         if (!_.isEmpty(selid)) {
-          console.log("sselisd iss", selid);
+      
           let currentVendor = "";
           if (this.apiData && this.apiData.length) {
             if (this.apiData[index] && this.apiData[index].vendor) {
@@ -1057,14 +1056,14 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   onVendorHeaderChange(vendorid) {
-    console.log("vendor changes", vendorid);
+   
     let idarr = [];
     _.each(this.vendorOptions, (item) => {
       let selid = {};
       if (item && item.length) {
         selid = _.findWhere(item, { value: vendorid && vendorid.toString() });
         if (!_.isEmpty(selid)) {
-          console.log("sselisd iss", selid);
+        
 
           idarr.push(selid["id"]);
         }
@@ -1100,8 +1099,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
   onAltVendorNonItemChange(vendorid, index) {
     let obj = {};
-    console.log("data", vendorid, index);
-    console.log("table", this.stationaryApiData, this.stationaryTableData);
+   
 
     if (this.updateVendorArr && this.updateVendorArr.length) {
       let rowid = this.stationaryApiData[index].id;
@@ -1119,7 +1117,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       obj["vendor"] = vendorid;
       this.updateVendorArr.push(obj);
     }
-    console.log("updateVendorArr", this.updateVendorArr);
+    
   }
 
   onVendorNonItemChange(vendorid, index) {
@@ -1170,7 +1168,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       let selid = _.findWhere(selOption, {
         value: vendorid && vendorid.toString(),
       }).id;
-      console.log("selid iss", selid);
+     
 
       return new Promise((resolve, reject) => {
         this.globalService
@@ -1210,7 +1208,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   onUserDeliveryConfirmation(value, tableId) {
     this.Userdeliverydata.push(tableId);
 
-    console.log(this.Userdeliverydata, "userdeliverydata");
+  
   }
 
   onMarkReplacement(value, index, id) {
@@ -1248,9 +1246,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         .putRequest("procurement/getRaiseDataId", { id: this.id })
         .subscribe(
           (response: any) => {
-            console.log(this.getRaisedDataById, "dataraised");
+           
             if (response && response.sc == 1) {
-              console.log("getApproveforRaisedDataById", response);
+           
 
               if (response.result[2] && response.result[2].length) {
                 if (this.viewType == 1) {
@@ -1319,7 +1317,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 //   this.raisedByLicenseData.push(response.result[2][0].license_project);
                   
                 //  }
-                 console.log(this.raisedByLicenseData , 'checkLicenseData')
+               
                 if (this.viewType != 1)
                   this.raisedByUserData.push(
                     response.result[2][0].category_name
@@ -1335,7 +1333,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 });
 
                 this.userRole = roleDataFilter[0]?.approvar_level_name;
-                  console.log(this.userRole , 'userRole Approved')
+              
                 let costAdminId = 0;
                 // this.isMarked = [];
                 _.each(response.result[1], (item, index) => {
@@ -1569,7 +1567,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   response.result[2][0].vendor_id.toString();
               }
 
-              console.log("arrow data", this.arrowData);
+           
 
               this.approver = this.arrowData[0].approver;
 
@@ -1886,7 +1884,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   obj["id"] = item.id || null;
 
                   this.tableData.push(obj);
-                  console.log(this.tableData, "tabbbbbbbbbbbbbbbbbbbbbb");
+                
                   // let obj2={configuration:item.configuration};
                   // this.apiData.push(obj2);
                 });
@@ -2166,7 +2164,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                           }
                         }
                         this.isMarked = [];
-                        console.log(response.result, "cheking response");
+                     
                         _.each(response.result[0], (item) => {
                           this.alreadySelectedItems.push(
                             item.subcategory_id.toString()
@@ -2307,7 +2305,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                             po_required: item.po_required,
                             asset_tracking_required : item.asset_tracking_required
                           };
-                          console.log(obj2, "Checkingdataobj2");
+                        
                           this.stationaryApiData.push(obj2);
                         });
                         //   console.log("already iss",this.alreadySelectedItems);
@@ -2708,7 +2706,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   stationaryOnApproveRejectClick(status) {
-    console.log(status, this.viewType, "stationary");
+   
 
     let levelFlag = this.showLevel && !this.level;
     // let financeFlag = (this.showFinanceLevel && !this.finance_level);
@@ -2801,7 +2799,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     _.each(this.stationaryPropertyAttachments, (item) => {
       formData.append("file", item);
     });
-    console.log(formData, "formmmmmmmmmmmmmm");
+   
     this.sweetAlert
       .confirm(
         `Are you sure you want to ${
@@ -2829,7 +2827,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           })
           .catch((err) => {
             this.apihitting = false;
-            console.log("err123", err);
+         
           });
       })
       .catch((value) => {
@@ -2839,10 +2837,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
   onSendpodetails(event) {}
   onApproveRejectClick(status) {
-    console.log(status, "ijhiuj");
-    console.log(this.totalValue, this.stationaryTotalValue, "apicheking");
+   
     if (this.totalValue > 10000 && this.userRole == "HOD") {
-      console.log(this.userid, "getg");
+    
 
       // this.sweetAlert.confirm(`Approved value for this Order is ${this.totalValue}. Do you want to proceed`).then((value) => {
       //   if(value && value.value) {
@@ -2954,7 +2951,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       //   }
       // })
     } else if (this.stationaryTotalValue > 10000 && this.userRole == "HOD") {
-      console.log(this.userid, "getg");
+     
 
       // this.sweetAlert.confirm(`Approved value for this Order is ${this.totalValue}. Do you want to proceed`).then((value) => {
       //   if(value && value.value) {
@@ -3066,7 +3063,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       //   }
       // })
     } else {
-      console.log(this.userRole, this.totalValue, "get");
+     
 
       let obj = {};
       let approvar_level_id = _.findWhere(this.approversDataArray, {
@@ -3109,7 +3106,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         this.standardReasonRequired = true;
         return;
       } else if (this.viewType == 2 && !this.stationaryReasonOfRequest) {
-        console.log(this.standardReasonRequired, "set");
+     
         this.standardReasonRequired = true;
         return;
       } else this.standardReasonRequired = false;
@@ -3247,7 +3244,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       .subscribe(
         (response: any) => {
           if (response && response.sc == 1) {
-            console.log("getRaiseConfigById", response);
+            
 
             this.typeRaiseRequest = this.viewType;
             this.isInfraSelected = false;
@@ -3410,7 +3407,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                     this.approverDate = moment(item.approvalDate).format(
                       "DD-MM-YYYY"
                     );
-                    console.log(this.approverDate, index, "delivery");
+                 
                   }
                 });
               }
@@ -3550,7 +3547,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   this.attachmentFiles.push(obj);
                 });
 
-                console.log("attachmentFiles iss", this.attachmentFiles);
+             
               }
 
               if (this.viewType == 1) {
@@ -3643,7 +3640,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   }
                   if (item.confirmed_at == null) {
                     this.isUserDeliveryBtn = true;
-                    console.log(this.isUserDeliveryBtn, "userdelivery");
+                  
                   }
                   obj["id"] = item.id || null;
 
@@ -4005,12 +4002,12 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         }
         if (categoryId == "subcatvendor") {
           this.vendorOrgOptions = res;
-          console.log("vendorOrgOptions iss", this.vendorOrgOptions);
+          
           return;
         }
         if (categoryId == "subcatvendorinfra") {
           this.vendorInfraOrgOptions = res;
-          console.log("vendorInfraOrgOptions iss", this.vendorInfraOrgOptions);
+         
           return;
         }
         this.createStationaryData = true;
@@ -4046,8 +4043,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   onItemSelection(value) {
-    console.log("val iss", value);
-    console.log("!costAdmin2Approval is", this.stationaryApiData);
+  
     // this.vendorHeaderList=[];
     // this.vendorOptions=[];
 
@@ -4100,7 +4096,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       _.each(this.stationaryApiData, (item, index) => {
         if (item) {
           let itemSelected2 = _.contains(value, item.subcategory);
-          console.log("itemSelected2 iss", itemSelected2);
+        
 
           if (!itemSelected2) {
             this.stationaryTableData.splice(index, 1);
@@ -4134,13 +4130,13 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           let itemSelected = _.findWhere(this.stationaryApiData, {
             subcategory: item,
           });
-          console.log("itemSelected iss", itemSelected);
+        
           if (!itemSelected) {
             let obj3 = {};
             let obj = _.findWhere(this.approversSubCategoryOptions, {
               value: item,
             });
-            console.log("optionSel iss", obj);
+        
             obj3["1S.No."] = this.stationaryTableData.length + 1;
             // obj3["2Name"]=obj.name;
             if (obj.configuration) obj3["2Name"] = obj.name;
@@ -4178,7 +4174,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 vendorobj["value"] =
                   option[0].vendor1 && option[0].vendor1.toString();
                 vendorarr.push(vendorobj);
-                console.log(vendorobj, "checkingvendorobj");
+               
               }
               if (option[0].vendor2) {
                 let vendorobj = {};
@@ -4242,7 +4238,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
             obj3["id"] = vendorarr[0]?.id || null;
 
             this.stationaryTableData.push(obj3);
-            console.log(this.stationaryTableData, "tabledatat");
+           
             this.stationaryTotalValue = this.stationaryTableData.reduce(
               (s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]),
               0
@@ -4267,7 +4263,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           let obj = _.findWhere(this.approversSubCategoryOptions, {
             value: item,
           });
-          console.log("optionSel iss", obj);
+        
           obj3["1S.No."] = this.stationaryTableData.length + 1;
           // obj3["2Name"]=obj.name;
           if (obj.configuration) obj3["2Name"] = obj.name;
@@ -4364,7 +4360,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           obj3["id"] = vendorarr[0]?.id || null;
 
           this.stationaryTableData.push(obj3);
-          console.log(this.stationaryTableData, "tabledatatyatatat");
+          
           this.stationaryTotalValue = this.stationaryTableData.reduce(
             (s, f) => parseFloat(s) + parseFloat(f["7Total Cost"]),
             0
@@ -4410,7 +4406,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         .getMaster(master)
         .then((res: any) => {
           resolve(res);
-          console.log(res, "ressssssssssssss");
+         
         })
         .catch((err) => {
           reject();
@@ -4418,7 +4414,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     });
   }
   ngAfterViewInit() {
-    console.log(this.dropdownForm, 'dropdown')
+   
     this.dropdownForm.newForm.controls["category"].valueChanges.subscribe(
       (val) => {
         if (val) {
@@ -4503,7 +4499,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
               data = _.filter(data, item => {
                 return item.status == 1
               });
-              console.log(data , 'dataCheckcompany')
+             
               let options = JSON.parse(JSON.stringify(data));
               // console.log(this.companyOptions, 'company')
               let indexCompany = _.findIndex(this.formFieldDropdownArray, { control_name: 'company' });
@@ -4748,7 +4744,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
             this.getDropdownData("sub_category", val);
             this.dropdownForm.newForm.controls["sub_category"].enable();
-            console.log(this.dropdownForm.newForm.controls , 'Mayur123')
+          
           }
         } else {
           this.formFieldDropdownArray[
@@ -4827,7 +4823,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
               if (masterType == "vendor") {
                 this.vendorList = JSON.parse(JSON.stringify(response.result));
-                console.log(this.vendorList , 'vendorlist')
+              
                 return;
               }
 
@@ -4847,7 +4843,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
                 this.categoryOptions = [...options];
               } else if (masterType == "sub_category") {
-                console.log("suboptions", options);
+               
 
                 this.sub_categoryOptions = [...options];
               }
@@ -4860,7 +4856,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 ].options = options;
                 this.locationOptions = [...options];
               } else {
-                console.log("i was not in ", options);
+               
 
                 this.formFieldDropdownArray[
                   _.findIndex(this.formFieldDropdownArray, {
@@ -4915,7 +4911,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       this.requestRaised = true;
       this.dropdownForm.isFormInvalid = false;
       let subCatSel = this.dropdownForm.newForm.controls["sub_category"].value;
-      console.log("subCatSel", subCatSel);
+    
       if (subCatSel)
         this.typeRaiseRequest = _.findWhere(this.sub_categoryOptions, {
           value: this.dropdownForm.newForm.controls["sub_category"].value,
@@ -5023,7 +5019,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         }
 
         this.tableData.push(obj);
-        console.log(this.tableData, "tabledataMayur123");
+       
         this.totalValue = this.tableData.reduce(
           (s, f) => s + f["6Total Cost"],
           0
@@ -5081,7 +5077,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       obj.bu_id = this.dropdownForm.newForm.controls["bu_id"].value,
       obj.subcategory = null;
     }
-  console.log(obj , 'objectData')
+ 
     //   this.approvarData = [
     //     {
     //         "Business Approval": [
@@ -5232,11 +5228,11 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       this.approversHeadings = Object.keys(this.approvarData[0]);
       } )
     }
-     console.log(this.apiData , 'apiDataValue');
+  
 
       //this.approversHeadings = Object.keys(this.approvarData[0]);
          
-      console.log(this.approversHeadings , 'checkingApprovar')
+    
   }
 
   viewStationaryConfiguration(index) {
@@ -5264,14 +5260,14 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   onsendpodetail(event) {
-    console.log(event, "evevevevevev");
+   
     this.globalService
       .getRequestWithParams("po/item-detail", {
         subcategory_id: this.apiData[0].subcategory_id,
         header_id: this.apiData[0].header_id,
       })
       .subscribe((res: any) => {
-        console.log(res, "poooooooooo");
+      
 
         if (res && res.sc == 1 && res.result && res.result.length) {
           _.each(res.result, (item) => {
@@ -5281,12 +5277,12 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
         this.displayPo = true;
         this.poData = res.result[0];
-        console.log(this.rowData, "rowdatanew");
+      
         this.poData = _.omit(this.poData);
         for (var key in this.poData) {
           this.poData[key] = this.poData[key] && this.poData[key].toString();
         }
-        console.log(event.rowData, this.form, "hhhhh");
+     
 
         setTimeout(() => {
           this.form.newForm.patchValue(this.poData);
@@ -5295,7 +5291,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   onsendpodetail1(event) {
-    console.log(this.stationaryTableData, "statatatataatataat", event);
+   
     this.globalService
       .getRequestWithParams("po/item-detail", {
         subcategory_id: event.subcategory_id,
@@ -5306,7 +5302,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
 
         this.displayPo = true;
         this.poData = res.result[0];
-        console.log(this.rowData, "rowdatanew");
+       
         this.poData = _.omit(this.poData);
         for (var key in this.poData1) {
           this.poData[key] = this.poData[key] && this.poData[key].toString();
@@ -5328,12 +5324,12 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   onSendpodetailpo(event) {
     if (this.form && this.form.newForm && this.form.newForm.valid) {
       let obj = this.form.newForm && this.form.newForm.value;
-      console.log(obj, "objbjbn", this.poData);
+    
 
       this.sweetAlert
         .confirm(`Are you sure you want to Send this request?`)
         .then((value) => {
-          console.log(this.poData, "podatatatat");
+         
           this.globalService
             .putRequest("po/save-detail", {
               subcategory_id: this.poData.subcategory_id.toString(),
@@ -5362,8 +5358,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   onInputChangeName(event, value, index, key) {
     this.tableData[index][key] = value;
     // this.apiData[index].description=value;
-    console.log("tableData desc", this.tableData);
-    console.log("apidata desc", this.apiData);
+ 
   }
 
   onStationaryInputChangeName(event, value, index, key) {
@@ -5422,14 +5417,14 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ondeliverysubmit(event, value, index, key) {
-    console.log(this.isDeliveryRequest, "api data345", this.firstTimeEntry);
+    
     if (this.isDeliveryRequest && this.firstTimeEntry) {
       this.firstTimeEntry = false;
       this.stationaryApiData = this.stationaryTableData.map((e) => {
         return { ...e };
       });
     }
-    console.log(this.isDeliveryRequest, "api data3456789", this.firstTimeEntry);
+    
     if (key == "delivery_remark") {
       this.stationaryApiData[index].delivery_remark = value;
       // this.stationaryTableData[index][key] = value;
@@ -5537,7 +5532,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
        this.approvarData = response.result;
        this.approversHeadings = Object.keys(this.approvarData[0]);
       } )
-    console.log('this.apiData' , this.apiData)
+    
   }
 
   onStationarySelectFile(event) {
@@ -5556,12 +5551,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
               "file size is too large, allowed maximum size is 10 MB."
             );
           } else {
-            console.log("eventList iss", eventList);
+           
             this.stationaryPropertyAttachments.push(eventList);
-            console.log(
-              "stationaryPropertyAttachments iss",
-              this.stationaryPropertyAttachments
-            );
+           
             this.fileDetails =
               this.stationaryPropertyAttachments.length.toString() +
               " file(s) selected";
@@ -5593,9 +5585,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
               "file size is too large, allowed maximum size is 10 MB."
             );
           } else {
-            console.log("eventList iss", eventList);
+        
             this.propertyAttachments.push(eventList);
-            console.log("propertyAttachments iss", this.propertyAttachments);
+           
             this.fileDetails =
               this.propertyAttachments.length.toString() + " file(s) selected";
           }
@@ -5691,7 +5683,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         this.tableData[j]["1S.No."] = j + 1;
       }
     }
-   console.log('tableDataApi' , this.apiData)
+  
     if (this.url == "raise-request" && this.tableData.length == 0) {
       this.maxHeaderLevel = false;
       this.dropdownForm.newForm.controls["category"].enable();
@@ -5712,7 +5704,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       this.requestRaised = false;
 
     }
-    console.log('Form values after reset:', this.dropdownForm.newForm.value);
+    
     let obj = {
       data : this.apiData,
       type : this.typeRaiseRequest ? this.typeRaiseRequest : 2,
@@ -5897,17 +5889,17 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     }
     let totalCost = 0;
 
-    console.log(this.apiData, 'this.apiData');
+   
     
     this.apiData.forEach((item) => {
       const value = parseFloat(item.value);
       const unit = parseFloat(item.unit);
       const itemTotalCost = value * unit;
-      console.log(itemTotalCost, 'totalCostHOD');
+  
     
       // Accumulate totalCost for each object
       totalCost += itemTotalCost;
-      console.log(totalCost , 'totalCostFinal')
+     
     });
     
     const isAmountLessThan3000 = totalCost <= 3000;
@@ -5991,7 +5983,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     _.each(this.propertyAttachments, (item) => {
       formData.append("file", item);
     });
-   console.log(formData , 'formData1234')
+ 
     this.sweetAlert
       .confirm(`Are you sure you want to raise this request?`)
       .then((value) => {
@@ -6008,7 +6000,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
           })
           .catch((err) => {
             this.apihitting = false;
-            console.log("err123", err);
+          
           });
       })
       .catch((value) => {
@@ -6026,7 +6018,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       (response: any) => {
       this.approvarData = response.result;
       } )
-    console.log(this.apiData ,  'onApprovalView' , this.typeRaiseRequest)
+   
   }
   getTableHeaders() {
     return this.approvarData.map(item => item.approvar_value);

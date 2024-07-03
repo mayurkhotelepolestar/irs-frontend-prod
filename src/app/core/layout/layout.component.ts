@@ -72,8 +72,6 @@ export class LayoutComponent implements OnInit, AfterViewInit{
     let token = 'authToken';
     this.name= this.authService.userInfo.value && this.authService.userInfo.value['name']
     this.sessionTime= this.authService.userInfo.value && this.authService.userInfo.value['session_expiresIn']
-    console.log(this.sessionTime , 'sessionTimecheck' , this.authService.userInfo.value)
-    console.log( this.cookieService.get(token), 'checkToken2')
     this.startSessionCheck();
     
   }
@@ -87,7 +85,7 @@ export class LayoutComponent implements OnInit, AfterViewInit{
       }
     });
     this.authService.completeUrl.subscribe(val => {
-      console.log(val, "compleeUrL");
+     
       this.isApproveRequest=false;
       this.showAmount = val && (val.toString().includes('/raise-request') || val.toString().includes('/approve-request/'))
       if(val && (val.toString().includes('/approve-request/'))){
@@ -193,7 +191,7 @@ export class LayoutComponent implements OnInit, AfterViewInit{
   ]
 
   hasAccess(row) {
-    // console.log(row,this.authService.userInfo.value);
+    
     return row && row.access_roles.indexOf(this.authService.userInfo.value && this.authService.userInfo.value.role_name) > -1 ? true : false;
     return true
   }
@@ -242,7 +240,7 @@ $(document).click(function(){
       
       const sessionExpiryTimeSec = Math.floor(new Date(this.sessionTime).getTime()) - 60;
     const  currentTimeSec = Math.floor( currentTime / 1000);
-      console.log(currentTimeSec , 'checkTime' , sessionExpiryTimeSec)
+   
       if (currentTimeSec == sessionExpiryTimeSec ) {
         this.logout(event);
       }
@@ -313,7 +311,7 @@ $(document).click(function(){
 
   showChange(){
     this.display = true;
-    console.log("hghghhghg",this.display);
+  
     
   }
 
@@ -400,7 +398,7 @@ getheaderdata(){
         });
 
         this.totalAmountBUBreakupVal.subscribe(val => {
-          console.log("vall iss",val);
+    
           
           if (val) {
             this.totalAmountBUBreakup=val;

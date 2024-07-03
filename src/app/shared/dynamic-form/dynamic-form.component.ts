@@ -80,15 +80,15 @@ export class DynamicFormComponent implements OnInit, AfterViewInit{
 
   @Input('addValidator') set addValidations(val){
     if(val && val.length){
-      console.log('val',val);
+     
       
       _.each(val,item=>{
         this.newForm.controls[item.control].setValidators(item.validations);
         this.newForm.controls[item.control].updateValueAndValidity();
-        console.log('field',this.newForm.controls[item.control]);
+     
         
       })
-      console.log('his.newform',this.newForm);
+    
       
     }
   };
@@ -96,7 +96,7 @@ export class DynamicFormComponent implements OnInit, AfterViewInit{
   @Input('compareValidators') set addcompareValidators(val){
     if(val){
     this.compareValidators = val
-    console.log(this.compareValidators,"this........");
+ 
     
     }
   };
@@ -178,13 +178,13 @@ export class DynamicFormComponent implements OnInit, AfterViewInit{
       _.each(arr, item => {
         if (item.inputType == 'editor' && !item.editable){
           this.editorConfig['editable'] = false;
-          console.log("first iff");
+      
           
         }
           if(item.inputType == 'editor' && item.editable)
           {
           this.editorConfig['editable'] = true;
-          console.log("second iff");
+       
           
           }
           
@@ -193,20 +193,20 @@ export class DynamicFormComponent implements OnInit, AfterViewInit{
         _.each(arr, item => {
           if (item.inputType == 'edito' && !item.editable){
             this.editorConfig['editable'] = false;
-            console.log("first iff");
+          
             
           }
             if(item.inputType == 'edito' && item.editable)
             {
             this.editorConfig['editable'] = true;
-            console.log("second iff");
+      
             
             }
             
           })
 
       this.formField = arr;
-      console.log(arr, "arr in formFields",this.editorConfig);
+     
       this.createControl();
     }
   }
@@ -243,7 +243,7 @@ export class DynamicFormComponent implements OnInit, AfterViewInit{
   }
 
 ngAfterViewInit(){
-  console.log("in afterview initttttt")
+ 
   
   // $('.inputText').each(function(){
   //   console.log("in afterview initttttt",$(this))
@@ -261,7 +261,7 @@ ngAfterViewInit(){
   createControl() {
     
     if (this.compareValidators) {
-      console.log("incompareValidatirs");
+   
       
       this.newForm = this.fb.group({}, {
         validators: compareValueValidator(this.compareValidators)
@@ -279,7 +279,7 @@ ngAfterViewInit(){
       this.newForm.addControl(field.control_name, control);
       checkSapceValidator(control)
     });
-    console.log('form created',this.newForm,this.compareValidators);
+   
     
 
   }
@@ -297,7 +297,7 @@ ngAfterViewInit(){
   }
 
   customEventTriggered(event){
-    console.log(event);
+  
     this.onCustomEvent.emit(event);
   }
 
@@ -319,10 +319,10 @@ ngAfterViewInit(){
     _.each(this.dateRangeFormat.toArray(), item => {
       item.overlayVisible = false;
     })
-    console.log("in claer")
+  
   }
   createDateFilter() {
-    console.log("33333333333333333333333333333333333333333",this.dateRangeFormat);
+    
     _.each(this.dateRangeFormat.toArray(), item => {
       item.overlayVisible = false;
     })

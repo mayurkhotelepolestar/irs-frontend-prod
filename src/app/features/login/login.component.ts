@@ -203,7 +203,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
 
   ngAfterViewInit(){
     this.showCookieData();
-    console.log('showCookie')
+   
   }
   showFirstSlide(): void {
     let slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
@@ -272,9 +272,9 @@ nextSlide(): void {
           // Call checkLogin API before showing SweetAlert
           this.globalService.postRequest('user/check-login', loginDetails).subscribe(
             (checkRes: any) => {
-              console.log(checkRes , 'checkRes')
+          
               if (checkRes.result.islogin == 1) {
-                console.log('checkItem')
+           
                 // Show SweetAlert if checkLogin is successful
                 this.sweetAlert.confirm(`You are already login from another session. Do you want to proceed?`).then((value) => {
                   if (value) {
@@ -286,7 +286,7 @@ nextSlide(): void {
                     }
                     this.apihiting = true;
                     this.sessionManagement.generateSessionId();
-                    console.log(this.loginForm, "ghghghg");
+               
                     this.loginForm.isFormInvalid = false;
                     this.globalService.postRequest('user/login', this.loginForm.newForm.value).subscribe(
                       (res: any) => {
@@ -303,7 +303,7 @@ nextSlide(): void {
                             this.storeCookieData();
                             const cookieOptions = { secure: true, sameSite: 'Strict' };
                             this.cookieService.put("authToken", res.result.token, cookieOptions);
-                            console.log(res.result.token, 'role', res.result);
+                         
                             this.toaster.showToaster('success', "Logged in successfully");
                             switch (res.result.role) {
                               case 1:
@@ -333,7 +333,7 @@ nextSlide(): void {
                 }
                 this.apihiting = true;
                 this.sessionManagement.generateSessionId();
-                console.log(this.loginForm, "ghghghg");
+              
                 this.loginForm.isFormInvalid = false;
                 this.globalService.postRequest('user/login', this.loginForm.newForm.value).subscribe(
                   (res: any) => {
@@ -350,7 +350,7 @@ nextSlide(): void {
                         this.storeCookieData();
                         const cookieOptions = { secure: true, sameSite: 'Strict' };
                         this.cookieService.put("authToken", res.result.token, cookieOptions);
-                        console.log(res.result.token, 'role', res.result);
+                      
                         this.toaster.showToaster('success', "Logged in successfully");
                         switch (res.result.role) {
                           case 1:
@@ -415,7 +415,7 @@ nextSlide(): void {
    
   }
   storeCookieData() {
-    console.log('store cookie',this.ifRemember,this.loginForm.newForm.value);
+    
     if (this.ifRemember) {
       const cookieOptions = { secure: true, sameSite: 'Strict' };
       this.cookieService.put("email", this.loginForm.newForm.value.email , cookieOptions);
@@ -435,7 +435,7 @@ nextSlide(): void {
         email: this.cookieService.get("email"),
         password: this.cookieService.get("password"),
       });
-      console.log(this.cookieService.get('remember'),"fgfggfggf");
+     
       
       this.ifRemember = this.cookieService.get("remember");
     }
@@ -446,7 +446,7 @@ nextSlide(): void {
       this.apihiting = true;
       this.otpform.isFormInvalid = false;
       let obj = this.otpform.newForm && this.otpform.newForm.value;
-      console.log(this.resetpasswordForm,'compareValidators');
+  
       obj['email'] = this.email
       this.globalService.putRequest('user/reset-password',obj).subscribe(
         (res:any)=>{

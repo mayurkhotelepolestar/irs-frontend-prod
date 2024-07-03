@@ -181,9 +181,9 @@ export class OtherItemsComponent implements OnInit {
             return this.toasterService.showToaster('error','file size is too large, allowed maximum size is 10 MB.');
           }
           else {
-            console.log("eventList iss", eventList);
+          
             this.propertyAttachments.push(eventList);
-            console.log("propertyAttachments iss", this.propertyAttachments);
+          
             this.fileDetails=this.propertyAttachments.length.toString()+" file(s) selected";
           }
         }

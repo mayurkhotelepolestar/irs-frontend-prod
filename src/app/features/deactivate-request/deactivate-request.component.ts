@@ -102,7 +102,7 @@ export class DeactivateRequestComponent implements OnInit {
   }
 
   onActionClick(event){    
-    console.log("event iss",event);
+
     
     if (event && event.action && event.action.label == 'View Request') {
       if(event.rowData && event.rowData.categoryname=="ERP"){

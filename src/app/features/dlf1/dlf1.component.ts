@@ -20,7 +20,7 @@ export class Dlf1Component implements OnInit {
   dlfOneData : any ;
   ngOnInit(): void {
     this.route.queryParams.subscribe(queryParams =>{
-      console.log(queryParams , 'SaveUrl')
+      
       this.dlfOneData  = Object.values(queryParams);
       const cookieOptions = { secure: true, sameSite: 'Strict' };
       this.cookieService.put("authToken", this.dlfOneData , cookieOptions)
@@ -32,7 +32,7 @@ export class Dlf1Component implements OnInit {
  
  this.globalService.postRequest('user/single-sign-on' , obj).subscribe(
       (res:any)=>{
-        console.log(res, 'Mayur123')
+       
         this.apihiting = false;
         const cookieOptions = { secure: true, sameSite: 'Strict' };
         this.cookieService.put("authToken", res.result && res.result.token , cookieOptions);
@@ -73,7 +73,7 @@ export class Dlf1Component implements OnInit {
         //   else{              
         //   // this.storeCookieData();
         //   // this.cookieService.put("authToken", res.result && res.result.token);
-        //   // console.log(res.result.token , 'role', res.result)
+        //   // (res.result.token , 'role', res.result)
         //   // this.toaster.showToaster('success',"Logged in successfully")
         //   // switch(res.result && res.result['role']){
         //   //   case 1:{

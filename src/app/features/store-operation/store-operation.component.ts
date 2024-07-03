@@ -235,10 +235,7 @@ maxDate: Date;
  
   }
   ngOnChanges() {
-    console.log( 'changes');
    
-   
-
   }
 
 
@@ -248,7 +245,7 @@ maxDate: Date;
   }
 
   saveOption() {
-    console.log('Selected option:', this.selectedOption);
+    
     // You can save this value to a database or use it for other purposes.
   }
   filteredItems = this.items;
@@ -275,7 +272,7 @@ maxDate: Date;
     this.globalService.getRequest(`asset?startsWith=${input} `).subscribe( (response: any) => {
       this.showSuggestions = true;
       this.suggestions = response.result;
-      console.log(this.suggestions , 'suggestion')
+    
     });
   }
   }
@@ -291,8 +288,7 @@ maxDate: Date;
      this.showSuggestions = false ;
       let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'employee_email' });
       
-      console.log(indexCompany , 'indexCompan1' , data)
-       console.log(this.formArrayPO[indexCompany]['options'] = data , 'dta2 ')
+     
     })
     this.selectedSuggestion = input
     if (input.length >= 1) {
@@ -309,9 +305,7 @@ getEmpIDSuggestions(input: string) {
     });
    this.showSuggestions = false ;
     let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'employee_id' });
-    
-    console.log(indexCompany , 'indexCompan1' , data)
-     console.log(this.formArrayPO[indexCompany]['options'] = data , 'dta2 ')
+   
   })
   this.selectedSuggestion = input
   if (input.length >= 1) {
@@ -329,8 +323,7 @@ getEmailSuggestions(input: string) {
     this.showSuggestions = false ;
     let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'employee_email' });
     
-    console.log(indexCompany , 'indexCompan1' , data)
-     console.log(this.formArrayPO[indexCompany]['options'] = data , 'dta2 ')
+   
   })
   this.selectedSuggestion = input
   if (input.length >= 1) {
@@ -365,7 +358,7 @@ selectEmpID(id: string) {
   this.globalService.getRequest(`asset?startsWith=${input} `).subscribe( (response: any) => {
     this.showSuggestions = true;
     this.editablesuggestions = response.result;
-    console.log(this.suggestions , 'suggestion')
+  
   });
 }
 }
@@ -386,17 +379,17 @@ selectEmpID(id: string) {
     
     this.showSuggestions = false;
     
-    console.log('Selected suggestion', suggestion);
+  
   }
   onSuggestionAsset(editSuggestion: any) {
     this.selectedSuggestion = editSuggestion;
-    console.log('Selected suggestion', editSuggestion);
+    
     const input = document.getElementById('search') as HTMLInputElement;
     input.value = editSuggestion;
     
     this.showSuggestions = false;
     
-    console.log('Selected suggestion', editSuggestion);
+  
   }
   onSuggestionSelectedOrder(suggestion: any) {
     this.selectedSuggestion = suggestion;
@@ -406,7 +399,7 @@ selectEmpID(id: string) {
     
     this.showSuggestions = false;
     
-    console.log('Selected suggestion', suggestion);
+  
   }
   search(event) {
     this.suggestions1 = [...Array(10).keys()].map(item => event.query + '-' + item);
@@ -433,7 +426,7 @@ selectEmpID(id: string) {
       const worksheet = workbook.Sheets[sheetName];
       const excelData = XLSX.utils.sheet_to_json(worksheet, { raw: true }, );
       const newObj = Object.setPrototypeOf(excelData, null);
-      console.log(newObj, 'excelData' , excelData)
+     
         _.each(excelData, item => {
           var tempitem = {
           
@@ -492,7 +485,7 @@ selectEmpID(id: string) {
             tempitem.company = null
           }
           this.bulkExcelData.push(tempitem)
-        console.log(tempitem , 'tempitem2')
+       
         });
         
  
@@ -564,7 +557,7 @@ selectEmpID(id: string) {
       this.masterService.getMaster(master).then(
         (res: any) => {
           resolve(res)
-          console.log(res, 'ressssssssssssss')
+        
         }
       ).catch(
         (err) => {
@@ -578,7 +571,7 @@ selectEmpID(id: string) {
       this.masterService.getMasterEmail(master).then(
         (res: any) => {
           resolve(res)
-          console.log(res, 'ressssssssssssss')
+        
         }
       ).catch(
         (err) => {
@@ -611,7 +604,7 @@ selectEmpID(id: string) {
     return new Promise((resolve, reject) => {
       this.globalService.getRequest('procurement/getDropdownData', obj).subscribe(
         (response: any) => {
-          console.log(response, 'response1234')
+         
           if (response && response.sc == 1) {
 
             _.each(response.result, item => {
@@ -625,7 +618,7 @@ selectEmpID(id: string) {
               this.formArr2[_.findIndex(this.formArr2, { control_name: 'vendor2' })].options = options;
               this.formArr2[_.findIndex(this.formArr3, { control_name: 'vendor3' })].options = options;
               this.vendorOptions = [...options];
-              console.log(this.vendorOptions, 'vendor Options')
+             
             }
 
 
@@ -3726,7 +3719,7 @@ selectEmpID(id: string) {
     return new Promise((resolve, reject) => {
       this.globalService.getRequestWithParams("asset", { type: 'inventory' }).subscribe(
         (response: any) => {
-          console.log(response, "mayur");
+        
           if (
             response &&
             response.sc == 1 &&
@@ -3771,7 +3764,7 @@ selectEmpID(id: string) {
                   return item.status == 1
                 });
                 this.companyOptions = data;
-                console.log(this.companyOptions, 'company')
+                
                 let indexCompany = _.findIndex(this.formArrAllocation, { control_name: 'company' });
                 this.formArrAllocation[indexCompany]['options'] = data
               })
@@ -3849,9 +3842,9 @@ selectEmpID(id: string) {
             }
 
 
-            console.log(tempitem, 'impoteddata');
+         
           });
-          console.log(data , 'tempdata')
+         
         }
       
       };
@@ -4043,7 +4036,7 @@ selectEmpID(id: string) {
         let companyName = this.companyOptions.find(company => company.id === response.result.company);
         
        this.apihitting = false;
-       console.log(response.result , 'resdpl')
+     
       //  this.showData = true
        const newObj = Object.setPrototypeOf(response.result, null);
        if (response.result.employee_email == 'ithelpdesk@dlf.in' && response.result.allocation_approved_at != null) {
@@ -4070,7 +4063,7 @@ selectEmpID(id: string) {
         ; 
        
        
-          console.log(this.searchData , 'searchData ' , this.employeeIdData)
+      
           this.searchData['company'] = companyName.name;
         
          
@@ -4151,7 +4144,7 @@ selectEmpID(id: string) {
         let companyName = this.companyOptions.find(company => company.id === response.result.company);
         
        this.apihitting = false;
-       console.log(response.result , 'resdpl')
+     
       //  this.showData = true
        const newObj = Object.setPrototypeOf(response.result, null);
        if (response.result[0].employee_email == 'ithelpdesk@dlf.in' && response.result[0].allocation_approved_at != null) {
@@ -4284,26 +4277,26 @@ selectEmpID(id: string) {
         let companyName = this.companyOptions.find(company => company.id === response.result.company);
         
        this.apihittingName = false;
-       console.log(response.result , 'resdpl')
+     
       //  this.showData = true
        const newObj = Object.setPrototypeOf(response.result, null);
        if (response.result[0].employee_email == 'ithelpdesk@dlf.in' && response.result[0].allocation_approved_at != null) {
          this.showBtn = true ;
          this.deallocated = false ;
          this.showMessage = false ;
-         console.log(response.result , 'check1')
+        
        }
        else if (response.result[0].employee_email != 'ithelpdesk@dlf.in' && response.result[0].allocated_till ==  null && response.result[0].allocation_approved_at != null  ){
          this.showBtn = false ;
          this.deallocated = true ; 
          this.showMessage = false ;
-         console.log(response.result , 'check2')
+       
        }
        else if ((response.result[0].allocation_approved_at == null || response.result[0].allocated_till != null) && response.result.length != 0) {
           this.showBtn = false;
           this.deallocated = false
           this.showMessage = true ;
-          console.log(response.result , 'check3')
+        
        }
        if ( response.result.length === 1 ) {
         this.allocationHistoryBtn = true ;
@@ -4420,26 +4413,26 @@ selectEmpID(id: string) {
         let companyName = this.companyOptions.find(company => company.id === response.result.company);
         
        this.apihittingempId = false;
-       console.log(response.result , 'resdpl')
+      
       //  this.showData = true
        const newObj = Object.setPrototypeOf(response.result, null);
        if (response.result[0].employee_email == 'ithelpdesk@dlf.in' && response.result[0].allocation_approved_at != null) {
          this.showBtn = true ;
          this.deallocated = false ;
          this.showMessage = false ;
-         console.log(response.result , 'check1')
+       
        }
        else if (response.result[0].employee_email != 'ithelpdesk@dlf.in' && response.result[0].allocated_till ==  null && response.result[0].allocation_approved_at != null  ){
          this.showBtn = false ;
          this.deallocated = true ; 
          this.showMessage = false ;
-         console.log(response.result , 'check2')
+        
        }
        else if ((response.result[0].allocation_approved_at == null || response.result[0].allocated_till != null) && response.result.length != 0) {
           this.showBtn = false;
           this.deallocated = false
           this.showMessage = true ;
-          console.log(response.result , 'check3')
+        
        }
        if ( response.result.length === 1 ) {
         this.allocationHistoryBtn = true ;
@@ -4539,7 +4532,7 @@ selectEmpID(id: string) {
   onSerialNumberClick(item: any) {
   
     const serialNumber = item.serial_number;
-    console.log('Clicked Serial Number:', serialNumber);
+  
     this.globalService.getRequestWithParams("asset/" +  serialNumber).subscribe(
       (response: any) => {
      
@@ -4577,7 +4570,7 @@ selectEmpID(id: string) {
       let companyName = this.companyOptions.find(company => company.id === response.result.company);
       
      this.apihitting = false;
-     console.log(response.result , 'resdpl')
+    
     //  this.showData = true
      const newObj = Object.setPrototypeOf(response.result, null);
      if (response.result.employee_email == 'ithelpdesk@dlf.in' && response.result.allocation_approved_at != null) {
@@ -4604,7 +4597,7 @@ selectEmpID(id: string) {
        this.viewData = response.result ;
      this.employeeData = false ;
      
-        console.log(this.searchData , 'searchData ' , this.employeeIdData)
+      
         this.searchData['company'] = companyName.name;
       
        
@@ -4633,7 +4626,7 @@ selectEmpID(id: string) {
   }
   getApprovalHistory() {
     this.approvalsHistory = true;
-      console.log(this.serialNumber , 'serialnumberData')
+    
     this.globalService.getRequestWithParams("asset/" + this.serialData + "/allocation-history").subscribe(
       (response: any) => {
     
@@ -4648,7 +4641,7 @@ selectEmpID(id: string) {
         } )
         
           this.ApprovalData = response.result;
- console.log(this.ApprovalData , ' MayurChecking' , response.result)
+
       
       },
   
@@ -4709,7 +4702,7 @@ selectEmpID(id: string) {
         let companyName = this.companyOptions.find(company => company.id === response.result.company);
      
        this.apihitting = false;
-       console.log(response.result , 'resdpl')
+      
        this.showData = true
        const newObj = Object.setPrototypeOf(response.result, null);
       
@@ -4810,7 +4803,7 @@ selectEmpID(id: string) {
            
              
              let indexCompany = _.findIndex(this.formArr12, { control_name: 'asset_location' });
-             console.log(indexCompany , 'indexCompan1')
+            
              this.locationOptions = data;
              _.each(this.locationOptions,item=>{
             
@@ -4828,7 +4821,7 @@ selectEmpID(id: string) {
            setTimeout(() => {
              this.form12.newForm.controls["allocation_type"].valueChanges.subscribe(
                (val) => {
-                 console.log(val, 'value1234')
+               
                  if (val == 'Self') {
                    this.formArr12[
                      _.findIndex(this.formArr6, {
@@ -4847,7 +4840,7 @@ selectEmpID(id: string) {
              )
              this.form11.newForm.controls["warranty_type"].valueChanges.subscribe(
                (val) => {
-                 console.log(val, 'value1234')
+            
                  if (val == 'Manufacturer') {
                    this.formArr11[
                      _.findIndex(this.formArr11, {
@@ -4878,9 +4871,9 @@ selectEmpID(id: string) {
                 return item.status == 1
               });
             
-              console.log(this.companyOptions, 'supplier_name')
+            
               let indexCompany = _.findIndex(this.formArr11, { control_name: 'supplier_name' });
-              console.log(indexCompany , 'indexCompan1')
+             
               this.vendorOptions = data;
               _.each(this.vendorOptions,item=>{
              
@@ -4889,11 +4882,11 @@ selectEmpID(id: string) {
                
                });
               this.formArr11[indexCompany]['options'] = this.vendorOptions
-             console.log( this.formArr11[indexCompany]['options'] , 'asw')
+           
             }) 
             //  delete this.patchData.company,
             //  delete this.patchData.company_name
-             console.log(this.patchData , 'pathchData')
+            
              this.patchData.allocated_to = this.patchData.allocated_to.split('(')[0].trim();
              
              this.form10.newForm.patchValue( this.patchData);
@@ -4913,14 +4906,14 @@ selectEmpID(id: string) {
        });
        
        this.employeeOptions = data;
-       console.log(this.employeeOptions , 'employee')
+     
        _.each(this.employeeOptions,item=>{
         
          item.label = item.name + " " + '('+ item.email+')';
          item.value = item.allocated_to = item.name
         
         });
-          console.log( this.employeeOptions , 'formArray')
+        
        let indexCompany = _.findIndex(this.formArr12, { control_name: 'allocated_to' });
        
           this.formArr12[indexCompany]['options'] = this.employeeOptions
@@ -4928,14 +4921,14 @@ selectEmpID(id: string) {
        this.form12.newForm.controls["allocated_to"].valueChanges.subscribe(
          (val ) => {
       
-           console.log(val, 'value1234' , this.employeeOptions)
+           
            
            const myObject = this.employeeOptions.find(item =>{
-             console.log(val, 'value123' , item.name )
+          
           return   item.allocated_to == val
           });
         
-           console.log(myObject , 'myObject')
+          
          this.form6.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , department : myObject.department});
             
           
@@ -4960,7 +4953,7 @@ selectEmpID(id: string) {
           
             
             let indexCompany = _.findIndex(this.formArr15, { control_name: 'asset_location' });
-            console.log(indexCompany , 'indexCompan1')
+          
             this.locationOptions = data;
             _.each(this.locationOptions,item=>{
            
@@ -4983,7 +4976,7 @@ selectEmpID(id: string) {
           setTimeout(() => {
             this.form13.newForm.controls["name"].valueChanges.subscribe(
               (val) => {
-                console.log(val, 'value1234')
+              
              
                 if (val === 'Software') {
                   this.form13.newForm.controls['ram'].setValue('N/A');
@@ -5000,7 +4993,7 @@ selectEmpID(id: string) {
              )
             this.form15.newForm.controls["allocation_type"].valueChanges.subscribe(
               (val) => {
-                console.log(val, 'value1234')
+              
                 if (val == 'Self') {
                   this.formArr15[
                     _.findIndex(this.formArr15, {
@@ -5019,7 +5012,7 @@ selectEmpID(id: string) {
             )
             this.form14.newForm.controls["warranty_type"].valueChanges.subscribe(
               (val) => {
-                console.log(val, 'value1234')
+             
                 if (val == 'Manufacturer') {
                   this.formArr14[
                     _.findIndex(this.formArr14, {
@@ -5056,9 +5049,9 @@ selectEmpID(id: string) {
                return item.status == 1
              });
            
-             console.log(this.companyOptions, 'supplier_name')
+           
              let indexCompany = _.findIndex(this.formArr14, { control_name: 'supplier_name' });
-             console.log(indexCompany , 'indexCompan1')
+            
              this.vendorOptions = data;
              _.each(this.vendorOptions,item=>{
             
@@ -5067,11 +5060,11 @@ selectEmpID(id: string) {
               
               });
              this.formArr14[indexCompany]['options'] = this.vendorOptions
-            console.log( this.formArr14[indexCompany]['options'] , 'asw')
+           
            }) 
            //  delete this.patchData.company,
            //  delete this.patchData.company_name
-            console.log(this.patchData , 'pathchData')
+           
             this.patchData.allocated_to = this.patchData.allocated_to.split('(')[0].trim();
             
             this.form13.newForm.patchValue( this.patchData);
@@ -5091,14 +5084,14 @@ selectEmpID(id: string) {
       });
       
       this.employeeOptions = data;
-      console.log(this.employeeOptions , 'employee')
+   
       _.each(this.employeeOptions,item=>{
        
         item.label = item.name + " " + '('+ item.email+')';
         item.value = item.allocated_to = item.name
        
        });
-         console.log( this.employeeOptions , 'formArray')
+        
       let indexCompany = _.findIndex(this.formArr15, { control_name: 'allocated_to' });
       
          this.formArr12[indexCompany]['options'] = this.employeeOptions
@@ -5106,14 +5099,14 @@ selectEmpID(id: string) {
       this.form15.newForm.controls["allocated_to"].valueChanges.subscribe(
         (val ) => {
      
-          console.log(val, 'value1234' , this.employeeOptions)
+         
           
           const myObject = this.employeeOptions.find(item =>{
-            console.log(val, 'value123' , item.name )
+          
          return   item.allocated_to == val
          });
        
-          console.log(myObject , 'myObject')
+       
         this.form15.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , department : myObject.department});
            
          
@@ -5227,11 +5220,11 @@ selectEmpID(id: string) {
         return;
     }
 
-    console.log(this.PoFile, 'selected1File', this.result)
+  
     this.isDeleteIconClicked = false;
     this.result.pofilename = this.PoFile.name;
     this.allocatedFile.pofilename = this.PoFile.name;
-    console.log(this.PoFile, 'selectedFile', this.allocatedFile)
+   
 
     // Call your server-side upload method here
     // Ensure that your server-side logic also checks the file extension
@@ -5255,19 +5248,19 @@ async onFileSelected(event: any) {
 
   this.result.invoicefilename = this.selectedFile.name;
   this.allocatedFile.invoicefilename = this.selectedFile.name;
-  console.log(this.selectedFile, 'selectedFile');
+
   await this.addAsset(event);
 }
 
 
 async addAsset(e) {
-  console.log(this.selectedSuggestion, 'orderdata');
+
   if (this.form.newForm.valid && this.form1.newForm.valid && this.form2.newForm.valid) {
       const asset1 = this.form.newForm.value;
       const asset2 = this.form1.newForm.value;
       const asset3 = this.form2.newForm.value;
       asset3.allocated_to = asset3.allocated_to.split('(')[0].trim();
-  console.log( asset1 , 'checkDetails')
+
       let obj = {
           ...asset1,
           ...asset2,
@@ -5329,7 +5322,7 @@ async addAsset(e) {
 saveEditAsset(e) {
    
     this.editAssetDetails = this.form10.newForm && this.form10.newForm.value;
-   console.log ( this.selectedSuggestion , 'orderdata' )
+  
   
     const asset1 = this.form10.newForm.value;
     const asset2 = this.form11.newForm.value;
@@ -5408,7 +5401,7 @@ saveEditAsset(e) {
 saveAsset(e) {
    
   // this.editAssetDetails = this.form10.newForm && this.form10.newForm.value;
- console.log ( this.selectedSuggestion , 'orderdata' )
+
 
   const asset1 = this.form13.newForm.value;
   const asset2 = this.form14.newForm.value;
@@ -5467,7 +5460,7 @@ saveAsset(e) {
     obj['show_remark'] = 0;
     const formData = new FormData()
     formData.set('obj' , JSON.stringify(obj) )
-    console.log(this.serialData , 'serialData')
+   
     this.PoFile &&  formData.set('edit_pofile' , this.PoFile )
     this.selectedFile && formData.set('edit_invoicefile' , this.selectedFile)
   this.apihitting = true;
@@ -5553,7 +5546,7 @@ deleteInvoiceFile() {
     this.PoFile &&  formData.set('pofile' , this.PoFile )
     this.selectedFile && formData.set('invoicefile' , this.selectedFile)
     this.apihitting = true;
-    console.log(this.PoFile , 'checkData' , this.selectedFile)
+   
     this.sweetAlert
       .confirm(`Are you sure you want to Send this request?`)
       .then((value) => {
@@ -5614,14 +5607,14 @@ ReallocateAsset(e) {
 
   }
  obj['isreallocate'] = 1 ;
-  console.log(this.viewData , 'viewData');
+  
   objectsArray.push(obj);
   const formData = new FormData()
   formData.set('obj' , JSON.stringify(objectsArray) );
   this.PoFile &&  formData.set('pofile' , this.PoFile )
    this.selectedFile && formData.set('invoicefile' , this.selectedFile)
   this.apihitting = true;
-  console.log(this.PoFile , 'checkData' , this.selectedFile)
+
   this.sweetAlert
     .confirm(`Are you sure you want to Send this request?`)
     .then((value) => {
@@ -5666,7 +5659,7 @@ ReallocateAsset(e) {
       });
       this.companyOptions = data;
       let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'company' });
-      console.log(indexCompany , 'indexCompan')
+    
       this.formArrayPO[indexCompany]['options'] = data
     }) 
   
@@ -5679,9 +5672,9 @@ ReallocateAsset(e) {
         return item.status == 1
       });
     
-      console.log(this.companyOptions, 'supplier_name')
+     
       let indexCompany = _.findIndex(this.formArr2, { control_name: 'supplier_name' });
-      console.log(indexCompany , 'indexCompan1')
+     
       this.vendorOptions = data;
       _.each(this.vendorOptions,item=>{
      
@@ -5690,7 +5683,7 @@ ReallocateAsset(e) {
        
        });
       this.formArr2[indexCompany]['options'] = this.vendorOptions
-     console.log( this.formArr2[indexCompany]['options'] , 'asw')
+     
     }) 
     this.getMasterDropdown('manufacturer').then(data => {
       data = _.filter(data, item => {
@@ -5698,16 +5691,16 @@ ReallocateAsset(e) {
       });
     
      
-       console.log(this.manufacturerOptions , 'checkMAnfacture')
+      
       let indexCompany = _.findIndex(this.formArr1, { control_name: 'manufacturer' });
-      console.log(indexCompany , 'indexCompan1')
+  
       this.manufacturerOptions = data;
       _.each(this.manufacturerOptions,item=>{
      
         item.value = item.label= item.manufacturer = item.name;
        });
       this.formArr1[indexCompany]['options'] = this.manufacturerOptions
-     console.log( this.formArr1[indexCompany]['options'] , 'asw',this.manufacturerOptions )
+   
     }) 
     this.getMasterDropdown('location').then(data => {
       data = _.filter(data, item => {
@@ -5716,7 +5709,7 @@ ReallocateAsset(e) {
     
       
       let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'asset_location' });
-      console.log(indexCompany , 'indexCompan1')
+     
       this.locationOptions = data;
       _.each(this.locationOptions,item=>{
      
@@ -5734,11 +5727,10 @@ ReallocateAsset(e) {
       
       let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'employee_email' });
       
-      console.log(indexCompany , 'indexCompan1')
-       console.log(this.formArrayPO[indexCompany]['options'] = data , 'dta2 ')
+     
     }) 
     this.employeeOptions = data;
-    console.log(this.employeeOptions , 'employyeOptions')
+   
     _.each(this.employeeOptions,item=>{
  
       item.value = item.label= item.allocated_to = item.name + " " + '('+ item.email+')';
@@ -5757,8 +5749,7 @@ ReallocateAsset(e) {
     
     
      this.form2.newForm.patchValue({ allocated_to : itHelpdesk.name + " " + '('+ itHelpdesk.email+')', employee_id : itHelpdesk.id , employee_email : itHelpdesk.email  , department : itHelpdesk.department })
-     console.log(itHelpdesk , 'itHelpdesk')
-       console.log( this.employeeOptions , 'formArray')
+  
     let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'allocated_to' });
     
        this.formArrayPO[indexCompany]['options'] = this.employeeOptions
@@ -5766,17 +5757,17 @@ ReallocateAsset(e) {
     this.form2.newForm.controls["allocated_to"].valueChanges.subscribe(
       (val ) => {
    
-        console.log(val, 'value1234' , )
+      
         
         const myObject = this.employeeOptions.find(item =>{
-          console.log(val, 'value123' , item.name )
+      
        return   item.allocated_to == val
         
       
         
         });
      
-        console.log(myObject , 'checkMyobject')
+      
            this.form2.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email  , department : myObject.department });
        
       }
@@ -5822,7 +5813,7 @@ ReallocateAsset(e) {
    
     this.form.newForm.controls["name"].valueChanges.subscribe(
       (val) => {
-        console.log(val, 'value1234')
+     
      
         if (val === 'Software') {
           this.form.newForm.controls['type'].setValue('Software');
@@ -5848,7 +5839,6 @@ ReallocateAsset(e) {
     )
     this.form1.newForm.controls["warranty_type"].valueChanges.subscribe(
       (val) => {
-        console.log(val, 'value1234')
         if (val == 'Manufacturer') {
           this.formArr2[
             _.findIndex(this.formArr2, {
@@ -5868,7 +5858,7 @@ ReallocateAsset(e) {
 
     this.form2.newForm.controls["allocation_type"].valueChanges.subscribe(
       (val) => {
-        console.log(val, 'value1234')
+      
         if (val == 'Self') {
           this.formArrayPO[
             _.findIndex(this.formArrayPO, {
@@ -5896,7 +5886,7 @@ ReallocateAsset(e) {
     this.id = event.rowData.id
     if (event && event.action && event.action.label == "Add") {
       this.display = true;
-      console.log(this.form, 'ABCD')
+    
 
       this.globalService.getRequestWithParams("asset/new/" + event.rowData.id).subscribe(
         (response: any) => {
@@ -5915,13 +5905,13 @@ ReallocateAsset(e) {
          
 
           setTimeout(() => {
-            console.log(response.result[0], 'dlf')
+          
             this.form.newForm.patchValue(response.result[0]);
             this.form1.newForm.patchValue(response.result[0]);
             this.form2.newForm.patchValue(response.result[0]);
             this.form1.newForm.controls["warranty_type"].valueChanges.subscribe(
               (val) => {
-                console.log(val, 'value1234')
+              
                 if (val == 2) {
                   this.formArr2[
                     _.findIndex(this.formArr2, {
@@ -5940,7 +5930,7 @@ ReallocateAsset(e) {
             )
             this.form2.newForm.controls["allocation_type"].valueChanges.subscribe(
               (val) => {
-                console.log(val, 'value1234')
+                
                 if (val == 1) {
                   this.formArrayPO[
                     _.findIndex(this.formArrayPO, {
@@ -6004,7 +5994,7 @@ ReallocateAsset(e) {
                 return item.status == 1
               });
             let indexCompany = _.findIndex(this.formArr12, { control_name: 'asset_location' });
-              console.log(indexCompany , 'indexCompan1')
+            
               this.locationOptions = data;
               _.each(this.locationOptions,item=>{
              
@@ -6043,7 +6033,7 @@ ReallocateAsset(e) {
           
         
           setTimeout(() => {
-            console.log('value1234')
+          
             this.form10.newForm.controls["name"].valueChanges.subscribe(
               (val) => {
               
@@ -6069,7 +6059,7 @@ ReallocateAsset(e) {
             )
             this.form12.newForm.controls["allocation_type"].valueChanges.subscribe(
               (val) => {
-                console.log(val, 'value1234')
+              
                 if (val == 'Self') {
                   this.formArr12[
                     _.findIndex(this.formArr6, {
@@ -6088,7 +6078,7 @@ ReallocateAsset(e) {
             )
             this.form11.newForm.controls["warranty_type"].valueChanges.subscribe(
               (val) => {
-                console.log(val, 'value1234')
+              
                 if (val == 'Manufacturer') {
                   this.formArr11[
                     _.findIndex(this.formArr11, {
@@ -6111,9 +6101,9 @@ ReallocateAsset(e) {
                return item.status == 1
              });
            
-             console.log(this.companyOptions, 'supplier_name')
+            
              let indexCompany = _.findIndex(this.formArr11, { control_name: 'supplier_name' });
-             console.log(indexCompany , 'indexCompan1')
+            
              this.vendorOptions = data;
              _.each(this.vendorOptions,item=>{
             
@@ -6122,11 +6112,11 @@ ReallocateAsset(e) {
               
               });
              this.formArr11[indexCompany]['options'] = this.vendorOptions
-            console.log( this.formArr11[indexCompany]['options'] , 'asw')
+          
            }) 
             // delete this.patchData.company,
             // delete this.patchData.company_name
-            console.log(this.patchData , 'pathchData')
+           
             this.patchData.allocated_to = this.patchData.allocated_to.split('(')[0].trim();
             
         
@@ -6139,14 +6129,14 @@ ReallocateAsset(e) {
         });
         
         this.employeeOptions = data;
-        console.log(this.employeeOptions , 'employee')
+       
         _.each(this.employeeOptions,item=>{
          
           item.label = item.name + " " + '('+ item.email+')';
           item.value = item.allocated_to = item.name
          
          });
-           console.log( this.employeeOptions , 'formArray')
+          
         let indexCompany = _.findIndex(this.formArr12, { control_name: 'allocated_to' });
         
            this.formArr12[indexCompany]['options'] = this.employeeOptions
@@ -6154,14 +6144,14 @@ ReallocateAsset(e) {
         this.form12.newForm.controls["allocated_to"].valueChanges.subscribe(
           (val ) => {
        
-            console.log(val, 'value1234' , this.employeeOptions)
+        
             
             const myObject = this.employeeOptions.find(item =>{
-              console.log(val, 'value123' , item.name )
+           
            return   item.allocated_to == val
            });
          
-            console.log(myObject , 'myObject')
+        
           this.form12.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , department : myObject.department});
              
            
@@ -6189,14 +6179,12 @@ ReallocateAsset(e) {
         (response: any) => {
         
 
-          console.log(event.rowData, "roeowowowo", response
-            .result[0]);
           response.result[0] = _.omit(response.result[0]);
           for (var key in response.result[0]) {
             response.result[0][key] =
               response.result[0][key] && response.result[0][key].toString();
           }
-          console.log(event.rowData, this.form, "hhhhh");
+     
 
           setTimeout(() => {
             this.form.newForm.patchValue(response.result[0]);
@@ -6275,14 +6263,13 @@ ReallocateAsset(e) {
     }
     else if (event && event.action && event.action.label == "View Inventory") {
       this.allocationForm = true;
-      console.log(this.result , 'this.result')
-      console.log(event.rowData, "roeowowowo");
+   
       event.rowData = _.omit(event.rowData);
       for (var key in event.rowData) {
         event.rowData[key] =
           event.rowData[key] && event.rowData[key].toString();
       }
-      console.log(event.rowData, this.form, "hhhhh");
+     
 
       setTimeout(() => {
         this.form3.newForm.patchValue(event.rowData);
@@ -6300,14 +6287,14 @@ ReallocateAsset(e) {
             item["status"] = item.type == 1 ? "In Stock" : "In Use";
             item["allocation_type"] = item.allocation_type;
           });
-          console.log(event.rowData, "roeowowowo", response);
+         
           event.rowData = _.omit(response.result[0]);
           for (var key in response.result[0]) {
             response.result[0][key] =
               response.result[0][key] && response.result[0][key].toString();
           }
 
-          console.log(event.rowData, this.form, "hhhhh");
+          
 
           setTimeout(() => {
             this.form.newForm.patchValue(response.result[0]);
@@ -6328,7 +6315,7 @@ ReallocateAsset(e) {
     this.deallocation = true;
    
     let obj = this.selectedSuggestion
-    console.log(obj , 'hi')
+    
  
       this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
         (response: any) => {  response.result.purchase_date =
@@ -6361,7 +6348,7 @@ ReallocateAsset(e) {
           
             
             let indexCompany = _.findIndex(this.formArr9, { control_name: 'asset_location' });
-            console.log(indexCompany , 'indexCompan1')
+           
             this.locationOptions = data;
             _.each(this.locationOptions,item=>{
            
@@ -6387,27 +6374,27 @@ ReallocateAsset(e) {
     
   }
   onDateSelect(event: any) { 
-    console.log(event , 'evano')
+  
   }
 
   getAllocation() {
      this.allocationForm = true
     
     let obj = this.selectedSuggestion
-     console.log(this.result , 'this.resultData')
+ 
   
       this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
         (response: any) => { 
-          console.log(response.result , 'this.resultData')
+         
           this.getMasterDropdown('location').then(data => {
             data = _.filter(data, item => {
               return item.status == 1
             });
             this.allocatedFile = response.result
-             console.log(response , 'changeData')
+            
             
             let indexCompany = _.findIndex(this.formArr6, { control_name: 'asset_location' });
-            console.log(indexCompany , 'indexCompan1')
+           
             this.locationOptions = data;
             _.each(this.locationOptions,item=>{
            
@@ -6433,7 +6420,7 @@ ReallocateAsset(e) {
           setTimeout(() => {
             this.form6.newForm.controls["allocation_type"].valueChanges.subscribe(
               (val) => {
-                console.log(val, 'value1234')
+               
                 if (val == 'Self') {
                   this.formArr6[
                     _.findIndex(this.formArr6, {
@@ -6452,7 +6439,7 @@ ReallocateAsset(e) {
             )
             this.form5.newForm.controls["warranty_type"].valueChanges.subscribe(
               (val) => {
-                console.log(val, 'value1234')
+             
                 if (val == 'Manufacturer') {
                   this.formArr5[
                     _.findIndex(this.formArr5, {
@@ -6485,7 +6472,7 @@ ReallocateAsset(e) {
               this.formArr6[indexCompany]['options'] = data
             })
            
-            console.log(this.patchData , 'pathchData')
+        
             this.patchData.allocated_to = this.patchData.allocated_to.split('(')[0].trim();
             
             this.form4.newForm.patchValue( this.patchData);
@@ -6505,14 +6492,14 @@ ReallocateAsset(e) {
       });
       
       this.employeeOptions = data;
-      console.log(this.employeeOptions , 'employee')
+    
       _.each(this.employeeOptions,item=>{
        
         item.label = item.name + " " + '('+ item.email+')';
         item.value = item.allocated_to = item.name ;
        
        });
-         console.log( this.employeeOptions , 'formArray')
+        
       let indexCompany = _.findIndex(this.formArr6, { control_name: 'allocated_to' });
       
          this.formArr6[indexCompany]['options'] = this.employeeOptions
@@ -6520,14 +6507,14 @@ ReallocateAsset(e) {
       this.form6.newForm.controls["allocated_to"].valueChanges.subscribe(
         (val ) => {
      
-          console.log(val, 'value1234' , this.employeeOptions)
+        
           
           const myObject = this.employeeOptions.find(item =>{
-            console.log(val, 'value123' , item.name )
+          
          return   item.allocated_to == val
          });
        
-          console.log(myObject , 'myObject')
+        
         this.form6.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , department : myObject.department});
        }
       )
@@ -6538,7 +6525,7 @@ ReallocateAsset(e) {
     this.ReallocationForm = true
    
    let obj = this.selectedSuggestion
-    console.log(this.result , 'this.resultData')
+   
  
      this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
        (response: any) => {  this.getMasterDropdown('location').then(data => {
@@ -6547,10 +6534,10 @@ ReallocateAsset(e) {
            });
            this.allocatedFile = response.result;
            
-            console.log(response.result.allocated_to , 'changeData')
+           
            
            let indexCompany = _.findIndex(this.formArr18, { control_name: 'asset_location' });
-           console.log(indexCompany , 'indexCompan1')
+           
            this.locationOptions = data;
            _.each(this.locationOptions,item=>{
           
@@ -6567,14 +6554,14 @@ ReallocateAsset(e) {
       });
       
       this.employeeOptions = data;
-      console.log(this.employeeOptions , 'employee')
+    
       _.each(this.employeeOptions,item=>{
        
         item.label = item.name + " " + '('+ item.email+')';
         item.value = item.allocated_to = item.name ;
        
        });
-         console.log( this.employeeOptions , 'formArray')
+         
       let indexCompany = _.findIndex(this.formArr18, { control_name: 'allocated_to' });
       
          this.formArr18[indexCompany]['options'] = this.employeeOptions
@@ -6582,14 +6569,14 @@ ReallocateAsset(e) {
       this.form18.newForm.controls["allocated_to"].valueChanges.subscribe(
         (val ) => {
      
-          console.log(val, 'value1234' , this.employeeOptions)
+        
           
           const myObject = this.employeeOptions.find(item =>{
-            console.log(val, 'value123' , item.name )
+           
          return   item.allocated_to == val
          });
        
-          console.log(myObject , 'myObject')
+        
         this.form18.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , department : myObject.department});
        }
       )
@@ -6661,7 +6648,7 @@ ReallocateAsset(e) {
              this.formArr18[indexCompany]['options'] = data
            })
           
-           console.log(this.patchData , 'pathchData')
+        
            this.patchData.allocated_to = this.patchData.allocated_to.split('(')[0].trim();
            
        

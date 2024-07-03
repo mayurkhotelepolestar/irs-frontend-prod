@@ -80,7 +80,7 @@ onupdateClick(event){
    const userlist = this.data.filter(e => e.isChecked);
    if( userlist.length>=1){ 
    let obj = { masterType:'bulk-user-update',data : userlist}
-   console.log('frrgvtrtgtgytgytgytbytbtyb' , obj)
+  
     this.globalService.putRequest('master/update',obj).subscribe(
       (res:any)=>{
         this.apihitting = false;
@@ -173,7 +173,7 @@ reloadpage(){
  reader.readAsBinaryString(target.files[0]);
  this.globalService.getRequest('master/get-users').subscribe(
   (res: any) => {
-    console.log('response checking' , res)
+  
      if (res ){
        const apiresponse = res.result;
        this.data = excelData.filter( function( u, idx ) {
@@ -188,7 +188,7 @@ reloadpage(){
     
         if(user){
           user.role= user.role==1? 'Admin' : 'User'
-          console.log('Checkk---------------',u.name,'---',user.name)
+        
           return (
                u.name != user.name
             || u.company != user.company_name

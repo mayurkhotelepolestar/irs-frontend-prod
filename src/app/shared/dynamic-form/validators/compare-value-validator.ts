@@ -2,7 +2,7 @@ import { FormGroup, ValidatorFn } from '@angular/forms';
 import * as _ from 'underscore';
 
 export function compareValueValidator(obj:any): ValidatorFn {
-  console.log("compareeeeeeeee");
+  
   
   return (group: FormGroup): { [key: string]: any } => {
     var compareArray = obj && obj.compareFields || [];
@@ -10,7 +10,7 @@ export function compareValueValidator(obj:any): ValidatorFn {
     var compareMaxFields = obj && obj.compareMaxFields || [];
 
     _.each(compareArray,item=>{
-      console.log(compareArray,"compareArray");
+    
       
       let targetKey = item.targetKey;
       let minKey = item.minKey;

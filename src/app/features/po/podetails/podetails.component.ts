@@ -218,7 +218,7 @@ export class PodetailsComponent implements OnInit {
     this.sweetAlert.confirm(`Are you sure you want to Suspend this request?`).then((value) => {
       
       return new Promise((resolve, reject) => {
-        console.log(this.data,'bhduwbdbeudb')
+     
         this.globalService.putRequest('po/save-detail', { subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
            number: this.number , date1:this.date1 }).subscribe(
           (response: any) => {
@@ -255,7 +255,7 @@ export class PodetailsComponent implements OnInit {
             let indexCompany = _.findIndex(this.formArr, { control_name: 'company' });
             this.formArr[indexCompany]['company'] = res.result
           })
-          console.log(this.data,'this.data' , this.formArr)
+         
           
           }
         },

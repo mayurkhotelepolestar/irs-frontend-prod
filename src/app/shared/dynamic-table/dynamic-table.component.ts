@@ -91,7 +91,7 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
     //   return item;
     // })
     this.columns = _.map(columns,item=>item)
-    console.log("columnssa-hide", this.columns)
+   
     // this.ref.detectChanges()
       // this.colFlatArray = _.pluck(this.columns, 'control_name')
       // console.log('columns',this.columns,'colflatarray',this.colFlatArray);
@@ -114,7 +114,7 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
     
 
 
-    console.log("this.colmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm", this.columns);
+   
 
     // this.ref.detectChanges();
   };
@@ -126,7 +126,7 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
       // console.log("data..........*****", data, this.loader);
       this.data = data;
       this.originalData = JSON.parse(JSON.stringify(data));
-   console.log(this.data,"this.data");
+
    
       // this.loader.stop();
 
@@ -203,12 +203,12 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
   @Input('showDelete') showDelete: boolean = false;
   @Input('currentMaster') currentMaster;
   @Input('uniqueKey') set state(uniqueKey) {
-    console.log('uniqueKey.............', uniqueKey);
+  
     // this.stateKey = `statedemo-session${this.authService.currentUrl.value}`
     if (uniqueKey) {
       this.uniqueKey = uniqueKey;
       this.stateKey = `${this.stateKey}-${uniqueKey}`;
-      console.log('statekey', this.stateKey);
+ 
     }
   };
   @Input('isCustomClickable') isCustomClickable: false;
@@ -333,7 +333,7 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
     // console.log("this.financialyear", this.financialyear)
 
     if (!this.isEditable) {
-      console.log(this.columns,"thisssssss.filterform");
+  
       
       this.filterForm = this.fb.group({});
       this.columns.forEach((item, index) => {
@@ -353,22 +353,22 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
         distinctUntilChanged(),
         filter(data => {
           let x = true;
-          console.log(data, "data in filter");
+       
        
           for (const key in data) {
             if (data[key]) {
-              console.log("in dattaa in keyyyyy");
+           
               if (_.findWhere(this.columns, { filterKey: key }).filterType == 'daterangepicker') {
 
                 x = x && _.every(data[key], item => item != null);
-                console.log("xxxxxxxxx", x)
+               
                 if (x) {
-                  console.log("in iffff")
+              
                   this.secondDateSelected = false;
                   this.isDisable = false;
                 }
                 else {
-                  console.log("in elseeeee")
+               
                   this.secondDateSelected = true;
                   this.firstDateSelected = false;
                   this.isDisable = true;
@@ -437,7 +437,7 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
   loadDataLazy(event) {
     // console.log('eventlazyyy', event);
     // this.globalFilter = event.globalFilter;
-    console.log('session', this.sessionObj);
+  
 
     this.lazyObject = this.lazyLoadService.convert(event);
 
@@ -812,7 +812,7 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
     _.each(this.datetime.toArray(), item => {
       item.overlayVisible = false;
     })
-    console.log("in claer")
+   
     this.firstDateSelected = true;
     this.secondDateSelected = false;
     this.isDisable = true;
@@ -844,7 +844,7 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
   }
 
   closeCalendar(event) {
-    console.log("in closeeeeeeee")
+  
     this.firstDateSelected = true;
     this.secondDateSelected = false;
     this.isDisable = true;

@@ -425,7 +425,7 @@ export class ProcurementComponent implements OnInit {
             if (item.delivery_status==1 && status==2 && !( item.confirmed_item == item.total_item) )  {
               item.delivery_status="Partial Delivered"
               item.isStatusPartial=1
-              console.log('partial' , item.delivery_status)
+            
             }
             else if (item.delivery_status == 2 &&  status ==2 && !( item.confirmed_item == item.total_item)) {
               item.delivery_status="Delivered"
@@ -435,7 +435,7 @@ export class ProcurementComponent implements OnInit {
               item.delivery_status="Confirmed"
               item.isStatusActive=1
             }              
-            console.log(response.result, 'delivery')
+            
             
             item.tableOptions = [{icon: 'fas fa-plus-circle', label: 'Raise A New Request', showSelection: false}];
             if(!status){
@@ -450,7 +450,7 @@ export class ProcurementComponent implements OnInit {
           //  }
             item.total_amount=item.total_amount && this.indCur.transform(item.total_amount)  ;
             // item["delivery_status"]=item.delivery_status==0?"Pending" : (item.delivery_status==1 ? "Partial Delivered" : (item.delivery_status==2 ? "Delivered" : ""));        
-           console.log(status, item.delivery_status, 'status')
+           
         });                     
         if(status)     
           this.tabledataAll=response.result;
@@ -487,14 +487,14 @@ export class ProcurementComponent implements OnInit {
         .getRequestWithParams("asset", { type: "user_wise_asset" , email : this.role } )
         .subscribe(
           (response: any) => {
-            console.log(response, "mayur");
+        
             if (
               response &&
               response.sc == 1 &&
               response.result &&
               response.result.length
             ) {
-              console.log(response.result.asset_id, "art");
+             
               _.each(response.result, (item) => {
                 item["working_status"] = item.working_status;
                 item["purchase_type"] = item.purchase_type;
@@ -503,7 +503,7 @@ export class ProcurementComponent implements OnInit {
                 item["allocation_type"] = item.allocation_type;
                 item.header_id = item.id;
                 // item.created_at = this.asset_id = item.asset_id;
-                console.log(item.asset_id, "assetIDMayur");
+             
                 item.created_at && moment(item.created_at).format("DD-MM-YYYY");
                 // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
                 // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
@@ -565,7 +565,7 @@ export class ProcurementComponent implements OnInit {
       this.globalService
         .getRequestWithParams("asset/" + this.serialData)
         .subscribe((response: any) => {
-          console.log(response, "mayur23432");
+    
           this.result = response.result;
        
 
