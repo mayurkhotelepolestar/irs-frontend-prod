@@ -84,7 +84,7 @@ export class SweetAlertService {
       else {
         return Promise.reject(result);
       }
-    }).catch((err) => (err, "errrrrrrrrr")
+    }).catch((err) => ( "errrrrrrrrr")
     );
   }
 
