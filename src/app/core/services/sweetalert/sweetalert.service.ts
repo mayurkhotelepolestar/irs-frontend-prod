@@ -18,7 +18,7 @@ export class SweetAlertService {
     alertData.showCancelButton = alertData.showCancelButton ? true : false;
     alertData.showMsg = alertData.showMsg == false ? alertData.showMsg : true;
     alertData.allowOutsideClick = alertData.allowOutsideClick == false ? alertData.allowOutsideClick : true;
-    console.log("alertDataaaa", alertData)
+
     const swalWithBootstrapButtons = Swal.mixin({
       customClass: {
         confirmButton: 'btn btn-success',
@@ -41,11 +41,11 @@ export class SweetAlertService {
     
     }).then((result) => {
       if (alertData.dontShowMsg) {
-        console.log("eeeee");
+       
 
       }
       else if (result.value) {
-        console.log("eeeee111");
+     
         if (alertData.showMsg) {
           swalWithBootstrapButtons.fire(
             'Deleted!',
@@ -57,7 +57,7 @@ export class SweetAlertService {
         // Read more about handling dismissals
         result.dismiss === Swal.DismissReason.cancel
       ) {
-        console.log("eeee3e");
+      
         swalWithBootstrapButtons.fire(
           'Cancelled',
           'Your imaginary file is safe :)',
@@ -84,7 +84,7 @@ export class SweetAlertService {
       else {
         return Promise.reject(result);
       }
-    }).catch((err) => console.log(err, "errrrrrrrrr")
+    }).catch((err) => (err, "errrrrrrrrr")
     );
   }
 
@@ -103,7 +103,7 @@ export class SweetAlertService {
       confirmButtonText: confirmButtonText || 'Yes',
       timer: timer
     }).then((result) => {
-      console.log(result.value, "result");
+     
 
       if (result.value) {
         return Promise.resolve(result);
@@ -133,7 +133,7 @@ export class SweetAlertService {
       //  type: 'question',
  
     }).then((result) => {
-      console.log('result', result);
+     
       if (result.value == 1 || result.value == 0) {
         return Promise.resolve(result.value);
       }
@@ -152,7 +152,7 @@ export class SweetAlertService {
       showCancelButton: true,
       showCloseButton: true,
       inputValidator: (value) => {
-        console.log(this.value,"dddddddddddddddd");
+       
         
         if ((!value && isrequired)) {
           return 'Please fill the field!';
@@ -168,7 +168,7 @@ export class SweetAlertService {
       cancelButtonText: cancelButtonText || 'Cancel',
       confirmButtonText: confirmButtonText || 'Yes',
     }).then((result) => {
-      console.log("result slect", result)
+    
       if (result.value) {
         return Promise.resolve(result);
       }
@@ -199,8 +199,7 @@ export class SweetAlertService {
        alertData.type || 'success',
      
     ).then((result) => {
-      console.log(result.value, "result");
-
+   
       if (result.value) {
         return Promise.resolve(result);
       }
@@ -241,7 +240,7 @@ export class SweetAlertService {
       //   })
       // }
     }).then((result) => {
-      console.log('result', result);
+    
       if (result.value) {
 
 

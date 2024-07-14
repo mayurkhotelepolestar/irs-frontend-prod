@@ -9,7 +9,7 @@ export class LazyloadingService {
 
   set(sortData, searchData, paginateData) {
 
-    console.log("sortDatakkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk", sortData, searchData, paginateData)
+   
     paginateData.rows = paginateData.rows == undefined ? this.configService.rows : paginateData.rows;
     paginateData.first = paginateData.first;
     searchData = searchData === undefined || searchData === null ? "" : searchData.trim().toLowerCase();

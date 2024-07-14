@@ -340,9 +340,9 @@ showImageStationaryCarousel(imageArray, index) {
             return this.toasterService.showToaster('error','file size is too large, allowed maximum size is 10 MB.');
           }
           else {
-            console.log("eventList iss", eventList);
+          
             this.propertyAttachments.push(eventList);
-            console.log("propertyAttachments iss", this.propertyAttachments);
+            
             this.fileDetails=this.propertyAttachments.length.toString()+" file(s) selected";
           }
         }
@@ -391,7 +391,7 @@ showImageStationaryCarousel(imageArray, index) {
                 this.router.navigate([`/procurement/approve-request/${status}`]);
         }).catch((err) => {
           this.apihitting = false;
-          console.log('err123', err);
+          
         });
 
       }).catch((value) => {

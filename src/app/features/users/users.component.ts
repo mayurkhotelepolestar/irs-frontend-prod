@@ -573,7 +573,7 @@ export class UsersComponent implements OnInit {
       for (var key in event.rowData) {
         event.rowData[key] = event.rowData[key] && event.rowData[key].toString();
       }
-      console.log(event.rowData, this.form, "hhhhh");
+   
 
       setTimeout(() => {
         this.form.newForm.patchValue(event.rowData)
@@ -626,7 +626,7 @@ export class UsersComponent implements OnInit {
       this.apihitting = true;
       this.form.isFormInvalid = false;
       this.form.newForm ? this.form.newForm.value['level'] = +this.form.newForm.value['level'] : '';
-      console.log(this.form.newForm.value , 'checkData' , this.form.newForm)
+    
       if (this.form.newForm.value.name.includes("<") || this.form.newForm.value.name.includes(">") || this.form.newForm.value.email.includes("<") || this.form.newForm.value.email.includes(">")) {
         this.toaster.showToaster('error' ,"Fields not contain HTML tags,Enter valid details");
         this.apihitting = false;
@@ -688,7 +688,7 @@ export class UsersComponent implements OnInit {
               exportItemList.push(tempItem);
             });
             this.excel.exportAsExcelFile(exportItemList, "File");
-            console.log(response.result)
+           
             // this.tabledataOrder=response.result;
           }
           else {
@@ -740,7 +740,7 @@ export class UsersComponent implements OnInit {
     this.globalService.putRequest('procurement/update-approver' , obj).subscribe(
       
       (res: any) => {
-        console.log('mayur  update api', res)
+       
         if (res && res.sc == 1) {
           this.beforeupdate=true;
           window.location.reload();

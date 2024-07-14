@@ -193,7 +193,7 @@ export class ApproveRequestComponent implements OnInit {
     return new Promise((resolve,reject)=>{
       this.globalService.getRequest('procurement/getApproverData',obj).subscribe(
       (response:any)=>{ 
-        console.log('mayur testing', response)   
+     
         if(response && response.sc==1 && response.result && response.result.length){ 
           _.each(response.result,item =>{
             item["typename"]=item.type==1?"Standard":"Non-Standard";
@@ -305,7 +305,7 @@ export class ApproveRequestComponent implements OnInit {
     
 
     if (event && event.action == 'Bulk Approval') {
-      console.log(event, "eventlike");
+    
       let selected=[];
       for(var j=0;j<event.selectedData.length;j++){
 
@@ -379,10 +379,10 @@ export class ApproveRequestComponent implements OnInit {
         item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}] : [{ icon: 'fa fa-check-circle', label: 'Add Item',color:'#94d3ac' }]
       });  
       
-      console.log("event.rowData remove iss",event);
+     
 
 
-      console.log("tabledataItems remove iss",this.tabledataItems);
+      
     }
     else if(event && event.action && event.action.label == 'Add Item'){
       event.rowData.status=1;
@@ -390,9 +390,7 @@ export class ApproveRequestComponent implements OnInit {
       _.each(this.tabledataItems, item => {
         item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Remove Item',color:'#e89da2'}] : [{ icon: 'fa fa-check-circle', label: 'Add Item',color:'#94d3ac' }]
       });  
-      console.log("event.rowData add iss",event);
-
-      console.log("tabledataItems add iss",this.tabledataItems);
+  
       
         
     }
@@ -479,7 +477,7 @@ this.ngOnInit();
     }).catch((err) => {
       this.apihitting=false;
     });
-    console.log(formData , 'formdata')
+
   }
   onCancelClick1(){
     this.displayapproval =false;
@@ -512,9 +510,9 @@ this.ngOnInit();
             return this.toasterService.showToaster('error','file size is too large, allowed maximum size is 10 MB.');
           }
           else {
-            console.log("eventList iss", eventList);
+           
             this.propertyAttachments.push(eventList);
-            console.log("propertyAttachments iss", this.propertyAttachments);
+          
             this.fileDetails=this.propertyAttachments.length.toString()+" file(s) selected";
           }
         }
@@ -530,7 +528,7 @@ this.ngOnInit();
 
   onApproveRejectClick(status){
     this.itemsDisplay=false;
-    console.log(status, "satyam");
+  
     
 
   }

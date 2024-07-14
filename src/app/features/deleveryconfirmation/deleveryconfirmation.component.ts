@@ -153,11 +153,11 @@ export class DeleveryconfirmationComponent implements OnInit {
     let obj  =  status;
     this.role =
     this.authInfo.userInfo.value && this.authInfo.userInfo.value.role;
-    console.log(this.role, 'useridnew')
+ 
     return new Promise((resolve,reject)=>{
       this.globalService.getRequestdelivery('vendor/order-list',obj).subscribe(
       (response:any)=>{    
-        console.log(response,'mayur')
+     
         if(response && response.sc==1 && response.result && response.result.length){ 
           _.each(response.result,item =>{
             
@@ -170,7 +170,7 @@ export class DeleveryconfirmationComponent implements OnInit {
             if (item.delivery_status==1  )  {
               item.delivery_status="Partial Delivered"
               item.isStatusPartial=1
-              console.log('partial' , item.delivery_status)
+             
             }
             else if (item.delivery_status==2) {
               item.delivery_status="Delivered"
@@ -205,7 +205,7 @@ export class DeleveryconfirmationComponent implements OnInit {
 
  
   onActionClick(event){    
-    console.log("event iss",event);
+
     
     if (event && event.action && event.action.label == 'Delivery') {
       

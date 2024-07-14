@@ -54,7 +54,7 @@ export class GlobalService {
   }
   getRequestWithParams(url, data?) {
     let params;
-    console.log('data65432', data)
+   
     if (data) {
       params = new HttpParams();
       Object.keys(data).forEach((key)=>{
@@ -94,7 +94,7 @@ export class GlobalService {
   }
 
   viewfile(filepath, typeReq?) {
-    console.log("filepathhh------->>>", filepath);
+   
     var type = ""
     var extension = filepath && filepath.split('.')[filepath.split('.').length - 1]
     if (extension && extension.toLowerCase() == 'pdf') {

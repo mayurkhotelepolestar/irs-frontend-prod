@@ -895,12 +895,12 @@ export class MasterComponent implements OnInit {
   }
 
   onActionClick(event) {
-    console.log(event, "eventttttttttttttt");
+  
     if (event && event.action && event.action.label == 'Edit') {
       this.edit = true;
       this.display = true;
       this.rowData = event.rowData
-      console.log(this.rowData , 'rowdata for po')
+ 
       event.rowData.type = event.rowData.type && event.rowData.type.toString();
       event.rowData.initial_approver  = event.rowData && event.rowData.initial_approver && event.rowData.initial_approver.toString();
       event.rowData.category_id = event.rowData.category_id && event.rowData.category_id.toString();
@@ -972,18 +972,18 @@ export class MasterComponent implements OnInit {
   }
 
   showValueChanges(event) {
-    console.log("this.tabIndex iss",this.tabIndex);
+  
     
     switch(this.tabIndex){
       case 1:{
-        console.log("iam inside");
+     
         
     this.form.newForm.controls['type'].valueChanges.subscribe(
       (val: any) => {
         if(val){
         let indexPrice = _.findIndex(this.subcategoryFormArr, { control_name: 'price' });
         let indexCategory = _.findIndex(this.subcategoryFormArr, { control_name: 'category_id' });
-        console.log(val,"vallllllllllll");
+   
         
         if (val == '1') {
           if (indexPrice > -1) {
@@ -1038,7 +1038,7 @@ export class MasterComponent implements OnInit {
     return new Promise((resolve, reject) => {
       this.globalservice.getRequest('procurement/getDropdownData', obj).subscribe(
         (response: any) => {
-    console.log(response , 'response1234')
+   
           if (response && response.sc == 1) {
 
             _.each(response.result, item => {
@@ -1055,7 +1055,7 @@ export class MasterComponent implements OnInit {
               this.subcategoryFormArr[_.findIndex(this.subcategoryFormArr, { control_name: 'vendor2' })].options = options;
               this.subcategoryFormArr[_.findIndex(this.subcategoryFormArr, { control_name: 'vendor3' })].options = options;
               this.vendorOptions=[...options];
-              console.log(this.vendorOptions , 'vendor Options')
+           
             }
             else if(masterType=="vendor" && this.tabIndex==6){
               this.infraFromArr[_.findIndex(this.infraFromArr, { control_name: 'vendor1' })].options = options;
@@ -1071,7 +1071,7 @@ export class MasterComponent implements OnInit {
             //   this.locationOptions=[...options];
             // }
             // else{
-            //   console.log("i was not in ",options);
+          
               
             //   this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: masterType })].options = options;
             // }
@@ -1095,8 +1095,8 @@ export class MasterComponent implements OnInit {
           if (response && response.sc == 1 && response.result && response.result.length) {
             // let obj = Object.assign({},...response.result.map(key => ({[key]: ""})));
             // let jsonData = JSON.parse(JSON.stringify(obj));
-            // console.log("obj iss",obj);
-            // console.log("jsonData iss",jsonData);
+            // ("obj iss",obj);
+            // ("jsonData iss",jsonData);
             // let arr=[jsonData]
 
             
@@ -1127,9 +1127,9 @@ onSelectFile(event){
             return this.toaster.showToaster('error','file size is too large, allowed maximum size is 10 MB.');
           }
           else {
-            console.log("eventList iss", eventList);
+         
             this.propertyAttachments.push(eventList);
-            console.log("propertyAttachments iss", this.propertyAttachments);
+            
             this.fileDetails=this.propertyAttachments.length.toString()+" file(s) selected";
           }
         }
