@@ -440,12 +440,12 @@ selectEmpID(id: string) {
             type: item['Asset Type'],
             name: item['Asset Name'],
             manufacturer: item['Manufacturer'],
-            model_number: item['Model Number'].toString(),
-            serial_number: item['Serial Number'].toString(),
+            model_number: item['Model Number/Version'].toString(),
+            serial_number: item['Serial Number/Licence Number'].toString(),
             processor_printer: item['Processor/Printer'],
             ram: item['RAM'],
             hard_disk : item['Hard Disk'] ,
-            configs: item['Key Config'],
+            configs: item['Key Configuration'],
             purchase_date: item['Date of Purchase'],
             working_status: item['Working Status'],
             eol_date: item['End of Life Date'],
@@ -457,10 +457,10 @@ selectEmpID(id: string) {
             supplier_name: item['Supplier Name'],
             warranty_type: item['Warranty Type'],
             amc_vendor: item['AMC Vendor'],
-            warranty_expiry_date: item['AMC Expiry Date'],
+            warranty_expiry_date: item['Warranty Expiry date'],
             order_id: item['Order ID'],
             allocated_to: item['Allocated to'],
-            employee_id: item['Employee ID'].toString() ,
+            employee_id: item['Employee id'].toString() ,
             employee_email: item['User email id'],
             company: item['Company'],
             department: item['Department'],
@@ -470,9 +470,7 @@ selectEmpID(id: string) {
             asset_location: item['Asset Location'],
             main_location: item['Main Location'],
             sub_location: item['Sub Location'],
-    
-            
-          }
+     }
           this.getMasterDropdown('company').then(data => {
             data = _.filter(data, item => {
               return item.status == 1
@@ -3929,7 +3927,7 @@ selectEmpID(id: string) {
     });
   }
   downloadTemplate() {
-    const headers = ['Serial Number/Licence Number', 'Asset Type', 'Asset Name', 'Manufacturer', 'Model Number/Version', 'Processor/Printer', 'RAM', 'Hard Disk' , 'Key Config', 'Date of Purchase', 'Working Status', 'End of Life Date', 'Residue Value', 'Purchase Type','Asset Category', 'Insured By', 'Insured From', 'Insured To','Host Name' ,'Mac Address', 'OS Details','Supplier Name', 'Warranty Type', 'AMC Vendor',  'AMC Expiry Date', 'Order ID', 'Allocated to', 'Employee ID', 'User email id', 'Company', 'Department', 'Allocation Type', 'Outsourced Resource', 'Allocated Since', 'Asset Location', 'Main Location', 'Sub Location'];
+    const headers = ['Serial Number/Licence Number', 'Asset Type', 'Asset Name', 'Manufacturer', 'Model Number/Version', 'Processor/Printer', 'RAM', 'Hard Disk' , 'Key Configuration', 'Date of Purchase', 'Working Status', 'End of Life Date', 'Residue Value', 'Purchase Type','Asset Category', 'Insured By', 'Insured From', 'Insured To','Host Name' ,'Mac Address', 'OS Details','Supplier Name', 'Warranty Type', 'AMC Vendor',  'Warranty Expiry date', 'Order ID', 'Allocated to', 'Employee id', 'User email id', 'Company', 'Department', 'Allocation Type', 'Outsourced Resource', 'Allocated Since', 'Asset Location', 'Main Location', 'Sub Location'];
     const data = [[]];
     const worksheetName = 'Sheet1';
     const fileName = 'template.xlsx';
