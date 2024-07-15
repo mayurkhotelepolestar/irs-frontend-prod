@@ -21,6 +21,7 @@ export class LayoutComponent implements OnInit, AfterViewInit{
   sessionTime : any;
   sessionInterval: any;
   amountBrakupHeader:string="";
+  displayPolicy = false;
   amountBrakupDisplay:boolean=false;
   showTotalAmount:boolean=false;
   breakupTableData:any=[];
@@ -42,6 +43,9 @@ export class LayoutComponent implements OnInit, AfterViewInit{
   name: any;
   display= false;
   @ViewChild('form') form:any;
+  folders = ['Organizational Controls', 'People Controls', 'Physical Controls', 'Technological Controls'];
+  selectedFolder: string | null = null;
+  subFiles: string[] | null = null;
   formFields:any=[];
   apihitting: boolean;
   compareValidators : compareValidators = {
@@ -113,7 +117,27 @@ export class LayoutComponent implements OnInit, AfterViewInit{
 
     })
   }
-  
+  showSubFiles(folder: string) {
+    // Simulate fetching subfiles based on the folder clicked
+    switch (folder) {
+      case 'Organizational Controls':
+        this.subFiles = ['DLF_InfoSec_Acceptable Usage Policy _V1.0', 'DLF_InfoSec_Access Control Policy_V1.0','DLF_InfoSec_Asset Management Policy _V1.0','DLF_InfoSec_Business Continuity Management Policy_V1.0','DLF_InfoSec_Cloud Security Policy_V1.0','DLF_InfoSec_Data Classification Policy_V2.0','DLF_InfoSec_Electronic Mail Policy_V1.0','DLF_InfoSec_Incident Management Policy_V1.0','DLF_InfoSec_Password Management Policy_V1.0','DLF_InfoSec_Supplier Security Policy_V1.0'];
+        break;
+      case 'People Controls':
+        this.subFiles = ['DLF_InfoSec_Mobile Computing and Teleworking Policy_V1.0'];
+        break;
+      case 'Physical Controls':
+        this.subFiles = ['DLF_InfoSec_Asset Disposal Policy_V1.0', 'sDLF_InfoSec_Clean Desk & Clear Screen Policy_V1.0','DLF_InfoSec_Physical Security Policy_V1.0','DLF_InfoSec_Removable Media Policy_V1.0','DLF_InfoSec_Visitor Management Policy_V1.0','DLF_InfoSec_Working in Secure Areas Procedure_V1.0'];
+        break;
+      case 'Technological Controls':
+        this.subFiles = ['DLF_InfoSec_Antivirus and Malware Protection Policy_V1.0', 'DLF_InfoSec_Backup Management Policy_V1.0','DLF_InfoSec_Change Management Procedure_V1.0', 'DLF_InfoSec_Dekstop & Laptop Security Policy_V1.0','DLF_InfoSec_Log Management & Monitoring Policy_V1.0','DLF_InfoSec_Network Security Policy_V1.0','DLF_InfoSec_Vulnerability and Patch Management Policy_V1.0'];
+        break;
+      default:
+        this.subFiles = null;
+        break;
+    }
+    this.selectedFolder = folder;
+  }
 
   menuItems = [
     {
@@ -195,8 +219,13 @@ export class LayoutComponent implements OnInit, AfterViewInit{
     return row && row.access_roles.indexOf(this.authService.userInfo.value && this.authService.userInfo.value.role_name) > -1 ? true : false;
     return true
   }
-
-  settoggle() {   
+downloadFile(file: string) {
+  console.log(file, 'checkFile')
+  const fileUrl = `assets/img/${file}.pdf`; // Adjust the path and file extension as per your actual file structure
+  console.log(`Downloading ${file}`);
+  window.open(fileUrl, '_blank');
+}
+ settoggle() {   
 
 /*=========header============*/
 
@@ -313,7 +342,7 @@ $(document).click(function(){
     this.display = true;
   }
   handleSecurityClick(){
-    
+    this.displayPolicy = true;
   }
   changePassword(event){
     if(this.form.newForm.valid){

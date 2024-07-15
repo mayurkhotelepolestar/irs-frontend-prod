@@ -17,6 +17,15 @@
     font-size: 11px;
     padding: 7px 8px;
   }
+  .folders {
+    display: flex;
+    gap: 10px;
+    height: 50px;
+  }
+  
+  .subfiles {
+    margin-top: 20px;
+  }
   
   .custome-table table tbody tr td {
     border: 1px solid #d8d3d3;

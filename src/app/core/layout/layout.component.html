@@ -61,10 +61,11 @@
       </div>
 
      <!-- app.component.html -->
+<div style="display: flex;">
+     <div style="justify-content: center;">
+<button (click)="handleSecurityClick()" style="border: 2px solid black; padding: 5px; font-size: 16px;">Information Security Policy</button>
+</div>
 
-<button (click)="handleSecurityClick()" style="border: 2px solid black; padding: 10px 20px; font-size: 16px;">Information Security Policy</button>
-
-    
       <div class="col-7 col-md-4">
         <div class="user-cont-r">
         <div class="dropdown text-overflow-container usernameCls">
@@ -77,6 +78,7 @@
       </div>
         </div>
         </div>
+      </div> 
         </div>
       </div>
     
@@ -171,6 +173,28 @@
   </div>
 </p-dialog>
 
+<p-dialog class="custom-close" [blockScroll]=true *ngIf="displayPolicy" [(visible)]="displayPolicy" header="Information Security Policy" [modal]="true" [responsive]="true" [style]="{width: '500px', minWidth: '200px'}" (onHide)="onCancelClick($event)">
+  
+  <div class="folders">
+  <div *ngFor="let folder of folders">
+    <button (click)="showSubFiles(folder)">{{ folder }}</button>
+  </div>
+</div>
+
+<div class="subfiles" *ngIf="selectedFolder">
+  <h5>Policy of {{ selectedFolder }}</h5>
+  <ul>
+    <li *ngFor="let file of subFiles">
+      <a href="#" (click)="downloadFile(file)">{{ file }}</a>
+    </li>
+  </ul>
+</div>
+
+  <div class="custom-btn">
+   
+    <button class="cancel-btn" type="button" (click)="onCancelClick($event)">Cancel</button>
+  </div>
+</p-dialog>
 
 
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="amountBrakupDisplay" header="{{amountBrakupHeader}}" [modal]="true" [responsive]="true" [style]="{width: '800px', minWidth: '200px'}">
@@ -204,3 +228,4 @@
 </div>
 </div>
 </p-dialog>
+
