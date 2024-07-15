@@ -58,13 +58,12 @@
       <i class="fas fa-bars d-bar"></i> 
       <i class="fas fa-bars m-bar" id="menu-toggle"></i> 
     </div>
+    <button (click)="handleSecurityClick()" style="border: 2px solid black; padding-left: 5px; font-size: 16px; margin-left: 380px; margin-top: -40px; ">Information Security Policy</button>
       </div>
 
      <!-- app.component.html -->
-<div style="display: flex;">
-     <div style="justify-content: center;">
-<button (click)="handleSecurityClick()" style="border: 2px solid black; padding: 5px; font-size: 16px;">Information Security Policy</button>
-</div>
+
+
 
       <div class="col-7 col-md-4">
         <div class="user-cont-r">
@@ -78,7 +77,7 @@
       </div>
         </div>
         </div>
-      </div> 
+   
         </div>
       </div>
     
@@ -182,7 +181,7 @@
 </div>
 
 <div class="subfiles" *ngIf="selectedFolder">
-  <h5>Policy of {{ selectedFolder }}</h5>
+  <h6>Policy of {{ selectedFolder }}</h6>
   <ul>
     <li *ngFor="let file of subFiles">
       <a href="#" (click)="downloadFile(file)">{{ file }}</a>
