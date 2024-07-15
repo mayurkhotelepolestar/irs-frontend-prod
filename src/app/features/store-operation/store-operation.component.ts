@@ -429,7 +429,6 @@ selectEmpID(id: string) {
      
         _.each(excelData, item => {
           var tempitem = {
-          
             type: item['Asset Type'],
             name: item['Asset Name'],
             manufacturer: item['Manufacturer'],

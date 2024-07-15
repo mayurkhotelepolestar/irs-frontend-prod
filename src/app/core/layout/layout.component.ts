@@ -311,10 +311,10 @@ $(document).click(function(){
 
   showChange(){
     this.display = true;
-  
+  }
+  handleSecurityClick(){
     
   }
-
   changePassword(event){
     if(this.form.newForm.valid){
       this.apihitting = true;
