@@ -334,7 +334,8 @@ $(document).click(function(){
   onCancelClick(event){
     this.display = false;
     this.form.isFormInvalid = false;
-    this.form.newForm.reset()
+    this.form.newForm.reset();
+    this.displayPolicy = false;
   }
 
 
