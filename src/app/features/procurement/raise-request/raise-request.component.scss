@@ -67,7 +67,7 @@
     padding: 3px 8px;
     position: sticky;
     top: 0;
-    width: 180px !important;
+    width: 100px !important;
     margin-left: 60px;
   }
   .newLicenseTable td {
@@ -229,6 +229,9 @@
   color: #333 !important;
   text-align: center;
   padding: 2px 16px;
+}
+.newLicenseTable {
+  width: 420px !important;
 }
 .approvalTable {
  width: 900px !important;

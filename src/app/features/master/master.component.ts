@@ -697,6 +697,7 @@ export class MasterComponent implements OnInit {
         { label: "Cartridges", value: "Cartridges" },
         { label: "Stationary", value: "Stationary" },
         { label: "Special Approval", value: "Special Approval" },
+        { label: "Consumable items", value: "Consumable items" },
         ],
         validations: [Validators.required],
         field_width: 'col-md-6'
