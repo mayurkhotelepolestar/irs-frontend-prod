@@ -414,20 +414,31 @@ selectEmpID(id: string) {
     // do something with the selected suggestion (e.g. submit a form)
     
   }
-  upload(event) {
-    this.bulkExcelData = [];
-    const file = event.target.files[0];
-    const reader = new FileReader();
-    reader.readAsArrayBuffer(file);
-    reader.onload = () => {
-      const data = new Uint8Array(reader.result as ArrayBuffer);
-      const workbook = XLSX.read(data, { type: 'array' , cellDates: true });
-      const sheetName = workbook.SheetNames[0];
-      const worksheet = workbook.Sheets[sheetName];
-      const excelData = XLSX.utils.sheet_to_json(worksheet, { raw: true }, );
-      const newObj = Object.setPrototypeOf(excelData, null);
-     
-        _.each(excelData, item => {
+  async upload(event) {
+    try {
+      // Fetch company options
+      this.companyOptions = await this.getMasterDropdown('company');
+      
+      // Initialize bulkExcelData
+      this.bulkExcelData = [];
+  
+      // Read uploaded file
+      const file = event.target.files[0];
+      const reader = new FileReader();
+      reader.readAsArrayBuffer(file);
+  
+      // Process file when reading is complete
+      reader.onload = () => {
+        const data = new Uint8Array(reader.result as ArrayBuffer);
+  
+        // Parse Excel data
+        const workbook = XLSX.read(data, { type: 'array', cellDates: true });
+        const sheetName = workbook.SheetNames[0];
+        const worksheet = workbook.Sheets[sheetName];
+        const excelData = XLSX.utils.sheet_to_json(worksheet, { raw: true });
+  
+        // Process each item in excelData
+        excelData.forEach(item => {
           var tempitem = {
             type: item['Asset Type'],
             name: item['Asset Name'],
@@ -436,7 +447,7 @@ selectEmpID(id: string) {
             serial_number: item['Serial Number/Licence Number'].toString(),
             processor_printer: item['Processor/Printer'],
             ram: item['RAM'],
-            hard_disk : item['Hard Disk'] ,
+            hard_disk: item['Hard Disk'],
             configs: item['Key Configuration'],
             purchase_date: item['Date of Purchase'],
             working_status: item['Working Status'],
@@ -452,7 +463,7 @@ selectEmpID(id: string) {
             warranty_expiry_date: item['Warranty Expiry date'],
             order_id: item['Order ID'],
             allocated_to: item['Allocated to'],
-            employee_id: item['Employee id'].toString() ,
+            employee_id: item['Employee id'].toString(),
             employee_email: item['User email id'],
             company: item['Company'],
             department: item['Department'],
@@ -461,59 +472,37 @@ selectEmpID(id: string) {
             allocated_since: item['Allocated Since'],
             asset_location: item['Asset Location'],
             main_location: item['Main Location'],
-            sub_location: item['Sub Location'],
-     }
-          this.getMasterDropdown('company').then(data => {
-            data = _.filter(data, item => {
-              return item.status == 1
-            });
-            this.companyOptions = data;
-         
-            // let indexCompany = _.findIndex(this.formArrAllocation, { control_name: 'company' });
-            // this.formArrAllocation[indexCompany]['options'] = data
-          })
-
-          const matchedCompany = this.companyOptions.find((company) => company.name === tempitem.company);
-          
+            sub_location: item['Sub Location']
+          };
+         console.log(tempitem , 'tempItem' , this.companyOptions)
+          // Match company name to companyOptions and update tempitem.company
+          const matchedCompany = this.companyOptions.find(company =>
+            company.name === tempitem.company
+          );
+  
           if (matchedCompany) {
             tempitem.company = matchedCompany.id.toString();
-
-          }else {
-            tempitem.company = null
+          } else {
+            tempitem.company = null;
           }
-          this.bulkExcelData.push(tempitem)
-       
+  
+          // Push processed item to bulkExcelData
+          this.bulkExcelData.push(tempitem);
         });
-        
- 
-        // this.http
-        //   .post("https://approvalsqa.dlf.in/webapi/dlf-procurement/v1/asset", excelData, {
-        //     reportProgress: true,
-        //     observe: "events"
-        //   })
-        //   .pipe(
-        //     map((event: any) => {
-        //       if (event.type == HttpEventType.UploadProgress) {
-        //         this.progress = Math.round((100 / event.total) * event.loaded);
-        //       } else if (event.type == HttpEventType.Response) {
-        //         this.progress = null;
-        //       }
-        //     }),
-        //     catchError((err: any) => {
-        //       this.progress = null;
-        //       alert(err.message);
-        //       return throwError(err.message);
-        //     })
-        //   )
-        //   .toPromise();
-
-
-
-   
-      
-    };
- 
+  
+        // Output bulkExcelData for verification
+        console.log('Bulk Excel Data:', this.bulkExcelData);
+  
+        // Perform HTTP POST or any other processing here with bulkExcelData
+        // Example:
+        // await this.http.post("your-api-endpoint", this.bulkExcelData).toPromise();
+      };
+    } catch (error) {
+      console.error('Error during upload:', error);
+      // Handle errors appropriately
+    }
   }
+  
   bulkImport(){
    
     if (this.bulkExcelData.length != 0) {
