@@ -447,6 +447,7 @@ selectEmpID(id: string) {
             serial_number: item['Serial Number/Licence Number'].toString(),
             processor_printer: item['Processor/Printer'],
             ram: item['RAM'],
+            os_details : item['OS Details'],
             hard_disk: item['Hard Disk'],
             configs: item['Key Configuration'],
             purchase_date: item['Date of Purchase'],
@@ -457,6 +458,8 @@ selectEmpID(id: string) {
             asset_category: item['Asset Category'],
             insured_from: item['Insured From'],
             insured_to: item['Insured To'],
+            host_name: item['Insured To'],
+            mac_address : item['Insured To'],
             supplier_name: item['Supplier Name'],
             warranty_type: item['Warranty Type'],
             amc_vendor: item['AMC Vendor'],
@@ -472,7 +475,7 @@ selectEmpID(id: string) {
             allocated_since: item['Allocated Since'],
             asset_location: item['Asset Location'],
             main_location: item['Main Location'],
-            sub_location: item['Sub Location']
+            sub_location: item['Sub Location'],
           };
          console.log(tempitem , 'tempItem' , this.companyOptions)
           // Match company name to companyOptions and update tempitem.company
@@ -504,12 +507,18 @@ selectEmpID(id: string) {
   }
   
   bulkImport(){
-   
     if (this.bulkExcelData.length != 0) {
+     this.PoFile = null;
+     this.selectedFile = null;
+    const formData = new FormData()
+      formData.set('obj', JSON.stringify( this.bulkExcelData))
+ 
+      formData.set('pofile', this.PoFile)
+      formData.set('invoicefile', this.selectedFile)
     this.sweetAlert.confirm(`Are you sure you want to approve this request?`).then((value) => {
                 
       this.globalService
-      .postRequest("asset", this.bulkExcelData)
+      .postRequest("asset", formData)
       .subscribe((response: any) => {
         if (response && response.sc == 1) {
           this.apihitting = false;
@@ -5730,11 +5739,7 @@ ReallocateAsset(e) {
     //  this.form2.newForm.controls["company"].readOnly = true;;
     //  this.form2.newForm.controls["department"].readOnly = true;;
    
-      
-   
-    
-    
-     this.form2.newForm.patchValue({ allocated_to : itHelpdesk.name + " " + '('+ itHelpdesk.email+')', employee_id : itHelpdesk.id , employee_email : itHelpdesk.email  , department : itHelpdesk.department })
+    this.form2.newForm.patchValue({ allocated_to : itHelpdesk.name + " " + '('+ itHelpdesk.email+')', employee_id : itHelpdesk.id , employee_email : itHelpdesk.email  , department : itHelpdesk.department })
   
     let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'allocated_to' });
     
