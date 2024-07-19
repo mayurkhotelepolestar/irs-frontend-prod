@@ -197,52 +197,52 @@ export class LoginComponent implements OnInit, AfterViewInit {
       this.random = this.generateCaptcha();
      }
     ngOnInit() {
-      this.showFirstSlide();
-      this.startSlideShow();
+      // this.showFirstSlide();
+      // this.startSlideShow();
   }
 
   ngAfterViewInit(){
     this.showCookieData();
    
   }
-  showFirstSlide(): void {
-    let slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
-    let dots = document.getElementsByClassName("dot");
-    if (slides.length > 0) {
-      slides[0].style.display = "block";
-      if (dots.length > 0) {
-        dots[0].className += " active";
-      }
-    }
-    this.nextSlide();
-  }
-  startSlideShow(): void {
-    this.slideInterval = setInterval(() => {
-        this.nextSlide();
-    }, 4000); // Change slide every 3 seconds
-}
+//   showFirstSlide(): void {
+//     let slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
+//     let dots = document.getElementsByClassName("dot");
+//     if (slides.length > 0) {
+//       slides[0].style.display = "block";
+//       if (dots.length > 0) {
+//         dots[0].className += " active";
+//       }
+//     }
+//     this.nextSlide();
+//   }
+//   startSlideShow(): void {
+//     this.slideInterval = setInterval(() => {
+//         this.nextSlide();
+//     }, 4000); // Change slide every 3 seconds
+// }
 
-stopSlideShow(): void {
-    if (this.slideInterval) {
-        clearInterval(this.slideInterval);
-    }
-}
+// stopSlideShow(): void {
+//     if (this.slideInterval) {
+//         clearInterval(this.slideInterval);
+//     }
+// }
 
-nextSlide(): void {
-  let slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
-  let dots = document.getElementsByClassName("dot");
-  for (let i = 0; i < slides.length; i++) {
-    slides[i].style.display = "none";
-  }
-  this.slideIndex++;
-  if (this.slideIndex > slides.length) { this.slideIndex = 1 }
-  for (let i = 0; i < dots.length; i++) {
-    dots[i].className = dots[i].className.replace(" active", "");
-  }
-  slides[this.slideIndex - 1].style.display = "block";
-  dots[this.slideIndex - 1].className += " active";
+// nextSlide(): void {
+//   let slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
+//   let dots = document.getElementsByClassName("dot");
+//   for (let i = 0; i < slides.length; i++) {
+//     slides[i].style.display = "none";
+//   }
+//   this.slideIndex++;
+//   if (this.slideIndex > slides.length) { this.slideIndex = 1 }
+//   for (let i = 0; i < dots.length; i++) {
+//     dots[i].className = dots[i].className.replace(" active", "");
+//   }
+//   slides[this.slideIndex - 1].style.display = "block";
+//   dots[this.slideIndex - 1].className += " active";
   
-}
+// }
 
     checkcaptcha() {
         if ((this.inputcaptcha && this.inputcaptcha.toString()) == (this.random && this.random.toString())) {

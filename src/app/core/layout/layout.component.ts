@@ -283,10 +283,11 @@ $(document).click(function(){
     this.globalService.postRequest('user/logout',obj).subscribe(
       (res:any)=>{
         if(res && res.sc==1){
-        //   if (this.cookieService.get('authToken')) {
-          this.sessionManagement.invalidateSessionId()
-          this.cookieService.remove('authToken');
           this.router.navigate(['/login'])
+        //   if (this.cookieService.get('authToken')) {
+          // this.sessionManagement.invalidateSessionId()
+          this.cookieService.remove('authToken');
+         
 
         //  }
       }
