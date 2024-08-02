@@ -949,7 +949,7 @@ export class MasterComponent implements OnInit {
       (res: any) => {
         this.data = JSON.parse(JSON.stringify(res));
         _.each(this.data, item => {
-          item.actionOptions= item.status==0? [{ icon: 'fa fa-times-circle', label: 'Deactivate',color:'#e89da2'}, { icon: 'fas fa-edit', label: 'Edit' ,color:'#72b5b7'}] : [{ icon: 'fa fa-check-circle', label: 'Activate',color:'#94d3ac' }];
+          item.actionOptions= item.status==1? [{ icon: 'fa fa-times-circle', label: 'Deactivate',color:'#e89da2'}, { icon: 'fas fa-edit', label: 'Edit' ,color:'#72b5b7'}] : [{ icon: 'fa fa-check-circle', label: 'Activate',color:'#94d3ac' }];
           
           if(master=='sub_category'){
             item.approval_level=item.level==1?'1-HOD':item.level==2?'2-BU Head':'';
