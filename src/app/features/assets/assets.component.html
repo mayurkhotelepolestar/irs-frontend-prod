@@ -65,7 +65,7 @@
   </div>
   <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
   [ngClass]="{' in active show': tabIndex==4}">
-  <app-dynamic-table  class="master"   *ngIf="tabIndex==4" [columns]="assetMasterColumn" [data]="bulkAllocated" [isMultipleSelect]="isMultipleSelect"  [isRowWiseActionOptions] = "true"
+  <app-dynamic-table  class="master"   *ngIf="tabIndex==4" [columns]="assetMasterColumn" [data]="bulkAllocated" [isBulkSelect]="isBulkSelect"  [isRowWiseActionOptions] = "true"
       [tableOptions]="tableOperations" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions"  (onclickableItemClicked)="onClickingCell($event)"
       (onActionClick)="onActionClick($event)"  [isFilterRow]="true" ></app-dynamic-table>
 </div>
