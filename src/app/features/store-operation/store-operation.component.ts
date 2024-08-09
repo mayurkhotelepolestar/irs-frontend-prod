@@ -415,7 +415,9 @@ selectEmpID(id: string) {
     
   }
   async upload(event) {
+    console.log('checkhitting')
     try {
+      console.log('checkhitting1')
       // Fetch company options
       this.companyOptions = await this.getMasterDropdown('company');
       
@@ -436,7 +438,7 @@ selectEmpID(id: string) {
         const sheetName = workbook.SheetNames[0];
         const worksheet = workbook.Sheets[sheetName];
         const excelData = XLSX.utils.sheet_to_json(worksheet, { raw: true });
-  
+  console.log(excelData , 'checkexcel')
         // Process each item in excelData
         excelData.forEach(item => {
           var tempitem = {
@@ -466,7 +468,7 @@ selectEmpID(id: string) {
             warranty_expiry_date: item['Warranty Expiry date'],
             order_id: item['Order ID'],
             allocated_to: item['Allocated to'],
-            employee_id: item['Employee id'].toString(),
+            employee_id: item['Employee ID'],
             employee_email: item['User email id'],
             company: item['Company'],
             department: item['Department'],
