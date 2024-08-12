@@ -547,7 +547,7 @@ export class UsersComponent implements OnInit {
             this.orderupdatelist = response.result;
             _.each(this.orderupdatelist, item => {
               item["typename"] = item.type == 1 ? "Standard" : "Non-Standard";
-              item.raised_date = item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
+              item.raised_date = item.raised_date && moment(item.raised_date).format("YYYY-MM-DD");
               item.updated_at = item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
 
               this.tableDataAll.push(item)

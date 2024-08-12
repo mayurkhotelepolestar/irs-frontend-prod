@@ -137,8 +137,8 @@ export class ApproveRequestComponent implements OnInit {
       (response:any)=>{    
         if(response && response.sc==1 && response.result && response.result.length){ 
           _.each(response.result,item =>{
-            item.approval_date =item.approval_date && moment(item.approval_date).format("DD-MM-YYYY");
-            item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");       
+            item.approval_date =item.approval_date && moment(item.approval_date).format("YYYY-MM-DD");
+            item.raised_date =item.raised_date && moment(item.raised_date).format("YYYY-MM-DD");       
             
         });  
         this.tabledataErp=response.result;
@@ -168,7 +168,7 @@ export class ApproveRequestComponent implements OnInit {
             item.approver_id=item.created_by;
             item.approval_status_name=item.status;
             item["typename"]=item.type==1?"Standard":"Non-Standard";
-            item.raised_date =item.requested_date && moment(item.requested_date).format("DD-MM-YYYY");
+            item.raised_date =item.requested_date && moment(item.requested_date).format("YYYY-MM-DD");
             item.total_amount=item.price && this.indCur.transform(item.price)          
         });  
         
@@ -197,7 +197,7 @@ export class ApproveRequestComponent implements OnInit {
         if(response && response.sc==1 && response.result && response.result.length){ 
           _.each(response.result,item =>{
             item["typename"]=item.type==1?"Standard":"Non-Standard";
-            item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
+            item.raised_date =item.raised_date && moment(item.raised_date).format("YYYY-MM-DD");
             item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
             item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
             (item.approvar_level_id ==7 || item.approvar_level_id ==8 || item.approvar_level_id ==9) ? item.isColorYellow = 1 : item.isColorBlocked=0;          
@@ -279,7 +279,7 @@ export class ApproveRequestComponent implements OnInit {
         if(response && response.sc==1 && response.result && response.result.length){ 
           _.each(response.result,item =>{
             item["typename"]=item.type==1?"Standard":"Non-Standard";
-            item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
+            item.raised_date =item.raised_date && moment(item.raised_date).format("YYYY-MM-DD");
             item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
             item.vendor_mail_time=item.vendor_mail_time && moment(item.vendor_mail_time).format("DD-MMM-YYYY HH:mm:ss");            
             item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);          

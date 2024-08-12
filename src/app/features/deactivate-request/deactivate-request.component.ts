@@ -80,8 +80,8 @@ export class DeactivateRequestComponent implements OnInit {
         if(response && response.sc==1 && response.result && response.result.length){ 
           _.each(response.result,item =>{
             item["typename"]=item.type==1?"Standard":"Non-Standard";
-            item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
-            item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
+            item.raised_date =item.raised_date && moment(item.raised_date).format("YYYY-MM-DD");
+            item.updated_at=item.updated_at && moment(item.updated_at).format("YYYY-MM-DD HH:mm:ss");
             item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);          
         });  
         
