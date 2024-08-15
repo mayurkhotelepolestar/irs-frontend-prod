@@ -3143,7 +3143,7 @@ selectEmpID(id: string) {
           field_width: "col-md-3",
         },
         {
-          label: "AMC Expiry date",
+          label: "Warranty Expiry date",
           placeholder: "Name",
           control_name: "warranty_expiry_date",
           inputType: "unEditable",
@@ -5959,6 +5959,7 @@ ReallocateAsset(e) {
       this.showData = false ;
       this.globalService.getRequestWithParams("asset/" +  this.serialData).subscribe(
           (response: any) => { 
+            console.log(response , 'checkResponse')
             response.result.purchase_date =
             response.result.purchase_date &&
             moment(response.result.purchase_date).format("YYYY-MM-DD hh:mm");
@@ -5968,7 +5969,8 @@ ReallocateAsset(e) {
             response.result.allocation_approved_at =
             response.result.allocation_approved_at &&
             moment(response.result.allocation_approved_at).format("YYYY-MM-DD hh:mm");
-          
+            response.result.allocated_since = response.result.allocated_since &&
+            moment(response.result.allocated_since).format("YYYY-MM-DD hh:mm");
             response.result.insured_from =
             response.result.insured_from &&
             moment(response.result.insured_from).format("YYYY-MM-DD hh:mm");
@@ -5978,26 +5980,41 @@ ReallocateAsset(e) {
             response.result.warranty_expiry_date =
             response.result.warranty_expiry_date &&
             moment(response.result.warranty_expiry_date).format("YYYY-MM-DD hh:mm");
+            response.result.warranty_expiry_date =
+            response.result.warranty_expiry_date &&
+            moment(response.result.warranty_expiry_date).format("YYYY-MM-DD hh:mm");
             response.result.eol_date =
             response.result.eol_date &&
             moment(response.result.eol_date).format("YYYY-MM-DD hh:mm");
           
            this.result = response.result
-            this.getMasterDropdown('location').then(data => {
-              data = _.filter(data, item => {
-                return item.status == 1
-              });
+           this.getMasterDropdown('location').then(data => {
+            data = _.filter(data, item => {
+                return item.status == 1;
+            });
+        
+            // Store the location options
+            this.locationOptions = data;
+        
+            // Compare and find the matching location
+            let matchedLocation = this.locationOptions.find(location => {
+                return location.name === this.result.asset_location;
+            });
+          console.log(matchedLocation , 'checkMatchLocation')
+          if (matchedLocation) {
+            this.result.asset_location = matchedLocation.id;
+          }
+    
+        
+            console.log(this.locationOptions, 'checkLocation');
+            _.each(this.locationOptions, item => {
+                item.value = item.label = item.asset_location = item.name;
+            });
+        
             let indexCompany = _.findIndex(this.formArr12, { control_name: 'asset_location' });
-            
-              this.locationOptions = data;
-              _.each(this.locationOptions,item=>{
-             
-                item.value = item.label= item.asset_location = item.name;
-                
-               
-               });
-              this.formArr12[indexCompany]['options'] = data
-            }) 
+            this.formArr12[indexCompany]['options'] = data;
+        });
+         
             this.getMasterDropdown('company').then(data => {
               data = _.filter(data, item => {
                 return item.status == 1
@@ -6013,7 +6030,9 @@ ReallocateAsset(e) {
               let indexCompany = _.findIndex(this.formArr12, { control_name: 'company' });
               this.formArr12[indexCompany]['options'] = data
             })
+            response.result.allocated_to = response.result.allocated_to.replace(/\s*\(.*?\)\s*/g, '').trim();
             this.patchData = response.result
+            
             this.form10.newForm.patchValue( this.patchData);
             this.form11.newForm.patchValue(this.patchData);
             this.form12.newForm.patchValue(this.patchData);
@@ -6123,11 +6142,24 @@ ReallocateAsset(e) {
         });
         
         this.employeeOptions = data;
-       
+       console.log(this.employeeOptions , 'checkEmployee')
         _.each(this.employeeOptions,item=>{
          
-          item.label = item.name + " " + '('+ item.email+')';
-          item.value = item.allocated_to = item.name
+         
+          item.label = item.name + " " + '(' + item.email + ')';
+          item.value = item.allocated_to = item.name;
+  
+
+          // if (this.patchData && this.patchData.allocated_to.includes('(')) {
+          //     // If 'allocated_to' contains '(' it might have an email.
+          //     console.log(item.allocated_to, 'console1');
+          //     item.value = item.allocated_to = item.name + " " + '(' + item.email + ')';
+          // } else {
+          //     // If 'allocated_to' does not contain an email, set only the name.
+          //     console.log(item.allocated_to, 'console2');
+          //     item.value = item.allocated_to = item.name;
+          // }
+          
          
          });
           
