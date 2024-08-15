@@ -540,8 +540,8 @@ export class PoComponent implements OnInit {
           _.each(response.result,item =>{
             item["typename"]=item.type==1?"Standard":"Non-Standard";
             item.header_id=item.id;
-            item.created_at =item.created_at && moment(item.created_at).format("DD-MM-YYYY");
-            // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
+            item.created_at =item.created_at && moment(item.created_at).format("YYYYY-MM-DD");
+            // item.raised_date =item.raised_date && moment(item.raised_date).format("YYYYY-MM-DD");
             // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
             // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
             (item.approvar_level_id ==7 || item.approvar_level_id ==8 || item.approvar_level_id ==9) ? item.isColorYellow = 1 : item.isColorBlocked=0;     
@@ -574,8 +574,8 @@ export class PoComponent implements OnInit {
           _.each(response.result,item =>{
             item["typename"]=item.type==1?"Standard":"Non-Standard";
             item.header_id=item.id;
-            item.created_at =item.created_at && moment(item.created_at).format("DD-MM-YYYY");
-            // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
+            item.created_at =item.created_at && moment(item.created_at).format("YYYYY-MM-DD");
+            // item.raised_date =item.raised_date && moment(item.raised_date).format("YYYYY-MM-DD");
             // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
             // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
             (item.approvar_level_id ==7 || item.approvar_level_id ==8 || item.approvar_level_id ==9) ? item.isColorYellow = 1 : item.isColorBlocked=0;       

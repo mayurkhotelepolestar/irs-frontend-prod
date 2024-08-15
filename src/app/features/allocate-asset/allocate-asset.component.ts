@@ -692,8 +692,8 @@ getTableData(event) {
               item.header_id = item.id;
               // item.created_at = this.asset_id = item.asset_id;
               console.log(item.asset_id, "assetIDMayur");
-              item.created_at && moment(item.created_at).format("DD-MM-YYYY hh:mm");
-              // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
+              item.created_at && moment(item.created_at).format("YYYY-MM-DD hh:mm");
+              // item.raised_date =item.raised_date && moment(item.raised_date).format("YYYY-MM-DD");
               // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
               // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
               item.approvar_level_id == 7 ||
@@ -739,7 +739,7 @@ getTableData(event) {
          
           response.result.allocated_since =
             response.result.allocated_since &&
-            moment(response.result.allocated_since).format("DD-MM-YYYY hh:mm");
+            moment(response.result.allocated_since).format("YYYY-MM-DD hh:mm");
           setTimeout(() => {
             this.form.newForm.patchValue(response.result);
             this.form1.newForm.patchValue(response.result);

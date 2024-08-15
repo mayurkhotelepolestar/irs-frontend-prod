@@ -1292,7 +1292,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 let raiseDate =
                   response.result[2][0].raise_time &&
                   moment(response.result[2][0].raise_time).format(
-                    "DD-MM-YYYY HH:mm"
+                    "YYYY-MM-DD HH:mm"
                   );
                 this.raisedByUserData.push(raiseDate);
                 this.raisedByUserData.push(response.result[2][0].location_name);
@@ -1332,7 +1332,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   obj["name"] = item.approver_name;
                   obj["date"] =
                     item.approvalDate &&
-                    moment(item.approvalDate).format("DD-MM-YYYY  HH:mm");
+                    moment(item.approvalDate).format("YYYY-MM-DD  HH:mm");
                   obj["level"] = item.approvar_level_name;
                   obj["remark"] = item.remark;
                   obj["status"] = item.approval_status_name;
@@ -3396,7 +3396,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 _.each(response.result[1], (item, index) => {
                   if (item.iscurrent == 1) {
                     this.approverDate = moment(item.approvalDate).format(
-                      "DD-MM-YYYY"
+                      "YYYY-MM-DD"
                     );
                  
                   }
@@ -3435,7 +3435,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 let raiseDate =
                   response.result[2][0].raise_time &&
                   moment(response.result[2][0].raise_time).format(
-                    "DD-MM-YYYY HH:mm"
+                    "YYYY-MM-DD HH:mm"
                   );
                 this.raisedByUserData.push(raiseDate);
                 // if ( response.result[2][0].category_name === "New Recruit" ) {
@@ -3473,7 +3473,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                   obj["name"] = item.approver_name;
                   obj["date"] =
                     item.approvalDate &&
-                    moment(item.approvalDate).format("DD-MM-YYYY HH:mm");
+                    moment(item.approvalDate).format("YYYY-MM-DD HH:mm");
                   obj["level"] = item.approvar_level_name;
                   obj["remark"] = item.remark;
                   obj["status"] = item.approval_status_name;
@@ -3780,7 +3780,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                         obj["7Total Cost"] = item.price ? item.price : 0;
                         (obj["delivery_remark"] = item.delivery_remark),
                         
-                        obj["delivered_at"] = item.delivered_at && moment(item.delivered_at).format("DD-MM-YYYY"),
+                        obj["delivered_at"] = item.delivered_at && moment(item.delivered_at).format("YYYY-MM-DD"),
                         console.log("price iss iss2", item.price);
                         if (item.asset_tracking_required == 1 ) {
                           (obj["eckbox"] = item.confirmed_at)

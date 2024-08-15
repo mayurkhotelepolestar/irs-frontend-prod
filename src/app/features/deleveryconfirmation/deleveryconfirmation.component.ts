@@ -163,8 +163,8 @@ export class DeleveryconfirmationComponent implements OnInit {
             
             item["type"]=item.type==1?"Standard":"Non-Standard";
             item.header_id=item.id;
-            item.created_at =item.created_at && moment(item.created_at).format("DD-MM-YYYY");
-            // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
+            item.created_at =item.created_at && moment(item.created_at).format("YYYY-MM-DD");
+            // item.raised_date =item.raised_date && moment(item.raised_date).format("YYYY-MM-DD");
             // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
             // item["delivery_status"]=item.delivery_status==0?"Pending" : item.delivery_status==1 ? "Partial Delivered" : item.delivery_status==2 ? "Delivered" : "";
             if (item.delivery_status==1  )  {

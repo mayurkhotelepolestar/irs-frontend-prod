@@ -82,8 +82,8 @@ export class OtherItemsComponent implements OnInit {
       (response:any)=>{    
         if(response && response.sc==1 && response.result && response.result.length){ 
           _.each(response.result,item =>{
-            item.approval_date =item.approval_date && moment(item.approval_date).format("DD-MM-YYYY HH:mm");
-            item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY HH:mm");       
+            item.approval_date =item.approval_date && moment(item.approval_date).format("YYYY-MM-DD HH:mm");
+            item.raised_date =item.raised_date && moment(item.raised_date).format("YYYY-MM-DD HH:mm");       
             
         });  
         this.tabledataAll=response.result;

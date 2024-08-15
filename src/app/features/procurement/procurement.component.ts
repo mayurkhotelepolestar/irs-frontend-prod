@@ -411,7 +411,7 @@ export class ProcurementComponent implements OnInit {
           _.each(response.result,item =>{
             
             item["typename"]=item.type==1?"Standard":"Non-Standard";
-            item.created_at =item.created_at && moment(item.created_at).format("DD-MM-YYYY");
+            item.created_at =item.created_at && moment(item.created_at).format("YYYY-MM-DD");
             if(item.approval_status && item.approval_status.includes("Approved")){
               item.isStatusActive=1;     
               item.isapproval_status="Approved"; 
@@ -504,8 +504,8 @@ export class ProcurementComponent implements OnInit {
                 item.header_id = item.id;
                 // item.created_at = this.asset_id = item.asset_id;
              
-                item.created_at && moment(item.created_at).format("DD-MM-YYYY");
-                // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM-YYYY");
+                item.created_at && moment(item.created_at).format("YYYY-MM-DD");
+                // item.raised_date =item.raised_date && moment(item.raised_date).format("YYYY-MM-DD");
                 // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY HH:mm:ss");
                 // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
                 item.approvar_level_id == 7 ||

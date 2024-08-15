@@ -192,7 +192,7 @@ export class ViewItemsComponent implements OnInit {
         this.raisedByUserData.push(response.result[1] && response.result[1][0] && response.result[1][0].order_id);
         this.raisedByUserData.push(response.result[1] && response.result[1][0] && response.result[1][0].employee_name);
         this.raisedByUserData.push(response.result[1] && response.result[1][0] && response.result[1][0].approvar_name);
-        let req_date=response.result[1] && response.result[1][0] && response.result[1][0].created_at && moment(response.result[1][0].created_at).format("DD-MM-YYYY HH:mm");  
+        let req_date=response.result[1] && response.result[1][0] && response.result[1][0].created_at && moment(response.result[1][0].created_at).format("YYYY-MM-DD HH:mm");  
         this.raisedByUserData.push(req_date);
 
         if(this.viewItems){  
