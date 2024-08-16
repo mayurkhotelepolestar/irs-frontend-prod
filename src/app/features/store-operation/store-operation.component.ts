@@ -517,7 +517,7 @@ selectEmpID(id: string) {
  
       formData.set('pofile', this.PoFile)
       formData.set('invoicefile', this.selectedFile)
-    this.sweetAlert.confirm(`Are you sure you want to approve this request?`).then((value) => {
+      this.sweetAlert.confirm(`Are you sure you want to approve this request?`).then((value) => {
                 
       this.globalService
       .postRequest("asset", formData)
@@ -528,6 +528,7 @@ selectEmpID(id: string) {
             "success",
             "Allocate asset successfully"
           );
+          this.getTableData(event);
           //  this.router.navigate([`/po/`]);
           // window.location.reload();
 
@@ -5121,6 +5122,15 @@ selectEmpID(id: string) {
     this.editableAsset = false;
     
   }
+  onEditCancel(e){
+    this.editableAsset = false;
+    this.PoFile = null;  // Clear PoFile
+    this.selectedFile = null;  // Clear selectedFile
+    const poFileInput = document.getElementById('poFileInput') as HTMLInputElement;
+    const invoiceFileInput = document.getElementById('invoiceFileInput') as HTMLInputElement;
+    if (poFileInput) poFileInput.value = '';
+    if (invoiceFileInput) invoiceFileInput.value = '';
+  }
   onCancelManufactured(e){
     this.manufactured = false
   }
@@ -5233,7 +5243,7 @@ async onFileSelected(event: any) {
   const allowedExtensions = /(\.jpg|\.jpeg|\.png\.xlsx|\.xls|\.pdf)$/i; // Define the allowed extensions (example: xlsx, xls, pdf)
   this.isDeleteInvoiceClicked = false;
   this.selectedFile = event.target.files[0];
-
+console.log(this.selectedFile ,  ' checkSelected')
   // Check if the file extension is allowed
   if (!allowedExtensions.test(this.selectedFile.name)) {
       // Disallow the file upload
@@ -5293,6 +5303,7 @@ async addAsset(e) {
                       this.apihitting = false;
                       this.toaster.showToaster("success", "Allocate asset successfully");
                       this.getTableData(event);
+
                       this.display = false
                       this.singleAddAsset = [];
                       this.PoFile = null; // or this.PoFile = undefined;
@@ -5352,6 +5363,7 @@ saveEditAsset(e) {
 
       }
       obj['show_remark'] = 0;
+      console.log(this.PoFile ,'checkfile' , this.selectedFile)
       const formData = new FormData()
       formData.set('obj' , JSON.stringify(obj) )
       this.PoFile &&  formData.set('pofile' , this.PoFile )
@@ -5370,6 +5382,13 @@ saveEditAsset(e) {
                 "success",
                 "Asset update successfully"
               );
+              this.PoFile = null;  // Clear PoFile
+              this.selectedFile = null;  // Clear selectedFile
+            
+              const poFileInput = document.getElementById('poFileInput') as HTMLInputElement;
+              if (poFileInput) poFileInput.value = ''; 
+              const invoiceFileInput = document.getElementById('invoiceFileInput') as HTMLInputElement;
+              if (invoiceFileInput) invoiceFileInput.value = '';
               this.editableAsset = false
               this.getTableData(event);
               
@@ -5505,12 +5524,20 @@ deletePOFile() {
   this.isDeleteIconClicked = true ;
   delete this.result.pofilename;
   delete this.result.pofilepath;
+  const poFileInput = document.getElementById('poFileInput') as HTMLInputElement;
+
+  if (poFileInput) poFileInput.value = '';
+
 }
 
 deleteInvoiceFile() {
   this.isDeleteInvoiceClicked = true ;
   delete this.result.invoicefilename;
   delete this.result.invoicefilepath;
+ 
+  const invoiceFileInput = document.getElementById('invoiceFileInput') as HTMLInputElement;
+ 
+  if (invoiceFileInput) invoiceFileInput.value = '';
 }
   allocateAsset(e) {
     if (this.form6.newForm.valid) {
