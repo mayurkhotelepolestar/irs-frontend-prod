@@ -644,19 +644,19 @@
        
         </button>
         <i *ngIf="result?.pofilename" style="color: red; margin-left: -20px;" class="fas fa-trash" (click)="deletePOFile()"></i>
-        <input [ngClass]="{'delete-icon-clicked': isDeleteIconClicked }" type="file" style="width: 80px !important; margin-right: 8px;"  (change)="onPofileSelected($event)" >
+        <input id="poFileInput" [ngClass]="{'delete-icon-clicked': isDeleteIconClicked }" type="file" style="width: 80px !important; margin-right: 8px; margin-left: 10px ;"  (change)="onPofileSelected($event)" >
         <button class="download-buttonEdit" *ngIf="result?.invoicefilename" (click)="downloadFile(result?.invoicefilename)">
         {{result.invoicefilename}}
-       
+        
       </button>
       <i *ngIf="result?.invoicefilename" style="color: red; margin-left: -20px;" class="fas fa-trash" (click)="deleteInvoiceFile()"></i>
-      <input [ngClass]="{'delete-icon-clicked': isDeleteIconClicked }" type="file" style="width: 80px !important; margin-right: 8px;"  (change)="onFileSelected($event)"  >
+      <input id="invoiceFileInput" [ngClass]="{'delete-icon-clicked': isDeleteIconClicked }" type="file" style="width: 80px !important; margin-right: 8px;"  (change)="onFileSelected($event)"  >
     </div>
    
     </p-fieldset>
     <app-button class="form-btn" style="margin-left: 965px !important;" [btnLabel]="'Save'" (click)="saveEditAsset($event)" ></app-button> 
 
-    <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
+    <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onEditCancel($event)">Cancel</button>
 </p-dialog>
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="editAssets"  [positionTop]="90" [header]="'Edit Asset'" [maximizable]="true" [modal]="true" [responsive]="true"
     [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
