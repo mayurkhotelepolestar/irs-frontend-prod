@@ -2666,7 +2666,7 @@ export class AssetsComponent implements OnInit {
         .getRequestWithParams("asset", { type: "asset_master" })
         .subscribe(
           (response: any) => {
-        
+             this.isBulkSelect = true;
             if (
               response &&
               response.sc == 1 &&
@@ -2676,14 +2676,14 @@ export class AssetsComponent implements OnInit {
          
               _.each(response.result, (item) => {
               // Assuming 'item' is a property of your component or service
-if (item.audit_response === 1) {
-  item.audit_response = 'Yes';
-} else if (item.audit_response === 2) {
-  item.audit_response = 'No';
-} else {
-  item.audit_response = 'Not audited';
-}
-
+// if (item.audit_response === 1) {
+//   item.audit_response = 'Yes';
+// } else if (item.audit_response === 2) {
+//   item.audit_response = 'No';
+// } else {
+//   item.audit_response = 'Not audited';
+// }
+                item.email_triggered = item.email_triggered == 1 ? 'Yes' : 'No';
                 item["working_status"] = item.working_status;
                 item["purchase_type"] = item.purchase_type;
 
@@ -2730,6 +2730,7 @@ if (item.audit_response === 1) {
                 
               });
               this.assetSerialNumber = response.result[0].serial_number;
+             
             
               this.assetMaster = response.result;
             }
@@ -3142,8 +3143,11 @@ if (event && event.action == "Export Asset Data") {
                 "success",
                 "Audit Asset triggered sucessfully"
               );
-              
-              window.location.reload(); 
+              selected=[];
+              this.getTableData3(event);
+              this.isBulkSelect = false;
+            
+              // window.location.reload(); 
             }
           });
       })
