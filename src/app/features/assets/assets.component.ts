@@ -39,6 +39,7 @@ export class AssetsComponent implements OnInit {
   displayDialog = false;
   displayReallocate = false ;
   item: any = {};
+  selected: any[] = [];
   initialAllocatedTo: any;
   ApproverReasonOfRequest: any;
   comment = "";
@@ -2656,91 +2657,59 @@ export class AssetsComponent implements OnInit {
   }
 
   getTableData3(event) {
-    
     this.tableOptions = [
-   {  icon: "fa fa-download",  label: "Export Asset Data", showSelection: false },   { icon: 'fa fa-check-circle', label: 'Trigger for Audit' ,showSelection: true},
-     
-    ]; 
+      { icon: "fa fa-download", label: "Export Asset Data", showSelection: false },
+      { icon: "fa fa-check-circle", label: "Trigger for Audit", showSelection: true },
+    ];
+  
     return new Promise((resolve, reject) => {
-      this.globalService
-        .getRequestWithParams("asset", { type: "asset_master" })
-        .subscribe(
-          (response: any) => {
-             this.isBulkSelect = true;
-            if (
-              response &&
-              response.sc == 1 &&
-              response.result &&
-              response.result.length
-            ) {
-         
-              _.each(response.result, (item) => {
-              // Assuming 'item' is a property of your component or service
-// if (item.audit_response === 1) {
-//   item.audit_response = 'Yes';
-// } else if (item.audit_response === 2) {
-//   item.audit_response = 'No';
-// } else {
-//   item.audit_response = 'Not audited';
-// }
-                item.email_triggered = item.email_triggered == 1 ? 'Yes' : 'No';
-                item["working_status"] = item.working_status;
-                item["purchase_type"] = item.purchase_type;
-
-                item["warranty_type"] = item.warranty_type;
-                item["allocation_type"] = item.allocation_type;
-                item.header_id = item.id;
-                item.created_at = this.asset_id = item.asset_id;
-                item.allocation_approved_at =
-                item.allocation_approved_at &&
-                moment(item.allocation_approved_at).format("YYYY-MM-DD hh:mm");
-                item.created_at =
-                item.created_at &&
-                moment(item.created_at).format("YYYY-MM-DD hh:mm");
-                item.purchase_date =
-                item.purchase_date &&
-                moment(item.purchase_date).format("YYYY-MM-DD hh:mm");
-                item.insured_from =
-                item.insured_from &&
-                moment(item.insured_from).format("YYYY-MM-DD hh:mm");
-                item.insured_to =
-                item.insured_to &&
-                moment(item.insured_to).format("YYYY-MM-DD hh:mm");
-                item.warranty_expiry_date =
-                item.warranty_expiry_date &&
-                moment(item.warranty_expiry_date).format("YYYY-MM-DD hh:mm");
-                item.eol_date =
-                item.eol_date &&
-                moment(item.eol_date).format("YYYY-MM-DD hh:mm");
-                // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM- hh:mm");
-                // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM- hh:mm HH:mm:ss");
-                // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
-                item.approvar_level_id == 7 ||
-                item.approvar_level_id == 8 ||
-                item.approvar_level_id == 9
-                  ? (item.isColorYellow = 1)
-                  : (item.isColorBlocked = 0);
-                item.actionOptions = [
-                  {
-                    icon: "fa fa-check-circle",
-                    label: "View Asset",
-                    color: "#94d3ac",
-                  },
-                ];
-                
-              });
-              this.assetSerialNumber = response.result[0].serial_number;
-             
-            
-              this.assetMaster = response.result;
-            }
-          },
-          (error: any) => {
-            reject();
+      this.globalService.getRequestWithParams("asset", { type: "asset_master" }).subscribe(
+        (response: any) => {
+          // Set the bulk select to true
+          this.isBulkSelect = true;
+  
+          if (response && response.sc == 1 && response.result && response.result.length) {
+            // Reset any previously selected data
+            _.each(response.result, (item) => {
+              item.email_triggered = item.email_triggered == 1 ? "Yes" : "No";
+              item["working_status"] = item.working_status;
+              item["purchase_type"] = item.purchase_type;
+              item["warranty_type"] = item.warranty_type;
+              item["allocation_type"] = item.allocation_type;
+              item.header_id = item.id;
+              item.created_at = this.asset_id = item.asset_id;
+              item.allocation_approved_at = item.allocation_approved_at && moment(item.allocation_approved_at).format("YYYY-MM-DD hh:mm");
+              item.created_at = item.created_at && moment(item.created_at).format("YYYY-MM-DD hh:mm");
+              item.purchase_date = item.purchase_date && moment(item.purchase_date).format("YYYY-MM-DD hh:mm");
+              item.insured_from = item.insured_from && moment(item.insured_from).format("YYYY-MM-DD hh:mm");
+              item.insured_to = item.insured_to && moment(item.insured_to).format("YYYY-MM-DD hh:mm");
+              item.warranty_expiry_date = item.warranty_expiry_date && moment(item.warranty_expiry_date).format("YYYY-MM-DD hh:mm");
+              item.eol_date = item.eol_date && moment(item.eol_date).format("YYYY-MM-DD hh:mm");
+              
+              item.approvar_level_id == 7 || item.approvar_level_id == 8 || item.approvar_level_id == 9
+                ? (item.isColorYellow = 1)
+                : (item.isColorBlocked = 0);
+  
+              item.actionOptions = [
+                {
+                  icon: "fa fa-check-circle",
+                  label: "View Asset",
+                  color: "#94d3ac",
+                },
+              ];
+            });
+  
+            this.assetSerialNumber = response.result[0].serial_number;
+            this.assetMaster = response.result;
           }
-        );
+        },
+        (error: any) => {
+          reject();
+        }
+      );
     });
   }
+  
   
   getAllocatedData(event) {
     
@@ -3119,40 +3088,43 @@ if (event && event.action == "Export Asset Data") {
     
     this.displayReallocate = true;
      }
-    else if ( event && event.action == "Trigger for Audit"){
-  
-      let selected=[];
-      for(var j=0;j<event.selectedData.length;j++){
-
-        selected.push(event.selectedData[j] )
-  
+     else if (event && event.action == "Trigger for Audit") {
+      // Reset the selected array at the start of the function
+      this.selected = [];
+    
+      for (let j = 0; j < event.selectedData.length; j++) {
+        this.selected.push(event.selectedData[j]);
       }
-      let  obj = {
-        auditData : selected
-      }
+    
+      let obj = {
+        auditData: this.selected
+      };
+    
       this.sweetAlert
-      .confirm(`Are you sure you want to Send this request?`)
-      .then((value) => {
-        // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
-        this.globalService
-          .postRequest("asset/auditAssetMail", obj)
-          .subscribe((response: any) => {
+        .confirm(`Are you sure you want to Send this request?`)
+        .then((value) => {
+          this.globalService.postRequest("asset/auditAssetMail", obj).subscribe((response: any) => {
             if (response && response.sc == 1) {
               this.apihitting = false;
-              this.toaster.showToaster(
-                "success",
-                "Audit Asset triggered sucessfully"
-              );
-              selected=[];
+              this.toaster.showToaster("success", "Audit Asset triggered successfully");
+    
+              // Clear the selected array after a successful operation
+              this.selected = [];
+              window.location.reload();
+      // event.selectedData= [];
+              // Fetch the table data again to update the view
               this.getTableData3(event);
-              this.isBulkSelect = false;
-            
-              // window.location.reload(); 
+    
+              // Reset bulk selection flag
+              // this.isBulkSelect = false;
             }
           });
-      })
-      .catch((value) => {});
-  }
+        })
+        .catch((value) => {
+          // Handle any errors from the confirmation dialog here
+        });
+    }
+    
     }
   
 
