@@ -5218,6 +5218,7 @@ selectEmpID(id: string) {
   //  }
   onPofileSelected(event: any) {
     const allowedExtensions = /\.(jpg|jpeg|png|xlsx|xls|pdf)$/i;
+    const maxFileSize = 10 * 1024 * 1024; // 10 MB in bytes
     this.isClickFile = true;
     this.isDeleteInvoiceClicked = false;
     this.PoFile = event.target.files[0];
@@ -5227,21 +5228,26 @@ selectEmpID(id: string) {
         return;
     }
 
-  
+    if (this.PoFile.size > maxFileSize) {
+        this.toaster.showToaster("error", "Cannot upload files larger than 10 MB.");
+        return;
+    }
+
     this.isDeleteIconClicked = false;
     this.result.pofilename = this.PoFile.name;
     this.allocatedFile.pofilename = this.PoFile.name;
-   
 
     // Call your server-side upload method here
-    // Ensure that your server-side logic also checks the file extension
-    // If the server-side logic detects disallowed extensions, it should reject the upload and return an appropriate error response
+    // Ensure that your server-side logic also checks the file extension and size
+    // If the server-side logic detects disallowed extensions or size, it should reject the upload and return an appropriate error response
 }
+
 
 
 async onFileSelected(event: any) {
   const allowedExtensions = /(\.jpg|\.jpeg|\.png\.xlsx|\.xls|\.pdf)$/i; // Define the allowed extensions (example: xlsx, xls, pdf)
   this.isDeleteInvoiceClicked = false;
+  const maxFileSize = 10 * 1024 * 1024; // 10 MB in bytes
   this.selectedFile = event.target.files[0];
 console.log(this.selectedFile ,  ' checkSelected')
   // Check if the file extension is allowed
@@ -5252,6 +5258,10 @@ console.log(this.selectedFile ,  ' checkSelected')
       // event.target.value = ''; 
       return;
   }
+  if (this.selectedFile.size > maxFileSize) {
+    this.toaster.showToaster("error", "Cannot upload files larger than 10 MB.");
+    return;
+}
 
   this.result.invoicefilename = this.selectedFile.name;
   this.allocatedFile.invoicefilename = this.selectedFile.name;
