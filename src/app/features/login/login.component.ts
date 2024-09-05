@@ -301,7 +301,7 @@ nextSlide(): void {
                             this.isnewpasswordform = true;
                           } else {
                             this.storeCookieData();
-                            const cookieOptions = { secure: true, sameSite: 'Strict' };
+                            const cookieOptions = { secure: true, sameSite: 'Strict',HttpOnly: true };
                             this.cookieService.put("authToken", res.result.token, cookieOptions);
                          
                             this.toaster.showToaster('success', "Logged in successfully");
@@ -348,7 +348,7 @@ nextSlide(): void {
                         this.isnewpasswordform = true;
                       } else {
                         this.storeCookieData();
-                        const cookieOptions = { secure: true, sameSite: 'Strict' };
+                        const cookieOptions = { secure: true, sameSite: 'Strict' , HttpOnly: true };
                         this.cookieService.put("authToken", res.result.token, cookieOptions);
                       
                         this.toaster.showToaster('success', "Logged in successfully");
@@ -417,7 +417,7 @@ nextSlide(): void {
   storeCookieData() {
     
     if (this.ifRemember) {
-      const cookieOptions = { secure: true, sameSite: 'Strict' };
+      const cookieOptions = { secure: true, sameSite: 'Strict' , HttpOnly: true};
       this.cookieService.put("email", this.loginForm.newForm.value.email , cookieOptions);
       this.cookieService.put("password", this.loginForm.newForm.value.password , cookieOptions);
       this.cookieService.put("remember", this.ifRemember , cookieOptions);
