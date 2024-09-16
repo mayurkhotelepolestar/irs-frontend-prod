@@ -25,6 +25,7 @@ import { map, catchError } from "rxjs/operators";
 import { throwError } from "rxjs";
 import {  startWith } from 'rxjs/operators';
 import { OtherItemsModule } from "../other-items/other-items.module";
+import { AuthService } from "src/app/core/services/auth/auth.service";
 interface Employee {
   id: string;
   name: string;
@@ -202,10 +203,11 @@ maxDate: Date;
   allocatedFile: any;
   employeeIdData: [];
   oldAllocated: any;
+  role: any;
  
   constructor(
     private globalService: GlobalService,
-    private toaster: ToasterService, private masterService: MasterService,private ngZone: NgZone ,
+    private toaster: ToasterService, private masterService: MasterService,private ngZone: NgZone ,public authInfo: AuthService,
     private sweetAlert: SweetAlertService , private http : HttpClient  , private appRef: ApplicationRef ,private cdr: ChangeDetectorRef ,private completerService: CompleterService
   ) {
    
@@ -226,13 +228,15 @@ maxDate: Date;
 
   
   ngOnInit(): void {
-
+    this.role =
+    this.authInfo.userInfo.value.id && this.authInfo.userInfo.value.id ;
 
   }
  
   ngAfterViewInit() {
    
- 
+    this.role =
+    this.authInfo.userInfo.value.id && this.authInfo.userInfo.value.id ;
   }
   ngOnChanges() {
    
@@ -1921,7 +1925,7 @@ selectEmpID(id: string) {
           placeholder: "Role",
           control_name: "allocated_since",
           inputType: "datehighLight",
-          initial_value:new Date(moment().format('YYYY-MM-DD hh:mm')),
+          initial_value:new Date(moment().format('YYYY-MM-DD HH:mm')),
           validations: [Validators.required],
           field_width: "col-md-3",
         },
@@ -5174,6 +5178,7 @@ selectEmpID(id: string) {
       ...asset1,
       ...asset2,
       ...asset3,
+      deallocate_by : this.role
     };
     this.apihitting = true;
     this.sweetAlert
