@@ -3267,6 +3267,7 @@ selectEmpID(id: string) {
           placeholder: "Level",
           control_name: "allocated_till",
           inputType: "datehighLight",
+          initial_value:new Date(moment().format('YYYY-MM-DD HH:mm')),
           validations: [Validators.required],
           field_width: "col-md-3",
         },
