@@ -3267,7 +3267,7 @@ selectEmpID(id: string) {
           placeholder: "Level",
           control_name: "allocated_till",
           inputType: "datehighLight",
-          initial_value:new Date(moment().format('YYYY-MM-DD HH:mm')),
+         
           validations: [Validators.required],
           field_width: "col-md-3",
         },
@@ -6476,9 +6476,7 @@ ReallocateAsset(e) {
           if (response.result && response.result.department === null) {
             response.result.department = "Not Available";
           }
-          response.result.allocated_since =
-          response.result.allocated_since &&
-          moment(response.result.allocated_since).format("YYYY-MM-DD hh:mm");
+       
 
           this.patchData = response.result
 
