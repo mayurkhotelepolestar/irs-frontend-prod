@@ -194,6 +194,29 @@
     <button class="cancel-btn" type="button" (click)="onCancelClick($event)">Cancel</button>
   </div>
 </p-dialog>
+<p-dialog class="custom-close" 
+          [blockScroll]="true" 
+          *ngIf="displayPDF" 
+          [(visible)]="displayPDF" 
+          header="View Policy" 
+          [modal]="true" 
+          [responsive]="true" 
+          [style]="{width: '1200px', minWidth: '200px', minHeight: '400px'}" 
+          (onHide)="onCancelClick($event)">
+  <div class="pdf-container" style="position: relative; overflow: hidden; height: 600px;">
+    <!-- Move the embed element up to hide the toolbar -->
+    <embed *ngIf="pdfFileUrl"
+           [src]="pdfFileUrl"
+           type="application/pdf"
+           style="position: absolute; top: -40px; left: 0; width: 100%; height: calc(100% + 40px);" />
+  </div>
+</p-dialog>
+
+
+
+
+
+
 
 
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="amountBrakupDisplay" header="{{amountBrakupHeader}}" [modal]="true" [responsive]="true" [style]="{width: '800px', minWidth: '200px'}">
