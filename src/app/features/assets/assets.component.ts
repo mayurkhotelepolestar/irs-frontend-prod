@@ -3611,7 +3611,7 @@ onPofileSelected(event: any) {
           moment(response.result.eol_date).format("YYYY-MM-DD hh:mm");
           response.result.allocated_since =
           response.result.allocated_since &&
-          moment(response.result.allocated_since).format("YYYY-MM-DD hh:mm");
+          moment(response.result.allocated_since).format("YYYY-MM-DD HH:mm");
           this.result = response.result;
          
           if (response.result.warranty_type == "Manufacturer") {
@@ -3947,32 +3947,32 @@ onPofileSelected(event: any) {
           response.result.created_at = this.asset_id = response.result.asset_id;
           response.result.purchase_date =
           response.result.purchase_date &&
-          moment(response.result.purchase_date).format("YYYY-MM-DD hh:mm");
+          moment(response.result.purchase_date).format("YYYY-MM-DD HH:mm");
           response.result.created_at =
           response.result.created_at &&
-          moment(response.result.created_at).format("YYYY-MM-DD hh:mm");
+          moment(response.result.created_at).format("YYYY-MM-DD HH:mm");
           response.result.allocation_approved_at =
           response.result.allocation_approved_at &&
-          moment(response.result.allocation_approved_at).format("YYYY-MM-DD hh:mm");
+          moment(response.result.allocation_approved_at).format("YYYY-MM-DD HH:mm");
         
           response.result.insured_from =
           response.result.insured_from &&
-          moment(response.result.insured_from).format("YYYY-MM-DD hh:mm");
+          moment(response.result.insured_from).format("YYYY-MM-DD HH:mm");
           response.result.insured_to =
           response.result.insured_to &&
-          moment(response.result.insured_to).format("YYYY-MM-DD hh:mm");
+          moment(response.result.insured_to).format("YYYY-MM-DD HH:mm");
           response.result.warranty_expiry_date =
           response.result.warranty_expiry_date &&
-          moment(response.result.warranty_expiry_date).format("YYYY-MM-DD hh:mm");
+          moment(response.result.warranty_expiry_date).format("YYYY-MM-DD HH:mm");
           response.result.eol_date =
           response.result.eol_date &&
-          moment(response.result.eol_date).format("YYYY-MM-DD hh:mm");
+          moment(response.result.eol_date).format("YYYY-MM-DD HH:mm");
           response.result.allocated_since =
           response.result.allocated_since &&
-          moment(response.result.allocated_since).format("YYYY-MM-DD hh:mm");
+          moment(response.result.allocated_since).format("YYYY-MM-DD HH:mm");
           response.result.allocated_till =
           response.result.allocated_till &&
-          moment(response.result.allocated_till).format("YYYY-MM-DD hh:mm");
+          moment(response.result.allocated_till).format("YYYY-MM-DD HH:mm");
 
           setTimeout(() => {
             this.form.newForm.patchValue(response.result);

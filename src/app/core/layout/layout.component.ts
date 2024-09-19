@@ -8,6 +8,7 @@ import { Validators } from '@angular/forms';
 import { compareValidators } from 'src/app/shared/dynamic-form/interface/form-field.interface';
 import { ToasterService } from '../services/toaster/toaster.service';
 import { BehaviorSubject } from 'rxjs';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { SessionManagementService } from '../services/session-management/session-management.service';
 declare var $:any;
 
@@ -20,6 +21,8 @@ export class LayoutComponent implements OnInit, AfterViewInit{
   modulename: any;
   sessionTime : any;
   sessionInterval: any;
+  pdfFileUrl: SafeResourceUrl | null = null;
+  displayPDF = false;
   amountBrakupHeader:string="";
   displayPolicy = false;
   amountBrakupDisplay:boolean=false;
@@ -58,7 +61,7 @@ export class LayoutComponent implements OnInit, AfterViewInit{
     ]
   }
   showAmount: boolean;
-  constructor(public authService: AuthService, public globalService: GlobalService,private router:Router,
+  constructor(public authService: AuthService,private sanitizer: DomSanitizer, public globalService: GlobalService,private router:Router,
     private cookieService:CookieService,private toaster:ToasterService , public sessionManagement :SessionManagementService ) {
       this.getheaderdata();
   }
@@ -219,12 +222,22 @@ export class LayoutComponent implements OnInit, AfterViewInit{
     return row && row.access_roles.indexOf(this.authService.userInfo.value && this.authService.userInfo.value.role_name) > -1 ? true : false;
     return true
   }
-downloadFile(file: string) {
-  console.log(file, 'checkFile')
-  const fileUrl = `assets/img/${file}.pdf`; // Adjust the path and file extension as per your actual file structure
-  console.log(`Downloading ${file}`);
-  window.open(fileUrl, '_blank');
-}
+  downloadFile(file: string) {
+    // Construct the correct file path
+    const fileUrl = `../../../assets/img/${file}.pdf`;
+
+    // Log the file path for debugging purposes
+    console.log(`Attempting to load PDF file from: ${fileUrl}`);
+
+    // Sanitize the file URL to make it safe to use in the iframe
+    this.pdfFileUrl = this.sanitizer.bypassSecurityTrustResourceUrl(fileUrl);
+
+    // Open the dialog to display the PDF
+    this.displayPDF = true;
+
+    // Check if the URL has been set correctly
+    console.log('Sanitized PDF File URL:', this.pdfFileUrl);
+  }
  settoggle() {   
 
 /*=========header============*/

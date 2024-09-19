@@ -26,6 +26,14 @@
   .subfiles {
     margin-top: 20px;
   }
+  .custom-dialog {
+    min-height: 600px; /* Set your desired minimum height */
+    height: 800px;     /* Set your desired fixed height */
+  }
+  .pdf-iframe {
+    height: 600px; 
+    margin-top:  - 30px;/* Ensures the iframe takes full height */
+  }
   
   .custome-table table tbody tr td {
     border: 1px solid #d8d3d3;

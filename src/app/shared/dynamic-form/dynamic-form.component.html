@@ -72,8 +72,8 @@
           <!-- <label
             [ngClass]="{'required': hasValidator(field.control_name, !field.hideField ? field.validations : [])}">{{field.label}}</label> -->
           <p-calendar class="custom-cal-icon"  placeholder="Select" showButtonBar="true" class="custom-cal-icon"
-            formControlName="{{field.control_name}}" appendTo="body" dateFormat="yy-mm-dd" timeFormat="HH:mm" [utc]="false"  [minDate]="field.min"
-            [maxDate]="field.max"   [showTime]="false" [showIcon]="false" [yearNavigator]="true" yearRange="2010:2020" [monthNavigator]="true"></p-calendar>
+            formControlName="{{field.control_name}}" appendTo="body" dateFormat="yy-mm-dd" timeFormat="hh:mm" [utc]="false"  [minDate]="field.min"
+            [maxDate]="field.max"   [showTime]="true" [showIcon]="false" [yearNavigator]="true" yearRange="2010:2020" [monthNavigator]="true"></p-calendar>
         </div>
         <div *ngIf="field.inputType == 'yearpicker' && !field.hideField">
           <label
