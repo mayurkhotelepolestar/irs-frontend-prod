@@ -9,18 +9,22 @@ import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { LayoutComponent } from './layout/layout.component';
 import { TooltipModule } from 'primeng/tooltip';
 import { SharedModule } from '../shared/shared.module';
+
+
 @NgModule({
   declarations: [
     LayoutComponent,
   ],
   imports: [
     CommonModule,
+   
     ReactiveFormsModule,
     FormsModule,
     RouterModule,
     ToastrModule.forRoot(),
     TooltipModule,
-    SharedModule
+    SharedModule,
+  
   ],
   providers: [
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },

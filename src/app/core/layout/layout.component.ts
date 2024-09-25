@@ -9,6 +9,8 @@ import { compareValidators } from 'src/app/shared/dynamic-form/interface/form-fi
 import { ToasterService } from '../services/toaster/toaster.service';
 import { BehaviorSubject } from 'rxjs';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { InactivityService } from '../services/auth/inactivity.service';
+
 import { SessionManagementService } from '../services/session-management/session-management.service';
 declare var $:any;
 
@@ -61,7 +63,7 @@ export class LayoutComponent implements OnInit, AfterViewInit{
     ]
   }
   showAmount: boolean;
-  constructor(public authService: AuthService,private sanitizer: DomSanitizer, public globalService: GlobalService,private router:Router,
+  constructor(public authService: AuthService,private inactivityService: InactivityService,private sanitizer: DomSanitizer, public globalService: GlobalService,private router:Router,
     private cookieService:CookieService,private toaster:ToasterService , public sessionManagement :SessionManagementService ) {
       this.getheaderdata();
   }
@@ -222,6 +224,10 @@ export class LayoutComponent implements OnInit, AfterViewInit{
     return row && row.access_roles.indexOf(this.authService.userInfo.value && this.authService.userInfo.value.role_name) > -1 ? true : false;
     return true
   }
+  disableRightClick(event: MouseEvent) {
+    event.preventDefault();
+    console.log('righthit')
+  }
   downloadFile(file: string) {
     // Construct the correct file path
     const fileUrl = `assets/img/${file}.pdf`;
@@ -360,6 +366,8 @@ $(document).click(function(){
   handleSecurityClick(){
     this.displayPolicy = true;
   }
+
+  
   changePassword(event){
     if(this.form.newForm.valid){
       this.apihitting = true;

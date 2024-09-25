@@ -50,6 +50,7 @@
     "ngx-progressbar": "^9.0.0",
     "ngx-toastr": "^11.2.1",
     "ngx-ui-loader": "^9.1.1",
+    "pdfjs-dist": "^4.6.82",
     "pdfmake": "^0.1.68",
     "primeicons": "^2.0.0",
     "primeng": "^9.0.5",
