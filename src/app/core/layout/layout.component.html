@@ -194,7 +194,7 @@
     <button class="cancel-btn" type="button" (click)="onCancelClick($event)">Cancel</button>
   </div>
 </p-dialog>
-<p-dialog class="custom-close"  
+<!-- <p-dialog class="custom-close"  
           [blockScroll]="true" 
           *ngIf="displayPDF" 
           [(visible)]="displayPDF" 
@@ -204,23 +204,42 @@
           [style]="{width: '1200px', minWidth: '200px', minHeight: '200px'}" 
           (onHide)="onCancelClick($event)">
     <div style="position: relative; width: 100%; height: 100%;">
-        <!-- Scrollable container -->
-        <div style="width: 100%; height: 100%; overflow: auto;">
-            <iframe *ngIf="pdfFileUrl" 
+      
+        <div  style="width: 100%; height: 100%; overflow: auto; margin-top:  - 30px;">
+            <embed *ngIf="pdfFileUrl" 
                     [src]="pdfFileUrl" 
-                    style="width: 100%; height: calc(100vh - 140px); border: none;" 
+                    style="width: 100%; height: calc(100vh - 120px); border: none; top: -50px;" 
                     frameborder="0">
-            </iframe>
+            >
         </div>
 
-        <!-- Transparent overlay to disable right-click but allow scrolling -->
-        <div (contextmenu)="disableRightClick($event)"
-        style="position: absolute; top: -40px; left: -20px; height: calc(100% + 40px); background: transparent; overflow: auto; margin-left: 320px; width: calc(100vh + 250px); background-color: red; opacity: 0.5;">
+      
+        <div  (contextmenu)="disableRightClick($event)"
+        style="position: absolute; top: -40px; left: 10px; height: calc(100% + 40px); background: transparent; overflow: auto; margin-left: 320px; width: calc(100vh + 250px); background-color: red; opacity: 0.5;">
         </div>
     </div>
+</p-dialog> -->
+
+<p-dialog class="custom-close"  
+          [blockScroll]="true" 
+          *ngIf="displayPDF" 
+          [(visible)]="displayPDF" 
+          header="View Policy" 
+          [modal]="true" 
+          [responsive]="true" 
+          [style]="{width: '1200px', minWidth: '200px', minHeight: '400px'}" 
+          (onHide)="onCancelClick($event)">
+  <div class="pdf-container"  style="position: relative; overflow: hidden; height: 600px;">
+    <!-- Move the embed element up to hide the toolbar -->
+    <embed *ngIf="pdfFileUrl" (contextmenu)="disableRightClick($event)"
+           [src]="pdfFileUrl"
+           type="application/pdf"
+           style="position: absolute; top: -42px; left: 0; width: 100%; height: calc(100% + 40px);" />
+           <div  (contextmenu)="disableRightClick($event)"
+           style="position: absolute; top: -40px; left: 12px; height: calc(100% + 40px); background: transparent; overflow: auto; margin-left: 320px; width: calc(100vh + 208px);  opacity: 0.5;">
+           </div>
+  </div>
 </p-dialog>
-
-
 
 
 
