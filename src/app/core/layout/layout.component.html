@@ -208,14 +208,14 @@
         <div style="width: 100%; height: 100%; overflow: auto;">
             <iframe *ngIf="pdfFileUrl" 
                     [src]="pdfFileUrl" 
-                    style="width: 100%; height: 100%; border: none;" 
+                    style="width: 100%; height: calc(100vh - 140px); border: none;" 
                     frameborder="0">
             </iframe>
         </div>
 
         <!-- Transparent overlay to disable right-click but allow scrolling -->
         <div (contextmenu)="disableRightClick($event)"
-        style="position: absolute; top: -40px; left: 0; width: 100%; height: calc(100% + 40px); background: transparent; overflow: auto;">
+        style="position: absolute; top: -40px; left: -20px; height: calc(100% + 40px); background: transparent; overflow: auto; margin-left: 320px; width: calc(100vh + 250px); background-color: red; opacity: 0.5;">
         </div>
     </div>
 </p-dialog>
