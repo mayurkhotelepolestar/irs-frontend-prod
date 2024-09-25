@@ -230,7 +230,7 @@ export class LayoutComponent implements OnInit, AfterViewInit{
   }
   downloadFile(file: string) {
     // Construct the correct file path
-    const fileUrl = `assets/img/${file}.pdf`;
+    const fileUrl = `../../../assets/img/${file}.pdf`;
 
     // Log the file path for debugging purposes
     console.log(`Attempting to load PDF file from: ${fileUrl}`);
