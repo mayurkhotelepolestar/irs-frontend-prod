@@ -3273,7 +3273,15 @@ if (event && event.action == "Export Asset Data") {
       const asset1 = this.form.newForm.value;
       const asset2 = this.form1.newForm.value;
       const asset3 = this.form2.newForm.value;
-
+      let allocatedSince = asset3.allocated_since;
+    
+      if (allocatedSince) {
+        // Convert to Date object
+        let date = new Date(allocatedSince.replace(' ', 'T')); // Replace space with 'T'
+        // Convert to ISO string (UTC format)
+        asset3.allocated_since = date.toISOString();
+      }
+     
       let obj = {
         ...asset1,
         ...asset2,
