@@ -9,7 +9,7 @@ import { compareValidators } from 'src/app/shared/dynamic-form/interface/form-fi
 import { ToasterService } from '../services/toaster/toaster.service';
 import { BehaviorSubject } from 'rxjs';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { InactivityService } from '../services/auth/inactivity.service';
+// import { InactivityService } from '../services/auth/inactivity.service';
 
 import { SessionManagementService } from '../services/session-management/session-management.service';
 declare var $:any;
@@ -63,7 +63,7 @@ export class LayoutComponent implements OnInit, AfterViewInit{
     ]
   }
   showAmount: boolean;
-  constructor(public authService: AuthService,private inactivityService: InactivityService,private sanitizer: DomSanitizer, public globalService: GlobalService,private router:Router,
+  constructor(public authService: AuthService,private sanitizer: DomSanitizer, public globalService: GlobalService,private router:Router,
     private cookieService:CookieService,private toaster:ToasterService , public sessionManagement :SessionManagementService ) {
       this.getheaderdata();
   }
