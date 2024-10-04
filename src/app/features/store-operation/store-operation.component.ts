@@ -5182,7 +5182,7 @@ selectEmpID(id: string) {
       ...asset1,
       ...asset2,
       ...asset3,
-      deallocate_by : this.role
+      deallocated_by : this.role
     };
     this.apihitting = true;
     this.sweetAlert
