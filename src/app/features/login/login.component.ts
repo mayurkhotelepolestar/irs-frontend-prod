@@ -373,7 +373,7 @@ nextSlide(): void {
               }
             },
             err => {
-              this.toaster.showToaster('error', 'Error while checking login details!');
+              this.toaster.showToaster('error', 'Invalid login credentials!');
             }
           );
         } else {

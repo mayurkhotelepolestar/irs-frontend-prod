@@ -5563,6 +5563,7 @@ deleteInvoiceFile() {
     const asset1 = this.form4.newForm.value;
     const asset2 = this.form5.newForm.value;
     const asset3 = this.form6.newForm.value;
+    console.log(this.form6.newForm.value.allocated_since , 'checkAllocateSince')
     asset3.allocated_to = asset3.allocated_to.split('(')[0].trim();
     if (this.PoFile == null || this.selectedFile == null) {
       this.allocatedFile.pofilename && (asset3.pofilename = this.allocatedFile.pofilepath);
@@ -6481,8 +6482,9 @@ ReallocateAsset(e) {
           }
        
 
-          this.patchData = response.result
-
+          this.patchData = response.result;
+          this.patchData.allocated_since = new Date(moment().format('YYYY-MM-DD HH:mm'));
+   console.log(response.result , 'checkResponseData')
           // this.form6.newForm.controls["employee_id"].disable();
           // this.form6.newForm.controls["employee_email"].disable();
           // this.form6.newForm.controls["company"].disable();
