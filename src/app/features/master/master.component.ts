@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { Validators } from '@angular/forms';
 import { GlobalService } from 'src/app/core/services/global/global.service';
 import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
@@ -12,7 +12,7 @@ import { ExcelService } from 'src/app/core/services/excel/excel.service';
   templateUrl: './master.component.html',
   styleUrls: ['./master.component.scss']
 })
-export class MasterComponent implements OnInit {
+export class MasterComponent implements OnInit, OnDestroy {
   columns: any = [];
   // tableOptions = [{ icon: 'fas fa-plus-circle', label: 'Add', showSelection: false }]
   tableOptions:any=[];
@@ -29,9 +29,12 @@ export class MasterComponent implements OnInit {
   subcategoryFormArr: any;
   locationColumn: any[];
   stationaryColumn: any[];
+  employeeColumn:any[];
+  employeeFormArr:any[];
   infraColumn: any[];
   vendorColumn: { label: string; columnKeyLabel: string; columnKeyId: string; filterType: string; filterKey: string; }[];
   companyColumn:any[];
+  headMasterColumn:any[];
   vendorFormArr: any;
   rowData: any;
   projectColumn: any[];
@@ -39,8 +42,12 @@ export class MasterComponent implements OnInit {
   locationFromArr: any[];
   stationaryFromArr:any[];
   infraFromArr:any[];
+  headMasterFormArr:any[];
   userOptions:any=[];
-
+  userList: any = []; // Add userList property
+  emailSubscription: any; // Add email subscription
+  employeeList: any = []; // Add employeeList property for compatibility
+  companyOptions: any = [];
   displayMapper:boolean=false;
   propertyAttachments:any=[];  
   allowedFormats: any[] = ['xls','xlsx'];
@@ -53,10 +60,22 @@ export class MasterComponent implements OnInit {
   constructor(private globalservice: GlobalService, private toaster: ToasterService, private masterService: MasterService,private sweetAlert :SweetAlertService,private excel:ExcelService) {
     this.getColumn();
     this.assignFormArray('category')
+    this.getMasterDropdown('company').then(data => {
+      this.companyOptions = data;
+    }).catch(err => {
+      console.error('Error loading company options:', err);
+    });
   }
 
   ngOnInit(): void {
 
+  }
+
+  ngOnDestroy(): void {
+    // Unsubscribe from email subscription when component is destroyed
+    if (this.emailSubscription) {
+      this.emailSubscription.unsubscribe();
+    }
   }
 
   getColumn() {
@@ -251,7 +270,38 @@ export class MasterComponent implements OnInit {
           filterKey: 'name'
         },
       ]
-
+       this.headMasterColumn=[
+        
+        {
+          label: 'Name',
+          columnKeyLabel: 'name',
+          columnKeyId: 'value',
+          filterType: 'input',
+          filterKey: 'name'
+        }, 
+        {
+          label: 'Email',
+          columnKeyLabel: 'email',
+          columnKeyId: 'value',
+          filterType: 'input',
+          filterKey: 'name'
+        }, 
+      
+        {
+          label: 'Type',
+          columnKeyLabel: 'type',
+          columnKeyId: 'value',
+          filterType: 'input',
+          filterKey: 'name'
+        }, 
+        {
+          label: 'Remarks',
+          columnKeyLabel: 'remark',
+          columnKeyId: 'value',
+          filterType: 'input',
+          filterKey: 'name'
+        }, 
+       ]
       this.companyColumn=[
         {
           label: 'Name',
@@ -364,7 +414,36 @@ export class MasterComponent implements OnInit {
         filterKey: 'name'
       },
      ]
-
+     this.employeeColumn=[
+      {
+        label: 'Name',
+        columnKeyLabel: 'name',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name'
+      }, 
+      {
+        label: 'Email',
+        columnKeyLabel: 'email',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name'
+      }, 
+      {
+        label: 'Company',
+        columnKeyLabel: 'company',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name'
+      }, 
+      {
+        label: 'Department',
+        columnKeyLabel: 'department',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name'
+      }, 
+     ]
 
   }
 
@@ -758,6 +837,48 @@ export class MasterComponent implements OnInit {
       },
     ]
 
+    this.headMasterFormArr=[ 
+
+      {
+        label: 'Email',
+        placeholder: 'Select User',
+        control_name: 'email',
+        inputType: 'single-select',
+        options: this.userOptions || [],
+        initial_value: null,
+        validations: [Validators.required],
+        field_width: 'col-md-6'
+      },
+      {
+        label: 'Name',
+        placeholder: 'Name',
+        control_name: 'name',
+        inputType: 'input',
+        initial_value: null,
+        validations: [Validators.required, Validators.maxLength(100)],
+        field_width: 'col-md-6'
+      },
+      {
+        label: 'Type',
+        placeholder: 'Po required',
+        control_name: 'type',
+        inputType: 'single-select',
+        options: [{ label: 'BU Head', value: 1 }, { label: 'Finance Controller', value: 2 } , {label: 'CFO', value: 3} , {label: 'GCFO', value: 4}],
+        validations: [Validators.required],
+        field_width: 'col-md-6'
+      },  
+   
+   
+      {
+        label: 'Remarks',
+        placeholder: 'Name',
+        control_name: 'remark',
+        inputType: 'input',
+        initial_value: null,
+        field_width: 'col-md-6'
+      },
+
+    ]
     this.companyFormArr=[
       {
         label: 'Name',
@@ -769,7 +890,53 @@ export class MasterComponent implements OnInit {
         field_width: 'col-md-12'
       },
     ]
-
+    this.employeeFormArr=[
+      {
+        label: 'Name',
+        placeholder: 'Name',
+        control_name: 'name',
+        inputType: 'input',
+        initial_value: null,
+        validations: [Validators.required, Validators.maxLength(100)],
+        field_width: 'col-md-6'
+      },
+      {
+        label: 'Email',
+        placeholder: 'Email',
+        control_name: 'email',
+        inputType: 'input',
+        initial_value: null,
+        validations: [Validators.required, Validators.pattern(this.globalservice.emailPattern)],
+        field_width: 'col-md-6'
+      },
+      {
+        label: 'Department',
+        placeholder: 'Department',
+        control_name: 'department',
+        inputType: 'input',
+        initial_value: null,
+        validations: [Validators.required, Validators.maxLength(100)],
+        field_width: 'col-md-6'
+      },
+      {
+        label: 'Company',
+        placeholder: 'Select Company',
+        control_name: 'company',
+        inputType: 'single-select',
+        options: this.companyOptions || [],
+       
+        field_width: 'col-md-6'
+      },
+      {
+        label: 'Employee ID',
+        placeholder: 'Employee ID',
+        control_name: 'id',
+        inputType: 'input',
+        initial_value: null,
+        validations: [Validators.required, Validators.maxLength(50)],
+        field_width: 'col-md-6'
+      },
+    ]
     switch (this.tabIndex) {
       case 0: {
         this.formArray = this.categoryFormArr;
@@ -812,13 +979,44 @@ export class MasterComponent implements OnInit {
         this.getMasterData(type);
         break;
       }
+      case 8: {
+        this.formArray = this.headMasterFormArr;
+        this.getMasterData(type);
+        // Load users for headMaster form
+        this.getUserList().then(() => {
+          // Set up email change functionality after form is displayed
+          setTimeout(() => {
+            this.onEmailChange();
+          }, 100);
+        }).catch(err => {
+          console.error('Error loading users:', err);
+        });
+        break;
+      }
+      case 9: {
+        // Employee tab - form for edit functionality
+        this.formArray = this.employeeFormArr;
+        this.getMasterData(type);
+        break;
+      }
     }
   }
 
   onOperationClick(event) {
     this.edit = false;
     if (event && event.action == 'Add') {
-      this.display = true
+      this.display = true;
+      
+      // Set up email change functionality for headMaster tab
+      if (this.tabIndex === 8) {
+        this.getUserList().then(() => {
+          setTimeout(() => {
+            this.onEmailChange();
+          }, 100);
+        }).catch(err => {
+          console.error('Error loading users:', err);
+        });
+      }
     }
     else if (event && event.action == 'Upload Mapping') {
       this.displayMapper = true
@@ -829,6 +1027,12 @@ export class MasterComponent implements OnInit {
     this.display = false;
     this.form ? this.form.isFormInvalid = false : '';
     this.form.newForm.reset();
+    
+    // Unsubscribe from email subscription
+    if (this.emailSubscription) {
+      this.emailSubscription.unsubscribe();
+    }
+    
     switch(this.tabIndex){
       case 1:{
     let indexPrice = _.findIndex(this.subcategoryFormArr, { control_name: 'price' });
@@ -856,6 +1060,12 @@ export class MasterComponent implements OnInit {
             this.toaster.showToaster('success', 'Master Added Successfully')
             this.display = false
             this.apihitting = false;
+            
+            // Unsubscribe from email subscription
+            if (this.emailSubscription) {
+              this.emailSubscription.unsubscribe();
+            }
+            
             this.getMasterData(this.master)
           }
         },
@@ -874,6 +1084,10 @@ export class MasterComponent implements OnInit {
       let obj = this.form.newForm && this.form.newForm.value;
       obj['masterType'] = this.master;
       obj['id'] = this.rowData && this.rowData.id
+      if (this.tabIndex == 9 && obj.company) {
+        // Company field contains the selected company ID
+        obj.company = obj.company.toString();
+      }
       this.apihitting = true;
       this.form.isFormInvalid = false;
       this.globalservice.putRequest('master/update', obj).subscribe(
@@ -882,6 +1096,12 @@ export class MasterComponent implements OnInit {
             this.toaster.showToaster('success', 'Master Updated Successfully')
             this.display = false
             this.apihitting = false;
+            
+            // Unsubscribe from email subscription
+            if (this.emailSubscription) {
+              this.emailSubscription.unsubscribe();
+            }
+            
             this.getMasterData(this.master)
           }
         },
@@ -902,15 +1122,26 @@ export class MasterComponent implements OnInit {
       this.display = true;
       this.rowData = event.rowData
  
-      event.rowData.type = event.rowData.type && event.rowData.type.toString();
-      event.rowData.initial_approver  = event.rowData && event.rowData.initial_approver && event.rowData.initial_approver.toString();
-      event.rowData.category_id = event.rowData.category_id && event.rowData.category_id.toString();
-      event.rowData.vendor1 = event.rowData.vendor1 && event.rowData.vendor1.toString();
-      event.rowData.vendor2 = event.rowData.vendor2 && event.rowData.vendor2.toString();
-      event.rowData.vendor3 = event.rowData.vendor3 && event.rowData.vendor3.toString();
-      event.rowData.po_required = event.rowData.po_required == 'Yes' ? 1 : 2;
-      event.rowData.asset_tracking_required = event.rowData.asset_tracking_required   == 'Yes' ? 1 : 2;
-      event.rowData.dependent_asset = event.rowData.dependent_asset == 'Yes' ? 1 : 2;
+      if (this.tabIndex == 9) {
+        // Employee edit - handle company name to ID mapping for form patching
+        if (event.rowData.company && this.companyOptions && this.companyOptions.length > 0) {
+          const matchingCompany = _.findWhere(this.companyOptions, { name: event.rowData.company });
+          if (matchingCompany) {
+            event.rowData.company = matchingCompany.id.toString();
+          }
+        }
+      } else {
+        // Other master types
+        event.rowData.type = event.rowData.type && event.rowData.type.toString();
+        event.rowData.initial_approver  = event.rowData && event.rowData.initial_approver && event.rowData.initial_approver.toString();
+        event.rowData.category_id = event.rowData.category_id && event.rowData.category_id.toString();
+        event.rowData.vendor1 = event.rowData.vendor1 && event.rowData.vendor1.toString();
+        event.rowData.vendor2 = event.rowData.vendor2 && event.rowData.vendor2.toString();
+        event.rowData.vendor3 = event.rowData.vendor3 && event.rowData.vendor3.toString();
+        event.rowData.po_required = event.rowData.po_required == 'Yes' ? 1 : 2;
+        event.rowData.asset_tracking_required = event.rowData.asset_tracking_required   == 'Yes' ? 1 : 2;
+        event.rowData.dependent_asset = event.rowData.dependent_asset == 'Yes' ? 1 : 2;
+      }
       setTimeout(() => {
         
         this.form.newForm.patchValue(event.rowData)
@@ -932,7 +1163,7 @@ export class MasterComponent implements OnInit {
     }
       this.sweetAlert.confirm('Are you sure you want to '+ type + ' this master?').then(
         val=>{
-          this.globalservice.patchRequest('master/update-status', obj).subscribe(
+          this.globalservice.postRequest('master/update-status', obj).subscribe(
             (res: any) => {
               if (res && res.sc == 1) {
                 this.toaster.showToaster("success",this.master+" master " + type + "d " + " Successfully");
@@ -961,6 +1192,18 @@ export class MasterComponent implements OnInit {
             item.po_required = item.po_required == 1 ? 'Yes' : 'No'
             item.dependent_asset = item.dependent_asset == 1 ? 'Yes' : 'No'
             item.asset_tracking_required = item.asset_tracking_required == 1 ? 'Yes' : 'No'
+          }
+          if (master=='headmaster'){
+            item.type = item.type == 1 ? 'BU Head' : item.type == 2 ? 'Finance Controller' : item.type == 3 ? 'CFO' : 'GCFO'
+          }
+          if (master=='employee'){
+            // Map company ID to company name for display
+            if (item.company && this.companyOptions && this.companyOptions.length > 0) {
+              const matchingCompany = _.findWhere(this.companyOptions, { id: parseInt(item.company) });
+              if (matchingCompany) {
+                item.company = matchingCompany.name;
+              }
+            }
           }
           if (item.type)
           item.typeText = item.type == 1 ? 'Standard' : 'Non-Standard'
@@ -1084,6 +1327,61 @@ export class MasterComponent implements OnInit {
         }
       )
     });
+  }
+
+  getUserList() {
+    return new Promise((resolve, reject) => {
+      this.globalservice.getRequest('master/get-users').subscribe(
+        (res: any) => {
+          if (res && res.sc == 1) {
+            this.userList = res.result;
+            _.each(this.userList, item => {
+              item.label = item.name + " " + '(' + item.email + ')';
+              item.value = item.email;
+            });
+            
+            // Update userOptions for headMaster form
+            this.userOptions = _.filter(this.userList, item => item.status == 1);
+            
+            // Update headMasterFormArr email options
+            if (this.headMasterFormArr) {
+              const emailFieldIndex = _.findIndex(this.headMasterFormArr, { control_name: 'email' });
+              if (emailFieldIndex !== -1) {
+                this.headMasterFormArr[emailFieldIndex]['options'] = this.userOptions;
+              }
+            }
+            
+            resolve(this.userList);
+          }
+        },
+        (err) => {
+          reject(err);
+        }
+      );
+    });
+  }
+
+  onEmailChange() {
+    // Unsubscribe from previous subscription if exists
+    if (this.emailSubscription) {
+      this.emailSubscription.unsubscribe();
+    }
+    
+    // Subscribe to email field changes
+    if (this.form && this.form.newForm && this.form.newForm.controls["email"]) {
+      this.emailSubscription = this.form.newForm.controls["email"].valueChanges.subscribe((selectedEmail: string) => {
+        if (selectedEmail && selectedEmail.trim()) {
+          const selectedUser = _.findWhere(this.userList, { email: selectedEmail.trim() });
+          if (selectedUser) {
+            // Auto-patch name field
+            this.form.newForm.controls["name"].patchValue(selectedUser.name);
+          } else {
+            // Clear name field if no user found
+            this.form.newForm.controls["name"].patchValue('');
+          }
+        }
+      });
+    }
   }
 
 

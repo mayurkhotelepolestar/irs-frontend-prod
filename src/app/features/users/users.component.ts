@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, OnDestroy } from '@angular/core';
 import { Validators } from '@angular/forms';
 import { GlobalService } from 'src/app/core/services/global/global.service';
 import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
@@ -20,7 +20,7 @@ import { OtherItemsModule } from '../other-items/other-items.module';
   templateUrl: './users.component.html',
   styleUrls: ['./users.component.scss']
 })
-export class UsersComponent implements OnInit {
+export class UsersComponent implements OnInit, OnDestroy {
   userColumn: any[];
   updateColumn: any[];
   orderupdatelist: any;
@@ -44,6 +44,7 @@ export class UsersComponent implements OnInit {
   rowData: any;
   levelList: any = [];
   companyOptions: any = [];
+  headmasterList: any = [];
   dropdownForm: any;
   apihitting2: boolean;
   excelfile;
@@ -53,6 +54,8 @@ export class UsersComponent implements OnInit {
   displayMayur: boolean = false;
   data: [][];
   tableDataAll: any = [];
+  employeeList: any = [];
+  emailSubscription: any;
   constructor(private globalService: GlobalService, private toaster: ToasterService, private sweetAlert: SweetAlertService, private masterService: MasterService, private excel: ExcelService, public dialog: MatDialog) {
     this.getColumns();
     var levelLabel = "L";
@@ -61,7 +64,7 @@ export class UsersComponent implements OnInit {
         this.levelList.push({ label: levelLabel + item, value: item && item.toString() })
       }
     })
-    this.levelList
+    this.levelList;
     this.getUserList().then(
       val => {
         this.initializeForm();
@@ -73,10 +76,43 @@ export class UsersComponent implements OnInit {
           let indexCompany = _.findIndex(this.formArr, { control_name: 'company' });
           this.formArr[indexCompany]['options'] = data
         })
-          .catch(err => err)
+          .catch(err => err);
+
+        // Load headmaster data
+        this.getMasterDropdown('headmaster').then((data: any) => {
+          console.log('=== Headmaster API Response ===');
+          console.log('Raw headmaster data:', data);
+          
+          data = _.filter(data, item => {
+            return item.status == 1
+          });
+          console.log('Filtered headmaster data (status=1):', data);
+          console.log('Sample headmaster entry:', data.length > 0 ? data[0] : 'No data');
+          
+          this.headmasterList = data;
+          this.updateHeadmasterOptions();
+        })
+          .catch(err => {
+            console.error('Error loading headmaster data:', err);
+            err;
+          });
+          
+        // Update employee options after form is initialized
+        this.updateEmployeeOptions();
       }
     )
       .catch(err => err);
+
+    // Get employee list for email search functionality
+    this.getEmployeeList().then(
+      val => {
+        console.log('Employee list loaded:', this.employeeList.length);
+        // Update the email field options with employee data
+        this.updateEmployeeOptions();
+      }
+    ).catch(err => {
+      console.error('Error loading employee list:', err);
+    });
 
   }
 
@@ -100,6 +136,317 @@ export class UsersComponent implements OnInit {
         }
       )
     })
+  }
+
+  getEmployeeList() {
+    console.log('getEmployeeList called');
+    return new Promise((resolve, reject) => {
+      this.globalService.getRequest('master/read?masterType=employee').subscribe(
+        (res: any) => {
+          console.log('Employee API response:', res);
+          if (res && res.sc == 1 && res.result) {
+            this.employeeList = res.result;
+            console.log('Employee list loaded:', this.employeeList.length, 'employees');
+            console.log('Sample employee:', this.employeeList[0]);
+            resolve(this.employeeList);
+          } else {
+            console.log('No employee data in response');
+            resolve([]);
+          }
+        },
+        (err) => {
+          console.error('Error loading employee list:', err);
+          reject(err);
+        }
+      )
+    })
+  }
+
+  updateEmployeeOptions() {
+    if (this.employeeList && this.employeeList.length > 0) {
+      const employeeOptions = this.employeeList.map(emp => ({
+        label: emp.name + ' (' + emp.email + ')',
+        value: emp.email
+      }));
+      
+      // Update the email field options
+      const emailFieldIndex = _.findIndex(this.formArr, { control_name: 'email' });
+      if (emailFieldIndex !== -1) {
+        this.formArr[emailFieldIndex]['options'] = employeeOptions;
+        console.log('Employee options updated:', employeeOptions.length, 'options');
+      }
+    }
+  }
+
+  updateHeadmasterOptions() {
+    console.log('=== updateHeadmasterOptions called ===');
+    console.log('Total headmaster entries:', this.headmasterList ? this.headmasterList.length : 0);
+    console.log('Sample headmaster entry:', this.headmasterList ? this.headmasterList[0] : 'No data');
+    
+    if (!this.headmasterList || this.headmasterList.length === 0) {
+      console.log('No headmaster data available for filtering');
+      return;
+    }
+
+    if (!this.userList || this.userList.length === 0) {
+      console.log('No user data available for filtering');
+      return;
+    }
+
+    // Get all user options first
+    let allUserOptions = _.filter(this.userList, item => item.status == 1);
+    
+    // Filter users based on headmaster type for each field
+    
+    // Update BU Head options (type = 1)
+    let buHeadEmails = _.pluck(_.filter(this.headmasterList, item => item.type == 1), 'email');
+    let buHeadOptions = _.filter(allUserOptions, user => buHeadEmails.includes(user.email));
+    let indexBuHead = _.findIndex(this.formArr, { control_name: 'bu_id' });
+    if (indexBuHead !== -1) {
+      this.formArr[indexBuHead]['options'] = buHeadOptions;
+      console.log('BU Head options updated with filtered users:', buHeadOptions.length, 'options');
+      console.log('BU Head options:', buHeadOptions);
+    }
+
+    // Update Finance Controller options (type = 2)
+    let financeEmails = _.pluck(_.filter(this.headmasterList, item => item.type == 2), 'email');
+    let financeOptions = _.filter(allUserOptions, user => financeEmails.includes(user.email));
+    let indexFinance = _.findIndex(this.formArr, { control_name: 'finance_controller_id' });
+    if (indexFinance !== -1) {
+      this.formArr[indexFinance]['options'] = financeOptions;
+      console.log('Finance Controller options updated with filtered users:', financeOptions.length, 'options');
+      console.log('Finance Controller options:', financeOptions);
+    }
+
+    // Update CFO options (type = 3)
+    let cfoEmails = _.pluck(_.filter(this.headmasterList, item => item.type == 3), 'email');
+    let cfoOptions = _.filter(allUserOptions, user => cfoEmails.includes(user.email));
+    let indexCfo = _.findIndex(this.formArr, { control_name: 'cfo_id' });
+    if (indexCfo !== -1) {
+      this.formArr[indexCfo]['options'] = cfoOptions;
+      console.log('CFO options updated with filtered users:', cfoOptions.length, 'options');
+      console.log('CFO options:', cfoOptions);
+    }
+
+    // Update GCFO options (type = 4)
+    let gcfoEmails = _.pluck(_.filter(this.headmasterList, item => item.type == 4), 'email');
+    let gcfoOptions = _.filter(allUserOptions, user => gcfoEmails.includes(user.email));
+    let indexGcfo = _.findIndex(this.formArr, { control_name: 'gcfo_id' });
+    if (indexGcfo !== -1) {
+      this.formArr[indexGcfo]['options'] = gcfoOptions;
+      console.log('GCFO options updated with filtered users:', gcfoOptions.length, 'options');
+      console.log('GCFO options:', gcfoOptions);
+    }
+    
+    console.log('=== updateHeadmasterOptions completed ===');
+    
+    // Auto-select first option if only one record is available
+    this.autoSelectSingleOptions();
+  }
+
+  autoSelectSingleOptions() {
+    console.log('=== autoSelectSingleOptions called ===');
+    
+    if (!this.form || !this.form.newForm) {
+      console.log('Form not available for auto-selection');
+      return;
+    }
+
+    // Check and auto-select BU Head if only one option
+    const buHeadControl = this.form.newForm.controls['bu_id'];
+    const buHeadField = _.find(this.formArr, { control_name: 'bu_id' });
+    if (buHeadControl && buHeadField && buHeadField.options && buHeadField.options.length === 1) {
+      console.log('Auto-selecting BU Head:', buHeadField.options[0]);
+      buHeadControl.patchValue(buHeadField.options[0].value);
+    }
+
+    // Check and auto-select Finance Controller if only one option
+    const financeControl = this.form.newForm.controls['finance_controller_id'];
+    const financeField = _.find(this.formArr, { control_name: 'finance_controller_id' });
+    if (financeControl && financeField && financeField.options && financeField.options.length === 1) {
+      console.log('Auto-selecting Finance Controller:', financeField.options[0]);
+      financeControl.patchValue(financeField.options[0].value);
+    }
+
+    // Check and auto-select CFO if only one option
+    const cfoControl = this.form.newForm.controls['cfo_id'];
+    const cfoField = _.find(this.formArr, { control_name: 'cfo_id' });
+    if (cfoControl && cfoField && cfoField.options && cfoField.options.length === 1) {
+      console.log('Auto-selecting CFO:', cfoField.options[0]);
+      cfoControl.patchValue(cfoField.options[0].value);
+    }
+
+    // Check and auto-select GCFO if only one option
+    const gcfoControl = this.form.newForm.controls['gcfo_id'];
+    const gcfoField = _.find(this.formArr, { control_name: 'gcfo_id' });
+    if (gcfoControl && gcfoField && gcfoField.options && gcfoField.options.length === 1) {
+      console.log('Auto-selecting GCFO:', gcfoField.options[0]);
+      gcfoControl.patchValue(gcfoField.options[0].value);
+    }
+    
+    console.log('=== autoSelectSingleOptions completed ===');
+  }
+
+  searchEmployeeByEmail(email: string) {
+    console.log('searchEmployeeByEmail called with email:', email);
+    console.log('employeeList length:', this.employeeList ? this.employeeList.length : 'undefined');
+    
+    if (!email || !this.employeeList || this.employeeList.length === 0) {
+      console.log('Early return - email or employeeList is empty');
+      return;
+    }
+    
+    console.log('Searching for email in employeeList...');
+    const employee = _.findWhere(this.employeeList, { email: email });
+    console.log('Found employee:', employee);
+    
+    // if (employee) {
+    //   console.log('Patching form with employee data:', employee);
+    //   // Auto-patch name and department
+    //   this.form.newForm.controls["name"].patchValue(employee.name);
+    //   this.form.newForm.controls["department"].patchValue(employee.department);
+    //   // this.form.newForm.controls["company"].patchValue(employee.company);
+      
+    //   // Update headmaster options based on employee email
+    //   this.updateHeadmasterOptionsByEmail(email);
+      
+    //   console.log('Form patched successfully');
+    //   // Note: Contact number is not available in the employee API response
+    //   // You might need to add it to the API or handle it differently
+    // } 
+    if (employee) {
+      console.log('Patching form with employee data:', employee);
+      // Auto-patch name and department
+      this.form.newForm.controls["name"].patchValue(employee.name);
+      this.form.newForm.controls["department"].patchValue(employee.department);
+      if(employee.company != null){
+      this.form.newForm.controls["company"].patchValue(employee.company);
+           }     // ✅ यहाँ नया code add किया गया है
+      // Fix company patching - find company ID by company name
+    
+      
+      // Update headmaster options based on employee email
+      this.updateHeadmasterOptionsByEmail(email);
+      
+      console.log('Form patched successfully');
+    }
+    else {
+      console.log('No employee found with email:', email);
+    }
+  }
+
+  updateHeadmasterOptionsByEmail(email: string) {
+    console.log('=== updateHeadmasterOptionsByEmail called ===');
+    console.log('Searching for email:', email);
+    console.log('Total headmaster entries:', this.headmasterList ? this.headmasterList.length : 0);
+    console.log('Total user entries:', this.userList ? this.userList.length : 0);
+    
+    if (!this.headmasterList || this.headmasterList.length === 0) {
+      console.log('No headmaster data available');
+      return;
+    }
+
+    if (!this.userList || this.userList.length === 0) {
+      console.log('No user data available');
+      return;
+    }
+
+    // Find headmaster entries that match the employee email
+    const matchingHeadmasters = _.filter(this.headmasterList, item => item.email === email);
+    console.log('Matching headmaster entries found:', matchingHeadmasters.length);
+    console.log('Matching headmasters:', matchingHeadmasters);
+    
+    if (matchingHeadmasters.length > 0) {
+      // Get all user options first
+      let allUserOptions = _.filter(this.userList, item => item.status == 1);
+      
+      // Filter users based on headmaster type for each field
+      
+      // Update BU Head options (type = 1)
+      let buHeadEmails = _.pluck(_.filter(matchingHeadmasters, item => item.type == 1), 'email');
+      let buHeadOptions = _.filter(allUserOptions, user => buHeadEmails.includes(user.email));
+      let indexBuHead = _.findIndex(this.formArr, { control_name: 'bu_id' });
+      if (indexBuHead !== -1) {
+        this.formArr[indexBuHead]['options'] = buHeadOptions;
+        console.log('BU Head options updated for email:', email, 'Options:', buHeadOptions.length);
+        console.log('BU Head options:', buHeadOptions);
+      }
+
+      // Update Finance Controller options (type = 2)
+      let financeEmails = _.pluck(_.filter(matchingHeadmasters, item => item.type == 2), 'email');
+      let financeOptions = _.filter(allUserOptions, user => financeEmails.includes(user.email));
+      let indexFinance = _.findIndex(this.formArr, { control_name: 'finance_controller_id' });
+      if (indexFinance !== -1) {
+        this.formArr[indexFinance]['options'] = financeOptions;
+        console.log('Finance Controller options updated for email:', email, 'Options:', financeOptions.length);
+        console.log('Finance Controller options:', financeOptions);
+      }
+
+      // Update CFO options (type = 3)
+      let cfoEmails = _.pluck(_.filter(matchingHeadmasters, item => item.type == 3), 'email');
+      let cfoOptions = _.filter(allUserOptions, user => cfoEmails.includes(user.email));
+      let indexCfo = _.findIndex(this.formArr, { control_name: 'cfo_id' });
+      if (indexCfo !== -1) {
+        this.formArr[indexCfo]['options'] = cfoOptions;
+        console.log('CFO options updated for email:', email, 'Options:', cfoOptions.length);
+        console.log('CFO options:', cfoOptions);
+      }
+
+      // Update GCFO options (type = 4)
+      let gcfoEmails = _.pluck(_.filter(matchingHeadmasters, item => item.type == 4), 'email');
+      let gcfoOptions = _.filter(allUserOptions, user => gcfoEmails.includes(user.email));
+      let indexGcfo = _.findIndex(this.formArr, { control_name: 'gcfo_id' });
+      if (indexGcfo !== -1) {
+        this.formArr[indexGcfo]['options'] = gcfoOptions;
+        console.log('GCFO options updated for email:', email, 'Options:', gcfoOptions.length);
+        console.log('GCFO options:', gcfoOptions);
+      }
+
+      console.log('Headmaster options updated based on email:', email);
+    } else {
+      console.log('No matching headmaster entries found for email:', email);
+      // Reset to filtered options based on headmaster data (not all users)
+      this.updateHeadmasterOptions();
+    }
+    
+    console.log('=== updateHeadmasterOptionsByEmail completed ===');
+    
+    // Auto-select first option if only one record is available
+    this.autoSelectSingleOptions();
+  }
+
+  onEmailChange() {
+    console.log('onEmailChange called');
+    // Unsubscribe from previous subscription if exists
+    if (this.emailSubscription) {
+      this.emailSubscription.unsubscribe();
+    }
+    
+    // Subscribe to email field changes
+    if (this.form && this.form.newForm && this.form.newForm.controls["email"]) {
+      console.log('Setting up email subscription');
+      this.emailSubscription = this.form.newForm.controls["email"].valueChanges.subscribe((selectedEmail: string) => {
+        console.log('Email field changed to:', selectedEmail);
+        if (selectedEmail && selectedEmail.trim()) {
+          // Check if user already exists
+          const existingUser = _.findWhere(this.userList, { email: selectedEmail.trim() });
+          if (existingUser) {
+            this.toaster.showToaster('error', 'User already added');
+            // Clear the email field
+            this.form.newForm.controls["email"].patchValue(null);
+            return;
+          }
+         
+          // If user doesn't exist, search and patch employee data
+          this.searchEmployeeByEmail(selectedEmail.trim());
+          setTimeout(() => {
+            this.updateHeadmasterOptions();
+          }, 100);
+        }
+      });
+    } else {
+      console.log('Form or email control not available');
+    }
   }
 
   getColumns() {
@@ -141,6 +488,14 @@ export class UsersComponent implements OnInit {
 
       },
       {
+        label: 'Department',
+        columnKeyLabel: 'department',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name',
+
+      },
+      {
         label: 'Levels',
         columnKeyLabel: 'level',
         columnKeyId: 'value',
@@ -175,6 +530,14 @@ export class UsersComponent implements OnInit {
       {
         label: 'BU Head',
         columnKeyLabel: 'bu_name',
+        columnKeyId: 'value',
+        filterType: 'input',
+        filterKey: 'name',
+
+      },
+      {
+        label: 'Finance Controller',
+        columnKeyLabel: 'finance_controller_name',
         columnKeyId: 'value',
         filterType: 'input',
         filterKey: 'name',
@@ -301,6 +664,19 @@ export class UsersComponent implements OnInit {
       //   field_width: 'col-md-3'
       // },
       {
+        label: 'Email',
+        placeholder: 'Select Employee',
+        control_name: 'email',
+        inputType: 'single-select',
+        options: this.employeeList ? this.employeeList.map(emp => ({
+          label:  emp.email,
+          value: emp.email
+        })) : [],
+        initial_value: null,
+        validations: [Validators.required],
+        field_width: 'col-md-3'
+      },
+      {
         label: 'Name',
         placeholder: 'Name',
         control_name: 'name',
@@ -327,15 +703,7 @@ export class UsersComponent implements OnInit {
         validations: [Validators.required, Validators.pattern(this.globalService.phonePattern)],
         field_width: 'col-md-3'
       },
-      {
-        label: 'Email',
-        placeholder: 'Email',
-        control_name: 'email',
-        inputType: 'input',
-        initial_value: null,
-        validations: [Validators.required, Validators.pattern(this.globalService.emailPattern)],
-        field_width: 'col-md-3'
-      },
+     
       {
         label: 'Level',
         placeholder: 'Level',
@@ -346,11 +714,20 @@ export class UsersComponent implements OnInit {
         field_width: 'col-md-3'
       },
       {
+        label: 'Department',
+        placeholder: 'Name',
+        control_name: 'department',
+        inputType: 'input',
+        initial_value: null,
+        validations: [Validators.required, Validators.maxLength(100)],
+        field_width: 'col-md-3'
+      },
+      {
         label: 'Role',
         placeholder: 'Role',
         control_name: 'role',
         inputType: 'single-select',
-        initial_value: '1',
+        initial_value: '2',
         options: [{ label: 'User', value: '2' }, { label: 'Admin', value: '1' },{ label: 'IT_PROCUREMENT', value: '3' },{ label: 'IT_HELPDESK', value: '4' }],
         validations: [Validators.required],
         field_width: 'col-md-3'
@@ -378,17 +755,26 @@ export class UsersComponent implements OnInit {
         placeholder: 'BU Head',
         control_name: 'bu_id',
         inputType: 'single-select',
-        options: _.filter(this.userList, item => item.status == 1),
+        options: [],
         validations: [Validators.required],
         field_width: 'col-md-3'
       },
-
+      {
+        label: 'Finance Controller',
+        placeholder: 'CFO',
+        control_name: 'finance_controller_id',
+        inputType: 'single-select',
+        options: [],
+        // validations: [Validators.required],
+        field_width: 'col-md-3',
+        showClear: true
+      },
       {
         label: 'CFO',
         placeholder: 'CFO',
         control_name: 'cfo_id',
         inputType: 'single-select',
-        options: _.filter(this.userList, item => item.status == 1),
+        options: [],
         validations: [Validators.required],
         field_width: 'col-md-3',
         showClear: true
@@ -398,7 +784,7 @@ export class UsersComponent implements OnInit {
         placeholder: 'GCFO',
         control_name: 'gcfo_id',
         inputType: 'single-select',
-        options: _.filter(this.userList, item => item.status == 1),
+        options: [],
         validations: [Validators.required],
         field_width: 'col-md-3',
         showClear: true
@@ -458,7 +844,7 @@ export class UsersComponent implements OnInit {
       console.log(true + 'Checked');
     }
     else {
-      console.log(false + 'unched')
+      console.log(false + 'unch')
     }
   }
 
@@ -498,7 +884,7 @@ export class UsersComponent implements OnInit {
 
     let itHead3Obj = _.findWhere(this.userList, { email: "s-deepankar@dlf.in" });
     // let preHodObj = _.findWhere(this.userList, { email: "yadav-ramkrishna@dlf.in" });
-    let gcFo20bj = _.findWhere(this.userList, { email: "anand-vivek@dlf.in" });
+    let gcFo20bj = _.findWhere(this.userList, { email: "bargi-badal@dlf.in" });
     if (!(_.isEmpty(costAdmin1Obj))) {
       this.form.newForm.controls["cost_admin1_id"].patchValue(costAdmin1Obj.value);
       this.form.newForm.controls["it_l1_id"].patchValue(costAdmin1Obj.value);
@@ -520,6 +906,13 @@ export class UsersComponent implements OnInit {
     this.edit = false;
     if (event && event.action == 'Add') {
       this.display = true
+      this.updateHeadmasterOptions();
+      // Add email change subscription after form is displayed
+      setTimeout(() => {
+        this.onEmailChange();
+        // Add this line to ensure header options are updated
+       
+      }, 100);
     }
     if (event && event.action == 'Export Data') {
 
@@ -573,10 +966,18 @@ export class UsersComponent implements OnInit {
       for (var key in event.rowData) {
         event.rowData[key] = event.rowData[key] && event.rowData[key].toString();
       }
-   
-
+      this.updateHeadmasterOptions();
+      this.form.newForm.patchValue(event.rowData)
+     
       setTimeout(() => {
-        this.form.newForm.patchValue(event.rowData)
+      
+        // Add email change subscription for edit mode
+        this.onEmailChange();
+        if (event.rowData.email) {
+          this.searchEmployeeByEmail(event.rowData.email);
+        }
+        // Add this line to update header options for edit mode
+     
       }, 100);
 
     }
@@ -594,7 +995,7 @@ export class UsersComponent implements OnInit {
     }
     this.sweetAlert.confirm('Are you sure you want to ' + type + ' this user?').then(
       val => {
-        this.globalService.patchRequest('master/update-status', obj).subscribe(
+        this.globalService.postRequest('master/update-status', obj).subscribe(
           (res: any) => {
             if (res && res.sc == 1) {
               this.toaster.showToaster("success", 'User ' + type + "d " + " Successfully");
@@ -603,6 +1004,8 @@ export class UsersComponent implements OnInit {
                   this.initializeForm();
                   let indexCompany = _.findIndex(this.formArr, { control_name: 'company' });
                   this.formArr[indexCompany]['options'] = this.companyOptions
+                  // Update employee options after user status is changed
+                  this.updateEmployeeOptions();
                 }
               )
                 .catch(err => err)
@@ -620,6 +1023,22 @@ export class UsersComponent implements OnInit {
     this.displayMayur=false
     this.form.isFormInvalid = false;
     this.form && this.form.newForm && this.form.newForm.reset();
+    
+    // Update employee options after form reset
+    this.updateEmployeeOptions();
+    
+    // Unsubscribe from email changes when form is closed
+    if (this.emailSubscription) {
+      this.emailSubscription.unsubscribe();
+      this.emailSubscription = null;
+    }
+  }
+
+  onDialogShow() {
+    // Set up email change subscription when dialog is shown
+    setTimeout(() => {
+      this.onEmailChange();
+    }, 100);
   }
   addUser(event) {
     if (this.form && this.form.newForm && this.form.newForm.valid) {
@@ -627,7 +1046,7 @@ export class UsersComponent implements OnInit {
       this.form.isFormInvalid = false;
       this.form.newForm ? this.form.newForm.value['level'] = +this.form.newForm.value['level'] : '';
     
-      if (this.form.newForm.value.name.includes("<") || this.form.newForm.value.name.includes(">") || this.form.newForm.value.email.includes("<") || this.form.newForm.value.email.includes(">")) {
+      if (this.form.newForm.value.name.includes("<") || this.form.newForm.value.name.includes(">")) {
         this.toaster.showToaster('error' ,"Fields not contain HTML tags,Enter valid details");
         this.apihitting = false;
         return; // Stop further execution
@@ -638,10 +1057,13 @@ export class UsersComponent implements OnInit {
           if (res && res.sc == 1) {
             this.toaster.showToaster('success', "User added successfully");
             this.display = false;
+            this.getUserList();
             this.getUserList().then(val => {
               this.initializeForm();
               let indexCompany = _.findIndex(this.formArr, { control_name: 'company' });
               this.formArr[indexCompany]['options'] = this.companyOptions
+              // Update employee options after user is added
+              this.updateEmployeeOptions();
             })
               .catch(err => err);
           }
@@ -718,10 +1140,13 @@ export class UsersComponent implements OnInit {
           if (res && res.sc == 1) {
             this.toaster.showToaster('success', "User edited successfully");
             this.display = false;
+            this.getUserList();
             this.getUserList().then(val => {
               this.initializeForm();
               let indexCompany = _.findIndex(this.formArr, { control_name: 'company' });
               this.formArr[indexCompany]['options'] = this.companyOptions
+              // Update employee options after user is edited
+              this.updateEmployeeOptions();
             })
               .catch(err => err);
           }
@@ -763,8 +1188,12 @@ export class UsersComponent implements OnInit {
               item.rolename = item.role == 1 ? 'Admin' : item.role == 2 ? 'User' : item.role == 3 ? 'IT Procurement': item.role == 4 ? 'IT Helpdesk': item.role == 5 ? 'Vendor':'';
               item.status == 1 ? item.isColorBlocked = 0 : item.isColorBlocked = 1;
               item.actionOptions = (item.status == 1 && item.role != 5) ? [{ icon: 'fa fa-times-circle', label: 'Deactivate', color: '#e89da2' }, { icon: 'fas fa-edit', label: 'Edit', color: '#72b5b7' }] : (item.role==5 && item.status==1) ?[{ icon: 'fa fa-times-circle', label: 'Deactivate', color: '#e89da2' }] : [{ icon: 'fa fa-check-circle', label: 'Activate', color: '#94d3ac' }];
-              resolve(this.userList);
             })
+            
+            // Update employee options after user list is refreshed
+            this.updateEmployeeOptions();
+            
+            resolve(this.userList);
           }
         },
         err => {
@@ -774,4 +1203,14 @@ export class UsersComponent implements OnInit {
     })
   }
 
+  ngOnDestroy(): void {
+    // Clean up subscriptions
+    if (this.emailSubscription) {
+      this.emailSubscription.unsubscribe();
+    }
+  }
+
 }
+
+
+

@@ -6,6 +6,8 @@ import { Router } from '@angular/router';
 import { CookieService } from 'ngx-cookie';
 import { ToasterService } from 'src/app/core/services/toaster/toaster.service';
 import { SweetAlertService } from 'src/app/core/services/sweetalert/sweetalert.service';
+import { ReCaptchaV3Service } from 'ng-recaptcha';
+import * as CryptoJS from 'crypto-js';
 import { SessionManagementService } from 'src/app/core/services/session-management/session-management.service';
 @Component({
   selector: 'app-login',
@@ -19,12 +21,13 @@ export class LoginComponent implements OnInit, AfterViewInit {
   @ViewChild('newPasswordform') newPasswordform;
   @ViewChild('assistanceform') assistanceform;
   slideIndex: number = 0;
+  captchaToken: string | null = null;
   userId:any;
   isresetpasswordForm = false;
   isotpform = false;
   isnewpasswordform=false;
   isassistanceform=false
-  
+  private secretKey = 'your_secret_key_here';
   private slideInterval: any;
   isloginform = true;
   apihiting = false;
@@ -192,13 +195,15 @@ export class LoginComponent implements OnInit, AfterViewInit {
   random: any;
   inputcaptcha: any;
   captchaflag: boolean;
+  // showMessage: boolean = false;
 
-    constructor(private globalService :GlobalService,private sessionManagement : SessionManagementService ,private route:Router,private toaster:ToasterService,private cookieService:CookieService,private sweetAlert:SweetAlertService) {
+    constructor(private globalService :GlobalService,private recaptchaV3Service: ReCaptchaV3Service ,  private sessionManagement : SessionManagementService ,private route:Router,private toaster:ToasterService,private cookieService:CookieService,private sweetAlert:SweetAlertService) {
       this.random = this.generateCaptcha();
      }
     ngOnInit() {
       this.showFirstSlide();
       this.startSlideShow();
+      // this.displayMessage();
   }
 
   ngAfterViewInit(){
@@ -227,6 +232,14 @@ stopSlideShow(): void {
         clearInterval(this.slideInterval);
     }
 }
+// displayMessage(): void {
+//   // Show the flash message for 5 seconds
+//   this.showMessage = true;
+
+//   setTimeout(() => {
+//     this.showMessage = false;
+//   }, 5000); // Hide after 5 seconds
+// }
 
 nextSlide(): void {
   let slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
@@ -252,7 +265,27 @@ nextSlide(): void {
           return false; 
         }
       }   
-    
+      // validateCaptcha(): Promise<boolean> {
+      //   let obj = {
+      //     captchaId: this.captchaId,
+      //     userAnswer: this.userAnswer
+      //   };
+     
+      //   return new Promise((resolve) => {
+      //     this.globalService.postRequest('user/validate-captcha', obj).subscribe(
+      //       (res: any) => {
+      //         if (res && res.success) {
+      //           resolve(true);  // CAPTCHA validation successful
+      //         } else {
+      //           resolve(false); // CAPTCHA validation failed
+      //         }
+      //       },
+      //       (error) => {
+      //         resolve(false); // CAPTCHA validation failed in case of error
+      //       }
+      //     );
+      //   });
+      // }
       generateCaptcha() {
         var result = '';
         var characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -262,118 +295,173 @@ nextSlide(): void {
       }
         return result;
       }
-
+      executeRecaptcha() {
+        this.recaptchaV3Service.execute('login').subscribe((token: string) => {
+          console.log('reCAPTCHA v3 token:', token);
+          this.captchaToken = token;
+          this.submitLoginForm();
+        });
+      }
     
 
-      submitLoginForm(event) {
-        if (this.loginForm && this.loginForm.newForm.valid) {
-          const loginDetails = this.loginForm.newForm.value;
+      // submitLoginForm(event) {
+      //   if (this.loginForm && this.loginForm.newForm.valid) {
+      //     const loginDetails = this.loginForm.newForm.value;
+      //     // const allowedUsers = [
+      //     //   "johari-vishal@dlf.in",
+      //     //   "Tripathy-Gyan@dlf.in",
+      //     //   "sachdeva-sarika@dlf.in",
+      //     //   "s-deepankar@dlf.in"
+      //     // ];
+      //     // const isAllowedUser = allowedUsers.includes(loginDetails.email);
+      //     // if (!isAllowedUser) {
+      //     //   // ❌ User is not in allowed list: show toaster
+      //     //   this.toaster.showToaster('error', 'Access to this system will be restored in 2nd week of June, post SAP go-live');
+      //     //   this.apihiting = false;
+      //     //   return;
+      //     // }
+      //     // Call checkLogin API before showing SweetAlert
+      //     this.globalService.postRequest('user/check-login', loginDetails).subscribe(
+      //       (checkRes: any) => {
+          
+      //         if (checkRes.result.islogin == 1) {
+           
+      //           // Show SweetAlert if checkLogin is successful
+      //           this.sweetAlert.confirm(`You are already login from another session. Do you want to proceed?`).then((value) => {
+      //             if (value) {
+      //               // Existing login functionality
+      //               let captchaFlag = this.checkcaptcha();
+      //               if (!captchaFlag) {
+      //                 this.inputcaptcha = "";
+      //                 return this.toaster.showToaster('error', 'Invalid Captcha!');
+      //               }
+      //               this.apihiting = true;
+      //               this.sessionManagement.generateSessionId();
+               
+      //               this.loginForm.isFormInvalid = false;
+      //               this.globalService.postRequest('user/login', this.loginForm.newForm.value).subscribe(
+      //                 (res: any) => {
+      //                   this.apihiting = false;
+      //                   if (res && res.sc == 1) {
+      //                     if (res.result && res.result.isnew == 1) {
+      //                       this.userId = res.result.id;
+      //                       this.isotpform = false;
+      //                       this.isassistanceform = false;
+      //                       this.isresetpasswordForm = false;
+      //                       this.isloginform = false;
+      //                       this.isnewpasswordform = true;
+      //                     } else {
+      //                       this.storeCookieData();
+      //                       const cookieOptions = { secure: true, sameSite: 'Strict',HttpOnly: true };
+      //                       this.cookieService.put("authToken", res.result.token, cookieOptions);
+                         
+      //                       this.toaster.showToaster('success', "Logged in successfully");
+      //                       switch (res.result.role) {
+      //                         case 1:
+      //                         case 2:
+      //                         case 3:
+      //                           this.route.navigate(['/procurement/approve-request']);
+      //                           break;
+      //                         case 4:
+      //                           this.route.navigate(['/store-operation']);
+      //                           break;
+      //                         case 5:
+      //                           this.route.navigate(['/delivery-confirmation']);
+      //                           break;
+      //                       }
+      //                     }
+      //                   }
+      //                 },
+      //                 err => this.apihiting = false
+      //               );
+      //             }
+      //           });
+      //         } else {
+      //           let captchaFlag = this.checkcaptcha();
+      //           if (!captchaFlag) {
+      //             this.inputcaptcha = "";
+      //             return this.toaster.showToaster('error', 'Invalid Captcha!');
+      //           }
+      //           this.apihiting = true;
+      //           this.sessionManagement.generateSessionId();
+              
+      //           this.loginForm.isFormInvalid = false;
+      //           this.globalService.postRequest('user/login', this.loginForm.newForm.value).subscribe(
+      //             (res: any) => {
+      //               this.apihiting = false;
+      //               if (res && res.sc == 1) {
+      //                 if (res.result && res.result.isnew == 1) {
+      //                   this.userId = res.result.id;
+      //                   this.isotpform = false;
+      //                   this.isassistanceform = false;
+      //                   this.isresetpasswordForm = false;
+      //                   this.isloginform = false;
+      //                   this.isnewpasswordform = true;
+      //                 } else {
+      //                   this.storeCookieData();
+      //                   const cookieOptions = { secure: true, sameSite: 'Strict' , HttpOnly: true };
+      //                   this.cookieService.put("authToken", res.result.token, cookieOptions);
+                      
+      //                   this.toaster.showToaster('success', "Logged in successfully");
+      //                   switch (res.result.role) {
+      //                     case 1:
+      //                     case 2:
+      //                     case 3:
+      //                       this.route.navigate(['/procurement/approve-request']);
+      //                       break;
+      //                     case 4:
+      //                       this.route.navigate(['/store-operation']);
+      //                       break;
+      //                     case 5:
+      //                       this.route.navigate(['/delivery-confirmation']);
+      //                       break;
+      //                   }
+      //                 }
+      //               }
+      //             },
+      //             err => this.apihiting = false
+      //           );
+      //         }
+      //       },
+      //       err => {
+      //         this.toaster.showToaster('error', 'Invalid login credentials!');
+      //       }
+      //     );
+      //   } else {
+      //     this.loginForm.isFormInvalid = true;
+      //   }
+      // }
+      submitLoginForm() {
+        if (!this.captchaToken) {
+          this.toaster.showToaster('error', 'Captcha verification failed. Please try again.');
+          return;
+        }
       
-          // Call checkLogin API before showing SweetAlert
+        if (this.loginForm && this.loginForm.newForm.valid) {
+          const loginDetails = { ...this.loginForm.newForm.value, recaptchaToken: this.captchaToken };
+      
+          // Check if the user is already logged in
           this.globalService.postRequest('user/check-login', loginDetails).subscribe(
             (checkRes: any) => {
-          
-              if (checkRes.result.islogin == 1) {
-           
-                // Show SweetAlert if checkLogin is successful
-                this.sweetAlert.confirm(`You are already login from another session. Do you want to proceed?`).then((value) => {
+              if (checkRes.result.islogin === 1) {
+                // Show SweetAlert if user is already logged in
+                this.sweetAlert.confirm(`You are already logged in from another session. Do you want to proceed?`).then((value) => {
                   if (value) {
-                    // Existing login functionality
-                    let captchaFlag = this.checkcaptcha();
-                    if (!captchaFlag) {
-                      this.inputcaptcha = "";
-                      return this.toaster.showToaster('error', 'Invalid Captcha!');
-                    }
-                    this.apihiting = true;
-                    this.sessionManagement.generateSessionId();
-               
-                    this.loginForm.isFormInvalid = false;
-                    this.globalService.postRequest('user/login', this.loginForm.newForm.value).subscribe(
-                      (res: any) => {
-                        this.apihiting = false;
-                        if (res && res.sc == 1) {
-                          if (res.result && res.result.isnew == 1) {
-                            this.userId = res.result.id;
-                            this.isotpform = false;
-                            this.isassistanceform = false;
-                            this.isresetpasswordForm = false;
-                            this.isloginform = false;
-                            this.isnewpasswordform = true;
-                          } else {
-                            this.storeCookieData();
-                            const cookieOptions = { secure: true, sameSite: 'Strict',HttpOnly: true };
-                            this.cookieService.put("authToken", res.result.token, cookieOptions);
-                         
-                            this.toaster.showToaster('success', "Logged in successfully");
-                            switch (res.result.role) {
-                              case 1:
-                              case 2:
-                              case 3:
-                                this.route.navigate(['/procurement/approve-request']);
-                                break;
-                              case 4:
-                                this.route.navigate(['/store-operation']);
-                                break;
-                              case 5:
-                                this.route.navigate(['/delivery-confirmation']);
-                                break;
-                            }
-                          }
-                        }
-                      },
-                      err => this.apihiting = false
-                    );
+                    this.processLogin(loginDetails);
                   }
                 });
               } else {
-                let captchaFlag = this.checkcaptcha();
-                if (!captchaFlag) {
-                  this.inputcaptcha = "";
-                  return this.toaster.showToaster('error', 'Invalid Captcha!');
-                }
-                this.apihiting = true;
-                this.sessionManagement.generateSessionId();
-              
-                this.loginForm.isFormInvalid = false;
-                this.globalService.postRequest('user/login', this.loginForm.newForm.value).subscribe(
-                  (res: any) => {
-                    this.apihiting = false;
-                    if (res && res.sc == 1) {
-                      if (res.result && res.result.isnew == 1) {
-                        this.userId = res.result.id;
-                        this.isotpform = false;
-                        this.isassistanceform = false;
-                        this.isresetpasswordForm = false;
-                        this.isloginform = false;
-                        this.isnewpasswordform = true;
-                      } else {
-                        this.storeCookieData();
-                        const cookieOptions = { secure: true, sameSite: 'Strict' , HttpOnly: true };
-                        this.cookieService.put("authToken", res.result.token, cookieOptions);
-                      
-                        this.toaster.showToaster('success', "Logged in successfully");
-                        switch (res.result.role) {
-                          case 1:
-                          case 2:
-                          case 3:
-                            this.route.navigate(['/procurement/approve-request']);
-                            break;
-                          case 4:
-                            this.route.navigate(['/store-operation']);
-                            break;
-                          case 5:
-                            this.route.navigate(['/delivery-confirmation']);
-                            break;
-                        }
-                      }
-                    }
-                  },
-                  err => this.apihiting = false
-                );
+                // Proceed with login since user is not already logged in
+                this.processLogin(loginDetails);
               }
             },
-            err => {
-              this.toaster.showToaster('error', 'Invalid login credentials!');
+            (error) => {
+              // Handle error response from backend
+              if (error && error.error && error.error.message) {
+                this.toaster.showToaster('error', error.error.message);  // Display the backend error message
+              } else {
+                this.toaster.showToaster('error', 'Something Went wrong.');
+              }
             }
           );
         } else {
@@ -381,6 +469,49 @@ nextSlide(): void {
         }
       }
       
+
+      // onCaptchaResolved(token: string) {
+      //   this.captchaToken = token;
+      // }
+
+      private processLogin(loginDetails: any) {
+        this.apihiting = true;
+        this.globalService.postRequest('user/loginWithRecaptcha', loginDetails).subscribe(
+          (res: any) => {
+            this.apihiting = false;
+            if (res && res.sc === 1) {
+              if (res.result && res.result.isnew === 1) {
+                this.userId = res.result.id;
+                this.isotpform = false;
+                this.isassistanceform = false;
+                this.isresetpasswordForm = false;
+                this.isloginform = false;
+                this.isnewpasswordform = true;
+              } else {
+                this.storeCookieData();
+                localStorage.setItem('authToken', res.result.token);
+                this.toaster.showToaster('success', "Logged in successfully");
+    
+                // Navigate based on role
+                switch (res.result.role) {
+                  case 1:
+                  case 2:
+                  case 3:
+                    this.route.navigate(['/procurement/approve-request']);
+                    break;
+                  case 4:
+                    this.route.navigate(['/store-operation']);
+                    break;
+                  case 5:
+                    this.route.navigate(['/delivery-confirmation']);
+                    break;
+                }
+              }
+            }
+          },
+          () => this.apihiting = false
+        );
+      }
   submitResetPassword(){
     if((this.resetpasswordForm && this.resetpasswordForm.newForm.valid) || this.email){
       this.apihiting = true;
@@ -428,16 +559,31 @@ nextSlide(): void {
       this.cookieService.remove("remember");
     }
   }
-
+  encryptData(data: string): string {
+    return CryptoJS.AES.encrypt(data, this.secretKey).toString();
+  }
+ 
+  decryptData(encryptedData: string): string {
+    try {
+      const bytes = CryptoJS.AES.decrypt(encryptedData, this.secretKey);
+      return bytes.toString(CryptoJS.enc.Utf8);
+    } catch (error) {
+      console.error('Decryption error:', error);
+      return '';
+    }
+  }
   showCookieData() {
-    if (this.cookieService.get("remember")) {
+    if (localStorage.getItem("remember")) {
+      const encryptedEmail = localStorage.getItem("email");
+    const encryptedPassword = localStorage.getItem("password");
+   
       this.loginForm.newForm.setValue({
-        email: this.cookieService.get("email"),
-        password: this.cookieService.get("password"),
+        email: this.decryptData(encryptedEmail),
+        password: this.decryptData(encryptedPassword),
       });
      
-      
-      this.ifRemember = this.cookieService.get("remember");
+     
+      this.ifRemember = localStorage.getItem("remember");
     }
   }
 

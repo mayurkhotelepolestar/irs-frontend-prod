@@ -1,369 +1,357 @@
 <div class="popup-master-project-tyu">
-    <div class="custom-m-scroll-menu">
-    <ul class="nav nav-pills" id="myTab" role="tablist">
-    
-        <li class="nav-item"  >
-            <a class="nav-link" (click)="tabIndex=0;tabledataAll=null;getTableData3($event)" id="profile-tab"
-                data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
-                [ngClass]="{'active show': tabIndex==0}">Asset Master</a>
-        </li>
-        <li class="nav-item" *ngIf="authService.userInfo.value && authService.userInfo.value.role_name=='ADMIN'">
-          <a class="nav-link" (click)="tabIndex=3;tabledataAll=null;getTableData($event)" id="profile-tab"
-              data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
-              [ngClass]="{'active show': tabIndex==3}">Approve Allocation</a>
-      </li>
-        <li class="nav-item" *ngIf="authService.userInfo.value && authService.userInfo.value.role_name=='ADMIN'">
-          <a class="nav-link" (click)="tabIndex=1;tabledataAll=null;getTableData1($event)" id="profile-tab"
-              data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
-              [ngClass]="{'active show': tabIndex==1}">Approve Deallocation </a>
+  <div class="custom-m-scroll-menu">
+  <ul class="nav nav-pills" id="myTab" role="tablist">
+  
+      <li class="nav-item"  >
+          <a class="nav-link" (click)="tabIndex=0;tabledataAll=null;getTableData3($event)" id="profile-tab"
+              data-toggle="tab"  role="tab" aria-controls="profile" aria-selected="false"
+              [ngClass]="{'active show': tabIndex==0}">Asset Master</a>
       </li>
       <li class="nav-item" *ngIf="authService.userInfo.value && authService.userInfo.value.role_name=='ADMIN'">
-        <a class="nav-link" (click)="tabIndex=2;tabledataAll=null;getTableData4($event)" id="profile-tab"
-            data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
-            [ngClass]="{'active show': tabIndex==2}">Edit Asset Approval</a>
+        <a class="nav-link" (click)="tabIndex=3;tabledataAll=null;getTableData($event)" id="profile-tab"
+            data-toggle="tab" role="tab" aria-controls="profile" aria-selected="false"
+            [ngClass]="{'active show': tabIndex==3}">Approve Allocation</a>
+    </li>
+      <li class="nav-item" *ngIf="authService.userInfo.value && authService.userInfo.value.role_name=='ADMIN'">
+        <a class="nav-link" (click)="tabIndex=1;tabledataAll=null;getTableData1($event)" id="profile-tab"
+            data-toggle="tab"  role="tab" aria-controls="profile" aria-selected="false"
+            [ngClass]="{'active show': tabIndex==1}">Approve Deallocation </a>
     </li>
     <li class="nav-item" *ngIf="authService.userInfo.value && authService.userInfo.value.role_name=='ADMIN'">
-      <a class="nav-link" (click)="tabIndex=4;tabledataAll=null;getAllocatedData($event)" id="profile-tab"
-          data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
-          [ngClass]="{'active show': tabIndex==4}">Bulk Ownership Transfer</a>
+      <a class="nav-link" (click)="tabIndex=2;tabledataAll=null;getTableData4($event)" id="profile-tab"
+          data-toggle="tab"  role="tab" aria-controls="profile" aria-selected="false"
+          [ngClass]="{'active show': tabIndex==2}">Edit Asset Approval</a>
   </li>
-       
-        <!-- <li class="nav-item">
-            <a class="nav-link" (click)="tabIndex=3;tabledataAll=null;getTableData2($event)" id="profile-tab"
-                data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
-                [ngClass]="{'active show': tabIndex==3}">Retired Assets</a>
-        </li> -->
-    </ul>
+  <li class="nav-item" *ngIf="authService.userInfo.value && authService.userInfo.value.role_name=='ADMIN'">
+    <a class="nav-link" (click)="tabIndex=4;tabledataAll=null;getAllocatedData($event)" id="profile-tab"
+        data-toggle="tab"  role="tab" aria-controls="profile" aria-selected="false"
+        [ngClass]="{'active show': tabIndex==4}">Bulk Ownership Transfer</a>
+</li>
+     
+<li class="nav-item"  >
+  <a class="nav-link" (click)="tabIndex=5;tabledataAll=null;getTableData5($event)" id="profile-tab"
+      data-toggle="tab"  role="tab" aria-controls="profile" aria-selected="false"
+      [ngClass]="{'active show': tabIndex==5}">Scrap & Theft</a>
+</li>
+  </ul>
 </div>
 
 <div class="tab-content" id="myTabContent" style="margin-top: 8px;">
-  <div class="tab-pane fade" id="category" *ngIf="tabIndex==3" role="tabpanel" aria-labelledby="home-tab"
-      [ngClass]="{' in active show': tabIndex==3}">
-      <app-dynamic-table id="tblNew" class ="users-button" [columns]="allocationColumn" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="allocationDetails"
+<div class="tab-pane fade" id="category" *ngIf="tabIndex==3" role="tabpanel" aria-labelledby="home-tab"
+    [ngClass]="{' in active show': tabIndex==3}">
+    <app-dynamic-table id="tblNew" class ="users-button" [columns]="allocationColumn" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="allocationDetails"
 (onOperationClick)="onOperationClick($event)" (onclickableItemClicked)="onClickingCell($event)" 
 [isRowWiseActionOptions]="true"  [isFilterRow]="true"></app-dynamic-table>
-  </div>
+</div>
 
-  <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
-  [ngClass]="{' in active show': tabIndex==1}">
-  <app-dynamic-table  class="master"   *ngIf="tabIndex==1" [columns]="deallocationColumn" [data]="deallocationData"
-       (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions" (onclickableItemClicked)="onClickingCell($event)"
-      (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
+<div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
+[ngClass]="{' in active show': tabIndex==1}">
+<app-dynamic-table  class="master"   *ngIf="tabIndex==1" [columns]="deallocationColumn" [data]="deallocationData"
+     (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions" (onclickableItemClicked)="onClickingCell($event)"
+    (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
 </div>
 <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
 [ngClass]="{' in active show': tabIndex==2}">
 <app-dynamic-table  class="master"   *ngIf="tabIndex==2" [columns]="editMasterColumn" [data]="editMaster"
-     (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions" (onclickableItemClicked)="onClickingCell($event)"
-    (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
+   (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions" (onclickableItemClicked)="onClickingCell($event)"
+  (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
 </div>
 
-  <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
-      [ngClass]="{' in active show': tabIndex==0}">
-      <app-dynamic-table  class="users-button"   *ngIf="tabIndex==0" [columns]="assetMasterColumn" [data]="assetMaster"
-          [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions" (onclickableItemClicked)="onClickingCell($event)"
-          (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
-  </div>
-  <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
-  [ngClass]="{' in active show': tabIndex==4}">
-  <app-dynamic-table  class="master"   *ngIf="tabIndex==4" [columns]="assetMasterColumn" [data]="bulkAllocated" [isBulkSelect]="isBulkSelect"  [isRowWiseActionOptions] = "true"
-      [tableOptions]="tableOperations" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions"  (onclickableItemClicked)="onClickingCell($event)"
-      (onActionClick)="onActionClick($event)"  [isFilterRow]="true" ></app-dynamic-table>
+<div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
+    [ngClass]="{' in active show': tabIndex==0}">
+    <app-dynamic-table  class="users-button"   *ngIf="tabIndex==0" [columns]="assetMasterColumn" [data]="assetMaster" [isBulkSelect]="isBulkSelect"
+        [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions" (onclickableItemClicked)="onClickingCell($event)"
+        (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
 </div>
-  <!-- <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
-      [ngClass]="{' in active show': tabIndex==3}">
-      <app-dynamic-table  class="master" [columns]="retiredColumn"  *ngIf="tabIndex==3" [data]="retiredData"
-           (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions"
-          (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
-  </div> -->
+<div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
+[ngClass]="{' in active show': tabIndex==5}">
+<app-dynamic-table  class="users-button"   *ngIf="tabIndex==5" [columns]="assetStatusColumn" [data]="assetFilterMaster" 
+    [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions" (onclickableItemClicked)="onClickingCell($event)"
+    (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
+</div>
+<div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
+[ngClass]="{' in active show': tabIndex==4}">
+<app-dynamic-table  class="master"   *ngIf="tabIndex==4" [columns]="assetMasterColumn" [data]="bulkAllocated" [isBulkSelect]="isBulkSelect"  [isRowWiseActionOptions] = "true"
+    [tableOptions]="tableOperations" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions"  (onclickableItemClicked)="onClickingCell($event)"
+    (onActionClick)="onActionClick($event)"  [isFilterRow]="true" ></app-dynamic-table>
+</div>
+<!-- <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
+    [ngClass]="{' in active show': tabIndex==3}">
+    <app-dynamic-table  class="master" [columns]="retiredColumn"  *ngIf="tabIndex==3" [data]="retiredData"
+         (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions"
+        (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
+</div> -->
 </div>
 <!-- <button type="button" *ngIf = "tabIndex == 2" (click)="exportData();" class="main-btn"> <i *ngIf="apihitting2" class="fas fa-circle-notch fa-spin"></i> {{apihitting2?'':'Export To Excel'}} </button> -->
 
 <!-- <p-fieldset class="wbs-fieldset" legend="Angular Prim" toggleable="true">
-    <app-dynamic-form #form [formField]="formArr1" class="form-dynamic" >
-    </app-dynamic-form>
-  </p-fieldset>
+  <app-dynamic-form #form [formField]="formArr1" class="form-dynamic" >
+  </app-dynamic-form>
+</p-fieldset>
 
-  <p-fieldset legend="Angular Prim" toggleable="true">
-    <app-dynamic-form #form [formField]="formArr1" class="form-dynamic" >
-    </app-dynamic-form>
-  </p-fieldset>
+<p-fieldset legend="Angular Prim" toggleable="true">
+  <app-dynamic-form #form [formField]="formArr1" class="form-dynamic" >
+  </app-dynamic-form>
+</p-fieldset>
 
-  <p-fieldset legend="Angular Prim" toggleable="true">
-    <app-dynamic-form #form [formField]="formArr1" class="form-dynamic" >
-    </app-dynamic-form>
-  </p-fieldset> -->
+<p-fieldset legend="Angular Prim" toggleable="true">
+  <app-dynamic-form #form [formField]="formArr1" class="form-dynamic" >
+  </app-dynamic-form>
+</p-fieldset> -->
 
-  <!-- <ul>
-    <li *ngFor="let action of item.actionOptions">
-      <input type="checkbox" [(ngModel)]="action.isChecked" (change)="onSelectionChange(action)">
-      {{ action.label }}
-    </li>
-  </ul> -->
-  
+<!-- <ul>
+  <li *ngFor="let action of item.actionOptions">
+    <input type="checkbox" [(ngModel)]="action.isChecked" (change)="onSelectionChange(action)">
+    {{ action.label }}
+  </li>
+</ul> -->
+
 <p-dialog  #content class="custom-close" [blockScroll]=true [(visible)]="display" *ngIf="display" [positionTop]="90" [header]="'Approve Allocation'"  [maximizable]="true" [modal]="true" [responsive]="true"
-    [style]="{width: '1200px', minWidth: '200px' }" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
-   
-    <p-fieldset  legend="Assets Details"  >
-        <app-dynamic-form #form [formField]="formArr1" class="form-dynamic" >
-        </app-dynamic-form>
-      </p-fieldset>
-      <p-fieldset legend="Supplier Related Details">
-        <app-dynamic-form #form1 [formField]="formArr2" class="form-dynamic" >
-        </app-dynamic-form>
-      </p-fieldset>
-      <p-fieldset legend="Allocation Detail">
-      <app-dynamic-form #form2 [formField]="formArr3" class="form-dynamic" >
+  [style]="{width: '1200px', minWidth: '200px' }" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
+ 
+  <p-fieldset  legend="Assets Details"  >
+      <app-dynamic-form #form [formField]="formArr1" class="form-dynamic" >
       </app-dynamic-form>
-      </p-fieldset>
-      <p-fieldset legend="Attachment Details" *ngIf="result?.pofilename || result?.invoicefilename">
-        <div class="attachement">
-          <button class="download-button" *ngIf="result?.pofilename" (click)="downloadFile(result?.pofilename)">
-          <i class="fas fa-download"></i> Installation Report
-          </button>
-          <button class="download-button1" *ngIf="result?.invoicefilename" (click)="downloadFile(result?.invoicefilename)">
-          <i class="fas fa-download"></i> Invoice
-        </button>
-      </div>
-      </p-fieldset>
-    <app-button class="form-btn" style="margin-left: 900px !important;" [btnLabel]="'Approve Allocation'" (click)="addAllocate($event)" ></app-button> 
+    </p-fieldset>
+    <p-fieldset legend="Supplier Related Details">
+      <app-dynamic-form #form1 [formField]="formArr2" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset>
+    <p-fieldset legend="Allocation Detail">
+    <app-dynamic-form #form2 [formField]="formArr3" class="form-dynamic" >
+    </app-dynamic-form>
+    </p-fieldset>
+    <p-fieldset *ngIf="showOutsourcedForm" legend="Outsourced Details">
+      <app-dynamic-form #form3 [formField]="outsourcedForm" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset>
+    <p-fieldset *ngIf="showTheftForm" legend="Theft Details">
+      <app-dynamic-form #form20 [formField]="theftForm" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset>
 
-    <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onComentClick($event)">Cancel</button>
-      
+    <p-fieldset *ngIf="showSoldForm" legend="Sold Details">
+      <app-dynamic-form #form21 [formField]="sodForm" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset>
+
+    <p-fieldset *ngIf="showEscrapForm" legend="E-Scrap Details">
+      <app-dynamic-form #form22 [formField]="escrapForm" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset>
+    <p-fieldset legend="Attachment Details" *ngIf="result?.pofilename || result?.invoicefilename">
+      <div class="attachement">
+        <button class="download-button" *ngIf="result?.pofilename" (click)="downloadFile(result?.pofilename)">
+        <i class="fas fa-download"></i> Installation Report
+        </button>
+        <button class="download-button1" *ngIf="result?.invoicefilename" (click)="downloadFile(result?.invoicefilename)">
+        <i class="fas fa-download"></i> Invoice
+      </button>
+    </div>
+    </p-fieldset>
+  <app-button class="form-btn" style="margin-left: 900px !important;" [btnLabel]="'Approve Allocation'" (click)="addAllocate($event)" ></app-button> 
+
+  <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onComentClick($event)">Cancel</button>
+    
 </p-dialog>
 <p-dialog  #content class="custom-close" [blockScroll]=true [(visible)]="editdisplay" *ngIf="editdisplay" [positionTop]="90" [header]="'Approve Asset'"  [maximizable]="true" [modal]="true" [responsive]="true"
-    [style]="{width: '1200px', minWidth: '200px' }" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
+  [style]="{width: '1200px', minWidth: '200px' }" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
+ 
+  <p-fieldset  legend="Old Asset Details"  >
+    <div class="list-container">
+      
    
-    <p-fieldset  legend="Old Asset Details"  >
-      <div class="list-container">
-        
-     
-        <ul class="list">
-          <li style="font-size: 15px; margin-top: 10px;" *ngFor="let item of getKeys(displayedDifferences)">
-            <strong>{{ item.key }}</strong>: {{ item.value }}
-          </li>
-        </ul>
-        
-      </div>
-    </p-fieldset>
-    <p-fieldset  legend="Assets Details"  >
-        <app-dynamic-form #form [formField]="formArr8" class="form-dynamic" >
-        </app-dynamic-form>
-      </p-fieldset>
-      <p-fieldset legend="Supplier Related Details">
-        <app-dynamic-form #form1 [formField]="formArr9" class="form-dynamic" >
-        </app-dynamic-form>
-      </p-fieldset>
-      <p-fieldset legend="Allocation Detail">
-      <app-dynamic-form #form2 [formField]="formArr10" class="form-dynamic" >
+      <ul class="list">
+        <li style="font-size: 15px; margin-top: 10px;" *ngFor="let item of getKeys(displayedDifferences)">
+          <strong>{{ item.key }}</strong>: {{ item.value }}
+        </li>
+      </ul>
+      
+    </div>
+  </p-fieldset>
+  <p-fieldset  legend="Assets Details"  >
+      <app-dynamic-form #form [formField]="formArr8" class="form-dynamic" >
       </app-dynamic-form>
-      </p-fieldset>
-      <p-fieldset legend="Attachment Details" *ngIf="result?.pofilename || result?.invoicefilename">
-        <div class="attachement">
-          <button class="download-button" *ngIf="result?.pofilename" (click)="downloadFile(result?.pofilename)">
-          <i class="fas fa-download"></i> Installation Report
-          </button>
-          <button class="download-button1" *ngIf="result?.invoicefilename" (click)="downloadFile(result?.invoicefilename)">
-          <i class="fas fa-download"></i> Invoice
+    </p-fieldset>
+    <p-fieldset legend="Supplier Related Details">
+      <app-dynamic-form #form1 [formField]="formArr9" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset>
+    <p-fieldset legend="Allocation Detail">
+    <app-dynamic-form #form2 [formField]="formArr10" class="form-dynamic" >
+    </app-dynamic-form>
+    </p-fieldset>
+    <p-fieldset *ngIf="showOutsourcedForm" legend="Outsourced Details">
+      <app-dynamic-form #form3 [formField]="outsourcedForm" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset>
+    <p-fieldset legend="Attachment Details" *ngIf="result?.pofilename || result?.invoicefilename">
+      <div class="attachement">
+        <button class="download-button" *ngIf="result?.pofilename" (click)="downloadFile(result?.pofilename)">
+        <i class="fas fa-download"></i> Installation Report
         </button>
-      </div>
-      </p-fieldset>
-    <app-button class="form-btn" style="margin-left: 900px !important;" [btnLabel]="'Approve Asset'" (click)="editAllocate($event)" ></app-button> 
+        <button class="download-button1" *ngIf="result?.invoicefilename" (click)="downloadFile(result?.invoicefilename)">
+        <i class="fas fa-download"></i> Invoice
+      </button>
+    </div>
+    </p-fieldset>
+  <app-button class="form-btn" style="margin-left: 900px !important;" [btnLabel]="'Approve Asset'" (click)="editAllocate($event)" ></app-button> 
 
-    <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
-       
+  <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
+     
 </p-dialog>
 <p-dialog [(visible)]="displayDialog" [modal]="true">
-  <div class="dynamic-common-form">
-    <label style="margin-top: 10px !important;" class="dynamic-label" for="remarks">Approver's Remark </label>
-    <textarea  id="remarks" rows="10" cols="30"  [(ngModel)]="ApproverReasonOfRequest" style="height: auto;"></textarea>
-  </div>
-  <div class="dialog-button-container">
+<div class="dynamic-common-form">
+  <label style="margin-top: 10px !important;" class="dynamic-label" for="remarks">Approver's Remark </label>
+  <textarea  id="remarks" rows="10" cols="30"  [(ngModel)]="ApproverReasonOfRequest" style="height: auto;"></textarea>
+</div>
+<div class="dialog-button-container">
 
-    <app-button class="form-btn" style="margin-left: 370px !important;" [btnLabel]="'Save'" (click)="saveComment()" ></app-button> 
+  <app-button class="form-btn" style="margin-left: 370px !important;" [btnLabel]="'Save'" (click)="saveComment()" ></app-button> 
 
-    <button class="cancel-btn" style="margin-left:5px" type="button" (click)="cancelComment()">Cancel</button>
-  </div>
+  <button class="cancel-btn" style="margin-left:5px" type="button" (click)="cancelComment()">Cancel</button>
+</div>
 </p-dialog>
 <p-dialog [(visible)]="displayReallocate" [header]="'ReAllocate Asset'" [modal]="true">
-  <div class="custome-table seven" style="height: auto;">
-    <br>
-    <div class="custom-table-scroll tiopkl">
-    <table>
-      <thead>
-        <tr>
-          <th>
-             Serial Number
-          </th>
-          <th>
-            Asset Type
-         </th>
-         <th>
-          Model Number
+<div class="custome-table seven" style="height: auto;">
+  <br>
+  <div class="custom-table-scroll tiopkl">
+  <table>
+    <thead>
+      <tr>
+        <th>
+           Serial Number
+        </th>
+        <th>
+          Asset Type
        </th>
-       <th style="width: 120px !important;">
-        Allocated to
+       <th>
+        Model Number
      </th>
-     <!-- <th style="width: 200px !important ;">
-      Installation Report
-     </th>
-     <th style="width: 180px !important;">
-      Invoice
-     </th> -->
-     <th>
-     Allocation Type
+     <th style="width: 120px !important;">
+      Allocated to
    </th>
-      </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let item of reallocationList ;">
-          <td >                       
-            {{item.serial_number}}
-          </td>
-          <td>                       
-            {{item.type}}
-          </td>
-          <td>                       
-            {{item.model_number}}
-          </td>
-          <td style="width : 120px !important" >
-            <select style="width : 120px !important"  [(ngModel)]="item.allocated_to" name="allocatedTo" >
-              <option style="width : 120px !important" class="reAllocate" *ngFor="let option of reallocateOptions" [value]="option.value">{{ option.label }}</option>
-            </select>
-          </td>
-          <!-- <td style="width : 260px !important">
-            <app-dynamic-form #dropdownForm [formField]="formFieldDropdownArray" class="form-dynamic">
-            </app-dynamic-form>
-          </td> -->
-          <!-- <td style="width : 120px !important">
-            <input style="width : 120px !important" [ngClass]="{'delete-icon-clicked': isDeleteIconClicked }" type="file" style="width: 80px !important; margin-right: 8px;"  (change)="onPofileSelected($event)" >
-          </td>
-          <td style="width : 120px !important">
-            <input [ngClass]="{'delete-icon-clicked': isDeleteIconClicked }" type="file" style="width: 80px !important; margin-right: 8px;"  (change)="onFileSelected($event)"  >
-          </td> -->
-          <td>
-            {{item.allocation_type}}
-          </td>
-      </tr> 
-       
-    </tbody>
+   <!-- <th style="width: 200px !important ;">
+    Installation Report
+   </th>
+   <th style="width: 180px !important;">
+    Invoice
+   </th> -->
+   <th>
+   Allocation Type
+ </th>
+    </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of reallocationList ;">
+        <td >                       
+          {{item.serial_number}}
+        </td>
+        <td>                       
+          {{item.type}}
+        </td>
+        <td>                       
+          {{item.model_number}}
+        </td>
+        <td style="width : 120px !important" >
+          <select style="width : 120px !important"  [(ngModel)]="item.allocated_to" name="allocatedTo" >
+            <option style="width : 120px !important" class="reAllocate" *ngFor="let option of reallocateOptions" [value]="option.value">{{ option.label }}</option>
+          </select>
+        </td>
+        <!-- <td style="width : 260px !important">
+          <app-dynamic-form #dropdownForm [formField]="formFieldDropdownArray" class="form-dynamic">
+          </app-dynamic-form>
+        </td> -->
+        <!-- <td style="width : 120px !important">
+          <input style="width : 120px !important" [ngClass]="{'delete-icon-clicked': isDeleteIconClicked }" type="file" style="width: 80px !important; margin-right: 8px;"  (change)="onPofileSelected($event)" >
+        </td>
+        <td style="width : 120px !important">
+          <input [ngClass]="{'delete-icon-clicked': isDeleteIconClicked }" type="file" style="width: 80px !important; margin-right: 8px;"  (change)="onFileSelected($event)"  >
+        </td> -->
+        <td>
+          {{item.allocation_type}}
+        </td>
+    </tr> 
      
-    
-  </table>
+  </tbody>
+   
+  
+</table>
 </div>
 
 <br> 
 <div class="attachement">
-  <label class="file-labelPo" for="file-upload">Installation Report</label>
-  <!-- <input class="file-po" id="file-upload"  type="file" (change)="onPofileSelected($event)"> -->
-  <input type="file"  class="custom-file-uploadPO" (change)="onPofileSelected($event)" >
-  <label  class="file-labelInvoice" for="file-upload2">Invoice</label>
-  <!-- <input class="file-invoice" id="file-upload2" type="file" (change)="onFileSelected($event)"> -->
-  <input type="file"  class="custom-file-uploadInvoice" (change)="onFileSelected($event)" >
-  
+<label class="file-labelPo" for="file-upload">Installation Report</label>
+<!-- <input class="file-po" id="file-upload"  type="file" (change)="onPofileSelected($event)"> -->
+<input type="file"  class="custom-file-uploadPO" (change)="onPofileSelected($event)" >
+<label  class="file-labelInvoice" for="file-upload2">Invoice</label>
+<!-- <input class="file-invoice" id="file-upload2" type="file" (change)="onFileSelected($event)"> -->
+<input type="file"  class="custom-file-uploadInvoice" (change)="onFileSelected($event)" >
 
 
-  
+
+
 </div>
 <div class="reAllocateBtn">
-    <app-button class="form-btn" [btnLabel]="'Save'" (click)="saveReallocate()" >Save</app-button> 
+  <app-button class="form-btn" [btnLabel]="'Save'" (click)="saveReallocate()" >Save</app-button> 
 
-    <button class="cancel-btn"  type="button" (click)="onCancelClick($event)">Cancel</button>
-  </div>
+  <button class="cancel-btn"  type="button" (click)="onCancelClick($event)">Cancel</button>
+</div>
 </div>
 </p-dialog>
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="assetAllocation" *ngIf="assetAllocation" [positionTop]="90" [maximizable]="true" [modal]="true" [responsive]="true" [header]="'Asset Master'"
-    [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
- 
-    <p-fieldset  legend="Assets Details" >
-        <app-dynamic-form #form [formField]="formArr1" class="form-dynamic" >
-        </app-dynamic-form>
-      </p-fieldset>
-      <p-fieldset legend="Supplier Related Details">
-        <app-dynamic-form #form1 [formField]="formArr2" class="form-dynamic" >
-        </app-dynamic-form>
-      </p-fieldset>
-      
-      <p-fieldset legend="Allocation Detail">
-        <app-dynamic-form #form2 [formField]="formArr3" class="form-dynamic" >
-        </app-dynamic-form>
-      </p-fieldset>
-      <p-fieldset legend="Attachment Details" *ngIf="result?.invoicefilename || result?.pofilename">
-        <div class="attachement">
-        <button class="download-button" *ngIf="result?.pofilename" (click)="downloadFile(result?.pofilename)">
-          <i class="fas fa-download"></i> Installation Report
-        </button>
-        <button class="download-button1" *ngIf="result?.invoicefilename" (click)="downloadFile(result?.invoicefilename)">
-          <i class="fas fa-download"></i> Invoice
-        </button>
-      </div>
-      </p-fieldset>
-    <!-- <app-button class="form-btn" *ngIf="allocationBtn" style="margin-left: 900px !important;" [btnLabel]="'Approve Allocation'" (click)="allocateAssetMaster($event)" ></app-button> 
-    <app-button class="form-btn" *ngIf="deAllocationBtn" style="margin-left: 950px !important;" [btnLabel]="'De Allocate'" (click)="Deallocate($event)" ></app-button>  -->
+  [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
 
-    <button class="cancel-btn" style="margin-left:1070px" type="button" (click)="onCancelClick($event)">Cancel</button>
-       
+  <p-fieldset  legend="Assets Details" >
+      <app-dynamic-form #form [formField]="formArr1" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset>
+    <p-fieldset legend="Supplier Related Details">
+      <app-dynamic-form #form1 [formField]="formArr2" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset>
+    
+    <p-fieldset legend="Allocation Detail">
+      <app-dynamic-form #form2 [formField]="formArr3" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset>
+    <p-fieldset *ngIf="showOutsourcedForm" legend="Outsourced Details">
+      <app-dynamic-form #form3 [formField]="outsourcedForm" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset>
+    <p-fieldset *ngIf="showTheftForm" legend="Theft Details">
+      <app-dynamic-form #form20 [formField]="theftFormEdit" class="form-dynamic" >
+      </app-dynamic-form>
+      </p-fieldset> 
+    <p-fieldset *ngIf="showSoldForm" legend="Sold Details">
+      <app-dynamic-form #form21 [formField]="sodFormEdit" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset>
+     <p-fieldset *ngIf="showEscrapForm" legend="E-Scrap Details">
+      <app-dynamic-form #form22 [formField]="escrapFormEdit" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset>
+  
+    <p-fieldset legend="Attachment Details" *ngIf="result?.invoicefilename || result?.pofilename">
+      <div class="attachement">
+      <button class="download-button" *ngIf="result?.pofilename" (click)="downloadFile(result?.pofilename)">
+        <i class="fas fa-download"></i> Installation Report
+      </button>
+      <button class="download-button1" *ngIf="result?.invoicefilename" (click)="downloadFile(result?.invoicefilename)">
+        <i class="fas fa-download"></i> Invoice
+      </button>
+    </div>
+    </p-fieldset>
+   <!-- <app-button class="form-btn" *ngIf="allocationBtn" style="margin-left: 900px !important;" [btnLabel]="'Approve Allocation'" (click)="allocateAssetMaster($event)" ></app-button>  -->
+   <app-button class="form-btn"  style="margin-left: 950px !important ; margin-top :20px !important;" [btnLabel]="'Save'" (click)="assetStatusChange($event)" ></app-button>
+
+  <button class="cancel-btn" style="margin-left:1070px ; margin-top: -110px !important;" type="button" (click)="onCancelClick($event)">Cancel</button>
+     
 </p-dialog>
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="deAllocation" *ngIf="deAllocation" [positionTop]="90" [header]="'Approve Deallocation'" [maximizable]="true" [modal]="true" [responsive]="true"
-    [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
- 
-    <p-fieldset  legend="Assets Details" >
-        <app-dynamic-form #form [formField]="formArr4" class="form-dynamic" >
-        </app-dynamic-form>
-      </p-fieldset>
-      <p-fieldset legend="Supplier Related Details">
-        <app-dynamic-form #form1 [formField]="formArr5" class="form-dynamic" >
-        </app-dynamic-form>
-      </p-fieldset>
-      
-      <p-fieldset legend="Allocation Detail">
-        <app-dynamic-form #form2 [formField]="formArr6" class="form-dynamic" >
-        </app-dynamic-form>
-      </p-fieldset>
-      <p-fieldset legend="Attachment Details" *ngIf="result?.invoicefilename || result?.pofilename">
-        <div class="attachement">
-       
+  [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
 
-        <button class="download-button" *ngIf="result?.pofilename" (click)="downloadFile(result?.pofilename)">
-          <i class="fas fa-download"></i> Installation Report
-        </button>
-
-     
-        <button class="download-button1" *ngIf="result?.invoicefilename" (click)="downloadFile(result?.invoicefilename)">
-          <i class="fas fa-download"></i> Invoice
-        </button>
-      </div>
-      </p-fieldset>
-    <app-button class="form-btn" style="margin-left: 900px !important;" [btnLabel]="'Approve Deallocation'" (click)="deAllocate($event)" ></app-button> 
-
-    <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
-       
-</p-dialog>
-<p-dialog class="custom-close" [blockScroll]=true [(visible)]="deallocation" *ngIf="deallocation" [positionTop]="90" [header]="edit?'Edit Asset':'Add Asset'" [maximizable]="true" [modal]="true" [responsive]="true"
-    [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
- 
-    <p-fieldset  legend="Assets Details" >
-        <app-dynamic-form #form [formField]="formArr4" class="form-dynamic" >
-        </app-dynamic-form>
-      </p-fieldset>
-       <p-fieldset legend="Supplier Related Details">
-        <app-dynamic-form #form1 [formField]="formArr5" class="form-dynamic" >
-        </app-dynamic-form>
-      </p-fieldset> 
-      
-      <p-fieldset legend="Allocation Detail">
-        <app-dynamic-form #form2  [formField]="formArr6" class="form-dynamic" >
-        </app-dynamic-form>
-      </p-fieldset>
-    <app-button class="form-btn" style="margin-left: 950px !important;" [btnLabel]="'De Allocate'" (click)="Deallocate($event)" ></app-button> 
-
-    <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
-    
-  
-</p-dialog>
-<p-dialog class="custom-close" [blockScroll]=true [(visible)]="retired" *ngIf="retired" [positionTop]="90" [header]="'Asset Details'" [maximizable]="true" [modal]="true" [responsive]="true"
-    [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
-
-    <p-fieldset  legend="Assets Details" >
+  <p-fieldset  legend="Assets Details" >
       <app-dynamic-form #form [formField]="formArr4" class="form-dynamic" >
       </app-dynamic-form>
     </p-fieldset>
@@ -376,78 +364,153 @@
       <app-dynamic-form #form2 [formField]="formArr6" class="form-dynamic" >
       </app-dynamic-form>
     </p-fieldset>
-     
-    <app-button class="form-btn" style="margin-left: 800px !important;" [btnLabel]="'Allocate'" *ngIf="showBtn" (click)="allocateAsset($event)" ></app-button> 
+    <p-fieldset *ngIf="showOutsourcedForm" legend="Outsourced Details">
+      <app-dynamic-form #form3 [formField]="outsourcedForm" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset>
+    <p-fieldset *ngIf="showTheftForm" legend="Theft Details">
+      <app-dynamic-form #form20 [formField]="theftForm" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset>
 
-    <button class="cancel-btn" style="margin-left:1070px" type="button" (click)="onCancelClick($event)">Cancel</button>
+    <p-fieldset *ngIf="showSoldForm" legend="Sold Details">
+      <app-dynamic-form #form21 [formField]="sodForm" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset>
+
+    <p-fieldset *ngIf="showEscrapForm" legend="E-Scrap Details">
+      <app-dynamic-form #form22 [formField]="escrapForm" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset>
+    <p-fieldset legend="Attachment Details" *ngIf="result?.invoicefilename || result?.pofilename">
+      <div class="attachement">
+     
+
+      <button class="download-button" *ngIf="result?.pofilename" (click)="downloadFile(result?.pofilename)">
+        <i class="fas fa-download"></i> Installation Report
+      </button>
+
+   
+      <button class="download-button1" *ngIf="result?.invoicefilename" (click)="downloadFile(result?.invoicefilename)">
+        <i class="fas fa-download"></i> Invoice
+      </button>
+    </div>
+    </p-fieldset>
+  <app-button class="form-btn" style="margin-left: 900px !important;" [btnLabel]="'Approve Deallocation'" (click)="deAllocate($event)" ></app-button> 
+
+  <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
+     
+</p-dialog>
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="deallocation" *ngIf="deallocation" [positionTop]="90" [header]="edit?'Edit Asset':'Add Asset'" [maximizable]="true" [modal]="true" [responsive]="true"
+  [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
+
+  <p-fieldset  legend="Assets Details" >
+      <app-dynamic-form #form [formField]="formArr4" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset>
+     <p-fieldset legend="Supplier Related Details">
+      <app-dynamic-form #form1 [formField]="formArr5" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset> 
+    
+    <p-fieldset legend="Allocation Detail">
+      <app-dynamic-form #form2  [formField]="formArr6" class="form-dynamic" >
+      </app-dynamic-form>
+    </p-fieldset>
+  <app-button class="form-btn" style="margin-left: 950px !important;" [btnLabel]="'De Allocate'" (click)="Deallocate($event)" ></app-button> 
+
+  <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
+  
+
+</p-dialog>
+<p-dialog class="custom-close" [blockScroll]=true [(visible)]="retired" *ngIf="retired" [positionTop]="90" [header]="'Asset Details'" [maximizable]="true" [modal]="true" [responsive]="true"
+  [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="showValueChanges($event)" (onHide)="onCancelClick($event)">
+
+  <p-fieldset  legend="Assets Details" >
+    <app-dynamic-form #form [formField]="formArr4" class="form-dynamic" >
+    </app-dynamic-form>
+  </p-fieldset>
+  <p-fieldset legend="Supplier Related Details">
+    <app-dynamic-form #form1 [formField]="formArr5" class="form-dynamic" >
+    </app-dynamic-form>
+  </p-fieldset>
+  
+  <p-fieldset legend="Allocation Detail">
+    <app-dynamic-form #form2 [formField]="formArr6" class="form-dynamic" >
+    </app-dynamic-form>
+  </p-fieldset>
+   
+  <app-button class="form-btn" style="margin-left: 800px !important;" [btnLabel]="'Allocate'" *ngIf="showBtn" (click)="allocateAsset($event)" ></app-button> 
+
+  <button class="cancel-btn" style="margin-left:1070px" type="button" (click)="onCancelClick($event)">Cancel</button>
 </p-dialog>
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="approvalsHistory" header="Allocation History" [modal]="true" [responsive]="true" (onHide)="onCancelClick($event)" [style]="{width: '1000px', minWidth: '200px'}">
-  <div class="custome-table seven" style="height: auto;">
-    
-    <div class="custom-table-scroll tiopkl">
-    <table>
-      <thead>
-          <tr>
-              <th>
-                 Allocated To
-              </th>
-              <th>
-                Allocated Since
-             </th>
-             <th>
-              Allocated till
+<div class="custome-table seven" style="height: auto;">
+  
+  <div class="custom-table-scroll tiopkl">
+  <table>
+    <thead>
+        <tr>
+            <th>
+               Allocated To
+            </th>
+            <th>
+              Allocated Since
            </th>
            <th>
-            Allocation Approval Date
+            Allocated till
          </th>
          <th>
-          Asset Location
+          Allocation Approval Date
        </th>
-          </tr>
-      </thead>
-      <tbody>
-         <tr *ngFor="let item of ApprovalData;">
-            <td>                       
-              {{item.allocated_to}}
-            </td>
-            <td>                       
-              {{item.allocated_since}}
-            </td>
-            <td>                       
-              {{item.allocated_till}}
-            </td>
-            <td>
-              {{item.allocation_approved_at}}
-            </td>
-            <td>
-              {{item.asset_location}}
-            </td>
-        </tr> 
-       
-    </tbody>
+       <th>
+        Asset Location
+     </th>
+        </tr>
+    </thead>
+    <tbody>
+       <tr *ngFor="let item of ApprovalData;">
+          <td>                       
+            {{item.allocated_to}}
+          </td>
+          <td>                       
+            {{item.allocated_since}}
+          </td>
+          <td>                       
+            {{item.allocated_till}}
+          </td>
+          <td>
+            {{item.allocation_approved_at}}
+          </td>
+          <td>
+            {{item.asset_location}}
+          </td>
+      </tr> 
      
+  </tbody>
    
-    
-  </table>
-  <!-- <div class="attachement" *ngIf="result?.pofilename || result?.invoicefilename">
-   <button class="AllocationHistoryPo" *ngIf="result?.pofilename" (click)="downloadFile(result?.pofilename)">
-    <i class="fas fa-download"></i> PO Attachment
-  </button>
-  <button class="AllocationHistoryPo" *ngIf="result?.invoicefilename" (click)="downloadFile(result?.invoicefilename)">
-    <i class="fas fa-download"></i> Invoice Attachment
-  </button>
+ 
+  
+</table>
+<!-- <div class="attachement" *ngIf="result?.pofilename || result?.invoicefilename">
+ <button class="AllocationHistoryPo" *ngIf="result?.pofilename" (click)="downloadFile(result?.pofilename)">
+  <i class="fas fa-download"></i> PO Attachment
+</button>
+<button class="AllocationHistoryPo" *ngIf="result?.invoicefilename" (click)="downloadFile(result?.invoicefilename)">
+  <i class="fas fa-download"></i> Invoice Attachment
+</button>
 </div> -->
 </div>
 
 
- <br>
+<br>
 
 
 </div> 
 
-   <div class="custome-table seven" style="height: auto;">
-    
+ <div class="custome-table seven" style="height: auto;">
   
+
 </div> 
 </p-dialog>
 

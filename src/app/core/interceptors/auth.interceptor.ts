@@ -20,17 +20,17 @@ export class AuthInterceptor implements HttpInterceptor {
     intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
 
         let requestOptions: any = {};
-        let token = 'authToken';
-    console.log( this.cookieService.get(token), 'checkToken')
-      if(this.cookieService.get(token)){            
-        console.log( this.cookieService.get(token), 'checkToken2')
+        let token = localStorage.getItem('authToken');
+    console.log( token, 'checkToken')
+      if(token){            
+        console.log( token, 'checkToken2')
              for(var key in req.body){
                  if(typeof(req.body[key])=='string'){
                     req.body[key] = req.body[key].trim();
                  }
              }
         
-            requestOptions.headers = req.headers.append('Authorization', this.cookieService.get(token))
+            requestOptions.headers = req.headers.append('Authorization', token)
             .set('x-subdomain', this.xSubdomain)
          
         }        
@@ -38,8 +38,8 @@ export class AuthInterceptor implements HttpInterceptor {
         return next.handle(copiedReq).pipe(
           catchError((error: HttpErrorResponse) => {
             if (error.status === 401) {
-                this.cookieService.remove('authToken');
-
+                // this.cookieService.remove('authToken');
+                localStorage.removeItem("authToken")
                 this.router.navigate(['/login'])// Log out the user if the token is invalid
             }
             return throwError(error);

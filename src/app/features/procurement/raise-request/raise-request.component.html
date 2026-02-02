@@ -354,6 +354,7 @@
     </div>
     <div class="custom-btn-btm" *ngIf="reviewCompleted && !isUserApproval && !pendingStationary">
       <button type="button" *ngIf="isUpdateVendor" (click)="apihitting?'':onUpdateVendorClick();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Update'}} </button> 
+      <button type="button" *ngIf="isUpdateVendor" (click)="apihittingResend?'':onUpdateVendorFromTableData();" class="main-btn"> <i *ngIf="apihittingResend" class="fas fa-circle-notch fa-spin"></i> {{apihittingResend?'':'Resend PO mail'}} </button> 
       <button type="button" (click)="onApproverCancelClick();" class="cancel-btn">Cancel</button> 
      </div>
    
@@ -813,7 +814,7 @@
 
                 <div class="custom-btn-btm">
                   <button type="button" *ngIf="isUpdateVendor" (click)="apihitting?'':onUpdateVendorClick();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Update'}} </button> 
- 
+                  <button type="button" *ngIf="isUpdateVendor" (click)="apihittingResend?'':onUpdateVendorFromTableData();" class="main-btn"> <i *ngIf="apihittingResend" class="fas fa-circle-notch fa-spin"></i> {{apihittingResend?'':'Resend PO mail'}} </button> 
                   <button type="button"*ngIf="isUpdateVendor" (click)="onApproverCancelClick();" class="cancel-btn">Cancel</button> 
                  </div>
                 <div class="custom-btn-btm" *ngIf="((!pendingStationary || stationaryApproved) && !pendingCostAdmin2) && (!reviewCompleted || isUserApproval)">

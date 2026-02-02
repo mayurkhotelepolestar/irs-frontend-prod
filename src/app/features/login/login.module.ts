@@ -4,7 +4,7 @@ import { LoginComponent } from '../login/login.component';
 import { RouterModule } from '@angular/router';
 import { DynamicFormModule } from 'src/app/shared/dynamic-form/dynamic-form.module';
 import { SharedModule } from '../../shared/shared.module';
-
+import { RecaptchaV3Module, RECAPTCHA_V3_SITE_KEY } from 'ng-recaptcha';
 @NgModule({
     declarations: [
         LoginComponent,
@@ -16,9 +16,10 @@ import { SharedModule } from '../../shared/shared.module';
         {path: 'login', component: LoginComponent}
         ]),
         DynamicFormModule,
-        SharedModule
+        SharedModule ,
+        RecaptchaV3Module
     ],
-    providers: [],
+    providers: [  { provide: RECAPTCHA_V3_SITE_KEY, useValue: '6Le8C-ArAAAAAI5ScSSc20zpG7XQr_iwG4SXffYB' }],
     bootstrap: []
 })
 export class LoginModule { }

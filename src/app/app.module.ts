@@ -16,6 +16,8 @@ import {MatPaginatorModule} from '@angular/material/paginator';
 import { FormsModule ,ReactiveFormsModule } from '@angular/forms';
 
 import { DeleveryconfirmationComponent } from './features/deleveryconfirmation/deleveryconfirmation.component';
+// import { InternalerrorComponent } from './features/internalerror/internalerror.component';
+// import { InternalerrorComponent } from './features/internalerror/internalerror.component';
 
 
 
@@ -41,7 +43,8 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
 @NgModule({
   declarations: [
     AppComponent,
- 
+   
+   
     ],
   imports: [
     BrowserModule,

@@ -35,6 +35,15 @@ export class PoComponent implements OnInit {
   formArray: any[];
   formArray1: any[];
   Poshow:boolean;
+  PoFile: File;
+  // PDF attachment properties
+  poAttachment: File;
+  allowedFormats: any[] = ["pdf"];
+  fileDetails: string = "Click to upload or Drag your PDF file here";
+  isClickFile: boolean;
+  result: any;
+  allocatedFile: any;
+  
   constructor(private globalService: GlobalService ,private masterService: MasterService ,private toaster: ToasterService, private route:ActivatedRoute,private router: Router , private sweetAlert :SweetAlertService) {
     this.getColumns();
     this.initializeForm();
@@ -180,6 +189,12 @@ export class PoComponent implements OnInit {
         filterKey: 'searchtypename'        
       }, 
       {
+        label: 'PO Value',
+        columnKeyLabel: 'po_value', 
+        filterType: 'input',
+        filterKey: 'searchtypename'        
+      }, 
+      {
         label: 'PO Date',
         columnKeyLabel: 'date', 
         filterType: 'input',
@@ -207,6 +222,7 @@ export class PoComponent implements OnInit {
       },  
      
     ]
+
   }
   editorConfig: AngularEditorConfig = {
     spellcheck: true,
@@ -380,6 +396,15 @@ export class PoComponent implements OnInit {
          validations: [Validators.required],
         field_width: 'col-md-4'
        },
+       {
+        label: 'Po Value',
+         placeholder: 'Name',
+         control_name: 'po_value',
+        inputType: 'input',
+         initial_value: null,
+         validations: [Validators.required],
+        field_width: 'col-md-4'
+       },
       {
         label: 'Po Date',
         placeholder: 'Date',
@@ -399,7 +424,6 @@ export class PoComponent implements OnInit {
         control_name: 'orderid',
         inputType: 'unEditable',
         initial_value: null,
-        
         field_width: 'col-md-4'
       },
       {
@@ -500,6 +524,15 @@ export class PoComponent implements OnInit {
         field_width: 'col-md-4'
       },
       {
+        label: 'Po Value',
+        placeholder: 'Name',
+        control_name: 'po_value',
+        inputType: 'unEditable',
+        initial_value: null,
+         rows: 10 ,
+        field_width: 'col-md-4'
+      },
+      {
         label: 'Po Date',
         placeholder: 'Name',
         control_name: 'date',
@@ -562,7 +595,31 @@ export class PoComponent implements OnInit {
     )
    });
   }
+  onPofileSelected(event: any) {
+    const allowedExtensions = /\.(jpg|jpeg|png|xlsx|xls|pdf)$/i;
+    const maxFileSize = 10 * 1024 * 1024; // 10 MB in bytes
+    this.isClickFile = true;
+  
+    this.PoFile = event.target.files[0];
 
+    if (!allowedExtensions.test(this.PoFile.name)) {
+        this.toaster.showToaster("error", "Only JPG, JPEG, PNG, XLSX, XLS, and PDF files are allowed.");
+        return;
+    }
+
+    if (this.PoFile.size > maxFileSize) {
+        this.toaster.showToaster("error", "Cannot upload files larger than 10 MB.");
+        return;
+    }
+
+   
+    this.result.pofilename = this.PoFile.name;
+    this.allocatedFile.pofilename = this.PoFile.name;
+
+    // Call your server-side upload method here
+    // Ensure that your server-side logic also checks the file extension and size
+    // If the server-side logic detects disallowed extensions or size, it should reject the upload and return an appropriate error response
+}
 
   getTableData1(event){
 
@@ -603,6 +660,9 @@ export class PoComponent implements OnInit {
   this.displayPo= false
   this.displayPo1 = false
   this.form && this.form.newForm && this.form.newForm.reset();
+  // Reset file attachment
+  this.poAttachment = null;
+  this.fileDetails = "Click to upload or Drag your PDF file here";
   }
 
 
@@ -618,9 +678,27 @@ export class PoComponent implements OnInit {
     this.sweetAlert.confirm(`Are you sure you want to Send this request?`).then((value) => {
       // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
       
+      // Create FormData for file upload
+      const formData = new FormData();
+      formData.append('subcategory_id', this.rowData.subcategory_id.toString());
+      formData.append('header_id', this.rowData.id.toString());
+      formData.append('number', obj.number);
+      formData.append('date', obj.date);
+      formData.append('company_id', obj.company);
+      formData.append('po_value', obj.po_value);
+      
+      // Add PDF file if selected
+      console.log('poAttachment:', this.poAttachment);
+      console.log('fileDetails:', this.fileDetails);
+      
+      if (this.poAttachment) {
+        formData.append('po_attachment', this.poAttachment);
+        console.log('File appended to FormData');
+      } else {
+        console.log('No file selected');
+      }
        
-        this.globalService.putRequest('po/save-detail', {  subcategory_id: this.rowData.subcategory_id.toString() , header_id: this.rowData.id.toString() ,
-           number: obj.number , date:obj.date  , company_id : obj.company}).subscribe(
+        this.globalService.putRequest('po/save-detail', formData).subscribe(
           (response: any) => {
             if (response && response.sc == 1){
               this.displayPo=false
@@ -628,6 +706,9 @@ export class PoComponent implements OnInit {
               this.toaster.showToaster('success', "PO added successfully");
               this.displayPo = false;
               this.getTableData(event);
+              // Reset file attachment
+              this.poAttachment = null;
+              this.fileDetails = "Click to upload or Drag your PDF file here";
               //  this.router.navigate([`/po/`]); 
                
             
@@ -647,8 +728,43 @@ export class PoComponent implements OnInit {
   }
   }
 
+  // PDF file selection method
+  onPoFileSelected(event: any) {
+    if (event.target.files && event.target.files[0]) {
+      const file = event.target.files[0];
+      
+      // Check file format
+      const fileExtension = file.name.split('.').pop().toLowerCase();
+      if (this.allowedFormats.indexOf(fileExtension) === -1) {
+        this.toaster.showToaster('error', 'Only PDF files are allowed');
+        event.target.value = null;
+        return;
+      }
+      
+      // Check file size (10MB limit)
+      if (file.size > 10485760) {
+        this.toaster.showToaster('error', 'File size is too large, allowed maximum size is 10 MB');
+        event.target.value = null;
+        return;
+      }
+      
+      this.poAttachment = file;
+      this.fileDetails = file.name;
+    }
+  }
 
-  
+  // Remove PDF file
+  removePoFile() {
+    this.poAttachment = null;
+    this.fileDetails = "Click to upload or Drag your PDF file here";
+  }
+
+  // Download existing PO attachment
+  downloadFile(filename) {
+    this.globalService.downloadFile(filename);
+  }
+
+
   onActionClick(event){    
     
    if ((event && event.action && event.action.label == 'View Request') ) {

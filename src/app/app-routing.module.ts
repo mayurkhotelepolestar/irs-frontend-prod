@@ -95,7 +95,14 @@ const routes: Routes = [
     path: '',
     loadChildren: () => import('./features/login/login.module').then(m => m.LoginModule),
   },
- 
+  {
+    path: 'error/500',
+    loadChildren: () => import('./features/internalerror/internalerror.module').then(m => m.InternalErrorModule),
+  },
+  {
+    path: 'login/sso',
+    loadChildren: () => import('./features/dlf1/dlf1.module').then(m => m.DlfModule),
+  },
 ];
 
 @NgModule({

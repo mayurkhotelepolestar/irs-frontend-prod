@@ -1,3 +1,37 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 import {
   ChangeDetectorRef,
   Component,
@@ -47,6 +81,12 @@ export class AssetsComponent implements OnInit {
   PoFile: File;
   selectedFile: File;
   pdfFilePath: string;
+  theftForm: any[];
+  sodForm: any[];
+  escrapForm: any[];
+  theftFormEdit: any[];
+  sodFormEdit: any[];
+  escrapFormEdit: any[];
   pdfFileName: string;
   invoiceFilePath: string;
   invoiceFileName: string;
@@ -61,18 +101,28 @@ export class AssetsComponent implements OnInit {
   allocationColumn: any[];
   deallocationColumn: any[];
   assetMasterColumn: any[];
+  assetStatusColumn: any[];
   editMasterColumn: any[];
   employeeOptions: any[] = [];
   reallocateOptions: any[] = [];
   retiredColumn: any[];
+  outsourcedForm: any = [];
   appHistoryColumn: any[];
   tableData: any;
   apihitting: boolean;
   apihitting2: boolean = false;
   apihitting3: boolean = false;
+  showOutsourcedForm: boolean = false;
+  showTheftForm: boolean = false;
+  showSoldForm: boolean = false;
+  showEscrapForm: boolean = false;
   @ViewChild("form") form: any;
   @ViewChild("form1") form1: any;
   @ViewChild("form2") form2: any;
+  @ViewChild("form3") form3: any;
+  @ViewChild("form20") form20: any;
+  @ViewChild("form21") form21: any;
+  @ViewChild("form22") form22: any;
   @ViewChildren(".ui-dialog-content") dialogContents: QueryList<ElementRef>;
   @ViewChild('dropdownForm') dropdownForm;
   
@@ -90,6 +140,7 @@ export class AssetsComponent implements OnInit {
   formArr2: any = [];
   formFieldDropdownArray : any = []
   id: any;
+  role: any;
   tableOptions: any = [];
   formArr3: any = [];
   formArr4: any = [];
@@ -107,6 +158,7 @@ export class AssetsComponent implements OnInit {
   headerData = [];
   deallocationData: any;
   assetMaster: any;
+  assetFilterMaster: any;
   editMaster : any ;
   bulkAllocated : any ;
   retiredData: any;
@@ -135,6 +187,7 @@ export class AssetsComponent implements OnInit {
     private cdr: ChangeDetectorRef,
     private ngZone: NgZone,
     private elementRef: ElementRef,
+    public authInfo: AuthService,
     
   ) {
     this.initializeForm();
@@ -142,7 +195,9 @@ export class AssetsComponent implements OnInit {
     if (this.tabIndex == 0) {
       this.getTableData3(event);
     }
-
+    if (this.tabIndex == 5 ) {
+       this.getTableData5(event)
+    }
     if (this.tabIndex == 2) {
       this.showBtn = false;
     }
@@ -165,7 +220,8 @@ export class AssetsComponent implements OnInit {
     }
   }
   ngOnInit(): void {
-
+    this.role =
+    this.authInfo.userInfo.value.id && this.authInfo.userInfo.value.id ;
     this.initializeForm();
     this.getColumns();
     this.items = [
@@ -716,6 +772,409 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
       {
+        label: "Outsourced Email",
+        columnKeyLabel: "outsourced_email",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Outsourced Mob.",
+        columnKeyLabel: "outsourced_mobile",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Outsourced Agency",
+        columnKeyLabel: "outsourced_agency",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Allocation",
+        columnKeyLabel: "allocation_approved_at",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Asset Location",
+        columnKeyLabel: "asset_location",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Main Location",
+        columnKeyLabel: "main_location",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Sub Location",
+        columnKeyLabel: "sub_location",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Installation Report",
+        columnKeyLabel: "pofilename",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "pofilename",
+        isClickable: true,
+      },
+      {
+        label: "Invoice",
+        columnKeyLabel: "invoicefilename",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "invoicefilename",
+        isClickable: true,
+      },
+    ];
+    this.assetStatusColumn = [
+      // {
+      //   label: 'Employee ID',
+      //   columnKeyLabel: 'empid',
+      //   columnKeyId: 'value',
+      //   filterType: 'input',
+      //   filterKey: 'name',
+      // },
+      {
+        label: "Serial / Licence No.",
+        columnKeyLabel: "serial_number",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+        isClickable: true,
+      },
+
+      {
+        label: " Asset Type",
+        columnKeyLabel: "type",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Allocated To",
+        columnKeyLabel: "allocated_to",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Asset Name",
+        columnKeyLabel: "name",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Asset Status",
+        columnKeyLabel: "asset_status",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Scrap Date",
+        columnKeyLabel: "scrap_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Scrap value",
+        columnKeyLabel: "scrap_value",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Scrap Invoice",
+        columnKeyLabel: "scrap_invoice_no",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Theft Date",
+        columnKeyLabel: "theft_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Fir no",
+        columnKeyLabel: "fir_number",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+   
+      {
+        label: "Sales Date",
+        columnKeyLabel: "sales_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Sales Invoice",
+        columnKeyLabel: "sales_invoice_no",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+    
+      {
+        label: "Manufacturer",
+        columnKeyLabel: "manufacturer",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Model No./Version",
+        columnKeyLabel: "model_number",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+
+      {
+        label: "Key Configuration",
+        columnKeyLabel: "configs",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Date of Purchase",
+        columnKeyLabel: "purchase_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Working Status",
+        columnKeyLabel: "working_status",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "EOL Date",
+        columnKeyLabel: "eol_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Audit Response",
+        columnKeyLabel: "audit_response",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Audit Date",
+        columnKeyLabel: "audit_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Email Triggered",
+        columnKeyLabel: "email_triggered",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Email Trigger Date",
+        columnKeyLabel: "trigger_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Residue Value",
+        columnKeyLabel: "residue_value",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Purchase Type",
+        columnKeyLabel: "purchase_type",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+
+      {
+        label: "RAM",
+        columnKeyLabel: "ram",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Hard Disk",
+        columnKeyLabel: "hard_disk",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Processor/Printer",
+        columnKeyLabel: "processor_printer",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Asset Category",
+        columnKeyLabel: "asset_category",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Insured From",
+        columnKeyLabel: "insured_from",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Insured To",
+        columnKeyLabel: "insured_to",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Host Name",
+        columnKeyLabel: "host_name",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Mac Address",
+        columnKeyLabel: "mac_address",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Supplier Name",
+        columnKeyLabel: "supplier_name",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Warranty Type",
+        columnKeyLabel: "warranty_type",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "AMC Vendor",
+        columnKeyLabel: "amc_vendor",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: " Warranty Exp Date",
+        columnKeyLabel: "warranty_expiry_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Order Id",
+        columnKeyLabel: "order_id",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+
+      {
+        label: "Employee Id",
+        columnKeyLabel: "employee_id",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Employee email",
+        columnKeyLabel: "employee_email",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Company",
+        columnKeyLabel: "company_name",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Allocation Type",
+        columnKeyLabel: "allocation_type",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Department",
+        columnKeyLabel: "department",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Outsourced",
+        columnKeyLabel: "outsourced_resource",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Outsourced Email",
+        columnKeyLabel: "outsourced_email",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Outsourced Mob.",
+        columnKeyLabel: "outsourced_mobile",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Outsourced Agency",
+        columnKeyLabel: "outsourced_agency",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
         label: "Allocation",
         columnKeyLabel: "allocation_approved_at",
         columnKeyId: "value",
@@ -1212,7 +1671,7 @@ export class AssetsComponent implements OnInit {
         validations: [Validators.required],
         field_width: "col-md-3",
       },
-
+      
       {
         label: "Manufacturer",
         placeholder: "Manufacturer",
@@ -1752,14 +2211,6 @@ export class AssetsComponent implements OnInit {
           field_width: "col-md-3",
         },
 
-        {
-          label: "Outsourced Resourse",
-          placeholder: "Level",
-          control_name: "outsourced_resource",
-          inputType: "unEditable",
-
-          field_width: "col-md-3",
-        },
 
         {
           label: "Allocated Since",
@@ -1808,7 +2259,56 @@ export class AssetsComponent implements OnInit {
 
           field_width: "col-md-3",
         },
-      ]);
+        {
+          label: "Asset Status",
+          placeholder: "Level",
+          control_name: "asset_status",
+          inputType: "single-select",
+          options: [
+            
+            { label: "Theft", value: "Theft" },
+            { label: "Sold to Employee", value: "Sold to Employee" },
+            { label: "E-Scrap", value: "E-Scrap" },
+          ],
+         
+          field_width: "col-md-3",
+        },
+      ]),
+      (this.outsourcedForm = [
+        {
+          label: "Outsourced Resourse",
+          placeholder: "Level",
+          control_name: "outsourced_resource",
+          inputType: "input",
+
+          field_width: "col-md-3",
+        },
+        {
+          label: "Outsourced Email",
+          placeholder: "Level",
+          control_name: "outsourced_email",
+          inputType: "input",
+
+          field_width: "col-md-3",
+        },
+        {
+          label: "Outsourced Mob.no",
+          placeholder: "Level",
+          control_name: "outsourced_mobile",
+          inputType: "input",
+
+          field_width: "col-md-3",
+        },
+        {
+          label: "Outsourced Agency",
+          placeholder: "Level",
+          control_name: "outsourced_agency",
+          inputType: "input",
+
+          field_width: "col-md-3",
+        },
+      ]
+      ),
       (this.formArr10 = [
         // {
         //   label: 'Employee ID',
@@ -2262,14 +2762,7 @@ export class AssetsComponent implements OnInit {
           field_width: "col-md-3",
         },
 
-        {
-          label: "Outsourced Resourse",
-          placeholder: "Level",
-          control_name: "outsourced_resource",
-          inputType: "unEditable",
-          hideField: false,
-          field_width: "col-md-3",
-        },
+     
 
         {
           label: "Allocated Since",
@@ -2318,6 +2811,180 @@ export class AssetsComponent implements OnInit {
           field_width: "col-md-3",
         },
       ]);
+      (this.theftForm =    [
+        {
+          label: "Date of Theft",
+          placeholder: "Select Date",
+          control_name: "theft_date",
+          inputType: "unEditable",
+         
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "FIR No.",
+          placeholder: "FIR Number",
+          control_name: "fir_number",
+          inputType: "unEditable",
+         
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Remarks",
+          placeholder: "Enter Remarks",
+          control_name: "theft_remarks",
+          inputType: "unEditable",
+       
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+       ]) ,
+       (this.sodForm = [ // Conditional fields for Sold to Employee
+        {
+          label: "Sales Date",
+          placeholder: "Select Date",
+          control_name: "sales_date",
+          inputType: "unEditable",
+        
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Value",
+          placeholder: "Enter Value",
+          control_name: "sales_value",
+          inputType: "unEditable",
+          
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Invoice No.",
+          placeholder: "Invoice Number",
+          control_name: "sales_invoice_no",
+          inputType: "unEditable",
+        
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+      ] ),
+        (this.escrapForm = [ // Conditional fields for E-Scrap
+        {
+          label: "Scrap Date",
+          placeholder: "Select Date",
+          control_name: "scrap_date",
+          inputType: "unEditable",
+        
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Value",
+          placeholder: "Enter Value",
+          control_name: "scrap_value",
+          inputType: "unEditable",
+         
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Invoice No.",
+          placeholder: "Invoice Number",
+          control_name: "scrap_invoice_no",
+          inputType: "unEditable",
+        
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+       ] ) ,
+       (this.theftFormEdit =    [
+        {
+          label: "Date of Theft",
+          placeholder: "Select Date",
+          control_name: "theft_date",
+          inputType: "datepicker",
+         
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "FIR No.",
+          placeholder: "FIR Number",
+          control_name: "fir_number",
+          inputType: "input",
+         
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Remarks",
+          placeholder: "Enter Remarks",
+          control_name: "theft_remarks",
+          inputType: "textarea",
+       
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+       ]) ,
+       (this.sodFormEdit = [ // Conditional fields for Sold to Employee
+        {
+          label: "Sales Date",
+          placeholder: "Select Date",
+          control_name: "sales_date",
+          inputType: "datepicker",
+        
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Value",
+          placeholder: "Enter Value",
+          control_name: "sales_value",
+          inputType: "number",
+          
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Invoice No.",
+          placeholder: "Invoice Number",
+          control_name: "sales_invoice_no",
+          inputType: "input",
+        
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+      ] ),
+        (this.escrapFormEdit = [ // Conditional fields for E-Scrap
+        {
+          label: "Scrap Date",
+          placeholder: "Select Date",
+          control_name: "scrap_date",
+          inputType: "datepicker",
+        
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Value",
+          placeholder: "Enter Value",
+          control_name: "scrap_value",
+          inputType: "number",
+         
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+        {
+          label: "Invoice No.",
+          placeholder: "Invoice Number",
+          control_name: "scrap_invoice_no",
+          inputType: "input",
+        
+          validations: [Validators.required],
+          field_width: "col-md-3",
+        },
+       ] ) ,
     this.formArrAllocation = [
       // {
       //   label: 'Employee ID',
@@ -2412,18 +3079,18 @@ export class AssetsComponent implements OnInit {
         field_width: "col-md-3",
       },
 
-      {
-        label: "Outsourced Resourse",
-        placeholder: "Level",
-        control_name: "outsourced_resource",
-        inputType: "input",
-        validations: [
-          Validators.required,
-          Validators.min(1),
-          Validators.max(10),
-        ],
-        field_width: "col-md-3",
-      },
+      // {
+      //   label: "Outsourced Resourse",
+      //   placeholder: "Level",
+      //   control_name: "outsourced_resource",
+      //   inputType: "input",
+      //   validations: [
+      //     Validators.required,
+      //     Validators.min(1),
+      //     Validators.max(10),
+      //   ],
+      //   field_width: "col-md-3",
+      // },
 
       {
         label: "Allocation",
@@ -2565,6 +3232,7 @@ export class AssetsComponent implements OnInit {
         );
     });
   }
+  
 
   getTableData1(event) {
     this.globalService
@@ -2659,6 +3327,7 @@ export class AssetsComponent implements OnInit {
   getTableData3(event) {
     this.tableOptions = [
       { icon: "fa fa-download", label: "Export Asset Data", showSelection: false },
+      { icon: "fa fa-download", label: "Expired Software Data", showSelection: false },
       { icon: "fa fa-check-circle", label: "Trigger for Audit", showSelection: true },
     ];
   
@@ -2699,12 +3368,97 @@ export class AssetsComponent implements OnInit {
               ];
             });
   
-            this.assetSerialNumber = response.result[0].serial_number;
-            this.assetMaster = response.result;
+            // Filter out assets with status 'theft', 'e_scrap', or 'sold_to_employee'
+            const filteredAssets = response.result.filter((asset: any) => {
+              return asset.asset_status !== 'theft' &&
+                     asset.asset_status !== 'e_scrap' &&
+                     asset.asset_status !== 'sold_to_employee';
+            });
+
+            this.assetSerialNumber = filteredAssets.length > 0 ? filteredAssets[0].serial_number : null;
+            this.assetMaster = filteredAssets;
+            // this.getTableData3(event);
           }
         },
         (error: any) => {
           reject();
+        }
+      );
+    });
+  }
+  
+  getTableData5(event) {
+    this.tableOptions = [
+      { icon: "fa fa-download", label: "Export Asset Data", showSelection: false },
+      { icon: "fa fa-download", label: "Expired Software Data", showSelection: false },
+      { icon: "fa fa-check-circle", label: "Trigger for Audit", showSelection: true },
+    ];
+
+    return new Promise((resolve, reject) => {
+      this.globalService.getRequestWithParams("asset", { type: "asset_master" }).subscribe(
+        (response: any) => {
+          this.isBulkSelect = true;
+
+          if (response && response.sc == 1 && response.result && response.result.length) {
+            // ✅ Filter only theft, e-scrap and sold_to_employee assets
+            const filteredData = response.result.filter(
+              (item) =>
+                item.asset_status &&
+                ["theft", "e_scrap", "sold_to_employee"].includes(
+                  item.asset_status.toString().toLowerCase().trim()
+                )
+            );
+
+            // ✅ Format fields for filtered data
+            _.each(filteredData, (item) => {
+              item.email_triggered = item.email_triggered == 1 ? "Yes" : "No";
+              item.header_id = item.id;
+              this.asset_id = item.asset_id;
+
+              // ✅ Format date fields
+              const formatDate = (date) =>
+                date ? moment(date).format("YYYY-MM-DD HH:mm") : null;
+
+              item.allocation_approved_at = formatDate(item.allocation_approved_at);
+              item.created_at = formatDate(item.created_at);
+              item.purchase_date = formatDate(item.purchase_date);
+              item.insured_from = formatDate(item.insured_from);
+              item.insured_to = formatDate(item.insured_to);
+              item.warranty_expiry_date = formatDate(item.warranty_expiry_date);
+              item.eol_date = formatDate(item.eol_date);
+
+              // ✅ Row color logic
+              if ([7, 8, 9].includes(item.approvar_level_id)) {
+                item.isColorYellow = 1;
+              } else {
+                item.isColorBlocked = 0;
+              }
+
+              // ✅ Action button
+              // item.actionOptions = [
+              //   {
+              //     icon: "fa fa-check-circle",
+              //     label: "View Asset",
+              //     color: "#94d3ac",
+              //   },
+              // ];
+            });
+
+            // ✅ Assign filtered data to table
+            this.assetFilterMaster = [...filteredData];
+
+            if (filteredData.length) {
+              this.assetSerialNumber = filteredData[0].serial_number;
+            }
+
+            // ✅ Debug (optional)
+            console.log("Filtered Data (Statuses):", filteredData.map(x => x.asset_status));
+          }
+
+          resolve(true);
+        },
+        (error: any) => {
+          reject(error);
         }
       );
     });
@@ -3055,16 +3809,160 @@ if (event && event.action == "Export Asset Data") {
     });
 }
 
-// Your saveAsExcelFile method
-//  saveAsExcelFile(buffer: any, fileName: string): void {
-//   const data: Blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-//   const downloadLink = document.createElement('a');
-//   downloadLink.href = window.URL.createObjectURL(data);
-//   downloadLink.download = fileName;
-//   document.body.appendChild(downloadLink);
-//   downloadLink.click();
-//   document.body.removeChild(downloadLink);
-// }
+else if (event && event.action == "Expired Software Data") {
+  this.globalService
+    .getRequestWithParams("asset", { type: "asset_master" })
+    .subscribe((response: any) => {
+      this.apihitting2 = false;
+      if (
+        response &&
+        response.sc == 1 &&
+        response.result &&
+        response.result.length
+      ) {
+        // Filter expired assets based on eol_date
+        const today = new Date();
+        today.setHours(0, 0, 0, 0); // Set to start of day for accurate comparison
+        
+        const expiredAssets = response.result.filter((asset: any) => {
+          if (!asset.eol_date) return false;
+          
+          const eolDate = new Date(asset.eol_date);
+          eolDate.setHours(0, 0, 0, 0);
+          
+          return eolDate < today;
+        });
+
+        if (expiredAssets.length === 0) {
+          this.toaster.showToaster("info", "No expired assets found");
+          return;
+        }
+
+        const keysToSelect = [
+          "serial_number",
+          "type",
+          "name",
+          "allocated_to",
+          "manufacturer",
+          "model_number",
+          "configs",
+           "os_details",
+           "host_name" ,
+           "mac_address",
+          "purchase_date",
+          "working_status",
+          "eol_date",
+          "residue_value",
+          "purchase_type",
+          "ram",
+          "hard_disk",
+          "processor_printer",
+          "asset_category",
+          "insured_from",
+          "insured_to",
+          "supplier_name",
+          "warranty_type",
+          "amc_vendor",
+          "warranty_expiry_date",
+          "order_id",
+          "allocated_to",
+          "employee_id",
+          "employee_email",
+          "company_name",
+          "allocation_type",
+          "department",
+          "outsourced_resource",
+          "allocation_approved_at",
+          "asset_location",
+          "main_location",
+          "sub_location",
+        ];
+
+        const columnMapping = {
+          serial_number: 'Serial Number',
+          type: 'Asset Type',
+          name: 'Asset Name',
+          allocated_to: 'Allocated To',
+          manufacturer: 'Manufacturer',
+          model_number: 'Model Number',
+          configs: 'Key Configuration',
+          os_details : 'OS Details' ,
+          host_name : 'Host Name',
+          mac_address : 'Mac Address',
+          purchase_date: 'Purchase Date',
+          working_status: 'Working Status',
+          eol_date: 'EOL Date',
+          residue_value: 'Residue Value',
+          purchase_type: 'Purchase Type',
+          ram: 'RAM',
+          hard_disk: 'Hard Disk',
+          processor_printer: 'Processor/Printer',
+          asset_category : 'Asset Category' ,
+          insured_from: 'Insured From',
+          insured_to: 'Insured To',
+          supplier_name: 'Supplier Name',
+          warranty_type: 'Warranty Type',
+          amc_vendor: 'AMC Vendor',
+          warranty_expiry_date: 'Warranty Expiry Date',
+          order_id: 'Order ID',
+          employee_id: 'Employee ID',
+          employee_email: 'Employee Email',
+          company_name: 'Company',
+          allocation_type: 'Allocation Type',
+          department: 'Department',
+          outsourced_resource: 'Outsourced',
+          allocation_approved_at: 'Allocation',
+          asset_location: 'Asset Location',
+          main_location: 'Main Location',
+          sub_location: 'Sub Location',
+        };
+
+        // Create a new array of objects with only the desired keys
+        const filteredArray = expiredAssets.map((obj) => {
+          const mappedObj: any = {};
+          keysToSelect.forEach((key) => {
+            const columnHeader = columnMapping[key]; // Get the corresponding column header
+            mappedObj[columnHeader] = obj[key];
+          });
+          return mappedObj;
+        });
+
+        // Create a new workbook and worksheet
+        const workbook = new ExcelJS.Workbook();
+        const worksheet = workbook.addWorksheet('Expired Assets Data');
+
+        // Add header row to worksheet
+        const headerRow = worksheet.addRow(keysToSelect.map(key => columnMapping[key]));
+
+        // Apply styles to the header row cells
+        headerRow.eachCell((cell) => {
+          if (cell.value === 'Serial Number' || cell.value === 'Manufacturer' || cell.value === 'Asset Type' || cell.value === 'Asset Name' || cell.value === 'Model Number' || cell.value === 'Processor' || cell.value === 'Key Configuration' || cell.value === 'Purchased Date' || cell.value === 'OS Details' || cell.value === 'Working Status' || cell.value === 'Purchase Type' || cell.value === 'OS Details' || cell.value === 'Asset Category' || cell.value === 'Host Name' || cell.value === 'Mac Address' || cell.value === 'Supplier Name' || cell.value === 'Warranty Type' || cell.value === 'Allocated To' || cell.value === 'Allocation ' || cell.value === 'Employee Email' || cell.value === 'Company' || cell.value === 'Department'|| cell.value === 'Allocation Type'|| cell.value === 'Allocated Since' || cell.value === 'Asset Location') {
+            cell.fill = {
+              type: 'pattern',
+              pattern: 'solid',
+              fgColor: { argb: 'FFFF00' }, // Yellow background color
+            };
+          }
+        });
+
+        // Add data rows to worksheet
+        filteredArray.forEach((row) => {
+          const dataRow = worksheet.addRow(keysToSelect.map(key => row[columnMapping[key]]));
+        });
+
+        // Save the workbook
+        const excelBuffer: any = workbook.xlsx.writeBuffer().then((buffer) => {
+          this.saveAsExcelFile(buffer, "Expired_Software_Data");
+        });
+        
+      } else {
+        this.toaster.showToaster("error", "No records found");
+        this.apihitting3 = false;
+      }
+    }, (error: any) => {
+      // Handle error
+    });
+}
 
     else  if (event && event.action == "ReAllocate Asset") {
      
@@ -3204,6 +4102,10 @@ if (event && event.action == "Export Asset Data") {
     this.assetAllocation = false;
     this.deallocation = false;
     this.ApprovalData = []; 
+    this.showOutsourcedForm = false;
+    this.showEscrapForm = false;
+    this.showTheftForm = false;
+    this.showSoldForm= false;
     this.editdisplay = false ;
     this.displayReallocate = false ;
       this.reallocationList = [];
@@ -3287,6 +4189,16 @@ if (event && event.action == "Export Asset Data") {
         ...asset2,
         ...asset3,
       };
+      
+      // Include outsourced form data if form is shown
+      if (this.showOutsourcedForm && this.form3 && this.form3.newForm) {
+        const outsourcedData = this.form3.newForm.value;
+        obj = {
+          ...obj,
+          ...outsourcedData
+        };
+      }
+      
        obj['isreallocate'] = 0;
       this.apihitting = true;
       this.sweetAlert
@@ -3575,6 +4487,222 @@ saveReallocate() {
       
     });
 }
+
+// assetStatusChange(e) {
+
+//   // this.assetDetails = this.form.newForm && this.form.newForm.value;
+
+  
+//   // Check if main form is valid and conditional forms are valid if shown
+//   const isMainFormValid = this.form2.newForm.valid;
+//   const isTheftFormValid = !this.showTheftForm || (this.showTheftForm && this.form20?.newForm?.valid);
+//   const isSoldFormValid = !this.showSoldForm || (this.showSoldForm && this.form21?.newForm?.valid);
+//   const isEscrapFormValid = !this.showEscrapForm || (this.showEscrapForm && this.form22?.newForm?.valid);
+  
+//   if(isMainFormValid && isTheftFormValid && isSoldFormValid && isEscrapFormValid){
+//   const asset1 = this.form.newForm.value;
+//   const asset2 = this.form1.newForm.value;
+//   const asset3 = this.form2.newForm.value;
+
+//   // Get conditional form data safely
+//   const theftData = this.showTheftForm && this.form20?.newForm ? this.form20.newForm.value : {};
+//   const soldData = this.showSoldForm && this.form21?.newForm ? this.form21.newForm.value : {};
+//   const escrapData = this.showEscrapForm && this.form22?.newForm ? this.form22.newForm.value : {};
+
+//   // Initialize all possible fields with null values
+//   let obj = {
+  
+//     ...asset3,
+//     ...theftData,
+//     ...soldData,
+//     ...escrapData,
+   
+    
+//   };
+
+//   // Handle different asset statuses and populate fields accordingly
+//   const assetStatus = asset3.asset_status;
+  
+//   if (assetStatus === 'De-allocate') {
+//     obj.status = 'deallocate';
+//   } else if (assetStatus === 'Theft') {
+//     obj.status = 'theft';
+//     // Get theft form data if available
+//     if (this.showTheftForm && theftData) {
+//       obj.theft_date = theftData.theft_date || null;
+//       obj.fir_number = theftData.fir_number || null;
+//       obj.theft_remarks = theftData.theft_remarks || null;
+//     }
+//   } else if (assetStatus === 'Sold to Employee') {
+//     obj.status = 'sold_to_employee';
+//     // Get sold form data if available
+//     if (this.showSoldForm && soldData) {
+//       obj.sales_date = soldData.sales_date || null;
+//       obj.sales_value = soldData.sales_value || null;
+//       obj.sales_invoice_no = soldData.sales_invoice_no || null;
+//     }
+//   } else if (assetStatus === 'E-Scrap') {
+//     obj.status = 'e_scrap';
+//     // Get escrap form data if available
+//     if (this.showEscrapForm && escrapData) {
+//       obj.scrap_date = escrapData.scrap_date || null;
+//       obj.scrap_value = escrapData.scrap_value || null;
+//       obj.scrap_invoice_no = escrapData.scrap_invoice_no || null;
+//     }
+//   }
+
+//   const formData = new FormData()
+//   formData.set('obj' , JSON.stringify(obj) )
+//   this.PoFile &&  formData.set('pofile' , this.PoFile )
+//   this.selectedFile && formData.set('invoicefile' , this.selectedFile)
+  
+
+  
+//   this.apihitting = true;
+//   this.sweetAlert
+//     .confirm(`Are you sure you want to Send this request?`)
+//     .then((value) => {
+//       // subcategory_id: this.data[0].subcategory_id , header_id: this.data[0].id ,
+//       this.globalService
+//         .putRequest("asset/" + this.result.serial_number + '/deallocate', formData)
+//         .subscribe((response: any) => {
+//           if (response && response.sc == 1) {
+//             this.apihitting = false;
+//             this.toaster.showToaster(
+//               "success",
+//               " DeAllocate asset successfully"
+//             );
+//             this.deallocation = false;
+//             this.getTableData3(event);
+//             //  this.router.navigate([`/po/`]);
+//             // window.location.reload();
+
+//             // resolve();
+//           }
+//         });
+//     })
+//     .catch((value) => { });
+
+// }
+// else {
+//   console.log('Form validation failed');
+//   console.log('Form9 controls with errors:');
+//   Object.keys(this.form2.newForm.controls).forEach(key => {
+//     const control = this.form2.newForm.controls[key];
+//     if (control.errors) {
+//       console.log(`${key}:`, control.errors);
+//     }
+//   });
+//   this.form2.isFormInvalid = true;
+  
+//   // Set validation errors for conditional forms if they are shown
+//   if (this.showTheftForm && this.form20?.newForm) {
+//     this.form20.isFormInvalid = true;
+//   }
+//   if (this.showSoldForm && this.form21?.newForm) {
+//     this.form21.isFormInvalid = true;
+//   }
+//   if (this.showEscrapForm && this.form22?.newForm) {
+//     this.form22.isFormInvalid = true;
+//   }
+// }}
+
+assetStatusChange(e?: any) {
+  // Helper to safely format dates
+  const sanitizeDate = (value: any) => {
+    if (!value) return null; // null, undefined, empty string
+    const m = moment(value);
+    return m.isValid() ? m.format('YYYY-MM-DD HH:mm') : null;
+  };
+
+  // Check main form and conditional forms
+  const isMainFormValid = this.form2.newForm.valid;
+  const isTheftFormValid = !this.showTheftForm || (this.showTheftForm && this.form20?.newForm?.valid);
+  const isSoldFormValid = !this.showSoldForm || (this.showSoldForm && this.form21?.newForm?.valid);
+  const isEscrapFormValid = !this.showEscrapForm || (this.showEscrapForm && this.form22?.newForm?.valid);
+
+  if (!(isMainFormValid && isTheftFormValid && isSoldFormValid && isEscrapFormValid)) {
+    console.log('Form validation failed');
+
+    // Mark forms invalid
+    this.form2.isFormInvalid = true;
+    this.showTheftForm && (this.form20.isFormInvalid = true);
+    this.showSoldForm && (this.form21.isFormInvalid = true);
+    this.showEscrapForm && (this.form22.isFormInvalid = true);
+
+    // Log errors
+    Object.keys(this.form2.newForm.controls).forEach(key => {
+      const control = this.form2.newForm.controls[key];
+      if (control.errors) console.log(`${key}:`, control.errors);
+    });
+
+    return;
+  }
+
+  // Get values from all forms safely
+  const asset3 = this.form2.newForm.value;
+  const theftData = this.showTheftForm ? this.form20?.newForm?.value || {} : {};
+  const soldData = this.showSoldForm ? this.form21?.newForm?.value || {} : {};
+  const escrapData = this.showEscrapForm ? this.form22?.newForm?.value || {} : {};
+
+  // Merge all form data
+  let obj: any = { ...asset3 };
+
+  const assetStatus = asset3.asset_status?.toLowerCase();
+
+  if (assetStatus === 'de-allocate') {
+    obj.status = 'deallocate';
+  } else if (assetStatus === 'theft') {
+    obj.status = 'theft';
+    obj.theft_date = sanitizeDate(theftData.theft_date);
+    obj.fir_number = theftData.fir_number || null;
+    obj.theft_remarks = theftData.theft_remarks || null;
+  } else if (assetStatus === 'sold to employee') {
+    obj.status = 'sold_to_employee';
+    obj.sales_date = sanitizeDate(soldData.sales_date);
+    obj.sales_value = soldData.sales_value || null;
+    obj.sales_invoice_no = soldData.sales_invoice_no || null;
+  } else if (assetStatus === 'e-scrap') {
+    obj.status = 'e_scrap';
+    obj.scrap_date = sanitizeDate(escrapData.scrap_date);
+    obj.scrap_value = escrapData.scrap_value || null;
+    obj.scrap_invoice_no = escrapData.scrap_invoice_no || null;
+  }
+
+  // Convert any empty string to null
+  Object.keys(obj).forEach(key => {
+    if (obj[key] === '') obj[key] = null;
+  });
+
+  // Prepare FormData
+  const formData = new FormData();
+  formData.set('obj', JSON.stringify(obj));
+  this.PoFile && formData.set('pofile', this.PoFile);
+  this.selectedFile && formData.set('invoicefile', this.selectedFile);
+
+  this.apihitting = true;
+
+  this.sweetAlert.confirm(`Are you sure you want to Send this request?`)
+    .then(() => {
+      this.globalService
+        .putRequest(`asset/${this.result.serial_number}/deallocate`, formData)
+        .subscribe((response: any) => {
+          this.apihitting = false;
+          if (response?.sc === 1) {
+            this.toaster.showToaster('success', 'Asset deallocated successfully');
+            this.assetAllocation = false;
+            this.getTableData5(e);;
+          }
+        }, (error) => {
+          this.apihitting = false;
+          console.error('API Error:', error);
+        });
+    })
+    .catch(() => {
+      this.apihitting = false;
+    });
+}
+
 onPofileSelected(event: any) {
   // this.isClickFile= true;
   // this.isDeleteInvoiceClicked = false;
@@ -3601,6 +4729,10 @@ onPofileSelected(event: any) {
     this.eventData = event.rowData;
     this.id = event.rowData.id;
     this.serialData = event.rowData.serial_number;
+    this.showEscrapForm = false ;
+    this.showOutsourcedForm = false ;
+    this.showSoldForm = false;
+    this.showTheftForm= false;
     if (event && event.action && event.action.label == "Approve Allocation") {
       this.display = true;
       this.globalService
@@ -3632,6 +4764,10 @@ onPofileSelected(event: any) {
           response.result.allocated_since =
           response.result.allocated_since &&
           moment(response.result.allocated_since).format("YYYY-MM-DD HH:mm");
+          if (response.result.scrap_date) {
+            response.result.scrap_date =
+            response.result.scrap_date &&
+            moment(response.result.scrap_date).format("YYYY-MM-DD hh:mm"); }
           this.result = response.result;
          
           if (response.result.warranty_type == "Manufacturer") {
@@ -3642,19 +4778,40 @@ onPofileSelected(event: any) {
               })
             ].hideField = true;
           }
-          if (response.result.allocation_type == "Self") {
-       
-            this.formArr3[
-              _.findIndex(this.formArr3, {
-                control_name: "outsourced_resource",
-              })
-            ].hideField = true;
+        
+            if (response.result.allocation_type == "Outsourced") {
+            this.showOutsourcedForm = true;
           }
-
+          else if (response.result.asset_status == 'Theft') {
+            this.showTheftForm = true;
+          } else if (response.result.asset_status == 'Sold to Employee') {
+            this.showSoldForm = true;
+          } else if (response.result.asset_status == 'E-Scrap') {
+            this.showEscrapForm = true;
+          }
           setTimeout(() => {
             this.form.newForm.patchValue(response.result);
             this.form1.newForm.patchValue(response.result);
             this.form2.newForm.patchValue(response.result);
+            
+            // Patch data to outsourced form if allocation type is Outsourced
+            if (response.result.allocation_type == "Outsourced") {
+              this.form3.newForm.patchValue(response.result);
+            }
+            if (response.result.asset_status == 'Theft') {
+              if (this.form20 && this.form20.newForm) {
+              this.form20.newForm.patchValue(response.result);
+              }
+            } else if (response.result.asset_status == 'Sold to Employee') {
+              if (this.form21 && this.form21.newForm) {
+              this.form21.newForm.patchValue(response.result);
+              }
+            } else if (response.result.asset_status == 'E-Scrap') {
+              if (this.form22 && this.form22.newForm) {
+              this.form22.newForm.patchValue(response.result);
+              }
+            }
+            
             // this.form1.newForm.controls["warranty_type"].subscribe(
             //   (val) => {
             //     ( val, 'value1234')
@@ -3680,17 +4837,11 @@ onPofileSelected(event: any) {
             ].valueChanges.subscribe((val) => {
               
               if (val == "Self") {
-                this.formArr3[
-                  _.findIndex(this.formArr3, {
-                    control_name: "outsourced_resource",
-                  })
-                ].hideField = true;
+             
+                this.showOutsourcedForm = false;
               } else {
-                this.formArr3[
-                  _.findIndex(this.formArr3, {
-                    control_name: "outsourced_resource",
-                  })
-                ].hideField = false;
+                
+                this.showOutsourcedForm = true;
               }
             });
           }, 20);
@@ -3735,17 +4886,22 @@ onPofileSelected(event: any) {
           }
           if (response.result.allocation_type == "Self") {
            
-            this.formArr3[
-              _.findIndex(this.formArr3, {
-                control_name: "outsourced_resource",
-              })
-            ].hideField = true;
+         
+            this.showOutsourcedForm = false;
+          } else if (response.result.allocation_type == "Outsourced") {
+            this.showOutsourcedForm = true;
           }
           
           setTimeout(() => {
             this.form.newForm.patchValue(response.result);
             this.form1.newForm.patchValue(response.result);
             this.form2.newForm.patchValue(response.result);
+            
+            // Patch data to outsourced form if allocation type is Outsourced
+            if (response.result.allocation_type == "Outsourced") {
+              this.form3.newForm.patchValue(response.result);
+            }
+            
             // this.form1.newForm.controls["warranty_type"].subscribe(
             //   (val) => {
             //     ( val, 'value1234')
@@ -3771,17 +4927,11 @@ onPofileSelected(event: any) {
             ].valueChanges.subscribe((val) => {
           
               if (val == "Self") {
-                this.formArr3[
-                  _.findIndex(this.formArr3, {
-                    control_name: "outsourced_resource",
-                  })
-                ].hideField = true;
+               
+                this.showOutsourcedForm = false;
               } else {
-                this.formArr3[
-                  _.findIndex(this.formArr3, {
-                    control_name: "outsourced_resource",
-                  })
-                ].hideField = false;
+               
+                this.showOutsourcedForm = true;
               }
             });
           }, 20);
@@ -3825,148 +4975,6 @@ onPofileSelected(event: any) {
         .subscribe((response: any) => {
           response.result.purchase_date =
           response.result.purchase_date &&
-          moment(response.result.purchase_date).format("YYYY-MM-DD hh:mm");
-          response.result.created_at =
-          response.result.created_at &&
-          moment(response.result.created_at).format("YYYY-MM-DD hh:mm");
-          response.result.allocation_approved_at =
-          response.result.allocation_approved_at &&
-          moment(response.result.allocation_approved_at).format("YYYY-MM-DD hh:mm");
-        
-          response.result.insured_from =
-          response.result.insured_from &&
-          moment(response.result.insured_from).format("YYYY-MM-DD hh:mm");
-          response.result.insured_to =
-          response.result.insured_to &&
-          moment(response.result.insured_to).format("YYYY-MM-DD hh:mm");
-          response.result.warranty_expiry_date =
-          response.result.warranty_expiry_date &&
-          moment(response.result.warranty_expiry_date).format("YYYY-MM-DD hh:mm");
-          response.result.eol_date =
-          response.result.eol_date &&
-          moment(response.result.eol_date).format("YYYY-MM-DD hh:mm");
-          response.result.allocated_since =
-          response.result.allocated_since &&
-          moment(response.result.allocated_since).format("YYYY-MM-DD hh:mm");
-          response.result.allocated_till =
-          response.result.allocated_till &&
-          moment(response.result.allocated_till).format("YYYY-MM-DD hh:mm");
-          this.result = response.result;
-          if (response.result.warranty_type == "Manufacturer") {
-           
-            this.formArr2[
-              _.findIndex(this.formArr2, {
-                control_name: "amc_vendor",
-              })
-            ].hideField = true;
-          }
-          if (response.result.allocation_type == "Self") {
-          
-            this.formArr3[
-              _.findIndex(this.formArr3, {
-                control_name: "outsourced_resource",
-              })
-            ].hideField = true;
-          }
-
-          if (
-            response.result.employee_email == "ithelpdesk@dlf.in" &&
-            response.result.allocation_approved_at != null
-          ) {
-            this.allocationBtn = true;
-          } else if (response.result.allocation_approved_at == null) {
-            this.allocationBtn = false;
-            this.deallocation = false;
-          } else {
-            this.deAllocationBtn = true;
-          }
-         
-        
-          setTimeout(() => {
-            this.form.newForm.patchValue(this.result);
-            this.form1.newForm.patchValue(this.result);
-            this.form2.newForm.patchValue(this.result);
-            this.form1.newForm.controls["warranty_type"].valueChanges.subscribe(
-              (val) => {
-            
-                if (val == 2) {
-                  this.formArr2[
-                    _.findIndex(this.formArr2, {
-                      control_name: "amc_vendor",
-                    })
-                  ].hideField = true;
-                } else {
-                  this.formArr2[
-                    _.findIndex(this.formArr2, {
-                      control_name: "amc_vendor",
-                    })
-                  ].hideField = false;
-                }
-              }
-            );
-            this.form2.newForm.controls[
-              "allocation_type"
-            ].valueChanges.subscribe((val) => {
-          
-              if (val == 1) {
-                this.formArr3[
-                  _.findIndex(this.formArr3, {
-                    control_name: "outsourced_resource",
-                  })
-                ].hideField = true;
-              } else {
-                this.formArr3[
-                  _.findIndex(this.formArr3, {
-                    control_name: "outsourced_resource",
-                  })
-                ].hideField = false;
-              }
-            });
-          }, 20);
-        });
-    } else if (event && event.action && event.action.label == "Deallocate") {
-      this.deallocation = true;
-
-      this.globalService
-        .getRequestWithParams("asset/" + this.serialData)
-        .subscribe((response: any) => {
-          this.result = response.result;
-
-         
-
-          setTimeout(() => {
-            this.form.newForm.patchValue(response.result);
-            this.form1.newForm.patchValue(response.result);
-            this.form2.newForm.patchValue(response.result);
-          }, 20);
-        });
-    }
-    if (event && event.action && event.action.label == "deAllocate") {
-      this.deAllocation = true;
-
-      this.globalService
-        .getRequestWithParams("asset/" + this.serialData)
-        .subscribe((response: any) => {
-          this.result = response.result;
-          if (response.result.warranty_type == "Manufacturer") {
-  
-            this.formArr5[
-              _.findIndex(this.formArr5, {
-                control_name: "amc_vendor",
-              })
-            ].hideField = true;
-          }
-          if (response.result.allocation_type == "Self") {
-           
-            this.formArr6[
-              _.findIndex(this.formArr6, {
-                control_name: "outsourced_resource",
-              })
-            ].hideField = true;
-          }
-          response.result.created_at = this.asset_id = response.result.asset_id;
-          response.result.purchase_date =
-          response.result.purchase_date &&
           moment(response.result.purchase_date).format("YYYY-MM-DD HH:mm");
           response.result.created_at =
           response.result.created_at &&
@@ -3993,12 +5001,251 @@ onPofileSelected(event: any) {
           response.result.allocated_till =
           response.result.allocated_till &&
           moment(response.result.allocated_till).format("YYYY-MM-DD HH:mm");
+         
+      
+          this.result = response.result;
+          if (response.result.warranty_type == "Manufacturer") {
+           
+            this.formArr2[
+              _.findIndex(this.formArr2, {
+                control_name: "amc_vendor",
+              })
+            ].hideField = true;
+          }
+          if (response.result.allocation_type == "Self") {
+          
+          
+            this.showOutsourcedForm = false;
+          } else if (response.result.allocation_type == "Outsourced") {
+            this.showOutsourcedForm = true;
+          }
+         
+
+          if (
+            response.result.employee_email == "ithelpdesk@dlf.in" &&
+            response.result.allocation_approved_at != null
+          ) {
+            this.allocationBtn = true;
+          } else if (response.result.allocation_approved_at == null) {
+            this.allocationBtn = false;
+            this.deallocation = false;
+          } else {
+            this.deAllocationBtn = true;
+          }
+          this.form2.newForm.controls["asset_status"].valueChanges.subscribe(
+            (val) => {
+              // Reset all form visibility
+              this.showTheftForm = false;
+              this.showSoldForm = false;
+              this.showEscrapForm = false;
+        console.log(val , 'asset change value')
+              // Show specific form based on asset status
+              if (val == 'Theft') {
+                this.showTheftForm = true;
+              } else if (val == 'Sold to Employee') {
+                this.showSoldForm = true;
+              } else if (val == 'E-Scrap') {
+                this.showEscrapForm = true;
+              }
+              // For 'De-allocate', no additional form is shown
+            }
+          );
+        
+          setTimeout(() => {
+            this.form.newForm.patchValue(this.result);
+            this.form1.newForm.patchValue(this.result);
+            this.form2.newForm.patchValue(this.result);
+            if (response.result.allocation_type == "Outsourced") {
+              this.form3.newForm.patchValue(response.result);
+            }
+         
+            
+        
+          
+            this.form1.newForm.controls["warranty_type"].valueChanges.subscribe(
+              (val) => {
+            
+                if (val == 2) {
+                  this.formArr2[
+                    _.findIndex(this.formArr2, {
+                      control_name: "amc_vendor",
+                    })
+                  ].hideField = true;
+                } else {
+                  this.formArr2[
+                    _.findIndex(this.formArr2, {
+                      control_name: "amc_vendor",
+                    })
+                  ].hideField = false;
+                }
+              }
+            );
+            this.form2.newForm.controls[
+              "allocation_type"
+            ].valueChanges.subscribe((val) => {
+          
+              if (val == 1) {
+              this.showOutsourcedForm = false ;
+              } else {
+              this.showOutsourcedForm = true;
+              }
+            });
+          }, 20);
+        });
+    } else if (event && event.action && event.action.label == "Deallocate") {
+      this.deallocation = true;
+
+      this.globalService
+        .getRequestWithParams("asset/" + this.serialData)
+        .subscribe((response: any) => {
+          this.result = response.result;
+
+         
 
           setTimeout(() => {
             this.form.newForm.patchValue(response.result);
             this.form1.newForm.patchValue(response.result);
             this.form2.newForm.patchValue(response.result);
           }, 20);
+        });
+    }
+    if (event && event.action && event.action.label == "deAllocate") {
+      this.deAllocation = true;
+      this.showOutsourcedForm = false;
+          this.showTheftForm = false;
+          this.showSoldForm = false;
+          this.showEscrapForm = false;
+      this.globalService
+        .getRequestWithParams("asset/" + this.serialData)
+        .subscribe((response: any) => {
+          this.result = response.result;
+          
+          // Hide AMC vendor field if warranty type is Manufacturer
+          if (response.result.warranty_type == "Manufacturer") {
+            this.formArr5[
+              _.findIndex(this.formArr5, {
+                control_name: "amc_vendor",
+              })
+            ].hideField = true;
+          }
+          
+          // Hide outsourced resource field if allocation type is Self
+         
+          
+          // Format dates
+          response.result.created_at = this.asset_id = response.result.asset_id;
+          response.result.purchase_date =
+            response.result.purchase_date &&
+            moment(response.result.purchase_date).format("YYYY-MM-DD HH:mm");
+          response.result.created_at =
+            response.result.created_at &&
+            moment(response.result.created_at).format("YYYY-MM-DD HH:mm");
+          response.result.allocation_approved_at =
+            response.result.allocation_approved_at &&
+            moment(response.result.allocation_approved_at).format("YYYY-MM-DD HH:mm");
+          response.result.insured_from =
+            response.result.insured_from &&
+            moment(response.result.insured_from).format("YYYY-MM-DD HH:mm");
+          response.result.insured_to =
+            response.result.insured_to &&
+            moment(response.result.insured_to).format("YYYY-MM-DD HH:mm");
+          response.result.warranty_expiry_date =
+            response.result.warranty_expiry_date &&
+            moment(response.result.warranty_expiry_date).format("YYYY-MM-DD HH:mm");
+          response.result.eol_date =
+            response.result.eol_date &&
+            moment(response.result.eol_date).format("YYYY-MM-DD HH:mm");
+          response.result.allocated_since =
+            response.result.allocated_since &&
+            moment(response.result.allocated_since).format("YYYY-MM-DD HH:mm");
+          response.result.allocated_till =
+            response.result.allocated_till &&
+            moment(response.result.allocated_till).format("YYYY-MM-DD HH:mm");
+            if (response.result.scrap_date) {
+              response.result.scrap_date =
+              response.result.scrap_date &&
+              moment(response.result.scrap_date).format("YYYY-MM-DD HH:mm"); }
+          // Show conditional forms based on asset status
+          console.log('Asset Status:', response.result.asset_status);
+          console.log('Allocation Type:', response.result.allocation_type);
+          
+          // Reset all form visibility first
+        
+          
+          // Show forms based on conditions (not mutually exclusive)
+          if (response.result.allocation_type == "Outsourced") {
+            this.showOutsourcedForm = true;
+            console.log('Outsourced form set to true');
+          }
+          
+          if (response.result.asset_status == 'theft') {
+            this.showTheftForm = true;
+          } else if (response.result.asset_status == 'sold_to_employee') {
+            this.showSoldForm = true;
+          } else if (response.result.asset_status == 'e_scrap') {
+            this.showEscrapForm = true;
+          }
+          
+    
+          
+          // Force change detection to ensure forms are rendered
+      
+              
+          setTimeout(() => {
+            this.form.newForm.patchValue(this.result);
+            this.form1.newForm.patchValue(this.result);
+            this.form2.newForm.patchValue(this.result);
+           
+            if (response.result.allocation_type == "Outsourced") {
+              this.form3.newForm.patchValue(response.result);
+            }
+            if (this.result.asset_status == 'theft') {
+              if (this.form20 && this.form20.newForm) {
+              this.form20.newForm.patchValue(this.result);
+              }
+            } else if (this.result.asset_status == 'sold_to_employee') {
+              if (this.form21 && this.form21.newForm) {
+              this.form21.newForm.patchValue(this.result);
+              }
+            } else if (this.result.asset_status == 'e_scrap') {
+              if (this.form22 && this.form22.newForm) {
+              this.form22.newForm.patchValue(this.result);
+              }
+            }
+            
+            this.form22.newForm.patchValue(this.result);
+            this.form1.newForm.controls["warranty_type"].valueChanges.subscribe(
+              (val) => {
+            
+                if (val == 2) {
+                  this.formArr2[
+                    _.findIndex(this.formArr2, {
+                      control_name: "amc_vendor",
+                    })
+                  ].hideField = true;
+                } else {
+                  this.formArr2[
+                    _.findIndex(this.formArr2, {
+                      control_name: "amc_vendor",
+                    })
+                  ].hideField = false;
+                }
+              }
+            );
+            this.form2.newForm.controls[
+              "allocation_type"
+            ].valueChanges.subscribe((val) => {
+          
+              if (val == 1) {
+                this.showOutsourcedForm = false;
+              } else {
+                this.showOutsourcedForm = true;
+             
+              }
+            });
+          }, 20);
+          // Patch main forms first with increased timeout
+     // Increased from 20ms to 100ms
         });
     }
 

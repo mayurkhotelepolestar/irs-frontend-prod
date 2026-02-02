@@ -16,12 +16,15 @@ export class AuthGuard implements CanActivate {
   
   canActivate(): boolean | Observable<boolean> | Promise<boolean> {
    
-    if (!this.cookieService.get("authToken")) {
+    // if (!this.cookieService.get("authToken")) {
+    if (!localStorage.getItem("authToken")) {
+      console.log(localStorage.getItem("authToken") , 'checkLocal')
        this.router.navigate(['/login']);
       console.log(this.router.url , 'r')
       return false;
     } else {
       let isTokenValid: boolean;
+      console.log(localStorage.getItem("authToken") , 'checkLocal2')
       return this.authService.validateToken().then(val => {
         isTokenValid = val['isValidToken'];
         return isTokenValid;
@@ -42,7 +45,8 @@ export class AuthGuard implements CanActivate {
 
     console.log('role--', this.authService.userInfo.value.role)
     this.role.push(this.authService.userInfo.value.role);
-   
+    const allowedRoles = tempSnap.data?.access_roles || [];
+    const userRole = this.authService.userInfo.value.role_name;
     if(this.authService.userInfo && this.authService.userInfo.value && this.authService.userInfo.value.role_name=="USER" && tempSnap.data && tempSnap.data.access_roles && tempSnap.data.access_roles.length==1){
       return this.router.navigate([`/procurement/approve-request`]);
     } else if(this.authService.userInfo && this.authService.userInfo.value && this.authService.userInfo.value.role_name=="IT_PROCUREMENT" && tempSnap.data && tempSnap.data.access_roles && tempSnap.data.access_roles.length==1){
@@ -54,6 +58,11 @@ export class AuthGuard implements CanActivate {
     else if(this.authService.userInfo && this.authService.userInfo.value && this.authService.userInfo.value.role_name=="VENDOR" && tempSnap.data && tempSnap.data.access_roles && tempSnap.data.access_roles.length==1){
       return this.router.navigate([`/delivery-confirmation`]);
     } 
+    if (allowedRoles.length > 0 && !allowedRoles.includes(userRole)) {
+      console.log("Unauthorized Access: Redirecting to /error/403");
+      this.router.navigate(['/error/403']); // 🚨 Unauthorized Access Redirect
+      return false;
+    }
     
       return tempSnap.data && tempSnap.data.access_roles && tempSnap.data.access_roles.indexOf(this.authService.userInfo.value.role_name && this.authService.userInfo.value.role_name) > -1 ? true : false;
   }

@@ -3,12 +3,12 @@
     <ul class="nav nav-pills" id="myTab" role="tablist">
         <li class="nav-item">
             <a class="nav-link " (click)="tabIndex=0;tabledata=null;getTableData($event)" id="home-tab" 
-                data-toggle="tab" href="#pending" role="tab" aria-controls="home" aria-selected="true"
+                data-toggle="tab"  role="tab" aria-controls="home" aria-selected="true"
                 [ngClass]="{'active show': tabIndex==0}">Pending PO Detail</a>
         </li>
         <li class="nav-item">
             <a class="nav-link" (click)="tabIndex=1;tabledataAll=null;getTableData1($event)" id="profile-tab"
-                data-toggle="tab" href="#all" role="tab" aria-controls="profile" aria-selected="false"
+                data-toggle="tab"role="tab" aria-controls="profile" aria-selected="false"
                 [ngClass]="{'active show': tabIndex==1}">Submitted PO</a>
         </li>
         
@@ -35,6 +35,18 @@
     [style]="{width: '1000px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}"  (onHide)="onCancelClick($event)">
     <app-dynamic-form #form [formField]="formArray" class="form-dynamic" >
     </app-dynamic-form>
+    
+    <!-- PDF Attachment Section -->
+    
+      <div class="attachement">
+      <label class="file-labelPo" for="file-upload">PO Attachment</label>
+      <!-- <input class="file-po" id="file-upload"  type="file" (change)="onPofileSelected($event)"> -->
+      <input type="file"  class="custom-file-uploadPO" (change)="onPoFileSelected($event)" > 
+      </div>
+   
+ 
+    <!-- Existing PO Attachment Section -->
+ 
    
     <div class="custom-btn">
         <app-button *ngIf="displayPobtn"  class="form-btn" [btnLabel]="'Save'" 
@@ -47,6 +59,15 @@
     [style]="{width: '1000px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}"  (onHide)="onCancelClick($event)">
     <app-dynamic-form #form1 [formField]="formArray1" class="form-dynamic" >
     </app-dynamic-form>   
+    <div class="row" style="margin-top: 10px;" *ngIf="rowData?.po_attachment_name">
+      <div class="col-md-12">
+        <div class="attachement">
+          <button class="download-button" (click)="downloadFile(rowData.po_attachment_name)">
+            <i class="fas fa-download"></i> PO Attachment
+          </button>
+        </div>
+      </div>
+    </div>
     <button class="cancel-btn" style="margin-left:900px; margin-bottom: 10px;" type="button" (click)="onCancelClick($event)">Cancel</button>
 </p-dialog>
 </div>

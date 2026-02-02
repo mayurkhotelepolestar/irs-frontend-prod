@@ -40,6 +40,7 @@
     "jwt-decode": "^4.0.0",
     "jwt-token": "^1.0.9",
     "moment": "^2.24.0",
+    "ng-recaptcha": "^6.1.0",
     "ng2-completer": "^9.0.1",
     "ng2-file-upload": "^3.0.0",
     "ngx-cookie": "^4.1.2",

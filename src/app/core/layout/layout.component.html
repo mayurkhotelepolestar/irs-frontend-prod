@@ -13,7 +13,7 @@
 <div class="flex">
   
   <aside class="left-navbar-section">
-    <a href="#" class="logo"><img src="assets/img/logo.png"></a>
+    <a href="#" class="logo"><img src="assets/img/dlflogo.png"></a>
     <div class="logo-nav-border"></div>
     <nav class="custom-nav">
     <!-- <ul>
@@ -230,15 +230,17 @@
           [style]="{width: '1200px', minWidth: '200px', minHeight: '400px'}" 
           (onHide)="onCancelClick($event)">
   <div class="pdf-container"  style="position: relative; overflow: hidden; height: 600px;">
-    <!-- Move the embed element up to hide the toolbar -->
+   
     <embed *ngIf="pdfFileUrl" (contextmenu)="disableRightClick($event)"
            [src]="pdfFileUrl"
            type="application/pdf"
            style="position: absolute; top: -42px; left: 0; width: 100%; height: calc(100% + 40px);" />
-           <div  (contextmenu)="disableRightClick($event)"
+           <!-- <div  (contextmenu)="disableRightClick($event)"
            style="position: absolute; top: -40px; left: 12px; height: calc(100% + 40px); background: transparent; overflow: auto; margin-left: 320px; width: calc(100vh + 208px);  opacity: 0.5;">
-           </div>
+           </div> -->
   </div>
+
+  
 </p-dialog>
 
 

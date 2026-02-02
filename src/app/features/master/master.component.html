@@ -3,12 +3,12 @@
     <ul class="nav nav-pills" id="myTab" role="tablist">
         <li class="nav-item">
             <a class="nav-link " (click)="tabIndex=0;data=null;assignFormArray('category')" id="home-tab"
-                data-toggle="tab" href="#category" role="tab" aria-controls="home" aria-selected="true"
+                data-toggle="tab"  role="tab" aria-controls="home" aria-selected="true"
                 [ngClass]="{'active show': tabIndex==0}">Category</a>
         </li>
         <li class="nav-item">
             <a class="nav-link" (click)="tabIndex=1;data=null;assignFormArray('sub_category')" id="profile-tab"
-                data-toggle="tab" href="#subcategory" role="tab" aria-controls="profile" aria-selected="false"
+                data-toggle="tab"  role="tab" aria-controls="profile" aria-selected="false"
                 [ngClass]="{'active show': tabIndex==1}">Sub-Category</a>
         </li>
 
@@ -19,32 +19,42 @@
         </li> -->
         <li class="nav-item">
             <a class="nav-link" (click)="tabIndex=6;data=null;assignFormArray('infra')" id="profile-tab"
-                data-toggle="tab" href="#infra" role="tab" aria-controls="profile" aria-selected="false"
+                data-toggle="tab"  role="tab" aria-controls="profile" aria-selected="false"
                 [ngClass]="{'active show': tabIndex==6}">Infra</a>
         </li>
 
        
         <li class="nav-item">
             <a class="nav-link" (click)="tabIndex=3;data=null;assignFormArray('project')" id="profile-tab"
-                data-toggle="tab" href="#project" role="tab" aria-controls="profile" aria-selected="false"
+                data-toggle="tab"  role="tab" aria-controls="profile" aria-selected="false"
                 [ngClass]="{'active show': tabIndex==3}">Project</a>
         </li>
         <li class="nav-item">
             <a class="nav-link" (click)="tabIndex=4;data=null;assignFormArray('location')" id="profile-tab"
-                data-toggle="tab" href="#location" role="tab" aria-controls="profile" aria-selected="false"
+                data-toggle="tab" role="tab" aria-controls="profile" aria-selected="false"
                 [ngClass]="{'active show': tabIndex==4}">Location</a>
         </li>
 
         <li class="nav-item">
             <a class="nav-link" (click)="tabIndex=2;data=null;assignFormArray('vendor')" id="profile-tab"
-                data-toggle="tab" href="#vendor" role="tab" aria-controls="profile" aria-selected="false"
+                data-toggle="tab"  role="tab" aria-controls="profile" aria-selected="false"
                 [ngClass]="{'active show': tabIndex==2}">Vendor</a>
         </li>
 
         <li class="nav-item">
             <a class="nav-link" (click)="tabIndex=7;data=null;assignFormArray('company')" id="profile-tab"
-                data-toggle="tab" href="#companyTab" role="tab" aria-controls="profile" aria-selected="false"
+                data-toggle="tab"  role="tab" aria-controls="profile" aria-selected="false"
                 [ngClass]="{'active show': tabIndex==7}">Company</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" (click)="tabIndex=8;data=null;assignFormArray('headmaster')" id="profile-tab"
+                data-toggle="tab"  role="tab" aria-controls="profile" aria-selected="false"
+                [ngClass]="{'active show': tabIndex==8}">Department Head Master</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" (click)="tabIndex=9;data=null;assignFormArray('employee')" id="profile-tab"
+                data-toggle="tab" role="tab" aria-controls="profile" aria-selected="false"
+                [ngClass]="{'active show': tabIndex==9}">Employee Master</a>
         </li>
       
     </ul>
@@ -76,6 +86,12 @@
                 (onOperationClick)="onOperationClick($event)" (onActionClick)="onActionClick($event)" [isFilterRow]="true"
                 [isRowWiseActionOptions]="true"></app-dynamic-table>
         </div>
+        <div class="tab-pane fade" id="companyTab" role="tabpanel" aria-labelledby="home-tab"
+        [ngClass]="{' in active show': tabIndex==8}">
+        <app-dynamic-table [columns]="headMasterColumn"  class="master" [data]="data" *ngIf="tabIndex==8" [tableOptions]="tableOptions"
+            (onOperationClick)="onOperationClick($event)" (onActionClick)="onActionClick($event)" [isFilterRow]="true"
+            [isRowWiseActionOptions]="true"></app-dynamic-table>
+        </div>
 
         
 
@@ -104,6 +120,12 @@
                 (onOperationClick)="onOperationClick($event)" (onActionClick)="onActionClick($event)"  [isFilterRow]="true"
                 [isRowWiseActionOptions]="true" class="master"></app-dynamic-table>
         </div>
+        <div class="tab-pane fade" id="employeeTab" role="tabpanel" aria-labelledby="home-tab"
+[ngClass]="{' in active show': tabIndex==9}">
+<app-dynamic-table [columns]="employeeColumn" class="master" [data]="data" *ngIf="tabIndex==9" [tableOptions]="tableOptions"
+    (onOperationClick)="onOperationClick($event)" (onActionClick)="onActionClick($event)" [isFilterRow]="true"
+    [isRowWiseActionOptions]="true"></app-dynamic-table>
+</div>
     </div>
 </div>
 

@@ -420,6 +420,12 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   ];
 
   financeLevelOptions: any[] = [
+    
+      // {
+      //   label: "L1-Finance Controller",
+      //   value: "11",
+      // },
+    
     {
       label: "L1-CFO",
       value: "3",
@@ -6092,7 +6098,80 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
       );
     }
   }
-
+  onUpdateVendorFromTableData() {
+    // Collect all data from the current table
+    let vendorData = [];
+    
+    // For standard requests
+    if (this.standardForm) {
+      // Loop through your table data to get all rows
+      this.apiData.forEach((item, index) => {
+        if (item.id && item.vendor) { // Check if both id and vendor exist
+          vendorData.push({
+            id: item.id, // The table row ID
+            vendor: item.vendor // The vendor ID
+          });
+        }
+      });
+    }
+    
+    // For non-standard requests
+    if (this.nonStandardForm) {
+      // Loop through your stationary table data
+      this.stationaryApiData.forEach((item, index) => {
+        if (item.id && item.vendor) { // Check if both id and vendor exist
+          vendorData.push({
+            id: item.id, // The table row ID
+            vendor: item.vendor // The vendor ID
+          });
+        }
+      });
+    }
+    
+    // If no data found, show message
+    if (vendorData.length === 0) {
+      this.toasterService.showToaster("info", "No vendor data found in table.");
+      return;
+    }
+    
+    // Prepare the payload
+    const payload = {
+      data: vendorData
+    };
+    
+    console.log("Vendor data payload:", payload);
+    
+    // Show confirmation dialog
+    this.sweetAlert.confirm("Are you sure you want to update vendors with current table data?")
+      .then((value) => {
+        if (value && value.value) {
+          this.apihitting = true;
+          
+          // Make the API call
+          this.globalService.postRequest("procurement/update-multiple-vendor", payload)
+            .subscribe(
+              (response: any) => {
+                this.apihitting = false;
+                if (response && response.sc == 1) {
+                  this.toasterService.showToaster("success", "Vendors updated successfully.");
+                  // Refresh the data or navigate back
+                  this.getApproveforRaisedDataById(); // or whatever method refreshes your data
+                } else {
+                  this.toasterService.showToaster("error", response.message || "Failed to update vendors.");
+                }
+              },
+              (error: any) => {
+                this.apihitting = false;
+                this.toasterService.showToaster("error", "Error updating vendors.");
+                console.error("Error updating vendors:", error);
+              }
+            );
+        }
+      })
+      .catch((value) => {
+        this.apihitting = false;
+      });
+  }
   ngOnDestroy() {
     if (this.headerSub) this.headerSub.unsubscribe();
   }

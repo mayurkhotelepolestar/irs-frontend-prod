@@ -126,16 +126,16 @@ export class LayoutComponent implements OnInit, AfterViewInit{
     // Simulate fetching subfiles based on the folder clicked
     switch (folder) {
       case 'Organizational Controls':
-        this.subFiles = ['DLF_InfoSec_Acceptable Usage Policy _V1.0', 'DLF_InfoSec_Access Control Policy_V1.0','DLF_InfoSec_Asset Management Policy _V1.0','DLF_InfoSec_Business Continuity Management Policy_V1.0','DLF_InfoSec_Cloud Security Policy_V1.0','DLF_InfoSec_Data Classification Policy_V2.0','DLF_InfoSec_Electronic Mail Policy_V1.0','DLF_InfoSec_Incident Management Policy_V1.0','DLF_InfoSec_Password Management Policy_V1.0','DLF_InfoSec_Supplier Security Policy_V1.0'];
+        this.subFiles = ['DLF_InfoSec_Acceptable Usage Policy _V1.2','DLF_Cybersecurity_Policy_V1.1','DLF_InfoSec_Access Control Policy_V1.1', 'DLF_InfoSec_Asset Management Policy _V1.1','DLF_InfoSec_Business Continuity Management Policy_V1.1','DLF_InfoSec_Cloud Security Policy_V1.1','DLF_InfoSec_Data Classification Policy_V2.1','DLF_InfoSec_Electronic Mail Policy_V1.1','DLF_InfoSec_Incident Management Policy_V1.1','DLF_InfoSec_Information Security Policy_V2.0','DLF_InfoSec_Password Management Policy_V1.1','DLF_InfoSec_Supplier Security Policy_V1.1'];
         break;
       case 'People Controls':
-        this.subFiles = ['DLF_InfoSec_Mobile Computing and Teleworking Policy_V1.0'];
+        this.subFiles = ['DLF_InfoSec_Human Resources Security Policy_V1.1' ,'DLF_InfoSec_Mobile Computing and Teleworking Policy_V1.1' , 'DLF_InfoSec_Human Resources Security Policy_V1.1'];
         break;
       case 'Physical Controls':
-        this.subFiles = ['DLF_InfoSec_Asset Disposal Policy_V1.0', 'sDLF_InfoSec_Clean Desk & Clear Screen Policy_V1.0','DLF_InfoSec_Physical Security Policy_V1.0','DLF_InfoSec_Removable Media Policy_V1.0','DLF_InfoSec_Visitor Management Policy_V1.0','DLF_InfoSec_Working in Secure Areas Procedure_V1.0'];
+        this.subFiles = ['DLF_InfoSec_Asset Disposal Policy_V1.1', 'DLF_InfoSec_Physical Security Policy_V1.1','DLF_InfoSec_Clean Desk & Clear Screen Policy_V1.1','DLF_InfoSec_Visitor Management Policy_V1.1','DLF_InfoSec_Working in Secure Areas Procedure_V1.1',''];
         break;
       case 'Technological Controls':
-        this.subFiles = ['DLF_InfoSec_Antivirus and Malware Protection Policy_V1.0', 'DLF_InfoSec_Backup Management Policy_V1.0','DLF_InfoSec_Change Management Procedure_V1.0', 'DLF_InfoSec_Dekstop & Laptop Security Policy_V1.0','DLF_InfoSec_Log Management & Monitoring Policy_V1.0','DLF_InfoSec_Network Security Policy_V1.0','DLF_InfoSec_Vulnerability and Patch Management Policy_V1.0'];
+        this.subFiles = ['DLF_InfoSec_Antivirus and Malware Protection Policy_V1.2', 'DLF_InfoSec_Backup Management Policy_V2.1','DLF_InfoSec_Change Management Procedure_V1.2', 'DLF_InfoSec_Dekstop & Laptop Security Policy_V1.1','DLF_InfoSec_Log Management & Monitoring Policy_V1.2','DLF_InfoSec_Network Security Policy_V1.2','DLF_InfoSec_Vulnerability and Patch Management Policy_V1.2'];
         break;
       default:
         this.subFiles = null;
