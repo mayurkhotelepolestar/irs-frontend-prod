@@ -217,7 +217,8 @@ maxDate: Date;
   showTheftForm: boolean = false;
   showSoldForm: boolean = false;
   showEscrapForm: boolean = false;
- 
+  allAssets: any[] = [];
+  allEmployees: Employee[] = [];
  
   constructor(
     private globalService: GlobalService,
@@ -244,7 +245,8 @@ maxDate: Date;
   ngOnInit(): void {
     this.role =
     this.authInfo.userInfo.value.id && this.authInfo.userInfo.value.id ;
-
+    this.loadAssets();
+    this.loadEmployees();
   }
  
   ngAfterViewInit() {
@@ -287,27 +289,46 @@ maxDate: Date;
   
 
 
-  getSuggestions(input: string) {
-    console.log(input , 'check1')
-    if (input.trim().length >= 1) {
-      this.globalService.getRequest(`asset?type=asset_master`)
-        .subscribe((response: any) => {
+  // getSuggestions(input: string) {
+  //   console.log(input , 'check1')
+  //   if (input.trim().length >= 1) {
+  //     this.globalService.getRequest(`asset?type=asset_master`)
+  //       .subscribe((response: any) => {
   
-          this.showSuggestions = true;
-          this.inputSerialFocused = true;
+  //         this.showSuggestions = true;
+  //         this.inputSerialFocused = true;
   
-          this.suggestions = response.result.filter((item: any) =>
-            (
-              item.name?.toLowerCase().includes(input.toLowerCase()) ||
-              item.serial_number?.toLowerCase().includes(input.toLowerCase())
-            ) &&
-            !['e_scrap', 'theft', 'sold_to_employee'].includes(item.asset_status)
-          );
+  //         this.suggestions = response.result.filter((item: any) =>
+  //           (
+  //             item.name?.toLowerCase().includes(input.toLowerCase()) ||
+  //             item.serial_number?.toLowerCase().includes(input.toLowerCase())
+  //           ) &&
+  //           !['e_scrap', 'theft', 'sold_to_employee'].includes(item.asset_status)
+  //         );
 
-          console.log(this.suggestions , 'check2')
-        });
+  //         console.log(this.suggestions , 'check2')
+  //       });
+  //   }
+  // }
+
+   getSuggestions(input: string) {
+    if (input.trim().length < 1) {
+      this.showSuggestions = false;
+      return;
     }
+  
+    this.showSuggestions = true;
+    this.inputSerialFocused = true;
+  
+    const value = input.toLowerCase();
+  
+    this.suggestions = this.allAssets.filter(item =>
+      item.name?.toLowerCase().includes(value) ||
+      item.serial_number?.toLowerCase().includes(value)
+    );
   }
+
+
 
 
   getNameSuggestions(input: string) {
@@ -329,41 +350,86 @@ maxDate: Date;
       
 }
 }
+// getEmpIDSuggestions(input: string) {
+//   this.getMasterDropdown('employee').then((data: Employee[]) => {
+//     data = _.filter(data, item => {
+//       return item.status == 1
+//     });
+//     this.filteredEmailIDSuggestions = data.filter(item => {
+//       return item.id.toLowerCase().includes(this.empidSearch.toLowerCase());
+//     });
+//    this.showSuggestions = false ;
+//     let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'employee_id' });
+   
+//   })
+//   this.selectedSuggestion = input
+//   if (input.length >= 1) {
+    
+// }
+// }
+// getEmailSuggestions(input: string) {
+//   this.getMasterDropdown('employee').then((data: Employee[]) => {
+//     data = _.filter(data, item => {
+//       return item.status == 1
+//     });
+//     this.filteredEmailSuggestions = data.filter(item => {
+//       return item.email.toLowerCase().includes(this.emailSearchText.toLowerCase());
+//     });
+//     this.showSuggestions = false ;
+//     let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'employee_email' });
+    
+   
+//   })
+//   this.selectedSuggestion = input
+//   if (input.length >= 1) {
+    
+// }
+// }
+
+
 getEmpIDSuggestions(input: string) {
-  this.getMasterDropdown('employee').then((data: Employee[]) => {
-    data = _.filter(data, item => {
-      return item.status == 1
-    });
-    this.filteredEmailIDSuggestions = data.filter(item => {
-      return item.id.toLowerCase().includes(this.empidSearch.toLowerCase());
-    });
-   this.showSuggestions = false ;
-    let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'employee_id' });
-   
-  })
-  this.selectedSuggestion = input
-  if (input.length >= 1) {
-    
+  if (input.trim().length < 1) {
+    this.filteredEmailIDSuggestions = [];
+    return;
+  }
+
+  const value = input.toLowerCase();
+
+  this.filteredEmailIDSuggestions = this.allEmployees.filter(item =>
+    item.id?.toLowerCase().includes(value)
+  );
+
+  this.showSuggestions = false;
+  this.selectedSuggestion = input;
+
+  let indexCompany = _.findIndex(this.formArrayPO, {
+    control_name: 'employee_id'
+  });
 }
-}
+
 getEmailSuggestions(input: string) {
-  this.getMasterDropdown('employee').then((data: Employee[]) => {
-    data = _.filter(data, item => {
-      return item.status == 1
-    });
-    this.filteredEmailSuggestions = data.filter(item => {
-      return item.email.toLowerCase().includes(this.emailSearchText.toLowerCase());
-    });
-    this.showSuggestions = false ;
-    let indexCompany = _.findIndex(this.formArrayPO, { control_name: 'employee_email' });
-    
-   
-  })
-  this.selectedSuggestion = input
-  if (input.length >= 1) {
-    
+  if (input.trim().length < 1) {
+    this.filteredEmailSuggestions = [];
+    return;
+  }
+
+  const value = input.toLowerCase();
+
+  this.filteredEmailSuggestions = this.allEmployees.filter(item =>
+    item.email?.toLowerCase().includes(value)
+  );
+
+  this.showSuggestions = false;
+  this.selectedSuggestion = input;
+
+  let indexCompany = _.findIndex(this.formArrayPO, {
+    control_name: 'employee_email'
+  });
 }
-}
+
+
+
+
 selectEmail(email: string) {
   // Set the selected email in the input field
   this.emailSearchText = email;
@@ -5397,6 +5463,21 @@ onDocumentClick(event: MouseEvent) {
      })
  
    }
+   loadAssets() {
+    this.globalService.getRequest(`asset?type=asset_master`)
+      .subscribe((response: any) => {
+        this.allAssets = response.result.filter((item: any) =>
+          !['e_scrap', 'theft', 'sold_to_employee'].includes(item.asset_status)
+        );
+      });
+  }
+  loadEmployees() {
+    this.getMasterDropdown('employee').then((data: Employee[]) => {
+      this.allEmployees = data.filter(item => item.status === 1);
+    });
+  }
+
+
    getEditAsset() {
     this.isDeleteInvoiceClicked= false;
     this.isDeleteIconClicked = false;
