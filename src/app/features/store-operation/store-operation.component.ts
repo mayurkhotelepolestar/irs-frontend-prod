@@ -261,6 +261,7 @@ maxDate: Date;
    
     this.role =
     this.authInfo.userInfo.value.id && this.authInfo.userInfo.value.id ;
+    this.setupReallocationFormSubscriptions();
   }
   ngOnChanges() {
    
@@ -7099,6 +7100,7 @@ getReallocation() {
   this.serialData = obj;
   this.showReallocOutsourcedForm = false;
   this.ReallocationForm = true;
+  this.setupReallocationFormSubscriptions();
 
   this.globalService.getRequestWithParams("asset/" + obj).subscribe(
     (response: any) => {
@@ -7195,9 +7197,15 @@ getReallocation() {
           // Patch all forms after master data loading
           setTimeout(() => {
 
-            this.form16.newForm.patchValue(this.patchData);
-            this.form17.newForm.patchValue(this.patchData);
-            this.form18.newForm.patchValue(this.patchData);
+            if (this.form16 && this.form16.newForm) {
+              this.form16.newForm.patchValue(this.patchData);
+            }
+            if (this.form17 && this.form17.newForm) {
+              this.form17.newForm.patchValue(this.patchData);
+            }
+            if (this.form18 && this.form18.newForm) {
+              this.form18.newForm.patchValue(this.patchData);
+            }
 
             // Patch Outsourced form (formReallocOutsourced)
             if (this.showReallocOutsourcedForm && this.formReallocOutsourced && this.formReallocOutsourced.newForm) {
@@ -7268,30 +7276,44 @@ getReallocation() {
   );
 }
 setupReallocationFormSubscriptions() {
+  const allocTypeControl =
+    this.form18 &&
+    this.form18.newForm &&
+    this.form18.newForm.controls["allocation_type"];
+  if (!allocTypeControl) {
+    return;
+  }
+
   if (this.reallocAllocationTypeSub) {
     this.reallocAllocationTypeSub.unsubscribe();
   }
 
-    this.reallocAllocationTypeSub = this.form18.newForm.controls["allocation_type"].valueChanges.subscribe(
-      (val) => {
+  this.reallocAllocationTypeSub = allocTypeControl.valueChanges.subscribe(
+    (val) => {
+      const normalizedVal =
+        typeof val === 'string'
+          ? val.trim()
+          : val && val.value
+          ? String(val.value).trim()
+          : '';
 
-        if (val == 'Self') {
-          this.showReallocOutsourcedForm = false;
-        } else if (val == 'Outsourced') {
-          this.showReallocOutsourcedForm = true;
+      if (normalizedVal == 'Self') {
+        this.showReallocOutsourcedForm = false;
+      } else if (normalizedVal == 'Outsourced') {
+        this.showReallocOutsourcedForm = true;
 
-          setTimeout(() => {
-            if (this.formReallocOutsourced && this.formReallocOutsourced.newForm) {
-              this.formReallocOutsourced.newForm.patchValue(this.patchData);
-            }
-          }, 20);
-        } else {
-          this.showReallocOutsourcedForm = false;
-        }
-
-        this.cdr.detectChanges();
+        setTimeout(() => {
+          if (this.formReallocOutsourced && this.formReallocOutsourced.newForm && this.patchData) {
+            this.formReallocOutsourced.newForm.patchValue(this.patchData);
+          }
+        }, 20);
+      } else {
+        this.showReallocOutsourcedForm = false;
       }
-    );
+
+      this.cdr.detectChanges();
+    }
+  );
 }
   disabledDates(date: Date){
     // Disable dates outside min date and max date

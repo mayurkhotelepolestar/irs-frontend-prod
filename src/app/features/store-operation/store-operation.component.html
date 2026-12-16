@@ -663,7 +663,7 @@ margin-bottom: 1.8rem; font-weight: bold; margin-top: 20px; text-align: center; 
   <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
 </p-dialog> 
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="ReallocationForm"  [positionTop]="90" [header]="'Asset ReAllocation'" [maximizable]="true" [modal]="true" [responsive]="true"
-  [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onHide)="onCancelClick($event)">
+  [style]="{width: '1200px', minWidth: '200px'}" [contentStyle]="{'max-height':'550px'}" (onShow)="setupReallocationFormSubscriptions()" (onHide)="onCancelClick($event)">
 
   <p-fieldset  legend="Assets Details" >
     <app-dynamic-form #form16 [formField]="formArr16" class="form-dynamic" >
