@@ -1,6 +1,8 @@
 
 import { Injectable } from '@angular/core';
-import Swal from 'sweetalert2'
+import * as SwalImport from 'sweetalert2';
+
+const Swal: any = (SwalImport as any).default || SwalImport;
 
 @Injectable({
   providedIn: 'root'
@@ -143,12 +145,24 @@ export class SweetAlertService {
     })
   }
 
-  selectSweetAlert(title: string, confirmButtonText?: string,cancelButtonText?:string,inputOptions?: {}, inputPlaceholder?: string, istextarea?: Boolean, isrequired?: Boolean): Promise<any> {
+  selectSweetAlert(
+    title: string,
+    confirmButtonText?: string,
+    cancelButtonText?: string,
+    inputOptions?: {},
+    inputPlaceholder?: string,
+    istextarea?: Boolean,
+    isrequired?: Boolean,
+    customClass?: any,
+    width?: string
+  ): Promise<any> {
     return Swal.fire({
       title: title,
       input: istextarea ? 'textarea' : 'select',
       inputOptions: inputOptions,
       inputPlaceholder: inputPlaceholder,
+      customClass: customClass,
+      width: width,
       showCancelButton: true,
       showCloseButton: true,
       inputValidator: (value) => {
@@ -251,7 +265,7 @@ export class SweetAlertService {
       }
     })
   }
-
+  
   uploadFile(){
    return Swal.fire({
       title: 'Please add comment for tenant',

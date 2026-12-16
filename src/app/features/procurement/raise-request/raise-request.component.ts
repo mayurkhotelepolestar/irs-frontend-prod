@@ -89,7 +89,19 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   candidateAttachments: any = [];
   stationaryApprovedAttachments: any = [];
   url: any;
+  apihittingResend: boolean = false; 
   propertyAttachments: any = [];
+  issuedFromStockOptions: any[] = [
+    {
+      label: "Yes",
+      value: 1,
+    },
+    {
+      label: "No",
+      value: 2,
+    },
+  ];  
+  issued_from_stock: any;
   allowedFormats: any[] = [
     "pdf",
     "jpeg",
@@ -585,6 +597,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
   deliverobj: any;
   role: any;
   approvalBtn: boolean;
+  actualCost: any;
 
   constructor(
     private globalService: GlobalService,
@@ -1229,6 +1242,1482 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     };
   }
 
+  // getApproveforRaisedDataById() {
+  //   this.approverTableData = [];
+  //   this.raisedByUserData = [];
+  //   this.raisedByRecruitData = [];
+  //   this.raisedByLicenseData = [];
+  //   this.tableData = [];
+  //   this.apiData = [];
+  //   this.displayItemVendor = false;
+  //   return new Promise((resolve, reject) => {
+  //     this.isCurrentcostAdmin = false;
+  //     this.globalService
+  //       .putRequest("procurement/getRaiseDataId", { id: this.id })
+  //       .subscribe(
+  //         (response: any) => {
+           
+  //           if (response && response.sc == 1) {
+           
+
+  //             if (response.result[2] && response.result[2].length) {
+  //               if (this.viewType == 1) {
+  //                 this.raisedByUserHeader = [
+  //                   "Order ID",
+  //                   "Requested by",
+  //                   "Company",
+  //                   "Requested on",
+  //                   "Delivery location",
+  //                 ];
+  //                 this.raisedByLicense = [
+  //                   "Project",
+                   
+  //                  ]
+  //               }
+  //               else if (response.result[2][0].category_name === "New Recruit") {
+  //                 this.raisedByUserHeader = [
+  //                   "Order ID",
+  //                   "Requested by",
+  //                   "Company",
+  //                   "Requested on",
+  //                   "Delivery location",
+  //                   "Category"
+  //                 ];
+
+  //                 this.raisedByRecruit = [
+  //                   "New Joiner Name",
+  //                   "Company",
+  //                   "Designation/Department",
+  //                   "Joining Date"
+  //                   ]
+                
+  //               }
+  //               else 
+  //                 this.raisedByUserHeader = [
+  //                   "Order ID",
+  //                   "Requested by",
+  //                   "Company",
+  //                   "Requested on",
+  //                   "Delivery location",
+  //                   "Category",
+  //                 ];
+
+  //               this.raisedByUserData.push(response.result[2][0].orderid);
+  //               this.raisedByUserData.push(
+  //                 response.result[2][0].raised_by_name
+  //               );
+  //               this.raisedByUserData.push(response.result[2][0].company_name);
+  //               this.layout.userNameVal.next(response.result[2][0].raised_by_);
+  //               let raiseDate =
+  //                 response.result[2][0].raise_time &&
+  //                 moment(response.result[2][0].raise_time).format(
+  //                   "YYYY-MM-DD HH:mm"
+  //                 );
+  //               this.raisedByUserData.push(raiseDate);
+  //               this.raisedByUserData.push(response.result[2][0].location_name);
+  //               if ( response.result[2][0].category_name === "New Recruit" ) {
+  //                this.raisedByRecruitData.push(response.result[2][0].new_joiners_name);
+  //                this.raisedByRecruitData.push(response.result[2][0].new_joiner_company_name);
+  //                this.raisedByRecruitData.push(response.result[2][0].recruit_department);
+  //                this.raisedByRecruitData.push(response.result[2][0].joining_date);
+                
+  //               }
+  //               if ( response.result[2][0].category_name === "License" ) {
+                  
+  //                 this.raisedByLicenseData.push(response.result[2][0].license_project);
+                  
+  //                }
+               
+  //               if (this.viewType != 1)
+  //                 this.raisedByUserData.push(
+  //                   response.result[2][0].category_name
+  //                 );
+  //             }
+
+  //             if (response.result[1] && response.result[1].length) {
+  //               let roleDataFilter = response.result[1].filter((item) => {
+  //                 return (
+  //                   item.approver_id == this.useridNew &&
+  //                   item.approval_status_name == "Pending"
+  //                 );
+  //               });
+
+  //               this.userRole = roleDataFilter[0]?.approvar_level_name;
+              
+  //               let costAdminId = 0;
+  //               // this.isMarked = [];
+  //               _.each(response.result[1], (item, index) => {
+  //                 let obj = {};
+  //                 obj["name"] = item.approver_name;
+  //                 obj["date"] =
+  //                   item.approvalDate &&
+  //                   moment(item.approvalDate).format("YYYY-MM-DD  HH:mm");
+  //                 obj["level"] = item.approvar_level_name;
+  //                 obj["remark"] = item.remark;
+  //                 obj["status"] = item.approval_status_name;
+
+  //                 if (
+  //                   item.approvar_level_name == "COST ADMIN 1" &&
+  //                   item.approver_id == this.authInfo.userInfo.value.id &&
+  //                   item.iscurrent
+  //                 ) {
+  //                   this.isCurrentcostAdmin = true;
+  //                   this.displayItemVendor = true;
+  //                 }
+
+  //                 if (
+  //                   item.approvar_level_name == "COST ADMIN 2" &&
+  //                   item.approver_id == this.authInfo.userInfo.value.id &&
+  //                   item.iscurrent
+  //                 ) {
+  //                   this.displayItemVendor = true;
+  //                 }
+
+  //                 if (
+  //                   item.approvar_level_name == "IT HEAD 1" &&
+  //                   item.approver_id == this.authInfo.userInfo.value.id &&
+  //                   item.iscurrent
+  //                 ) {
+  //                   this.isApproverItHead = true;
+  //                   this.isApproverIt1Head = true;
+  //                   this.finance_levelstd =
+  //                     response.result[2] &&
+  //                     response.result[2][0] &&
+  //                     response.result[2][0].finance_levelstd;
+  //                 }
+
+  //                 if (
+  //                   item.approvar_level_name == "IT HEAD 2" &&
+  //                   item.approver_id == this.authInfo.userInfo.value.id &&
+  //                   item.iscurrent
+  //                 ) {
+  //                   this.isApproverItHead = true;
+  //                   this.finance_levelstd =
+  //                     response.result[2] &&
+  //                     response.result[2][0] &&
+  //                     response.result[2][0].finance_levelstd;
+  //                 }
+
+  //                 if (
+  //                   item.approvar_level_name == "COST ADMIN 1" &&
+  //                   item.approver_id == this.authInfo.userInfo.value.id &&
+  //                   !item.iscurrent
+  //                 )
+  //                   costAdminId = item.approver_id;
+
+  //                 if (
+  //                   item.approvar_level_name == "IT HEAD 3" &&
+  //                   item.approver_id == this.authInfo.userInfo.value.id &&
+  //                   item.approver_id == costAdminId &&
+  //                   item.iscurrent &&
+  //                   this.viewType == 1
+  //                 ) {
+  //                   // this.getDropdownData('vendor');
+  //                   this.isItHead = true;
+  //                   this.costAdminGLCode =
+  //                     response.result[2] &&
+  //                     response.result[2][0] &&
+  //                     response.result[2][0].gl_code;
+  //                   // this.costAdminVendorCode=response.result[2] && response.result[2][0] && response.result[2][0].vendor_id && response.result[2][0].vendor_id.toString();
+  //                   this.project =
+  //                     response.result[2] &&
+  //                     response.result[2][0] &&
+  //                     response.result[2][0].project;
+  //                 }
+
+  //                 if (item.iscurrent) {
+  //                   this.currentArrow = index;
+  //                   if (index > 1)
+  //                     this.currentArrowStatus = `${item.approval_status_name} by ${item.approvar_level_name}`;
+  //                 }
+  //                 if (this.userRole == "CFO" || this.userRole == "GCFO")
+  //                   obj["expensive"] = obj["expensive"] ? true : false;
+  //                 if (
+  //                   this.userRole == "IT HEAD 1" ||
+  //                   this.userRole == "IT HEAD 2"
+  //                 ) {
+  //                   obj["replacement"] = obj["replacement"] ? true : false;
+  //                   this.isMarked.push(!obj["replacement"]);
+  //                 }
+
+  //                 this.approverTableData.push(obj);
+  //               });
+  //             }
+
+  //             // if(this.isCurrentcostAdmin)
+  //             //   this.getDropdownData('vendor')
+
+  //             // if(response && response.result && response.result[2] && response.result[2][0] &&response.result[2][0].category_name && response.result[2][0].category_name == 'New Recruit'){
+  //             //   this.showEmployeesField = true;
+  //             //   this.employeeNames = response.result[2][0].description;
+  //             // }
+
+  //             if (this.isApproverItHead) {
+  //               this.userDefaultCompanyId =
+  //                 response.result[2] &&
+  //                 response.result[2][0] &&
+  //                 response.result[2][0].company &&
+  //                 response.result[2][0].company.toString();
+  //               // this.finance_levelstd = response.result[2] && response.result[2][0] && response.result[2][0].finance_levelstd
+  //             }
+  //             if (this.isApproverIt1Head) {
+  //               this.finance_levelstd =
+  //                 response.result[2] &&
+  //                 response.result[2][0] &&
+  //                 response.result[2][0].finance_levelstd;
+  //             }
+
+  //             this.apiData = response.result[0];
+  //             this.reasonOfRequest =
+  //               response.result[2] &&
+  //               response.result[2][0] &&
+  //               response.result[2][0].remark;
+  //             this.category_name =
+  //               response.result[2] &&
+  //               response.result[2][0] &&
+  //               response.result[2][0].category_name;
+  //             this.level =
+  //               response.result[2] &&
+  //               response.result[2][0] &&
+  //               response.result[2][0].level;
+  //             this.finance_level =
+  //               response.result[2] &&
+  //               response.result[2][0] &&
+  //               response.result[2][0].finance_level;
+
+  //             this.project =
+  //               response.result[2] &&
+  //               response.result[2][0] &&
+  //               response.result[2][0].project;
+
+  //             if (
+  //               response.result[2] &&
+  //               response.result[2][0] &&
+  //               response.result[2][0].filepath
+  //             ) {
+  //               this.candidateAttachments = [];
+  //               this.attachmentFiles = [];
+
+  //               let attachments =
+  //                 response.result[2] &&
+  //                 response.result[2][0].filepath &&
+  //                 response.result[2][0].filepath.split(",");
+
+  //               if (attachments && attachments.length) {
+  //                 this.candidateAttachments = _.map(attachments, (image) => {
+  //                   let type = image
+  //                     .split(".")
+  //                     [image.split(".").length - 1].toLowerCase();
+  //                   return this.sanitizer.bypassSecurityTrustResourceUrl(
+  //                     type != "doc" && type != "docx"
+  //                       ? environment.apiUrl + image
+  //                       : "https://view.officeapps.live.com/op/embed.aspx?src=" +
+  //                           environment.apiUrl +
+  //                           image
+  //                   );
+  //                 });
+
+  //                 _.each(attachments, (image) => {
+  //                   let obj = {};
+  //                   let type = image
+  //                     .split(".")
+  //                     [image.split(".").length - 1].toLowerCase();
+  //                   obj["type"] = type;
+  //                   obj["name"] = image;
+  //                   obj["blob"] = this.sanitizer.bypassSecurityTrustResourceUrl(
+  //                     type != "doc" && type != "docx"
+  //                       ? environment.apiUrl + image
+  //                       : "https://view.officeapps.live.com/op/embed.aspx?src=" +
+  //                           environment.apiUrl +
+  //                           image
+  //                   );
+  //                   this.attachmentFiles.push(obj);
+  //                 });
+  //               }
+  //             }
+
+  //             this.arrowData = [];
+  //             let initObj = { levelname: "Raised", approver: "" };
+  //             this.arrowData.push(initObj);
+
+  //             _.each(response.result[1], (item) => {
+  //               let obj = {};
+  //               obj["level"] = item.approvar_level_id;
+  //               obj["levelname"] = item.approvar_level_name;
+  //               let str1 = item.approver_name;
+  //               let str2 = item.approval_status_name
+  //                 ? item.approval_status_name
+  //                 : "Pending";
+  //               obj["approver"] = str1.concat("(", str2, ")");
+  //               this.arrowData.push(obj);
+
+  //               if (
+  //                 item.approver_id == this.authInfo.userInfo.value.id &&
+  //                 this.reviewCompleted &&
+  //                 !this.isUserApproval
+  //               ) {
+  //                 if (this.viewType == 1)
+  //                   this.standardReason = item.remark
+  //                     ? item.remark
+  //                     : this.standardReason;
+  //                 else
+  //                   this.stationaryReasonOfRequest = item.remark
+  //                     ? item.remark
+  //                     : this.stationaryReasonOfRequest;
+  //               }
+  //             });
+
+  //             if (
+  //               response.result[2] &&
+  //               response.result[2][0] &&
+  //               response.result[2][0].vendor_id
+  //             ) {
+  //               this.VendorHeaderCode =
+  //                 response.result[2][0].vendor_id &&
+  //                 response.result[2][0].vendor_id.toString();
+  //             }
+
+           
+
+  //             this.approver = this.arrowData[0].approver;
+
+  //             if (this.viewType == 1) {
+  //               this.standardForm = true;
+  //               if (
+  //                 response.result[1] &&
+  //                 response.result[1][1] &&
+  //                 response.result[1][1].approvar_level_name == "IT HEAD 1" &&
+  //                 response.result[1][1].approval_status_name == "Pending"
+  //               ) {
+  //                 this.disablesFinanceLevel = true;
+  //                 // if(response.result[2][0].category_name=='New Recruit')
+  //                 // this.financeLevelNonMandatory=true;
+  //               } else {
+  //                 this.disablesFinanceLevel = false;
+  //               }
+  //               this.showTotalCostRow = true;
+
+  //               //this.tableHeader=["S.No.","Category","Sub Category","Value","Unit","Total Cost","Vendor"];
+  //               if (this.isUpdateVendor) {
+  //                 if (this.userRole == "CFO" || this.userRole == "GCFO") {
+  //                   this.tableHeader = [
+  //                     "S.No.",
+  //                     "Category",
+  //                     "Sub Category",
+  //                     "Value",
+  //                     "Unit",
+  //                     "Total Cost",
+  //                     "Vendor",
+  //                     "Alternate Vendor",
+  //                     "Mark Item For Price Review",
+  //                   ];
+  //                 } else if (
+  //                   this.userRole == "IT HEAD 1" ||
+  //                   this.userRole == "IT HEAD 2"
+  //                 ) {
+  //                   this.tableHeader = [
+  //                     "S.No.",
+  //                     "Category",
+  //                     "Sub Category",
+  //                     "Value",
+  //                     "Unit",
+  //                     "Total Cost",
+  //                     "Vendor",
+  //                     "Alternate Vendor",
+  //                     "Mark for Replacement",
+  //                   ];
+  //                 } else {
+  //                   this.tableHeader = [
+  //                     "S.No.",
+  //                     "Category",
+  //                     "Sub Category",
+  //                     "Value",
+  //                     "Unit",
+  //                     "Total Cost",
+  //                     "Vendor",
+  //                     "Alternate Vendor",
+  //                   ];
+  //                 }
+  //               } else {
+  //                 if (this.userRole == "CFO" || this.userRole == "GCFO") {
+  //                   this.tableHeader = [
+  //                     "S.No.",
+  //                     "Category",
+  //                     "Sub Category",
+  //                     "Value",
+  //                     "Unit",
+  //                     "Total Cost",
+  //                     "Vendor",
+  //                     "Mark Item For Price Review",
+  //                   ];
+  //                 } else if (
+  //                   this.userRole == "IT HEAD 1" ||
+  //                   this.userRole == "IT HEAD 2"
+  //                 ) {
+  //                   this.tableHeader = [
+  //                     "S.No.",
+  //                     "Category",
+  //                     "Sub Category",
+  //                     "Value",
+  //                     "Unit",
+  //                     "Total Cost",
+  //                     "Vendor",
+  //                     "Mark for Replacement",
+  //                   ];
+  //                 } else {
+  //                   this.tableHeader = [
+  //                     "S.No.",
+  //                     "Category",
+  //                     "Sub Category",
+  //                     "Value",
+  //                     "Unit",
+  //                     "Total Cost",
+  //                     "Vendor",
+  //                   ];
+  //                 }
+  //               }
+  //               this.isMarked = [];
+  //               _.each(this.apiData, (item) => {
+  //                 let obj = {};
+  //                 obj["1S.No."] = this.tableData.length + 1;
+  //                 obj["2Category"] = item.category_name;
+  //                 // obj["3Sub Category"]=item.subcategory_name;
+  //                 if (item.configuration)
+  //                   obj["3Sub Category"] = item.subcategory_name;
+  //                 else obj["33Sub Category"] = item.subcategory_name;
+  //                 // obj["4Location"]=item.location_name;
+  //                 obj["Poshow"] = item.po_required;
+  //                 obj["5Value"] = item.value;
+  //                 obj["6Unit"] = item.unit;
+                
+  //                 obj["7Total Cost"] = item.price ? item.price : 0;
+  //                 if (this.displayItemVendor) {
+  //                   let option = _.filter(this.vendorOrgOptions, (item2) => {
+  //                     return item2.id == item.subcategory_id;
+  //                   });
+  //                   let vendorarr = [];
+  //                   if (option && option.length) {
+  //                     if (option[0].vendor1) {
+  //                       let vendorobj = {};
+  //                       vendorobj["id"] = item.id;
+  //                       vendorobj["label"] = option[0].vendor1name;
+  //                       vendorobj["value"] =
+  //                         option[0].vendor1 && option[0].vendor1.toString();
+  //                       vendorarr.push(vendorobj);
+  //                     }
+  //                     if (option[0].vendor2) {
+  //                       let vendorobj = {};
+  //                       vendorobj["id"] = item.id;
+  //                       vendorobj["label"] = option[0].vendor2name;
+  //                       vendorobj["value"] =
+  //                         option[0].vendor2 && option[0].vendor2.toString();
+  //                       vendorarr.push(vendorobj);
+  //                     }
+  //                     if (option[0].vendor3) {
+  //                       let vendorobj = {};
+  //                       vendorobj["id"] = item.id;
+  //                       vendorobj["label"] = option[0].vendor3name;
+  //                       vendorobj["value"] =
+  //                         option[0].vendor3 && option[0].vendor3.toString();
+  //                       vendorarr.push(vendorobj);
+  //                     }
+
+  //                     this.vendorOptions.push(vendorarr);
+
+  //                     if (this.vendorOptions && this.vendorOptions.length) {
+  //                       _.each(this.vendorOptions, (itemVen) => {
+  //                         if (itemVen && itemVen.length) {
+  //                           _.each(itemVen, (itemdata) => {
+  //                             if (
+  //                               this.vendorHeaderList &&
+  //                               this.vendorHeaderList.length
+  //                             ) {
+  //                               let itemobj = _.findWhere(
+  //                                 this.vendorHeaderList,
+  //                                 { value: itemdata.value }
+  //                               );
+  //                               if (_.isEmpty(itemobj)) {
+  //                                 this.vendorHeaderList.push(itemdata);
+  //                               }
+  //                             } else {
+  //                               this.vendorHeaderList.push(itemdata);
+  //                             }
+  //                           });
+  //                         }
+  //                       });
+  //                     }
+  //                   } else {
+  //                     this.vendorOptions.push(vendorarr);
+  //                   }
+
+  //                   obj["8Vendor"] = item.vendor && item.vendor.toString();
+  //                 } else {
+  //                   if (
+  //                     this.userRole == "IT HEAD 1" ||
+  //                     this.userRole == "IT HEAD 2"
+  //                   ) {
+  //                     let option = _.filter(this.vendorOrgOptions, (item2) => {
+  //                       return item2.id == item.subcategory_id;
+  //                     });
+  //                     let vendorarr = [];
+  //                     if (option && option.length) {
+  //                       if (option[0].vendor1) {
+  //                         let vendorobj = {};
+  //                         vendorobj["id"] = item.id;
+  //                         vendorobj["label"] = option[0].vendor1name;
+  //                         vendorobj["value"] =
+  //                           option[0].vendor1 && option[0].vendor1.toString();
+  //                         vendorarr.push(vendorobj);
+  //                       }
+  //                       if (option[0].vendor2) {
+  //                         let vendorobj = {};
+  //                         vendorobj["id"] = item.id;
+  //                         vendorobj["label"] = option[0].vendor2name;
+  //                         vendorobj["value"] =
+  //                           option[0].vendor2 && option[0].vendor2.toString();
+  //                         vendorarr.push(vendorobj);
+  //                       }
+  //                       if (option[0].vendor3) {
+  //                         let vendorobj = {};
+  //                         vendorobj["id"] = item.id;
+  //                         vendorobj["label"] = option[0].vendor3name;
+  //                         vendorobj["value"] =
+  //                           option[0].vendor3 && option[0].vendor3.toString();
+  //                         vendorarr.push(vendorobj);
+  //                       }
+
+  //                       this.vendorOptions.push(vendorarr);
+
+  //                       if (this.vendorOptions && this.vendorOptions.length) {
+  //                         _.each(this.vendorOptions, (itemVen) => {
+  //                           if (itemVen && itemVen.length) {
+  //                             _.each(itemVen, (itemdata) => {
+  //                               if (
+  //                                 this.vendorHeaderList &&
+  //                                 this.vendorHeaderList.length
+  //                               ) {
+  //                                 let itemobj = _.findWhere(
+  //                                   this.vendorHeaderList,
+  //                                   { value: itemdata.value }
+  //                                 );
+  //                                 if (_.isEmpty(itemobj)) {
+  //                                   this.vendorHeaderList.push(itemdata);
+  //                                 }
+  //                               } else {
+  //                                 this.vendorHeaderList.push(itemdata);
+  //                               }
+  //                             });
+  //                           }
+  //                         });
+  //                       }
+  //                     } else {
+  //                       this.vendorOptions.push(vendorarr);
+  //                     }
+
+  //                     obj["9Vendor"] = item.vendor.toString();
+  //                   } else {
+  //                     obj["9Vendor"] = item.vendor_name;
+  //                   }
+  //                 }
+
+  //                 if (this.isUpdateVendor) {
+  //                   let option = _.filter(this.vendorOrgOptions, (item2) => {
+  //                     return item2.id == item.subcategory_id;
+  //                   });
+  //                   let vendorarr = [];
+  //                   if (option && option.length) {
+  //                     if (option[0].vendor1) {
+  //                       let vendorobj = {};
+  //                       vendorobj["id"] = item.id;
+  //                       vendorobj["label"] = option[0].vendor1name;
+  //                       vendorobj["value"] =
+  //                         option[0].vendor1 && option[0].vendor1.toString();
+  //                       vendorarr.push(vendorobj);
+  //                     }
+  //                     if (option[0].vendor2) {
+  //                       let vendorobj = {};
+  //                       vendorobj["id"] = item.id;
+  //                       vendorobj["label"] = option[0].vendor2name;
+  //                       vendorobj["value"] =
+  //                         option[0].vendor2 && option[0].vendor2.toString();
+  //                       vendorarr.push(vendorobj);
+  //                     }
+  //                     if (option[0].vendor3) {
+  //                       let vendorobj = {};
+  //                       vendorobj["id"] = item.id;
+  //                       vendorobj["label"] = option[0].vendor3name;
+  //                       vendorobj["value"] =
+  //                         option[0].vendor3 && option[0].vendor3.toString();
+  //                       vendorarr.push(vendorobj);
+  //                     }
+
+  //                     this.vendorOptions.push(vendorarr);
+
+  //                     if (this.vendorOptions && this.vendorOptions.length) {
+  //                       _.each(this.vendorOptions, (itemVen) => {
+  //                         if (itemVen && itemVen.length) {
+  //                           _.each(itemVen, (itemdata) => {
+  //                             if (
+  //                               this.vendorHeaderList &&
+  //                               this.vendorHeaderList.length
+  //                             ) {
+  //                               let itemobj = _.findWhere(
+  //                                 this.vendorHeaderList,
+  //                                 { value: itemdata.value }
+  //                               );
+  //                               if (_.isEmpty(itemobj)) {
+  //                                 this.vendorHeaderList.push(itemdata);
+  //                               }
+  //                             } else {
+  //                               this.vendorHeaderList.push(itemdata);
+  //                             }
+  //                           });
+  //                         }
+  //                       });
+  //                     }
+  //                   } else {
+  //                     this.vendorOptions.push(vendorarr);
+  //                   }
+
+  //                   obj["9WVendor"] = item.vendor && item.vendor.toString();
+  //                 }
+
+  //                 if (this.userRole == "CFO" || this.userRole == "GCFO")
+  //                   obj["expensive"] = obj["expensive"] ? true : false;
+  //                 if (
+  //                   this.userRole == "IT HEAD 1" ||
+  //                   this.userRole == "IT HEAD 2"
+  //                 ) {
+  //                   obj["replacement"] = obj["replacement"] ? true : false;
+  //                   this.isMarked.push(!obj["replacement"]);
+  //                 }
+  //                 obj["id"] = item.id || null;
+
+  //                 this.tableData.push(obj);
+                
+  //                 // let obj2={configuration:item.configuration};
+  //                 // this.apiData.push(obj2);
+  //               });
+  //               this.raisedTableData = this.tableData;
+  //               this.totalValue = this.tableData.reduce(
+  //                 (s, f) => s + f["7Total Cost"],
+  //                 0
+  //               );
+  //               // this.ngxService.stop();
+  //               if (this.displayItemVendor) {
+  //                 // if(this.vendorOptions && this.vendorOptions.length){
+  //                 //   _.each(this.vendorOptions,item=>{
+  //                 //     if(item && item.length){
+  //                 //       _.each(item,itemdata=>{
+  //                 //         if(this.vendorHeaderList && this.vendorHeaderList.length){
+  //                 //           let itemobj=_.findWhere(this.vendorHeaderList,{value:itemdata.value});
+  //                 //           if(_.isEmpty(itemobj)){
+  //                 //             this.vendorHeaderList.push(itemdata);
+  //                 //           }
+  //                 //         }
+  //                 //         else{
+  //                 //           this.vendorHeaderList.push(itemdata);
+  //                 //         }
+  //                 //       });
+  //                 //     }
+  //                 //   });
+  //                 // }
+  //               }
+  //             } else {
+  //               this.nonStandardForm = true;
+  //               let catId =
+  //                 response.result[2] &&
+  //                 response.result[2][0] &&
+  //                 response.result[2][0].category_id;
+  //               this.showTotalCostRow = false;
+  //               this.description =
+  //                 response.result[2] &&
+  //                 response.result[2][0] &&
+  //                 response.result[2][0].description;
+
+  //               if (
+  //                 response.result[2][0].category_name &&
+  //                 response.result[2][0].category_name == "Infra"
+  //               ) {
+  //                 this.isInfraSubCatVendor = true;
+  //               } else {
+  //                 this.isInfraSubCatVendor = false;
+  //               }
+
+  //               if (
+  //                 response.result[2][0].category_name == "New Recruit" ||
+  //                 response.result[2][0].category_name == "Infra" ||
+  //                 response.result[2][0].category_name == "Device" ||
+  //                 response.result[2][0].category_name == "License" ||
+  //                 response.result[2][0].category_name == "Consummables"
+  //               ) {
+  //                 // this.stationarySubCategory=true;
+  //                 if (
+  //                   response.result[1] &&
+  //                   response.result[1][0] &&
+  //                   response.result[1][0].approvar_level_name ==
+  //                     "COST ADMIN 1" &&
+  //                   response.result[1][0].approval_status_name == "Pending" &&
+  //                   response.result[2][0].category_name != "Consummables"
+  //                 ) {
+  //                   this.showLevel = true;
+  //                   this.showFinanceLevel = true;
+
+  //                   // if(response.result[2][0].category_name=='New Recruit')
+  //                   // this.financeLevelNonMandatory=true;
+  //                 } else if (
+  //                   response.result[1] &&
+  //                   response.result[1][1] &&
+  //                   response.result[1][1].approvar_level_name ==
+  //                     "COST ADMIN 2" &&
+  //                   response.result[1][1].approval_status_name == "Pending" &&
+  //                   response.result[2][0].category_name != "Consummables"
+  //                 ) {
+  //                   this.showLevel = true;
+  //                   this.showFinanceLevel = true;
+  //                   this.pendingCostAdmin2 = true;
+
+  //                   // if(response.result[2][0].category_name=='New Recruit')
+  //                   // this.financeLevelNonMandatory=true;
+  //                 } else {
+  //                   this.disablesFinanceLevel = true;
+  //                   this.showLevel = true;
+  //                   this.showFinanceLevel = true;
+  //                 }
+
+  //                 // response.result[2][0].category_name=='Infra' ? this.showProjectField = true : null;
+
+  //                 if (
+  //                   response.result[2][0] &&
+  //                   response.result[2][0].category_name == "Infra"
+  //                 ) {
+  //                   this.showProjectField = true;
+  //                 }
+
+  //                 if (response.result[1].length == 1) {
+  //                   if (
+  //                     response.result[1][0].approvar_level_name ==
+  //                       "COST ADMIN 1" &&
+  //                     response.result[1][0].approval_status_name == "Pending"
+  //                   ) {
+  //                     this.displayItemVendor = true;
+  //                     if (this.showProjectField) {
+  //                       this.disableInfraProject = false;
+  //                     }
+  //                     this.pendingStationary = true;
+  //                     this.stationaryApiData = [];
+  //                     this.stationaryTableData = [];
+  //                     switch (response.result[2][0].category_name) {
+  //                       case "Device": {
+  //                         this.getMasterData("sub_category", catId);
+  //                         break;
+  //                       }
+  //                       case "License": {
+  //                         this.getMasterData("sub_category", catId);
+  //                         break;
+  //                       }
+  //                       case "New Recruit": {
+  //                         this.getMasterData("sub_category", "New Recruit");
+  //                         break;
+  //                       }
+  //                       case "Infra": {
+  //                         this.getMasterData("infra");
+  //                         break;
+  //                       }
+  //                       // case 'Consummables' : {
+  //                       //   this.getMasterData('stationary');
+  //                       //   break;
+  //                       // }
+  //                     }
+  //                   }
+  //                 } else {
+  //                   // approverTableData
+  //                   this.pendingStationary = true;
+
+  //                   if (
+  //                     response.result[1] &&
+  //                     response.result[1][1] &&
+  //                     response.result[1][1].approvar_level_name ==
+  //                       "COST ADMIN 2" &&
+  //                     response.result[1][1].approval_status_name == "Pending"
+  //                   ) {
+  //                     this.displayItemVendor = true;
+  //                     if (this.showProjectField) {
+  //                       this.disableInfraProject = false;
+  //                     }
+  //                     this.pendingStationary = true;
+  //                     this.stationaryApiData = [];
+  //                     this.stationaryTableData = [];
+  //                     switch (response.result[2][0].category_name) {
+  //                       case "Device": {
+  //                         this.getMasterData("sub_category", catId);
+  //                         break;
+  //                       }
+  //                       case "License": {
+  //                         this.getMasterData("sub_category", catId);
+  //                         break;
+  //                       }
+  //                       case "New Recruit": {
+  //                         this.getMasterData("sub_category", "New Recruit");
+  //                         break;
+  //                       }
+  //                       case "Infra": {
+  //                         this.getMasterData("infra");
+  //                         break;
+  //                       }
+  //                       // case 'Consummables' : {
+  //                       //   this.getMasterData('stationary');
+  //                       //   break;
+  //                       // }
+  //                     }
+  //                   }
+
+  //                   if (response.result[0].length) {
+  //                     this.stationaryApproved = true;
+
+  //                     if (
+  //                       response.result[1] &&
+  //                       response.result[1][1] &&
+  //                       response.result[1][1].approvar_level_name ==
+  //                         "COST ADMIN 2" &&
+  //                       response.result[1][1].approval_status_name == "Pending"
+  //                     ) {
+  //                       this.costAdmin2Approval = true;
+  //                       // this.stationaryApproved=false;
+  //                       if (this.displayItemVendor) {
+  //                         // this.stationaryTableHeader=["S.No.","Name","Value","Unit","Cost per unit","Total Cost","Remarks","Vendor"];
+
+  //                         if (
+  //                           this.userRole == "CFO" ||
+  //                           this.userRole == "GCFO"
+  //                         ) {
+  //                           this.stationaryTableHeader = [
+  //                             "S.No.",
+  //                             "Name",
+  //                             "Value",
+  //                             "Unit",
+  //                             "Cost per unit",
+  //                             "Total Cost",
+  //                             "Remarks",
+  //                             "Vendor",
+  //                             "Mark Item For Price Review",
+  //                           ];
+  //                         } else if (
+  //                           this.userRole == "IT HEAD 1" ||
+  //                           this.userRole == "IT HEAD 2"
+  //                         ) {
+  //                           this.stationaryTableHeader = [
+  //                             "S.No.",
+  //                             "Name",
+  //                             "Value",
+  //                             "Unit",
+  //                             "Cost per unit",
+  //                             "Total Cost",
+  //                             "Remarks",
+  //                             "Vendor",
+  //                             "Mark for Replacement",
+  //                           ];
+  //                         } else {
+  //                           this.stationaryTableHeader = [
+  //                             "S.No.",
+  //                             "Name",
+  //                             "Value",
+  //                             "Unit",
+  //                             "Cost per unit",
+  //                             "Total Cost",
+  //                             "Remarks",
+  //                             "Vendor",
+  //                           ];
+  //                         }
+  //                       } else {
+  //                         // this.stationaryTableHeader=["S.No.","Name","Value","Unit","Cost per unit","Total Cost","Remarks"];
+
+  //                         if (
+  //                           this.userRole == "CFO" ||
+  //                           this.userRole == "GCFO"
+  //                         ) {
+  //                           this.stationaryTableHeader = [
+  //                             "S.No.",
+  //                             "Name",
+  //                             "Value",
+  //                             "Unit",
+  //                             "Cost per unit",
+  //                             "Total Cost",
+  //                             "Remarks",
+  //                             "Mark Item For Price Review",
+  //                           ];
+  //                         } else if (
+  //                           this.userRole == "IT HEAD 1" ||
+  //                           this.userRole == "IT HEAD 2"
+  //                         ) {
+  //                           this.stationaryTableHeader = [
+  //                             "S.No.",
+  //                             "Name",
+  //                             "Value",
+  //                             "Unit",
+  //                             "Cost per unit",
+  //                             "Total Cost",
+  //                             "Remarks",
+  //                             "Mark for Replacement",
+  //                           ];
+  //                         } else {
+  //                           this.stationaryTableHeader = [
+  //                             "S.No.",
+  //                             "Name",
+  //                             "Value",
+  //                             "Unit",
+  //                             "Cost per unit",
+  //                             "Total Cost",
+  //                             "Remarks",
+  //                             "Delivery 1",
+  //                           ];
+  //                         }
+  //                       }
+  //                       this.isMarked = [];
+                     
+  //                       _.each(response.result[0], (item) => {
+  //                         this.alreadySelectedItems.push(
+  //                           item.subcategory_id.toString()
+  //                         );
+
+  //                         let obj3 = {};
+  //                         // console.log("optionSel iss",obj);
+  //                         obj3["1S.No."] = this.stationaryTableData.length + 1;
+  //                         // obj3["2Name"]=item.subcategory_name;
+  //                         if (item.configuration)
+  //                           obj3["2Name"] = item.subcategory_name;
+  //                         else obj3["22Name"] = item.subcategory_name;
+  //                         obj3["ShowPo1"] = item.po_required;
+
+  //                         // obj3["33Configuration"]=item.configuration;
+  //                         obj3["3Value"] = item.value;
+  //                         obj3["84Remarks"] = item.remark;
+  //                         obj3["5Unit"] = item.unit;
+  //                         obj3["6Cost Per Unit"] = item.value;
+  //                         obj3["7Total Cost"] = item.price ? item.price : 0;
+  //                         // console.log("price iss iss3",obj.price);
+
+  //                         if (this.displayItemVendor) {
+  //                           let option = [];
+  //                           if (this.isInfraSubCatVendor) {
+  //                             option = _.filter(
+  //                               this.vendorInfraOrgOptions,
+  //                               (item2) => {
+  //                                 return item2.id == item.subcategory_id;
+  //                               }
+  //                             );
+  //                           } else {
+  //                             option = _.filter(
+  //                               this.vendorOrgOptions,
+  //                               (item2) => {
+  //                                 return item2.id == item.subcategory_id;
+  //                               }
+  //                             );
+  //                           }
+  //                           let vendorarr = [];
+  //                           if (option && option.length) {
+  //                             if (option[0].vendor1) {
+  //                               let vendorobj = {};
+  //                               vendorobj["id"] = item.id;
+  //                               vendorobj["label"] = option[0].vendor1name;
+  //                               vendorobj["value"] =
+  //                                 option[0].vendor1 &&
+  //                                 option[0].vendor1.toString();
+  //                               vendorarr.push(vendorobj);
+  //                             }
+  //                             if (option[0].vendor2) {
+  //                               let vendorobj = {};
+  //                               vendorobj["id"] = item.id;
+  //                               vendorobj["label"] = option[0].vendor2name;
+  //                               vendorobj["value"] =
+  //                                 option[0].vendor2 &&
+  //                                 option[0].vendor2.toString();
+  //                               vendorarr.push(vendorobj);
+  //                             }
+  //                             if (option[0].vendor3) {
+  //                               let vendorobj = {};
+  //                               vendorobj["id"] = item.id;
+  //                               vendorobj["label"] = option[0].vendor3name;
+  //                               vendorobj["value"] =
+  //                                 option[0].vendor3 &&
+  //                                 option[0].vendor3.toString();
+  //                               vendorarr.push(vendorobj);
+  //                             }
+
+  //                             this.vendorOptions.push(vendorarr);
+
+  //                             if (
+  //                               this.vendorOptions &&
+  //                               this.vendorOptions.length
+  //                             ) {
+  //                               _.each(this.vendorOptions, (itemVen) => {
+  //                                 if (itemVen && itemVen.length) {
+  //                                   _.each(itemVen, (itemdata) => {
+  //                                     if (
+  //                                       this.vendorHeaderList &&
+  //                                       this.vendorHeaderList.length
+  //                                     ) {
+  //                                       let itemobj = _.findWhere(
+  //                                         this.vendorHeaderList,
+  //                                         { value: itemdata.value }
+  //                                       );
+  //                                       if (_.isEmpty(itemobj)) {
+  //                                         this.vendorHeaderList.push(itemdata);
+  //                                       }
+  //                                     } else {
+  //                                       this.vendorHeaderList.push(itemdata);
+  //                                     }
+  //                                   });
+  //                                 }
+  //                               });
+  //                             }
+  //                           } else {
+  //                             this.vendorOptions.push(vendorarr);
+  //                           }
+
+  //                           obj3["8Vendor"] =
+  //                             item.vendor && item.vendor.toString();
+  //                         }
+
+  //                         // if(this.displayItemVendor)
+  //                         // obj3["8Vendor"]="1";
+
+  //                         obj3["id"] = item.id || null;
+  //                         if (this.userRole == "CFO" || this.userRole == "GCFO")
+  //                           obj3["expensive"] = obj3["expensive"]
+  //                             ? true
+  //                             : false;
+  //                         if (
+  //                           this.userRole == "IT HEAD 1" ||
+  //                           this.userRole == "IT HEAD 2"
+  //                         ) {
+  //                           obj3["replacement"] = obj3["replacement"]
+  //                             ? true
+  //                             : false;
+  //                           this.isMarked.push(!obj3["replacement"]);
+  //                         }
+  //                         this.stationaryTableData.push(obj3);
+  //                         this.stationaryTotalValue =
+  //                           this.stationaryTableData.reduce(
+  //                             (s, f) =>
+  //                               parseFloat(s) + parseFloat(f["7Total Cost"]),
+  //                             0
+  //                           );
+
+  //                         let obj2 = {
+  //                           id: item.id,
+  //                           subcategory: item.subcategory_id.toString(),
+  //                           value: item.value,
+  //                           unit: item.unit,
+  //                           remarks: item.remark,
+  //                           configuration: item.configuration,
+  //                           vendor: item.vendor,
+  //                           po_required: item.po_required,
+  //                           asset_tracking_required : item.asset_tracking_required
+  //                         };
+                        
+  //                         this.stationaryApiData.push(obj2);
+  //                       });
+  //                       //   console.log("already iss",this.alreadySelectedItems);
+  //                       //   this.optionsAvailable.subscribe(val => {
+  //                       //     console.log("vall iss",val);
+
+  //                       //     if (val) {
+  //                       //       this.onItemSelection(this.alreadySelectedItems);
+  //                       //     }
+  //                       // });
+  //                     } else {
+  //                       if (this.isUpdateVendor) {
+  //                         // this.stationaryTableHeader=["S.No.","Name","Unit","Cost per unit","Total Cost","Remarks","Vendor","Alternate Vendor"];
+
+  //                         if (
+  //                           this.userRole == "CFO" ||
+  //                           this.userRole == "GCFO"
+  //                         ) {
+  //                           this.stationaryTableHeader = [
+  //                             "S.No.",
+  //                             "Name",
+  //                             "Unit",
+  //                             "Cost per unit",
+  //                             "Total Cost",
+  //                             "Remarks",
+  //                             "Vendor",
+  //                             "Alternate Vendor",
+  //                             "Mark Item For Price Review",
+  //                           ];
+  //                         } else if (
+  //                           this.userRole == "IT HEAD 1" ||
+  //                           this.userRole == "IT HEAD 2"
+  //                         ) {
+  //                           this.stationaryTableHeader = [
+  //                             "S.No.",
+  //                             "Name",
+  //                             "Unit",
+  //                             "Cost per unit",
+  //                             "Total Cost",
+  //                             "Remarks",
+  //                             "Alternate Vendor",
+  //                             "Mark for Replacement",
+  //                           ];
+  //                         } else {
+  //                           this.stationaryTableHeader = [
+  //                             "S.No.",
+  //                             "Name",
+  //                             "Unit",
+  //                             "Cost per unit",
+  //                             "Total Cost",
+  //                             "Remarks",
+  //                             "Vendor",
+  //                             "Alternate Vendor",
+  //                           ];
+  //                         }
+  //                       } else {
+  //                         // this.stationaryTableHeader=["S.No.","Name","Unit","Cost per unit","Total Cost","Remarks","Vendor"];
+
+  //                         if (
+  //                           this.userRole == "CFO" ||
+  //                           this.userRole == "GCFO"
+  //                         ) {
+  //                           this.stationaryTableHeader = [
+  //                             "S.No.",
+  //                             "Name",
+  //                             "Unit",
+  //                             "Cost per unit",
+  //                             "Total Cost",
+  //                             "Remarks",
+  //                             "Vendor",
+  //                             "Mark Item For Price Review",
+  //                           ];
+  //                         } else if (
+  //                           this.userRole == "IT HEAD 1" ||
+  //                           this.userRole == "IT HEAD 2"
+  //                         ) {
+  //                           this.stationaryTableHeader = [
+  //                             "S.No.",
+  //                             "Name",
+  //                             "Unit",
+  //                             "Cost per unit",
+  //                             "Total Cost",
+  //                             "Remarks",
+  //                             "Vendor",
+  //                             "Mark for Replacement",
+  //                           ];
+  //                         } else {
+  //                           this.stationaryTableHeader = [
+  //                             "S.No.",
+  //                             "Name",
+  //                             "Unit",
+  //                             "Cost per unit",
+  //                             "Total Cost",
+  //                             "Remarks",
+  //                             "Vendor",
+  //                             "Alternate Vendor",
+  //                             "Issued From Stock",
+  //                             "Remarks",
+  //                             "Actual Cost"
+  //                           ];
+  //                         }
+  //                       }
+  //                       // this.isMarked = [];
+  //                       _.each(response.result[0], (item, index) => {
+  //                         let obj = {};
+  //                         obj["1S.No."] = index + 1;
+  //                         // obj["2Name"]=item.subcategory_name;
+  //                         if (item.configuration)
+  //                           obj["2Name"] = item.subcategory_name;
+  //                         else obj["22Name"] = item.subcategory_name;
+  //                         // obj["3Value"]=item.value;
+  //                         obj["ShowPo1"] = item.po_required;
+  //                         obj["subcategory_id"] = item.subcategory_id;
+  //                         obj["header_id"] = item.header_id;
+  //                         obj["84Remarks"] = item.remark;
+  //                         obj["5Unit"] = item.unit;
+  //                         obj["6Cost Per Unit"] = item.value;
+  //                         obj["7Total Cost"] = item.price ? item.price : 0;
+
+  //                         let option = [];
+  //                         if (this.isInfraSubCatVendor) {
+  //                           option = _.filter(
+  //                             this.vendorInfraOrgOptions,
+  //                             (item2) => {
+  //                               return item2.id == item.subcategory_id;
+  //                             }
+  //                           );
+  //                         } else {
+  //                           option = _.filter(
+  //                             this.vendorOrgOptions,
+  //                             (item2) => {
+  //                               return item2.id == item.subcategory_id;
+  //                             }
+  //                           );
+  //                         }
+  //                         let vendorarr = [];
+  //                         if (option && option.length) {
+  //                           if (option[0].vendor1) {
+  //                             let vendorobj = {};
+  //                             vendorobj["id"] = item.id;
+  //                             vendorobj["label"] = option[0].vendor1name;
+  //                             vendorobj["value"] =
+  //                               option[0].vendor1 &&
+  //                               option[0].vendor1.toString();
+  //                             vendorarr.push(vendorobj);
+  //                           }
+  //                           if (option[0].vendor2) {
+  //                             let vendorobj = {};
+  //                             vendorobj["id"] = item.id;
+  //                             vendorobj["label"] = option[0].vendor2name;
+  //                             vendorobj["value"] =
+  //                               option[0].vendor2 &&
+  //                               option[0].vendor2.toString();
+  //                             vendorarr.push(vendorobj);
+  //                           }
+  //                           if (option[0].vendor3) {
+  //                             let vendorobj = {};
+  //                             vendorobj["id"] = item.id;
+  //                             vendorobj["label"] = option[0].vendor3name;
+  //                             vendorobj["value"] =
+  //                               option[0].vendor3 &&
+  //                               option[0].vendor3.toString();
+  //                             vendorarr.push(vendorobj);
+  //                           }
+
+  //                           this.vendorOptions.push(vendorarr);
+  //                           // this.isMarked = [];
+
+  //                           if (
+  //                             this.vendorOptions &&
+  //                             this.vendorOptions.length
+  //                           ) {
+  //                             _.each(this.vendorOptions, (itemVen) => {
+  //                               if (itemVen && itemVen.length) {
+  //                                 _.each(itemVen, (itemdata) => {
+  //                                   if (
+  //                                     this.vendorHeaderList &&
+  //                                     this.vendorHeaderList.length
+  //                                   ) {
+  //                                     let itemobj = _.findWhere(
+  //                                       this.vendorHeaderList,
+  //                                       { value: itemdata.value }
+  //                                     );
+  //                                     if (_.isEmpty(itemobj)) {
+  //                                       this.vendorHeaderList.push(itemdata);
+  //                                     }
+  //                                   } else {
+  //                                     this.vendorHeaderList.push(itemdata);
+  //                                   }
+  //                                 });
+  //                               }
+  //                             });
+  //                           }
+  //                         } else {
+  //                           this.vendorOptions.push(vendorarr);
+  //                         }
+                       
+  //                         if (this.userRole == "IT HEAD 1" || this.userRole == "IT HEAD 2") {
+  //                         obj["9Vendor"] =
+  //                           item.vendor && item.vendor.toString();
+  //                         } else {
+  //                           obj["9Vendor"] =
+  //                           item.vendor_name && item.vendor_name.toString();
+  //                         }
+  //                         if (this.isUpdateVendor) {
+  //                           let option = [];
+  //                           if (this.isInfraSubCatVendor) {
+  //                             option = _.filter(
+  //                               this.vendorInfraOrgOptions,
+  //                               (item2) => {
+  //                                 return item2.id == item.subcategory_id;
+  //                               }
+  //                             );
+  //                           } else {
+  //                             option = _.filter(
+  //                               this.vendorOrgOptions,
+  //                               (item2) => {
+  //                                 return item2.id == item.subcategory_id;
+  //                               }
+  //                             );
+  //                           }
+  //                           let vendorarr = [];
+  //                           if (option && option.length) {
+  //                             if (option[0].vendor1) {
+  //                               let vendorobj = {};
+  //                               vendorobj["id"] = item.id;
+  //                               vendorobj["label"] = option[0].vendor1name;
+  //                               vendorobj["value"] =
+  //                                 option[0].vendor1 &&
+  //                                 option[0].vendor1.toString();
+  //                               vendorarr.push(vendorobj);
+  //                             }
+  //                             if (option[0].vendor2) {
+  //                               let vendorobj = {};
+  //                               vendorobj["id"] = item.id;
+  //                               vendorobj["label"] = option[0].vendor2name;
+  //                               vendorobj["value"] =
+  //                                 option[0].vendor2 &&
+  //                                 option[0].vendor2.toString();
+  //                               vendorarr.push(vendorobj);
+  //                             }
+  //                             if (option[0].vendor3) {
+  //                               let vendorobj = {};
+  //                               vendorobj["id"] = item.id;
+  //                               vendorobj["label"] = option[0].vendor3name;
+  //                               vendorobj["value"] =
+  //                                 option[0].vendor3 &&
+  //                                 option[0].vendor3.toString();
+  //                               vendorarr.push(vendorobj);
+  //                             }
+
+  //                             this.vendorOptions.push(vendorarr);
+  //                             // this.isMarked = [];
+
+  //                             if (
+  //                               this.vendorOptions &&
+  //                               this.vendorOptions.length
+  //                             ) {
+  //                               _.each(this.vendorOptions, (itemVen) => {
+  //                                 if (itemVen && itemVen.length) {
+  //                                   _.each(itemVen, (itemdata) => {
+  //                                     if (
+  //                                       this.vendorHeaderList &&
+  //                                       this.vendorHeaderList.length
+  //                                     ) {
+  //                                       let itemobj = _.findWhere(
+  //                                         this.vendorHeaderList,
+  //                                         { value: itemdata.value }
+  //                                       );
+  //                                       if (_.isEmpty(itemobj)) {
+  //                                         this.vendorHeaderList.push(itemdata);
+  //                                       }
+  //                                     } else {
+  //                                       this.vendorHeaderList.push(itemdata);
+  //                                     }
+  //                                   });
+  //                                 }
+  //                               });
+  //                             }
+  //                           } else {
+  //                             this.vendorOptions.push(vendorarr);
+  //                           }
+
+  //                           obj["9WVendor"] =
+  //                             item.vendor && item.vendor.toString();
+  //                         }
+  //                         obj["id"] = item.id || null;
+
+  //                         if (this.userRole == "CFO" || this.userRole == "GCFO")
+  //                           obj["expensive"] = obj["expensive"] ? true : false;
+
+  //                         if (
+  //                           this.userRole == "IT HEAD 1" ||
+  //                           this.userRole == "IT HEAD 2"
+  //                         ) {
+  //                           obj["replacement"] = obj["replacement"]
+  //                             ? true
+  //                             : false;
+  //                           this.isMarked.push(!obj["replacement"]);
+  //                         }
+  //                         this.stationaryTableData.push(obj);
+
+  //                         let obj2 = {
+  //                           configuration: item.configuration,
+  //                           id: item.id,
+  //                           vendor: item.vendor,
+  //                         };
+
+  //                         this.stationaryApiData.push(obj2);
+  //                       });
+
+  //                       this.stationaryTotalValue =
+  //                         this.stationaryTableData.reduce(
+  //                           (s, f) =>
+  //                             parseFloat(s) + parseFloat(f["7Total Cost"]),
+  //                           0
+  //                         );
+  //                     }
+  //                   }
+
+  //                   if (response.result[1].length) {
+  //                     this.stationaryApprovedAttachments = [];
+  //                     this.attachmentFilesStationary = [];
+
+  //                     let filepaths = "";
+  //                     if (
+  //                       response.result[1] &&
+  //                       response.result[1][0] &&
+  //                       response.result[1][0].filepath
+  //                     ) {
+  //                       filepaths = response.result[1][0].filepath;
+  //                     }
+  //                     if (
+  //                       response.result[1] &&
+  //                       response.result[1][1] &&
+  //                       response.result[1][1].filepath
+  //                     ) {
+  //                       if (filepaths)
+  //                         filepaths =
+  //                           filepaths + "," + response.result[1][1].filepath;
+  //                       else filepaths = response.result[1][1].filepath;
+  //                     }
+
+  //                     let attachments = filepaths && filepaths.split(",");
+
+  //                     if (attachments && attachments.length) {
+  //                       this.stationaryApprovedAttachments = _.map(
+  //                         attachments,
+  //                         (image) => {
+  //                           let type = image
+  //                             .split(".")
+  //                             [image.split(".").length - 1].toLowerCase();
+  //                           return this.sanitizer.bypassSecurityTrustResourceUrl(
+  //                             type != "doc" && type != "docx"
+  //                               ? environment.apiUrl + image
+  //                               : "https://view.officeapps.live.com/op/embed.aspx?src=" +
+  //                                   environment.apiUrl +
+  //                                   image
+  //                           );
+  //                         }
+  //                       );
+
+  //                       _.each(attachments, (image) => {
+  //                         let obj = {};
+  //                         let type = image
+  //                           .split(".")
+  //                           [image.split(".").length - 1].toLowerCase();
+  //                         obj["type"] = type;
+  //                         obj["name"] = image;
+  //                         obj["blob"] =
+  //                           this.sanitizer.bypassSecurityTrustResourceUrl(
+  //                             type != "doc" && type != "docx"
+  //                               ? environment.apiUrl + image
+  //                               : "https://view.officeapps.live.com/op/embed.aspx?src=" +
+  //                                   environment.apiUrl +
+  //                                   image
+  //                           );
+  //                         this.attachmentFilesStationary.push(obj);
+  //                       });
+  //                     }
+  //                   }
+  //                 }
+  //               }
+
+  //               this.isInfraSelected = true;
+  //               this.tableHeader = [];
+  //               this.tableData = [];
+  //               this.apiData = [];
+
+  //               // this.ngxService.stop();
+  //             }
+
+  //             this.approversDataArray = response.result[1];
+  //           }
+  //           // resolve();
+  //         },
+  //         (error: any) => {
+  //           reject();
+  //         }
+  //       );
+  //   });
+  // }
   getApproveforRaisedDataById() {
     this.approverTableData = [];
     this.raisedByUserData = [];
@@ -1275,7 +2764,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                     "New Joiner Name",
                     "Company",
                     "Designation/Department",
-                    "Joining Date"
+                    "Joining Date",
+                    "Users Project",
+                    "Users WBS"
                     ]
                 
                 }
@@ -1307,6 +2798,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                  this.raisedByRecruitData.push(response.result[2][0].new_joiner_company_name);
                  this.raisedByRecruitData.push(response.result[2][0].recruit_department);
                  this.raisedByRecruitData.push(response.result[2][0].joining_date);
+                
                 
                 }
                 if ( response.result[2][0].category_name === "License" ) {
@@ -1455,6 +2947,20 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
               }
 
               this.apiData = response.result[0];
+              // After this line: this.apiData = response.result[0];
+// Add this code:
+
+// Check if actual_cost exists in the response and assign it
+if (response.result[0] && response.result[0].length > 0) {
+  // For standard form - check if any item has actual_cost
+  const itemWithActualCost = response.result[0].find(item => item.actual_cost !== undefined && item.actual_cost !== null);
+  if (itemWithActualCost) {
+    this.actualCost = itemWithActualCost.actual_cost;
+  }
+} else if (response.result[0] && response.result[0].actual_cost !== undefined) {
+  // For single item response
+  this.actualCost = response.result[0].actual_cost;
+}
               this.reasonOfRequest =
                 response.result[2] &&
                 response.result[2][0] &&
@@ -1623,6 +3129,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                       "Total Cost",
                       "Vendor",
                       "Alternate Vendor",
+                      "Issued From Stock",
+                      "Remarks",
+                      "Actual Cost",
                     ];
                   }
                 } else {
@@ -1802,7 +3311,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                       }
 
                       obj["9Vendor"] = item.vendor.toString();
-                    } else {
+                    }
+                     else {
                       obj["9Vendor"] = item.vendor_name;
                     }
                   }
@@ -1867,6 +3377,17 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                     }
 
                     obj["9WVendor"] = item.vendor && item.vendor.toString();
+
+                  this.issued_from_stock = item.issued_from_stock;
+                  obj["9XIssuedFromStock"] = item.issued_from_stock;
+                    // Line 1927 के बाद
+// obj["9XIssuedFromStock"] = item.issued_from_stock;
+
+
+
+                    obj["9YStockRemarks"] = item.stock_remarks;
+                    obj["9ZActualCost"] = item.actual_cost ;
+                    // Use number for dropdown
                   }
 
                   if (this.userRole == "CFO" || this.userRole == "GCFO")
@@ -2208,8 +3729,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                                 vendorobj["id"] = item.id;
                                 vendorobj["label"] = option[0].vendor1name;
                                 vendorobj["value"] =
-                                  option[0].vendor1 &&
-                                  option[0].vendor1.toString();
+                                  option[0].vendor1 && option[0].vendor1.toString();
                                 vendorarr.push(vendorobj);
                               }
                               if (option[0].vendor2) {
@@ -2217,8 +3737,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                                 vendorobj["id"] = item.id;
                                 vendorobj["label"] = option[0].vendor2name;
                                 vendorobj["value"] =
-                                  option[0].vendor2 &&
-                                  option[0].vendor2.toString();
+                                  option[0].vendor2 && option[0].vendor2.toString();
                                 vendorarr.push(vendorobj);
                               }
                               if (option[0].vendor3) {
@@ -2226,8 +3745,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                                 vendorobj["id"] = item.id;
                                 vendorobj["label"] = option[0].vendor3name;
                                 vendorobj["value"] =
-                                  option[0].vendor3 &&
-                                  option[0].vendor3.toString();
+                                  option[0].vendor3 && option[0].vendor3.toString();
                                 vendorarr.push(vendorobj);
                               }
 
@@ -2356,6 +3874,9 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                               "Remarks",
                               "Vendor",
                               "Alternate Vendor",
+                              "Issued From Stock",
+                              "Remarks",
+                              "Actual Cost"
                             ];
                           }
                         } else {
@@ -2499,7 +4020,8 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                           if (this.userRole == "IT HEAD 1" || this.userRole == "IT HEAD 2") {
                           obj["9Vendor"] =
                             item.vendor && item.vendor.toString();
-                          } else {
+                          } 
+                          else {
                             obj["9Vendor"] =
                             item.vendor_name && item.vendor_name.toString();
                           }
@@ -2583,8 +4105,17 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                             }
 
                             obj["9WVendor"] =
-                              item.vendor && item.vendor.toString();
+                              // item.vendor && item.vendor.toString();
+                              this.issued_from_stock = item.issued_from_stock;
+                              obj["9XIssuedFromStock"] = item.issued_from_stock;
+                              obj["9YStockRemarks"] = item.stock_remarks;
+                              obj["9ZActualCost"] = item.actual_cost;
                           }
+
+                          // if(this.isUpdateVendor){
+                          //   obj["9XIssuedFromStock"] = item.issued_from_stock;
+                          //   obj["9YStockRemarks"] = item.stock_remarks;
+                          // }
                           obj["id"] = item.id || null;
 
                           if (this.userRole == "CFO" || this.userRole == "GCFO")
@@ -2605,6 +4136,7 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                             configuration: item.configuration,
                             id: item.id,
                             vendor: item.vendor,
+                         
                           };
 
                           this.stationaryApiData.push(obj2);
@@ -2688,6 +4220,16 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
                 this.tableData = [];
                 this.apiData = [];
 
+                // Debug: Log the response data
+                console.log('API Response:', response);
+                console.log('apiData after loading:', this.apiData);
+                console.log('stationaryTableData after loading:', this.stationaryTableData);
+
+                // Patch existing data to form fields after data is loaded
+                setTimeout(() => {
+                  // this.patchExistingData();
+                }, 100);
+
                 // this.ngxService.stop();
               }
 
@@ -2701,7 +4243,6 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
         );
     });
   }
-
   stationaryOnApproveRejectClick(status) {
    
 
@@ -6018,160 +7559,726 @@ export class RaiseRequestComponent implements OnInit, AfterViewInit, OnDestroy {
     }
   }
   podate: any;
-  onUpdateVendorClick() {
-    // let updatedVendorList=_.intersection(this.updateVendorArr,this.vendorHeaderList,function(item1,item2){
-    //   return item1.vendor==item2.value
-    // });
+  // onUpdateVendorClick() {
+  //   // let updatedVendorList=_.intersection(this.updateVendorArr,this.vendorHeaderList,function(item1,item2){
+  //   //   return item1.vendor==item2.value
+  //   // });
 
-    // let updatedVendorList=this.vendorHeaderList.filter(a => this.updateVendorArr.includes(a.user)).map(a => a.id);
-    if (this.updateVendorArr && this.updateVendorArr.length) {
-      let updatedVendorList = [];
-      let updatedVendorNames = [];
+  //   // let updatedVendorList=this.vendorHeaderList.filter(a => this.updateVendorArr.includes(a.user)).map(a => a.id);
+  //   if (this.updateVendorArr && this.updateVendorArr.length) {
+  //     let updatedVendorList = [];
+  //     let updatedVendorNames = [];
 
-      _.filter(this.vendorHeaderList, (item) => {
-        _.each(this.updateVendorArr, (item2) => {
-          if (item2.vendor == item.value) {
-            updatedVendorList.push(item);
-          }
-        });
-      });
-      if (updatedVendorList && updatedVendorList.length) {
-        updatedVendorList = _.uniq(updatedVendorList, "label");
-        updatedVendorNames = _.pluck(updatedVendorList, "label");
-      }
+  //     _.filter(this.vendorHeaderList, (item) => {
+  //       _.each(this.updateVendorArr, (item2) => {
+  //         if (item2.vendor == item.value) {
+  //           updatedVendorList.push(item);
+  //         }
+  //       });
+  //     });
+  //     if (updatedVendorList && updatedVendorList.length) {
+  //       updatedVendorList = _.uniq(updatedVendorList, "label");
+  //       updatedVendorNames = _.pluck(updatedVendorList, "label");
+  //     }
 
-      let vendorNames = "";
-      if (updatedVendorNames && updatedVendorNames.length) {
-        vendorNames = updatedVendorNames.toString();
-      }
+  //     let vendorNames = "";
+  //     if (updatedVendorNames && updatedVendorNames.length) {
+  //       vendorNames = updatedVendorNames.toString();
+  //     }
 
-      this.sweetAlert
-        .confirm(
-          `${vendorNames} ${
-            updatedVendorNames &&
-            updatedVendorNames.length &&
-            updatedVendorNames.length > 1
-              ? "vendors"
-              : "vendor"
-          } will receive email containing Order details.Are you sure you want to update vendor?`
-        )
-        .then((value) => {
-          this.apihitting = true;
-          return new Promise((resolve, reject) => {
-            this.globalService
-              .postRequest("procurement/update-multiple-vendor", {
-                data: this.updateVendorArr,
-                number: this.poNumber,
-                date: this.podate,
-              })
-              .subscribe(
-                (response: any) => {
-                  this.apihitting = false;
-                  if (response && response.sc == 1) {
-                    // if(vendorNames){
-                    //   this.toasterService.displayToaster('success',`${vendorNames} vendor(s) will receive email containing Order details.`,true);
-                    // }
-                    // else{
-                    //   this.toasterService.showToaster('success',`Vendor updated successfully.`);
-                    // }
-                    let status = window.btoa(this.currentTabindex.toString());
-                    this.router.navigate([
-                      `/procurement/approve-request/${status}`,
-                    ]);
-                  }
-                  // resolve();
-                },
-                (error: any) => {
-                  this.apihitting = false;
-                  reject();
-                }
-              );
-          });
-        })
-        .catch((value) => {
-          this.apihitting = false;
-        });
-    } else {
-      return this.toasterService.showToaster(
-        "error",
-        "Please choose alternate vendor to update vendor."
-      );
-    }
-  }
-  onUpdateVendorFromTableData() {
-    // Collect all data from the current table
-    let vendorData = [];
+  //     this.sweetAlert
+  //       .confirm(
+  //         `${vendorNames} ${
+  //           updatedVendorNames &&
+  //           updatedVendorNames.length &&
+  //           updatedVendorNames.length > 1
+  //             ? "vendors"
+  //             : "vendor"
+  //         } will receive email containing Order details.Are you sure you want to update vendor?`
+  //       )
+  //       .then((value) => {
+  //         this.apihitting = true;
+  //         return new Promise((resolve, reject) => {
+  //           this.globalService
+  //             .postRequest("procurement/update-multiple-vendor", {
+  //               data: this.updateVendorArr,
+  //               number: this.poNumber,
+  //               date: this.podate,
+  //             })
+  //             .subscribe(
+  //               (response: any) => {
+  //                 this.apihitting = false;
+  //                 if (response && response.sc == 1) {
+  //                   // if(vendorNames){
+  //                   //   this.toasterService.displayToaster('success',`${vendorNames} vendor(s) will receive email containing Order details.`,true);
+  //                   // }
+  //                   // else{
+  //                   //   this.toasterService.showToaster('success',`Vendor updated successfully.`);
+  //                   // }
+  //                   let status = window.btoa(this.currentTabindex.toString());
+  //                   this.router.navigate([
+  //                     `/procurement/approve-request/${status}`,
+  //                   ]);
+  //                 }
+  //                 // resolve();
+  //               },
+  //               (error: any) => {
+  //                 this.apihitting = false;
+  //                 reject();
+  //               }
+  //             );
+  //         });
+  //       })
+  //       .catch((value) => {
+  //         this.apihitting = false;
+  //       });
+  //   } else {
+  //     return this.toasterService.showToaster(
+  //       "error",
+  //       "Please choose alternate vendor to update vendor."
+  //     );
+  //   }
+  // }
+  // onUpdateVendorFromTableData() {
+  //   // Collect all data from the current table
+  //   let vendorData = [];
     
-    // For standard requests
-    if (this.standardForm) {
-      // Loop through your table data to get all rows
-      this.apiData.forEach((item, index) => {
-        if (item.id && item.vendor) { // Check if both id and vendor exist
-          vendorData.push({
-            id: item.id, // The table row ID
-            vendor: item.vendor // The vendor ID
-          });
-        }
-      });
-    }
+  //   // For standard requests
+  //   if (this.standardForm) {
+  //     // Loop through your table data to get all rows
+  //     this.apiData.forEach((item, index) => {
+  //       if (item.id && item.vendor) { // Check if both id and vendor exist
+  //         vendorData.push({
+  //           id: item.id, // The table row ID
+  //           vendor: item.vendor // The vendor ID
+  //         });
+  //       }
+  //     });
+  //   }
     
-    // For non-standard requests
-    if (this.nonStandardForm) {
-      // Loop through your stationary table data
-      this.stationaryApiData.forEach((item, index) => {
-        if (item.id && item.vendor) { // Check if both id and vendor exist
-          vendorData.push({
-            id: item.id, // The table row ID
-            vendor: item.vendor // The vendor ID
-          });
-        }
-      });
-    }
+  //   // For non-standard requests
+  //   if (this.nonStandardForm) {
+  //     // Loop through your stationary table data
+  //     this.stationaryApiData.forEach((item, index) => {
+  //       if (item.id && item.vendor) { // Check if both id and vendor exist
+  //         vendorData.push({
+  //           id: item.id, // The table row ID
+  //           vendor: item.vendor // The vendor ID
+  //         });
+  //       }
+  //     });
+  //   }
     
-    // If no data found, show message
-    if (vendorData.length === 0) {
-      this.toasterService.showToaster("info", "No vendor data found in table.");
-      return;
-    }
+  //   // If no data found, show message
+  //   if (vendorData.length === 0) {
+  //     this.toasterService.showToaster("info", "No vendor data found in table.");
+  //     return;
+  //   }
     
-    // Prepare the payload
-    const payload = {
-      data: vendorData
-    };
+  //   // Prepare the payload
+  //   const payload = {
+  //     data: vendorData
+  //   };
     
-    console.log("Vendor data payload:", payload);
+  //   console.log("Vendor data payload:", payload);
     
-    // Show confirmation dialog
-    this.sweetAlert.confirm("Are you sure you want to update vendors with current table data?")
-      .then((value) => {
-        if (value && value.value) {
-          this.apihitting = true;
+  //   // Show confirmation dialog
+  //   this.sweetAlert.confirm("Are you sure you want to update vendors with current table data?")
+  //     .then((value) => {
+  //       if (value && value.value) {
+  //         this.apihitting = true;
           
-          // Make the API call
-          this.globalService.postRequest("procurement/update-multiple-vendor", payload)
-            .subscribe(
-              (response: any) => {
-                this.apihitting = false;
-                if (response && response.sc == 1) {
-                  this.toasterService.showToaster("success", "Vendors updated successfully.");
-                  // Refresh the data or navigate back
-                  this.getApproveforRaisedDataById(); // or whatever method refreshes your data
-                } else {
-                  this.toasterService.showToaster("error", response.message || "Failed to update vendors.");
-                }
-              },
-              (error: any) => {
-                this.apihitting = false;
-                this.toasterService.showToaster("error", "Error updating vendors.");
-                console.error("Error updating vendors:", error);
-              }
-            );
-        }
-      })
-      .catch((value) => {
-        this.apihitting = false;
-      });
+  //         // Make the API call
+  //         this.globalService.postRequest("procurement/update-multiple-vendor", payload)
+  //           .subscribe(
+  //             (response: any) => {
+  //               this.apihitting = false;
+  //               if (response && response.sc == 1) {
+  //                 this.toasterService.showToaster("success", "Vendors updated successfully.");
+  //                 // Refresh the data or navigate back
+  //                 this.getApproveforRaisedDataById(); // or whatever method refreshes your data
+  //               } else {
+  //                 this.toasterService.showToaster("error", response.message || "Failed to update vendors.");
+  //               }
+  //             },
+  //             (error: any) => {
+  //               this.apihitting = false;
+  //               this.toasterService.showToaster("error", "Error updating vendors.");
+  //               console.error("Error updating vendors:", error);
+  //             }
+  //           );
+  //       }
+  //     })
+  //     .catch((value) => {
+  //       this.apihitting = false;
+  //     });
+  // }
+  onIssuedFromStockChange(value: any, index: number) {
+    console.log('onIssuedFromStockChange called with:', { value, index, standardForm: this.standardForm, nonStandardForm: this.nonStandardForm });
+    
+    // Update the value in your apiData array
+    if (this.apiData[index]) {
+      this.apiData[index]['9XIssuedFromStock'] = value;
+      console.log('Updated apiData:', this.apiData[index]);
+    }
+    // Also update in stationaryTableData for non-standard requests
+    if (this.stationaryApiData && this.stationaryApiData[index]) {
+      this.stationaryApiData[index]['9XIssuedFromStock'] = value;
+      console.log('Updated stationaryTableData:', this.stationaryApiData[index]);
+    }
+    console.log('Issued From Stock changed:', value, 'at index:', index);
   }
+
+  onRemarksChange(event: any, value: any, index: number, key: string) {
+    console.log('onRemarksChange called with:', { event, value, index, key, standardForm: this.standardForm, nonStandardForm: this.nonStandardForm });
+    
+    // Update the value in your apiData array
+    if (this.apiData[index]) {
+      this.apiData[index]['9YStockRemarks'] = value;
+      console.log('Updated apiData remarks:', this.apiData[index]);
+    }
+    // Also update in stationaryTableData for non-standard requests
+    if (this.stationaryApiData && this.stationaryApiData[index]) {
+      this.stationaryApiData[index]['9YStockRemarks'] = value;
+      console.log('Updated stationaryTableData remarks:', this.stationaryApiData[index]);
+    }
+    console.log('Stock Remarks changed:', value, 'at index:', index, 'key:', key);
+  }
+
+  onActualCostChange(event: any, value?: any, index?: number, key?: string) {
+    let actualCostValue: number;
+  
+    // Check if this is called from table row (with value, index, key) or global input (just event)
+    if (value !== undefined && index !== undefined && key !== undefined) {
+      // Called from table row
+      actualCostValue = parseFloat(value);
+  
+      if (isNaN(actualCostValue)) {
+        return;
+      }
+  
+      // Get the approved cost (price) from apiData
+      let approvedCost: number = 0;
+      if (this.standardForm && this.apiData && this.apiData[index]) {
+        // For standard form, get the price from the original item data
+        const originalItem = this.apiData[index];
+        if (originalItem && originalItem.price) {
+          approvedCost = parseFloat(originalItem.price);
+        }
+      } else if (this.nonStandardForm && this.stationaryApiData && this.stationaryApiData[index]) {
+        // For non-standard form, get the price from stationary data
+        const originalItem = this.stationaryApiData[index];
+        if (originalItem && originalItem.price) {
+          approvedCost = parseFloat(originalItem.price);
+        }
+      }
+
+      // Check if actual cost exceeds approved cost
+      if (approvedCost > 0 && actualCostValue > approvedCost) {
+        this.toasterService.showToaster('error', `Actual cost (${actualCostValue}) cannot exceed approved cost (${approvedCost})`);
+        return;
+      }
+  
+      // Update the data model
+      if (this.standardForm && this.apiData && this.apiData[index]) {
+        this.apiData[index][key] = actualCostValue;
+      } else if (this.nonStandardForm && this.stationaryApiData && this.stationaryApiData[index]) {
+        this.stationaryApiData[index][key] = actualCostValue;
+      }
+    } else {
+      // Called from global actual cost input
+      actualCostValue = parseFloat(event.target.value);
+  
+      if (isNaN(actualCostValue)) {
+        return;
+      }
+
+      // For global actual cost, we need to check against the total approved cost
+      let totalApprovedCost: number = 0;
+      
+      if (this.standardForm && this.apiData) {
+        // Calculate total approved cost from all items
+        totalApprovedCost = this.apiData.reduce((total, item) => {
+          return total + (item.price ? parseFloat(item.price) : 0);
+        }, 0);
+      } else if (this.nonStandardForm && this.stationaryApiData) {
+        // Calculate total approved cost from all stationary items
+        totalApprovedCost = this.stationaryApiData.reduce((total, item) => {
+          return total + (item.price ? parseFloat(item.price) : 0);
+        }, 0);
+      }
+
+      // Check if global actual cost exceeds total approved cost
+      if (totalApprovedCost > 0 && actualCostValue > totalApprovedCost) {
+        this.toasterService.showToaster('error', `Total actual cost (${actualCostValue}) cannot exceed total approved cost (${totalApprovedCost})`);
+        return;
+      }
+  
+      // You can store or process the global actual cost here if needed
+    
+    }
+  }
+
+  
+onUpdateVendorFromTableData() {
+  // Collect all data from the current table
+  let vendorData: any[] = [];
+  
+  // For standard requests
+  if (this.standardForm) {
+    // Loop through your table data to get all rows
+    this.apiData.forEach((item, index) => {
+      if (item.id && item.vendor) { // Check if both id and vendor exist
+        let rowData: any = {
+          id: item.id, // The table row ID
+          vendor: item.vendor // The vendor ID
+        };
+        
+        // Add issued from stock value from global variable
+        if (this.issued_from_stock !== undefined && this.issued_from_stock !== null) {
+        
+          // Always extract the value and convert to integer
+          if (typeof this.issued_from_stock === 'object' && this.issued_from_stock !== null) {
+            // It's a dropdown object, extract the value and convert to integer
+            rowData.issued_from_stock = parseInt(this.issued_from_stock.value);
+           
+          } else {
+            // It's already a direct value, convert to integer
+            rowData.issued_from_stock = parseInt(this.issued_from_stock);
+            
+          }
+        }
+        
+        // Add stock remarks if it exists
+        if (item['9YStockRemarks'] !== undefined) {
+          rowData.stock_remarks = item['9YStockRemarks'];
+        }
+        
+        // Add actual cost from table data if it exists
+        if (item['9ZActualCost'] !== undefined) {
+          if (typeof item['9ZActualCost'] === 'object' && item['9ZActualCost'] !== null) {
+            rowData.actual_cost = parseFloat(item['9ZActualCost'].value);
+          } else {
+            rowData.actual_cost = parseFloat(item['9ZActualCost']);
+          }
+        }
+        
+        vendorData.push(rowData);
+      }
+    });
+  }
+  
+  // For non-standard requests
+  if (this.nonStandardForm) {
+    // Loop through your stationary API data (not table data)
+    this.stationaryApiData.forEach((item, index) => {
+      if (item.id && item.vendor) {
+        let rowData: any = {
+          id: item.id,
+          vendor: item.vendor
+        };
+        
+        // Add issued from stock value from global variable
+        if (this.issued_from_stock !== undefined && this.issued_from_stock !== null) {
+        
+          
+          // Always extract the value and convert to integer
+          if (typeof this.issued_from_stock === 'object' && this.issued_from_stock !== null) {
+            // It's a dropdown object, extract the value and convert to integer
+            rowData.issued_from_stock = parseInt(this.issued_from_stock.value);
+        
+          } else {
+            // It's already a direct value, convert to integer
+            rowData.issued_from_stock = parseInt(this.issued_from_stock);
+          
+          }
+        }
+        
+        // Add stock remarks if it exists (use correct field name)
+        if (item['9YStockRemarks'] !== undefined) {
+          rowData.stock_remarks = item['9YStockRemarks'];
+        }
+        
+        // Add actual cost from table data if it exists (use correct field name)
+        if (item['9ZActualCost'] !== undefined) {
+          if (typeof item['9ZActualCost'] === 'object' && item['9ZActualCost'] !== null) {
+            rowData.actual_cost = parseFloat(item['9ZActualCost'].value);
+          } else {
+            rowData.actual_cost = parseFloat(item['9ZActualCost']);
+          }
+        }
+        
+        vendorData.push(rowData);
+      }
+    });
+  }
+  
+  // Make API call with the collected data
+  if (vendorData.length > 0) {
+    this.apihittingResend = true;
+    this.globalService
+      .postRequest("procurement/update-multiple-vendor", { data: vendorData })
+      .subscribe(
+        (response) => {
+          this.apihittingResend = false;
+          this.toasterService.showToaster("success", "Vendor updated successfully");
+        },
+        (error) => {
+          this.apihitting = false;
+          this.toasterService.showToaster("error", "Failed to update vendor");
+        }
+      );
+  }
+}
+
+
+// onUpdateVendorClick() {
+//   // Collect all data from the current table
+//   let vendorData: any[] = [];
+  
+
+  
+  
+//   // For standard requests
+//   if (this.standardForm) {
+//     console.log('Processing standard form...');
+//     // Loop through your table data to get all rows
+//     this.apiData.forEach((item, index) => {
+//       console.log(`Standard item ${index}:`, item);
+//       if (item.id && item.vendor) { // Check if both id and vendor exist
+//         let rowData: any = {
+//           id: item.id, // The table row ID
+//           vendor: item.vendor // The vendor ID
+//         };
+        
+//         // Add issued from stock value from global variable
+//         if (this.issued_from_stock !== undefined && this.issued_from_stock !== null) {
+        
+          
+//           // Always extract the value and convert to integer
+//           if (typeof this.issued_from_stock === 'object' && this.issued_from_stock !== null) {
+//             // It's a dropdown object, extract the value and convert to integer
+//             rowData.issued_from_stock = parseInt(this.issued_from_stock.value);
+           
+//           } else {
+//             // It's already a direct value, convert to integer
+//             rowData.issued_from_stock = parseInt(this.issued_from_stock);
+          
+//           }
+//         }
+        
+//         // Add stock remarks if it exists
+//         if (item['9YStockRemarks'] !== undefined) {
+//           rowData.stock_remarks = item['9YStockRemarks'];
+//           console.log('Added stock remarks:', rowData.stock_remarks);
+//         }
+        
+//         // Add actual cost from table data if it exists
+//         if (item['9ZActualCost'] !== undefined) {
+//           if (typeof item['9ZActualCost'] === 'object' && item['9ZActualCost'] !== null) {
+//             rowData.actual_cost = parseFloat(item['9ZActualCost'].value);
+//           } else {
+//             rowData.actual_cost = parseFloat(item['9ZActualCost']);
+//           }
+//           console.log('Added actual cost:', rowData.actual_cost);
+//         }
+        
+//         console.log('Final rowData:', rowData);
+//         vendorData.push(rowData);
+//       }
+//     });
+//   }
+  
+//   // For non-standard requests
+//   if (this.nonStandardForm) {
+//     console.log('Processing non-standard form...');
+//     // Loop through your stationary API data (not table data)
+//     this.stationaryApiData.forEach((item, index) => {
+//       console.log(`Non-standard item ${index}:`, item);
+//       if (item.id && item.vendor) {
+//         let rowData: any = {
+//           id: item.id,
+//           vendor: item.vendor
+//         };
+        
+//         // Add issued from stock value from global variable
+//         if (this.issued_from_stock !== undefined && this.issued_from_stock !== null) {
+        
+          
+//           // Always extract the value and convert to integer
+//           if (typeof this.issued_from_stock === 'object' && this.issued_from_stock !== null) {
+//             // It's a dropdown object, extract the value and convert to integer
+//             rowData.issued_from_stock = parseInt(this.issued_from_stock.value);
+           
+//           } else {
+//             // It's already a direct value, convert to integer
+//             rowData.issued_from_stock = parseInt(this.issued_from_stock);
+          
+//           }
+//         }
+        
+//         // Add stock remarks if it exists (use correct field name)
+//         if (item['9YStockRemarks'] !== undefined) {
+//           rowData.stock_remarks = item['9YStockRemarks'];
+//           console.log('Added stock remarks:', rowData.stock_remarks);
+//         }
+        
+//         // Add actual cost from table data if it exists (use correct field name)
+//         if (item['9ZActualCost'] !== undefined) {
+//           if (typeof item['9ZActualCost'] === 'object' && item['9ZActualCost'] !== null) {
+//             rowData.actual_cost = parseFloat(item['9ZActualCost'].value);
+//           } else {
+//             rowData.actual_cost = parseFloat(item['9ZActualCost']);
+//           }
+//           console.log('Added actual cost:', rowData.actual_cost);
+//         }
+        
+//         console.log('Final rowData:', rowData);
+//         vendorData.push(rowData);
+//       }
+//     });
+//   }
+  
+//   console.log('Final vendorData array:', vendorData);
+//   console.log('updateVendorArr:', this.updateVendorArr);
+
+//   // Get vendor names for confirmation message
+//   let updatedVendorList = [];
+//   let updatedVendorNames = [];
+
+//   if (this.updateVendorArr && this.updateVendorArr.length) {
+//     _.filter(this.vendorHeaderList, (item) => {
+//       _.each(this.updateVendorArr, (item2) => {
+//         if (item2.vendor == item.value) {
+//           updatedVendorList.push(item);
+//         }
+//       });
+//     });
+//     if (updatedVendorList && updatedVendorList.length) {
+//       updatedVendorList = _.uniq(updatedVendorList, "label");
+//       updatedVendorNames = _.pluck(updatedVendorList, "label");
+//     }
+//   }
+
+//   let vendorNames = "";
+//   if (updatedVendorNames && updatedVendorNames.length) {
+//     vendorNames = updatedVendorNames.toString();
+//   }
+
+//   // Show confirmation dialog
+//   this.sweetAlert
+//     .confirm(
+//       `${vendorNames} ${
+//         updatedVendorNames &&
+//         updatedVendorNames.length &&
+//         updatedVendorNames.length > 1
+//           ? "vendors"
+//           : "vendor"
+//       } will receive email containing Order details.Are you sure you want to update vendor?`
+//     )
+//     .then((value) => {
+//       this.apihitting = true;
+//       return new Promise((resolve, reject) => {
+//         // Use collected data with issued_from_stock, stock_remarks, and actual_cost from table
+//         const payloadData = vendorData.length > 0 ? vendorData : this.updateVendorArr;
+        
+//         console.log('Final payload data:', payloadData);
+        
+//         this.globalService
+//           .postRequest("procurement/update-vendordata", {
+//             data: payloadData,
+//             number: this.poNumber,
+//             date: this.podate,
+//           })
+//           .subscribe(
+//             (response: any) => {
+//               this.apihitting = false;
+//               if (response && response.sc == 1) {
+//                 let status = window.btoa(this.currentTabindex.toString());
+//                 this.router.navigate([
+//                   `/procurement/approve-request/${status}`,
+//                 ]);
+//               }
+//             },
+//             (error: any) => {
+//               this.apihitting = false;
+//               reject();
+//             }
+//           );
+//       });
+//     })
+//     .catch((value) => {
+//       this.apihitting = false;
+//     });
+// }
+
+onUpdateVendorClick() {
+
+  let vendorData: any[] = [];
+
+  // ---------- STANDARD FORM ----------
+  if (this.standardForm) {
+
+    this.apiData.forEach((item, index) => {
+
+      if (item.id) {
+
+        let rowData: any = {
+          id: item.id,
+          vendor: item.vendor || null   // vendor optional
+        };
+
+        // issued_from_stock (global)
+        if (this.issued_from_stock !== undefined && this.issued_from_stock !== null) {
+
+          if (typeof this.issued_from_stock === 'object') {
+            rowData.issued_from_stock = parseInt(this.issued_from_stock.value);
+          } else {
+            rowData.issued_from_stock = parseInt(this.issued_from_stock);
+          }
+        }
+
+        // stock remarks
+        if (item['9YStockRemarks'] !== undefined) {
+          rowData.stock_remarks = item['9YStockRemarks'];
+        }
+
+        // actual cost
+        if (item['9ZActualCost'] !== undefined) {
+          if (typeof item['9ZActualCost'] === 'object') {
+            rowData.actual_cost = parseFloat(item['9ZActualCost'].value);
+          } else {
+            rowData.actual_cost = parseFloat(item['9ZActualCost']);
+          }
+        }
+
+        vendorData.push(rowData);
+      }
+
+    });
+  }
+
+  // ---------- NON STANDARD FORM ----------
+  if (this.nonStandardForm) {
+
+    this.stationaryApiData.forEach((item, index) => {
+
+      if (item.id) {
+
+        let rowData: any = {
+          id: item.id,
+          vendor: item.vendor || null   // vendor optional
+        };
+
+        // issued_from_stock
+        if (this.issued_from_stock !== undefined && this.issued_from_stock !== null) {
+
+          if (typeof this.issued_from_stock === 'object') {
+            rowData.issued_from_stock = parseInt(this.issued_from_stock.value);
+          } else {
+            rowData.issued_from_stock = parseInt(this.issued_from_stock);
+          }
+        }
+
+        // stock remarks
+        if (item['9YStockRemarks'] !== undefined) {
+          rowData.stock_remarks = item['9YStockRemarks'];
+        }
+
+        // actual cost
+        if (item['9ZActualCost'] !== undefined) {
+          if (typeof item['9ZActualCost'] === 'object') {
+            rowData.actual_cost = parseFloat(item['9ZActualCost'].value);
+          } else {
+            rowData.actual_cost = parseFloat(item['9ZActualCost']);
+          }
+        }
+
+        vendorData.push(rowData);
+      }
+
+    });
+  }
+
+  console.log("Final vendorData:", vendorData);
+
+  // ---------- CONFIRMATION ----------
+  this.sweetAlert.confirm(
+    `Are you sure you want to update details?`
+  )
+  .then(() => {
+
+    this.apihitting = true;
+
+    this.globalService.postRequest("procurement/update-vendordata", {
+      data: vendorData,
+      number: this.poNumber,
+      date: this.podate,
+    })
+    .subscribe(
+      (response: any) => {
+
+        this.apihitting = false;
+
+        if (response && response.sc == 1) {
+          let status = window.btoa(this.currentTabindex.toString());
+          this.router.navigate([
+            `/procurement/approve-request/${status}`,
+          ]);
+        }
+      },
+      () => {
+        this.apihitting = false;
+      }
+    );
+
+  })
+  .catch(() => {
+    this.apihitting = false;
+  });
+
+}
+
+isItHead1CartridgesFlow() {
+  const normalizedRole = (this.userRole || "")
+    .toString()
+    .trim()
+    .toUpperCase()
+    .replace(/\s+/g, "");
+  const roleMatch = normalizedRole === "ITHEAD1";
+  if (!roleMatch) {
+    return false;
+  }
+  const currentCategory = (this.category_name || "").toString().trim().toLowerCase();
+  if (currentCategory === "cartridges" || currentCategory === "stationary") {
+    return true;
+  }
+  const firstRowCategory = this.tableData && this.tableData[0]
+    ? (this.tableData[0]["2Category"] || "").toString().trim().toLowerCase()
+    : "";
+  return firstRowCategory === "cartridges" || firstRowCategory === "stationary";
+}
+canEditCartridgesUnitAndRemarks() {
+  return !this.reviewCompleted && (
+    this.isCurrentcostAdmin ||
+    this.costAdmin2Approval ||
+    this.isItHead1CartridgesFlow()
+  );
+}
+
+trackByStandardRow = (index: number, row: any) => {
+  return row && (row.id !== undefined && row.id !== null) ? row.id : index;
+};
+
+trackByKeyValue = (index: number, item: any) => {
+  return item && item.key !== undefined ? item.key : index;
+};
+
+
+
+
+
+
   ngOnDestroy() {
     if (this.headerSub) this.headerSub.unsubscribe();
   }

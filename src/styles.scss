@@ -2334,7 +2334,46 @@ div#swal2-content{
   color: #005b9f;
   cursor: pointer;
 }
-
+ack-deny-remarks-popup.swal2-popup{
+  width: 30em !important;
+}
+.ack-deny-remarks-popup.swal2-popup .swal2-title{
+  margin-bottom: 10px !important;
+  line-height: 1.2;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+}
+.ack-deny-remarks-popup.swal2-popup .swal2-html-container{
+  margin-top: 0 !important;
+}
+.ack-deny-remarks-popup.swal2-popup .swal2-actions{
+  margin-top: 10px !important;
+}
+.ack-deny-remarks-popup.swal2-popup .swal2-close{
+  margin-top: 6px !important;
+}
+.ack-deny-remarks-popup .swal2-textarea,
+.ack-deny-remarks-input.swal2-textarea{
+  display: block !important;
+  width: 94% !important;
+  max-width: 94% !important;
+  box-sizing: border-box !important;
+  min-height: 34px !important;
+  max-height: 54px !important;
+  padding: 5px 8px !important;
+  font-size: 12px !important;
+  margin: 6px 0 0 8px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(15, 23, 42, 0.18) !important;
+  background: #fff !important;
+  resize: vertical;
+}
+.ack-deny-remarks-popup .swal2-textarea:focus,
+.ack-deny-remarks-input.swal2-textarea:focus{
+  outline: none !important;
+  border-color: rgba(59, 130, 246, 0.8) !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18) !important;
+}
 @media(max-width:767px){
   .custom-edit-textaria .angular-editor-textarea {
     height: auto !important;

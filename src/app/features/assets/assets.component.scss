@@ -1,170 +1,170 @@
 
-  .ui-fieldset-toggleable .ui-fieldset-legend {
-    padding: 10px 20px !important;
+.ui-fieldset-toggleable .ui-fieldset-legend {
+  padding: 10px 20px !important;
 }
 
 .assetdetails {
-  height: 100px;
-  background-color: #f0feff;
-  border-radius: 15px;
-  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
-  
+height: 100px;
+background-color: #f0feff;
+border-radius: 15px;
+box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+
 }
 * {
-  box-sizing: border-box;
+box-sizing: border-box;
 }
 
 /* Create three unequal columns that floats next to each other */
 .column {
-  float: left;
-  padding: 10px;
-  height: 100px;
- /* Should be removed. Only for demonstration */
+float: left;
+padding: 10px;
+height: 100px;
+/* Should be removed. Only for demonstration */
 }
 .custome-table table tbody tr td input {
-  width: 500px;
-  margin: auto;
-  margin-bottom: 0px;
-  // height: 25px;
-  background: transparent;
-  border: 1px solid #dfe6eb !important;
-  text-align: center;
-  height: 16px;
-  font-size: 10px !important;
+width: 500px;
+margin: auto;
+margin-bottom: 0px;
+// height: 25px;
+background: transparent;
+border: 1px solid #dfe6eb !important;
+text-align: center;
+height: 16px;
+font-size: 10px !important;
 }
 input[type="file"]::-webkit-file-upload-button {
-  visibility: hidden;
-  margin-right: 50px;
-  display: none;
+visibility: hidden;
+margin-right: 50px;
+display: none;
 }
 .left {
 
-  width: 20%;
-  margin-left: 20px;
-  border-radius: 15px;
+width: 20%;
+margin-left: 20px;
+border-radius: 15px;
 }
 .right{
-  border-left: 3px solid green;
-  width: 25%;
+border-left: 3px solid green;
+width: 25%;
 }
 .middle {
-  border-left: 3px solid green;
-  width: 25%;
-  float: left;
+border-left: 3px solid green;
+width: 25%;
+float: left;
 }
 .right1{
-  border-left: 3px solid green;
-  width: 25%;
-  float: left;
-  
+border-left: 3px solid green;
+width: 25%;
+float: left;
+
 }
 
 /* Clear floats after the columns */
 .row:after {
-  content: "";
-  display: table;
-  clear: both;
+content: "";
+display: table;
+clear: both;
 }
 
 
 .custome-table {
-  width: 100%;
-  // overflow: auto;
-  // height: calc(100vh - 250px);
-  // overflow: auto;
-  // max-height: calc(100vh - 250px);
+width: 100%;
+// overflow: auto;
+// height: calc(100vh - 250px);
+// overflow: auto;
+// max-height: calc(100vh - 250px);
 }
 
 .custome-table table {
-  width: 100%;
-  margin-bottom: 0px;
+width: 100%;
+margin-bottom: 0px;
 }
 
 .custome-table table thead tr th {
-  /* background: #2c303b; */
-  background: #007ed6;
-  color: #fff;
-  border: 1px solid #54a3da;
-  text-align: center;
-  font-size: 11px;
-  padding: 3px 8px;
-  position: sticky;
-  top: 0;
+/* background: #2c303b; */
+background: #007ed6;
+color: #fff;
+border: 1px solid #54a3da;
+text-align: center;
+font-size: 11px;
+padding: 3px 8px;
+position: sticky;
+top: 0;
 }
 
 .custome-table table tbody tr td {
-  border: 1px solid #d8d3d3;
-  font-size: 11px;
-  color: #333 !important;
-  text-align: center;
-  padding: 2px 6px;
+border: 1px solid #d8d3d3;
+font-size: 11px;
+color: #333 !important;
+text-align: center;
+padding: 2px 6px;
 }
 
 
 .custome-table table tbody tr td span label{
-  margin-bottom: 0px;
+margin-bottom: 0px;
 }
 
 .custome-table table tbody tr td span{
-  display: block;
+display: block;
 }
 
 
 .custome-table table tbody tr td input {
-  width: 50%;
-  margin: auto;
-  margin-bottom: 0px;
-  // height: 25px;
-  background: transparent;
-  border: 1px solid #1f7fc5 !important;
-  text-align: center;
-  height: 16px;
-  font-size: 10px !important;
+width: 50%;
+margin: auto;
+margin-bottom: 0px;
+// height: 25px;
+background: transparent;
+border: 1px solid #1f7fc5 !important;
+text-align: center;
+height: 16px;
+font-size: 10px !important;
 }
 
 .custome-table table tbody tr td input:disabled {
-  border:none !important;
+border:none !important;
 }
 
 .container {
-  position: relative;
-  width:18%;
-  margin-top: 20px;
+position: relative;
+width:18%;
+margin-top: 20px;
 }
 
 .image {
-  opacity: 1;
-  display: block;
-  width: 100%;
-  height: auto;
-  transition: .5s ease;
-  backface-visibility: hidden;
+opacity: 1;
+display: block;
+width: 100%;
+height: auto;
+transition: .5s ease;
+backface-visibility: hidden;
 }
 
 .middle {
-  transition: .5s ease;
-  opacity: 0;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  -ms-transform: translate(-50%, -50%);
-  text-align: center;
+transition: .5s ease;
+opacity: 0;
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+-ms-transform: translate(-50%, -50%);
+text-align: center;
 }
 
 .container:hover .image {
-  opacity: 0.3;
+opacity: 0.3;
 }
 
 .container:hover .middle {
-  opacity: 1;
+opacity: 1;
 }
 
 .text {
-  background-color: #4CAF50;
-  color: white;
-  font-size: 8px;
-  padding: 5px 10px;
+background-color: #4CAF50;
+color: white;
+font-size: 8px;
+padding: 5px 10px;
 }
 
 .star{
@@ -173,57 +173,57 @@ margin-left: 2px;
 }
 
 .form1{
-  background: #f3f8fb;
-  height: 130px;
-  padding: 10px;
-  border: 2px #ddd dashed;
-  border-radius: 5px;
-  text-align: center;
-  }
-  
-  ::ng-deep .custom-upload-attech .mat-standard-chip.mat-chip-with-trailing-icon{
-    margin: auto !IMPORTANT;
-    font-size: 11px;
-  }
-  
-  ::ng-deep .custom-upload-attech .mat-chip.mat-standard-chip {
-    background-color: #d9e2ea;
-    color: rgba(0,0,0,.87);
-  }
-  
-  
-  .matchip{
-    position: absolute;
-    // top: 50%;
-    // left: 50%;
-    margin-top: 35px;
-    margin-left: 45px;
-    /* width: 500px;
-    height: 200px;
-    border: 4px dashed #fff; */
-  }
+background: #f3f8fb;
+height: 130px;
+padding: 10px;
+border: 2px #ddd dashed;
+border-radius: 5px;
+text-align: center;
+}
 
-  .sideby{
-    display:inline-block;
-  }
+::ng-deep .custom-upload-attech .mat-standard-chip.mat-chip-with-trailing-icon{
+  margin: auto !IMPORTANT;
+  font-size: 11px;
+}
 
-  .form1 p{
-  width: 100%;
-  height: 100%;
-  text-align: center;
-  line-height: 170px;
-  color: #ffffff;
-  font-family: Arial;
-  }
-  .form1 input{
+::ng-deep .custom-upload-attech .mat-chip.mat-standard-chip {
+  background-color: #d9e2ea;
+  color: rgba(0,0,0,.87);
+}
+
+
+.matchip{
   position: absolute;
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100%;
-  outline: none;
-  opacity: 0;
-  }
+  // top: 50%;
+  // left: 50%;
+  margin-top: 35px;
+  margin-left: 45px;
+  /* width: 500px;
+  height: 200px;
+  border: 4px dashed #fff; */
+}
+
+.sideby{
+  display:inline-block;
+}
+
+.form1 p{
+width: 100%;
+height: 100%;
+text-align: center;
+line-height: 170px;
+color: #ffffff;
+font-family: Arial;
+}
+.form1 input{
+position: absolute;
+margin: 0;
+padding: 0;
+width: 100%;
+height: 100%;
+outline: none;
+opacity: 0;
+}
 
 
 
@@ -231,8 +231,8 @@ margin-left: 2px;
 //   background: #149174;
 //     color: #fff;
 // }
- button:active{
-  border:0;
+button:active{
+border:0;
 }
 
 
@@ -270,13 +270,13 @@ list-style: none;
 position: relative;
 
 &::before {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  content: "";
-  width: calc(100% - 0px);
-  background: #c8e1f3;
+position: absolute;
+top: 0;
+left: 0;
+height: 100%;
+content: "";
+width: calc(100% - 0px);
+background: #c8e1f3;
 }
 }
 
@@ -409,9 +409,9 @@ font-size: 56px;
 
 ::ng-deep .itemwise-vendor .ui-dropdown{
 // width: 110px;
-  height: 27px;
-  padding: 0;
-  border: 1px solid #027ed6 !important;
+height: 27px;
+padding: 0;
+border: 1px solid #027ed6 !important;
 }
 
 .row {
@@ -419,229 +419,490 @@ display: flex;
 }
 
 .file-label {
-  margin-right: -50px;
-  margin-top: -8px;
- 
+margin-right: -50px;
+margin-top: -8px;
+
 }
 .file-po {
-  border: 1px solid #ccc;
-  padding: 5px;
-  height: 40px;
-  border-radius: 3px;
-  width: 265px;
-  margin-top: 10px;
-  margin-right: 20px;
-  margin-left: -40px;
+border: 1px solid #ccc;
+padding: 5px;
+height: 40px;
+border-radius: 3px;
+width: 265px;
+margin-top: 10px;
+margin-right: 20px;
+margin-left: -40px;
 }
 .file-invoice {
-  border: 1px solid #ccc;
-  padding: 5px;
-  height: 40px;
-  border-radius: 3px;
-  width: 265px;
-  margin-top: 10px;
-  margin-left: -68px;
+border: 1px solid #ccc;
+padding: 5px;
+height: 40px;
+border-radius: 3px;
+width: 265px;
+margin-top: 10px;
+margin-left: -68px;
 }
 
- .poBtn {
-  width: 200px;
- }
- 
- .download-button {
-  display: inline-block;
-  background-color: #4CAF50;
-  color: white;
+.poBtn {
+width: 200px;
+}
 
-  font-size: 16px;
-  border: none;
-  width: 200px;
-  height: 30px;
-  border-radius: 4px;
-  margin-right: 10px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
+.download-button {
+display: inline-block;
+background-color: #4CAF50;
+color: white;
+
+font-size: 16px;
+border: none;
+width: 200px;
+height: 30px;
+border-radius: 4px;
+margin-right: 10px;
+cursor: pointer;
+transition: background-color 0.3s ease;
 }
 
 .download-button i {
-  margin-right: 5px;
+margin-right: 5px;
 }
 
 .download-button:hover {
-  background-color: #060806;
+background-color: #060806;
 }
 
 .download-button1 {
-  display: inline-block;
-  background-color: #4CAF50;
-  color: white;
-  font-size: 16px;
-  border: none;
-  width: 140px;
-  height: 30px;
-  border-radius: 4px;
-  margin-right: 10px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
+display: inline-block;
+background-color: #4CAF50;
+color: white;
+font-size: 16px;
+border: none;
+width: 140px;
+height: 30px;
+border-radius: 4px;
+margin-right: 10px;
+cursor: pointer;
+transition: background-color 0.3s ease;
 }
 
 .download-button1 i {
-  margin-right: 5px;
+margin-right: 5px;
 }
 
 .download-button1:hover {
-  background-color: #060806;
+background-color: #060806;
 }
 .AllocationHistoryPo {
-  display: inline-block;
-  background-color: #4CAF50;
-  color: white;
-  font-size: 16px;
-  border: none;
-  width: 200px;
-  height: 30px;
-  border-radius: 4px;
-  margin-right: 10px;
-  cursor: pointer;
-  margin-top: 10px;
-  transition: background-color 0.3s ease;
+display: inline-block;
+background-color: #4CAF50;
+color: white;
+font-size: 16px;
+border: none;
+width: 200px;
+height: 30px;
+border-radius: 4px;
+margin-right: 10px;
+cursor: pointer;
+margin-top: 10px;
+transition: background-color 0.3s ease;
 }
 
 .AllocationHistoryPo  i {
-  margin-right: 5px;
+margin-right: 5px;
 }
 ::ng-deep .reAllocate {
-  width: 50px;
+width: 50px;
 }
 ::ng-deep .allocatedField{
-  width: 50px !important;
+width: 50px !important;
 }
 ::ng-deep .form-dynamic {
-  width: 400px;
+width: 400px;
 }
 .AllocationHistoryPo:hover {
-  background-color: #060806;
+background-color: #060806;
 }
 .list-container {
 
-  width: 100%;
+width: 100%;
 }
 
 .list {
- 
-  column-count: 4; 
- 
-  padding: 15px;
-  list-style: none;
-  margin: 0;
+
+column-count: 4; 
+
+padding: 15px;
+list-style: none;
+margin: 0;
 }
 
 .list li {
-  /* Specify any styles you want for the list items */
+/* Specify any styles you want for the list items */
 
 }
 
 .attachement {
-  display: flex;
+display: flex;
 }
+
+.status-export-dialog {
+display: flex;
+flex-direction: column;
+gap: 16px;
+padding: 4px 2px 2px;
+}
+
+.status-export-helper {
+padding: 10px 12px;
+border-radius: 8px;
+background: #f4faf6;
+color: #455a4d;
+font-size: 13px;
+line-height: 18px;
+}
+
+.status-export-field label {
+display: block;
+margin-bottom: 7px;
+color: #333;
+font-size: 13px;
+font-weight: 600;
+}
+
+.status-export-field select {
+width: 100%;
+height: 38px;
+padding: 0 12px;
+border: 1px solid #cfd8d3;
+border-radius: 7px;
+background: #fff;
+color: #333;
+font-size: 14px;
+outline: none;
+}
+
+.status-export-field select:focus {
+border-color: #05b041;
+box-shadow: 0 0 0 2px rgba(5, 176, 65, 0.12);
+}
+
+.status-export-actions {
+display: flex;
+justify-content: flex-end;
+gap: 10px;
+padding-top: 4px;
+}
+
+.status-export-primary,
+.status-export-secondary {
+min-width: 92px;
+height: 34px;
+border: none;
+border-radius: 18px;
+cursor: pointer;
+font-size: 13px;
+font-weight: 600;
+}
+
+.status-export-primary {
+background: #05b041;
+color: #fff;
+}
+
+.status-export-secondary {
+background: #f1f1f1;
+color: #333;
+}
+
+.status-export-primary:hover {
+background: #06782f;
+}
+
+.status-export-secondary:hover {
+background: #e3e3e3;
+}
+
+.status-export-primary:disabled,
+.status-export-secondary:disabled,
+.status-export-field select:disabled {
+cursor: not-allowed;
+opacity: 0.65;
+}
+
+.asset-status-detail-row {
+display: grid;
+grid-template-columns: minmax(0, 1fr) minmax(240px, auto);
+align-items: end;
+gap: 14px;
+}
+
+.asset-status-form-wrap {
+min-width: 0;
+}
+
+.asset-status-form-wrap .form-dynamic {
+width: 100% !important;
+}
+
+.asset-status-upload-card {
+justify-self: start;
+align-self: end;
+margin-top: 0;
+padding: 0;
+}
+
+.asset-status-upload-actions {
+display: flex;
+align-items: center;
+gap: 8px;
+/* Reserve space so filename / download row does not shift layout after upload */
+min-height: 44px;
+}
+
+.asset-status-file-input {
+display: none;
+}
+
+.asset-status-upload-btn {
+height: 36px;
+border: none;
+border-radius: 18px;
+background: #05b041;
+color: #fff;
+cursor: pointer;
+font-size: 14px;
+line-height: 36px;
+transition: background-color 0.2s ease;
+}
+
+.asset-status-download-btn {
+max-width: 220px;
+height: 32px;
+padding: 0 12px;
+border: none;
+border-radius: 16px;
+background: #000;
+color: #fff;
+cursor: pointer;
+font-size: 12px;
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+}
+
+.asset-status-upload-btn {
+min-width: 115px;
+padding: 0 18px;
+text-align: center;
+}
+
+.asset-status-upload-btn:hover,
+.asset-status-download-btn:hover {
+background: #111;
+}
+
+.asset-status-file-name {
+max-width: 210px;
+color: #555;
+font-size: 13px;
+font-weight: 600;
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+}
+
 .file-labelPo {
-  margin-right: -50px;
-  margin-top: -15px;
-  margin-left: 20px;
-  font-size: 13px;
+margin-right: -50px;
+margin-top: -15px;
+margin-left: 20px;
+font-size: 13px;
 }
 .file-labelInvoice {
-  margin-right: -50px;
-  margin-top: -15px;
-  margin-left: 30px;
-  font-size: 13px;
+margin-right: -50px;
+margin-top: -15px;
+margin-left: 30px;
+font-size: 13px;
 }
 .file-po {
-  border: 1px solid #ccc;
-  padding: 5px;
-  height: 40px;
-  border-radius: 3px;
-  width: 265px;
-  margin-top: 10px;
-  margin-right: 20px;
-  margin-left: -50px;
+border: 1px solid #ccc;
+padding: 5px;
+height: 40px;
+border-radius: 3px;
+width: 265px;
+margin-top: 10px;
+margin-right: 20px;
+margin-left: -50px;
 }
 .file-invoice {
-  border: 1px solid #ccc;
-  padding: 5px;
-  height: 40px;
-  border-radius: 3px;
-  width: 265px;
-  margin-top: 10px;
-  margin-left: -68px;
+border: 1px solid #ccc;
+padding: 5px;
+height: 40px;
+border-radius: 3px;
+width: 265px;
+margin-top: 10px;
+margin-left: -68px;
 }
 .custom-file-uploadPO {
-  border: 1px solid #ccc;
-  display: inline-block;
-  color: white;
-  padding-left: 12px;
-  padding-top: 7px;
-  cursor: pointer;
-  font-size: 13px;
-  margin-left: -70px;
-  background-color:#05b041;
-  margin-top: 10px;
-  margin-bottom: 5px;
-  width: 110px;
-  border-radius: 20px;
-  height: 35px;
+border: 1px solid #ccc;
+display: inline-block;
+color: white;
+padding-left: 12px;
+padding-top: 7px;
+cursor: pointer;
+font-size: 13px;
+margin-left: -70px;
+background-color:#05b041;
+margin-top: 10px;
+margin-bottom: 5px;
+width: 110px;
+border-radius: 20px;
+height: 35px;
 
 }
 .custom-file-upload:hover {
-  background-color: #070707;
+background-color: #070707;
 }
 .custom-file-uploadPO:hover {
-  background-color: #070707;
+background-color: #070707;
 }
- .custom-file-uploadInvoice {
-  border: 1px solid #ccc;
-  display: inline-block;
-  color: white;
-  padding-left: 12px;
-  padding-top: 7px;
-  cursor: pointer;
-  font-size: 13px;
-  background-color:#05b041;
-  margin-top: 10px;
-  margin-bottom: 5px;
-  width: 110px;
-  border-radius: 20px;
-  height: 35px;
-  margin-left: -15px;
- }
- .custom-file-uploadInvoice:hover {
-  background-color: #070707;
- }
- ::ng-deep .deAllocation {
-  position: fixed;
-  top: 220px; /* Adjust the top value as needed */
-  right: 80px; /* Adjust the right value as needed */
-  background: linear-gradient(14deg, #ff3939 0%, #f15085);
-  color: #fff;
-  -webkit-box-shadow: 0 7px 14px 0 rgba(11, 122, 243, 0.5);
-  box-shadow: 0 7px 14px 0 rgba(243, 178, 29, 0.5);
-  border: none;
-  padding: 7px 15px;
-  font-size: 14px;
-  border-radius: 3px;
-  cursor: pointer;
-  transition: 0.5s;
-  outline: none;
-  margin-left: 900px;
+.custom-file-uploadInvoice {
+border: 1px solid #ccc;
+display: inline-block;
+color: white;
+padding-left: 12px;
+padding-top: 7px;
+cursor: pointer;
+font-size: 13px;
+background-color:#05b041;
+margin-top: 10px;
+margin-bottom: 5px;
+width: 110px;
+border-radius: 20px;
+height: 35px;
+margin-left: -15px;
 }
- ::ng-deep .reAllocateBtn {
- margin-top: -40px !important;
- margin-left: 380px;
+.custom-file-uploadInvoice:hover {
+background-color: #070707;
+}
+::ng-deep .deAllocation {
+position: fixed;
+top: 220px; /* Adjust the top value as needed */
+right: 80px; /* Adjust the right value as needed */
+background: linear-gradient(14deg, #ff3939 0%, #f15085);
+color: #fff;
+-webkit-box-shadow: 0 7px 14px 0 rgba(11, 122, 243, 0.5);
+box-shadow: 0 7px 14px 0 rgba(243, 178, 29, 0.5);
+border: none;
+padding: 7px 15px;
+font-size: 14px;
+border-radius: 3px;
+cursor: pointer;
+transition: 0.5s;
+outline: none;
+margin-left: 900px;
+}
+::ng-deep .reAllocateBtn {
+margin-top: -40px !important;
+margin-left: 380px;
 }
 ::ng-deep.users-button .ui-table .ui-table-caption .float-left{
-  display: flex;
-  margin-left: -10px;
+display: flex;
+margin-left: -10px;
 }
 ::ng-deep .btn-group{
 float: left;
 margin-left: 10px;
+}
+
+/* Asset Acknowledgement tab: tight spacing under KPI cards */
+#ack-dash-panel {
+.ack-dash-kpis {
+  margin-bottom: 0;
+}
+
+.ack-dash-table {
+  margin-top: 0;
+}
+
+.ack-kpi-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  padding: 14px 14px;
+  height: 100%;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 10px 22px rgba(2, 6, 23, 0.08);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.ack-kpi-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(900px 180px at 20% 10%, rgba(59, 130, 246, 0.14), transparent 60%);
+  pointer-events: none;
+}
+
+.ack-kpi-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 26px rgba(2, 6, 23, 0.12);
+}
+
+.ack-kpi-top {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.ack-kpi-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  flex: 0 0 auto;
+  box-shadow: 0 10px 18px rgba(2, 6, 23, 0.14);
+}
+
+.ack-kpi-meta {
+  min-width: 0;
+}
+
+.ack-kpi-label {
+  font-size: 12px;
+  letter-spacing: 0.2px;
+  color: rgba(71, 85, 105, 0.95);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.ack-kpi-value {
+  margin-top: 4px;
+  font-size: 22px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.1;
+}
+
+.ack-kpi-total .ack-kpi-icon {
+  background: linear-gradient(135deg, #6366f1, #22c55e);
+}
+
+.ack-kpi-triggered .ack-kpi-icon {
+  background: linear-gradient(135deg, #3b82f6, #06b6d4);
+}
+
+.ack-kpi-pending .ack-kpi-icon {
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+}
+
+.ack-kpi-ack .ack-kpi-icon {
+  background: linear-gradient(135deg, #10b981, #22c55e);
+}
+
+.ack-kpi-denied .ack-kpi-icon {
+  background: linear-gradient(135deg, #ef4444, #f43f5e);
+}
 }

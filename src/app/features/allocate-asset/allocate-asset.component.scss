@@ -1,43 +1,134 @@
 .download-button {
-    display: inline-block;
-    background-color: #4CAF50;
-    color: white;
-  
-    font-size: 16px;
-    border: none;
-    width: 200px;
-    height: 30px;
-    border-radius: 4px;
-    margin-right: 10px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-  }
-  
-  .download-button i {
-    margin-right: 5px;
-  }
-  
-  .download-button:hover {
-    background-color: #060806;
-  }
-  .download-button1 {
-    display: inline-block;
-    background-color: #4CAF50;
-    color: white;
-    font-size: 16px;
-    border: none;
-    width: 140px;
-    height: 30px;
-    border-radius: 4px;
-    margin-right: 10px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-  }
-  
-  .download-button1 i {
-    margin-right: 5px;
-  }
-  
-  .download-button1:hover {
-    background-color: #060806;
-  }
+  display: inline-block;
+  background-color: #4CAF50;
+  color: white;
+
+  font-size: 16px;
+  border: none;
+  width: 200px;
+  height: 30px;
+  border-radius: 4px;
+  margin-right: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.download-button i {
+  margin-right: 5px;
+}
+
+.download-button:hover {
+  background-color: #060806;
+}
+.download-button1 {
+  display: inline-block;
+  background-color: #4CAF50;
+  color: white;
+  font-size: 16px;
+  border: none;
+  width: 140px;
+  height: 30px;
+  border-radius: 4px;
+  margin-right: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.download-button1 i {
+  margin-right: 5px;
+}
+
+.download-button1:hover {
+  background-color: #060806;
+}
+
+.generic-ids-loading {
+  padding: 16px;
+  text-align: center;
+  color: #666;
+}
+
+.generic-ids-actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 12px;
+}
+
+.generic-id-import-block {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.generic-id-import-file {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 220px;
+}
+
+.generic-id-file-name {
+  font-size: 12px;
+  color: #666;
+  word-break: break-all;
+}
+
+.generic-id-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* Bulk action buttons (Approve/Reject, Accept/Reject) above table on checkbox select */
+:host ::ng-deep .vendor-subcategory-table .ui-table-caption .caption-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 8px;
+  float: none !important;
+  width: auto !important;
+}
+
+:host ::ng-deep .vendor-subcategory-table .caption-action-item {
+  display: inline-flex !important;
+  flex: 0 0 auto;
+  margin: 0 !important;
+}
+
+:host ::ng-deep .vendor-subcategory-table .caption-actions .btn-group {
+  float: none !important;
+  margin-left: 0 !important;
+  display: inline-flex !important;
+}
+
+:host ::ng-deep .vendor-subcategory-table .caption-actions .dt-buttons {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  gap: 8px;
+}
+
+:host ::ng-deep .vendor-subcategory-table .caption-actions .dynamic-button {
+  background-color: #1966b8 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 4px;
+  padding: 6px 14px;
+  font-size: 13px;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+:host ::ng-deep .vendor-subcategory-table .caption-actions .dynamic-button i {
+  color: #fff !important;
+}
+
+:host ::ng-deep .vendor-subcategory-table .caption-actions .dynamic-button:hover {
+  background-color: #145299 !important;
+}

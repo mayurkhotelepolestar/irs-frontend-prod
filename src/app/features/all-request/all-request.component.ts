@@ -81,17 +81,17 @@ export class AllRequestComponent implements OnInit {
       control_name: 'orderid',
       inputType: 'input',
       validations: [],
-      field_width: 'col-md-4'
+      field_width: 'col-md-2'
     },    
-    // {
-    //   label: 'Approved by',
-    //   placeholder: 'Approved by',
-    //   control_name: 'approvedby',
-    //   inputType: 'multi-select',
-    //   options: [],
-    //   validations: [],
-    //   field_width: 'col-md-2'
-    // },
+    {
+      label: 'Approved by',
+      placeholder: 'Approved by',
+      control_name: 'approvedby',
+      inputType: 'multi-select',
+      options: [],
+      validations: [],
+      field_width: 'col-md-2'
+    },
   ];
 
   constructor(private globalService: GlobalService,
@@ -99,7 +99,7 @@ export class AllRequestComponent implements OnInit {
     private toasterService: ToasterService,
     private sweetAlert:SweetAlertService,public authService: AuthService, private excel: ExcelService) {
     this.getColumns();
-    Promise.all([this.getDropdownData('category'), this.getUserList()]).then(val =>{    
+    Promise.all([this.getDropdownData('category'), this.getUserList(), this.getApproverList()]).then(val =>{    
       this.getTableDataOrder();
     }).catch(err=>{
     });
@@ -110,26 +110,51 @@ export class AllRequestComponent implements OnInit {
   }
 
   getUserList(){
-    return new Promise((resolve,reject)=>{
+    return new Promise<void>((resolve,reject)=>{
      this.globalService.getRequest('master/get-users').subscribe(
        (res:any)=>{
          if(res.sc==1){
           this.userList = res.result;
          _.each(this.userList,item=>{
            item.label = item.name + " " + '('+ item.email+')';
-           item.value = item.id && item.id.toString()
-           item.rolename = item.role==1?'Admin':'User';           
-           resolve();
+           item.value = item.id && item.id.toString();
+           item.rolename = item.role==1?'Admin':'User';
          });
-         let options = JSON.parse(JSON.stringify(this.userList));
-         this.formFieldDropdownArray[_.findIndex(this.formFieldDropdownArray, { control_name: 'requestedby' })].options = options;
+         const requestedIdx = _.findIndex(this.formFieldDropdownArray, { control_name: 'requestedby' });
+         if (requestedIdx >= 0) {
+           this.formFieldDropdownArray[requestedIdx].options = JSON.parse(JSON.stringify(this.userList));
+         }
        }
+       resolve();
      },
      err=>{
-       reject()
+       reject();
      }
-     )
-    })
+     );
+    });
+   }
+
+  getApproverList(){
+    return new Promise<void>((resolve,reject)=>{
+     this.globalService.getRequest('master/get-approvers').subscribe(
+       (res:any)=>{
+         if(res.sc==1 && res.result){
+          _.each(res.result, item=>{
+            item.label = item.name + " (" + item.email + ")";
+            item.value = item.id && item.id.toString();
+          });
+          const approvedIdx = _.findIndex(this.formFieldDropdownArray, { control_name: 'approvedby' });
+          if (approvedIdx >= 0) {
+            this.formFieldDropdownArray[approvedIdx].options = JSON.parse(JSON.stringify(res.result));
+          }
+         }
+         resolve();
+       },
+       err=>{
+         reject();
+       }
+     );
+    });
    }
 
   getDropdownData(masterType,type?){
@@ -138,7 +163,7 @@ export class AllRequestComponent implements OnInit {
       obj= {'masterType':masterType};
     }
     
-    return new Promise((resolve, reject) => {
+    return new Promise<void>((resolve, reject) => {
       this.globalService.getRequest('procurement/getDropdownData',obj).subscribe(
         (response: any) => {
 
@@ -167,6 +192,7 @@ export class AllRequestComponent implements OnInit {
       )
     });
   }
+
 
   getTableDataOrder(){
     this.apihitting=true;

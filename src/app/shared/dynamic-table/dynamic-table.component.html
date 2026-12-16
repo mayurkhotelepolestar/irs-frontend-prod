@@ -202,6 +202,38 @@
             <input type="text" pInputText size="50" placeholder="Search..."
               (input)="dt.filterGlobal($event.target.value, 'contains')">
           </div>
+          <div class="caption-date-global-search-row" style="clear: both; display:flex; align-items:center; justify-content:space-between; flex-wrap: wrap; gap:8px; width:100%; padding-top: 8px; box-sizing: border-box;">
+            <div style="display:flex; align-items:center; flex-wrap: wrap; gap:8px;" *ngIf="showGlobalDateFilter">
+              <label style="margin:0; font-size:12px; color:#666;">From:</label>
+              <input
+                type="date"
+                [(ngModel)]="globalFromDate"
+                [ngModelOptions]="{standalone: true}"
+                (ngModelChange)="applyGlobalDateFilter()"
+                style="height: 30px; border: 1px solid #d6d6d6; border-radius: 4px; padding: 0 8px; min-width: 170px;"
+              />
+              <label style="margin:0; font-size:12px; color:#666;">To:</label>
+              <input
+                type="date"
+                [(ngModel)]="globalToDate"
+                [ngModelOptions]="{standalone: true}"
+                (ngModelChange)="applyGlobalDateFilter()"
+                style="height: 30px; border: 1px solid #d6d6d6; border-radius: 4px; padding: 0 8px; min-width: 170px;"
+              />
+              <button
+                type="button"
+                class="btn btn-secondary"
+                style="padding: 5px 10px; font-size: 12px;"
+                (click)="clearGlobalDateFilter()">
+                Clear
+              </button>
+            </div>
+            <div class="custom-search-table" *ngIf="isGlobalSearch">
+            <!-- <i class="fa fa-search"></i> -->
+            <input type="text" pInputText size="50" placeholder="Search..."
+              (input)="dt.filterGlobal($event.target.value, 'contains')">
+            </div>
+          </div>
         </div>
       </ng-template>
       <!-- <div>
@@ -259,7 +291,7 @@
                 <p-tableCheckbox *ngIf="   (rowData.approvar_level_id== 7 || rowData.approvar_level_id== 8 || rowData.approvar_level_id== 9  )" [value]="rowData"  ></p-tableCheckbox>
               </td>
               <td *ngIf="isBulkSelect" style="width: 41px;">
-                <p-tableCheckbox *ngIf="   ( rowData.allocated_to )" [value]="rowData"  ></p-tableCheckbox>
+                <p-tableCheckbox *ngIf="(rowData.allocated_to) && (rowData.showBulkCheckbox !== false)" [value]="rowData"></p-tableCheckbox>
               </td>
             </tr>
             

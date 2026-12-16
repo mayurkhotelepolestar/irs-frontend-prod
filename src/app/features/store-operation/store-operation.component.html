@@ -1,10 +1,16 @@
-<div class="popup-master-project-tyu">
+<div class="popup-master-project-tyu" [class.alloc-tab-active]="tabIndex === 2">
   <div class="custom-m-scroll-menu">
   <ul class="nav nav-pills" id="myTab" role="tablist">
       <li class="nav-item">
-          <a class="nav-link " (click)="tabIndex=0;tabledata=null;" id="home-tab" 
-              data-toggle="tab"  role="tab" aria-controls="home" aria-selected="true"
-              [ngClass]="{'active show': tabIndex==0}">New Asset</a>
+          <a class="nav-link" (click)="openAssetManagementDashboard()" id="mgmt-dash-tab"
+              data-toggle="tab" role="tab" aria-controls="mgmt-dash" aria-selected="true"
+              [ngClass]="{'active show': tabIndex==0}">Asset Management Dashboard</a>
+      </li>
+
+      <li class="nav-item">
+          <a class="nav-link" (click)="tabIndex=1;tabledata=null;" id="home-tab"
+              data-toggle="tab" role="tab" aria-controls="home" aria-selected="false"
+              [ngClass]="{'active show': tabIndex==1}">New Asset</a>
       </li>
 
       <li class="nav-item">
@@ -20,9 +26,9 @@
     </li> 
   </ul>             
 </div>
-<div class="tab-content" id="myTabContent" style="margin-top: 8px;">
-  <div class="tab-pane fade" id="category" *ngIf="tabIndex==0" role="tabpanel" aria-labelledby="home-tab"
-      [ngClass]="{' in active show': tabIndex==0}">
+<div class="tab-content" id="myTabContent" style="margin-top: 8px;" [class.alloc-tab-active]="tabIndex === 2">
+  <div class="tab-pane fade" id="category" *ngIf="tabIndex==1" role="tabpanel" aria-labelledby="home-tab"
+      [ngClass]="{' in active show': tabIndex==1}">
 
 
 <button class="buttonAddAsset" (click)="addNewAsset()">Add Asset</button>
@@ -60,8 +66,8 @@ margin-bottom: 1.8rem; font-weight: bold; margin-top: 20px; text-align: center; 
 </div>
 </section>
 <div class="editSection">
-<div class="tab-pane fade" id="category" *ngIf="tabIndex==0" role="tabpanel" aria-labelledby="home-tab"
-[ngClass]="{' in active show': tabIndex==0}">
+<div class="tab-pane fade" id="category" *ngIf="tabIndex==1" role="tabpanel" aria-labelledby="home-tab"
+[ngClass]="{' in active show': tabIndex==1}">
    <app-dynamic-table id="tblNew" class ="users-button" [columns]="allocationColumn" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="allocationDetails"
 (onOperationClick)="onOperationClick($event)" (onclickableItemClicked)="onClickingCell($event)"
 [isRowWiseActionOptions]="true"  [isFilterRow]="true"></app-dynamic-table>
@@ -101,188 +107,123 @@ margin-bottom: 1.8rem; font-weight: bold; margin-top: 20px; text-align: center; 
 </div> -->
 </div>
   </div>
-   <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
-      [ngClass]="{' in active show': tabIndex==1}">
-      <!-- <app-dynamic-table  class="master"   *ngIf="tabIndex==1" [columns]="inventaryList" [data]="inventaryListdetails"
-          [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions"
-          (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table> -->
+  <div class="tab-pane fade vendor-subcategory-table asset-mgmt-dash-tab" *ngIf="tabIndex==0" role="tabpanel" id="mgmt-dash-panel"
+      [ngClass]="{' in active show': tabIndex==0}">
+    <app-asset-management-dashboard></app-asset-management-dashboard>
   </div>
-  <div class="tab-pane fade view-items" *ngIf="tabIndex==2" role="tabpanel" aria-labelledby="profile-tab"
+  <div class="tab-pane fade view-items alloc-tab" *ngIf="tabIndex==2" role="tabpanel" aria-labelledby="profile-tab"
       [ngClass]="{' in active show': tabIndex==2}">
-    <div class="container">
+    <div class="alloc-tab-inner alloc-tab-stack">
 
-     
-<!-- <button mat-raised-button style="background-color: #28a745; width: 150px;" (click)="saveOption()" [disabled]="!selectedOption">Search</button> -->
-
-
- <div class="containerSearch"> 
-  <input style="width: 160px; margin-left: -20px; "  placeholder="By Serial Number" type="text" id="search" name="search" class="form-control" autocomplete="off" [(ngModel)]="serialNumberSearch" (keyup)="getSuggestions($event.target.value)"  (focus)="onInputSerialFocus()" >
-  <button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: 10px ;" type="button"   (click)="apihitting?'':getTableDataOrder();" class="main-btn" >  <i *ngIf="apihitting"   class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Search'}} </button>
-
-
-<input style="width: 160px;  margin-left: 5px;"  placeholder="By Employee ID" type="text" id="empid" name="empid" class="form-control" autocomplete="off" [(ngModel)]="empidSearch" (keyup)="getEmpIDSuggestions($event.target.value)"  (focus)="onInputEmployeeIDFocus()" >
-<button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: 10px; " type="button"  (click)="apihittingempId?'':getTableDataEmployeeID();" class="main-btn" >  <i *ngIf="apihittingempId" class="fas fa-circle-notch fa-spin"></i> {{apihittingempId?'':'Search'}} </button>
-
-
-<input style="width: 160px;  margin-left: 5px;"  placeholder="By Employee Name" type="text" id="name" name="name" class="form-control" autocomplete="off" [(ngModel)]="searchText" (keyup)="getNameSuggestions($event.target.value)"  (focus)="onInputFocus()" >
-<button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: 10px; " type="button"  (click)="apihittingName?'':getTableDataEmpName();" class="main-btn" >  <i *ngIf="apihittingName" class="fas fa-circle-notch fa-spin"></i> {{apihittingName?'':'Search'}} </button>
-
-
-<input style="width: 160px;margin-left: 5px;"  placeholder="By Employee email" type="text" id="empId" name="search" class="form-control" autocomplete="off"  [(ngModel)]="emailSearchText" (keyup)="getEmailSuggestions($event.target.value)"   (focus)="onInputEmailFocus()">
-<button style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1));margin-left: 10px;"   type="button"   (click)="apihittingId?'':getTableDataEmpId();" class="main-btn" >  <i *ngIf="apihittingId" class="fas fa-circle-notch fa-spin"></i> {{apihittingId?'':'Search'}} </button>
-
-
-</div> 
-<!-- <div class="containerSearch" #searchContainer>
-
-  
-  <input
-    style="width: 160px; margin-left: -20px;"
-    placeholder="By Serial Number"
-    type="text"
-    class="form-control"
-    autocomplete="off"
-    [(ngModel)]="serialNumberSearch"
-    (keyup)="getSuggestions($event.target.value)"
-    (focus)="onInputSerialFocus()">
-
-  <button
-    style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: 10px;"
-    type="button"
-    class="main-btn"
-    (click)="apihitting ? '' : getTableDataOrder()">
-    <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i>
-    {{ apihitting ? '' : 'Search' }}
-  </button>
-
-
-  
-  <input
-    style="width: 160px; margin-left: 5px;"
-    placeholder="By Employee ID"
-    type="text"
-    class="form-control"
-    autocomplete="off"
-    [(ngModel)]="empidSearch"
-    (keyup)="getEmpIDSuggestions($event.target.value)"
-    (focus)="onInputEmployeeIDFocus()">
-
-  <button
-    style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: 10px;"
-    type="button"
-    class="main-btn"
-    (click)="apihittingempId ? '' : getTableDataEmployeeID()">
-    <i *ngIf="apihittingempId" class="fas fa-circle-notch fa-spin"></i>
-    {{ apihittingempId ? '' : 'Search' }}
-  </button>
-
-
- 
-  <input
-    style="width: 160px; margin-left: 5px;"
-    placeholder="By Employee Name"
-    type="text"
-    class="form-control"
-    autocomplete="off"
-    [(ngModel)]="searchText"
-    (keyup)="getNameSuggestions($event.target.value)"
-    (focus)="onInputFocus()">
-
-  <button
-    style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: 10px;"
-    type="button"
-    class="main-btn"
-    (click)="apihittingName ? '' : getTableDataEmpName()">
-    <i *ngIf="apihittingName" class="fas fa-circle-notch fa-spin"></i>
-    {{ apihittingName ? '' : 'Search' }}
-  </button>
-
-
-
-  <input
-    style="width: 160px; margin-left: 5px;"
-    placeholder="By Employee email"
-    type="text"
-    class="form-control"
-    autocomplete="off"
-    [(ngModel)]="emailSearchText"
-    (keyup)="getEmailSuggestions($event.target.value)"
-    (focus)="onInputEmailFocus()">
-
-  <button
-    style="background: linear-gradient(5deg, #32c136 0%, rgba(11, 156, 49, 1)); margin-left: 10px;"
-    type="button"
-    class="main-btn"
-    (click)="apihittingId ? '' : getTableDataEmpId()">
-    <i *ngIf="apihittingId" class="fas fa-circle-notch fa-spin"></i>
-    {{ apihittingId ? '' : 'Search' }}
-  </button>
-
-</div> -->
-
-<div class="suggestionsEmail" *ngIf="inputEmailIsFocused" >
-<ul *ngIf="filteredEmailSuggestions.length > 0">
-  <li *ngFor="let suggestion of filteredEmailSuggestions" (click)="selectEmail(suggestion.email)">{{ suggestion.email }}</li>
-</ul>
-</div>
-<div class="suggestionsName" *ngIf="inputIsFocused"  >
-<ul *ngIf="filteredSuggestions.length > 0">
-  <li *ngFor="let suggestion of filteredSuggestions" (click)="selectName(suggestion.name)">{{ suggestion.name }}</li>
-</ul>
-</div>
-<div class="suggestionsEmpId" *ngIf="inputEmployeeIdFocused"  >
-<ul *ngIf="filteredEmailIDSuggestions.length > 0">
-  <li *ngFor="let suggestion of filteredEmailIDSuggestions" (click)="selectEmpID(suggestion.id)">{{ suggestion.id }}</li>
-</ul>
-</div>
-<div class="suggestions" *ngIf="inputSerialFocused">
-  <ul *ngIf="suggestions.length > 0">
-    <li
-      *ngFor="let suggestion of suggestions"
-      (mousedown)="selectSerialNumber(suggestion.serial_number)">
-      {{ suggestion.serial_number }}
-    </li>
-  </ul>
-</div>
-
-</div>
-
-
-   
-
-      
-
-     
-        <!-- <button class="btnAllocation" *ngIf="allocationHistoryBtn" type="button" (click)="getApprovalHistory();" > Allocation History </button>
-        <div class="danger" *ngIf="showMessage">
-          <strong> Under Approval</strong>
+    <div class="alloc-search-strip">
+      <div class="alloc-search-row containerSearch">
+        <div class="alloc-search-field">
+          <span class="alloc-field-label">Serial number</span>
+          <div class="alloc-input-row">
+            <input id="alloc-serial-search" type="text" name="search" class="form-control alloc-input"
+              placeholder="Enter serial no." autocomplete="off"
+              [(ngModel)]="serialNumberSearch" (keyup)="getSuggestions($event.target.value)" (focus)="onInputSerialFocus()">
+            <button type="button" class="alloc-btn-search main-btn" [disabled]="apihitting" (click)="apihitting ? null : getTableDataOrder()" title="Search">
+              <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i>
+              <i *ngIf="!apihitting" class="fas fa-search"></i>
+            </button>
+          </div>
+          <div class="alloc-suggestions suggestions" *ngIf="inputSerialFocused && suggestions?.length">
+            <ul>
+              <li *ngFor="let suggestion of suggestions" (mousedown)="selectSerialNumber(suggestion.serial_number)">
+                {{ suggestion.serial_number }}
+              </li>
+            </ul>
+          </div>
         </div>
-        <button class="btnAllocationAsset" *ngIf="showBtn"  type="button" (click)="getAllocation();"  > Allocate Asset </button>
-        <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getDeallocation();" class="cancel-btn" > DeAllocate  </button> -->
-      
-           <!-- <app-dynamic-table class="user" (onActionClick)="onActionClick($event)" [columns]="deallocationColumn" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="deallocationListdetails" [isFilterRow]="true" class="master" [isRowWiseActionOptions]="true"></app-dynamic-table>  -->
-           
-           
-           <!-- <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getReallocation();"  > ReAllocate  </button> -->
-           <div style="display: flex; margin-left: 20px; margin-top: 10px; padding-bottom: 10px;">
-            <div>             <button class="btnAllocation" *ngIf="allocationHistoryBtn" type="button" (click)="getApprovalHistory();" > Allocation History </button></div>
 
-           <div class="danger" *ngIf="showMessage">
-             <strong> Under Approval</strong>
-           </div>
-           <div class="danger" *ngIf="showStatus">
-            <strong> Asset is Scrap</strong>
+
+        <div class="alloc-search-field">
+          <span class="alloc-field-label">Employee ID</span>
+          <div class="alloc-input-row">
+            <input id="alloc-empid-search" type="text" name="empid" class="form-control alloc-input"
+              placeholder="Employee ID" autocomplete="off"
+              [(ngModel)]="empidSearch" (keyup)="getEmpIDSuggestions($event.target.value)" (focus)="onInputEmployeeIDFocus()">
+            <button type="button" class="alloc-btn-search main-btn" [disabled]="apihittingempId" (click)="apihittingempId ? null : getTableDataEmployeeID()" title="Search">
+              <i *ngIf="apihittingempId" class="fas fa-circle-notch fa-spin"></i>
+              <i *ngIf="!apihittingempId" class="fas fa-search"></i>
+            </button>
           </div>
-          <div><button class="btnAllocationAsset" *ngIf="showBtn"  type="button" (click)="getAllocation();"  > Allocate Asset </button></div> 
-         <div> <button class="deAllocation" *ngIf="deallocated"   type="button" (click)="getDeallocation();" class="cancel-btn" > DeAllocate  </button></div> 
-          <div> <button class="reAllocation"  *ngIf="deallocated"   type="button" (click)="getReallocation();"  > ReAllocate  </button></div>
+          <div class="alloc-suggestions suggestionsEmpId" *ngIf="inputEmployeeIdFocused && filteredEmailIDSuggestions?.length">
+            <ul>
+              <li *ngFor="let suggestion of filteredEmailIDSuggestions" (click)="selectEmpID(suggestion.id)">{{ suggestion.id }}</li>
+            </ul>
           </div>
-           <section class="scrollable-section">
-<!-- content goes here -->         
-<div  *ngIf="searchData && showSearchData "  >
+        </div>
+
+        <div class="alloc-search-field">
+          <span class="alloc-field-label">Employee name</span>
+          <div class="alloc-input-row">
+            <input id="alloc-name-search" type="text" name="name" class="form-control alloc-input"
+              placeholder="Employee name" autocomplete="off"
+              [(ngModel)]="searchText" (keyup)="getNameSuggestions($event.target.value)" (focus)="onInputFocus()">
+            <button type="button" class="alloc-btn-search main-btn" [disabled]="apihittingName" (click)="apihittingName ? null : getTableDataEmpName()" title="Search">
+              <i *ngIf="apihittingName" class="fas fa-circle-notch fa-spin"></i>
+              <i *ngIf="!apihittingName" class="fas fa-search"></i>
+            </button>
+          </div>
+          <div class="alloc-suggestions suggestionsName" *ngIf="inputIsFocused && filteredSuggestions?.length">
+            <ul>
+              <li *ngFor="let suggestion of filteredSuggestions" (click)="selectName(suggestion.name)">{{ suggestion.name }}</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="alloc-search-field">
+          <span class="alloc-field-label">Employee email</span>
+          <div class="alloc-input-row">
+            <input id="alloc-email-search" type="text" name="empEmail" class="form-control alloc-input"
+              placeholder="Employee email" autocomplete="off"
+              [(ngModel)]="emailSearchText" (keyup)="getEmailSuggestions($event.target.value)" (focus)="onInputEmailFocus()">
+            <button type="button" class="alloc-btn-search main-btn" [disabled]="apihittingId" (click)="apihittingId ? null : getTableDataEmpId()" title="Search">
+              <i *ngIf="apihittingId" class="fas fa-circle-notch fa-spin"></i>
+              <i *ngIf="!apihittingId" class="fas fa-search"></i>
+            </button>
+          </div>
+          <div class="alloc-suggestions suggestionsEmail" *ngIf="inputEmailIsFocused && filteredEmailSuggestions?.length">
+            <ul>
+              <li *ngFor="let suggestion of filteredEmailSuggestions" (click)="selectEmail(suggestion.email)">{{ suggestion.email }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="alloc-actions-inline" *ngIf="searchData && showSearchData">
+        <button class="btnAllocation alloc-btn alloc-btn-history" *ngIf="allocationHistoryBtn" type="button" (click)="getApprovalHistory();">
+          <i class="fas fa-history"></i> Allocation History
+        </button>
+        <div class="danger alloc-alert" *ngIf="showMessage"><i class="fas fa-exclamation-circle"></i><strong>Under Approval</strong></div>
+        <div class="danger alloc-alert alloc-alert-warn" *ngIf="showStatus"><i class="fas fa-recycle"></i><strong>Asset is Scrap</strong></div>
+        <button class="btnAllocationAsset alloc-btn alloc-btn-primary" *ngIf="showBtn && !isAllocAssetNotWorking" type="button" (click)="getAllocation();">
+          <i class="fas fa-plus-circle"></i> Allocate Asset
+        </button>
+        <button class="deAllocation alloc-btn alloc-btn-danger" *ngIf="deallocated && !isAllocAssetNotWorking" type="button" (click)="getDeallocation();">
+          <i class="fas fa-unlink"></i> DeAllocate
+        </button>
+        <button class="reAllocation alloc-btn alloc-btn-accent" *ngIf="deallocated && !isAllocAssetNotWorking" type="button" (click)="getReallocation();">
+          <i class="fas fa-random"></i> ReAllocate
+        </button>
+      </div>
+    </div>
+
+    <div class="alloc-main-fill" *ngIf="!searchData || !showSearchData">
+      <section class="alloc-empty-state">
+        <div class="alloc-empty-icon"><i class="fas fa-box-open"></i></div>
+        <h3 class="alloc-empty-title">No asset loaded yet</h3>
+        <p class="alloc-empty-text">Search by serial number, employee ID, name, or email to view allocation details and actions.</p>
+      </section>
+    </div>
+
+    <div class="alloc-main-fill" *ngIf="searchData && showSearchData">
+    <section class="alloc-results-panel">
+      <div class="alloc-results-scroll">
+        <div class="alloc-results-body">
  <p-fieldset legend="Asset & Supplier Detail">
- 
-   <div class="section1"   >
+   <div class="section1 alloc-detail-text">
     <div class="item"><span class="asset">Serial/Licence No. </span> : <span class="laptop"> &nbsp;{{searchData.serial_number}}</span></div>
     <div class="item"><span class="asset">Asset Name  </span> : <span class="laptop">&nbsp;{{searchData.name}}</span></div>
     <div class="item"><span class="asset">Asset Type   </span> : <span class="laptop">&nbsp;{{searchData.type}} </span></div>       
@@ -332,7 +273,7 @@ margin-bottom: 1.8rem; font-weight: bold; margin-top: 20px; text-align: center; 
    </div>
  </p-fieldset> -->
  <p-fieldset legend="Allocation Detail">
-   <div class="section3" >
+   <div class="section3 alloc-detail-text">
     <div class="item"><span class="asset">Allocated to   </span> : <span class="laptop">&nbsp;{{searchData.allocated_to}} </span></div>
     <div class="item"><span class="asset">Employee ID   </span> : <span class="laptop"> &nbsp;{{searchData.employee_id}}</span></div>
     <div class="item"><span class="asset">Main Location </span> : <span class="laptop">&nbsp;{{searchData.main_location}}  </span></div>
@@ -346,7 +287,7 @@ margin-bottom: 1.8rem; font-weight: bold; margin-top: 20px; text-align: center; 
 
      
   </div>
-  <div class="searchDataCss">
+  <div class="searchDataCss alloc-detail-text">
         <div class="itemManage"><span class="asset">Company  </span> : <span class="laptop">&nbsp;{{searchData.company_name}} </span></div>
   <div class="itemManage"><span class="asset">Employee Email   </span> : <span class="laptop">{{searchData.employee_email}} </span></div>
   <div class="itemManage"><span class="asset">Asset Location  </span> : <span class="laptop">&nbsp;{{searchData.asset_location}} </span></div>
@@ -354,7 +295,7 @@ margin-bottom: 1.8rem; font-weight: bold; margin-top: 20px; text-align: center; 
 </p-fieldset>
 
 <p-fieldset legend="Attachment Details" *ngIf="searchData?.invoicefilename || searchData?.pofilename">
-<div class="attachement">
+<div class="attachement alloc-attachments">
 <button class="download-button" *ngIf="searchData?.pofilename" (click)="downloadFile(searchData?.pofilename)">
   <i class="fas fa-download"></i>Installation Report
 </button>
@@ -364,12 +305,12 @@ margin-bottom: 1.8rem; font-weight: bold; margin-top: 20px; text-align: center; 
 </div>
 </p-fieldset>
 
- 
-</div>
-</section>
-</div>
-</div>
-</div>
+        </div>
+      </div>
+    </section>
+    </div>
+    </div>
+  </div>
   <div class="tab-pane fade view-items" *ngIf="tabIndex==3" role="tabpanel" aria-labelledby="profile-tab"
       [ngClass]="{' in active show': tabIndex==3}">
 <div class="container">

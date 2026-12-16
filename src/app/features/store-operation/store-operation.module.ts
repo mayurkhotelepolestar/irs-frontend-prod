@@ -6,7 +6,7 @@ import {HttpClientModule} from '@angular/common/http';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { MatDialogModule } from '@angular/material';
 import { FieldsetModule } from "primeng/fieldset";
-
+import { AssetManagementDashboardComponent } from './asset-management-dashboard/asset-management-dashboard.component';
 import { FormsModule } from "@angular/forms";
 import {CalendarModule} from 'primeng/calendar';
 
@@ -20,7 +20,8 @@ import { MatInputModule } from '@angular/material/input';
 
 @NgModule({
     declarations: [
-        StoreOperationComponent
+        StoreOperationComponent ,
+        AssetManagementDashboardComponent
       
     ],
     imports: [

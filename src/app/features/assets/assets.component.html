@@ -1,17 +1,107 @@
 <div class="popup-master-project-tyu">
+  <input
+    #bulkStatusImport
+    type="file"
+    accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"
+    style="display: none"
+    (change)="onBulkStatusImportFileSelected($event)"
+  />
+
+  <p-dialog
+    class="custom-close"
+    [(visible)]="bulkImportDialogVisible"
+    [modal]="true"
+    [draggable]="false"
+    [resizable]="false"
+    [closable]="true"
+    [style]="{ width: '520px', maxWidth: '95vw' }"
+    [contentStyle]="{ 'max-height': '70vh' }"
+    [header]="'Bulk Import'"
+    (onHide)="closeBulkImportDialog()"
+  >
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <button type="button" class="main-btn" (click)="downloadBulkImportTemplate()">
+          <i class="fa fa-download" aria-hidden="true"></i>
+          Download Template
+        </button>
+      </div>
+
+      <div style="border:1px dashed #cfcfcf; border-radius:8px; padding:12px; background:#fafafa;">
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <input
+            #bulkImportDialogFile
+            type="file"
+            accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"
+            (change)="onBulkImportDialogFileChange($event)"
+          />
+          <div style="font-size:12px; color:#666; word-break:break-all;">
+            {{ bulkImportSelectedFileName || 'No file selected' }}
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; align-items:center; gap:10px; padding-top:6px;">
+        <button
+          type="button"
+          class="main-btn"
+          [disabled]="!bulkImportSelectedFile || bulkImportProcessing"
+          (click)="startBulkImportFromDialog()"
+        >
+          <i *ngIf="bulkImportProcessing" class="fas fa-circle-notch fa-spin"></i>
+          {{ bulkImportProcessing ? 'Importing...' : 'Import' }}
+        </button>
+        <button type="button" class="cancel-btn" (click)="closeBulkImportDialog()">Cancel</button>
+      </div>
+    </div>
+  </p-dialog>
+
+  <p-dialog
+    class="custom-close"
+    [(visible)]="statusExportDialogVisible"
+    [modal]="true"
+    [draggable]="false"
+    [resizable]="false"
+    [closable]="true"
+    [style]="{ width: '430px', maxWidth: '95vw' }"
+    [header]="'Export'"
+  >
+    <div class="status-export-dialog">
+      <div class="status-export-field">
+        <label>Export Type</label>
+        <select [(ngModel)]="selectedStatusExport" [disabled]="statusExportProcessing">
+          <option [ngValue]="null">Choose</option>
+          <option *ngFor="let option of statusExportOptions" [ngValue]="option.value">
+            {{ option.label }}
+          </option>
+        </select>
+      </div>
+      <div class="status-export-actions">
+        <button type="button" class="status-export-primary" [disabled]="statusExportProcessing" (click)="exportSelectedAssetStatusData()">
+          <i *ngIf="!statusExportProcessing" class="fa fa-download" aria-hidden="true"></i>
+          <i *ngIf="statusExportProcessing" class="fas fa-circle-notch fa-spin" aria-hidden="true"></i>
+          {{ statusExportProcessing ? 'Exporting...' : 'Export' }}
+        </button>
+        <button type="button" class="status-export-secondary" [disabled]="statusExportProcessing" (click)="statusExportDialogVisible=false">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </p-dialog>
+
   <div class="custom-m-scroll-menu">
   <ul class="nav nav-pills" id="myTab" role="tablist">
-  
-      <li class="nav-item"  >
-          <a class="nav-link" (click)="tabIndex=0;tabledataAll=null;getTableData3($event)" id="profile-tab"
-              data-toggle="tab"  role="tab" aria-controls="profile" aria-selected="false"
-              [ngClass]="{'active show': tabIndex==0}">Asset Master</a>
-      </li>
-      <li class="nav-item" *ngIf="authService.userInfo.value && authService.userInfo.value.role_name=='ADMIN'">
-        <a class="nav-link" (click)="tabIndex=3;tabledataAll=null;getTableData($event)" id="profile-tab"
-            data-toggle="tab" role="tab" aria-controls="profile" aria-selected="false"
-            [ngClass]="{'active show': tabIndex==3}">Approve Allocation</a>
+    <li class="nav-item">
+      <a class="nav-link" (click)="tabIndex=0;tabledataAll=null;getTableData3($event)" id="profile-tab"
+          data-toggle="tab" role="tab" aria-controls="profile" aria-selected="false"
+          [ngClass]="{'active show': tabIndex==0}">Asset Master</a>
     </li>
+    <li class="nav-item" *ngIf="authService.userInfo.value && authService.userInfo.value.role_name=='ADMIN'">
+      <a class="nav-link" (click)="tabIndex=3;tabledataAll=null;getTableData($event)" id="profile-tab"
+          data-toggle="tab" role="tab" aria-controls="profile" aria-selected="false"
+          [ngClass]="{'active show': tabIndex==3}">Approve Allocation</a>
+    </li>
+      
       <li class="nav-item" *ngIf="authService.userInfo.value && authService.userInfo.value.role_name=='ADMIN'">
         <a class="nav-link" (click)="tabIndex=1;tabledataAll=null;getTableData1($event)" id="profile-tab"
             data-toggle="tab"  role="tab" aria-controls="profile" aria-selected="false"
@@ -27,21 +117,23 @@
         data-toggle="tab"  role="tab" aria-controls="profile" aria-selected="false"
         [ngClass]="{'active show': tabIndex==4}">Bulk Ownership Transfer</a>
 </li>
-     
-<li class="nav-item"  >
-  <a class="nav-link" (click)="tabIndex=5;tabledataAll=null;getTableData5($event)" id="profile-tab"
-      data-toggle="tab"  role="tab" aria-controls="profile" aria-selected="false"
-      [ngClass]="{'active show': tabIndex==5}">Scrap & Theft</a>
+<li class="nav-item" *ngIf="authService.userInfo.value && (authService.userInfo.value.role_name=='ADMIN' || authService.userInfo.value.role_name=='IT_HELPDESK' || authService.userInfo.value.role_name=='IT_PROCUREMENT')">
+  <a class="nav-link" (click)="tabIndex=8;tabledataAll=null;loadAcknowledgementDashboard()" id="ack-dash-tab"
+      data-toggle="tab" role="tab" aria-controls="ack-dash" aria-selected="false"
+      [ngClass]="{'active show': tabIndex==8}">Asset Acknowledgement</a>
 </li>
+     
   </ul>
 </div>
 
 <div class="tab-content" id="myTabContent" style="margin-top: 8px;">
-<div class="tab-pane fade" id="category" *ngIf="tabIndex==3" role="tabpanel" aria-labelledby="home-tab"
-    [ngClass]="{' in active show': tabIndex==3}">
-    <app-dynamic-table id="tblNew" class ="users-button" [columns]="allocationColumn" [actionOptions]="actionOptions" (onActionClick)="onActionClick($event)" [data]="allocationDetails"
-(onOperationClick)="onOperationClick($event)" (onclickableItemClicked)="onClickingCell($event)" 
-[isRowWiseActionOptions]="true"  [isFilterRow]="true"></app-dynamic-table>
+<div class="tab-pane fade vendor-subcategory-table" id="category" *ngIf="tabIndex==0" role="tabpanel" aria-labelledby="home-tab"
+    [ngClass]="{' in active show': tabIndex==0}">
+    <app-dynamic-table class="users-button" *ngIf="tabIndex==0" [columns]="assetMasterColumn" [data]="assetMaster" [isBulkSelect]="isBulkSelect"
+        [isEditable]="false"
+        [showGlobalDateFilter]="true" [globalDateField]="'allocation_approved_at'"
+        [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions" (onclickableItemClicked)="onClickingCell($event)"
+        (onActionClick)="onActionClick($event)" [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
 </div>
 
 <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
@@ -58,22 +150,109 @@
 </div>
 
 <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
-    [ngClass]="{' in active show': tabIndex==0}">
-    <app-dynamic-table  class="users-button"   *ngIf="tabIndex==0" [columns]="assetMasterColumn" [data]="assetMaster" [isBulkSelect]="isBulkSelect"
-        [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions" (onclickableItemClicked)="onClickingCell($event)"
-        (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
-</div>
-<div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
-[ngClass]="{' in active show': tabIndex==5}">
-<app-dynamic-table  class="users-button"   *ngIf="tabIndex==5" [columns]="assetStatusColumn" [data]="assetFilterMaster" 
-    [tableOptions]="tableOptions" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions" (onclickableItemClicked)="onClickingCell($event)"
-    (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
+    [ngClass]="{' in active show': tabIndex==3}">
+    <app-dynamic-table id="tblNew" class="users-button" *ngIf="tabIndex==3" [columns]="allocationColumn" [actionOptions]="actionOptions"
+        (onActionClick)="onActionClick($event)" [data]="allocationDetails"
+        (onOperationClick)="onOperationClick($event)" (onclickableItemClicked)="onClickingCell($event)"
+        [isRowWiseActionOptions]="true" [isFilterRow]="true"></app-dynamic-table>
 </div>
 <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
 [ngClass]="{' in active show': tabIndex==4}">
 <app-dynamic-table  class="master"   *ngIf="tabIndex==4" [columns]="assetMasterColumn" [data]="bulkAllocated" [isBulkSelect]="isBulkSelect"  [isRowWiseActionOptions] = "true"
     [tableOptions]="tableOperations" (onOperationClick)="onOperationClick($event)" [actionOptions]="actionOptions"  (onclickableItemClicked)="onClickingCell($event)"
     (onActionClick)="onActionClick($event)"  [isFilterRow]="true" ></app-dynamic-table>
+</div>
+<div class="tab-pane fade vendor-subcategory-table" *ngIf="tabIndex==8" role="tabpanel" id="ack-dash-panel"
+  [ngClass]="{' in active show': tabIndex==8}">
+  <app-dynamic-table
+    class="master ack-dash-table"
+    *ngIf="tabIndex == 8"
+    [columns]="ackDashboardColumn"
+    [data]="ackDashboardRows"
+    [isFilterRow]="true"
+    [isRowWiseActionOptions]="true"
+    (onOperationClick)="onOperationClick($event)"
+    (onclickableItemClicked)="onClickingCell($event)"
+    (onActionClick)="onActionClick($event)"
+  ></app-dynamic-table>
+<!-- <div *ngIf="ackDashboardLoading" class="p-4 text-center text-muted">
+  <i class="fas fa-circle-notch fa-spin"></i> Loading…
+</div> -->
+<!-- <ng-container *ngIf="!ackDashboardLoading && ackDashboardSummary">
+  <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-2 mb-0 ack-dash-kpis">
+    <div class="col">
+      <div class="ack-kpi-card ack-kpi-total">
+        <div class="ack-kpi-top">
+          <div class="ack-kpi-icon"><i class="fa fa-cubes"></i></div>
+          <div class="ack-kpi-meta">
+            <div class="ack-kpi-label">Total assets</div>
+            <div class="ack-kpi-value">{{ ackDashboardSummary.total_assets || 0 }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="ack-kpi-card ack-kpi-triggered">
+        <div class="ack-kpi-top">
+          <div class="ack-kpi-icon"><i class="fas fa-bolt"></i></div>
+          <div class="ack-kpi-meta">
+            <div class="ack-kpi-label">Total triggered</div>
+            <div class="ack-kpi-value">{{ ackDashboardSummary.total_triggered }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="ack-kpi-card ack-kpi-pending">
+        <div class="ack-kpi-top">
+          <div class="ack-kpi-icon"><i class="fas fa-hourglass-half"></i></div>
+          <div class="ack-kpi-meta">
+            <div class="ack-kpi-label">Pending</div>
+            <div class="ack-kpi-value">{{ ackDashboardSummary.pending }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="ack-kpi-card ack-kpi-ack">
+        <div class="ack-kpi-top">
+          <div class="ack-kpi-icon"><i class="fas fa-check-circle"></i></div>
+          <div class="ack-kpi-meta">
+            <div class="ack-kpi-label">Acknowledged</div>
+            <div class="ack-kpi-value">{{ ackDashboardSummary.acknowledged }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="ack-kpi-card ack-kpi-denied">
+        <div class="ack-kpi-top">
+          <div class="ack-kpi-icon"><i class="fas fa-times-circle"></i></div>
+          <div class="ack-kpi-meta">
+            <div class="ack-kpi-label">Denied</div>
+            <div class="ack-kpi-value">{{ ackDashboardSummary.denied }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div
+    class="d-flex justify-content-start mb-2 px-1"
+    *ngIf="ackDashboardSummary"
+  >
+    <button
+      type="button"
+      class="main-btn"
+      [disabled]="ackDashboardExporting"
+      (click)="exportAcknowledgementDashboardToExcel()"
+    >
+      <i *ngIf="ackDashboardExporting" class="fas fa-circle-notch fa-spin" aria-hidden="true"></i>
+      <i *ngIf="!ackDashboardExporting" class="fa fa-download" aria-hidden="true"></i>
+      {{ ackDashboardExporting ? "Exporting…" : "Export to Excel" }}
+    </button>
+  </div>
+  
+</ng-container> -->
 </div>
 <!-- <div class="tab-pane fade vendor-subcategory-table" id="subcategory" role="tabpanel" aria-labelledby="home-tab"
     [ngClass]="{' in active show': tabIndex==3}">
@@ -320,19 +499,70 @@
       </app-dynamic-form>
     </p-fieldset>
     <p-fieldset *ngIf="showTheftForm" legend="Theft Details">
-      <app-dynamic-form #form20 [formField]="theftFormEdit" class="form-dynamic" >
-      </app-dynamic-form>
+     
+        
+          <app-dynamic-form #form20 [formField]="theftFormEdit" class="form-dynamic" >
+          </app-dynamic-form>
+       
+        <div class="asset-status-upload-card">
+          <div class="asset-status-upload-actions">
+            <input id="theftAttachmentInput" type="file" accept=".jpg,.jpeg,.png,.pdf" class="asset-status-file-input" (change)="onTheftAttachmentSelected($event)">
+            <label class="asset-status-upload-btn" for="theftAttachmentInput">
+              <i class="fas fa-upload"></i> Upload
+            </label>
+            <span class="asset-status-file-name" *ngIf="PoFile?.name" [title]="PoFile?.name">
+              {{ PoFile?.name }}
+            </span>
+            <button type="button" class="asset-status-download-btn" *ngIf="!PoFile && result?.theft_attachment_name" (click)="downloadFile(result?.theft_attachment_name)">
+              <i class="fas fa-download"></i> {{ result.theft_attachment_name }}
+            </button>
+          </div>
+        </div>
+      
       </p-fieldset> 
-    <p-fieldset *ngIf="showSoldForm" legend="Sold Details">
-      <app-dynamic-form #form21 [formField]="sodFormEdit" class="form-dynamic" >
-      </app-dynamic-form>
-    </p-fieldset>
+      <p-fieldset *ngIf="showSoldForm" legend="Sold Details">
+     
+      
+          <app-dynamic-form #form21 [formField]="sodFormEdit" class="form-dynamic">
+          </app-dynamic-form>
+      
+          <div class="asset-status-upload-card">
+            <div class="asset-status-upload-actions">
+              <input id="soldAttachmentInput" type="file"
+                accept=".jpg,.jpeg,.png,.pdf"
+                class="asset-status-file-input"
+                (change)="onSoldAttachmentSelected($event)">
+      
+              <label class="asset-status-upload-btn" for="soldAttachmentInput">
+                <i class="fas fa-upload"></i> Upload
+              </label>
+      
+              <span class="asset-status-file-name"
+                *ngIf="selectedFile?.name"
+                [title]="selectedFile?.name">
+                {{ selectedFile?.name }}
+              </span>
+      
+              <button type="button"
+                class="asset-status-download-btn"
+                *ngIf="!selectedFile && result?.sold_attachment_name"
+                (click)="downloadFile(result?.sold_attachment_name)">
+      
+                <i class="fas fa-download"></i>
+                {{ result.sold_attachment_name }}
+      
+              </button>
+            </div>
+          </div>
+      
+       <!-- missing closing div -->
+      </p-fieldset>
      <p-fieldset *ngIf="showEscrapForm" legend="E-Scrap Details">
       <app-dynamic-form #form22 [formField]="escrapFormEdit" class="form-dynamic" >
       </app-dynamic-form>
     </p-fieldset>
   
-    <p-fieldset legend="Attachment Details" *ngIf="result?.invoicefilename || result?.pofilename">
+    <p-fieldset legend="Attachment Details" *ngIf="result?.pofilename || result?.invoicefilename">
       <div class="attachement">
       <button class="download-button" *ngIf="result?.pofilename" (click)="downloadFile(result?.pofilename)">
         <i class="fas fa-download"></i> Installation Report
@@ -343,9 +573,10 @@
     </div>
     </p-fieldset>
    <!-- <app-button class="form-btn" *ngIf="allocationBtn" style="margin-left: 900px !important;" [btnLabel]="'Approve Allocation'" (click)="allocateAssetMaster($event)" ></app-button>  -->
-   <app-button class="form-btn"  style="margin-left: 950px !important ; margin-top :20px !important;" [btnLabel]="'Save'" (click)="assetStatusChange($event)" ></app-button>
-
-  <button class="cancel-btn" style="margin-left:1070px ; margin-top: -110px !important;" type="button" (click)="onCancelClick($event)">Cancel</button>
+  
+    <app-button class="form-btn" style="margin-left: 980px !important;" [btnLabel]="'Save'" (click)="assetStatusChange($event)"></app-button>
+    <button class="cancel-btn" style="margin-left:10px"  type="button" (click)="onCancelClick($event)">Cancel</button>
+  
      
 </p-dialog>
 <p-dialog class="custom-close" [blockScroll]=true [(visible)]="deAllocation" *ngIf="deAllocation" [positionTop]="90" [header]="'Approve Deallocation'" [maximizable]="true" [modal]="true" [responsive]="true"
@@ -512,5 +743,53 @@
   
 
 </div> 
+</p-dialog>
+
+<p-dialog
+class="custom-close"
+[blockScroll]="true"
+[(visible)]="auditHistoryVisible"
+[header]="'Audit History' + (auditHistorySerial ? ' - ' + auditHistorySerial : '')"
+[modal]="true"
+[responsive]="true"
+[style]="{width: '1220px', minWidth: '200px'}"
+>
+<div class="custome-table seven" style="height: auto;">
+  <div class="custom-table-scroll tiopkl" style="max-height: 460px; overflow: auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>Is Current</th>
+          <th>Employee name</th>
+          <th>Email Triggered</th>
+          <th>Trigger Date</th>
+          <th>Needs Audit</th>
+          <th>Acknowledgement Status</th>
+          <th>Acknowledgement Date</th>
+          <th>Audit Remarks</th>
+          <th>Created</th>
+          <th>Updated</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of auditHistoryRows">
+          <td>{{ item.iscurrent }}</td>
+          <td>{{ item.employee_name_display }}</td>
+          <td>{{ item.email_triggered }}</td>
+          <td>{{ item.trigger_date }}</td>
+          <td>{{ item.needs_audit }}</td>
+          <td>{{ item.acknowledgement_status }}</td>
+          <td>{{ item.audit_date }}</td>
+          <td style="max-width: 260px; white-space: normal;">{{ item.audit_remarks }}</td>
+          <td>{{ item.created_date }}</td>
+          <td>{{ item.updated_date }}</td>
+        </tr>
+        <tr *ngIf="!auditHistoryRows?.length">
+          <td colspan="10" class="text-center text-muted py-3">No audit history found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 </p-dialog>
 

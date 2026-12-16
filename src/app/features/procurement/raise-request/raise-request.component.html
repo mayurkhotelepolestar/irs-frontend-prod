@@ -85,9 +85,9 @@
             </tr>
         </thead>
         <tbody>
-            <tr *ngFor="let item of tableData;let i=index;">
-                <td *ngFor="let itemdata of item | keyvalue;" [hidden]="itemdata.key == 'id' || itemdata.key == 'Poshow' || itemdata.key ==  'ShowPo1' || ( itemdata.key == 'eckbox' && isUserDeliveryView) || ( itemdata.key == 'eckbox' && isSuspendRequest)   || ( itemdata.key == 'eckbox' && isDeliveryRequest) || (itemdata.key == 'eckbox' && isDeliveryView) || (itemdata.key == 'eckbox' && showProcurementView) || (itemdata.key == 'delivery_remark' && showProcurementView) || (itemdata.key == 'delivery_remark' && isSuspendRequest) || (itemdata.key == 'delivered_at' && showProcurementView)|| (itemdata.key == 'delivered_at' && isSuspendRequest)">    
-                        <span *ngIf=" itemdata.key!='5Value' && itemdata.key!='7Total Cost' && itemdata.key!='8Vendor' && itemdata.key!='9WVendor' && itemdata.key!='expensive' && itemdata.key != 'id'  && itemdata.key != 'replacement' && itemdata.key != '9Vendor' ">
+          <tr *ngFor="let item of tableData;let i=index; trackBy: trackByStandardRow">
+            <td *ngFor="let itemdata of item | keyvalue: keepOriginalOrder; trackBy: trackByKeyValue" [hidden]="itemdata.key == 'id' || itemdata.key == 'Poshow' || itemdata.key ==  'ShowPo1' || ( itemdata.key == 'eckbox' && isUserDeliveryView) || ( itemdata.key == 'eckbox' && isSuspendRequest)   || ( itemdata.key == 'eckbox' && isDeliveryRequest) || (itemdata.key == 'eckbox' && isDeliveryView) || (itemdata.key == 'eckbox' && showProcurementView) || (itemdata.key == 'delivery_remark' && showProcurementView) || (itemdata.key == 'delivery_remark' && isSuspendRequest) || (itemdata.key == 'delivered_at' && showProcurementView)|| (itemdata.key == 'delivered_at' && isSuspendRequest)">    
+                        <span *ngIf=" itemdata.key!='5Value' && itemdata.key!='7Total Cost' && itemdata.key!='8Vendor' && itemdata.key!='9WVendor' && itemdata.key!='expensive' && itemdata.key != 'id'  && itemdata.key != 'replacement' && itemdata.key != '9Vendor' && itemdata.key != '9XIssuedFromStock'  && itemdata.key != '9YStockRemarks'  && itemdata.key != '9ZActualCost'">
                           
                     {{itemdata.value}}
                     
@@ -114,6 +114,34 @@
                     {{itemdata.value | indianCurrency}}
                   </span>
 
+                  <span *ngIf="(itemdata.key=='6Unit' || itemdata.key=='5Unit') && !isItHead1CartridgesFlow()">
+                    {{itemdata.value}}
+                  </span>
+
+                  <input
+                    *ngIf="(itemdata.key=='6Unit' || itemdata.key=='5Unit') && isItHead1CartridgesFlow()"
+                    type="number"
+                    style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd; width: 70px;"
+                    [disabled]="reviewCompleted"
+                    [ngModel]="itemdata.value"
+                    (ngModelChange)="onInputChange($event, $event, i, itemdata.key)"
+                    (input)="onKeyPress($event,$event.target.value,i,itemdata.key)"
+                    maxlength="4"
+                    min="1">
+
+                  <span *ngIf="itemdata.key=='84Remarks' && !isItHead1CartridgesFlow()">
+                    {{itemdata.value || '-'}}
+                  </span>
+
+                  <input
+                    *ngIf="itemdata.key=='84Remarks' && isItHead1CartridgesFlow()"
+                    style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd; width: 170px; height: 30px; padding: 2px 5px;"
+                    [disabled]="reviewCompleted"
+                    [ngModel]="itemdata.value"
+                    (ngModelChange)="onStandardRowRemarkChange($event, i, itemdata.key)"
+                    maxlength="200"
+                    placeholder="Enter remarks">
+
                   <span *ngIf="itemdata.key=='expensive' && (userRole == 'CFO' || userRole == 'GCFO')">
 
                     <input type="checkbox" (ngModelChange)="onExpensiveChange(itemdata.value,item.id)"  title="mark item for price review" [(ngModel)]="itemdata.value">
@@ -132,6 +160,28 @@
                   <p-dropdown *ngIf='(itemdata.key=="9WVendor") && isUpdateVendor' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" (onChange)="onAltVendorItemChange($event.value,i)" autoWidth="true" appendTo="body"></p-dropdown>
 
                   <p-dropdown *ngIf='(itemdata.key=="9Vendor") && (userRole == "IT HEAD 1" || userRole == "IT HEAD 2")' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" (onChange)="onVendorChange(itemdata.value,item.id,i)" autoWidth="true" appendTo="body" ></p-dropdown>
+
+                  <p-dropdown *ngIf="(itemdata.key === '9XIssuedFromStock' && isUpdateVendor)" placeholder="" id="financeLevel" class="fill-timesheet" filter="true" [options]="issuedFromStockOptions" [(ngModel)]="issued_from_stock" autoWidth="true" appendTo="body"></p-dropdown>
+
+<!-- Remarks input field -->
+<input 
+  style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd; width: 170px; height: 30px; padding: 2px 5px;" 
+  *ngIf='(itemdata.key=="9YStockRemarks") && isUpdateVendor' 
+  (change)="onRemarksChange($event, $event.target.value, i, itemdata.key)" 
+  value="{{itemdata.value}}" 
+  maxlength="200"
+  placeholder="Enter remarks">
+
+<!-- Actual Cost input field -->
+<input 
+type="number"
+style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd; width: 170px; height: 30px; padding: 2px 5px;" 
+*ngIf='(itemdata.key=="9ZActualCost") && isUpdateVendor' 
+(change)="onActualCostChange($event, $event.target.value, i, itemdata.key)" 
+value="{{itemdata.value}}" 
+placeholder="Enter actual cost"
+step="0.01"
+min="0">
 
                   <span *ngIf="itemdata.key == '9Vendor' && userRole != 'IT HEAD 1'   && userRole != 'IT HEAD 2'">
                           
@@ -608,6 +658,43 @@
                           <p-dropdown *ngIf='(itemdata.key=="9Vendor") && (userRole == "IT HEAD 1" || userRole == "IT HEAD 2")' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" (onChange)="onVendorChange(itemdata.value,item.id,i)" autoWidth="true" appendTo="body"  ></p-dropdown>
 
 
+                          <p-dropdown *ngIf="(itemdata.key === '9XIssuedFromStock' && isUpdateVendor)" placeholder="" id="financeLevel" class="fill-timesheet" filter="true" [options]="issuedFromStockOptions" [(ngModel)]="issued_from_stock" autoWidth="true" appendTo="body"></p-dropdown>
+                          <!-- Issued From Stock dropdown -->
+                          <!-- <p-dropdown 
+                          *ngIf='(itemdata.key=="9XIssuedFromStock") && isUpdateVendor' 
+                          placeholder="Select" 
+                          class="fill-timesheet itemwise-vendor" 
+                          filter="false" 
+                          [options]="issuedFromStockOptions" 
+                          optionLabel="label"
+                          optionValue="value"
+                          [(ngModel)]="itemdata.value" 
+                          (onChange)="onIssuedFromStockChange($event.value,i)" 
+                          autoWidth="true" 
+                          appendTo="body">
+                          </p-dropdown> -->
+                          
+                          <!-- Remarks input field -->
+                          <input 
+                          style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd; width: 170px; height: 30px; padding: 2px 5px;" 
+                          *ngIf='(itemdata.key=="9YStockRemarks") && isUpdateVendor' 
+                          (change)="onRemarksChange($event, $event.target.value, i, itemdata.key)" 
+                          value="{{itemdata.value}}" 
+                          maxlength="200"
+                          placeholder="Enter remarks">
+                          
+                          <!-- Actual Cost input field -->
+                          <input 
+                          type="number"
+                          style="font-size: 11px;color: #222; border-bottom: 1px solid #ddd; width: 170px; height: 30px; padding: 2px 5px;" 
+                          *ngIf='(itemdata.key=="9ZActualCost") && isUpdateVendor' 
+                          (change)="onActualCostChange($event, $event.target.value, i, itemdata.key)" 
+                          value="{{itemdata.value}}" 
+                          placeholder="Enter actual cost"
+                          step="0.01"
+                          min="0">
+                          
+                          
                           <!-- <p-dropdown *ngIf='(itemdata.key=="8Vendor") && displayItemVendor' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" (onChange)="onVendorNonItemChange($event.value,i)" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" autoWidth="true" appendTo="body"></p-dropdown>
 
                           <p-dropdown *ngIf='(itemdata.key=="9WVendor") && isUpdateVendor' placeholder="Select Vendor" class="fill-timesheet itemwise-vendor" filter="true" (onChange)="onAltVendorNonItemChange($event.value,i)" [options]="vendorOptions[i]" [(ngModel)]="itemdata.value" autoWidth="true" appendTo="body"></p-dropdown> -->
@@ -812,9 +899,14 @@
                 </div>
   
 
-                <div class="custom-btn-btm">
+                <!-- <div class="custom-btn-btm" *ngIf="reviewCompleted && !isUserApproval && !pendingStationary">
                   <button type="button" *ngIf="isUpdateVendor" (click)="apihitting?'':onUpdateVendorClick();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Update'}} </button> 
-                  <button type="button" *ngIf="isUpdateVendor" (click)="apihittingResend?'':onUpdateVendorFromTableData();" class="main-btn"> <i *ngIf="apihittingResend" class="fas fa-circle-notch fa-spin"></i> {{apihittingResend?'':'Resend PO mail'}} </button> 
+                  <button type="button" *ngIf="isUpdateVendor" (click)="apihittingResend?'':onUpdateVendorFromTableData();" class="main-btn"> <i *ngIf="apihittingResend" class="fas fa-circle-notch fa-spin"></i> {{apihittingResend?'':'Resend Mail'}} </button> 
+                  <button type="button" (click)="onApproverCancelClick();" class="cancel-btn">Cancel</button> 
+                 </div> -->
+                 <div class="custom-btn-btm">
+                  <button type="button" *ngIf="isUpdateVendor" (click)="apihitting?'':onUpdateVendorClick();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Update'}} </button> 
+                  <button type="button" *ngIf="isUpdateVendor" (click)="apihitting?'':onUpdateVendorFromTableData();" class="main-btn"> <i *ngIf="apihitting" class="fas fa-circle-notch fa-spin"></i> {{apihitting?'':'Resend mail'}} </button> 
                   <button type="button"*ngIf="isUpdateVendor" (click)="onApproverCancelClick();" class="cancel-btn">Cancel</button> 
                  </div>
                 <div class="custom-btn-btm" *ngIf="((!pendingStationary || stationaryApproved) && !pendingCostAdmin2) && (!reviewCompleted || isUserApproval)">
@@ -1245,7 +1337,7 @@
                       <tr *ngFor="let item of stationaryTableData;let i=index;">
                        
                           <td *ngFor="let itemdata of item | keyvalue;" [hidden]="itemdata.key == 'id' ||(itemdata.key == 'zsset_tracking') || itemdata.key == 'Poshow' || ( itemdata.key == 'eckbox' && isUserDeliveryView)|| ( itemdata.key == 'eckbox' && isSuspendRequest) || ( itemdata.key == 'eckbox' && isDeliveryRequest) || (itemdata.key == 'eckbox' && isDeliveryView) || (itemdata.key == 'eckbox' && showProcurementView) || (itemdata.key == 'delivery_remark' && showProcurementView) || (itemdata.key == 'delivery_remark' && isSuspendRequest) || (itemdata.key == 'delivered_at' && showProcurementView)|| (itemdata.key == 'delivered_at' && isSuspendRequest)  ">    
-                                   <span *ngIf='itemdata.key!="6Cost Per Unit" && itemdata.key!="7Total Cost" && itemdata.key!="expensive" && itemdata.key != "id"   && itemdata.key != "replacement"'>    
+                                   <span *ngIf='itemdata.key!="6Cost Per Unit" && itemdata.key!="7Total Cost" && itemdata.key!="expensive" && itemdata.key != "id"   && itemdata.key != "replacement"  '>    
                                                                     
                               <label style="max-width: 450px;" *ngIf="!( ((itemdata.key == 'delivery_remark' && !itemdata.value )|| (itemdata.key=='delivered_at' && !itemdata.value)) || (isUserDelivery && itemdata.key == 'eckbox')) ">
 

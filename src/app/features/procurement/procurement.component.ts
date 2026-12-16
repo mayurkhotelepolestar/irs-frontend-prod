@@ -402,16 +402,100 @@ export class ProcurementComponent implements OnInit {
     },
   ]);
 }
+  // getTableData(status){
+  //   let obj={status:status};
+  //   return new Promise((resolve,reject)=>{
+  //     this.globalService.getRequest('procurement/getRaiseData',obj).subscribe(
+  //     (response:any)=>{    
+  //       if(response && response.sc==1 && response.result && response.result.length){ 
+  //         _.each(response.result,item =>{
+            
+  //           item["typename"]=item.type==1?"Standard":"Non-Standard";
+  //           item.created_at =item.created_at && moment(item.created_at).format("YYYY-MM-DD");
+  //           if(item.approval_status && item.approval_status.includes("Approved")){
+  //             item.isStatusActive=1;     
+  //             item.isapproval_status="Approved"; 
+  //             item.approval_status="Approved";
+  //           }    
+  //           else if(item.approval_status && item.approval_status.includes("Rejected")){
+  //             item.isStatusDeactive=1;
+  //             item.isapproval_status="Rejected";
+  //             item.approval_status="Rejected";
+  //           }
+  //           if (item.delivery_status==1 && status==2 && !( item.confirmed_item == item.total_item) )  {
+  //             item.delivery_status="Partial Delivered"
+  //             item.isStatusPartial=1
+            
+  //           }
+  //           else if (item.delivery_status == 2 &&  status ==2 && !( item.confirmed_item == item.total_item)) {
+  //             item.delivery_status="Delivered"
+  //             item.isStatusActive=1
+  //           }
+  //           else if ( item.confirmed_item == item.total_item) {
+  //             item.delivery_status="Confirmed"
+  //             item.isStatusActive=1
+  //           }              
+            
+            
+  //           item.tableOptions = [{icon: 'fas fa-plus-circle', label: 'Raise A New Request', showSelection: false}];
+  //           if(!status){
+  //             item.actionOptions= item.isedit==1? [{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}, { icon: 'fas fa-edit', label: 'Edit Request' ,color:'#72b5b7'}] : item.isselfpending==1?[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}, { icon: 'far fa-thumbs-up', label: 'Approve/Reject' ,color:'rgb(146, 210, 148)'}]:[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
+  //           }
+  //           // } else if (status==2){
+  //           // //  this.actionOptions = [{ icon: 'far fa-eye', label: 'Delivery',color:'rgb(121, 172, 228)'}]
+  //           // }
+
+  //         //  if (status==2){
+  //         //   item.actionOptions=(item.delivery_status=='Delivered' || item.delivery_status=='Partial Delivered')? [{ icon: 'fas fa-edit', label: 'Confirm',color:'rgb(121, 172, 228)'}] : [{ icon: 'far fa-eye', label: 'View',color:'rgb(121, 172, 228)'}]
+  //         //  }
+  //           item.total_amount=item.total_amount && this.indCur.transform(item.total_amount)  ;
+  //           // item["delivery_status"]=item.delivery_status==0?"Pending" : (item.delivery_status==1 ? "Partial Delivered" : (item.delivery_status==2 ? "Delivered" : ""));        
+           
+  //       });                     
+  //       if(status)     
+  //         this.tabledataAll=response.result;
+  //       else if (status==2){
+  //         this.deliverydataAll=response.result;
+  //       }
+  //         this.tabledata=response.result;
+          
+  //       }
+  //       else{
+  //         this.tabledata = [];
+  //         this.tabledataAll = []
+  //       }
+  //       resolve();
+  //     },
+  //     (error:any)=>{
+  //       reject();
+  //     }
+  //   )
+  //  });
+  // }
+
   getTableData(status){
     let obj={status:status};
+  
     return new Promise((resolve,reject)=>{
       this.globalService.getRequest('procurement/getRaiseData',obj).subscribe(
       (response:any)=>{    
+  
         if(response && response.sc==1 && response.result && response.result.length){ 
+  
+          // ⭐ Last 12 months filter for Completed tab
+          if(status == 1){
+            const last12Months = moment().subtract(12,'months');
+            response.result = response.result.filter(item =>
+              moment(item.created_at).isAfter(last12Months)
+            );
+          }
+  
           _.each(response.result,item =>{
-            
+  
             item["typename"]=item.type==1?"Standard":"Non-Standard";
-            item.created_at =item.created_at && moment(item.created_at).format("YYYY-MM-DD");
+  
+            item.created_at = item.created_at && moment(item.created_at).format("YYYY-MM-DD");
+  
             if(item.approval_status && item.approval_status.includes("Approved")){
               item.isStatusActive=1;     
               item.isapproval_status="Approved"; 
@@ -422,56 +506,69 @@ export class ProcurementComponent implements OnInit {
               item.isapproval_status="Rejected";
               item.approval_status="Rejected";
             }
-            if (item.delivery_status==1 && status==2 && !( item.confirmed_item == item.total_item) )  {
+  
+            if (item.delivery_status==1 && status==2 && !(item.confirmed_item == item.total_item))  {
               item.delivery_status="Partial Delivered"
               item.isStatusPartial=1
-            
             }
-            else if (item.delivery_status == 2 &&  status ==2 && !( item.confirmed_item == item.total_item)) {
+            else if (item.delivery_status == 2 && status ==2 && !(item.confirmed_item == item.total_item)) {
               item.delivery_status="Delivered"
               item.isStatusActive=1
             }
-            else if ( item.confirmed_item == item.total_item) {
+            else if (item.confirmed_item == item.total_item) {
               item.delivery_status="Confirmed"
               item.isStatusActive=1
             }              
-            
-            
-            item.tableOptions = [{icon: 'fas fa-plus-circle', label: 'Raise A New Request', showSelection: false}];
+  
+            item.tableOptions = [
+              {icon: 'fas fa-plus-circle', label: 'Raise A New Request', showSelection: false}
+            ];
+  
             if(!status){
-              item.actionOptions= item.isedit==1? [{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}, { icon: 'fas fa-edit', label: 'Edit Request' ,color:'#72b5b7'}] : item.isselfpending==1?[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}, { icon: 'far fa-thumbs-up', label: 'Approve/Reject' ,color:'rgb(146, 210, 148)'}]:[{ icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}];
+              item.actionOptions = item.isedit==1
+              ? [
+                  { icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'},
+                  { icon: 'fas fa-edit', label: 'Edit Request' ,color:'#72b5b7'}
+                ]
+              : item.isselfpending==1
+              ? [
+                  { icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'},
+                  { icon: 'far fa-thumbs-up', label: 'Approve/Reject' ,color:'rgb(146, 210, 148)'}
+                ]
+              : [
+                  { icon: 'far fa-eye', label: 'View Request',color:'rgb(121, 172, 228)'}
+                ];
             }
-            // } else if (status==2){
-            // //  this.actionOptions = [{ icon: 'far fa-eye', label: 'Delivery',color:'rgb(121, 172, 228)'}]
-            // }
-
-          //  if (status==2){
-          //   item.actionOptions=(item.delivery_status=='Delivered' || item.delivery_status=='Partial Delivered')? [{ icon: 'fas fa-edit', label: 'Confirm',color:'rgb(121, 172, 228)'}] : [{ icon: 'far fa-eye', label: 'View',color:'rgb(121, 172, 228)'}]
-          //  }
-            item.total_amount=item.total_amount && this.indCur.transform(item.total_amount)  ;
-            // item["delivery_status"]=item.delivery_status==0?"Pending" : (item.delivery_status==1 ? "Partial Delivered" : (item.delivery_status==2 ? "Delivered" : ""));        
-           
-        });                     
-        if(status)     
-          this.tabledataAll=response.result;
-        else if (status==2){
-          this.deliverydataAll=response.result;
-        }
-          this.tabledata=response.result;
-          
+  
+            item.total_amount = item.total_amount && this.indCur.transform(item.total_amount);
+  
+          });
+  
+          // ⭐ Correct Data Assignment
+          if(status == 1){
+            this.tabledataAll = response.result;
+          }
+          else if(status == 2){
+            this.deliverydataAll = response.result;
+          }
+          else{
+            this.tabledata = response.result;
+          }
+  
         }
         else{
           this.tabledata = [];
-          this.tabledataAll = []
+          this.tabledataAll = [];
         }
+  
         resolve();
       },
       (error:any)=>{
         reject();
-      }
-    )
-   });
+      })
+    });
   }
+
   onCancelClick(){
     this.assetAllocation = false ;
   }

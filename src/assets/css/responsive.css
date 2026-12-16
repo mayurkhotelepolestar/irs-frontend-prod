@@ -38,15 +38,21 @@ button.main-btn{
     background: #f1f5f8;
     padding: 0px;
 }
-
+/* 
 .middle-section{
     height: auto;
     width: 95%;
     margin: auto;
     overflow: hidden;
+} */
+
+.middle-section{
+  flex: 1;
+  width: 95%;
+  margin: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
-
-
 
 .right-content-section{
     height: auto;

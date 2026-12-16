@@ -12,7 +12,7 @@ import * as _ from "underscore";
 import { Validators } from "@angular/forms";
 import { saveAs } from 'file-saver';
 import { FormControl } from '@angular/forms';
-import { Observable } from 'rxjs';
+import { Observable, Subscription } from 'rxjs';
 import * as XLSX from 'xlsx';
 import { SweetAlertService } from "src/app/core/services/sweetalert/sweetalert.service";
 import { ToasterService } from "src/app/core/services/toaster/toaster.service";
@@ -41,6 +41,11 @@ interface Employee {
 
 export class StoreOperationComponent implements OnInit, AfterViewInit, OnChanges {
   tabIndex: number = 0;
+
+  openAssetManagementDashboard(): void {
+    this.tabIndex = 0;
+    this.tabledata = null;
+  }
   tabledata: any;
   tabledataAll: any;
   display: boolean;
@@ -170,6 +175,7 @@ maxDate: Date;
   @ViewChild("form20") form20;
   @ViewChild("form21") form21;
   @ViewChild("form22") form22;
+  @ViewChild("formReallocOutsourced") formReallocOutsourced;
   @ViewChild('myDialog', { static: false }) dialog: Dialog;
   @ViewChild("dropdownForm") dropdownForm;
   @ViewChild('fileInput') fileInputRef!: ElementRef<HTMLInputElement>
@@ -210,10 +216,12 @@ maxDate: Date;
   allocatedtillDate: any;
   result: any = {};
   allocatedFile: any;
-  employeeIdData: [];
+  employeeIdData: any[] = [];
   oldAllocated: any;
   role: any;
   showOutsourcedForm: boolean = false;
+  showReallocOutsourcedForm: boolean = false;
+  private reallocAllocationTypeSub: Subscription;
   showTheftForm: boolean = false;
   showSoldForm: boolean = false;
   showEscrapForm: boolean = false;
@@ -576,7 +584,7 @@ onDocumentClick(event: MouseEvent) {
 
     /* ================= SERIAL NUMBER ================= */
     if (this.inputSerialFocused) {
-      const serialInput = document.getElementById('search');
+      const serialInput = document.getElementById('alloc-serial-search');
       const serialSuggestions = document.querySelectorAll('.suggestions');
 
       let clickOnSerialSuggestions = false;
@@ -602,7 +610,7 @@ onDocumentClick(event: MouseEvent) {
 
     /* ================= EMPLOYEE ID ================= */
     if (this.inputEmployeeIdFocused) {
-      const empIdInput = document.getElementById('empid');
+      const empIdInput = document.getElementById('alloc-empid-search');
       const empIdSuggestions = document.querySelector('.suggestionsEmpId');
 
       const clickOnEmpIdInput =
@@ -625,7 +633,7 @@ onDocumentClick(event: MouseEvent) {
 
     /* ================= EMPLOYEE NAME ================= */
     if (this.inputIsFocused) {
-      const nameInput = document.getElementById('name');
+      const nameInput = document.getElementById('alloc-name-search');
       const nameSuggestions = document.querySelector('.suggestionsName');
 
       const clickOnNameInput =
@@ -648,7 +656,7 @@ onDocumentClick(event: MouseEvent) {
 
     /* ================= EMAIL ================= */
     if (this.inputEmailIsFocused) {
-      const emailInput = document.getElementById('empId');
+      const emailInput = document.getElementById('alloc-email-search');
       const emailSuggestions = document.querySelector('.suggestionsEmail');
 
       const clickOnEmailInput =
@@ -4490,14 +4498,125 @@ onDocumentClick(event: MouseEvent) {
     
   // }
 
-   
+  /** Allocation tab: read search input (ngModel first, then DOM by id). */
+  private getAllocInputValue(elementId: string, modelValue?: string): string {
+    const fromModel = (modelValue != null ? modelValue : '').toString().trim();
+    if (fromModel) {
+      return fromModel;
+    }
+    const el = document.getElementById(elementId) as HTMLInputElement | null;
+    return el ? el.value.trim() : '';
+  }
+
+  /** Current asset serial for allocate / deallocate / reallocate APIs. */
+  private getAllocAssetSerial(): string {
+    const serial =
+      this.searchData?.serial_number ||
+      this.serialData ||
+      this.selectedSuggestion ||
+      this.getAllocInputValue('alloc-serial-search', this.serialNumberSearch);
+    return serial ? String(serial).trim() : '';
+  }
+
+  /** Asset Master working status — hides Allocate / Deallocate / Reallocate on Allocation tab. */
+  get isAllocAssetNotWorking(): boolean {
+    const data = this.searchData;
+    if (!data || Array.isArray(data)) {
+      return false;
+    }
+    const status = data.working_status;
+    return status != null && String(status).trim().toLowerCase() === 'not working';
+  }
+
+  private formatAssetResultDates(asset: any): void {
+    if (!asset) {
+      return;
+    }
+    asset.purchase_date = asset.purchase_date && moment(asset.purchase_date).format('YYYY-MM-DD hh:mm');
+    asset.eol_date = asset.eol_date && moment(asset.eol_date).format('YYYY-MM-DD hh:mm');
+    asset.insured_from = asset.insured_from && moment(asset.insured_from).format('YYYY-MM-DD hh:mm');
+    asset.insured_to = asset.insured_to && moment(asset.insured_to).format('YYYY-MM-DD hh:mm');
+    asset.warranty_expiry_date = asset.warranty_expiry_date && moment(asset.warranty_expiry_date).format('YYYY-MM-DD hh:mm');
+    asset.allocated_since = asset.allocated_since && moment(asset.allocated_since).format('YYYY-MM-DD hh:mm');
+    asset.allocated_till = asset.allocated_till && moment(asset.allocated_till).format('YYYY-MM-DD hh:mm');
+  }
+
+  private applyAllocEmployeeListButtons(first: any): void {
+    if (first.employee_email == 'ithelpdesk@dlf.in' && first.allocation_approved_at != null) {
+      this.showBtn = true;
+      this.deallocated = false;
+      this.showMessage = false;
+      this.showStatus = false;
+    } else if (first.employee_email != 'ithelpdesk@dlf.in' && first.allocated_till == null && first.allocation_approved_at != null) {
+      this.showBtn = false;
+      this.deallocated = true;
+      this.showMessage = false;
+      this.showStatus = false;
+    } else if ((first.allocation_approved_at == null || first.allocated_till != null)) {
+      this.showBtn = false;
+      this.deallocated = false;
+      this.showMessage = true;
+      this.showStatus = false;
+    }
+  }
+
+  /** Employee ID / name / email search: one asset → detail view; multiple → selection popup. */
+  private handleAllocEmployeeSearchResponse(response: any): void {
+    const result = response?.result;
+    if (!result || !Array.isArray(result)) {
+      return;
+    }
+
+    if (result.length === 0) {
+      this.showSearchData = false;
+      this.allocationHistoryBtn = false;
+      this.showMessage = false;
+      this.showStatus = false;
+      this.showBtn = false;
+      this.deallocated = false;
+      this.employeeData = false;
+      this.toaster.showToaster('error', 'No Data Found');
+      return;
+    }
+
+    this.employeeIdData = result;
+    this.viewData = result;
+
+    if (result.length === 1) {
+      const asset = result[0];
+      this.formatAssetResultDates(asset);
+      this.applyAllocEmployeeListButtons(asset);
+      this.allocationHistoryBtn = true;
+      this.serialData = asset.serial_number;
+      this.selectedSuggestion = asset.serial_number;
+      this.searchData = asset;
+      this.showSearchData = true;
+      this.employeeData = false;
+      this.getMasterDropdown('company').then(data => {
+        data = _.filter(data, item => item.status == 1);
+        this.companyOptions = data;
+        const companyName = this.companyOptions.find(company => company.id === asset.company);
+        if (companyName && this.searchData) {
+          this.searchData['company'] = companyName.name;
+        }
+      });
+      return;
+    }
+
+    this.employeeData = true;
+    this.showSearchData = false;
+    this.allocationHistoryBtn = false;
+    this.showMessage = false;
+    this.showStatus = false;
+    this.showBtn = false;
+    this.deallocated = false;
+  }
+
   getTableDataOrder() {
-    const input = document.getElementById('search') as HTMLInputElement;
-    const value = input ? input.value.trim() : '';
+    const value = this.getAllocInputValue('alloc-serial-search', this.serialNumberSearch);
    
     this.apihitting = true;
-    // Prioritize the actual input value (what user typed), then model value, then selected suggestion
-    const serialNumber = (value || this.serialNumberSearch || this.selectedSuggestion || '').trim();
+    const serialNumber = (value || this.selectedSuggestion || '').trim();
     
     if (!serialNumber) {
       this.apihitting = false;
@@ -4563,11 +4682,10 @@ onDocumentClick(event: MouseEvent) {
        }
        
      
-       this.serialData =   response.result.serial_number 
-        this.viewData = response.result
-       
-          this.searchData = response.result ;
-        ; 
+       this.serialData = response.result.serial_number;
+       this.selectedSuggestion = response.result.serial_number;
+        this.viewData = response.result;
+          this.searchData = response.result;
        
        
       
@@ -4598,121 +4716,17 @@ onDocumentClick(event: MouseEvent) {
     
   }
   getTableDataEmpId() {
-    const input = document.getElementById('empId') as HTMLInputElement;
-  const value = input.value.trim();
+    const obj = this.getAllocInputValue('alloc-email-search', this.emailSearchText);
     this.apihittingId = true;
-    const serialNumber = this.selectedSuggestion;
-    if (value) {
-      let obj = value
+    if (!obj) {
+      this.apihittingId = false;
+      return;
     }
-     let obj = value
     
     this.globalService.getRequestWithParams("asset/employeeemail/" +  obj).subscribe(
         (response: any) => {
-          if (response.result.length === 0 ){
-            this.showSearchData = false ;
-            this.allocationHistoryBtn = false;
-            this.showMessage = false;
-            this.showStatus = false ;
-            this.showBtn = false;
-            this.deallocated = false ;
-            this.toaster.showToaster('error','No Data Found');
-        }
-        this.apihittingId = false;
-       if (response.result != null ) {
-        this.showSearchData = true ;
-        
-      
-        response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("YYYY-MM-DD hh:mm");
-        response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("YYYY-MM-DD hh:mm");
-        response.result.insured_from =response.result.insured_from && moment(response.result.insured_from).format("YYYY-MM-DD hh:mm");
-        response.result.insured_to =response.result.insured_to && moment(response.result.insured_to).format("YYYY-MM-DD hh:mm");
-        response.result.warranty_expiry_date =response.result.warranty_expiry_date  && moment(response.result.warranty_expiry_date ).format("YYYY-MM-DD hh:mm");
-        response.result.allocated_since  =response.result.allocated_since  && moment(response.result.allocated_since   ).format("YYYY-MM-DD hh:mm");
-        response.result.allocated_till  =response.result.allocated_till  && moment(response.result.allocated_till   ).format("YYYY-MM-DD hh:mm");
-         // item.raised_date =item.raised_date && moment(item.raised_date).format("YYYY-MM-DD hh:mm");
-         // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY hh:mm HH:mm:ss");
-         // item["delivery_status"]=item.delivery_status==0?"Pending" : item.delivery_status==1 ? "Partial Delivered" : item.delivery_status==2 ? "Delivered" : "";
-        // if ( response.result.allocated_till != null ) {
-        //   response.result.allocated_till = response.result.allocated_till
-        // }
-        // else {
-        //   response.result.allocated_till = 'N/A'
-        // }
-          
-        this.getMasterDropdown('company').then(data => {
-          data = _.filter(data, item => {
-            return item.status == 1
-          });
-          this.companyOptions = data;
-       
-          // let indexCompany = _.findIndex(this.formArrAllocation, { control_name: 'company' });
-          // this.formArrAllocation[indexCompany]['options'] = data
-        })
-        let companyName = this.companyOptions.find(company => company.id === response.result.company);
-        
-       this.apihitting = false;
-     
-      //  this.showData = true
-       const newObj = Object.setPrototypeOf(response.result, null);
-       if (response.result[0].employee_email == 'ithelpdesk@dlf.in' && response.result[0].allocation_approved_at != null) {
-         this.showBtn = true ;
-         this.deallocated = false ;
-         this.showMessage = false ;
-         this.showStatus = false ;
-       }
-       else if (response.result[0].employee_email != 'ithelpdesk@dlf.in' && response.result[0].allocated_till ==  null && response.result[0].allocation_approved_at != null  ){
-         this.showBtn = false ;
-         this.deallocated = true ; 
-         this.showMessage = false ;
-         this.showStatus = false ;
-       }
-       else if ((response.result[0].allocation_approved_at == null || response.result[0].allocated_till != null) && response.result.length != 0 ) {
-          this.showBtn = false;
-          this.deallocated = false
-          this.showMessage = true ;
-          this.showStatus = false ;
-       }
-      
-       this.serialData =   response.result.serial_number 
-        // this.viewData = response.result
-        this.employeeIdData = response.result;
-      
-       if ( response.result.length === 1 ) {
-        this.allocationHistoryBtn = true;
-        this.serialData =   response.result[0].serial_number; 
-        this.selectedSuggestion =  response.result[0].serial_number ;
-          this.searchData = response.result[0] ;
-      } else if (response.result.length != 0){
-        this.employeeData = true;
-        this.showSearchData = false;
-        this.allocationHistoryBtn = false;
-        this.showMessage = false;
-        this.showBtn = false;
-        this.showStatus = false ;
-        this.deallocated = false ;
-      }
-
-    //   if (response.result.length === 0 ){
-    //     this.showSearchData = false ;
-    //     this.allocationHistoryBtn = false;
-    //     this.showMessage = false;
-    //     this.showBtn = false;
-    //     this.deallocated = false ;
-    //     this.toaster.showToaster('error','Invalid Employee email');
-    // }
-          // this.searchData['company'] = companyName.name;
-        
-
-   
-          
-     
-      
-        
-       }
-      
-        
-         
+          this.apihittingId = false;
+          this.handleAllocEmployeeSearchResponse(response);
         },
         (error: any) => {
           this.searchData = [];
@@ -4728,132 +4742,20 @@ onDocumentClick(event: MouseEvent) {
     
   }
   getTableDataEmpName() {
-    const input = document.getElementById('name') as HTMLInputElement;
-  const value = input.value.trim();
-   
-  
+    const searchName = this.getAllocInputValue('alloc-name-search', this.searchText);
     this.apihittingName = true;
-    const serialNumber = this.selectedSuggestion;
-    if (value) {
-      let obj = value
+    if (!searchName) {
+      this.apihittingName = false;
+      return;
     }
-    
-     let searchName = value;
   //  let type = typeof value;
   //  console.log('type' , type)
      
    
     this.globalService.getRequestWithParams("asset/name/" + searchName).subscribe(
         (response: any) => {
-       
-          if (response.result.length === 0 ){
-            this.showSearchData = false ;
-            this.allocationHistoryBtn = false;
-            this.showMessage = false;
-            this.showStatus = false ;
-            this.showBtn = false;
-            this.deallocated = false ;
-            this.searchData = false;
-              this.toaster.showToaster('error','No Data Found');
-          }
-       if (response.result != null ) {
-        // this.employeeData = true ;
-        this.showSearchData = true ;
-        
-
-        response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("YYYY-MM-DD hh:mm");
-        response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("YYYY-MM-DD hh:mm");
-        response.result.insured_from =response.result.insured_from && moment(response.result.insured_from).format("YYYY-MM-DD hh:mm");
-        response.result.insured_to =response.result.insured_to && moment(response.result.insured_to).format("YYYY-MM-DD hh:mm");
-        response.result.warranty_expiry_date =response.result.warranty_expiry_date  && moment(response.result.warranty_expiry_date ).format("YYYY-MM-DD hh:mm");
-        response.result.allocated_since  =response.result.allocated_since  && moment(response.result.allocated_since   ).format("YYYY-MM-DD hh:mm");
-        response.result.allocated_till  =response.result.allocated_till  && moment(response.result.allocated_till   ).format("YYYY-MM-DD hh:mm");
-         // item.raised_date =item.raised_date && moment(item.raised_date).format("YYYY-MM-DD hh:mm");
-         // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY hh:mm HH:mm:ss");
-         // item["delivery_status"]=item.delivery_status==0?"Pending" : item.delivery_status==1 ? "Partial Delivered" : item.delivery_status==2 ? "Delivered" : "";
-        // if ( response.result.allocated_till != null ) {
-        //   response.result.allocated_till = response.result.allocated_till
-        // }
-        // else {
-        //   response.result.allocated_till = 'N/A'
-        // }
-   
-        this.getMasterDropdown('company').then(data => {
-          data = _.filter(data, item => {
-            return item.status == 1
-          });
-          this.companyOptions = data;
-       
-          // let indexCompany = _.findIndex(this.formArrAllocation, { control_name: 'company' });
-          // this.formArrAllocation[indexCompany]['options'] = data
-        })
-        let companyName = this.companyOptions.find(company => company.id === response.result.company);
-        
-       this.apihittingName = false;
-     
-      //  this.showData = true
-       const newObj = Object.setPrototypeOf(response.result, null);
-       if (response.result[0].employee_email == 'ithelpdesk@dlf.in' && response.result[0].allocation_approved_at != null) {
-         this.showBtn = true ;
-         this.deallocated = false ;
-         this.showMessage = false ;
-         this.showStatus = false ;
-        
-       }
-       else if (response.result[0].employee_email != 'ithelpdesk@dlf.in' && response.result[0].allocated_till ==  null && response.result[0].allocation_approved_at != null  ){
-         this.showBtn = false ;
-         this.deallocated = true ; 
-         this.showMessage = false ;
-         this.showStatus = false ;
-       
-       }
-       else if ((response.result[0].allocation_approved_at == null || response.result[0].allocated_till != null) && response.result.length != 0) {
-          this.showBtn = false;
-          this.deallocated = false
-          this.showMessage = true ;
-          this.showStatus = false ;
-        
-       }
-       if ( response.result.length === 1 ) {
-        this.allocationHistoryBtn = true ;
-        this.serialData =   response.result[0].serial_number ;
-        this.selectedSuggestion =  response.result[0].serial_number ;
-        this.searchData = response.result[0] ;
-    } else if (response.result.length != 0) {
-      this.employeeData = true;
-      this.showBtn = false;
-      this.showSearchData = false;
-      this.allocationHistoryBtn = false;
-      this.showMessage = false;
-      this.showStatus = false ;
-      this.deallocated = false ;
-    } 
-
-    // if (response.result.length === 0 ){
-    //   this.showSearchData = false ;
-    //   this.allocationHistoryBtn = false;
-    //   this.showMessage = false;
-    //   this.showBtn = false;
-    //   this.deallocated = false ;
-    //     this.toaster.showToaster('error','Invalid Employee Name');
-    // }
-        this.viewData = response.result
-  
-         
-        this.employeeIdData = response.result;
-     
-          this.searchData['company'] = companyName.name;
-        
-
-   
-          
-     
-      
-        
-       }
-      
-        
-         
+          this.apihittingName = false;
+          this.handleAllocEmployeeSearchResponse(response);
         },
         (error: any) => {
           this.searchData = [];
@@ -4863,137 +4765,26 @@ onDocumentClick(event: MouseEvent) {
           this.showData = false;
           this.showBtn = false
           this.deallocated = false
-          // this.toaster.showToaster('success','Password Updated Successfully');
+          this.employeeData = false;
         }
       )
     
   }
   getTableDataEmployeeID() {
-    const input = document.getElementById('empid') as HTMLInputElement;
-  const value = input.value.trim();
-   
-  
+    const searchID = this.getAllocInputValue('alloc-empid-search', this.empidSearch);
     this.apihittingempId = true;
-    const serialNumber = this.selectedSuggestion;
-    if (value) {
-      let obj = value
+    if (!searchID) {
+      this.apihittingempId = false;
+      return;
     }
-    
-     let searchID = value;
   //  let type = typeof value;
   //  console.log('type' , type)
      
    
     this.globalService.getRequestWithParams("asset/employeeid/" + searchID).subscribe(
         (response: any) => {
-       
-          if (response.result.length === 0 ){
-            this.showSearchData = false ;
-            this.allocationHistoryBtn = false;
-            this.showMessage = false;
-            this.showStatus = false ;
-            this.showBtn = false;
-            this.deallocated = false ;
-              this.toaster.showToaster('error','No Data Found');
-          }
-       if (response.result != null ) {
-        // this.employeeData = true ;
-        this.showSearchData = true ;
-        
-
-        response.result.purchase_date =response.result.purchase_date && moment(response.result.purchase_date).format("YYYY-MM-DD hh:mm");
-        response.result.eol_date =response.result.eol_date && moment(response.result.eol_date  ).format("YYYY-MM-DD hh:mm");
-        response.result.insured_from =response.result.insured_from && moment(response.result.insured_from).format("YYYY-MM-DD hh:mm");
-        response.result.insured_to =response.result.insured_to && moment(response.result.insured_to).format("YYYY-MM-DD hh:mm");
-        response.result.warranty_expiry_date =response.result.warranty_expiry_date  && moment(response.result.warranty_expiry_date ).format("YYYY-MM-DD hh:mm");
-        response.result.allocated_since  =response.result.allocated_since  && moment(response.result.allocated_since   ).format("YYYY-MM-DD hh:mm");
-        response.result.allocated_till  =response.result.allocated_till  && moment(response.result.allocated_till   ).format("YYYY-MM-DD hh:mm");
-         // item.raised_date =item.raised_date && moment(item.raised_date).format("YYYY-MM-DD hh:mm");
-         // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM-YYYY hh:mm HH:mm:ss");
-         // item["delivery_status"]=item.delivery_status==0?"Pending" : item.delivery_status==1 ? "Partial Delivered" : item.delivery_status==2 ? "Delivered" : "";
-        // if ( response.result.allocated_till != null ) {
-        //   response.result.allocated_till = response.result.allocated_till
-        // }
-        // else {
-        //   response.result.allocated_till = 'N/A'
-        // }
-   
-        this.getMasterDropdown('company').then(data => {
-          data = _.filter(data, item => {
-            return item.status == 1
-          });
-          this.companyOptions = data;
-       
-          // let indexCompany = _.findIndex(this.formArrAllocation, { control_name: 'company' });
-          // this.formArrAllocation[indexCompany]['options'] = data
-        })
-        let companyName = this.companyOptions.find(company => company.id === response.result.company);
-        
-       this.apihittingempId = false;
-      
-      //  this.showData = true
-       const newObj = Object.setPrototypeOf(response.result, null);
-       if (response.result[0].employee_email == 'ithelpdesk@dlf.in' && response.result[0].allocation_approved_at != null) {
-         this.showBtn = true ;
-         this.deallocated = false ;
-         this.showMessage = false ;
-         this.showStatus = false ;
-       
-       }
-       else if (response.result[0].employee_email != 'ithelpdesk@dlf.in' && response.result[0].allocated_till ==  null && response.result[0].allocation_approved_at != null  ){
-         this.showBtn = false ;
-         this.deallocated = true ; 
-         this.showMessage = false ;
-         this.showStatus = false ;
-        
-       }
-       else if ((response.result[0].allocation_approved_at == null || response.result[0].allocated_till != null) && response.result.length != 0) {
-          this.showBtn = false;
-          this.deallocated = false
-          this.showMessage = true ;
-          this.showStatus = false ;
-        
-       }
-       if ( response.result.length === 1 ) {
-        this.allocationHistoryBtn = true ;
-        this.serialData =   response.result[0].serial_number ;
-        this.selectedSuggestion =  response.result[0].serial_number ;
-        this.searchData = response.result[0] ;
-    } else if (response.result.length != 0) {
-      this.employeeData = true;
-      this.showBtn = false;
-      this.showSearchData = false;
-      this.allocationHistoryBtn = false;
-      this.showMessage = false;
-      this.showStatus = false ;
-      this.deallocated = false ;
-    } 
-
-    // if (response.result.length === 0 ){
-    //   this.showSearchData = false ;
-    //   this.allocationHistoryBtn = false;
-    //   this.showMessage = false;
-    //   this.showBtn = false;
-    //   this.deallocated = false ;
-    //     this.toaster.showToaster('error','Invalid Employee Name');
-    // }
-        this.viewData = response.result
-  
-         
-        this.employeeIdData = response.result;
-     
-          this.searchData['company'] = companyName.name;
-        
-
-   
-          
-     
-      
-        
-       }
-      
-        
-         
+          this.apihittingempId = false;
+          this.handleAllocEmployeeSearchResponse(response);
         },
         (error: any) => {
           this.searchData = [];
@@ -5003,7 +4794,7 @@ onDocumentClick(event: MouseEvent) {
           this.showData = false;
           this.showBtn = false
           this.deallocated = false
-          // this.toaster.showToaster('success','Password Updated Successfully');
+          this.employeeData = false;
         }
       )
     
@@ -5681,6 +5472,8 @@ onDocumentClick(event: MouseEvent) {
     this.ReallocationForm = false ;
     this.view = false;
     this.editableAsset = false;
+    this.showOutsourcedForm = false;
+    this.showReallocOutsourcedForm = false;
     
   }
   onEditCancel(e){
@@ -6293,10 +6086,15 @@ ReallocateAsset(e) {
     this.allocatedFile.pofilename && (asset3.pofilename = this.allocatedFile.pofilepath);
     this.allocatedFile.invoicefilename && (asset3.invoicefilename = this.allocatedFile.invoicefilename);
   }
+  let outsourcedObj = {};
+  if (this.showOutsourcedForm && this.form3 && this.form3.newForm) {
+      outsourcedObj = this.form3.newForm.value;
+  }
   let obj = {
     ...asset1,
     ...asset2,
     ...asset3,
+    ...outsourcedObj,
 
   };
   if(!this.PoFile || !this.selectedFile){
@@ -6333,6 +6131,7 @@ ReallocateAsset(e) {
               "Reallocate asset successfully"
             );
             this.ReallocationForm = false ;
+            this.showReallocOutsourcedForm = false;
             this.getTableDataOrder();
             //  this.router.navigate([`/po/`]);
             // window.location.reload();
@@ -7040,11 +6839,15 @@ ReallocateAsset(e) {
   }
   onOperationClick(event) { }
   getDeallocation(){
+    const obj = this.getAllocAssetSerial();
+    if (!obj) {
+      this.toaster.showToaster('error', 'Please search for an asset first');
+      return;
+    }
+    this.selectedSuggestion = obj;
+    this.serialData = obj;
     this.deallocation = true;
-   
-    let obj = this.selectedSuggestion
-        
- 
+
       this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
         (response: any) => {  response.result.purchase_date =
           response.result.purchase_date &&
@@ -7129,8 +6932,14 @@ ReallocateAsset(e) {
   }
 
   getAllocation() {
+    const obj = this.getAllocAssetSerial();
+    if (!obj) {
+      this.toaster.showToaster('error', 'Please search for an asset first');
+      return;
+    }
+    this.selectedSuggestion = obj;
+    this.serialData = obj;
     this.allocationForm = true;
-    let obj = this.selectedSuggestion;
 
     this.globalService.getRequestWithParams("asset/" + obj).subscribe(
       (response: any) => {
@@ -7277,148 +7086,211 @@ ReallocateAsset(e) {
       }
     );
   }
-  getReallocation() {
-    this.ReallocationForm = true
-   
-   let obj = this.selectedSuggestion
-   
  
-     this.globalService.getRequestWithParams("asset/" +  obj).subscribe(
-       (response: any) => {  this.getMasterDropdown('location').then(data => {
-           data = _.filter(data, item => {
-             return item.status == 1
-           });
-           this.allocatedFile = response.result;
-           
-           
-           
-           let indexCompany = _.findIndex(this.formArr18, { control_name: 'asset_location' });
-           
-           this.locationOptions = data;
-           _.each(this.locationOptions,item=>{
-          
-             item.value = item.label= item.asset_location = item.name;
-             
-            
-            });
-           this.formArr18[indexCompany]['options'] = data
-         }) 
-     
-    this.getMasterDropdown('employee').then(data => {
-      data = _.filter(data, item => {
-        return item.status == 1
-      });
-      
-      this.employeeOptions = data;
-    
-      _.each(this.employeeOptions,item=>{
-       
-        item.label = item.name + " " + '('+ item.email+')';
-        item.value = item.allocated_to = item.name ;
-       
-       });
-         
-      let indexCompany = _.findIndex(this.formArr18, { control_name: 'allocated_to' });
-      
-         this.formArr18[indexCompany]['options'] = this.employeeOptions
-        
-      this.form18.newForm.controls["allocated_to"].valueChanges.subscribe(
-        (val ) => {
-     
-        
-          
-          const myObject = this.employeeOptions.find(item =>{
-           
-         return   item.allocated_to == val
-         });
-       
-        
-        this.form18.newForm.patchValue({employee_id : myObject.id , employee_email : myObject.email , department : myObject.department});
-       }
-      )
-    });
-    if (response.result.department == '' || response.result.department == null) {
-         
-      response.result.department = "Not Available";
+getReallocation() {
+  const obj = this.getAllocAssetSerial();
+
+  if (!obj) {
+    this.toaster.showToaster('error', 'Please search for an asset first');
+    return;
+  }
+
+  this.selectedSuggestion = obj;
+  this.serialData = obj;
+  this.showReallocOutsourcedForm = false;
+  this.ReallocationForm = true;
+
+  this.globalService.getRequestWithParams("asset/" + obj).subscribe(
+    (response: any) => {
+
+      if (response && response.result) {
+
+        this.patchData = response.result;
+        this.allocatedFile = response.result;
+
+        // Handle null department
+        if (
+          this.patchData.department === null ||
+          this.patchData.department === ''
+        ) {
+          this.patchData.department = "Not Available";
+        }
+
+        // Set allocated_since
+        this.patchData.allocated_since = new Date(
+          moment().format('YYYY-MM-DD HH:mm')
+        );
+
+        // Clean allocated_to
+        if (this.patchData.allocated_to) {
+          this.patchData.allocated_to =
+            this.patchData.allocated_to.split('(')[0].trim();
+        }
+
+        console.log(this.patchData, 'checkReallocationResponseData');
+
+        // Show Outsourced form before loading master data
+        if (this.patchData.allocation_type == "Outsourced") {
+          this.showReallocOutsourcedForm = true;
+        }
+
+        // Load all required master data
+        Promise.all([
+          this.getMasterDropdown('location'),
+          this.getMasterDropdown('company'),
+          this.getMasterDropdown('employee')
+        ]).then(([locationData, companyData, employeeData]) => {
+
+          // Process location data
+          locationData = _.filter(locationData, item => item.status == 1);
+          this.locationOptions = locationData;
+
+          _.each(this.locationOptions, item => {
+            item.value = item.label = item.asset_location = item.name;
+          });
+
+          // Process company data
+          companyData = _.filter(companyData, item => item.status == 1);
+          this.companyOptions = companyData;
+
+          _.each(this.companyOptions, item => {
+            item.value = item.id;
+            item.label = item.name;
+          });
+
+          // Process employee data
+          employeeData = _.filter(employeeData, item => item.status == 1);
+          this.employeeOptions = employeeData;
+
+          _.each(this.employeeOptions, item => {
+            item.label = item.name + " " + '(' + item.email + ')';
+            item.value = item.allocated_to = item.name;
+          });
+
+          // Update form arrays
+          let indexLocation = _.findIndex(this.formArr18, {
+            control_name: 'asset_location'
+          });
+
+          let indexCompany = _.findIndex(this.formArr18, {
+            control_name: 'company'
+          });
+
+          let indexEmployee = _.findIndex(this.formArr18, {
+            control_name: 'allocated_to'
+          });
+
+          if (indexLocation !== -1) {
+            this.formArr18[indexLocation]['options'] = locationData;
+          }
+
+          if (indexCompany !== -1) {
+            this.formArr18[indexCompany]['options'] = companyData;
+          }
+
+          if (indexEmployee !== -1) {
+            this.formArr18[indexEmployee]['options'] = employeeData;
+          }
+
+          // Patch all forms after master data loading
+          setTimeout(() => {
+
+            this.form16.newForm.patchValue(this.patchData);
+            this.form17.newForm.patchValue(this.patchData);
+            this.form18.newForm.patchValue(this.patchData);
+
+            // Patch SAME Outsourced form (form3)
+            if (this.showReallocOutsourcedForm) {
+              this.form3.newForm.patchValue(this.patchData);
+            }
+
+            // Setup subscriptions
+            this.setupReallocationFormSubscriptions();
+
+            // Employee dropdown subscription
+            this.form18.newForm.controls["allocated_to"].valueChanges.subscribe(
+              (val) => {
+
+                const myObject = this.employeeOptions.find(item => {
+                  return item.allocated_to == val;
+                });
+
+                if (myObject) {
+                  this.form18.newForm.patchValue({
+                    employee_id: myObject.id,
+                    employee_email: myObject.email,
+                    department: myObject.department
+                  });
+                }
+              }
+            );
+
+            // Warranty type subscription
+            this.form17.newForm.controls["warranty_type"].valueChanges.subscribe(
+              (val) => {
+
+                if (val == 'Manufacturer') {
+                  this.formArr17[
+                    _.findIndex(this.formArr5, {
+                      control_name: "amc_vendor"
+                    })
+                  ].hideField = true;
+                } else {
+                  this.formArr17[
+                    _.findIndex(this.formArr5, {
+                      control_name: "amc_vendor"
+                    })
+                  ].hideField = false;
+                }
+
+              }
+            );
+
+            this.cdr.detectChanges();
+
+          }, 20);
+
+        }).catch(error => {
+          console.error('Error loading master data:', error);
+          this.toaster.showToaster('error', 'Error loading form data');
+        });
+
+      } else {
+        console.error('Invalid response format');
+        this.toaster.showToaster('error', 'Invalid response from server');
+      }
+
+    },
+    (error) => {
+      console.error('Error fetching reallocation data:', error);
+      this.toaster.showToaster('error', 'Error loading allocation data');
     }
-         this.patchData = response.result;
-         this.form16.newForm.patchValue( response.result);
-         this.form17.newForm.patchValue(response.result);
-         this.form18.newForm.patchValue(response.result);
-         // this.form6.newForm.controls["employee_id"].disable();
-         // this.form6.newForm.controls["employee_email"].disable();
-         // this.form6.newForm.controls["company"].disable();
-         // this.form6.newForm.controls["department"].disable();
-         setTimeout(() => {
-           this.form18.newForm.controls["allocation_type"].valueChanges.subscribe(
-             (val) => {
-             
-               if (val == 'Self') {
-                 this.formArr18[
-                   _.findIndex(this.formArr18, {
-                     control_name: "outsourced_resource",
-                   })
-                 ].hideField = true;
-               } else {
-                 this.formArr18[
-                   _.findIndex(this.formArr18, {
-                     control_name: "outsourced_resource",
-                   })
-                 ].hideField = false;
-               }
-       
-             }
-           )
-           this.form17.newForm.controls["warranty_type"].valueChanges.subscribe(
-             (val) => {
-              
-               if (val == 'Manufacturer') {
-                 this.formArr17[
-                   _.findIndex(this.formArr5, {
-                     control_name: "amc_vendor",
-                   })
-                 ].hideField = true;
-               } else {
-                 this.formArr17[
-                   _.findIndex(this.formArr5, {
-                     control_name: "amc_vendor",
-                   })
-                 ].hideField = false;
-               }
-         
-             }
-           )
-           this.getMasterDropdown('company').then(data => {
-             data = _.filter(data, item => {
-               return item.status == 1
-             });
-             this.companyOptions = data;
-             _.each(this.companyOptions,item=>{
-            
-               item.value = item.id;
-               item.label = item.name
-               
-              
-              });
-             let indexCompany = _.findIndex(this.formArr18, { control_name: 'company' });
-             this.formArr18[indexCompany]['options'] = data
-           })
-          
-        
-           this.patchData.allocated_to = this.patchData.allocated_to.split('(')[0].trim();
-           
-       
-         
-      
-         }, 20);
-        
-       } )
-       
-     
+  );
+}
+setupReallocationFormSubscriptions() {
 
-   
+ 
+    this.form18.newForm.controls["allocation_type"].valueChanges.subscribe(
+      (val) => {
 
- }
+        if (val == 'Self') {
+          this.showReallocOutsourcedForm = false;
+        } else if (val == 'Outsourced') {
+          this.showReallocOutsourcedForm = true;
+
+          setTimeout(() => {
+            if (this.form3 && this.form3.newForm) {
+              this.form3.newForm.patchValue(this.patchData);
+            }
+          }, 20);
+        } else {
+          this.showReallocOutsourcedForm = false;
+        }
+
+        this.cdr.detectChanges();
+      }
+    );
+}
   disabledDates(date: Date){
     // Disable dates outside min date and max date
     const today = new Date();

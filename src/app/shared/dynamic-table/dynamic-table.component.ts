@@ -44,7 +44,8 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
   @ViewChild('bell') public bell: ElementRef;
   @ViewChildren('tablecell') tablecell: QueryList<ElementRef>;
   @ViewChildren('datetime') datetime: QueryList<CalendarModule>;
-
+  @Input('showGlobalDateFilter') showGlobalDateFilter: boolean = false;
+  @Input('globalDateField') globalDateField: string = 'created_at' ;
   @Input('filterFinancialYear') filterFinancialYear = false;
   @Input('columnsOnAdd') columnsOnAdd;
   // loader: any;
@@ -62,6 +63,9 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
   isCurrentFormInvalid: boolean = false;
   @Input('compareValidators') compareValidators = null;
   globalFilter: any;
+  globalFromDate: Date;
+  globalToDate: Date;
+  globalDateRange: Date[] = [];
   isDesktop: boolean = false;
   columntoadd: any;
   rangeDate: Date[];
@@ -166,7 +170,7 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
 
   };
   @Input('eventCopy') eventCopy;
-  @Input('isGlobalSearch') isGlobalSearch = true;
+  @Input('isGlobalSearch') isGlobalSearch = false;
   @Input('isPaginator') isPaginator = true;
   @Input('isSort') isSort = true;
   @Input('isLazyLoadData') isLazyLoadData = false;
@@ -204,7 +208,7 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
   @Input('currentMaster') currentMaster;
   @Input('uniqueKey') set state(uniqueKey) {
   
-    // this.stateKey = `statedemo-session${this.authService.currentUrl.value}`
+    // this.stateKey = `statedemo-session${this.authService.curentUrl.value}`
     if (uniqueKey) {
       this.uniqueKey = uniqueKey;
       this.stateKey = `${this.stateKey}-${uniqueKey}`;
@@ -830,7 +834,39 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
     event = event ? moment(event).clone().format('YYYY-MM-DD') : ''
     dt.filter(event, col, 'equals');
   }
-
+  applyGlobalDateFilter() {
+    if (!this.globalFromDate && !this.globalToDate) {
+      return;
+    }
+  
+    // Filter the data based on date range
+    if (this.isLazyLoadData) {
+      // For lazy loading, emit the filter event
+      const filterObj = {
+        fromDate: this.globalFromDate ? moment(this.globalFromDate).format('YYYY-MM-DD') : null,
+        toDate: this.globalToDate ? moment(this.globalToDate).format('YYYY-MM-DD') : null,
+        field: this.globalDateField
+      };
+      this.onLazyLoadFilterChange.emit(filterObj);
+    } else {
+      // For client-side filtering
+      this.filterDataByDateRange();
+    }
+  }
+  
+  clearGlobalDateFilter() {
+    this.globalFromDate = null;
+    this.globalToDate = null;
+    this.globalDateRange = [];
+    
+    if (this.isLazyLoadData) {
+      // For lazy loading, emit clear event
+      this.onLazyLoadFilterChange.emit({ fromDate: null, toDate: null, field: this.globalDateField });
+    } else {
+      // For client-side filtering, restore original data
+      this.data = [...this.originalData];
+    }
+  }
   dateSelected(event, date) {
     if (date[0] && !date[1]) {
       this.firstDateSelectedOp = false
@@ -850,6 +886,40 @@ export class DynamicTableComponent implements OnInit, AfterViewInit {
     this.isDisable = true;
   }
 
+  private filterDataByDateRange() {
+    if (!this.globalFromDate && !this.globalToDate) {
+      this.data = [...this.originalData];
+      return;
+    }
+  
+    const fromDate = this.globalFromDate ? moment(this.globalFromDate).startOf('day') : null;
+    const toDate = this.globalToDate ? moment(this.globalToDate).endOf('day') : null;
+  
+    this.data = this.originalData.filter(item => {
+      const rawValue =
+        item && (item[this.globalDateField] || item["allocation_approved_at"] || item["created_at"] || item["purchase_date"]);
+      if (!rawValue) return false;
+  
+      // Keep parsing permissive for mixed backend formats.
+      let itemDate = moment(rawValue, [moment.ISO_8601, "YYYY-MM-DD HH:mm", "YYYY-MM-DD hh:mm", "YYYY-MM-DD"], false);
+      if (!itemDate.isValid() && typeof rawValue === 'string' && rawValue.length >= 10) {
+        itemDate = moment(rawValue.slice(0, 10), "YYYY-MM-DD");
+      }
+      if (!itemDate.isValid()) return false;
+  
+      if (fromDate && toDate) {
+        return itemDate.isBetween(fromDate, toDate, "day", "[]");
+      }
+      if (fromDate) {
+        return itemDate.isSameOrAfter(fromDate, "day");
+      }
+      if (toDate) {
+        return itemDate.isSameOrBefore(toDate, "day");
+      }
+  
+      return true;
+    });
+  }
   closeCalendarOp(event) {
     this.firstDateSelectedOp = true;
     this.secondDateSelectedOp = false;

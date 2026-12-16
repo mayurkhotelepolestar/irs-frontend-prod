@@ -220,7 +220,7 @@
     </div>
 </p-dialog> -->
 
-<p-dialog class="custom-close"  
+<!-- <p-dialog class="custom-close"  
           [blockScroll]="true" 
           *ngIf="displayPDF" 
           [(visible)]="displayPDF" 
@@ -235,15 +235,143 @@
            [src]="pdfFileUrl"
            type="application/pdf"
            style="position: absolute; top: -42px; left: 0; width: 100%; height: calc(100% + 40px);" />
-           <!-- <div  (contextmenu)="disableRightClick($event)"
-           style="position: absolute; top: -40px; left: 12px; height: calc(100% + 40px); background: transparent; overflow: auto; margin-left: 320px; width: calc(100vh + 208px);  opacity: 0.5;">
-           </div> -->
+           <div class="pdf-overlay"
+           (contextmenu)="disableRightClick($event)">
+      </div>
+        
   </div>
 
   
+</p-dialog> -->
+
+<p-dialog class="custom-close"
+          [blockScroll]="false"
+          *ngIf="displayPDF"
+          [(visible)]="displayPDF"
+          header="View Policy"
+          [modal]="true"
+          [responsive]="true"
+          [style]="{width: '1200px', minWidth: '200px', minHeight: '400px'}"
+          (onHide)="onCancelClick($event)">
+  <div class="pdf-container" style="position: relative; height: 75vh; overflow: auto; background: #fff;">
+    <div *ngIf="isPdfLoading" class="pdf-loading">Loading PDF preview...</div>
+
+    <div *ngIf="!isPdfLoading && pdfPageImages.length" class="pdf-pages">
+      <img *ngFor="let pageImage of pdfPageImages"
+           [src]="pageImage"
+           alt="PDF Page"
+           class="pdf-page-image" />
+    </div>
+
+    <iframe *ngIf="!isPdfLoading && !pdfPageImages.length && pdfFileUrl"
+            [src]="pdfFileUrl"
+            title="Information Security Policy"
+            style="width: 100%; height: 100%; border: 0; background: #fff;">
+    </iframe>
+
+    <div *ngIf="!isPdfLoading && pdfLoadError" class="pdf-error">{{ pdfLoadError }}</div>
+  </div>
 </p-dialog>
-
-
+<p-dialog class="custom-close"
+          [blockScroll]="true"
+          *ngIf="displayAckReminder"
+          [(visible)]="displayAckReminder"
+          header="Asset Acknowledgement Reminder"
+          [modal]="true"
+          [closable]="false"
+          [closeOnEscape]="false"
+          [dismissableMask]="false"
+          [draggable]="false"
+          [responsive]="true"
+          [style]="{width: '780px', minWidth: '320px'}">
+  <div class="ack-reminder-card">
+    <div class="ack-reminder-head">
+      <div class="ack-reminder-icon-wrap">
+        <i class="fas fa-bell ack-reminder-icon"></i>
+      </div>
+      <div class="ack-reminder-title">Action Required</div>
+    </div>
+    <div class="ack-reminder-message">
+      You have <span class="ack-reminder-count">{{pendingAckCount}}</span> pending asset acknowledgement(s).
+      Please complete acknowledgement to stay compliant.
+    </div>
+  </div>
+  <div class="ack-list-wrap" *ngIf="pendingAckAssets && pendingAckAssets.length">
+    <table class="ack-list-table">
+      <thead>
+        <tr>
+          <th>Serial Number</th>
+          <th>Asset Name</th>
+          <th>Asset Type</th>
+          <th>Model</th>
+          <th>Allocated Since</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of pendingAckAssets">
+          <td>{{ item.serial_number || '-' }}</td>
+          <td>{{ item.name || item.asset_name || '-' }}</td>
+          <td>{{ item.type || item.asset_type || item.category_name || '-' }}</td>
+          <td>{{ item.model_number || item.model || item.model_name || '-' }}</td>
+          <td>{{ item.allocated_since || item.allocation_approved_at || '-' }}</td>
+          <td>
+            <button class="ack-reminder-btn ack-view-btn" type="button" (click)="viewPendingAcknowledgementAsset(item)">
+              View
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</p-dialog>
+<p-dialog class="custom-close"
+          [blockScroll]="true"
+          *ngIf="displayAckAssetDetail"
+          [(visible)]="displayAckAssetDetail"
+          [positionTop]="90"
+          [header]="'Asset Acknowledgement'"
+          [modal]="true"
+          [closable]="true"
+          [maximizable]="true"
+          [responsive]="true"
+          [style]="{width: '1200px', minWidth: '320px'}"
+          [contentStyle]="{'max-height':'550px'}">
+  <div *ngIf="selectedAckAsset">
+    <p-fieldset legend="Assets Details">
+      <app-dynamic-form #ackForm [formField]="ackFormArr1" class="form-dynamic"></app-dynamic-form>
+    </p-fieldset>
+    <p-fieldset legend="Supplier Related Details">
+      <app-dynamic-form #ackForm1 [formField]="ackFormArr2" class="form-dynamic"></app-dynamic-form>
+    </p-fieldset>
+    <p-fieldset legend="Allocation Detail">
+      <app-dynamic-form #ackForm2 [formField]="ackFormArr3" class="form-dynamic"></app-dynamic-form>
+    </p-fieldset>
+    <p-fieldset *ngIf="showAckOutsourcedForm" legend="Outsourced Details">
+      <app-dynamic-form #ackForm3 [formField]="ackOutsourcedForm" class="form-dynamic"></app-dynamic-form>
+    </p-fieldset>
+    <p-fieldset legend="Attachment Details" *ngIf="selectedAckAsset?.invoicefilename || selectedAckAsset?.pofilename">
+      <div class="attachement">
+        <button class="download-button" *ngIf="selectedAckAsset?.pofilename" (click)="downloadAssetAttachment(selectedAckAsset?.pofilename)">
+          <i class="fas fa-download"></i> Installation Report
+        </button>
+        <button class="download-button1" *ngIf="selectedAckAsset?.invoicefilename" (click)="downloadAssetAttachment(selectedAckAsset?.invoicefilename)">
+          <i class="fas fa-download"></i> Invoice
+        </button>
+      </div>
+    </p-fieldset>
+  </div>
+ 
+    <app-button class="form-btn" style="margin-left: 900px !important;"
+      [btnLabel]="'Acknowledge'"
+      [apihitting]="ackActionInProgress"
+      (click)="submitAcknowledgementAction('Yes')">
+    </app-button>
+    <button class="cancel-btn ack-deny-btn" style="margin-left:10px"  type="button" [disabled]="ackActionInProgress" (click)="submitAcknowledgementAction('No')">
+      Deny
+    </button>
+ 
+</p-dialog>
 
 
 

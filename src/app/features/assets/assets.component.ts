@@ -1,37 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import {
   ChangeDetectorRef,
   Component,
@@ -50,6 +16,8 @@ import { ToasterService } from "src/app/core/services/toaster/toaster.service";
 import * as _ from "underscore";
 import * as moment from "moment";
 import { Router } from "@angular/router";
+import { Subscription } from "rxjs";
+import { take } from "rxjs/operators";
 
 import { SweetAlertService } from "src/app/core/services/sweetalert/sweetalert.service";
 import { MasterService } from "src/app/core/services/master/master.service";
@@ -70,6 +38,15 @@ import {
   styleUrls: ["./assets.component.scss"],
 })
 export class AssetsComponent implements OnInit {
+  private readonly maxAuditTriggerCount = 500;
+  /** Bumps on each Scrap/Theft/Sold tab load so out-of-order HTTP responses do not overwrite the table. */
+  private assetStatusTableRequestSeq = 0;
+  /** Shallow-copied `asset_master` rows for instant tab 5/6/7 switches (cleared after deallocate / when Asset Master reload shows no data). */
+  private assetStatusTabsMasterRaw: any[] | null = null;
+  private assetStatusMasterHttpSub?: Subscription;
+  /** Asset Master (default tab) uses From/To on allocation_approved_at; Scrap/Theft/Sold tabs clear global date filter via getTableData5. */
+  showGlobalDateFilter: boolean = true;
+  globalDateField: string = "allocation_approved_at";
   displayDialog = false;
   displayReallocate = false ;
   item: any = {};
@@ -78,8 +55,8 @@ export class AssetsComponent implements OnInit {
   ApproverReasonOfRequest: any;
   comment = "";
   tempComment = "";
-  PoFile: File;
-  selectedFile: File;
+  PoFile: File | null;
+  selectedFile: File | null;
   pdfFilePath: string;
   theftForm: any[];
   sodForm: any[];
@@ -102,6 +79,8 @@ export class AssetsComponent implements OnInit {
   deallocationColumn: any[];
   assetMasterColumn: any[];
   assetStatusColumn: any[];
+  assetStatusColumnAll: any[] = [];
+  assetStatusTabColumns: any[] = [];
   editMasterColumn: any[];
   employeeOptions: any[] = [];
   reallocateOptions: any[] = [];
@@ -125,7 +104,28 @@ export class AssetsComponent implements OnInit {
   @ViewChild("form22") form22: any;
   @ViewChildren(".ui-dialog-content") dialogContents: QueryList<ElementRef>;
   @ViewChild('dropdownForm') dropdownForm;
-  
+  @ViewChild('bulkStatusImport') bulkStatusImportInput?: ElementRef<HTMLInputElement>;
+
+  /** Tab index (5/6/7) when user opened Bulk import file picker. */
+  bulkStatusImportTabContext: number | null = null;
+  bulkImportProcessing = false;
+  private readonly maxBulkStatusImportRows = 300;
+  bulkImportDialogVisible = false;
+  bulkImportSelectedFile: File | null = null;
+  bulkImportSelectedFileName = "";
+  @ViewChild('bulkImportDialogFile') bulkImportDialogFileInput?: ElementRef<HTMLInputElement>;
+  statusExportDialogVisible = false;
+  statusExportProcessing = false;
+  selectedStatusExport: string | null = null;
+  statusExportOptions = [
+    { label: "Export Asset Data", value: "export_asset_data" },
+    { label: "Expired Software Data", value: "expired_software_data" },
+    { label: "Software Assets", value: "software_assets" },
+    { label: "Export Generic IDs", value: "export_generic_ids" },
+    { label: "E-Scrap", value: "e_scrap" },
+    { label: "Theft", value: "theft" },
+    { label: "Sold to Employee", value: "sold_to_employee" },
+  ];
 
   formArrAllocation: any = [];
   display: boolean;
@@ -161,6 +161,93 @@ export class AssetsComponent implements OnInit {
   assetFilterMaster: any;
   editMaster : any ;
   bulkAllocated : any ;
+  /** Tab 8 — acknowledgement dashboard (API: asset/acknowledgement-dashboard) */
+  ackDashboardLoading = false;
+  ackDashboardExporting = false;
+  ackDashboardSummary: {
+    total_assets: number;
+    total_triggered: number;
+    pending: number;
+    acknowledged: number;
+    denied: number;
+  } | null = null;
+  ackDashboardRows: any[] = [];
+  ackDashboardColumn: any[] = [
+    {
+      label: "Serial Number",
+      columnKeyLabel: "serial_number",
+      columnKeyId: "value",
+      filterType: "input",
+      filterKey: "ack_f_serial_number",
+      isClickable: true,
+    },
+    {
+      label: "Asset Status",
+      columnKeyLabel: "asset_status",
+      columnKeyId: "value",
+      filterType: "input",
+      filterKey: "ack_f_asset_status",
+    },
+    {
+      label: "Employee Name",
+      columnKeyLabel: "employee_name",
+      columnKeyId: "value",
+      filterType: "input",
+      filterKey: "ack_f_employee_name",
+    },
+    {
+      label: "Employee Email",
+      columnKeyLabel: "employee_email",
+      columnKeyId: "value",
+      filterType: "input",
+      filterKey: "ack_f_employee_email",
+    },
+    {
+      label: "Asset Type",
+      columnKeyLabel: "asset_type",
+      columnKeyId: "value",
+      filterType: "input",
+      filterKey: "ack_f_asset_type",
+    },
+    {
+      label: "Model Number",
+      columnKeyLabel: "model_number",
+      columnKeyId: "value",
+      filterType: "input",
+      filterKey: "ack_f_model_number",
+    },
+    {
+      label: "Asset Name",
+      columnKeyLabel: "asset_name",
+      columnKeyId: "value",
+      filterType: "input",
+      filterKey: "ack_f_asset_name",
+    },
+    {
+      label: "Trigger Date",
+      columnKeyLabel: "trigger_date",
+      columnKeyId: "value",
+      filterType: "input",
+      filterKey: "ack_f_trigger_date",
+    },
+    {
+      label: "Status",
+      columnKeyLabel: "acknowledgement_status",
+      columnKeyId: "value",
+      filterType: "input",
+      filterKey: "ack_f_ack_status",
+    },
+    {
+      label: "Date",
+      columnKeyLabel: "acknowledgement_date",
+      columnKeyId: "value",
+      filterType: "input",
+      filterKey: "ack_f_ack_date",
+    },
+  ];
+  auditHistoryVisible = false;
+  auditHistorySerial: string | null = null;
+  auditHistoryRows: any[] = [];
   retiredData: any;
   allocationForm: boolean;
   approvalsHistory: boolean;
@@ -193,10 +280,11 @@ export class AssetsComponent implements OnInit {
     this.initializeForm();
     this.getColumns();
     if (this.tabIndex == 0) {
-      this.getTableData3(event);
+      // Asset Master only — do not call getTableData() here (that loads Approve Allocation / tab 3).
+      this.getTableData3(undefined);
     }
-    if (this.tabIndex == 5 ) {
-       this.getTableData5(event)
+    if (this.tabIndex === 5 || this.tabIndex === 6 || this.tabIndex === 7) {
+      this.getTableData5(undefined, this.statusesForScrapTheftTab(this.tabIndex));
     }
     if (this.tabIndex == 2) {
       this.showBtn = false;
@@ -211,6 +299,586 @@ export class AssetsComponent implements OnInit {
     downloadLink.click();
     document.body.removeChild(downloadLink);
   }
+
+  private normalizeAssetStatusForUi(value: any): any {
+    if (value == null) return value;
+    const raw = String(value).trim();
+    const key = raw.toLowerCase().replace(/-/g, "_").replace(/\s+/g, "_");
+    if (key === "normal") return "In Stock";
+    if (key === "deallocate" || key === "de_allocate") return "In Stock";
+    if (key === "theft") return "Theft";
+    if (key === "sold_to_employee") return "Sold to Employee";
+    if (key === "e_scrap" || key === "escrap" || key === "e-scrap") return "E-Scrap";
+    return value;
+  }
+
+  private getAssetStatusKey(value: any): string {
+    const raw =
+      value && typeof value === "object"
+        ? value.value || value.label || value.name
+        : value;
+    return String(raw != null ? raw : "").toLowerCase().replace(/-/g, "_").replace(/\s+/g, "_");
+  }
+  private isAssetEligibleForAuditTrigger(item: any): boolean {
+    const assetName = ((item && item.name) || "").toString().trim().toLowerCase();
+    if (assetName !== "device") {
+      return false;
+    }
+    const statusSource =
+      item._assetStatusRaw != null ? item._assetStatusRaw : item.asset_status;
+    const statusKey = this.getAssetStatusKey(statusSource);
+    const hideAuditCheckbox = ["theft", "sold_to_employee", "e_scrap", "escrap"];
+    return !hideAuditCheckbox.includes(statusKey);
+  }
+
+  private formatStatusDatesForUi(result: any): any {
+    if (!result) return result;
+    const format = (v: any) => (v ? moment(v).format("YYYY-MM-DD HH:mm") : v);
+    // status-related dates
+    result.scrap_date = format(result.scrap_date);
+    result.theft_date = format(result.theft_date);
+    result.sales_date = format(result.sales_date);
+    return result;
+  }
+
+  /** Columns for Asset Acknowledgement Excel: full Asset Master grid + acknowledgement fields. */
+  private getAcknowledgementExportColumns(): { label: string; columnKeyLabel: string }[] {
+    const masterCols = (this.assetMasterColumn || []).filter(
+      (c: any) => c && c.columnKeyLabel
+    ) as { label: string; columnKeyLabel: string }[];
+    const masterKeys = new Set(masterCols.map((c) => c.columnKeyLabel));
+    const extra = [
+      { label: "Acknowledgement Status", columnKeyLabel: "acknowledgement_status" },
+      { label: "Acknowledgement Date", columnKeyLabel: "acknowledgement_date" },
+      { label: "Confirmation mail sent", columnKeyLabel: "confirmation_mail_sent" },
+      {
+        label: "Confirmation mail sent at",
+        columnKeyLabel: "confirmation_mail_sent_at",
+      },
+    ].filter((c) => !masterKeys.has(c.columnKeyLabel));
+    return [...masterCols, ...extra];
+  }
+
+  private ackExportCellValue(row: any, columnKeyLabel: string): string | number | Date {
+    const v = row[columnKeyLabel];
+    if (v === undefined || v === null) {
+      return "";
+    }
+    if (Array.isArray(v)) {
+      return v.length ? JSON.stringify(v) : "";
+    }
+    if (typeof v === "object" && !(v instanceof Date)) {
+      try {
+        return JSON.stringify(v);
+      } catch {
+        return String(v);
+      }
+    }
+    return v;
+  }
+
+  /** Excel export for Scrap / Theft / Sold to Employee tabs (current grid rows + columns). */
+  private exportScrapTheftSoldTabToExcel(): void {
+    const rows = this.assetFilterMaster || [];
+    if (!rows.length) {
+      this.toaster.showToaster("error", "No records to export");
+      return;
+    }
+    const cols = (this.assetStatusColumn || []).filter((c: any) => c && c.columnKeyLabel);
+    if (!cols.length) {
+      this.toaster.showToaster("error", "No columns configured for export");
+      return;
+    }
+    const workbook = new ExcelJS.Workbook();
+    const worksheet = workbook.addWorksheet("Data");
+    worksheet.addRow(cols.map((c: any) => c.label));
+    rows.forEach((row: any) => {
+      worksheet.addRow(cols.map((c: any) => row[c.columnKeyLabel]));
+    });
+    const tabLabel =
+      this.tabIndex === 5 ? "Scrap" : this.tabIndex === 6 ? "Theft" : this.tabIndex === 7 ? "Sold_to_Employee" : "Asset_Status";
+    workbook.xlsx.writeBuffer().then((buffer) => {
+      this.saveAsExcelFile(buffer, `${tabLabel}_export.xlsx`);
+    });
+  }
+
+  /** Excel export for Asset Acknowledgement: all Asset Master columns + acknowledgement fields. */
+  exportAcknowledgementDashboardToExcel(): void {
+    const rows = this.ackDashboardRows || [];
+    if (!rows.length) {
+      this.toaster.showToaster("error", "No records to export");
+      return;
+    }
+    const cols = this.getAcknowledgementExportColumns();
+    if (!cols.length) {
+      this.toaster.showToaster("error", "No columns configured for export");
+      return;
+    }
+    this.ackDashboardExporting = true;
+    const workbook = new ExcelJS.Workbook();
+    const worksheet = workbook.addWorksheet("Asset Acknowledgement");
+    worksheet.addRow(cols.map((c) => c.label));
+    rows.forEach((row: any) => {
+      worksheet.addRow(
+        cols.map((c) => this.ackExportCellValue(row, c.columnKeyLabel))
+      );
+    });
+    workbook.xlsx
+      .writeBuffer()
+      .then((buffer) => {
+        this.saveAsExcelFile(buffer, "Asset_Acknowledgement_export.xlsx");
+        this.ackDashboardExporting = false;
+        this.cdr.detectChanges();
+      })
+      .catch(() => {
+        this.ackDashboardExporting = false;
+        this.toaster.showToaster("error", "Export failed");
+        this.cdr.detectChanges();
+      });
+  }
+
+  /** Map one Excel row object to columnKeyLabel keys using `assetStatusColumn` labels/keys. */
+  private mapBulkImportRow(row: any): Record<string, any> {
+    const out: Record<string, any> = {};
+    if (!row || typeof row !== "object") {
+      return out;
+    }
+    const directKeyMap: Record<string, string> = {
+      // allow both technical keys and user-friendly headers
+      "serial_number": "serial_number",
+      "serial / licence no.": "serial_number",
+      "serial / licence no": "serial_number",
+      "serial": "serial_number",
+      "theft_date": "theft_date",
+      "theft date": "theft_date",
+      "fir_number": "fir_number",
+      "fir no": "fir_number",
+      "fir no.": "fir_number",
+      "fir": "fir_number",
+      "theft_remarks": "theft_remarks",
+      "remarks": "theft_remarks",
+      "sales_date": "sales_date",
+      "sales date": "sales_date",
+      "sales_value": "sales_value",
+      "sales value": "sales_value",
+      "value": "sales_value",
+      "sales_invoice_no": "sales_invoice_no",
+      "sales invoice": "sales_invoice_no",
+      "sales invoice no": "sales_invoice_no",
+      "sales invoice no.": "sales_invoice_no",
+      "scrap_date": "scrap_date",
+      "scrap date": "scrap_date",
+      "scrap_value": "scrap_value",
+      "scrap value": "scrap_value",
+      "scrap_invoice_no": "scrap_invoice_no",
+      "scrap invoice": "scrap_invoice_no",
+      "scrap invoice no": "scrap_invoice_no",
+      "scrap invoice no.": "scrap_invoice_no",
+    };
+    const cols = this.assetStatusColumn || [];
+    for (const [rawKey, val] of Object.entries(row)) {
+      if (val === undefined || val === null || String(val).trim() === "") {
+        continue;
+      }
+      const keyTrim = String(rawKey).trim();
+      const normalizedKey = keyTrim.toLowerCase().replace(/\s+/g, " ").trim();
+      const direct = directKeyMap[normalizedKey];
+      if (direct) {
+        out[direct] = val;
+        continue;
+      }
+      let col = cols.find(
+        (c: any) => c && (c.columnKeyLabel === keyTrim || (c.label || "").trim() === keyTrim)
+      );
+      if (!col) {
+        col = cols.find((c: any) => {
+          if (!c) return false;
+          const labelNorm = String(c.label || "")
+            .trim()
+            .toLowerCase()
+            .replace(/\s+/g, " ")
+            .trim();
+          return labelNorm === normalizedKey;
+        });
+      }
+      if (col && col.columnKeyLabel) {
+        out[col.columnKeyLabel] = val;
+      }
+    }
+    return out;
+  }
+
+  private sanitizeBulkImportDate(value: any): string | null {
+    if (value === null || value === undefined || value === "") {
+      return null;
+    }
+    if (value instanceof Date) {
+      const m = moment(value);
+      return m.isValid() ? m.format("YYYY-MM-DD HH:mm") : null;
+    }
+    if (typeof value === "number" && !isNaN(value)) {
+      const fromSerial = moment(new Date(Math.round((value - 25569) * 86400 * 1000)));
+      if (fromSerial.isValid()) {
+        return fromSerial.format("YYYY-MM-DD HH:mm");
+      }
+    }
+    const m = moment(value);
+    return m.isValid() ? m.format("YYYY-MM-DD HH:mm") : null;
+  }
+
+  private validateBulkImportRow(
+    tabIndex: number,
+    fields: Record<string, any>,
+    sheetRowIndex: number
+  ): string | null {
+    const serial =
+      fields.serial_number != null ? String(fields.serial_number).trim() : "";
+    if (!serial) {
+      return `Row ${sheetRowIndex}: Serial number is required.`;
+    }
+    if (tabIndex === 5) {
+      if (!this.sanitizeBulkImportDate(fields.scrap_date)) {
+        return `Row ${sheetRowIndex} (${serial}): Scrap Date is required.`;
+      }
+      if (fields.scrap_value === undefined || fields.scrap_value === null || String(fields.scrap_value).trim() === "") {
+        return `Row ${sheetRowIndex} (${serial}): Scrap value is required.`;
+      }
+      if (!fields.scrap_invoice_no || String(fields.scrap_invoice_no).trim() === "") {
+        return `Row ${sheetRowIndex} (${serial}): Scrap Invoice is required.`;
+      }
+    } else if (tabIndex === 6) {
+      if (!this.sanitizeBulkImportDate(fields.theft_date)) {
+        return `Row ${sheetRowIndex} (${serial}): Theft Date is required.`;
+      }
+      if (!fields.fir_number || String(fields.fir_number).trim() === "") {
+        return `Row ${sheetRowIndex} (${serial}): FIR No. is required.`;
+      }
+      if (!fields.theft_remarks || String(fields.theft_remarks).trim() === "") {
+        return `Row ${sheetRowIndex} (${serial}): Remarks are required.`;
+      }
+    } else if (tabIndex === 7) {
+      if (!this.sanitizeBulkImportDate(fields.sales_date)) {
+        return `Row ${sheetRowIndex} (${serial}): Sales Date is required.`;
+      }
+      if (fields.sales_value === undefined || fields.sales_value === null || String(fields.sales_value).trim() === "") {
+        return `Row ${sheetRowIndex} (${serial}): Value is required.`;
+      }
+      if (!fields.sales_invoice_no || String(fields.sales_invoice_no).trim() === "") {
+        return `Row ${sheetRowIndex} (${serial}): Invoice No. is required.`;
+      }
+    }
+    return null;
+  }
+
+  /** Same payload shape as `assetStatusChange` for the active Scrap/Theft/Sold tab. */
+  private buildBulkStatusPayload(
+    assetResult: any,
+    tabIndex: number,
+    rowFields: Record<string, any>
+  ): any {
+    const obj: any = { ...assetResult };
+    if (tabIndex === 5) {
+      obj.asset_status = "E-Scrap";
+      obj.status = "e_scrap";
+      obj.scrap_date = this.sanitizeBulkImportDate(rowFields.scrap_date);
+      obj.scrap_value =
+        rowFields.scrap_value !== undefined && rowFields.scrap_value !== null && String(rowFields.scrap_value).trim() !== ""
+          ? rowFields.scrap_value
+          : null;
+      obj.scrap_invoice_no =
+        rowFields.scrap_invoice_no != null && String(rowFields.scrap_invoice_no).trim() !== ""
+          ? String(rowFields.scrap_invoice_no).trim()
+          : null;
+    } else if (tabIndex === 6) {
+      obj.asset_status = "Theft";
+      obj.status = "theft";
+      obj.theft_date = this.sanitizeBulkImportDate(rowFields.theft_date);
+      obj.fir_number =
+        rowFields.fir_number != null && String(rowFields.fir_number).trim() !== ""
+          ? String(rowFields.fir_number).trim()
+          : null;
+      obj.theft_remarks =
+        rowFields.theft_remarks != null && String(rowFields.theft_remarks).trim() !== ""
+          ? String(rowFields.theft_remarks).trim()
+          : null;
+    } else if (tabIndex === 7) {
+      obj.asset_status = "Sold to Employee";
+      obj.status = "sold_to_employee";
+      obj.sales_date = this.sanitizeBulkImportDate(rowFields.sales_date);
+      obj.sales_value =
+        rowFields.sales_value !== undefined && rowFields.sales_value !== null && String(rowFields.sales_value).trim() !== ""
+          ? rowFields.sales_value
+          : null;
+      obj.sales_invoice_no =
+        rowFields.sales_invoice_no != null && String(rowFields.sales_invoice_no).trim() !== ""
+          ? String(rowFields.sales_invoice_no).trim()
+          : null;
+    }
+    Object.keys(obj).forEach((key) => {
+      if (obj[key] === "") {
+        obj[key] = null;
+      }
+    });
+    return obj;
+  }
+
+  private fetchAssetBySerialForBulk(serial: string): Promise<any> {
+    return new Promise((resolve, reject) => {
+      this.globalService
+        .getRequestWithParams("asset/" + encodeURIComponent(serial))
+        .pipe(take(1))
+        .subscribe({
+          next: (response: any) => {
+            if (response && response.sc == 1 && response.result) {
+              resolve(response.result);
+            } else {
+              reject(
+                new Error(
+                  (response && (response.message || response.msg)) || "Asset not found"
+                )
+              );
+            }
+          },
+          error: (err) => reject(err),
+        });
+    });
+  }
+
+  private putAssetDeallocateForBulk(serial: string, obj: any): Promise<any> {
+    const formData = new FormData();
+    formData.set("obj", JSON.stringify(obj));
+    return new Promise((resolve, reject) => {
+      this.globalService
+        .putRequest(`asset/${encodeURIComponent(serial)}/deallocate`, formData)
+        .pipe(take(1))
+        .subscribe({
+          next: (res: any) => resolve(res),
+          error: (err) => reject(err),
+        });
+    });
+  }
+
+  private async runBulkStatusImport(rows: any[], tabIndex: number): Promise<void> {
+    this.bulkImportProcessing = true;
+    let ok = 0;
+    const failures: string[] = [];
+    for (let i = 0; i < rows.length; i++) {
+      const mapped = this.mapBulkImportRow(rows[i]);
+      const serial =
+        mapped.serial_number != null ? String(mapped.serial_number).trim() : "";
+      if (!serial) {
+        continue;
+      }
+      try {
+        const assetResult = await this.fetchAssetBySerialForBulk(serial);
+        const payload = this.buildBulkStatusPayload(assetResult, tabIndex, mapped);
+        const res: any = await this.putAssetDeallocateForBulk(serial, payload);
+        if (res && res.sc == 1) {
+          ok++;
+        } else {
+          failures.push(
+            `Row ${i + 2} (${serial}): ${(res && (res.message || res.msg)) || "Update failed"}`
+          );
+        }
+      } catch (e) {
+        const err: any = e;
+        failures.push(
+          `Row ${i + 2} (${serial || "?"}): ${(err && err.message) || String(e)}`
+        );
+      }
+    }
+    this.bulkImportProcessing = false;
+    this.bustAssetStatusTabsMasterCache();
+    if (this.tabIndex === 5 || this.tabIndex === 6 || this.tabIndex === 7) {
+      this.getTableData5(undefined, this.statusesForScrapTheftTab(this.tabIndex));
+    }
+    if (this.tabIndex === 0) {
+      this.getTableData3(undefined);
+    }
+    const msg =
+      failures.length === 0
+        ? `Successfully updated ${ok} asset(s).`
+        : `Updated ${ok} asset(s). ${failures.length} failed (details in browser console).`;
+    this.toaster.showToaster(failures.length ? "error" : "success", msg);
+    if (failures.length) {
+      console.warn("Bulk status import failures", failures);
+    }
+    this.cdr.detectChanges();
+  }
+
+  private handleBulkStatusImportFile(file: File, tab: number): void {
+    if (tab !== 5) {
+      this.toaster.showToaster(
+        "error",
+        "Bulk import is currently available only for Scrap."
+      );
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (e: ProgressEvent<FileReader>) => {
+      try {
+        const data = new Uint8Array(e.target?.result as ArrayBuffer);
+        const wb = XLSX.read(data, { type: "array", cellDates: true });
+        const sheet = wb.Sheets[wb.SheetNames[0]];
+
+        const rawRows = XLSX.utils.sheet_to_json(sheet, { defval: null }) as any[];
+        const dataRows = rawRows.filter(
+          (r) =>
+            r &&
+            typeof r === "object" &&
+            Object.values(r).some(
+              (v) => v !== null && v !== undefined && String(v).trim() !== ""
+            )
+        );
+
+        if (!dataRows.length) {
+          this.toaster.showToaster("error", "The file has no data rows.");
+          return;
+        }
+        if (dataRows.length > this.maxBulkStatusImportRows) {
+          this.toaster.showToaster(
+            "error",
+            `Maximum ${this.maxBulkStatusImportRows} rows allowed per import.`
+          );
+          return;
+        }
+
+        const validationErrors: string[] = [];
+        dataRows.forEach((row, idx) => {
+          const mapped = this.mapBulkImportRow(row);
+          const err = this.validateBulkImportRow(tab, mapped, idx + 2);
+          if (err) {
+            validationErrors.push(err);
+          }
+        });
+        if (validationErrors.length) {
+          const preview = validationErrors.slice(0, 8).join(" ");
+          this.toaster.showToaster(
+            "error",
+            `${validationErrors.length} validation issue(s). ${preview}${
+              validationErrors.length > 8 ? " …" : ""
+            }`
+          );
+          console.warn("Bulk import validation", validationErrors);
+          return;
+        }
+
+        this.sweetAlert
+          .confirm(
+            `Import ${dataRows.length} row(s)? Each row will update one asset (same as Asset Master → Save).`
+          )
+          .then(() => {
+            void this.runBulkStatusImport(dataRows, tab);
+          })
+          .catch(() => {});
+      } catch (err) {
+        console.error(err);
+        this.toaster.showToaster(
+          "error",
+          "Could not read the file. Use .xlsx or .xls."
+        );
+      }
+    };
+    reader.onerror = () => {
+      this.toaster.showToaster("error", "Could not read the file.");
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  private getBulkImportTemplateHeaders(tab: number): string[] {
+    if (tab === 5) {
+      return ["serial_number", "scrap_date", "scrap_value", "scrap_invoice_no"];
+    }
+    if (tab === 6) {
+      return ["serial_number", "theft_date", "fir_number", "theft_remarks"];
+    }
+    return ["serial_number", "sales_date", "sales_value", "sales_invoice_no"];
+  }
+
+  downloadBulkImportTemplate(): void {
+    const tab = this.bulkStatusImportTabContext;
+    if (tab !== 5) {
+      this.toaster.showToaster(
+        "error",
+        "Bulk import template is currently available only for Scrap."
+      );
+      return;
+    }
+    const headers = this.getBulkImportTemplateHeaders(tab);
+    const workbook = new ExcelJS.Workbook();
+    const worksheet = workbook.addWorksheet("Template");
+    worksheet.addRow(headers);
+    worksheet.addRow(headers.map(() => ""));
+    const name =
+      tab === 5 ? "Scrap_Template" : tab === 6 ? "Theft_Template" : "Sold_To_Employee_Template";
+    workbook.xlsx.writeBuffer().then((buffer) => {
+      this.saveAsExcelFile(buffer, `${name}.xlsx`);
+    });
+  }
+
+  openBulkImportDialog(tab: number): void {
+    this.bulkStatusImportTabContext = tab;
+    this.bulkImportSelectedFile = null;
+    this.bulkImportSelectedFileName = "";
+    this.bulkImportDialogVisible = true;
+  }
+
+  closeBulkImportDialog(): void {
+    this.bulkImportDialogVisible = false;
+    this.bulkImportSelectedFile = null;
+    this.bulkImportSelectedFileName = "";
+    this.bulkStatusImportTabContext = null;
+    const el = this.bulkImportDialogFileInput?.nativeElement;
+    if (el) {
+      el.value = "";
+    }
+  }
+
+  onBulkImportDialogFileChange(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input?.files?.[0] || null;
+    this.bulkImportSelectedFile = file;
+    this.bulkImportSelectedFileName = file ? file.name : "";
+  }
+
+  startBulkImportFromDialog(): void {
+    const tab = this.bulkStatusImportTabContext;
+    const file = this.bulkImportSelectedFile;
+    if (this.bulkImportProcessing) {
+      this.toaster.showToaster("error", "Import is already running.");
+      return;
+    }
+    if (!file) {
+      this.toaster.showToaster("error", "Please select an Excel file.");
+      return;
+    }
+    if (tab !== 5) {
+      this.toaster.showToaster(
+        "error",
+        "Bulk import is currently available only for Scrap."
+      );
+      return;
+    }
+    // close + clear dialog state immediately (so it won't stick on success/fail)
+    this.closeBulkImportDialog();
+    this.handleBulkStatusImportFile(file, tab);
+  }
+
+  onBulkStatusImportFileSelected(event: Event): void {
+    const tab = this.bulkStatusImportTabContext;
+    this.bulkStatusImportTabContext = null;
+    const input = event.target as HTMLInputElement;
+    const file = input?.files?.[0];
+    if (input) {
+      input.value = "";
+    }
+    if (!file || tab == null) {
+      return;
+    }
+    this.handleBulkStatusImportFile(file, tab);
+  }
+
   ngAfterViewInit() {
     this.elementRef.nativeElement.focus();
     const dialogContent = document.querySelector(".ui-dialog-content");
@@ -242,6 +910,130 @@ export class AssetsComponent implements OnInit {
       },
     ];
   }
+
+  loadAcknowledgementDashboard(): void {
+    this.ackDashboardLoading = true;
+    this.ackDashboardRows = [];
+    this.globalService
+      .getRequestWithParams("asset/acknowledgement-dashboard")
+      .subscribe(
+        (res: any) => {
+          this.ackDashboardLoading = false;
+          const payload = res && res.result ? res.result : res;
+          if (!payload) {
+            return;
+          }
+          this.ackDashboardSummary = payload.summary || null;
+          const rows = payload.rows || [];
+          this.ackDashboardRows = rows.map((r: any) => ({
+            ...r,
+            id: r.serial_number,
+            asset_status:
+              this.normalizeAssetStatusForUi(r.asset_status) || "In Stock",
+            trigger_date: this.formatAckDashboardDate(r.trigger_date),
+            acknowledgement_date: this.formatAckDashboardDate(
+              r.acknowledgement_date
+            ),
+            actionOptions: [
+              {
+                icon: "far fa-eye",
+                label: "View Asset",
+                color: "rgb(121, 172, 228)",
+              },
+            ],
+          }));
+          this.cdr.detectChanges();
+        },
+        () => {
+          this.ackDashboardLoading = false;
+          this.toaster.showToaster(
+            "error",
+            "Failed to load asset acknowledgement dashboard."
+          );
+        }
+      );
+  }
+
+  formatAckDashboardDate(value: any): string {
+    if (value == null || value === "") {
+      return "—";
+    }
+    const m = moment(value);
+    return m.isValid() ? m.format("DD-MMM-YYYY HH:mm") : "—";
+  }
+
+  /** Same rules as backend normalizeAcknowledgementCategory (dashboard). */
+  formatAuditHistoryAcknowledgementStatus(r: any): string {
+    const ar = String(r.audit_response || "")
+      .trim()
+      .toLowerCase();
+    if (ar === "yes") return "Acknowledged";
+    if (ar === "no") return "Denied";
+    const needs =
+      r.needs_audit == 1 ||
+      r.needs_audit === true ||
+      r.needs_audit === "1";
+    if (
+      needs ||
+      ar === "not audited" ||
+      ar === "audit pending" ||
+      ar === ""
+    ) {
+      return "Pending";
+    }
+    return "Pending";
+  }
+
+  formatAuditHistoryEmployeeName(r: any): string {
+    const n =
+      r.employee_name != null ? String(r.employee_name).trim() : "";
+    return n || "—";
+  }
+
+  openAuditHistory(serialNumber: string): void {
+    const serial = String(serialNumber || "").trim();
+    if (!serial) return;
+
+    this.auditHistorySerial = serial;
+    this.auditHistoryRows = [];
+    this.auditHistoryVisible = true;
+
+    this.globalService
+      .getRequestWithParams("asset/audit-history/" + encodeURIComponent(serial))
+      .subscribe(
+        (res: any) => {
+          const payload = res && res.result ? res.result : res;
+          const rows = Array.isArray(payload) ? payload : [];
+          this.auditHistoryRows = rows.map((r: any) => ({
+            ...r,
+            trigger_date: this.formatAckDashboardDate(r.trigger_date),
+            audit_date: this.formatAckDashboardDate(r.audit_date),
+            ack_mail_sent_at: this.formatAckDashboardDate(r.ack_mail_sent_at),
+            created_date: this.formatAckDashboardDate(r.created_date),
+            updated_date: this.formatAckDashboardDate(r.updated_date),
+            acknowledgement_status:
+              r.acknowledgement_status ||
+              this.formatAuditHistoryAcknowledgementStatus(r),
+            employee_name_display: this.formatAuditHistoryEmployeeName(r),
+            email_triggered:
+              r.email_triggered == 1 || r.email_triggered === true ? "Yes" : "No",
+            needs_audit:
+              r.needs_audit == 1 || r.needs_audit === true ? "Yes" : "No",
+            is_audited:
+              r.is_audited == 1 || r.is_audited === true ? "Yes" : "No",
+            ack_mail_sent:
+              r.ack_mail_sent == 1 || r.ack_mail_sent === true ? "Yes" : "No",
+            iscurrent:
+              r.iscurrent == 1 || r.iscurrent === true ? "Yes" : "No",
+          }));
+          this.cdr.detectChanges();
+        },
+        () => {
+          this.toaster.showToaster("error", "Failed to load audit history.");
+        }
+      );
+  }
+
   objectWithOriginalAndEdited: any = {
   ...this.result
    
@@ -544,8 +1336,43 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
       {
+        label: "Acknowledgement",
+        columnKeyLabel: "acknowledgement_status",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Audit Date",
+        columnKeyLabel: "audit_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Email Triggered",
+        columnKeyLabel: "email_triggered",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Triggered Date",
+        columnKeyLabel: "trigger_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
         label: "Asset Name",
         columnKeyLabel: "name",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Asset Status",
+        columnKeyLabel: "asset_status",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
@@ -590,34 +1417,6 @@ export class AssetsComponent implements OnInit {
       {
         label: "EOL Date",
         columnKeyLabel: "eol_date",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
-      {
-        label: "Audit Response",
-        columnKeyLabel: "audit_response",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
-      {
-        label: "Audit Date",
-        columnKeyLabel: "audit_date",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
-      {
-        label: "Email Triggered",
-        columnKeyLabel: "email_triggered",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
-      {
-        label: "Email Trigger Date",
-        columnKeyLabel: "trigger_date",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
@@ -837,7 +1636,7 @@ export class AssetsComponent implements OnInit {
         isClickable: true,
       },
     ];
-    this.assetStatusColumn = [
+    this.assetStatusColumnAll = [
       // {
       //   label: 'Employee ID',
       //   columnKeyLabel: 'empid',
@@ -864,6 +1663,34 @@ export class AssetsComponent implements OnInit {
       {
         label: "Allocated To",
         columnKeyLabel: "allocated_to",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Status",
+        columnKeyLabel: "acknowledgement_status",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Audit Date",
+        columnKeyLabel: "audit_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Email Triggered",
+        columnKeyLabel: "email_triggered",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Triggered Date",
+        columnKeyLabel: "trigger_date",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
@@ -917,10 +1744,25 @@ export class AssetsComponent implements OnInit {
         filterType: "input",
         filterKey: "name",
       },
+
+      {
+        label: "Remarks",
+        columnKeyLabel: "theft_remarks",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
    
       {
         label: "Sales Date",
         columnKeyLabel: "sales_date",
+        columnKeyId: "value",
+        filterType: "input",
+        filterKey: "name",
+      },
+      {
+        label: "Sales Value",
+        columnKeyLabel: "sales_value",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
@@ -972,34 +1814,6 @@ export class AssetsComponent implements OnInit {
       {
         label: "EOL Date",
         columnKeyLabel: "eol_date",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
-      {
-        label: "Audit Response",
-        columnKeyLabel: "audit_response",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
-      {
-        label: "Audit Date",
-        columnKeyLabel: "audit_date",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
-      {
-        label: "Email Triggered",
-        columnKeyLabel: "email_triggered",
-        columnKeyId: "value",
-        filterType: "input",
-        filterKey: "name",
-      },
-      {
-        label: "Email Trigger Date",
-        columnKeyLabel: "trigger_date",
         columnKeyId: "value",
         filterType: "input",
         filterKey: "name",
@@ -1612,6 +2426,26 @@ export class AssetsComponent implements OnInit {
         filterKey: "name",
       },
     ];
+    // default (safe): show all columns until tab-specific filter applies
+    this.assetStatusColumn = [...this.assetStatusColumnAll];
+    this.assetStatusTabColumns = [...this.assetStatusColumnAll];
+  }
+
+  private setAssetStatusTabColumns(tab: number): void {
+    const all = this.assetStatusColumnAll || this.assetStatusColumn || [];
+    const commonKeys = ["serial_number", "type", "allocated_to", "name", "asset_status"];
+    const keys =
+      tab === 5
+        ? [...commonKeys, "scrap_date", "scrap_value", "scrap_invoice_no"]
+        : tab === 6
+          ? [...commonKeys, "theft_date", "fir_number", "theft_remarks"]
+          : tab === 7
+            ? [...commonKeys, "sales_date", "sales_value", "sales_invoice_no"]
+            : commonKeys;
+
+    this.assetStatusTabColumns = all.filter((c: any) => c && keys.includes(c.columnKeyLabel));
+    // keep existing field in sync (export/import uses this variable)
+    this.assetStatusColumn = [...this.assetStatusTabColumns];
   }
   editorConfig: AngularEditorConfig = {
     spellcheck: true,
@@ -2270,7 +3104,7 @@ export class AssetsComponent implements OnInit {
             { label: "Sold to Employee", value: "Sold to Employee" },
             { label: "E-Scrap", value: "E-Scrap" },
           ],
-         
+          validations: [Validators.required],
           field_width: "col-md-3",
         },
       ]),
@@ -3286,6 +4120,9 @@ export class AssetsComponent implements OnInit {
       event.column &&
       event.column.columnKeyLabel == "serial_number"
     ) {
+      if (this.tabIndex === 8) {
+        return this.openAuditHistory(allocationSerial);
+      }
       this.approvalsHistory = true;
 
       this.globalService
@@ -3324,10 +4161,81 @@ export class AssetsComponent implements OnInit {
     }
   }
 
+  // getTableData3(event) {
+  //   this.showGlobalDateFilter = true;
+  //   this.globalDateField = "allocation_approved_at";
+  //   this.tableOptions = [
+  //     { icon: "fa fa-download", label: "Export Asset Data", showSelection: false },
+  //     { icon: "fa fa-upload", label: "Bulk import", showSelection: false },
+  //     { icon: "fa fa-check-circle", label: "Trigger for Audit", showSelection: true },
+  //   ];
+  
+  //   return new Promise((resolve, reject) => {
+  //     this.globalService.getRequestWithParams("asset", { type: "asset_master" }).subscribe(
+  //       (response: any) => {
+  //         // Set the bulk select to true
+  //         this.isBulkSelect = true;
+  
+  //         if (response && response.sc == 1 && response.result && response.result.length) {
+  //           this.assetStatusTabsMasterRaw = response.result.map((row: any) => ({ ...row }));
+  //           // Reset any previously selected data
+  //           _.each(response.result, (item) => {
+  //             const assetName = ((item && item.name) || '').toString().trim().toLowerCase();
+  //             item.showBulkCheckbox = assetName === 'device';
+  //             item.email_triggered = item.email_triggered == 1 ? "Yes" : "No";
+  //             item["working_status"] = item.working_status;
+  //             item["purchase_type"] = item.purchase_type;
+  //             item["warranty_type"] = item.warranty_type;
+  //             item["allocation_type"] = item.allocation_type;
+  //             item.asset_status = this.normalizeAssetStatusForUi(item.asset_status) || "In Stock";
+  //             item.acknowledgement_status =
+  //               this.formatAuditHistoryAcknowledgementStatus(item);
+  //             item.header_id = item.id;
+  //             this.asset_id = item.asset_id;
+  //             item.allocation_approved_at = item.allocation_approved_at && moment(item.allocation_approved_at).format("YYYY-MM-DD hh:mm");
+  //             item.created_at = item.created_at && moment(item.created_at).format("YYYY-MM-DD hh:mm");
+  //             item.purchase_date = item.purchase_date && moment(item.purchase_date).format("YYYY-MM-DD hh:mm");
+  //             item.insured_from = item.insured_from && moment(item.insured_from).format("YYYY-MM-DD hh:mm");
+  //             item.insured_to = item.insured_to && moment(item.insured_to).format("YYYY-MM-DD hh:mm");
+  //             item.warranty_expiry_date = item.warranty_expiry_date && moment(item.warranty_expiry_date).format("YYYY-MM-DD hh:mm");
+  //             item.eol_date = item.eol_date && moment(item.eol_date).format("YYYY-MM-DD hh:mm");
+  //             item.audit_date = item.audit_date && moment(item.audit_date).format("YYYY-MM-DD");
+  //             item.trigger_date = item.trigger_date && moment(item.trigger_date).format("YYYY-MM-DD");
+
+  //             item.approvar_level_id == 7 || item.approvar_level_id == 8 || item.approvar_level_id == 9
+  //               ? (item.isColorYellow = 1)
+  //               : (item.isColorBlocked = 0);
+  
+  //             item.actionOptions = [
+  //               {
+  //                 icon: "fa fa-check-circle",
+  //                 label: "View Asset",
+  //                 color: "#94d3ac",
+  //               },
+  //             ];
+  //           });
+  
+  //           this.assetSerialNumber = response.result.length > 0 ? response.result[0].serial_number : null;
+  //           this.assetMaster = response.result;
+  //           resolve(null);
+  //         } else {
+  //           this.assetMaster = [];
+  //           this.assetStatusTabsMasterRaw = null;
+  //           resolve(null);
+  //         }
+  //       },
+  //       (error: any) => {
+  //         reject();
+  //       }
+  //     );
+  //   });
+  // }
   getTableData3(event) {
+    this.showGlobalDateFilter = true;
+    this.globalDateField = "allocation_approved_at";
     this.tableOptions = [
       { icon: "fa fa-download", label: "Export Asset Data", showSelection: false },
-      { icon: "fa fa-download", label: "Expired Software Data", showSelection: false },
+      { icon: "fa fa-upload", label: "Bulk import", showSelection: false },
       { icon: "fa fa-check-circle", label: "Trigger for Audit", showSelection: true },
     ];
   
@@ -3345,8 +4253,14 @@ export class AssetsComponent implements OnInit {
               item["purchase_type"] = item.purchase_type;
               item["warranty_type"] = item.warranty_type;
               item["allocation_type"] = item.allocation_type;
+              item._assetStatusRaw = item.asset_status;
+              item.showBulkCheckbox = this.isAssetEligibleForAuditTrigger(item);
+              item.asset_status =
+                this.normalizeAssetStatusForUi(item._assetStatusRaw) || "In Stock";
+              item.acknowledgement_status =
+                this.formatAuditHistoryAcknowledgementStatus(item);
               item.header_id = item.id;
-              item.created_at = this.asset_id = item.asset_id;
+              this.asset_id = item.asset_id;
               item.allocation_approved_at = item.allocation_approved_at && moment(item.allocation_approved_at).format("YYYY-MM-DD hh:mm");
               item.created_at = item.created_at && moment(item.created_at).format("YYYY-MM-DD hh:mm");
               item.purchase_date = item.purchase_date && moment(item.purchase_date).format("YYYY-MM-DD hh:mm");
@@ -3354,7 +4268,9 @@ export class AssetsComponent implements OnInit {
               item.insured_to = item.insured_to && moment(item.insured_to).format("YYYY-MM-DD hh:mm");
               item.warranty_expiry_date = item.warranty_expiry_date && moment(item.warranty_expiry_date).format("YYYY-MM-DD hh:mm");
               item.eol_date = item.eol_date && moment(item.eol_date).format("YYYY-MM-DD hh:mm");
-              
+              item.audit_date = item.audit_date && moment(item.audit_date).format("YYYY-MM-DD");
+              item.trigger_date = item.trigger_date && moment(item.trigger_date).format("YYYY-MM-DD");
+
               item.approvar_level_id == 7 || item.approvar_level_id == 8 || item.approvar_level_id == 9
                 ? (item.isColorYellow = 1)
                 : (item.isColorBlocked = 0);
@@ -3367,17 +4283,16 @@ export class AssetsComponent implements OnInit {
                 },
               ];
             });
-  
-            // Filter out assets with status 'theft', 'e_scrap', or 'sold_to_employee'
-            const filteredAssets = response.result.filter((asset: any) => {
-              return asset.asset_status !== 'theft' &&
-                     asset.asset_status !== 'e_scrap' &&
-                     asset.asset_status !== 'sold_to_employee';
-            });
 
-            this.assetSerialNumber = filteredAssets.length > 0 ? filteredAssets[0].serial_number : null;
-            this.assetMaster = filteredAssets;
-            // this.getTableData3(event);
+            this.assetStatusTabsMasterRaw = response.result.map((row: any) => ({ ...row }));
+  
+            this.assetSerialNumber = response.result.length > 0 ? response.result[0].serial_number : null;
+            this.assetMaster = response.result;
+            resolve(null);
+          } else {
+            this.assetMaster = [];
+            this.assetStatusTabsMasterRaw = null;
+            resolve(null);
           }
         },
         (error: any) => {
@@ -3386,81 +4301,158 @@ export class AssetsComponent implements OnInit {
       );
     });
   }
-  
-  getTableData5(event) {
+  private bustAssetStatusTabsMasterCache(): void {
+    this.assetStatusTabsMasterRaw = null;
+    this.assetStatusMasterHttpSub?.unsubscribe();
+    this.assetStatusMasterHttpSub = undefined;
+  }
+
+  /** Tab 5 = E-Scrap, 6 = Theft, 7 = Sold to Employee */
+  statusesForScrapTheftTab(tab: number): string[] {
+    if (tab === 5) {
+      return ["e_scrap"];
+    }
+    if (tab === 6) {
+      return ["theft"];
+    }
+    if (tab === 7) {
+      return ["sold_to_employee"];
+    }
+    return ["theft", "e_scrap", "sold_to_employee"];
+  }
+
+  getTableDataScrap(event: any) {
+    return this.getTableData5(event, this.statusesForScrapTheftTab(5));
+  }
+
+  getTableDataTheft(event: any) {
+    return this.getTableData5(event, this.statusesForScrapTheftTab(6));
+  }
+
+  getTableDataSoldToEmployee(event: any) {
+    return this.getTableData5(event, this.statusesForScrapTheftTab(7));
+  }
+
+  getTableData5(event: any, allowedStatuses?: string[]) {
+    const statuses =
+      allowedStatuses && allowedStatuses.length
+        ? allowedStatuses
+        : ["theft", "e_scrap", "sold_to_employee"];
+
+    this.showGlobalDateFilter = false;
+    // show only status-related columns on each tab
+    this.setAssetStatusTabColumns(this.tabIndex);
     this.tableOptions = [
-      { icon: "fa fa-download", label: "Export Asset Data", showSelection: false },
-      { icon: "fa fa-download", label: "Expired Software Data", showSelection: false },
-      { icon: "fa fa-check-circle", label: "Trigger for Audit", showSelection: true },
+      { icon: "fa fa-download", label: "Export Data", showSelection: false },
+      { icon: "fa fa-upload", label: "Bulk import", showSelection: false },
     ];
 
+    const requestSeq = ++this.assetStatusTableRequestSeq;
+
+    const applyFromBaseRows = (baseRows: any[]): void => {
+      if (requestSeq !== this.assetStatusTableRequestSeq) {
+        return;
+      }
+      this.isBulkSelect = true;
+
+      if (!baseRows || !baseRows.length) {
+        this.assetFilterMaster = [];
+        return;
+      }
+
+      const filteredData = baseRows
+        .filter(
+          (item) =>
+            item.asset_status &&
+            statuses.includes(item.asset_status.toString().toLowerCase().trim())
+        )
+        .map((item) => ({ ...item }));
+
+      _.each(filteredData, (item) => {
+        item.email_triggered = item.email_triggered == 1 ? "Yes" : "No";
+        item.header_id = item.id;
+        this.asset_id = item.asset_id;
+
+        const formatDate = (date) =>
+          date ? moment(date).format("YYYY-MM-DD HH:mm") : null;
+        const formatDateOnly = (date) =>
+          date ? moment(date).format("YYYY-MM-DD") : null;
+
+        item.allocation_approved_at = formatDate(item.allocation_approved_at);
+        item.created_at = formatDate(item.created_at);
+        item.purchase_date = formatDate(item.purchase_date);
+        item.insured_from = formatDate(item.insured_from);
+        item.insured_to = formatDate(item.insured_to);
+        item.warranty_expiry_date = formatDate(item.warranty_expiry_date);
+        item.eol_date = formatDate(item.eol_date);
+        item.audit_date = formatDateOnly(item.audit_date);
+        item.trigger_date = formatDateOnly(item.trigger_date);
+
+        item.acknowledgement_status =
+          this.formatAuditHistoryAcknowledgementStatus(item);
+
+        if ([7, 8, 9].includes(item.approvar_level_id)) {
+          item.isColorYellow = 1;
+        } else {
+          item.isColorBlocked = 0;
+        }
+
+        item.actionOptions = [
+          {
+            icon: "fa fa-check-circle",
+            label: "View Asset",
+            color: "#94d3ac",
+          },
+        ];
+      });
+
+      if (requestSeq !== this.assetStatusTableRequestSeq) {
+        return;
+      }
+
+      this.assetFilterMaster = [...filteredData];
+
+      if (filteredData.length) {
+        this.assetSerialNumber = filteredData[0].serial_number;
+      }
+    };
+
     return new Promise((resolve, reject) => {
-      this.globalService.getRequestWithParams("asset", { type: "asset_master" }).subscribe(
-        (response: any) => {
-          this.isBulkSelect = true;
+      if (this.assetStatusTabsMasterRaw != null) {
+        applyFromBaseRows(this.assetStatusTabsMasterRaw);
+        resolve(true);
+        return;
+      }
 
-          if (response && response.sc == 1 && response.result && response.result.length) {
-            // ✅ Filter only theft, e-scrap and sold_to_employee assets
-            const filteredData = response.result.filter(
-              (item) =>
-                item.asset_status &&
-                ["theft", "e_scrap", "sold_to_employee"].includes(
-                  item.asset_status.toString().toLowerCase().trim()
-                )
-            );
+      this.assetStatusMasterHttpSub?.unsubscribe();
 
-            // ✅ Format fields for filtered data
-            _.each(filteredData, (item) => {
-              item.email_triggered = item.email_triggered == 1 ? "Yes" : "No";
-              item.header_id = item.id;
-              this.asset_id = item.asset_id;
-
-              // ✅ Format date fields
-              const formatDate = (date) =>
-                date ? moment(date).format("YYYY-MM-DD HH:mm") : null;
-
-              item.allocation_approved_at = formatDate(item.allocation_approved_at);
-              item.created_at = formatDate(item.created_at);
-              item.purchase_date = formatDate(item.purchase_date);
-              item.insured_from = formatDate(item.insured_from);
-              item.insured_to = formatDate(item.insured_to);
-              item.warranty_expiry_date = formatDate(item.warranty_expiry_date);
-              item.eol_date = formatDate(item.eol_date);
-
-              // ✅ Row color logic
-              if ([7, 8, 9].includes(item.approvar_level_id)) {
-                item.isColorYellow = 1;
-              } else {
-                item.isColorBlocked = 0;
-              }
-
-              // ✅ Action button
-              // item.actionOptions = [
-              //   {
-              //     icon: "fa fa-check-circle",
-              //     label: "View Asset",
-              //     color: "#94d3ac",
-              //   },
-              // ];
-            });
-
-            // ✅ Assign filtered data to table
-            this.assetFilterMaster = [...filteredData];
-
-            if (filteredData.length) {
-              this.assetSerialNumber = filteredData[0].serial_number;
+      this.assetStatusMasterHttpSub = this.globalService
+        .getRequestWithParams("asset", { type: "asset_master" })
+        .subscribe(
+          (response: any) => {
+            if (requestSeq !== this.assetStatusTableRequestSeq) {
+              resolve(true);
+              return;
             }
 
-            // ✅ Debug (optional)
-            console.log("Filtered Data (Statuses):", filteredData.map(x => x.asset_status));
-          }
+            if (response && response.sc == 1 && Array.isArray(response.result)) {
+              this.assetStatusTabsMasterRaw = response.result.map((r: any) => ({ ...r }));
+              applyFromBaseRows(this.assetStatusTabsMasterRaw);
+            } else if (response && response.sc == 1) {
+              this.assetStatusTabsMasterRaw = null;
+              applyFromBaseRows([]);
+            }
 
-          resolve(true);
-        },
-        (error: any) => {
-          reject(error);
-        }
-      );
+            resolve(true);
+          },
+          (error: any) => {
+            if (requestSeq === this.assetStatusTableRequestSeq) {
+              reject(error);
+            } else {
+              resolve(true);
+            }
+          }
+        );
     });
   }
   
@@ -3517,6 +4509,12 @@ export class AssetsComponent implements OnInit {
                 item.eol_date =
                 item.eol_date &&
                 moment(item.eol_date).format("YYYY-MM-DD hh:mm");
+                item.audit_date =
+                  item.audit_date &&
+                  moment(item.audit_date).format("YYYY-MM-DD");
+                item.trigger_date =
+                  item.trigger_date &&
+                  moment(item.trigger_date).format("YYYY-MM-DD");
                 // item.raised_date =item.raised_date && moment(item.raised_date).format("DD-MM- hh:mm");
                 // item.updated_at=item.updated_at && moment(item.updated_at).format("DD-MMM- hh:mm HH:mm:ss");
                 // item.total_amount=item.total_amount && this.indCur.transform(item.total_amount);
@@ -3669,10 +4667,232 @@ onSelectionChange(selectedItem) {
      
     });
   }
+  private getStatusExportColumns(status: string): { key: string; label: string }[] {
+    const commonColumns = [
+      { key: "serial_number", label: "Serial Number" },
+      { key: "type", label: "Asset Type" },
+      { key: "name", label: "Asset Name" },
+      { key: "asset_status", label: "Asset Status" },
+      { key: "allocated_to", label: "Allocated To" },
+      { key: "manufacturer", label: "Manufacturer" },
+      { key: "model_number", label: "Model Number" },
+      { key: "configs", label: "Key Configuration" },
+      { key: "os_details", label: "OS Details" },
+      { key: "host_name", label: "Host Name" },
+      { key: "mac_address", label: "Mac Address" },
+      { key: "purchase_date", label: "Purchase Date" },
+      { key: "working_status", label: "Working Status" },
+      { key: "eol_date", label: "EOL Date" },
+      { key: "residue_value", label: "Residue Value" },
+      { key: "purchase_type", label: "Purchase Type" },
+      { key: "ram", label: "RAM" },
+      { key: "hard_disk", label: "Hard Disk" },
+      { key: "processor_printer", label: "Processor/Printer" },
+      { key: "asset_category", label: "Asset Category" },
+      { key: "insured_from", label: "Insured From" },
+      { key: "insured_to", label: "Insured To" },
+      { key: "supplier_name", label: "Supplier Name" },
+      { key: "warranty_type", label: "Warranty Type" },
+      { key: "amc_vendor", label: "AMC Vendor" },
+      { key: "warranty_expiry_date", label: "Warranty Expiry Date" },
+      { key: "order_id", label: "Order ID" },
+      { key: "employee_id", label: "Employee ID" },
+      { key: "employee_email", label: "Employee Email" },
+      { key: "company_name", label: "Company" },
+      { key: "allocation_type", label: "Allocation Type" },
+      { key: "department", label: "Department" },
+      { key: "outsourced_resource", label: "Outsourced" },
+      { key: "allocation_approved_at", label: "Allocation" },
+      { key: "asset_location", label: "Asset Location" },
+      { key: "main_location", label: "Main Location" },
+      { key: "sub_location", label: "Sub Location" },
+    ];
+
+    if (status === "e_scrap") {
+      return [
+        ...commonColumns,
+      { key: "scrap_date", label: "Scrap Date" },
+      { key: "scrap_value", label: "Scrap Value" },
+      { key: "scrap_invoice_no", label: "Scrap Invoice No." },
+      ];
+    }
+
+    if (status === "theft") {
+      return [
+        ...commonColumns,
+      { key: "theft_date", label: "Theft Date" },
+      { key: "fir_number", label: "FIR No." },
+      { key: "theft_remarks", label: "Theft Remarks" },
+      { key: "theft_attachment_name", label: "Theft Attachment" },
+      ];
+    }
+
+    return [
+      ...commonColumns,
+      { key: "sales_date", label: "Sales Date" },
+      { key: "sales_value", label: "Sales Value" },
+      { key: "sales_invoice_no", label: "Sales Invoice No." },
+      { key: "sold_attachment_name", label: "Sold Attachment" },
+    ];
+  }
+
+  openStatusExportDialog(): void {
+    this.selectedStatusExport = null;
+    this.statusExportProcessing = false;
+    this.statusExportDialogVisible = true;
+  }
+
+  exportSelectedAssetStatusData(): void {
+    if (!this.selectedStatusExport) {
+      this.toaster.showToaster("error", "Please select export type");
+      return;
+    }
+    if (this.selectedStatusExport === "export_generic_ids") {
+      this.exportGenericIdsData();
+      return;
+    }
+    this.statusExportProcessing = true;
+    const exportActionMap: Record<string, string> = {
+      export_asset_data: "Export Asset Data",
+      expired_software_data: "Expired Software Data",
+      software_assets: "Software Assets",
+    };
+    const existingExportAction = exportActionMap[this.selectedStatusExport];
+    if (existingExportAction) {
+      this.onOperationClick({ action: existingExportAction, fromExportPopup: true });
+      return;
+    }
+    const selectedOption = this.statusExportOptions.find(
+      (option) => option.value === this.selectedStatusExport
+    );
+    this.globalService
+      .getRequestWithParams("asset", { type: "asset_master" })
+      .subscribe((response: any) => {
+        if (!(response && response.sc == 1 && response.result && response.result.length)) {
+          this.toaster.showToaster("error", "No records to export");
+          this.statusExportProcessing = false;
+          return;
+        }
+        const rows = response.result.filter(
+          (row: any) => this.getAssetStatusKey(row.asset_status) === this.selectedStatusExport
+        );
+        if (!rows.length) {
+          this.toaster.showToaster("error", `No ${selectedOption?.label || ""} records found`);
+          this.statusExportProcessing = false;
+          return;
+        }
+
+        const columns = this.getStatusExportColumns(this.selectedStatusExport);
+        const workbook = new ExcelJS.Workbook();
+        const worksheet = workbook.addWorksheet(selectedOption?.label || "Asset Status");
+        const headerRow = worksheet.addRow(columns.map((column) => column.label));
+        headerRow.eachCell((cell) => {
+          cell.fill = {
+            type: "pattern",
+            pattern: "solid",
+            fgColor: { argb: "FFFF00" },
+          };
+          cell.font = { bold: true };
+        });
+        rows.forEach((row: any) => {
+          worksheet.addRow(columns.map((column) => row[column.key]));
+        });
+        worksheet.columns.forEach((column) => {
+          column.width = 22;
+        });
+        const filePrefix = (selectedOption?.label || "Asset_Status").replace(/\s+/g, "_");
+        workbook.xlsx.writeBuffer().then((buffer) => {
+          this.saveAsExcelFile(buffer, `${filePrefix}_Asset_Status_export.xlsx`);
+          this.statusExportProcessing = false;
+          this.statusExportDialogVisible = false;
+        });
+      }, () => {
+        this.statusExportProcessing = false;
+      });
+  }
+  exportGenericIdsData(): void {
+    this.statusExportProcessing = true;
+    this.globalService.getRequest("asset/generic-ids/all").subscribe(
+      (response: any) => {
+        if (!(response && response.sc == 1 && response.result && response.result.length)) {
+          this.toaster.showToaster("error", "No Generic IDs records found");
+          this.statusExportProcessing = false;
+          return;
+        }
+
+        const columnMapping: Record<string, string> = {
+          allocation_id: "Allocation ID",
+          company_name: "Company",
+          department: "Department",
+          license_type: "License Type",
+          employee_email: "Employee Email",
+          created_at: "Created At",
+          updated_at: "Updated At",
+          warranty_expiry : "Warranty Expiry"
+        };
+        const keysToSelect = Object.keys(columnMapping);
+
+        const filteredArray = response.result.map((row: any) => {
+          const mappedObj: any = {};
+          keysToSelect.forEach((key) => {
+            let value = row[key];
+            if ((key === "created_at" || key === "updated_at") && value) {
+              value = moment(value).format("YYYY-MM-DD HH:mm:ss");
+            }
+            mappedObj[columnMapping[key]] = value;
+          });
+          return mappedObj;
+        });
+
+        const workbook = new ExcelJS.Workbook();
+        const worksheet = workbook.addWorksheet("Generic IDs");
+        const headerRow = worksheet.addRow(keysToSelect.map((key) => columnMapping[key]));
+        headerRow.eachCell((cell) => {
+          cell.fill = {
+            type: "pattern",
+            pattern: "solid",
+            fgColor: { argb: "FFFF00" },
+          };
+          cell.font = { bold: true };
+        });
+        filteredArray.forEach((row: any) => {
+          worksheet.addRow(keysToSelect.map((key) => row[columnMapping[key]]));
+        });
+        worksheet.columns.forEach((column) => {
+          column.width = 22;
+        });
+        workbook.xlsx.writeBuffer().then((buffer) => {
+          this.saveAsExcelFile(buffer, "Generic_IDs_export.xlsx");
+          this.statusExportProcessing = false;
+          this.statusExportDialogVisible = false;
+        });
+      },
+      () => {
+        this.statusExportProcessing = false;
+        this.toaster.showToaster("error", "Failed to export Generic IDs");
+      }
+    );
+  }
   onOperationClick(event) {
 
-
-if (event && event.action == "Export Asset Data") {
+if (event && event.action == "Export Data") {
+  this.exportScrapTheftSoldTabToExcel();
+} else if (event && event.action == "Bulk import") {
+  if (this.bulkImportProcessing) {
+    this.toaster.showToaster("error", "Import is already running.");
+    return;
+  }
+  if (this.tabIndex !== 0) {
+    this.toaster.showToaster(
+      "error",
+      "Open Asset Master to use Scrap bulk import."
+    );
+    return;
+  }
+  this.openBulkImportDialog(5);
+} else if (event && event.action == "Export Asset Data" && !event.fromExportPopup) {
+  this.openStatusExportDialog();
+} else if (event && event.action == "Export Asset Data") {
   this.globalService
     .getRequestWithParams("asset", { type: "asset_master" })
     .subscribe((response: any) => {
@@ -3687,6 +4907,11 @@ if (event && event.action == "Export Asset Data") {
           "serial_number",
           "type",
           "name",
+          "asset_status",
+          "acknowledgement_status",
+          "audit_date",
+          "email_triggered",
+          "trigger_date",
           "allocated_to",
           "manufacturer",
           "model_number",
@@ -3727,6 +4952,11 @@ if (event && event.action == "Export Asset Data") {
           serial_number: 'Serial Number',
           type: 'Asset Type',
           name: 'Asset Name',
+          asset_status: 'Asset Status',
+          acknowledgement_status: 'Acknowledgement Status',
+          audit_date: 'Acknowledgement Date',
+          email_triggered: 'Acknowledgement Email Triggered',
+          trigger_date: 'Acknowledgement Email Triggered Date',
           allocated_to: 'Allocated To',
           manufacturer: 'Manufacturer',
           model_number: 'Model Number',
@@ -3766,8 +4996,12 @@ if (event && event.action == "Export Asset Data") {
         const filteredArray = response.result.map((obj) => {
           const mappedObj: any = {};
           keysToSelect.forEach((key) => {
-            const columnHeader = columnMapping[key]; // Get the corresponding column header
-            mappedObj[columnHeader] = obj[key];
+            const columnHeader = columnMapping[key];
+            const value =
+              key === "acknowledgement_status"
+                ? this.formatAuditHistoryAcknowledgementStatus(obj)
+                : obj[key];
+            mappedObj[columnHeader] = value;
           });
           return mappedObj;
         });
@@ -3798,14 +5032,24 @@ if (event && event.action == "Export Asset Data") {
         // Save the workbook
         const excelBuffer: any = workbook.xlsx.writeBuffer().then((buffer) => {
           this.saveAsExcelFile(buffer, "File");
+          if (event.fromExportPopup) {
+            this.statusExportProcessing = false;
+            this.statusExportDialogVisible = false;
+          }
         });
         
       } else {
         this.toaster.showToaster("error", "No records found");
         this.apihitting3 = false;
+        if (event.fromExportPopup) {
+          this.statusExportProcessing = false;
+        }
       }
     }, (error: any) => {
       // Handle error
+      if (event.fromExportPopup) {
+        this.statusExportProcessing = false;
+      }
     });
 }
 
@@ -3835,6 +5079,9 @@ else if (event && event.action == "Expired Software Data") {
 
         if (expiredAssets.length === 0) {
           this.toaster.showToaster("info", "No expired assets found");
+          if (event.fromExportPopup) {
+            this.statusExportProcessing = false;
+          }
           return;
         }
 
@@ -3953,17 +5200,186 @@ else if (event && event.action == "Expired Software Data") {
         // Save the workbook
         const excelBuffer: any = workbook.xlsx.writeBuffer().then((buffer) => {
           this.saveAsExcelFile(buffer, "Expired_Software_Data");
+          if (event.fromExportPopup) {
+            this.statusExportProcessing = false;
+            this.statusExportDialogVisible = false;
+          }
         });
         
       } else {
         this.toaster.showToaster("error", "No records found");
         this.apihitting3 = false;
+        if (event.fromExportPopup) {
+          this.statusExportProcessing = false;
+        }
       }
     }, (error: any) => {
       // Handle error
+      if (event.fromExportPopup) {
+        this.statusExportProcessing = false;
+      }
     });
 }
+else if (event && event.action == "Software Assets") {
+  this.globalService
+    .getRequestWithParams("asset", { type: "asset_master" })
+    .subscribe((response: any) => {
+      this.apihitting2 = false;
+      if (
+        response &&
+        response.sc == 1 &&
+        response.result &&
+        response.result.length
+      ) {
+        // Filter expired assets based on eol_date
+        const today = new Date();
+        today.setHours(0, 0, 0, 0); // Set to start of day for accurate comparison
+        
+        const expiredAssets = response.result ; 
 
+        if (expiredAssets.length === 0) {
+          this.toaster.showToaster("info", "No expired assets found");
+          if (event.fromExportPopup) {
+            this.statusExportProcessing = false;
+          }
+          return;
+        }
+
+        const keysToSelect = [
+          "serial_number",
+          "type",
+          "name",
+          "allocated_to",
+          "manufacturer",
+          "model_number",
+          "configs",
+           "os_details",
+           "host_name" ,
+           "mac_address",
+          "purchase_date",
+          "working_status",
+          "eol_date",
+          "residue_value",
+          "purchase_type",
+          "ram",
+          "hard_disk",
+          "processor_printer",
+          "asset_category",
+          "insured_from",
+          "insured_to",
+          "supplier_name",
+          "warranty_type",
+          "amc_vendor",
+          "warranty_expiry_date",
+          "order_id",
+          "allocated_to",
+          "employee_id",
+          "employee_email",
+          "company_name",
+          "allocation_type",
+          "department",
+          "outsourced_resource",
+          "allocation_approved_at",
+          "asset_location",
+          "main_location",
+          "sub_location",
+        ];
+
+        const columnMapping = {
+          serial_number: 'Serial Number',
+          type: 'Asset Type',
+          name: 'Asset Name',
+          allocated_to: 'Allocated To',
+          manufacturer: 'Manufacturer',
+          model_number: 'Model Number',
+          configs: 'Key Configuration',
+          os_details : 'OS Details' ,
+          host_name : 'Host Name',
+          mac_address : 'Mac Address',
+          purchase_date: 'Purchase Date',
+          working_status: 'Working Status',
+          eol_date: 'EOL Date',
+          residue_value: 'Residue Value',
+          purchase_type: 'Purchase Type',
+          ram: 'RAM',
+          hard_disk: 'Hard Disk',
+          processor_printer: 'Processor/Printer',
+          asset_category : 'Asset Category' ,
+          insured_from: 'Insured From',
+          insured_to: 'Insured To',
+          supplier_name: 'Supplier Name',
+          warranty_type: 'Warranty Type',
+          amc_vendor: 'AMC Vendor',
+          warranty_expiry_date: 'Warranty Expiry Date',
+          order_id: 'Order ID',
+          employee_id: 'Employee ID',
+          employee_email: 'Employee Email',
+          company_name: 'Company',
+          allocation_type: 'Allocation Type',
+          department: 'Department',
+          outsourced_resource: 'Outsourced',
+          allocation_approved_at: 'Allocation',
+          asset_location: 'Asset Location',
+          main_location: 'Main Location',
+          sub_location: 'Sub Location',
+        };
+
+        // Create a new array of objects with only the desired keys
+        const filteredArray = expiredAssets.map((obj) => {
+          const mappedObj: any = {};
+          keysToSelect.forEach((key) => {
+            const columnHeader = columnMapping[key]; // Get the corresponding column header
+            mappedObj[columnHeader] = obj[key];
+          });
+          return mappedObj;
+        });
+
+        // Create a new workbook and worksheet
+        const workbook = new ExcelJS.Workbook();
+        const worksheet = workbook.addWorksheet('Expired Assets Data');
+
+        // Add header row to worksheet
+        const headerRow = worksheet.addRow(keysToSelect.map(key => columnMapping[key]));
+
+        // Apply styles to the header row cells
+        headerRow.eachCell((cell) => {
+          if (cell.value === 'Serial Number' || cell.value === 'Manufacturer' || cell.value === 'Asset Type' || cell.value === 'Asset Name' || cell.value === 'Model Number' || cell.value === 'Processor' || cell.value === 'Key Configuration' || cell.value === 'Purchased Date' || cell.value === 'OS Details' || cell.value === 'Working Status' || cell.value === 'Purchase Type' || cell.value === 'OS Details' || cell.value === 'Asset Category' || cell.value === 'Host Name' || cell.value === 'Mac Address' || cell.value === 'Supplier Name' || cell.value === 'Warranty Type' || cell.value === 'Allocated To' || cell.value === 'Allocation ' || cell.value === 'Employee Email' || cell.value === 'Company' || cell.value === 'Department'|| cell.value === 'Allocation Type'|| cell.value === 'Allocated Since' || cell.value === 'Asset Location') {
+            cell.fill = {
+              type: 'pattern',
+              pattern: 'solid',
+              fgColor: { argb: 'FFFF00' }, // Yellow background color
+            };
+          }
+        });
+
+        // Add data rows to worksheet
+        filteredArray.forEach((row) => {
+          const dataRow = worksheet.addRow(keysToSelect.map(key => row[columnMapping[key]]));
+        });
+
+        // Save the workbook
+        const excelBuffer: any = workbook.xlsx.writeBuffer().then((buffer) => {
+          this.saveAsExcelFile(buffer, "Expired_Software_Data");
+          if (event.fromExportPopup) {
+            this.statusExportProcessing = false;
+            this.statusExportDialogVisible = false;
+          }
+        });
+        
+      } else {
+        this.toaster.showToaster("error", "No records found");
+        this.apihitting3 = false;
+        if (event.fromExportPopup) {
+          this.statusExportProcessing = false;
+        }
+      }
+    }, (error: any) => {
+      // Handle error
+      if (event.fromExportPopup) {
+        this.statusExportProcessing = false;
+      }
+    });
+}
     else  if (event && event.action == "ReAllocate Asset") {
      
      this.reallocationList = event.selectedData ; 
@@ -3987,19 +5403,34 @@ else if (event && event.action == "Expired Software Data") {
     this.displayReallocate = true;
      }
      else if (event && event.action == "Trigger for Audit") {
-      // Reset the selected array at the start of the function
-      this.selected = [];
-    
-      for (let j = 0; j < event.selectedData.length; j++) {
-        this.selected.push(event.selectedData[j]);
+      const selectedData = (event && event.selectedData) || [];
+      const currentData = (event && event.currentData) || [];
+      const sourceRows = selectedData.length ? selectedData : currentData;
+
+      if (!sourceRows.length) {
+        this.toaster.showToaster(
+          "error",
+          "No assets found. Please select records or apply date filter first."
+        );
+        return;
       }
-    
-      let obj = {
+
+      if (sourceRows.length > this.maxAuditTriggerCount) {
+        this.toaster.showToaster(
+          "error",
+          `You can trigger maximum ${this.maxAuditTriggerCount} assets at once. Please narrow date filter.`
+        );
+        return;
+      }
+
+      this.selected = sourceRows;
+
+      const obj = {
         auditData: this.selected
       };
-    
+
       this.sweetAlert
-        .confirm(`Are you sure you want to Send this request?`)
+        .confirm(`Are you sure you want to send audit request for ${this.selected.length} assets?`)
         .then((value) => {
           this.globalService.postRequest("asset/auditAssetMail", obj).subscribe((response: any) => {
             if (response && response.sc == 1) {
@@ -4008,10 +5439,9 @@ else if (event && event.action == "Expired Software Data") {
     
               // Clear the selected array after a successful operation
               this.selected = [];
-              window.location.reload();
-      // event.selectedData= [];
-              // Fetch the table data again to update the view
+              // Refresh grid without full page reload
               this.getTableData3(event);
+              this.cdr.detectChanges();
     
               // Reset bulk selection flag
               // this.isBulkSelect = false;
@@ -4102,6 +5532,8 @@ else if (event && event.action == "Expired Software Data") {
     this.assetAllocation = false;
     this.deallocation = false;
     this.ApprovalData = []; 
+    this.PoFile = null;
+    this.selectedFile = null;
     this.showOutsourcedForm = false;
     this.showEscrapForm = false;
     this.showTheftForm = false;
@@ -4648,21 +6080,21 @@ assetStatusChange(e?: any) {
   // Merge all form data
   let obj: any = { ...asset3 };
 
-  const assetStatus = asset3.asset_status?.toLowerCase();
+  const assetStatus = this.getAssetStatusKey(asset3.asset_status);
 
-  if (assetStatus === 'de-allocate') {
+  if (assetStatus === 'de_allocate') {
     obj.status = 'deallocate';
   } else if (assetStatus === 'theft') {
     obj.status = 'theft';
     obj.theft_date = sanitizeDate(theftData.theft_date);
     obj.fir_number = theftData.fir_number || null;
     obj.theft_remarks = theftData.theft_remarks || null;
-  } else if (assetStatus === 'sold to employee') {
+  } else if (assetStatus === 'sold_to_employee') {
     obj.status = 'sold_to_employee';
     obj.sales_date = sanitizeDate(soldData.sales_date);
     obj.sales_value = soldData.sales_value || null;
     obj.sales_invoice_no = soldData.sales_invoice_no || null;
-  } else if (assetStatus === 'e-scrap') {
+  } else if (assetStatus === 'e_scrap' || assetStatus === 'escrap') {
     obj.status = 'e_scrap';
     obj.scrap_date = sanitizeDate(escrapData.scrap_date);
     obj.scrap_value = escrapData.scrap_value || null;
@@ -4677,21 +6109,27 @@ assetStatusChange(e?: any) {
   // Prepare FormData
   const formData = new FormData();
   formData.set('obj', JSON.stringify(obj));
-  this.PoFile && formData.set('pofile', this.PoFile);
-  this.selectedFile && formData.set('invoicefile', this.selectedFile);
+  this.showTheftForm && this.PoFile && formData.set('theft_attachment', this.PoFile);
+  this.showSoldForm && this.selectedFile && formData.set('sold_attachment', this.selectedFile);
 
   this.apihitting = true;
 
   this.sweetAlert.confirm(`Are you sure you want to Send this request?`)
     .then(() => {
       this.globalService
-        .putRequest(`asset/${this.result.serial_number}/deallocate`, formData)
+        .putRequest(`asset/${encodeURIComponent(this.result.serial_number)}/deallocate`, formData)
         .subscribe((response: any) => {
           this.apihitting = false;
           if (response?.sc === 1) {
-            this.toaster.showToaster('success', 'Asset deallocated successfully');
+            this.toaster.showToaster('success', 'Asset updated successfully');
             this.assetAllocation = false;
-            this.getTableData5(e);;
+            if (this.tabIndex === 5 || this.tabIndex === 6 || this.tabIndex === 7) {
+              this.bustAssetStatusTabsMasterCache();
+              this.getTableData5(e, this.statusesForScrapTheftTab(this.tabIndex));
+            }
+            if (this.tabIndex === 0) {
+              this.getTableData3(e);
+            }
           }
         }, (error) => {
           this.apihitting = false;
@@ -4706,18 +6144,45 @@ assetStatusChange(e?: any) {
 onPofileSelected(event: any) {
   // this.isClickFile= true;
   // this.isDeleteInvoiceClicked = false;
-  this.PoFile = event.target.files[0] ;
+  const file = event.target.files && event.target.files[0];
+  if (!file) {
+    return;
+  }
+  this.PoFile = file;
 
   //  this.isDeleteIconClicked = false ;
+  this.result = this.result || {};
   this.result.pofilename = this.PoFile.name;
   
   // this.allocatedFile.pofilename = this.PoFile.name;
 
   // (this.PoFile, 'selectedFile' , this.allocatedFile)
  }
+
+onTheftAttachmentSelected(event: any) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) {
+    return;
+  }
+  this.PoFile = file;
+}
+
+onSoldAttachmentSelected(event: any) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) {
+    return;
+  }
+  this.selectedFile = file;
+}
+
  async onFileSelected (event : any) {
   // this.isDeleteInvoiceClicked = false;
-  this.selectedFile = event.target.files[0] ;
+  const file = event.target.files && event.target.files[0];
+  if (!file) {
+    return;
+  }
+  this.selectedFile = file;
+  this.result = this.result || {};
   this.result.invoicefilename = this.selectedFile.name;
   // this.allocatedFile.invoicefilename = this.selectedFile.name
 
@@ -4733,11 +6198,15 @@ onPofileSelected(event: any) {
     this.showOutsourcedForm = false ;
     this.showSoldForm = false;
     this.showTheftForm= false;
+    this.PoFile = null;
+    this.selectedFile = null;
     if (event && event.action && event.action.label == "Approve Allocation") {
       this.display = true;
       this.globalService
         .getRequestWithParams("asset/" + this.serialData)
         .subscribe((response: any) => {
+          response.result.asset_status = this.normalizeAssetStatusForUi(response.result.asset_status);
+          response.result = this.formatStatusDatesForUi(response.result);
           response.result.created_at = this.asset_id = response.result.asset_id;
           response.result.purchase_date =
           response.result.purchase_date &&
@@ -4973,6 +6442,8 @@ onPofileSelected(event: any) {
       this.globalService
         .getRequestWithParams("asset/" + this.serialData)
         .subscribe((response: any) => {
+          response.result.asset_status = this.normalizeAssetStatusForUi(response.result.asset_status);
+          response.result = this.formatStatusDatesForUi(response.result);
           response.result.purchase_date =
           response.result.purchase_date &&
           moment(response.result.purchase_date).format("YYYY-MM-DD HH:mm");
@@ -5019,7 +6490,27 @@ onPofileSelected(event: any) {
           } else if (response.result.allocation_type == "Outsourced") {
             this.showOutsourcedForm = true;
           }
-         
+
+          const viewStatusKey = this.getAssetStatusKey(response.result.asset_status);
+          if (viewStatusKey === "theft" || response.result.asset_status === "Theft") {
+            this.showTheftForm = true;
+            this.showSoldForm = false;
+            this.showEscrapForm = false;
+          } else if (
+            viewStatusKey === "sold_to_employee" ||
+            response.result.asset_status === "Sold to Employee"
+          ) {
+            this.showSoldForm = true;
+            this.showTheftForm = false;
+            this.showEscrapForm = false;
+          } else if (
+            viewStatusKey === "e_scrap" ||
+            response.result.asset_status === "E-Scrap"
+          ) {
+            this.showEscrapForm = true;
+            this.showTheftForm = false;
+            this.showSoldForm = false;
+          }
 
           if (
             response.result.employee_email == "ithelpdesk@dlf.in" &&
@@ -5040,11 +6531,12 @@ onPofileSelected(event: any) {
               this.showEscrapForm = false;
         console.log(val , 'asset change value')
               // Show specific form based on asset status
-              if (val == 'Theft') {
+              const selectedStatusKey = this.getAssetStatusKey(val);
+              if (selectedStatusKey === "theft") {
                 this.showTheftForm = true;
-              } else if (val == 'Sold to Employee') {
+              } else if (selectedStatusKey === "sold_to_employee") {
                 this.showSoldForm = true;
-              } else if (val == 'E-Scrap') {
+              } else if (selectedStatusKey === "e_scrap" || selectedStatusKey === "escrap") {
                 this.showEscrapForm = true;
               }
               // For 'De-allocate', no additional form is shown
@@ -5057,6 +6549,25 @@ onPofileSelected(event: any) {
             this.form2.newForm.patchValue(this.result);
             if (response.result.allocation_type == "Outsourced") {
               this.form3.newForm.patchValue(response.result);
+            }
+            if (viewStatusKey === "theft" || response.result.asset_status === "Theft") {
+              if (this.form20 && this.form20.newForm) {
+                this.form20.newForm.patchValue(response.result);
+              }
+            } else if (
+              viewStatusKey === "sold_to_employee" ||
+              response.result.asset_status === "Sold to Employee"
+            ) {
+              if (this.form21 && this.form21.newForm) {
+                this.form21.newForm.patchValue(response.result);
+              }
+            } else if (
+              viewStatusKey === "e_scrap" ||
+              response.result.asset_status === "E-Scrap"
+            ) {
+              if (this.form22 && this.form22.newForm) {
+                this.form22.newForm.patchValue(response.result);
+              }
             }
          
             
@@ -5098,6 +6609,8 @@ onPofileSelected(event: any) {
       this.globalService
         .getRequestWithParams("asset/" + this.serialData)
         .subscribe((response: any) => {
+          response.result.asset_status = this.normalizeAssetStatusForUi(response.result.asset_status);
+          response.result = this.formatStatusDatesForUi(response.result);
           this.result = response.result;
 
          
@@ -5118,6 +6631,8 @@ onPofileSelected(event: any) {
       this.globalService
         .getRequestWithParams("asset/" + this.serialData)
         .subscribe((response: any) => {
+          response.result.asset_status = this.normalizeAssetStatusForUi(response.result.asset_status);
+          response.result = this.formatStatusDatesForUi(response.result);
           this.result = response.result;
           
           // Hide AMC vendor field if warranty type is Manufacturer

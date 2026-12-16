@@ -1,0 +1,171 @@
+<div class="amd-root">
+  <div *ngIf="loading" class="amd-loading">
+    <i class="fas fa-circle-notch fa-spin"></i>
+    <span>Loading dashboard…</span>
+  </div>
+
+  <ng-container *ngIf="!loading && data">
+    <div class="amd-header">
+      <h2 class="amd-heading">Asset Management Dashboard</h2>
+      <button type="button" class="amd-refresh" (click)="load()">
+        <i class="fas fa-sync-alt"></i> Refresh
+      </button>
+    </div>
+
+    <div class="amd-kpi-grid">
+      <article class="amd-kpi amd-kpi-total">
+        <div class="amd-kpi-icon"><i class="fa fa-cubes"></i></div>
+        <div class="amd-kpi-body">
+          <span class="amd-kpi-value">{{ summary.total_assets || 0 }}</span>
+          <span class="amd-kpi-label">Total assets</span>
+        </div>
+      </article>
+      <article class="amd-kpi amd-kpi-allocated">
+        <div class="amd-kpi-icon"><i class="fa fa-user-check"></i></div>
+        <div class="amd-kpi-body">
+          <span class="amd-kpi-value">{{ summary.allocated || 0 }}</span>
+          <span class="amd-kpi-label">Allocated</span>
+        </div>
+      </article>
+      <article class="amd-kpi amd-kpi-stock">
+        <div class="amd-kpi-icon"><i class="fa fa-warehouse"></i></div>
+        <div class="amd-kpi-body">
+          <span class="amd-kpi-value">{{ summary.in_stock || 0 }}</span>
+          <span class="amd-kpi-label">In stock</span>
+        </div>
+      </article>
+      <article class="amd-kpi amd-kpi-device">
+        <div class="amd-kpi-icon"><i class="fa fa-laptop"></i></div>
+        <div class="amd-kpi-body">
+          <span class="amd-kpi-value">{{ summary.device_count || 0 }}</span>
+          <span class="amd-kpi-label">Devices</span>
+        </div>
+      </article>
+      <article class="amd-kpi amd-kpi-pending">
+        <div class="amd-kpi-icon"><i class="fa fa-clock"></i></div>
+        <div class="amd-kpi-body">
+          <span class="amd-kpi-value">{{ summary.pending_allocation || 0 }}</span>
+          <span class="amd-kpi-label">Pending allocation</span>
+        </div>
+      </article>
+      <article class="amd-kpi amd-kpi-dealloc">
+        <div class="amd-kpi-icon"><i class="fa fa-exchange-alt"></i></div>
+        <div class="amd-kpi-body">
+          <span class="amd-kpi-value">{{ summary.pending_deallocation || 0 }}</span>
+          <span class="amd-kpi-label">Pending deallocation</span>
+        </div>
+      </article>
+      <article class="amd-kpi amd-kpi-working">
+        <div class="amd-kpi-icon"><i class="fa fa-check-circle"></i></div>
+        <div class="amd-kpi-body">
+          <span class="amd-kpi-value">{{ summary.working || 0 }}</span>
+          <span class="amd-kpi-label">Working</span>
+        </div>
+      </article>
+      <article class="amd-kpi amd-kpi-warranty">
+        <div class="amd-kpi-icon"><i class="fa fa-shield-alt"></i></div>
+        <div class="amd-kpi-body">
+          <span class="amd-kpi-value">{{ summary.warranty_expiring || 0 }}</span>
+          <span class="amd-kpi-label">Warranty expiring (90d)</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="amd-panel-grid amd-panel-grid-3">
+      <section class="amd-panel amd-panel-ack">
+        <h3 class="amd-panel-title">Acknowledgement pipeline</h3>
+        <div class="amd-ack-charts" *ngIf="getAckRespondedTotal() > 0; else ackNoData">
+          <div class="amd-ack-donut-wrap">
+            <div class="amd-ack-donut" [style.background]="getAckDonutStyle()">
+              <div class="amd-ack-donut-hole">
+                <span class="amd-ack-donut-total">{{ getAckRespondedTotal() }}</span>
+                <span class="amd-ack-donut-label">Responded</span>
+              </div>
+            </div>
+            <ul class="amd-ack-legend">
+              <li *ngFor="let item of getAckChartItems()">
+                <i [style.background]="item.color"></i>
+                <span>{{ item.label }}</span>
+                <strong>{{ item.count }}</strong>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <ng-template #ackNoData>
+          <p class="amd-empty">No acknowledged or denied responses yet</p>
+        </ng-template>
+        <p class="amd-footnote">Emails triggered: <strong>{{ acknowledgement.triggered || 0 }}</strong></p>
+      </section>
+
+      <section class="amd-panel">
+        <h3 class="amd-panel-title">Asset status mix</h3>
+        <div class="amd-bar-list">
+          <div class="amd-bar-row" *ngFor="let s of getStatusBarItems()">
+            <span>{{ s.label }}</span>
+            <div class="amd-bar-track"><span class="amd-bar-fill amd-fill-blue" [style.width.%]="s.percent"></span></div>
+            <strong>{{ s.count }}</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="amd-panel">
+        <h3 class="amd-panel-title">Top manufacturers</h3>
+        <div class="amd-mfg-list" *ngIf="data.top_manufacturers?.length; else noMfg">
+          <div class="amd-mfg-row" *ngFor="let m of data.top_manufacturers">
+            <span class="amd-mfg-name" [title]="m.label">{{ m.label }}</span>
+            <div class="amd-mfg-track"><span class="amd-mfg-fill" [style.width.%]="m.percent"></span></div>
+            <span class="amd-mfg-count">{{ m.count }}</span>
+          </div>
+        </div>
+        <ng-template #noMfg><p class="amd-empty">No manufacturer data</p></ng-template>
+      </section>
+    </div>
+
+    <div class="amd-panel-grid amd-panel-grid-3">
+      <section class="amd-panel">
+        <h3 class="amd-panel-title">Allocation type</h3>
+        <div class="amd-alloc-bars" *ngIf="data.allocation_types?.length; else noAlloc">
+          <div class="amd-alloc-col" *ngFor="let a of data.allocation_types; let i = index">
+            <span class="amd-alloc-pct">{{ a.percent }}%</span>
+            <div class="amd-alloc-track">
+              <span class="amd-alloc-fill" [style.height.%]="a.percent" [style.background]="getAllocBarColor(i)"></span>
+            </div>
+            <span class="amd-alloc-label">{{ a.label }}</span>
+          </div>
+        </div>
+        <ng-template #noAlloc><p class="amd-empty">No allocation data</p></ng-template>
+      </section>
+
+      <section class="amd-panel">
+        <h3 class="amd-panel-title">Purchases (12 months)</h3>
+        <div class="amd-spark-wrap" *ngIf="data.purchase_trend?.length; else noTrend">
+          <svg class="amd-spark" viewBox="0 0 320 120" preserveAspectRatio="none">
+            <polyline class="amd-spark-line" [attr.points]="getPurchaseSparklinePoints()"></polyline>
+            <circle *ngFor="let pt of getPurchaseSparklineDots()" class="amd-spark-dot" [attr.cx]="pt.x" [attr.cy]="pt.y" r="4"></circle>
+          </svg>
+        </div>
+        <ng-template #noTrend><p class="amd-empty">No purchase trend</p></ng-template>
+      </section>
+
+      <section class="amd-panel">
+        <h3 class="amd-panel-title">Asset types</h3>
+        <ng-container *ngIf="data.asset_types?.length; else noTypes">
+          <div class="amd-type-bar">
+            <div class="amd-type-seg" *ngFor="let t of data.asset_types; let i = index"
+              [style.flex]="t.count + ' 1 0'" [style.background]="getTypeSegmentColor(i)">
+              <span *ngIf="t.percent >= 10">{{ t.percent }}%</span>
+            </div>
+          </div>
+          <div class="amd-type-legend">
+            <span *ngFor="let t of data.asset_types; let i = index">
+              <i [style.background]="getTypeSegmentColor(i)"></i> {{ t.label }} ({{ t.count }})
+            </span>
+          </div>
+        </ng-container>
+        <ng-template #noTypes><p class="amd-empty">No type data</p></ng-template>
+      </section>
+    </div>
+
+  </ng-container>
+</div>
+

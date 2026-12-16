@@ -11,6 +11,16 @@
           data-toggle="tab"  role="tab" aria-controls="acknowledgement" aria-selected="false"
           [ngClass]="{'active show': tabIndex==1}">Acknowledgement of Asset</a>
   </li>
+  <li class="nav-item">
+    <a class="nav-link" (click)="openGenericIdsTab()" id="generic-ids-tab"
+        data-toggle="tab"  role="tab" aria-controls="generic-ids" aria-selected="false"
+        [ngClass]="{'active show': tabIndex==2}">Generic ids</a>
+</li>
+<li class="nav-item" *ngIf="canApproveGenericIds">
+  <a class="nav-link" (click)="openApproveGenericIdsTab()" id="approve-generic-ids-tab"
+      data-toggle="tab"  role="tab" aria-controls="approve-generic-ids" aria-selected="false"
+      [ngClass]="{'active show': tabIndex==3}">Approve Generic IDs</a>
+</li>
   </ul>
 </div>
 <div class="popup-master-project-tyu">
@@ -23,6 +33,26 @@
 <div class="tab-pane fade vendor-subcategory-table" id="acknowledgement" role="tabpanel" aria-labelledby="acknowledgement-tab"
 [ngClass]="{' in active show': tabIndex==1}">
 <app-dynamic-table  class="master"   *ngIf="tabIndex==1" [columns]="acknowledgementColumn" [actionOptions]="actionOptions" [data]="acknowledgementData"
+(onOperationClick)="onOperationClick($event)"  (onclickableItemClicked)="onClickingCell($event)" 
+    (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
+</div>
+<div class="tab-pane fade vendor-subcategory-table" id="generic-ids" role="tabpanel" aria-labelledby="generic-ids-tab"
+[ngClass]="{' in active show': tabIndex==2}">
+<div class="generic-ids-actions" *ngIf="canAddGenericIds">
+  <app-button class="form-btn" [btnLabel]="'Add Generic IDs'" (click)="openAddGenericIdDialog()"></app-button>
+</div>
+<div *ngIf="genericIdsLoading" class="generic-ids-loading">Loading...</div>
+<app-dynamic-table  class="master"   *ngIf="tabIndex==2 && !genericIdsLoading" [columns]="genericIdsColumn" [actionOptions]="actionOptions" [data]="genericIdsData"
+  [isBulkSelect]="isGenericIdsBulkSelect" [tableOptions]="genericIdsTableOptions"
+  [exportfileName]="'GenericIds'" [isExport]="true"
+(onOperationClick)="onOperationClick($event)"  (onclickableItemClicked)="onClickingCell($event)" 
+    (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
+</div>
+<div class="tab-pane fade vendor-subcategory-table" id="approve-generic-ids" role="tabpanel" aria-labelledby="approve-generic-ids-tab"
+[ngClass]="{' in active show': tabIndex==3}" *ngIf="canApproveGenericIds">
+<div *ngIf="pendingGenericIdsLoading" class="generic-ids-loading">Loading...</div>
+<app-dynamic-table  class="master"   *ngIf="tabIndex==3 && !pendingGenericIdsLoading" [columns]="pendingGenericIdsColumn" [actionOptions]="actionOptions" [data]="pendingGenericIdsData"
+  [isBulkSelect]="isPendingGenericIdsBulkSelect" [tableOptions]="pendingGenericIdsTableOptions"
 (onOperationClick)="onOperationClick($event)"  (onclickableItemClicked)="onClickingCell($event)" 
     (onActionClick)="onActionClick($event)"  [isFilterRow]="true" [isRowWiseActionOptions]="true"></app-dynamic-table>
 </div>
@@ -62,7 +92,8 @@
     </div>
     </p-fieldset>
    <div class="button-container" style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
-     <app-button class="form-btn" [btnLabel]="'Update'" (click)="allocateAssetMaster($event)" ></app-button> 
+     <!-- Update intentionally hidden for allocated asset user view -->
+     <!-- <app-button class="form-btn" [btnLabel]="'Update'" (click)="allocateAssetMaster($event)" ></app-button>  -->
      <button class="cancel-btn" style="margin-left:10px" type="button" (click)="onCancelClick($event)">Cancel</button>
 
    </div>
@@ -107,4 +138,20 @@
      <button  class="cancel-btn" type="button" (click)="assetNotHave($event)">Denied</button>
    </div>
      
+</p-dialog>
+
+<p-dialog class="custom-close" [blockScroll]="true" [(visible)]="genericIdDialogVisible" *ngIf="genericIdDialogVisible"
+[positionTop]="90" [header]="'Add Generic IDs'" [maximizable]="true" [modal]="true" [responsive]="true"
+[style]="{width: '900px', minWidth: '320px'}" [contentStyle]="{'max-height':'550px'}" (onHide)="closeGenericIdDialog()">
+
+<p-fieldset legend="Generic ID Details">
+  <app-dynamic-form #formGenericId [formField]="genericIdFormArr" class="form-dynamic"></app-dynamic-form>
+</p-fieldset>
+
+<div class="button-container generic-id-dialog-actions"
+  style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px;">
+  <app-button class="form-btn" [btnLabel]="genericIdSaving ? 'Saving...' : 'Save'" [disabled]="genericIdSaving"
+    (click)="saveGenericId()"></app-button>
+  <button class="cancel-btn" type="button" [disabled]="genericIdSaving" (click)="closeGenericIdDialog()">Cancel</button>
+</div>
 </p-dialog>
