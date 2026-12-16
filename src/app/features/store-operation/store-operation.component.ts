@@ -6087,8 +6087,8 @@ ReallocateAsset(e) {
     this.allocatedFile.invoicefilename && (asset3.invoicefilename = this.allocatedFile.invoicefilename);
   }
   let outsourcedObj = {};
-  if (this.showOutsourcedForm && this.form3 && this.form3.newForm) {
-      outsourcedObj = this.form3.newForm.value;
+  if (this.showReallocOutsourcedForm && this.formReallocOutsourced && this.formReallocOutsourced.newForm) {
+      outsourcedObj = this.formReallocOutsourced.newForm.value;
   }
   let obj = {
     ...asset1,
@@ -7199,9 +7199,9 @@ getReallocation() {
             this.form17.newForm.patchValue(this.patchData);
             this.form18.newForm.patchValue(this.patchData);
 
-            // Patch SAME Outsourced form (form3)
-            if (this.showReallocOutsourcedForm) {
-              this.form3.newForm.patchValue(this.patchData);
+            // Patch Outsourced form (formReallocOutsourced)
+            if (this.showReallocOutsourcedForm && this.formReallocOutsourced && this.formReallocOutsourced.newForm) {
+              this.formReallocOutsourced.newForm.patchValue(this.patchData);
             }
 
             // Setup subscriptions
@@ -7268,9 +7268,11 @@ getReallocation() {
   );
 }
 setupReallocationFormSubscriptions() {
+  if (this.reallocAllocationTypeSub) {
+    this.reallocAllocationTypeSub.unsubscribe();
+  }
 
- 
-    this.form18.newForm.controls["allocation_type"].valueChanges.subscribe(
+    this.reallocAllocationTypeSub = this.form18.newForm.controls["allocation_type"].valueChanges.subscribe(
       (val) => {
 
         if (val == 'Self') {
@@ -7279,8 +7281,8 @@ setupReallocationFormSubscriptions() {
           this.showReallocOutsourcedForm = true;
 
           setTimeout(() => {
-            if (this.form3 && this.form3.newForm) {
-              this.form3.newForm.patchValue(this.patchData);
+            if (this.formReallocOutsourced && this.formReallocOutsourced.newForm) {
+              this.formReallocOutsourced.newForm.patchValue(this.patchData);
             }
           }, 20);
         } else {

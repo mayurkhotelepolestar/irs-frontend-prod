@@ -678,8 +678,8 @@ margin-bottom: 1.8rem; font-weight: bold; margin-top: 20px; text-align: center; 
     <app-dynamic-form #form18  [formField]="formArr18" class="form-dynamic" >
     </app-dynamic-form>
   </p-fieldset>
-  <p-fieldset *ngIf="showOutsourcedForm" legend="Outsourced Details">
-    <app-dynamic-form #form3 [formField]="outsourcedForm" class="form-dynamic" >
+  <p-fieldset *ngIf="showReallocOutsourcedForm" legend="Outsourced Details">
+    <app-dynamic-form #formReallocOutsourced [formField]="outsourcedForm" class="form-dynamic" >
     </app-dynamic-form>
   </p-fieldset>
   <p-fieldset legend="Attachment Details" >
