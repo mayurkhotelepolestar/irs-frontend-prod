@@ -296,11 +296,28 @@ nextSlide(): void {
         return result;
       }
       executeRecaptcha() {
-        this.recaptchaV3Service.execute('login').subscribe((token: string) => {
-          console.log('reCAPTCHA v3 token:', token);
-          this.captchaToken = token;
-          this.submitLoginForm();
-        });
+        this.submitLoginForm();
+      }
+
+      private executeRecaptchaAndLogin(credentials: any) {
+        this.recaptchaV3Service.execute('login').subscribe(
+          (token: string) => {
+            if (!token) {
+              this.apihiting = false;
+              this.toaster.showToaster('error', 'Captcha verification failed. Please try again.');
+              return;
+            }
+            this.captchaToken = token;
+            this.processLogin({ ...credentials, recaptchaToken: token });
+          },
+          () => {
+            this.apihiting = false;
+            this.toaster.showToaster(
+              'error',
+              'Captcha verification failed. Please check your network/browser settings and try again.'
+            );
+          }
+        );
       }
     
 
@@ -432,39 +449,46 @@ nextSlide(): void {
       //   }
       // }
       submitLoginForm() {
-        if (!this.captchaToken) {
-          this.toaster.showToaster('error', 'Captcha verification failed. Please try again.');
+        if (this.apihiting) {
           return;
         }
-      
+
         if (this.loginForm && this.loginForm.newForm.valid) {
-          const loginDetails = { ...this.loginForm.newForm.value, recaptchaToken: this.captchaToken };
-      
-          // Check if the user is already logged in
-          this.globalService.postRequest('user/check-login', loginDetails).subscribe(
+          const credentials = { ...this.loginForm.newForm.value };
+          this.apihiting = true;
+          this.captchaToken = null;
+
+          // Check if the user is already logged in BEFORE generating reCAPTCHA token
+          // so the single-use v3 token never expires while waiting on the confirmation popup.
+          this.globalService.postRequest('user/check-login', credentials).subscribe(
             (checkRes: any) => {
-              if (checkRes.result.islogin === 1) {
-                // Show SweetAlert if user is already logged in
-                this.sweetAlert.confirm(`You are already logged in from another session. Do you want to proceed?`).then((value) => {
-                  if (value) {
-                    this.processLogin(loginDetails);
-                  }
-                });
+              if (checkRes && checkRes.result && checkRes.result.islogin === 1) {
+                this.sweetAlert
+                  .confirm(`You are already logged in from another session. Do you want to proceed?`)
+                  .then((value) => {
+                    if (value) {
+                      this.executeRecaptchaAndLogin(credentials);
+                    } else {
+                      this.apihiting = false;
+                    }
+                  })
+                  .catch(() => {
+                    this.apihiting = false;
+                  });
               } else {
-                // Proceed with login since user is not already logged in
-                this.processLogin(loginDetails);
+                this.executeRecaptchaAndLogin(credentials);
               }
             },
             (error) => {
-              // Handle error response from backend
+              this.apihiting = false;
               if (error && error.error && error.error.message) {
-                this.toaster.showToaster('error', error.error.message);  // Display the backend error message
-              } else {
+                this.toaster.showToaster('error', error.error.message);
+              } else if (!(error && error.error && error.error.error && error.error.error.message)) {
                 this.toaster.showToaster('error', 'Something Went wrong.');
               }
             }
           );
-        } else {
+        } else if (this.loginForm) {
           this.loginForm.isFormInvalid = true;
         }
       }
@@ -509,7 +533,17 @@ nextSlide(): void {
               }
             }
           },
-          () => this.apihiting = false
+          (error) => {
+            this.apihiting = false;
+            this.captchaToken = null;
+            // Interceptor already shows toast for sc === 0; handle non-standard error shapes here.
+            if (!(error && error.error && error.error.sc === 0)) {
+              const msg =
+                (error && error.error && (error.error.error || error.error.message)) ||
+                'Login failed. Please try again.';
+              this.toaster.showToaster('error', typeof msg === 'string' ? msg : 'Login failed. Please try again.');
+            }
+          }
         );
       }
   submitResetPassword(){

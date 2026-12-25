@@ -168,7 +168,7 @@
           <h2 style="margin-top: -40px;"> Login </h2>
           <div class="row12">
           
-            <app-dynamic-form [formField]="formFields" (keyup.enter)="apihiting?'':executeRecaptcha()"  #loginForm>
+            <app-dynamic-form [formField]="formFields" (keyup.enter)="apihiting ? '' : submitLoginForm()" #loginForm>
             </app-dynamic-form>
 
             <!-- <div class="col-md-12">
@@ -190,8 +190,9 @@
             </div> -->
 
             <div class="col-md-12 l-btn p-l-0 p-r-0">
-              <button type="submit" (click)="apihiting ? '' : executeRecaptcha()" style="cursor:pointer">
-                Login 
+              <button type="submit" [disabled]="apihiting" (click)="apihiting ? '' : submitLoginForm()" style="cursor:pointer">
+                <i *ngIf="apihiting" class="fas fa-circle-notch fa-spin"></i>
+                {{ apihiting ? ' Logging in...' : 'Login' }}
               </button>
               <!-- <app-submit-button style="cursor: pointer;" btnLabel="Log In" [apihitting]="apihitting" (submitEvent)="save($event)" [animatedButton]="true" [errorFlag]="errorFlag"></app-submit-button> -->
               
