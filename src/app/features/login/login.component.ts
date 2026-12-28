@@ -527,7 +527,7 @@ nextSlide(): void {
       //   this.captchaToken = token;
       // }
 
-      private processLogin(loginDetails: any, credentials?: any, retryCount = 0) {
+      private processLogin(loginDetails: any) {
         this.apihiting = true;
         this.globalService.postRequest('user/loginWithRecaptcha', loginDetails).subscribe(
           (res: any) => {
@@ -563,22 +563,12 @@ nextSlide(): void {
             }
           },
           (error) => {
+            this.apihiting = false;
             this.captchaToken = null;
             const errMsg =
               (error && error.error && error.error.error && error.error.error.message) ||
               (error && error.error && (error.error.error || error.error.message)) ||
               '';
-            const isExpiredOrDuplicate =
-              typeof errMsg === 'string' &&
-              errMsg.toLowerCase().indexOf('expired or already used') > -1;
-
-            // Automatically fetch a brand-new reCAPTCHA token and retry once.
-            if (isExpiredOrDuplicate && credentials && retryCount < 1) {
-              setTimeout(() => this.executeRecaptchaAndLogin(credentials, retryCount + 1), 300);
-              return;
-            }
-
-            this.apihiting = false;
             // Interceptor already shows toast for sc === 0; handle non-standard error shapes here.
             if (!(error && error.error && error.error.sc === 0)) {
               const msg = errMsg || 'Login failed. Please try again.';
