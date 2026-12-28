@@ -311,45 +311,42 @@ nextSlide(): void {
         this.submitLoginForm();
       }
 
-      private executeRecaptchaAndLogin(credentials: any, retryCount = 0) {
+      private executeRecaptchaAndLogin(credentials: any) {
         if (this.recaptchaSub) {
           this.recaptchaSub.unsubscribe();
           this.recaptchaSub = null;
         }
 
-        this.recaptchaSub = this.recaptchaV3Service
-          .execute('login')
-          .pipe(take(1))
-          .subscribe(
-            (token: string) => {
-              this.recaptchaSub = null;
-              if (!token) {
-                this.apihiting = false;
-                this.toaster.showToaster('error', 'Captcha verification failed. Please try again.');
-                return;
+        // Keep reCAPTCHA active in observe-only mode: always proceed to login even if
+        // token generation fails, is missing, or is delayed.
+        let loginDispatched = false;
+        const dispatchLogin = (token: string | null) => {
+          if (loginDispatched) {
+            return;
+          }
+          loginDispatched = true;
+          this.captchaToken = token || null;
+          this.processLogin({ ...credentials, recaptchaToken: token || '' });
+        };
+
+        try {
+          this.recaptchaSub = this.recaptchaV3Service
+            .execute('login')
+            .pipe(take(1))
+            .subscribe(
+              (token: string) => {
+                this.recaptchaSub = null;
+                this.lastRecaptchaToken = token || null;
+                dispatchLogin(token || '');
+              },
+              () => {
+                this.recaptchaSub = null;
+                dispatchLogin('');
               }
-              if (this.lastRecaptchaToken === token) {
-                if (retryCount < 1) {
-                  setTimeout(() => this.executeRecaptchaAndLogin(credentials, retryCount + 1), 300);
-                  return;
-                }
-                this.apihiting = false;
-                this.toaster.showToaster('error', 'Captcha token expired or duplicate. Please refresh the page and try again.');
-                return;
-              }
-              this.lastRecaptchaToken = token;
-              this.captchaToken = token;
-              this.processLogin({ ...credentials, recaptchaToken: token }, credentials, retryCount);
-            },
-            () => {
-              this.recaptchaSub = null;
-              this.apihiting = false;
-              this.toaster.showToaster(
-                'error',
-                'Captcha verification failed. Please check your network/browser settings and try again.'
-              );
-            }
-          );
+            );
+        } catch (_err) {
+          dispatchLogin('');
+        }
       }
     
 
