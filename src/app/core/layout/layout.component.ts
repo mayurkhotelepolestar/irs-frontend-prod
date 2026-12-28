@@ -1,4 +1,4 @@
-import { Component, OnInit, Compiler, AfterViewInit, ViewChild , HostListener } from '@angular/core';
+import { Component, OnInit, OnDestroy, Compiler, AfterViewInit, ViewChild , HostListener } from '@angular/core';
 import { AuthService } from '../services/auth/auth.service';
 import { GlobalService } from '../services/global/global.service';
 import * as _ from 'underscore'
@@ -20,7 +20,7 @@ declare var $:any;
   templateUrl: './layout.component.html',
   styleUrls: ['./layout.component.css']
 })
-export class LayoutComponent implements OnInit, AfterViewInit{
+export class LayoutComponent implements OnInit, AfterViewInit, OnDestroy {
   modulename: any;
   sessionTime : any;
   sessionInterval: any;
@@ -355,36 +355,49 @@ $(document).click(function(){
   }
 });
   } 
+  ngOnDestroy() {
+    this.clearTimers();
+  }
+
+  private clearTimers() {
+    if (this.sessionInterval) {
+      clearInterval(this.sessionInterval);
+      this.sessionInterval = null;
+    }
+    if (this.ackReminderInterval) {
+      clearInterval(this.ackReminderInterval);
+      this.ackReminderInterval = null;
+    }
+  }
+
   startSessionCheck() {
+    if (this.sessionInterval) {
+      clearInterval(this.sessionInterval);
+    }
     this.sessionInterval = setInterval(() => {
-      const currentTime = new Date().getTime();
-      
-      const sessionExpiryTimeSec = Math.floor(new Date(this.sessionTime).getTime()) - 60;
-    const  currentTimeSec = Math.floor( currentTime / 1000);
-   
-      if (currentTimeSec == sessionExpiryTimeSec ) {
-        this.logout(event);
+      if (!this.sessionTime) {
+        return;
       }
-    }, 1000); // check every 1 minute
+      const sessionExpiryTimeSec = Number(this.sessionTime) - 60;
+      const currentTimeSec = Math.floor(Date.now() / 1000);
+      if (!isNaN(sessionExpiryTimeSec) && currentTimeSec >= sessionExpiryTimeSec) {
+        this.logout(null);
+      }
+    }, 10000);
   }
   logout(event){
-  
-    let obj = {
-      id : this.authService.userInfo.value.id
-    }
-    this.globalService.postRequest('user/logout',obj).subscribe(
-      (res:any)=>{
-        if(res && res.sc==1){
-          this.router.navigate(['/login'])
-        //   if (this.cookieService.get('authToken')) {
-          // this.sessionManagement.invalidateSessionId()
-          this.cookieService.remove('authToken');
-         
-
-        //  }
-      }
-    }
-    )
+    this.clearTimers();
+    const userId = this.authService.userInfo && this.authService.userInfo.value ? this.authService.userInfo.value.id : null;
+    const obj = { id: userId };
+    const cleanupAndRedirect = () => {
+      localStorage.removeItem('authToken');
+      this.cookieService.remove('authToken');
+      this.router.navigate(['/login']);
+    };
+    this.globalService.postRequest('user/logout', obj).subscribe(
+      () => cleanupAndRedirect(),
+      () => cleanupAndRedirect()
+    );
   }
 
   initializeForm(){

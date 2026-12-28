@@ -17,30 +17,53 @@ export class AuthInterceptor implements HttpInterceptor {
         this.xSubdomain = 'approvals.dlf.in'
     }
 
-    intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
+    private readonly publicAuthPaths = [
+      'user/login',
+      'user/loginWithRecaptcha',
+      'user/check-login',
+      'user/forgot-password',
+      'user/reset-password',
+      'user/single-sign-on',
+      'user/login-assistance'
+    ];
 
+    private readonly nonTrimFields = [
+      'password',
+      'oldPassword',
+      'newPassword',
+      'confirm_password',
+      'recaptchaToken',
+      'Authorization'
+    ];
+
+    intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
+        const isPublicAuthRequest = this.publicAuthPaths.some(path => req.url.includes(path));
         let requestOptions: any = {};
         let token = localStorage.getItem('authToken');
-    console.log( token, 'checkToken')
-      if(token){            
-        console.log( token, 'checkToken2')
-             for(var key in req.body){
-                 if(typeof(req.body[key])=='string'){
-                    req.body[key] = req.body[key].trim();
-                 }
-             }
-        
-            requestOptions.headers = req.headers.append('Authorization', token)
-            .set('x-subdomain', this.xSubdomain)
-         
-        }        
+
+        if (!isPublicAuthRequest && token) {
+          if (req.body && typeof req.body === 'object' && !(req.body instanceof FormData)) {
+            for (var key in req.body) {
+              if (
+                this.nonTrimFields.indexOf(key) === -1 &&
+                typeof req.body[key] === 'string'
+              ) {
+                req.body[key] = req.body[key].trim();
+              }
+            }
+          }
+
+          requestOptions.headers = req.headers
+            .set('Authorization', token)
+            .set('x-subdomain', this.xSubdomain);
+        }
+
         let copiedReq = req.clone(requestOptions);
         return next.handle(copiedReq).pipe(
           catchError((error: HttpErrorResponse) => {
-            if (error.status === 401) {
-                // this.cookieService.remove('authToken');
-                localStorage.removeItem("authToken")
-                this.router.navigate(['/login'])// Log out the user if the token is invalid
+            if (!isPublicAuthRequest && error.status === 401) {
+              localStorage.removeItem('authToken');
+              this.router.navigate(['/login']);
             }
             return throwError(error);
           })

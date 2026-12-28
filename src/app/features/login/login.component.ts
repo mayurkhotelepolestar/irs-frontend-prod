@@ -1,4 +1,6 @@
-import { Component, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from '@angular/core';
+import { Subscription } from 'rxjs';
+import { take } from 'rxjs/operators';
 import { FormField, compareValidators } from 'src/app/shared/dynamic-form/interface/form-field.interface';
 import { Validators } from '@angular/forms';
 import { GlobalService } from 'src/app/core/services/global/global.service';
@@ -14,7 +16,7 @@ import { SessionManagementService } from 'src/app/core/services/session-manageme
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss']
 })
-export class LoginComponent implements OnInit, AfterViewInit {
+export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('loginForm') loginForm;
   @ViewChild('resetpasswordForm') resetpasswordForm;
   @ViewChild('otpform') otpform;
@@ -29,6 +31,8 @@ export class LoginComponent implements OnInit, AfterViewInit {
   isassistanceform=false
   private secretKey = 'your_secret_key_here';
   private slideInterval: any;
+  private recaptchaSub: Subscription | null = null;
+  private lastRecaptchaToken: string | null = null;
   isloginform = true;
   apihiting = false;
   compareValidators : compareValidators = {
@@ -210,6 +214,14 @@ export class LoginComponent implements OnInit, AfterViewInit {
     this.showCookieData();
    
   }
+
+  ngOnDestroy() {
+    this.stopSlideShow();
+    if (this.recaptchaSub) {
+      this.recaptchaSub.unsubscribe();
+      this.recaptchaSub = null;
+    }
+  }
   showFirstSlide(): void {
     let slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
     let dots = document.getElementsByClassName("dot");
@@ -299,25 +311,45 @@ nextSlide(): void {
         this.submitLoginForm();
       }
 
-      private executeRecaptchaAndLogin(credentials: any) {
-        this.recaptchaV3Service.execute('login').subscribe(
-          (token: string) => {
-            if (!token) {
+      private executeRecaptchaAndLogin(credentials: any, retryCount = 0) {
+        if (this.recaptchaSub) {
+          this.recaptchaSub.unsubscribe();
+          this.recaptchaSub = null;
+        }
+
+        this.recaptchaSub = this.recaptchaV3Service
+          .execute('login')
+          .pipe(take(1))
+          .subscribe(
+            (token: string) => {
+              this.recaptchaSub = null;
+              if (!token) {
+                this.apihiting = false;
+                this.toaster.showToaster('error', 'Captcha verification failed. Please try again.');
+                return;
+              }
+              if (this.lastRecaptchaToken === token) {
+                if (retryCount < 1) {
+                  setTimeout(() => this.executeRecaptchaAndLogin(credentials, retryCount + 1), 300);
+                  return;
+                }
+                this.apihiting = false;
+                this.toaster.showToaster('error', 'Captcha token expired or duplicate. Please refresh the page and try again.');
+                return;
+              }
+              this.lastRecaptchaToken = token;
+              this.captchaToken = token;
+              this.processLogin({ ...credentials, recaptchaToken: token }, credentials, retryCount);
+            },
+            () => {
+              this.recaptchaSub = null;
               this.apihiting = false;
-              this.toaster.showToaster('error', 'Captcha verification failed. Please try again.');
-              return;
+              this.toaster.showToaster(
+                'error',
+                'Captcha verification failed. Please check your network/browser settings and try again.'
+              );
             }
-            this.captchaToken = token;
-            this.processLogin({ ...credentials, recaptchaToken: token });
-          },
-          () => {
-            this.apihiting = false;
-            this.toaster.showToaster(
-              'error',
-              'Captcha verification failed. Please check your network/browser settings and try again.'
-            );
-          }
-        );
+          );
       }
     
 
@@ -498,7 +530,7 @@ nextSlide(): void {
       //   this.captchaToken = token;
       // }
 
-      private processLogin(loginDetails: any) {
+      private processLogin(loginDetails: any, credentials?: any, retryCount = 0) {
         this.apihiting = true;
         this.globalService.postRequest('user/loginWithRecaptcha', loginDetails).subscribe(
           (res: any) => {
@@ -534,13 +566,25 @@ nextSlide(): void {
             }
           },
           (error) => {
-            this.apihiting = false;
             this.captchaToken = null;
+            const errMsg =
+              (error && error.error && error.error.error && error.error.error.message) ||
+              (error && error.error && (error.error.error || error.error.message)) ||
+              '';
+            const isExpiredOrDuplicate =
+              typeof errMsg === 'string' &&
+              errMsg.toLowerCase().indexOf('expired or already used') > -1;
+
+            // Automatically fetch a brand-new reCAPTCHA token and retry once.
+            if (isExpiredOrDuplicate && credentials && retryCount < 1) {
+              setTimeout(() => this.executeRecaptchaAndLogin(credentials, retryCount + 1), 300);
+              return;
+            }
+
+            this.apihiting = false;
             // Interceptor already shows toast for sc === 0; handle non-standard error shapes here.
             if (!(error && error.error && error.error.sc === 0)) {
-              const msg =
-                (error && error.error && (error.error.error || error.error.message)) ||
-                'Login failed. Please try again.';
+              const msg = errMsg || 'Login failed. Please try again.';
               this.toaster.showToaster('error', typeof msg === 'string' ? msg : 'Login failed. Please try again.');
             }
           }
